@@ -66,8 +66,6 @@ Listed for the record; workshop PDFs carry no individual author names
    change its label in the LaTeX.
 4. **Archived AI transcripts:** see [`transcripts/README.md`](transcripts/README.md).
 
-There is no stigma attached to extensive AI use, nor to none.
-
 ## Claim status
 
 Every theorem, proposition, lemma and corollary of `main.pdf` (114) and `main_summary.pdf` (67) is labelled
