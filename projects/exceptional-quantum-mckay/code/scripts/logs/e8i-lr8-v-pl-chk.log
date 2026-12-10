@@ -1,0 +1,54 @@
+[tc-launch] running v-pl-chk.wls with args {} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8/v-rev/scripts/v-pl-chk.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8/v-rev/scripts/v-pl-chk.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8-v-pl-chk
+
+=== S0 input hashes   [0. s]
+[pkg] read in place <- G:/My Drive/Projects/TypeECRC/cluster/e8-run1/e8-sheet/results/e8-sheet.m
+PASS  e8-sheet.m 666a6ef0
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/o2/orb/data/e8-orb.m
+PASS  e8-orb.m b76d0fc5
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/o2/s215/data/e8-s215.m
+PASS  e8-s215.m 83a5311a
+PASS  e8-group-data.m 4a106673
+
+=== N-1 d_c and the sheet constants (e8-sheet.m)   [3.6 s]
+  D per ray: <|0 -> 0.9672815307387315939`6., 8 -> 1.2261655911576604052`6., 10 -> 1.2261655911576604052`6., 17 -> 0.0465712454828873787`6., 18 -> 1.2261655911576604052`6., 26 -> 1.2261655911576604052`6., 35 -> 1.1447810677257490499`6., 49 -> 0.0863725161583946414`6., 51 -> 1.1447810677257490499`6.|>
+PASS  min_m D_m is attained at ray 17 and equals 6872702772933803829/2^67; d_c = min/2 = 6872702772933803829/2^68
+PASS  0 < d_c < 1/2 and 2 - d_c > 3/2
+PASS  D_m/2 >= d_c for all nine rays
+PASS  CONTROL detected: with d_c taken as max_m D_m/2 the statement D_m/2 >= d_c for all m fails
+PASS  min_m reMin > 1/4
+PASS  CONTROL detected: a reMin replaced by 1/5 fails the test
+PASS  r_* = min_m r_*(m) (set 1) is positive and <= 1 (1.768e-39)
+
+=== N-2 thresholds (rational Taylor bounds)   [3.6 s]
+PASS  cos(2/5) >= 0.92106098 > 921/1000 and cosh(2/5) <= 1.0810724 < 1082/1000
+PASS  on H_m (|30 u| <= 2/5): Re((-1)^m Lambda) >= 2 (921/1000) - (1/5) 2 (1082/1000) > 7/5
+PASS  CONTROL detected: with Part B's radius 1/25 the half-disc gives |30 u| = 6/5 > 2/5 (the bound is not available)
+PASS  2 cosh 15 (4/5) > 3 (cosh 15 >= 1 + 15^2/2), 1/5 < 4/5, 2 cosh 2 > 3 (cosh 2 >= 3), 30/25 < pi/2 (pi > 3)
+
+=== N-3 the orbifold identities at all 270 (ray, line point) pairs (e8-orb.m)   [3.6 s]
+PASS  270 pairs: 9 rays x 30 line points of the parity of m
+PASS  g_k beta^- - beta^- = sum_beta m_beta beta exactly (g_k = product of the reflections in the walls) at all 270 pairs
+PASS  the Gram matrix of the walls is 2 Id (mutually orthogonal roots) at all 270 pairs
+PASS  beta^- - s_beta beta^- = <beta^-, beta> beta for every wall; m_beta = -<beta^-, beta>
+PASS  beta^+ = g_k beta^-, <beta^-, v> = -1, <beta^+, v> = 1, sum m_beta <beta, v> = 2 at all 270 pairs
+PASS  m = 0: exactly one nonzero m_beta, on the wall of label 1, beta^- = -sign<beta_1, v> beta_1, m_beta1 = 2 sign<beta_1, v> (all 30 line points)
+PASS  m != 0: m_beta in {-1, 0, 1}
+PASS  CONTROL detected: one m_beta sign flipped breaks g beta^- - beta^- = sum m_beta beta
+PASS  CONTROL detected: beta^+ in place of beta^- breaks the m = 0 statement beta^- = -sign<beta_1, v> beta_1
+
+=== N-4 the path is off the walls   [3.8000000000000003 s]
+PASS  <beta, d> >= 1 for all 120 positive roots
+PASS  CONTROL detected: d with its first coordinate 0 gives <alpha_1, d> = 0
+
+=== N-5 det R by blocks   [3.8000000000000003 s]
+PASS  e8-orb's R equals e8-s215's R entrywise (qQ -> q), rows 0,8,10,17,18,26,35,49,51
+PASS  row permutation (0,8,10,18,26 | 17,35,49,51) and column permutation (1,3,3',4',5 | 2,2',4,6) are both even
+PASS  after the permutations R is block diagonal (5 x 5 over 2, 4 x 4 over -2)
+  det(block over 2) = 4*q^62;  det(block over -2) = -q^148;  det R = -4*q^210
+PASS  det(block over 2) = 4 q^62, det(block over -2) = -q^148, det R = -4 q^210
+PASS  CONTROL detected: the m = 0 entry 2 -> 1 gives det(block over 2) = 2 q^62
+
+=== SUMMARY   [3.8000000000000003 s]
+  checks: 31 passed, 0 failed;  controls: 7 of 7 detected   [3.8000000000000003 s]
+ALL CHECKS PASSED

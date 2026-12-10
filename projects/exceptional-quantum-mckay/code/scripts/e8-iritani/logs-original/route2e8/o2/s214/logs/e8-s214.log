@@ -1,0 +1,82 @@
+[tc-launch] running e8-s214.wls with args {} under a hard limit of 540 s
+e8-s214.wls   Wed 14 Oct 2026 06:54:23;  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+  script sha256 cae67b311f48dd36de0da4fc7b23229c3cdf7daddcb5e7e1b179248b85b837c8  (work/route2e8/o2/s214/e8-s214.wls;  hashed: First[$ScriptCommandLine] = <scratch>/scratchpad/o2/dev/work/route2e8/o2/s214/e8-s214.wls, the original file)
+  PROJ = G:/My Drive/Projects/TypeECRC;  work tree = <scratch>/scratchpad/o2/dev/work
+
+=== F0  (BRIEF-O2-R2 R4 (a)) the outputs of THIS script left by an earlier run are deleted before the first check   [2.3 s]
+  F0: deleted 1 file(s) of this script in <scratch>/scratchpad/o2/dev/work/route2e8/o2/s214/data: e8-s214.m  (patterns e8-s214.m, e8-s214.FAILED.m, e8-s214.*.tmp, e8-s214-*.tmp)
+  F0: provisional failure record written: True (e8-s214.FAILED.m; the final record replaces it, a passing run removes it)
+
+=== S0  INPUTS: SHA-256 pins (a mismatch stops the script), the anchor, the e8s2 reader   [2.4 s]
+PASS  S0 pin: anchor = PROJ/cluster/e8-track-final/e8-track-survey/CODE-SHA256SUMS.txt has the pinned SHA-256 0e43a0cc...
+PASS  S0 pin: finalAnchor = PROJ/cluster/e8-track-final/e8-track-survey/results/final-anchor.txt has the pinned SHA-256 c3261760...
+PASS  S0 pin: verdict = PROJ/cluster/e8-track-final/e8-track-survey/results/VERDICT.txt has the pinned SHA-256 cbe5ce7e...
+PASS  S0 pin: assembly = PROJ/cluster/e8-track-final/e8-track-survey/results/jobs/assembly.m has the pinned SHA-256 8451084f...
+PASS  S0 pin: start = PROJ/cluster/e8-track-final/e8-track-survey/results/start.m has the pinned SHA-256 e3342697...
+PASS  S0 pin: theory = PROJ/cluster/e8-track-final/e8-track-survey/results/start-theory.m has the pinned SHA-256 1324c1e8...
+PASS  S0 pin: defdata = PROJ/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/data/e8-defdata.m has the pinned SHA-256 cf25a987...
+PASS  S0 pin: vtarith = PROJ/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/vt-arith.wl has the pinned SHA-256 06132762...
+PASS  S0 pin: assembler = PROJ/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/vtrack-assemble.wls has the pinned SHA-256 9f008af4...
+PASS  S0: the anchor file CODE-SHA256SUMS.txt lists vt-arith.wl, data/e8-defdata.m and vtrack-assemble.wls with exactly these SHA-256 (code and data bound by the anchor)
+PASS  S0: final-anchor.txt holds the anchor (the SHA-256 of CODE-SHA256SUMS.txt) and VERDICT.txt reads CERTIFIED (0, 6] with that anchor
+PASS  S0: the e8s2 reader (safeAllowed, safeFull, safeCodes, safeParse, safeGet) is the text of lines 166-172 of the pinned vtrack-assemble.wls, evaluated after its SHA-256 check
+PASS  CONTROL detected: the reader refuses a data text holding a Global symbol (its twin with data atoms only is accepted)
+
+o2probe::ctl: a deliberate message of the counter control (expected here; not counted by the pass rule)
+PASS  CONTROL detected: the kernel-message counter of the pass rule counts a printed message (one deliberate message above) and not its quieted twin
+PASS  CONTROL detected: the pin check refuses a copy of start.m with one byte altered (the unaltered copy matches the pin)
+PASS  S0: start.m, start-theory.m, e8-defdata.m and assembly.m parse through the e8s2 reader to associations (plain data only)
+
+=== I  INTEGRITY of the certified data   [3.2 s]
+PASS  I1: assembly.m is certified on (0, 6], version tracker-v3-e8, not synthetic, not testOnly, not partial, link None
+PASS  I2: the assembly records start.m and start-theory.m with exactly the SHA-256 of the files read here
+PASS  I3: start.m: R = 1/5000, tEnd = 1/10000 (s = t/R, so s = 1/2 is t = 1/10000), ok, checks {74, 0}, version tracker-v3-e8, its manifest records the pinned defdata
+PASS  I4: start.m holds nine end balls (exact centre, exact radius >= 0), nine slope balls V_b(0), nine integer sigma and nine EMPTY end bend lists (straight strings at t = 1/10000)
+PASS  I5: start-theory.m: ok, checks {81, 0}, labelsOK, bound to this start.m (startSha), exact slopes keyed by the nine labels
+PASS  I6: e8-defdata.m: labels 1, 2, 2', 3, 3', 4, 4', 5, 6; clusters {2, 2', 4, 6} over -2 (k = 4) and {1, 3, 3', 4', 5} over +2 (k = 5); string s has label s, jo = s, k0 = 0 over +2, 1 over -2
+PASS  I7: height indices: sigma_jo + 2 nStart = k0 for every string (sigma from start.m; the certified relation of assemble.log:580)  [{{1, 0, 0, 0}, {2, 1, 0, 1}, {2', -1, 1, 1}, {3, 0, 0, 0}, {3', 0, 0, 0}, {4, 1, 0, 1}, {4', 0, 0, 0}, {5, 0, 0, 0}, {6, -1, 1, 1}}]
+
+=== B  BALL ARITHMETIC (pinned vt-arith.wl) and the exact slopes   [3.2 s]
+PASS  B0: vt-arith.wl loaded (pinned, by Get after its SHA-256 check): package VTArith` with 400 significant bits
+PASS  B1: the nine exact slopes are polynomials in zeta120 = FormalZ with integer coefficients and degree < 120 (evaluated at exp(2 pi i/120) in ball arithmetic)
+PASS  B2: binding of the labels: the exact slope of every label lies INSIDE the certified ball V_b(0) of start.m (true containment) and outside the eight other balls  [{True, True, True, True, True, True, True, True, True}]
+PASS  B3: the predicted side sign of the obstacle c for the string b, sign Im((s_c - s_b)/Lambda0), is certified nonzero for all 32 ordered same-cluster pairs and antisymmetric
+  predicted signs (string b: obstacle c -> sign Im((s_c - s_b)/Lambda0)):
+    1 (Lambda0 = 2): 3 +, 3' +, 4' +, 5 +
+    2 (Lambda0 = -2): 2' +, 4 +, 6 +
+    2' (Lambda0 = -2): 2 -, 4 -, 6 -
+    3 (Lambda0 = 2): 1 -, 3' +, 4' +, 5 +
+    3' (Lambda0 = 2): 1 -, 3 -, 4' -, 5 -
+    4 (Lambda0 = -2): 2 -, 2' +, 6 +
+    4' (Lambda0 = 2): 1 -, 3 -, 3' +, 5 -
+    5 (Lambda0 = 2): 1 -, 3 -, 3' +, 4' +
+    6 (Lambda0 = -2): 2 -, 2' +, 4 -
+
+=== C  [P_b] = [S_b] AT t = 1/10000: sides of the in-band obstacles (port of e7-basis)   [3.3 s]
+PASS  C0: exp of the nine log balls succeeded
+  string 1: band |Im l - pi k0| <= 0.2069;  in-band obstacles: 4, to the right of the start: 0;  {3, 0} left of the start; {3', 0} left of the start; {4', 0} left of the start; {5, 0} left of the start
+  string 2: band |Im l - pi k0| <= 0.03161;  in-band obstacles: 3, to the right of the start: 0;  {2', 1} left of the start; {4, 0} left of the start; {6, 1} left of the start
+  string 2': band |Im l - pi k0| <= 0.008139;  in-band obstacles: 2, to the right of the start: 2;  {4, 0} right: P_b -1, S_b -1, predicted -1; {6, 1} right: P_b -1, S_b -1, predicted -1
+  string 3: band |Im l - pi k0| <= 0.007989;  in-band obstacles: 3, to the right of the start: 0;  {3', 0} left of the start; {4', 0} left of the start; {5, 0} left of the start
+  string 3': band |Im l - pi k0| <= 0.007541;  in-band obstacles: 2, to the right of the start: 1;  {4', 0} left of the start; {5, 0} right: P_b -1, S_b -1, predicted -1
+  string 4: band |Im l - pi k0| <= 0.0004768;  in-band obstacles: 0, to the right of the start: 0
+  string 4': band |Im l - pi k0| <= 0.004927;  in-band obstacles: 1, to the right of the start: 1;  {5, 0} right: P_b -1, S_b -1, predicted -1
+  string 5: band |Im l - pi k0| <= 0.003262;  in-band obstacles: 0, to the right of the start: 0
+  string 6: band |Im l - pi k0| <= 0.004155;  in-band obstacles: 1, to the right of the start: 1;  {4, 0} right: P_b -1, S_b -1, predicted -1
+PASS  C1: for every string Re w > 0 (w = (-1)^k0 u_b); the start A = l_b + 2 pi i nStart of S_b is the start Log w + i pi k0 of P_b (|Im A - pi k0| <= band < pi/2); the lifts outside nStart +- 3 stay out of the band (2 pi |n| - max|Im l_c| - pi k0 > band)
+PASS  C2: every obstacle in the band (lifts nStart +- 3) is an obstacle of b's own cluster at the height index k0 (sigma_c + 2 n = k0), with |u_c| vs |u_b| decided
+PASS  C3: for every label, every in-band obstacle to the right of the start lies strictly on the same side of P_b and of S_b (certified): [P_b] = [S_b] at t = 1/10000
+PASS  C4: NEW: every such certified side equals the sign predicted from the exact slopes, sign Im((s_c - s_b)/Lambda0)
+PASS  C5: the check is not vacuous: some labels have in-band obstacles to the right of their start  [labels with in-band obstacles to the right: {2', 3', 4', 6};  counts {0, 0, 2, 0, 1, 0, 1, 0, 1}]
+
+=== K  CONTROLS (each must be detected by its targeted condition)   [3.5 s]
+PASS  CONTROL detected: the sides of P_b flipped: a P_b / S_b mismatch is found
+PASS  CONTROL detected: the far end placed past an in-band obstacle below the string (twice its abscissa) and one height index lower: a P_b / S_b mismatch is found (string 2', obstacle {4, 0})
+PASS  CONTROL detected: nStart + 1 on one string: its start is no longer the start of P_b (|Im A - pi k0| > band): the string is refused (string 2')
+PASS  CONTROL detected: one predicted sign negated: the comparison with the exact prediction finds the mismatch (string 2', obstacle {4, 0})
+
+=== SUMMARY   [3.8 s]
+  checks: 37 passed (pinned expectation 37), 0 failed;  controls: 7 of 7 detected (pinned expectation 7);  kernel messages printed: 0;  run time 3.8000000000000003 s
+  wrote <scratch>/scratchpad/o2/dev/work/route2e8/o2/s214/data/e8-s214.m (sha256 57323659a9ea70554697e6701e4b3dcce640bd105f9339ec5fc443a99bf7662d): verdict ALL CHECKS PASSED, script sha256 cae67b311f48dd36de0da4fc7b23229c3cdf7daddcb5e7e1b179248b85b837c8
+  removed this run's provisional failure record <scratch>/scratchpad/o2/dev/work/route2e8/o2/s214/data/e8-s214.FAILED.m
+ALL CHECKS PASSED

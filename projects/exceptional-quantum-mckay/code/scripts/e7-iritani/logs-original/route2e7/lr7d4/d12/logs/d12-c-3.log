@@ -1,0 +1,36 @@
+[tc-launch] running d12-c.wls with args {} under a hard limit of 540 s
+d12-c.wls   Wed 7 Oct 2026 17:08:40   folder <scratch>\scratchpad\e7lr4\d12\
+  input <scratch>\scratchpad\e7lr4\d12\data\d12-a.m  sha256 8cdbd12a4eb484b36b63dabb43b7d4effb8f023a31db60cc0e12e5460ae078d3
+  input <scratch>\scratchpad\e7lr4\d12\logs\d12-a-5.log  sha256 b4918afe577773e46f51d5e3f2a3027e454b236082c635dc89da123b86b0b000
+  input <scratch>\scratchpad\e7lr4\d12\logs\d12-b-1-n4.log  sha256 12d79fa3113c4cd39a6b4641ed77f36c26306a543e0254824a2eb3cf07a65c62
+  input G:/My Drive/Projects/TypeECRC/work/route2e7/lr7/p3/e7-JZ-leading.m  sha256 8d0a40f957a2c24fd851a4c3bb048716f50e559ef2c983672c48f85d3de9133a
+
+=== C1  the final logs   [2.4 s]
+PASS  logs/d12-a-5.log: ALL CHECKS PASSED, 0 failed, no FAIL line
+PASS  logs/d12-b-1-n4.log: ALL CHECKS PASSED, 0 failed, no FAIL line
+PASS  CONTROL detected: the development log logs/d12-a-1.log (one failed check) is not accepted
+  d12-a: {{69, 0, 19, 19}};  d12-b: {{27, 0, 5, 5}}
+PASS  the counts of d12-a's final log agree with those stored in data/d12-a.m
+
+=== C2  the leading terms against lr7/p3   [2.5 s]
+PASS  leadingTermsPath of data/d12-a.m equals leadingTermPath of e7-JZ-leading.m in all 8 columns (exact)
+PASS  CONTROL detected: the columns E2&E1 and E4&E5 exchanged: the comparison fails
+
+=== C3  read back: R M = A^{-1}_pred, det R   [2.5 s]
+PASS  det R = 16 q^22
+PASS  R(q) M(h) - A^{-1}_pred(h) = 0 in all 64 entries (as read back from data/d12-a.m)
+PASS  CONTROL detected: M with its first two rows exchanged: R M != A^{-1}_pred
+
+=== C4  numerical sanity (not a proof): finiteness at two points of Omega   [2.5 s]
+PASS  h = -1/50 - I: M(h), A^{-1}_pred(h) and the leading terms at t = 10 are finite complex numbers
+  h = -1/50 - I:  max |M_bc| = 5.56767222444714929574874044943896`5.*^13,  max |R M - A^{-1}_pred| = 0``5.344407454807922
+PASS  h = -3/10 + I/5: M(h), A^{-1}_pred(h) and the leading terms at t = 10 are finite complex numbers
+  h = -3/10 + I/5:  max |M_bc| = 1.`5.,  max |R M - A^{-1}_pred| = 0``30.493031854679035
+
+=== write data/d12.m   [2.6 s]
+  written <scratch>\scratchpad\e7lr4\d12\data\d12.m  sha256 cbfc89bc73a55060bdacdb70486ca9b4075e47207a532704109ddd17a2266cb8
+PASS  data/d12.m reads back as an Association with the statements, R, M, A^{-1}_pred and the column data
+
+=== SUMMARY   [2.6 s]
+  checks: 12 passed, 0 failed;  controls: 3 of 3 detected   [2.6 s]
+ALL CHECKS PASSED

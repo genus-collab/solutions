@@ -1,0 +1,54 @@
+[tc-launch] running curve-pts.wls with args {} under a hard limit of 540 s
+curve-pts.wls   Sun 18 Oct 2026 18:05:22   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+
+=== S0  inputs   [0.9 s]
+PASS  sha256 of P/scripts/data/e8/e8-group-data.m = 4a106673... (bound)
+PASS  sha256 of P/scripts/data/e8/curveE8-op.m = e2a7413d... (bound)
+PASS  sha256 of P/scripts/data/e8/e8-prep.m = 9cad2e38... (bound)
+PASS  sha256 of P/DictFileRed.bin = 4e2fc11c... (bound)
+PASS  sha256 of P/SolFileE8Red.bin = 37757139... (bound)
+PASS  CONTROL detected: the hash check separates files: curveE8-op.m does not match the binding of e8-group-data.m
+  jet-lib.wl <scratch>/scratchpad/lr8m6/m6-jet/jet-lib.wl  sha256 2914da118eafa53a8073767a7e8905ee7108b68d5247ebdb56f4671f0a3314ea
+  data/upts.m <scratch>/scratchpad/lr8m6/m6-jet/data/upts.m  sha256 8a5a05281b88aab172395de7487d34944abf54b650f127cd2408974b37400a65
+PASS  data/upts.m is a DONE file of record
+
+=== S1  the dictionary; the exact pass at u(xi)   [21. s]
+  dictionary read in place: 949468 rows, max exponent 29, packed: True   [7. s]
+PASS  the dictionary at u(xi) = cfpt reproduces curveE8-op.m EXACTLY (ten coefficient lists of length 241, Lambda-convention A_e = (-1)^e Pe)
+PASS  CONTROL detected: the exact pass at the wrong integer point (u_1 = 2 instead of 1) does not reproduce curveE8-op.m
+  read 7. s, exact pass 0.8 s
+
+=== S2  the numerical passes at u(X(tau1)), u(X(tau2)) (fixed point 10^-180, exact integer dot products)   [29.7 s]
+  point 1: <|basePrecision -> 210.2129589383407, secMonomials -> 9.4, secDots -> 37.300000000000004, secTotal -> 50.1|>   error bound 2.0942467859299342*^-159
+  point 2: <|basePrecision -> 208.64519561990642, secMonomials -> 9.5, secDots -> 38.300000000000004, secTotal -> 51.300000000000004|>   error bound 2.0942467941962333*^-159
+PASS  point 1: the ten lists are palindromic within the error bound
+PASS  point 1: A_9 is the constant of eq:E8A9 (Lambda-convention) within the error bound
+PASS  point 1: A_0 is monic of degree 240 with constant term 1 within the error bound
+PASS  point 1: the error bound of the coefficients is below 1e-120
+PASS  point 2: the ten lists are palindromic within the error bound
+PASS  point 2: A_9 is the constant of eq:E8A9 (Lambda-convention) within the error bound
+PASS  point 2: A_0 is monic of degree 240 with constant term 1 within the error bound
+PASS  point 2: the error bound of the coefficients is below 1e-120
+
+=== S3  H-C3 at the numerical points: A_0(mu) = prod over the 240 roots   [131.6 s]
+  |A_0(mu)/prod - 1| at mu = 2, 3/5 + i/3, -7/4 + i: point 1 {4.874524137341610533819574554537`3.*^-182, 1.7608589322185705533799307374198`3.*^-181, 9.3288521396316556624656987945042`3.*^-181};  point 2 {6.185959758959191262855005989313`3.*^-182, 5.6863481482593698804730906141746`3.*^-181, 5.6383968984106898227158879056407`3.*^-181}
+PASS  H-C3 at both numerical points to 1e-120 relative at three values of mu
+PASS  CONTROL detected: A_0 at point 2 against the root product at point 1 differs by more than 1e-15 (6.4111678462725389058703665966`3.*^-10)
+
+=== S4  against Part B's Taylor data to third order (P/scripts/data/e8/e8-prep.m)   [131.7 s]
+  coefficient arrays of the Taylor data: 7 + 28 + 84   [0.30000000000000004 s]
+PASS  the Taylor assembly at du = 0 is the curve at y0 (exact)
+  point 1: delta_K = max |P - P_K| for K = 0..3: {0.0060025044037857718`3., 2.068722055632638905165551339`3.*^-11, 3.875510979776894326`3.*^-20, 7.88540426646326579631913724877`3.*^-29}
+  point 2: delta_K = max |P - P_K| for K = 0..3: {0.0662796186551749938`3., 2.3839788980062200317407048992`3.*^-9, 5.065675177522617732684`3.*^-17, 9.0354869941067`3.*^-25}
+PASS  point 1: delta_3 < 1e-3 delta_2 < 1e-6 delta_1 (the dictionary agrees with e8-prep.m through order 3)
+PASS  point 1: delta_3 > 1e6 x the error bound (the fourth-order part of the curve, absent from e8-prep.m, is resolved)
+PASS  point 2: delta_3 < 1e-3 delta_2 < 1e-6 delta_1 (the dictionary agrees with e8-prep.m through order 3)
+PASS  point 2: delta_3 > 1e6 x the error bound (the fourth-order part of the curve, absent from e8-prep.m, is resolved)
+PASS  CONTROL detected: with the Lambda-shift of the wrong sign the third-order comparison fails: delta_3 > 1e2 x the correct delta_3 (0.0102599860706566852`3.)
+
+=== S5  output   [134.1 s]
+  written <scratch>/scratchpad/lr8m6/m6-jet/data/curve-pts.m  sha256 4c5ebbfd34825e2d348f907670423ab675426e9b920643cb3a91aec2527e94a6
+
+=== SUMMARY   [135.2 s]
+  checks: 25 PASS lines (21 checks + 4 detected controls), 0 failed;  controls 4 of 4;  run time 135.20000000000002 s;  peak memory 2666 MB
+ALL CHECKS PASSED

@@ -1,0 +1,635 @@
+[tc-launch] running b2-geom.wls with args {} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8/b2/scripts/b2-geom.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8/b2/scripts/b2-geom.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8-b2-geom
+b2-geom.wls  Wed 21 Oct 2026 13:58:31  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+
+=== G0  inputs and corner data   [1.7 s]
+PASS  G0a DEF e8-defdata.m has sha256 cf25a987... (the pinned file of the certified run)
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8//a1/e8-corners.m
+PASS  G0b A1 e8-corners.m has sha256 05571af1...
+PASS  G0c tracker order {1, 2, 2', 3, 3', 4, 4', 5, 6} in DEF = A1's trackerOrder; nine strings with jo = 1..9 and their labels
+  j=1 label 1  C+     C level 199 phase/pi -113/12 log lambda*_can 2*Log[1 + r] N 0
+  j=2 label 2  p7     A4 level 210 phase/pi -119/12 log lambda*_can -Log[3125/256] N 8
+  j=3 label 2' p1     A2 level 204 phase/pi -191/20 log lambda*_can -Log[27/4] N 7
+  j=4 label 3  E6&E7  A3 level 206 phase/pi -587/60 log lambda*_can I*Pi - Log[256/27] N 7
+  j=5 label 3' p8     A1 level 202 phase/pi -142/15 log lambda*_can I*Pi - Log[4] N 7
+  j=6 label 4  E5&E6  A2 level 203 phase/pi -289/30 log lambda*_can -Log[27/4] N 8
+  j=7 label 4' E2&E1  A1 level 200 phase/pi -569/60 log lambda*_can I*Pi - Log[4] N 7
+  j=8 label 5  E4&E5  A1 level 201 phase/pi -19/2 log lambda*_can I*Pi - Log[4] N 7
+  j=9 label 6  C-     C level 199 phase/pi -113/12 log lambda*_can 2*Log[1 - r] N 7
+PASS  G0d corners in tracker order (C+, p7, p1, E6&E7, p8, E5&E6, E2&E1, E4&E5, C-), types (C, A4, A2, A3, A1, A2, A1, A1, C), levels (199, 210, 204, 206, 202, 203, 200, 201, 199)
+  max |N_j(t) - N_j| at t = 10, 15, 20: {3.4e-4, 2.8e-5, 2.3e-6}
+PASS  G0e the lift offsets (Im ell_j - pi phase_j - Im log lambda*_can)/(2 pi) of the ref table round to A1's N = (0,8,7,7,7,8,7,7,7) at t = 10, 15, 20 (deviation < 1e-2)
+PASS  CONTROL detected: a wrong offset (N of p7 = 7) is rejected by the same test
+
+=== G1  all ref samples in [6, 20]: tautness, far-end label, no side changes, constant fingerprint, clearance   [4.7 s]
+  281 samples, t from 6. to 20.
+PASS  G1o there are 281 samples in [6, 20]
+  string 1  : min turn x side 0.0197; min clearance 9.8e-1 at {6., {3, {2, -6}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 2  : min turn x side 0.0054; min clearance 3.5e-1 at {20., {3, {6, -1}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 2' : min turn x side 0.0054; min clearance 3.5e-1 at {20., {4, {6, -1}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 3  : min turn x side 0.0054; min clearance 3.5e-1 at {20., {2, {6, -1}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 3' : min turn x side 0.0054; min clearance 3.5e-1 at {20., {3, {6, -1}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 4  : min turn x side 0.0054; min clearance 3.5e-1 at {20., {4, {6, -1}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 4' : min turn x side 0.0054; min clearance 2.8e-1 at {20., {2, {5, 0}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 5  : min turn x side 0.0054; min clearance 2.8e-1 at {20., {1, {5, 0}}}; min partner distance inside an edge n/a; fingerprints 1
+  string 6  : min turn x side 0.0054; min clearance 1.2e-1 at {20., {1, {6, 0}}}; min partner distance inside an edge 3.0e-5; fingerprints 1
+  far-end margin min over samples (Re ell_p7 - max of the others): 23.7494
+PASS  G1a every canonical bend list is taut (turn x side > 0; a hairpin counts pi) at all 281 samples
+PASS  G1b the far-end label is p7 (j = 2, level 210) at every sample, ahead of the next by more than 1 in Re ell
+PASS  G1c no obstacle changes side relative to an edge between consecutive samples (projection strictly inside the edge)
+PASS  G1d the fingerprint (bends, sides, crossings j:nBelow per edge, C-level crossings, vertex types and lifts, start direction) is the same at all samples
+PASS  G1e the non-partner clearance stays above 1e-3 at all samples
+PASS  CONTROL detected: the string with the FIRST BEND's side flipped is not taut at t = 6, 10, 20 (all nine labels)
+PASS  CONTROL detected: the flip detector reports flips and the fingerprint changes when the obstacles of p1 jump by one lift at t = 13 (string 3)
+PASS  CONTROL detected: a mislabelled lift (ell of p8, label 3', shifted by 2 pi i) changes the fingerprint of some string at t = 20
+
+=== G2  the event skeleton at t = 10, 15, 20   [418.1 s]
+
+  --- string 1 (t = 20): start {1, 0} C+ k = 0 out theta 0.0144 (counterclockwise)
+     edge 1 up: E2&E1:0 (7:-8, mrg 2.6633) E4&E5:0 (8:-8, mrg 2.3220) p8:0 (5:-8, mrg 2.1379) E5&E6:0 (6:-8, mrg 1.8086) p1:0 (3:-7, mrg 1.8357)
+     vertex {4, -7}+ E6&E7 k=0 pass  turn x side 0.0197
+     edge 2 up: 
+     vertex {2, -7}+ p7 k=1 pass  turn x side 1.3807
+     edge 3 up: 
+
+  --- string 2 (t = 20): start {2, 0} p7 k = 8 in theta -3.1075 (clockwise)
+     edge 1 dn: 
+     vertex {4, 0}- E6&E7 k=7 pass  turn x side 0.0197
+     edge 2 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 3 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 4 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 5 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 6 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 7 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 8 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 9 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 10 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 11 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 12 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 13 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 14 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 15 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 16 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 17 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 18 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 19 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 20 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 21 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 22 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 23 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 24 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 25 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 26 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 27 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 28 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3585
+     edge 29 up: 
+
+  --- string 2' (t = 20): start {3, 1} p1 k = 8 out theta -0.0096 (clockwise)
+     edge 1 up: E6&E7:8 (4:0, mrg 2.7912)
+     vertex {2, 0}- p7 k=8 Uturn  turn x side 3.0978
+     edge 2 dn: 
+     vertex {4, 0}- E6&E7 k=7 pass  turn x side 0.0197
+     edge 3 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 4 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 5 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 6 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 7 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 8 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 9 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 10 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 11 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 12 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 13 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 14 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 15 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 16 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 17 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 18 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 19 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 20 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 21 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 22 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 23 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 24 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 25 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 26 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 27 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 28 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 29 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3585
+     edge 30 up: 
+
+  --- string 3 (t = 20): start {4, 0} E6&E7 k = 7 in theta -3.1271 (clockwise)
+     edge 1 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 2 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 3 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 4 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 5 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 6 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 7 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 8 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 9 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 10 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 11 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 12 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 13 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 14 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 15 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 16 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 17 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 18 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 19 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 20 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 21 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 22 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 23 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 24 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 25 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 26 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 27 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3292
+     edge 28 up: 
+
+  --- string 3' (t = 20): start {5, 0} p8 k = 7 out theta -0.0126 (clockwise)
+     edge 1 up: E5&E6:7 (6:-1, mrg 2.8628) p1:7 (3:0, mrg 2.9071)
+     vertex {4, 0}- E6&E7 k=7 Uturn  turn x side 3.1146
+     edge 2 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 3 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 4 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 5 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 6 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 7 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 8 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 9 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 10 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 11 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 12 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 13 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 14 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 15 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 16 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 17 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 18 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 19 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 20 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 21 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 22 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 23 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 24 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 25 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 26 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 27 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 28 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3292
+     edge 29 up: 
+
+  --- string 4 (t = 20): start {6, 0} E5&E6 k = 8 out theta -0.0064 (clockwise)
+     edge 1 up: p1:7 (3:0, mrg 0.3895) E6&E7:8 (4:0, mrg 3.0513)
+     vertex {2, 0}- p7 k=8 Uturn  turn x side 3.1011
+     edge 2 dn: 
+     vertex {4, 0}- E6&E7 k=7 pass  turn x side 0.0197
+     edge 3 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 4 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 5 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 6 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 7 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 8 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 9 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 10 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 11 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 12 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 13 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 14 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 15 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 16 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 17 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 18 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 19 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 20 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 21 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 22 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 23 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 24 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 25 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 26 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 27 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 28 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 29 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3585
+     edge 30 up: 
+
+  --- string 4' (t = 20): start {7, 0} E2&E1 k = 7 out theta -0.0026 (clockwise)
+     edge 1 up: 
+     vertex {8, 0}- E4&E5 k=7 pass  turn x side 0.0064
+     edge 2 up: p8:7 (5:-1, mrg 0.2843) E5&E6:7 (6:-1, mrg 3.0772) p1:7 (3:0, mrg 2.7647)
+     vertex {4, 0}- E6&E7 k=7 Uturn  turn x side 3.1182
+     edge 3 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 4 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 5 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 6 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 7 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 8 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 9 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 10 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 11 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 12 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 13 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 14 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 15 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 16 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 17 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 18 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 19 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 20 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 21 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 22 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 23 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 24 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 25 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 26 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 27 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 28 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 29 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3292
+     edge 30 up: 
+
+  --- string 5 (t = 20): start {8, 0} E4&E5 k = 7 out theta -0.0090 (clockwise)
+     edge 1 up: p8:7 (5:-1, mrg 0.2843) E5&E6:7 (6:-1, mrg 3.0772) p1:7 (3:0, mrg 2.7647)
+     vertex {4, 0}- E6&E7 k=7 Uturn  turn x side 3.1182
+     edge 2 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 3 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 4 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 5 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 6 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 7 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 8 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 9 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 10 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 11 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 12 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 13 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 14 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 15 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 16 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 17 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 18 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 19 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 20 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 21 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 22 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 23 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 24 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 25 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 26 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 27 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 28 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3292
+     edge 29 up: 
+
+  --- string 6 (t = 20): start {9, 1} C- k = 8 out theta -0.0072 (clockwise)
+     edge 1 up: E2&E1:8 (7:0, mrg 3.0666) E4&E5:8 (8:0, mrg 3.1245) p8:8 (5:0, mrg 2.8753) E5&E6:8 (6:0, mrg 0.1167) p1:7 (3:0, mrg 0.2896) E6&E7:8 (4:0, mrg 2.9845)  [C level: {{1, 7}}]
+     vertex {2, 0}- p7 k=8 Uturn  turn x side 3.1002
+     edge 2 dn: 
+     vertex {4, 0}- E6&E7 k=7 pass  turn x side 0.0197
+     edge 3 dn: p1:7 (3:0, mrg 1.8357) E5&E6:7 (6:-1, mrg 1.8086) p8:7 (5:-1, mrg 2.1379) E4&E5:7 (8:-1, mrg 2.3220) E2&E1:7 (7:-1, mrg 2.6633)
+     vertex {1, 7}+ C+ k=7 Cturn  turn x side 3.1229
+     edge 4 up: E2&E1:7 (7:-1, mrg 3.0116) E4&E5:7 (8:-1, mrg 3.0447) p8:7 (5:-1, mrg 3.0484) E5&E6:7 (6:-1, mrg 0.3472)
+     vertex {3, 0}- p1 k=7 pass  turn x side 0.0054
+     edge 5 up: E6&E7:7 (4:-1, mrg 2.7912)
+     vertex {2, -1}- p7 k=7 Uturn  turn x side 3.0978
+     edge 6 dn: 
+     vertex {4, -1}- E6&E7 k=6 pass  turn x side 0.0197
+     edge 7 dn: p1:6 (3:-1, mrg 1.8357) E5&E6:6 (6:-2, mrg 1.8086) p8:6 (5:-2, mrg 2.1379) E4&E5:6 (8:-2, mrg 2.3220) E2&E1:6 (7:-2, mrg 2.6633)
+     vertex {1, 6}+ C+ k=6 Cturn  turn x side 3.1229
+     edge 8 up: E2&E1:6 (7:-2, mrg 3.0116) E4&E5:6 (8:-2, mrg 3.0447) p8:6 (5:-2, mrg 3.0484) E5&E6:6 (6:-2, mrg 0.3472)
+     vertex {3, -1}- p1 k=6 pass  turn x side 0.0054
+     edge 9 up: E6&E7:6 (4:-2, mrg 2.7912)
+     vertex {2, -2}- p7 k=6 Uturn  turn x side 3.0978
+     edge 10 dn: 
+     vertex {4, -2}- E6&E7 k=5 pass  turn x side 0.0197
+     edge 11 dn: p1:5 (3:-2, mrg 1.8357) E5&E6:5 (6:-3, mrg 1.8086) p8:5 (5:-3, mrg 2.1379) E4&E5:5 (8:-3, mrg 2.3220) E2&E1:5 (7:-3, mrg 2.6633)
+     vertex {1, 5}+ C+ k=5 Cturn  turn x side 3.1229
+     edge 12 up: E2&E1:5 (7:-3, mrg 3.0116) E4&E5:5 (8:-3, mrg 3.0447) p8:5 (5:-3, mrg 3.0484) E5&E6:5 (6:-3, mrg 0.3472)
+     vertex {3, -2}- p1 k=5 pass  turn x side 0.0054
+     edge 13 up: E6&E7:5 (4:-3, mrg 2.7912)
+     vertex {2, -3}- p7 k=5 Uturn  turn x side 3.0978
+     edge 14 dn: 
+     vertex {4, -3}- E6&E7 k=4 pass  turn x side 0.0197
+     edge 15 dn: p1:4 (3:-3, mrg 1.8357) E5&E6:4 (6:-4, mrg 1.8086) p8:4 (5:-4, mrg 2.1379) E4&E5:4 (8:-4, mrg 2.3220) E2&E1:4 (7:-4, mrg 2.6633)
+     vertex {1, 4}+ C+ k=4 Cturn  turn x side 3.1229
+     edge 16 up: E2&E1:4 (7:-4, mrg 3.0116) E4&E5:4 (8:-4, mrg 3.0447) p8:4 (5:-4, mrg 3.0484) E5&E6:4 (6:-4, mrg 0.3472)
+     vertex {3, -3}- p1 k=4 pass  turn x side 0.0054
+     edge 17 up: E6&E7:4 (4:-4, mrg 2.7912)
+     vertex {2, -4}- p7 k=4 Uturn  turn x side 3.0978
+     edge 18 dn: 
+     vertex {4, -4}- E6&E7 k=3 pass  turn x side 0.0197
+     edge 19 dn: p1:3 (3:-4, mrg 1.8357) E5&E6:3 (6:-5, mrg 1.8086) p8:3 (5:-5, mrg 2.1379) E4&E5:3 (8:-5, mrg 2.3220) E2&E1:3 (7:-5, mrg 2.6633)
+     vertex {1, 3}+ C+ k=3 Cturn  turn x side 3.1229
+     edge 20 up: E2&E1:3 (7:-5, mrg 3.0116) E4&E5:3 (8:-5, mrg 3.0447) p8:3 (5:-5, mrg 3.0484) E5&E6:3 (6:-5, mrg 0.3472)
+     vertex {3, -4}- p1 k=3 pass  turn x side 0.0054
+     edge 21 up: E6&E7:3 (4:-5, mrg 2.7912)
+     vertex {2, -5}- p7 k=3 Uturn  turn x side 3.0978
+     edge 22 dn: 
+     vertex {4, -5}- E6&E7 k=2 pass  turn x side 0.0197
+     edge 23 dn: p1:2 (3:-5, mrg 1.8357) E5&E6:2 (6:-6, mrg 1.8086) p8:2 (5:-6, mrg 2.1379) E4&E5:2 (8:-6, mrg 2.3220) E2&E1:2 (7:-6, mrg 2.6633)
+     vertex {1, 2}+ C+ k=2 Cturn  turn x side 3.1229
+     edge 24 up: E2&E1:2 (7:-6, mrg 3.0116) E4&E5:2 (8:-6, mrg 3.0447) p8:2 (5:-6, mrg 3.0484) E5&E6:2 (6:-6, mrg 0.3472)
+     vertex {3, -5}- p1 k=2 pass  turn x side 0.0054
+     edge 25 up: E6&E7:2 (4:-6, mrg 2.7912)
+     vertex {2, -6}- p7 k=2 Uturn  turn x side 3.0978
+     edge 26 dn: 
+     vertex {4, -6}- E6&E7 k=1 pass  turn x side 0.0197
+     edge 27 dn: p1:1 (3:-6, mrg 1.8357) E5&E6:1 (6:-7, mrg 1.8086) p8:1 (5:-7, mrg 2.1379) E4&E5:1 (8:-7, mrg 2.3220) E2&E1:1 (7:-7, mrg 2.6633)
+     vertex {1, 1}+ C+ k=1 Cturn (hairpin)  turn x side 3.1416
+     edge 28 up: E2&E1:1 (7:-7, mrg 2.6633) E4&E5:1 (8:-7, mrg 2.3220) p8:1 (5:-7, mrg 2.1379) E5&E6:1 (6:-7, mrg 1.8086) p1:1 (3:-6, mrg 1.8357)
+     vertex {4, -6}+ E6&E7 k=1 pass  turn x side 0.0197
+     edge 29 up: 
+     vertex {2, -6}+ p7 k=2 pass  turn x side 1.3585
+     edge 30 up: 
+PASS  G2a the skeleton is identical at t = 10, 15, 20 (all nine strings)
+  crossings: 582; smallest crossing margins at t = 10, 15, 20: {0.1226, 0.1190, 0.1167}
+  edges crossing the C level (label, edge, {j, nBelow}): {{6, 1, {{1, 7}}}}
+PASS  G2b no edge crosses the C level except the first edge of string 6 (start at C-), which passes the level of C+ (inside the start)
+PASS  G2c every vertex on the C level is a lift (1, n) of u_1 (label 1, C+), with both legs to the right (dIn = -1, dOut = +1)
+  C-turns (label: {vertex, side, hairpin}): {1 -> {}, 2 -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}, 2' -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}, 3 -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}, 3' -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}, 4 -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}, 4' -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}, 5 -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}, 6 -> {{{1, 7}, 1, False}, {{1, 6}, 1, False}, {{1, 5}, 1, False}, {{1, 4}, 1, False}, {{1, 3}, 1, False}, {{1, 2}, 1, False}, {{1, 1}, 1, True}}}
+
+=== G2d  the C-pair partners at the C-turns and at the starts at C   [418.3 s]
+  {t, label, vertex, side, partner, distance, arg/pi, u_in, u_out} at t = 20:
+    {20, 2, {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2, {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2, {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2, {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2, {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2, {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 2, {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+    {20, 2', {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2', {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2', {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2', {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2', {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 2', {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 2', {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+    {20, 3, {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3, {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3, {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3, {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3, {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3, {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 3, {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+    {20, 3', {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3', {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3', {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3', {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3', {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 3', {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 3', {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+    {20, 4, {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4, {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4, {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4, {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4, {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4, {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 4, {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+    {20, 4', {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4', {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4', {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4', {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4', {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 4', {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 4', {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+    {20, 5, {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 5, {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 5, {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 5, {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 5, {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 5, {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 5, {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+    {20, 6, {1, 7}, 1, {9, 0}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 6, {1, 6}, 1, {9, -1}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 6, {1, 5}, 1, {9, -2}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 6, {1, 4}, 1, {9, -3}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 6, {1, 3}, 1, {9, -4}, 0.0001815997192327603, -0.9499999998310562, 1.0000013047986493, -1.8272878643408908*^-6}
+    {20, 6, {1, 2}, 1, {9, -5}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.8272878643408133*^-6}
+    {20, 6, {1, 1}, 1, {9, -6}, 0.00018159971923303818, -0.9499999998279809, 1.0000013047986493, -1.304798649518874*^-6}
+PASS  G2d1 at every C-turn the partner (C-, same local lift) lies at the direction -19 pi/20 (+-0.02 pi) behind the vertex on both legs (u_in > 1, u_out < 0)
+  starts at C {t, label, start, partner, distance, arg/pi of partner, arg/pi of first edge, u, side of partner w.r.t. first edge}:
+    {10, 1, {1, 0}, {9, -7}, 0.026952774369633246, -0.9499970091293013, 0.009337264694357222, -0.0003944890034365237, -1}
+    {10, 6, {9, 1}, {1, 8}, 0.026952774369633246, 0.050002990870698684, -0.004644079000130253, 0.0002469854641978647, 1}
+    {15, 1, {1, 0}, {9, -7}, 0.0022123380263261365, -0.9499999798527448, 0.006162547952489228, -0.000021323497898807835, -1}
+    {15, 6, {9, 1}, {1, 8}, 0.0022123380263261365, 0.05000002014725532, -0.0030765056194475434, 0.000013425008781035516, 1}
+    {20, 1, {1, 0}, {9, -7}, 0.00018159971923303818, -0.9499999998279809, 0.004597329618786141, -1.304798649518874*^-6, -1}
+    {20, 6, {9, 1}, {1, 8}, 0.00018159971923303818, 0.05000000017201919, -0.00229881013885621, 8.236827467887388*^-7, 1}
+  starts {label, dir, theta, rotation, k} at t = 10, 15, 20: 
+    {{1, out, 0.029333882168415995, counterclockwise, 0}, {2, in, -3.0731988370405574, clockwise, 8}, {2', out, -0.019387777803618163, clockwise, 8}, {3, in, -3.112258771421377, clockwise, 7}, {3', out, -0.025414315413806895, clockwise, 7}, {4, out, -0.01282361792935792, clockwise, 8}, {4', out, -0.00523448905017624, clockwise, 7}, {5, out, -0.01811325497607802, clockwise, 7}, {6, out, -0.014589804469499834, clockwise, 8}}
+    {{1, out, 0.01936021537493498, counterclockwise, 0}, {2, in, -3.0960536920856905, clockwise, 8}, {2', out, -0.01288318349830436, clockwise, 8}, {3, in, -3.122232438214858, clockwise, 7}, {3', out, -0.01682102100187553, clockwise, 7}, {4, out, -0.00852521136279092, clockwise, 8}, {4', out, -0.003490637862114774, clockwise, 7}, {5, out, -0.012005823915249587, clockwise, 7}, {6, out, -0.009665127452784118, clockwise, 8}}
+    {{1, out, 0.014442936956509304, counterclockwise, 0}, {2, in, -3.107464156669067, clockwise, 8}, {2', out, -0.009646640970370041, clockwise, 8}, {3, in, -3.127149716633284, clockwise, 7}, {3', out, -0.012570426661807783, clockwise, 7}, {4, out, -0.006384919233144249, clockwise, 8}, {4', out, -0.002617987864331093, clockwise, 7}, {5, out, -0.008978427989973826, clockwise, 7}, {6, out, -0.007221925044228402, clockwise, 8}}
+PASS  G2e every first edge makes an angle of more than pi/4 with the vertical (|Re Delta| > |Im Delta| for the first edge Delta) at t = 10, 15, 20
+PASS  G2f outward starts exactly 1, 2', 3', 4, 4', 5, 6; inward starts exactly 2 (p7) and 3 (E6&E7), both turning CLOCKWISE from the outward ray (theta in (-pi, -pi/2))
+PASS  G2g at the start (9,1) of string 6 (C-, k = 8) the partner (1,8) lies at +pi/20 (+-0.02 pi), to the LEFT of the falling first edge (theta in (-pi/2, 0)): not in the sector between the first edge and the outward ray; at the start (1,0) of string 1 (C+) the partner (9,-7) lies at -19 pi/20 behind the start (u < 0) and the first edge rises
+PASS  G2h at every vertex: dIn and dOut are nonzero; the first vertex after an outward start lies on a higher level (first edge up), after an inward start on a lower level
+
+=== G3  the limit t -> oo from the asymptotic positions ell_j ~ L_j t + log|lambda*_j| + i (pi phase_j + Im log lambda*_j + 2 pi N_j)   [418.4 s]
+  limit crossings: 582 (regular 582, degenerate 0)
+  smallest distance of a limiting crossing height from a lift (units of 2 pi): 0.0174
+PASS  G3o the smallest distance of a limiting crossing height from a lift is positive (units of 2 pi; exact)
+PASS  G3a every limiting crossing is REGULAR (the limiting height is not on a lift): no degenerate crossing
+PASS  G3b at t = 10, 15, 20 every crossing has exactly the predicted lift interval (all nine strings)
+  limiting turns {label, bend, side, sign, leading coefficient/pi}: 
+    {{1, {4, -7}, 1, 1, 3.533333333333333}, {1, {2, -7}, 1, 1, 31.666666666666668}, {2, {4, 0}, -1, -1, -3.533333333333333}, {2, {1, 7}, 1, 1, 4.1}, {2, {3, 0}, -1, -1, -1.0333333333333334}, {2, {2, -1}, -1, -1, -6.666666666666667}, {2, {4, -1}, -1, -1, -3.533333333333333}, {2, {1, 6}, 1, 1, 4.1}, {2, {3, -1}, -1, -1, -1.0333333333333334}, {2, {2, -2}, -1, -1, -6.666666666666667}, {2, {4, -2}, -1, -1, -3.533333333333333}, {2, {1, 5}, 1, 1, 4.1}, {2, {3, -2}, -1, -1, -1.0333333333333334}, {2, {2, -3}, -1, -1, -6.666666666666667}, {2, {4, -3}, -1, -1, -3.533333333333333}, {2, {1, 4}, 1, 1, 4.1}, {2, {3, -3}, -1, -1, -1.0333333333333334}, {2, {2, -4}, -1, -1, -6.666666666666667}, {2, {4, -4}, -1, -1, -3.533333333333333}, {2, {1, 3}, 1, 1, 4.1}, {2, {3, -4}, -1, -1, -1.0333333333333334}, {2, {2, -5}, -1, -1, -6.666666666666667}, {2, {4, -5}, -1, -1, -3.533333333333333}, {2, {1, 2}, 1, 1, 4.1}, {2, {3, -5}, -1, -1, -1.0333333333333334}, {2, {2, -6}, -1, -1, -6.666666666666667}, {2, {4, -6}, -1, -1, -3.533333333333333}, {2, {4, -6}, 1, 1, 3.533333333333333}, {2, {2, -6}, 1, 1, 27.666666666666668}, {2', {2, 0}, -1, -1, -6.666666666666667}, {2', {4, 0}, -1, -1, -3.533333333333333}, {2', {1, 7}, 1, 1, 4.1}, {2', {3, 0}, -1, -1, -1.0333333333333334}, {2', {2, -1}, -1, -1, -6.666666666666667}, {2', {4, -1}, -1, -1, -3.533333333333333}, {2', {1, 6}, 1, 1, 4.1}, {2', {3, -1}, -1, -1, -1.0333333333333334}, {2', {2, -2}, -1, -1, -6.666666666666667}, {2', {4, -2}, -1, -1, -3.533333333333333}, {2', {1, 5}, 1, 1, 4.1}, {2', {3, -2}, -1, -1, -1.0333333333333334}, {2', {2, -3}, -1, -1, -6.666666666666667}, {2', {4, -3}, -1, -1, -3.533333333333333}, {2', {1, 4}, 1, 1, 4.1}, {2', {3, -3}, -1, -1, -1.0333333333333334}, {2', {2, -4}, -1, -1, -6.666666666666667}, {2', {4, -4}, -1, -1, -3.533333333333333}, {2', {1, 3}, 1, 1, 4.1}, {2', {3, -4}, -1, -1, -1.0333333333333334}, {2', {2, -5}, -1, -1, -6.666666666666667}, {2', {4, -5}, -1, -1, -3.533333333333333}, {2', {1, 2}, 1, 1, 4.1}, {2', {3, -5}, -1, -1, -1.0333333333333334}, {2', {2, -6}, -1, -1, -6.666666666666667}, {2', {4, -6}, -1, -1, -3.533333333333333}, {2', {4, -6}, 1, 1, 3.533333333333333}, {2', {2, -6}, 1, 1, 27.666666666666668}, {3, {1, 7}, 1, 1, 4.1}, {3, {3, 0}, -1, -1, -1.0333333333333334}, {3, {2, -1}, -1, -1, -6.666666666666667}, {3, {4, -1}, -1, -1, -3.533333333333333}, {3, {1, 6}, 1, 1, 4.1}, {3, {3, -1}, -1, -1, -1.0333333333333334}, {3, {2, -2}, -1, -1, -6.666666666666667}, {3, {4, -2}, -1, -1, -3.533333333333333}, {3, {1, 5}, 1, 1, 4.1}, {3, {3, -2}, -1, -1, -1.0333333333333334}, {3, {2, -3}, -1, -1, -6.666666666666667}, {3, {4, -3}, -1, -1, -3.533333333333333}, {3, {1, 4}, 1, 1, 4.1}, {3, {3, -3}, -1, -1, -1.0333333333333334}, {3, {2, -4}, -1, -1, -6.666666666666667}, {3, {4, -4}, -1, -1, -3.533333333333333}, {3, {1, 3}, 1, 1, 4.1}, {3, {3, -4}, -1, -1, -1.0333333333333334}, {3, {2, -5}, -1, -1, -6.666666666666667}, {3, {4, -5}, -1, -1, -3.533333333333333}, {3, {1, 2}, 1, 1, 4.1}, {3, {3, -5}, -1, -1, -1.0333333333333334}, {3, {2, -6}, -1, -1, -6.666666666666667}, {3, {4, -6}, -1, -1, -3.533333333333333}, {3, {4, -6}, 1, 1, 3.533333333333333}, {3, {2, -6}, 1, 1, 23.666666666666668}, {3', {4, 0}, -1, -1, -4.75}, {3', {1, 7}, 1, 1, 4.1}, {3', {3, 0}, -1, -1, -1.0333333333333334}, {3', {2, -1}, -1, -1, -6.666666666666667}, {3', {4, -1}, -1, -1, -3.533333333333333}, {3', {1, 6}, 1, 1, 4.1}, {3', {3, -1}, -1, -1, -1.0333333333333334}, {3', {2, -2}, -1, -1, -6.666666666666667}, {3', {4, -2}, -1, -1, -3.533333333333333}, {3', {1, 5}, 1, 1, 4.1}, {3', {3, -2}, -1, -1, -1.0333333333333334}, {3', {2, -3}, -1, -1, -6.666666666666667}, {3', {4, -3}, -1, -1, -3.533333333333333}, {3', {1, 4}, 1, 1, 4.1}, {3', {3, -3}, -1, -1, -1.0333333333333334}, {3', {2, -4}, -1, -1, -6.666666666666667}, {3', {4, -4}, -1, -1, -3.533333333333333}, {3', {1, 3}, 1, 1, 4.1}, {3', {3, -4}, -1, -1, -1.0333333333333334}, {3', {2, -5}, -1, -1, -6.666666666666667}, {3', {4, -5}, -1, -1, -3.533333333333333}, {3', {1, 2}, 1, 1, 4.1}, {3', {3, -5}, -1, -1, -1.0333333333333334}, {3', {2, -6}, -1, -1, -6.666666666666667}, {3', {4, -6}, -1, -1, -3.533333333333333}, {3', {4, -6}, 1, 1, 3.533333333333333}, {3', {2, -6}, 1, 1, 23.666666666666668}, {4, {2, 0}, -1, -1, -7.2}, {4, {4, 0}, -1, -1, -3.533333333333333}, {4, {1, 7}, 1, 1, 4.1}, {4, {3, 0}, -1, -1, -1.0333333333333334}, {4, {2, -1}, -1, -1, -6.666666666666667}, {4, {4, -1}, -1, -1, -3.533333333333333}, {4, {1, 6}, 1, 1, 4.1}, {4, {3, -1}, -1, -1, -1.0333333333333334}, {4, {2, -2}, -1, -1, -6.666666666666667}, {4, {4, -2}, -1, -1, -3.533333333333333}, {4, {1, 5}, 1, 1, 4.1}, {4, {3, -2}, -1, -1, -1.0333333333333334}, {4, {2, -3}, -1, -1, -6.666666666666667}, {4, {4, -3}, -1, -1, -3.533333333333333}, {4, {1, 4}, 1, 1, 4.1}, {4, {3, -3}, -1, -1, -1.0333333333333334}, {4, {2, -4}, -1, -1, -6.666666666666667}, {4, {4, -4}, -1, -1, -3.533333333333333}, {4, {1, 3}, 1, 1, 4.1}, {4, {3, -4}, -1, -1, -1.0333333333333334}, {4, {2, -5}, -1, -1, -6.666666666666667}, {4, {4, -5}, -1, -1, -3.533333333333333}, {4, {1, 2}, 1, 1, 4.1}, {4, {3, -5}, -1, -1, -1.0333333333333334}, {4, {2, -6}, -1, -1, -6.666666666666667}, {4, {4, -6}, -1, -1, -3.533333333333333}, {4, {4, -6}, 1, 1, 3.533333333333333}, {4, {2, -6}, 1, 1, 27.666666666666668}, {4', {8, 0}, -1, -1, -0.2}, {4', {4, 0}, -1, -1, -5.15}, {4', {1, 7}, 1, 1, 4.1}, {4', {3, 0}, -1, -1, -1.0333333333333334}, {4', {2, -1}, -1, -1, -6.666666666666667}, {4', {4, -1}, -1, -1, -3.533333333333333}, {4', {1, 6}, 1, 1, 4.1}, {4', {3, -1}, -1, -1, -1.0333333333333334}, {4', {2, -2}, -1, -1, -6.666666666666667}, {4', {4, -2}, -1, -1, -3.533333333333333}, {4', {1, 5}, 1, 1, 4.1}, {4', {3, -2}, -1, -1, -1.0333333333333334}, {4', {2, -3}, -1, -1, -6.666666666666667}, {4', {4, -3}, -1, -1, -3.533333333333333}, {4', {1, 4}, 1, 1, 4.1}, {4', {3, -3}, -1, -1, -1.0333333333333334}, {4', {2, -4}, -1, -1, -6.666666666666667}, {4', {4, -4}, -1, -1, -3.533333333333333}, {4', {1, 3}, 1, 1, 4.1}, {4', {3, -4}, -1, -1, -1.0333333333333334}, {4', {2, -5}, -1, -1, -6.666666666666667}, {4', {4, -5}, -1, -1, -3.533333333333333}, {4', {1, 2}, 1, 1, 4.1}, {4', {3, -5}, -1, -1, -1.0333333333333334}, {4', {2, -6}, -1, -1, -6.666666666666667}, {4', {4, -6}, -1, -1, -3.533333333333333}, {4', {4, -6}, 1, 1, 3.533333333333333}, {4', {2, -6}, 1, 1, 23.666666666666668}, {5, {4, 0}, -1, -1, -5.15}, {5, {1, 7}, 1, 1, 4.1}, {5, {3, 0}, -1, -1, -1.0333333333333334}, {5, {2, -1}, -1, -1, -6.666666666666667}, {5, {4, -1}, -1, -1, -3.533333333333333}, {5, {1, 6}, 1, 1, 4.1}, {5, {3, -1}, -1, -1, -1.0333333333333334}, {5, {2, -2}, -1, -1, -6.666666666666667}, {5, {4, -2}, -1, -1, -3.533333333333333}, {5, {1, 5}, 1, 1, 4.1}, {5, {3, -2}, -1, -1, -1.0333333333333334}, {5, {2, -3}, -1, -1, -6.666666666666667}, {5, {4, -3}, -1, -1, -3.533333333333333}, {5, {1, 4}, 1, 1, 4.1}, {5, {3, -3}, -1, -1, -1.0333333333333334}, {5, {2, -4}, -1, -1, -6.666666666666667}, {5, {4, -4}, -1, -1, -3.533333333333333}, {5, {1, 3}, 1, 1, 4.1}, {5, {3, -4}, -1, -1, -1.0333333333333334}, {5, {2, -5}, -1, -1, -6.666666666666667}, {5, {4, -5}, -1, -1, -3.533333333333333}, {5, {1, 2}, 1, 1, 4.1}, {5, {3, -5}, -1, -1, -1.0333333333333334}, {5, {2, -6}, -1, -1, -6.666666666666667}, {5, {4, -6}, -1, -1, -3.533333333333333}, {5, {4, -6}, 1, 1, 3.533333333333333}, {5, {2, -6}, 1, 1, 23.666666666666668}, {6, {2, 0}, -1, -1, -11.533333333333333}, {6, {4, 0}, -1, -1, -3.533333333333333}, {6, {1, 7}, 1, 1, 4.1}, {6, {3, 0}, -1, -1, -1.0333333333333334}, {6, {2, -1}, -1, -1, -6.666666666666667}, {6, {4, -1}, -1, -1, -3.533333333333333}, {6, {1, 6}, 1, 1, 4.1}, {6, {3, -1}, -1, -1, -1.0333333333333334}, {6, {2, -2}, -1, -1, -6.666666666666667}, {6, {4, -2}, -1, -1, -3.533333333333333}, {6, {1, 5}, 1, 1, 4.1}, {6, {3, -2}, -1, -1, -1.0333333333333334}, {6, {2, -3}, -1, -1, -6.666666666666667}, {6, {4, -3}, -1, -1, -3.533333333333333}, {6, {1, 4}, 1, 1, 4.1}, {6, {3, -3}, -1, -1, -1.0333333333333334}, {6, {2, -4}, -1, -1, -6.666666666666667}, {6, {4, -4}, -1, -1, -3.533333333333333}, {6, {1, 3}, 1, 1, 4.1}, {6, {3, -4}, -1, -1, -1.0333333333333334}, {6, {2, -5}, -1, -1, -6.666666666666667}, {6, {4, -5}, -1, -1, -3.533333333333333}, {6, {1, 2}, 1, 1, 4.1}, {6, {3, -5}, -1, -1, -1.0333333333333334}, {6, {2, -6}, -1, -1, -6.666666666666667}, {6, {4, -6}, -1, -1, -3.533333333333333}, {6, {4, -6}, 1, 1, 3.533333333333333}, {6, {2, -6}, 1, 1, 27.666666666666668}}
+PASS  G3c every non-hairpin bend is taut in the limit (the leading coefficient of the turn has the sign of the side)
+PASS  CONTROL detected: with the limiting height of p1 (label 2') lowered by pi the predicted lift intervals differ from the observed ones for some string
+PASS  CONTROL detected: with the limiting height of E6&E7 (label 3) raised by pi the predicted lift intervals differ for some string
+
+=== OUTPUT   [419.7 s]
+  totals: 9 starts, 582 crossings, 229 vertices <|pass -> 119, Cturn -> 56, Uturn -> 54|>
+[pkg] write -> <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/b2/data/b2-geom.m
+  wrote data/b2-geom.m
+[pkg] write -> <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/b2/data/b2-skeleton.txt
+  wrote data/b2-skeleton.txt
+
+=== SUMMARY   [419.8 s]
+SUMMARY  checks: 29 passed, 0 failed;  controls: 6 of 6 detected   [419.8 s]
+ALL CHECKS PASSED

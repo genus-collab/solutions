@@ -1,0 +1,367 @@
+REPORT b1 -- E8 LARGE RADIUS (STAGE 3), WORKFLOW lr8, STAGE B: THE BOOKKEEPING ALONG THE NINE CANONICAL STRINGS AND THE GO/NO-GO IDENTITY
+                                                                                                            (agent b1, first implementation, 15 Oct 2026)
+=====================================================================================================================================================
+Folder B1 = SP/lr8/b1 (SP = <scratch>/scratchpad).
+Nothing was written under P or <user home>/tc-local; the only project script run is the runner P/work/e6i/run-wl-par.sh (one kernel at a time,
+limits <= 540 s, foreground); no E8 root input was opened.  No plan mode, no Monitor, no SendMessage.  Kinds: HAND, EXACT, BALL (none here), NUM; OPEN.
+Notation as in BRIEF-LR8 and Section 16: nu = 1, h = 2/z, q = e^{i pi h}, Re h < 0; X(t) = xi + t d, d = (2,1,1,2,1,1,1,3), <alpha_j, xi> = -2 pi i marks_j/120;
+Q_k = e^{-<alpha_k, X>}; kappa_p = e^{<varpi_p, X>}; G_m = Gamma(m h) Gamma(-(m+1) h)/Gamma(-h) (m = 1..4); roots in root coordinates (c1..c8) = sum c_k alpha_k,
+<,> the Cartan pairing of P/scripts/data/e8/e8-group-data.m (chain 1-..-7, node 8 on 3; node 3 trivalent).  Labels in R(q)'s column order
+1, 2, 2', 3, 3', 4, 4', 5, 6 = the tracker order j = 1..9; corners (a1, NUM): C+ (1), p7 (2), p1 (2'), E6&E7 (3), p8 (3'), E5&E6 (4), E2&E1 (4'),
+E4&E5 (5), C- (6) at the levels 199, 210, 204, 206, 202, 203, 200, 201, 199; lift offsets N = (0, 8, 7, 7, 7, 8, 7, 7, 7).
+REVISION r2 (fix round of lr8, M1 of LR8/v-book/REPORT.txt:277 ff, 15 Oct 2026; the original is r1/REPORT.txt, the changes are in
+LR8/fix/DIFF-b1-REPORT-r1-r2.txt).  (S4) and the C3 item now state the start wedge with its radius: the wedge is the start's LOCAL region, out to
+the nearest other corner level.  Read out to the first vertex the r1 wording was false for T_6.  Wording only: no script, check or output changed.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+0. VERDICT
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+GO.  The bookkeeping of the nine canonical strings gives the matrix M(h) of section 4 (d) (table C8), and
+
+        R(q) M(h) = A^{-1}_pred(h)        EXACTLY, in all 81 entries, as meromorphic functions of h          (identityEntriesEqual = 81 of 81).
+
+It holds (i) as 81 identities of Laurent polynomials in Z[i][q^+-1] (7 point columns, W and R, for 9 rays), (ii) as 81 identities of meromorphic
+functions of h (q = e^{i pi h}, z = 2/h, Gamma factors G1..G4 and H_{-1-h} included), each simplified to 0 exactly, and (iii) numerically at five complex h
+(40 digits; entrywise relative deviation 0 at working precision), a control of the simplification whose negative control (rows of T_2 and T_2'
+exchanged) is detected at every h.  Equivalently the derived rows equal R(q)^{-1} A^{-1}_pred row by row (81 of 81).
+The sign eps_b = +1 for all nine labels is DERIVED from the tail normalisation (positive tail coefficient dim b/30, lem:E8Inorm): the transported final
+root has alpha_3-coefficient +dim(b) for every label (a non-trivial check of the transport: dim(b) is not an input of the rules); label 6 ends on the
+highest root (2,4,6,5,4,3,2,3).
+Status: the rules, the sign, the sum and the identity are HAND / EXACT.  The ONLY non-exact input is the large-t combinatorial type of the strings
+(section 3: NUM from the defdata ref table, all 281 samples in [6, 20], plus the exact t -> infinity limit), to be certified in C3; with it the labels and
+N_b of a1 (NUM, certified in C2).  The analytic comparison T_b - V_b is stage D.  This is the first of the two planned implementations (plan WF1 phase 2);
+an independent second engine (and V-c) remain for the other agents.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+1. WHAT EXISTED, WHAT IS NEW
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+* E6: sec16-07 (def:E6Ichart, def:E6Ievents, lem:E6Ibook, rmk:E6Ibooknum).  E7: lr7/b (b-geom, b-lib-a, b-book-a, b-book-b, b-chart), lr7/v (v-book.wl, the
+  slot engine), sec17-07.  E8: ABSENT before this agent (e8-lr.txt 3.1: "the large-t SKELETON of the nine strings ... has not been derived for E8").
+* Used: the certified run's defdata (canonical lists, ref table), O2's R, e8lg-k2.m, a1 (corner table, N_b), a2 (Lemma A4, A1-A3 re-verified, plateau),
+  p3 (J^Z leading terms, column order).
+* NEW here: the E8 canonical chart incl. the identification (I4) (E6&E7 top labels = p7 small bottom labels) and the derived p7 charts; the E8 skeleton
+  of the nine strings; the E8 event lists; the A4 rules of the bookkeeping (passage value and transport on the canonical chart, period 20; vertex rule
+  with the A2-type gap convention; inward and outward A4 starts with the lift relabelling); the sign; table C8; M(h); the identity.
+* Ported: E7's b-geom.wls -> b1-geom.wls (nine labels, E8 node angle pi/20, A4 gap convention); E7's v-book.wl slot engine + b-lib-a.wl runner ->
+  b1-lib.wl (generic in the corner model A1..A4, charts derived, not tabulated); E7's b-book-a.wls -> b1-book.wls.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+2. THE CANONICAL CHART (E8 analogue of def:E6Ichart / def:E7Ichart)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Arm variables (a2 2): e1 = w1, e2 = Q1 w2/w1, e3 = Q1 Q2 w3/w2 (e1/e2 = e^{a1}, e2/e3 = e^{a2}); f1 = w7, f2 = Q7 w6/w7, f3 = Q7 Q6 w5/w6, f4 = Q7 Q6 Q5 w4/w5,
+f5 = Q7 Q6 Q5 Q4 w3/w4 (f1/f2 = e^{a7}, f2/f3 = e^{a6}, f3/f4 = e^{a5}, f4/f5 = e^{a4}); g1 = w8, g2 = Q8 w3/w8 (g1/g2 = e^{a8}); node w3.
+DEFINITION.  Let ell be a point of a string off the corner levels.  The canonical chart point X'_can(ell) is the point of the fibre over e^ell with
+  node 3 on the upper root (|w3| > |r|);
+  arm {2,1}:      L < 200: e1 ~ a1, (e2, e3) = (vL, vs) of E2&E1;  200 < L < 204: (e1, e2, e3) = (v1, v2, v3) of p1 (= e1 and (v+, v-) of E2&E1);
+                  L > 204: (e1, e2, e3) = (t2, t0, t1) of p1;
+  arm {4,5,6,7}:  L < 201: f1 ~ b1, f2 ~ Q7 b2/b1, f3 ~ Q7 Q6 b3/b2, (f4, f5) = (vL, vs) of E4&E5;
+                  201 < L < 203: (f3, f4, f5) = (v1, v2, v3) of E5&E6 (= f3 and (v+, v-) of E4&E5);
+                  203 < L < 206: (f2, f3, f4, f5) = (v1, v4, v2, v3) of E6&E7 (= f2 and (t2, t0, t1) of E5&E6);
+                  206 < L < 210: (f1, .., f5) = (v1, v2, v5, v3, v4) of p7 (= f1 and (t0, t3, t1, t2) of E6&E7);
+                  L > 210: (f1, .., f5) = (t4, t0, t3, t1, t2) of p7;
+  arm {8}:        (g1, g2) = (vL, vs) of p8 below 202, (v+, v-) above.
+Labels: A1, A2 of lem:E6Icorner; A3 of E7's Lemma A3.2 (a2 E8 file: bottom v1 = 1 + lambda + .., v_{j+2} = y(mu_j), mu_j = e^{(ell_p + i pi (2j+1))/3}; top
+t_k = 1/4 + nu_k (..), nu_k = e^{(ell_p + 2 pi i k)/4}); A4 of a2's Lemma A4 (bottom v1 = 1 - lambda + .., v_{j+2} = y(mu_j), mu_j = e^{(ell_p + 2 pi i j)/4};
+top t_k = v^(k) = 1/5 + nu_k (..), nu_k = e^{(ell_p + i pi (2k+1))/5}), read on the local chart at ell_p = ell - <varpi_p, X>.  The top charts are CONVENTIONS,
+chosen so that the gap-0 passage is the identity on the canonical labels (T = rho_0(B)); the bottom chart of the next corner is then FORCED by the
+identifications.  The chart is derived mechanically in b1-lib.wl (bkCharts) from: the bottom chart (vL, vs) of the lowest corner of each arm, T = rho_0(B),
+and rule (I) below; the result is checked against the hand derivation above (b1-book B1, EXACT).  The ROOT OF THE STRING at ell is the root gamma with
+<a_b, dX'> = <gamma, dX'_can> (well defined off the walls, constant along pieces that cross no corner level and turn around no obstacle).
+THE IDENTIFICATIONS (statements of fact, not conventions), uniformly: the top label t_k of the A_m corner p is the bottom label v_{k+2} of the next
+corner p' = A_{m+1} of the same arm (A1: v+ -> v2, v- -> v3), whose new slot (the next lower index) carries v1:
+  (I1) 200 < L < 204: v+ (v-) of E2&E1 = v2 (v3) of p1;          varpi_p1 - varpi_E2E1 = 2 alpha1,     e^{ell_p1/2} = Q1 e^{ell_E2E1/2};
+  (I2) 201 < L < 203: v+ (v-) of E4&E5 = v2 (v3) of E5&E6;       varpi_E5E6 - varpi_E4E5 = 2 alpha5,   e^{ell_E5E6/2} = Q5 e^{ell_E4E5/2};
+  (I3) 203 < L < 206: t_k of E5&E6 = v_{k+2} of E6&E7 (k = 0,1,2); varpi_E6E7 - varpi_E5E6 = 3 alpha6,  e^{ell_E6E7/3} = Q6 e^{ell_E5E6/3};
+  (I4) NEW 206 < L < 210: t_k of E6&E7 = v_{k+2} of p7 (k = 0..3); varpi_p7 - varpi_E6E7 = 4 alpha7,    e^{ell_p7/4} = Q7 e^{ell_E6E7/4}.
+(The relations e^{ell_p'/(m+1)} = Q_beta e^{ell_p/(m+1)} hold EXACTLY by ell_p = ell - <varpi_p, X> and <varpi_p, X> = level t + i pi phase (a1): e.g. (I4):
+210 - 206 = 4 and -119/12 - (-587/60) = -2/15 = 4 (-1/30) = 4 Im x7/pi.)
+PROOF of (I4) [HAND, leading order, under a1's H-b (normalised base symbols -> 1) and H-theta (theta = w3/(-lambda_C) -> 1)].  By a2 4.1 the arm quintic
+scaled at E6&E7 is -b1 s^4 (v^4 - v^3 - m lambda + corr.) with f = s v, s = Q7 b2/b1, m = theta b1^3/b2^4, lambda = Lambda/kappa_E6E7, and at p7 it is
+s^5 (v^5 - v^4 + m' lambda' + corr.) with f = b1 v, m' = theta/b1^5, lambda' = Lambda/kappa_p7.  The top label t_k of E6&E7 is f ~ s (m lambda)^{1/4}
+e^{2 pi i k/4} = Q7 b1^{-1/4} theta^{1/4} e^{(ell_E6E7 + 2 pi i k)/4} (principal roots of m, b1, theta near 1); the small bottom label v_{k+2} of p7 is
+f ~ b1 (m' lambda')^{1/4} e^{2 pi i k/4} = b1^{-1/4} theta^{1/4} e^{(ell_p7 + 2 pi i k)/4} = Q7 b1^{-1/4} theta^{1/4} e^{(ell_E6E7 + 2 pi i k)/4}: the same leading
+term.  Both forms hold in the root sense on the whole annulus 206 < L < 210 (p7's small roots: a1 2.2.3, orders min(1 - u/4, 3 - u/2, 6 - 3u/4) > 0, u = 210 - L;
+E6&E7's top roots: the correction (b2/b1^2) Q7 v^5 against v^4 at |v| ~ |lambda|^{1/4} has order delta^{1 - (L-206)/4} > 0 iff L < 210), the four small roots
+are pi/2 apart in argument, and no two arm roots collide strictly between two corner levels (the collisions are the corners themselves: f2 = f3 at
+206, f1 = f2 at 210), so the identification is unambiguous and persists on the annulus.  (I1)-(I3): the same computation with the a2 4.1 data
+(E6/E7's argument): (I3) E5&E6 top f ~ Q7 Q6 b2^{-1/3} theta^{1/3} e^{(ell_E5E6 + i pi(2k+1))/3} = E6&E7 bottom f ~ Q7 b2^{-1/3} theta^{1/3} e^{(ell_E6E7 + i pi(2k+1))/3},
+root sense on 203 < L < 206 (rates (L-203)/3 and 1 - (L-203)/3); (I2) Q7 Q6 Q5 b3^{-1/2} theta^{1/2} e^{ell_E4E5/2} on 201 < L < 203; (I1) on 200 < L < 204.
+Explicit error bounds are stage C/D.  NOTE: these are ROOT identifications; the CHART questions (a1: no overlap 203 -> 206, OPEN 206 -> 210, no p7 chart)
+concern the analytic comparison (D3/D4 bands), not which root carries which label.
+CHECK (b1-chart.wls, NUM; 8 checks, 4/4 controls): on the leading-order arm polynomials with path values Q_k and base values a1, a2, b1..b4, theta = 1 + O(delta)
+(random complex, modulus <= delta), at t = 10 and 15, 3 levels inside each annulus, 12 phases of ell: the root nearest each top-label form of the lower
+corner and the root nearest the identified bottom-label form of the upper corner are the SAME root, each within relative 1/4 of its form, all others beyond
+1/2: (I1) 72 points, worst 2.8e-4; (I2) 72, 1.3e-2; (I3) 72, 1.3e-2; (I4) 72, 6.5e-3 (nearest other root >= 1.4 relative).  Controls: the identification
+shifted by one label is refuted at every point (all four).
+CONSISTENCY (b1-book B5, EXACT): replacing the top chart of any one corner (or all seven at once) by the convention rho_1(B), with the induced bottom chart
+of the next corner, leaves every row unchanged; a uniform cyclic renaming of p7's top labels likewise; denying (I4) (p7 bottom chart v_i <-> f_i) changes 58
+of the 81 entries, denying (I3) (E6&E7 v_i <-> f_{i+1}) 40 (controls, B6).
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+3. THE LARGE-t GEOMETRY OF THE STRINGS (INPUT; NUM; to be certified in C3)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Data: the canonical bend lists of F/work/route2e8/cert8/tracker/data/e8-defdata.m (cf25a987; the certified run's file; O2's replay records canonicalAt6 ->
+True, e8-s215.m) and the stage-1 track's continued logs ell_j(t) in its "ref" table (1049 samples, 281 in [6, 20], step 1/20).  Obstacle j:n =
+ell_j + 2 pi i n, local lift k = n + N_j (N re-derived from the ref table at t = 10, 15, 20: deviation 3.4e-4, 2.8e-5, 2.3e-6, the C labels O(e^{-t/2})).
+Far end F = log 50 + max_j Re ell_j + i pi k0 (the max is p7's at all samples, ahead by >= 23.7).  Script b1-geom.wls, logs/b1-geom.log (26 checks, 6/6 controls).
+THE COMBINATORIAL DATA ASSUMED BY THE BOOKKEEPING (for all t >= t0; t0 a stage-C quantity) -- exactly what C3 must certify:
+ (S1) The vertices and sides of the nine strings are those of the canonical bend lists (no insert, no release for t >= 6), with the local lifts and vertex
+      types of Appendix A (data/b1-skeleton.txt): per string the start, then per edge the corner levels crossed with their gaps, then the vertex ((j, n),
+      side, corner, k, C-turn / U-turn / pass).  Totals: 9 starts, 582 crossings, 229 vertices = 56 C-turns (all at C+, all counterclockwise (side +),
+      8 of them hairpins at (1,1)) + 54 U-turns (51 at p7, 3 at E6&E7) + 119 passes (61 at E6&E7, 48 at p1, 9 at p7, 1 at E4&E5); 874 events =
+      9 + 582 + 2 x 54 + 119 + 56.  Strings 2 .. 6 repeat one pattern per lift k = 7, 6, .., 1: down from p7 through E6&E7 (pass) to C+ (C-turn at 1:k),
+      up through p1 (pass) to p7 (U-turn); string 1 runs straight up from C+ past E6&E7 and p7.
+ (S2) Each edge crosses each corner level strictly between the levels of its endpoints in the gap of Appendix A (the 582 lift intervals); no edge crosses
+      the level of C, except the first edge of T_6 (start at C-), which passes the level of C+ inside the start.
+ (S3) Every vertex on the level of C is a lift (1, k) of u_1 (C+) with both legs to the right (dIn = -1, dOut = +1); the partner lift (9, k - 7) of u_6 (C-,
+      same local lift k) lies at the direction -19 pi/20 + o(1) at distance 4 e^{-t/2}(1 + o(1)) (measured: 1.000 x 4 e^{-t/2}), BEHIND the vertex for both
+      legs (u_in > 1, u_out < 0): outside the turn.  All C-turns are counterclockwise (E7 had one clockwise).
+ (S4) Starts: outward for 1 (C+), 6 (C-), 2' (p1), 3' (p8), 4 (E5&E6), 4' (E2&E1), 5 (E4&E5); inward for 2 (p7) and 3 (E6&E7), both turning CLOCKWISE from
+      the outward ray; every first edge is far from vertical (| |theta| - pi/2 | > 1/2; observed >= 1.5), so the wedge between it and the horizontal ray of
+      the start contains no obstacle IN THE START'S LOCAL REGION, i.e. out to the nearest other corner level (r2, M1: the radius of the wedge is the
+      distance in Re ell from the start's level to the nearest other corner level; there the only obstacles are the other lifts of the start label, on the
+      vertical line through the start, and for a start at C its partner, treated next).  The wedge read out to the FIRST VERTEX is not empty and is not
+      claimed: on T_6 (start (9,1) at C-, first edge to (2,0) at p7) p1's obstacle (3,1), local lift 8, lies in it (exact limiting heights at the p1
+      level: edge 6.356 pi, horizontal ray 6.583 pi, obstacle 6.45 pi; v-book E6); that obstacle lies on a level the first edge crosses, and its passage
+      (gap 7) is a crossing event of that edge, covered by (S2).  At the start of 6 (C-) the partner u_1 lies at +pi/20 above the falling first edge (not
+      in the swept sector); at the start of 1 (C+) the partner u_6 lies behind the start (u < 0).  (The label of check G2e in logs/b1-geom.log, "the
+      wedge between it and the horizontal ray of the start contains no obstacle", is to be read with this radius; the check itself tests the angle
+      condition | |theta| - pi/2 | > 1/2 at t = 10, 15, 20.)
+ (S5) The labels of the corners and the lift offsets N_b are a1's (NUM, certified in C2); the far end is above every obstacle (no obstacle above 210).
+EVIDENCE (NUM):
+ - G1: at ALL 281 samples in [6, 20] every canonical bend list is taut (min turn x side 0.0054, at the passes at p1, ~ c/t; hairpins counted as pi); no
+   obstacle changes side relative to an edge between consecutive samples (flip detector; control: an artificial jump of the level-201 obstacles by one lift
+   is detected); the fingerprint (bends, sides, crossing lift intervals, vertex types, start directions) is the SAME at all 281 samples; the clearance of
+   non-partner obstacles from the edges is >= 0.12 (string 6, at {6, 0}); the C-pair partners stay at distance 4 e^{-t/2} behind the C vertices.
+ - G2: the skeleton at t = 10, 15, 20 is identical; smallest crossing margin 0.12 (in Im ell, out of 2 pi) at all three times.
+ - G3 (exact limit t -> infinity, from ell_j ~ L_j t + log|lambda*_j| + i(pi phase_j + Im log lambda*_j + 2 pi N_j)): all 582 crossings are REGULAR (no
+   degenerate crossing; E6 had 20, E7 none), and they give exactly the observed lift intervals; every non-hairpin bend is taut in the limit (leading
+   coefficient of Im((C - B) conj(B - A)) has the sign of the side); controls: wrong limiting heights (p7 - pi/2, E5&E6 - pi) change the intervals.
+   Smallest LIMITING crossing margin 23/1320 x 2 pi = 0.109 (first edge of T_6 at the level of E5&E6): the tightest crossing for C3 (risk R7; E7's 0.58).
+WHAT IS NOT ESTABLISHED: a certified statement for all t >= t0 (C3) and the link [6, t0] (C2).
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+4. EVENTS AND THE BOOKKEEPING LEMMA (E8 analogues of def:E6Ievents, lem:E6Ibook)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Events (def:E6Ievents verbatim with the E8 corners).  Gap conventions (a2): A1 (E2&E1, E4&E5, p8) and A3 (E6&E7), whose canonical log lambda* carries i pi:
+o_k at Im ell_p = pi(2k+1), gap n between o_{n-1} and o_n (centre 2 pi n); A2 (p1, E5&E6) and A4 (p7), canonical log real: o_k at Im ell_p = 2 pi k, gap n
+between o_n and o_{n+1} (centre pi(2n+1)).  (i) The start at the corner of b, local lift k_st = n_st + N_b, outward/inward; (ii) the crossings of corner
+levels by each edge, as passages in the gap (A1, A3: between the lifts k and k+1 is the gap k+1; A2, A4: the gap k), upward or downward with the edge;
+(iii) at a vertex on an arm level (local lift k; gaps above/below: k+1/k for A1, A3 and k/k-1 for A2, A4): a U-turn = the passage in the gap on the side of
+the incoming edge, then the other adjacent gap in the opposite direction; a pass = the single passage in the gap on the side of the string; (iv) at a
+vertex on the level of C a C-turn around the lift of u_1.  The value of an event is the finite part of kappa_p^h lambda^h times the model one-form of the
+root of the string along the model path; V_b = the sum of the values.
+LEMMA (the bookkeeping for E8).  Assume (S1)-(S5), H-b, H-theta and Re h < 0, h off the poles.  Let b be a label, gamma the root of the string before an
+event; at a corner p with slots s = 1..m+1 (consecutive slots of one arm, simple roots beta_s between them) the model one-form of gamma is sum_s c_s dlog(slot s),
+c_s - c_{s+1} = <gamma, beta_s>, sum c_s = 0 (the W_p-anti-invariant part of <gamma, dX'>; a2 4.2, EXACT for all 120 roots).
+ (a) The rules.  An upward passage in the gap n has the value sum_s c_s P_n[B(s)] (units G_p kappa_p^h) and the root after it is w gamma, w in W_p, with
+     c_{pi_n(s)}(w gamma) = c_s(gamma), pi_n(s) = T^{-1}(rho_n(B(s))) (B, T the canonical bottom/top labels of section 2).  With the model data
+       A1: P_n = q^{2n} (vL: -1, vs: 1) [form dlog v], rho_n: (vL, vs) -> (+, -) for n even, (-, +) for n odd               [lem:E6Icorner];
+       A2: P_n[v1] = -q^{2n}(1 + q^2), P_n[v2], P_n[v3] = q^{2n}(q^2, 1) (n even), q^{2n}(1, q^2) (n odd); rho_n: v1 -> t_{2-n}, (v2, v3) -> (t_{-n}, t_{1-n})
+           (n even), (t_{1-n}, t_{-n}) (n odd)                                                                               [lem:E6Icorner];
+       A3: P_n[v1] = -q^{2n}(q^2 + 1 + q^-2), P_n[v_{j+2}] = q^{2n + 2 - 2 Mod[j+n,3]}; rho_n: v1 -> t_{-n mod 4}, v_{j+2} -> t_{Mod[Mod[j+n,3]+1-n, 4]} [lem:E7IA3];
+       A4: P_n[v1] = -q^{2n}(q^4 + q^2 + 1 + q^-2), P_n[v_{j+2}] = q^{2n + 4 - 2 Mod[j+n,4]}; rho_n: v1 -> t_{Mod[-n-1,5]}, v_{j+2} -> t_{Mod[Mod[j+n,4]-n,5]}
+           [a2 Lemma A4 (b), (c)], (units G1, G2, G3, G4), the rules read on the canonical chart are:
+  (a1) A1 corner p' (E2&E1, E4&E5, p8; beta = alpha2, alpha4, alpha8): value -<gamma, beta> q^{2n} G1 kappa^h; root s_beta gamma if n odd, gamma if n even.
+  (a2) A2 corner (p1 on (e1,e2,e3), (a,b) = (<g,a1>, <g,a2>); E5&E6 on (f3,f4,f5), (a,b) = (<g,a5>, <g,a4>)): value q^{2n}(-(a+b) - a q^2) G2 (n even),
+       q^{2n}(-a - (a+b) q^2) G2 (n odd); transport pi_n (n mod 6): 0 (1,2,3); 1 (3,2,1); 2 (2,3,1); 3 (1,3,2); 4 (3,1,2); 5 (2,1,3)          [E6's (a2), = E7's]
+  (a2') A3 corner E6&E7 on (f2..f5), (a,b,c) = (<g,a6>, <g,a5>, <g,a4>): canonical chart (v1, v4, v2, v3)/(t0, t3, t1, t2), the SAME as E7's p6, hence E7's
+       values -q^{2n}(a q^-2 + (a+b) q^2 + (a+b+c)) G3 (n = 0 mod 3), -q^{2n}(a q^2 + (a+b) + (a+b+c) q^-2) G3 (1 mod 3), -q^{2n}(a + (a+b) q^-2 + (a+b+c) q^2) G3
+       (2 mod 3) and E7's transport table pi_n (n mod 12): 0 (1,2,3,4); 1 (2,1,3,4); 2 (4,1,3,2); 3 (3,1,4,2); 4 (1,3,4,2); 5 (2,3,4,1); 6 (4,3,2,1);
+       7 (3,4,2,1); 8 (1,4,2,3); 9 (2,4,1,3); 10 (4,2,1,3); 11 (3,2,1,4)  [EXACT: b1-perm, equal to lr7/b REPORT (a2')].
+  (a2'') NEW, A4 corner p7 on (f1..f5), (a,b,c,d) = (<g,a7>, <g,a6>, <g,a5>, <g,a4>), canonical chart (v1, v2, v5, v3, v4)/(t4, t0, t3, t1, t2): an upward
+       passage in the gap n has the value
+          n = 0 mod 4:  -q^{2n} (a q^4 + (a+b) q^-2 + (a+b+c) q^2 + (a+b+c+d)) G4 kappa_p7^h,
+          n = 1 mod 4:  -q^{2n} (a q^2 + (a+b) q^4 + (a+b+c) + (a+b+c+d) q^-2) G4 kappa_p7^h,
+          n = 2 mod 4:  -q^{2n} (a + (a+b) q^2 + (a+b+c) q^-2 + (a+b+c+d) q^4) G4 kappa_p7^h,
+          n = 3 mod 4:  -q^{2n} (a q^-2 + (a+b) + (a+b+c) q^4 + (a+b+c+d) q^2) G4 kappa_p7^h,
+       and the root after it is w gamma, w in S_5 = <s7, s6, s5, s4>, c_{pi_n(i)}(w gamma) = c_i(gamma), with pi_n (n mod 20, period EXACTLY 20; not 10, 5, 4):
+          0 (1,2,3,4,5); 1 (3,2,1,4,5); 2 (5,2,1,4,3); 3 (4,2,1,5,3); 4 (2,4,1,5,3); 5 (1,4,2,5,3); 6 (3,4,2,5,1); 7 (5,4,2,3,1); 8 (4,5,2,3,1); 9 (2,5,4,3,1);
+          10 (1,5,4,3,2); 11 (3,5,4,1,2); 12 (5,3,4,1,2); 13 (4,3,5,1,2); 14 (2,3,5,1,4); 15 (1,3,5,2,4); 16 (3,1,5,2,4); 17 (5,1,3,2,4); 18 (4,1,3,2,5); 19 (2,1,3,4,5).
+       [The value is sum_s c_s P_n[B(s)] with B = (v1, v2, v5, v3, v4), simplified with c1 - c2 = a, .., c1 - c5 = a+b+c+d and P_n[v1] = -sum_j P_n[v_{j+2}]
+       (a2 Lemma A4 (d)); EXACT for all 120 positive roots, n = 0..19, b1-perm.  With a2's labelling v_i <-> f_i the engine reproduces a2's closed form
+       -q^{2n} G4 sum_j m_{j+1} q^{4 - 2 Mod[j+n,4]} for all 120 roots, gaps -5..24 (b1-book B1), a transcription check.]
+  (a3) a downward passage in the gap n maps gamma to the root gamma0 whose upward passage gives gamma, with minus the value of that upward passage.
+  (a4) a C-turn at the lift k has the value -<gamma, alpha3> q^{2k} kappa_C^h K_C+ and the root after it is s3 gamma (s3: w3 -> Q3 w2 w4 w8/w3)
+       [a2's E8 plateau lemma (c), x3 = t - i pi/10, arg r = pi/20; the legs fold onto Sigma_+ at the lift k, the partner lies behind the vertex (S3)].
+       All 56 E8 C-turns are counterclockwise, so the orientation question of E7 does not arise.
+  (a5) the start has the value eps_b q^{2k_st} kappa_p^h K_p and the root after it is eps_b x (e^x = va/vb on the canonical chart), where (K_p; va, vb) at the
+       local lift k is:  C+ / C- (out): K_C+ / K_C-, x = alpha3;  A1 in: K_A1^in = (q^2+1) G1, x = beta (the bottom labels do not depend on the lift);
+       A1 out: K_A1 = (q^2-1) G1, (va, vb) = (v+, v-) for k even, (v-, v+) for k odd;  A2 in: (q^2+1+q^-2) G2, (v1, v2 | v3 for k even | odd);
+       A2 out: (q^2-q^-2) G2, (t_{-k}, t_{2-k}) (mod 3);  A3 in: (q^4+q^2+1+q^-2) G3, (v1, v_{Mod[2-k,3]+2});  A3 out: (q^4-q^-2) G3, (t_{-k}, t_{3-k}) (mod 4);
+       NEW A4 in: K_A4^in = (q^4+q^2+1+q^-2+q^-4) G4, (va, vb) = (v1, v_{Mod[-k,4]+2});  NEW A4 out: K_A4 = (q^4-q^-4) G4, (t_{-k}, t_{4-k}) (mod 5).
+       Proof of the A4 lift relabelling [HAND]: the model labels at the lift k are those of tilde-ell = ell_p - 2 pi i k (lambda^h = q^{2k} e^{h tilde-ell}); a top
+       label t_m for tilde-ell has nu_m(tilde-ell) = e^{(ell_p - 2 pi i k + i pi(2m+1))/5} = nu_{m-k}(ell_p), i.e. the canonical t_{m-k}; by a2 the outward half at
+       lift 0 ends on (t0, t4) -> (t_{-k}, t_{4-k}); a bottom small label v_{j+2} for tilde-ell has mu_j(tilde-ell) = mu_{j-k}(ell_p), and the inward half at lift 0
+       ends on (v1, v2) -> (v1, v_{Mod[-k,4]+2}) (equivalently: on the inward ray Im ell_p = 2 pi k the real positive small root is mu_j with j + k = 0 mod 4).
+       The E8 starts: 1 C+ k=0 (K_C+, alpha3); 2 p7 IN k=8 (q^16 K_A4^in, (v1, v2) = f1/f2: alpha7); 2' p1 out k=8 (q^16 K_A2, (t1, t0) = e3/e2: -alpha2);
+       3 E6&E7 IN k=7 (q^14 K_A3^in, (v1, v3) = f2/f5: alpha6+alpha5+alpha4); 3' p8 out k=7 (q^14 K_A1, -alpha8); 4 E5&E6 out k=8 (q^16 K_A2, (t1, t0) = f5/f4: -alpha4);
+       4' E2&E1 out k=7 (q^14 K_A1, -alpha2); 5 E4&E5 out k=7 (q^14 K_A1, -alpha4); 6 C- k=8 (q^16 K_C-, alpha3).  The two inward starts turn clockwise (S4); the
+       rotation sense does not enter (the two halves carry opposite forms, eps_b absorbs the half).  The only A4 start is inward at k = 8 = 0 mod 4.
+ (b) The sign: eps_b = +1 for all nine labels.  Proof: the transport is linear in the start root; at the far end (above 210) every arm ratio tends to a
+     constant (top labels of p1, p7 and (v+, v-) of p8), so with f_i ~ w3^{1/5}, e_i ~ w3^{1/3}, g_i ~ w3^{1/2} (products of each arm = Q-monomial x w3) one gets
+     <gamma, dX'> = (c . Cart . p) dlog w3 + (arm terms -> 0), p = (1/3, 2/3, 1, 4/5, 3/5, 2/5, 1/5, 1/2), Cart.p = (0, 0, 1/30, 0, 0, 0, 0, 0): the tail coefficient is
+     eps_b gamma^end_3/30.  With eps_b = +1 the final roots are
+       1: (0,0,1,0,0,0,0,0)  2: (0,1,2,1,0,0,0,1)  2': (0,1,2,2,2,1,0,1)  3: (1,2,3,2,1,0,0,2)  3': (1,2,3,2,2,2,1,2)  4: (2,3,4,3,2,1,0,2)  4': (1,2,4,4,3,2,1,2)
+       5: (2,4,5,4,3,2,1,2)  6: (2,4,6,5,4,3,2,3) (the highest root),
+     with alpha_3-coefficients 1, 2, 2, 3, 3, 4, 4, 5, 6 = dim(b): A = +dim(b)/30 = the positive tail coefficient of T_b (lem:E8Inorm, O2/README.txt:55).  So eps_b = +1.
+ (c) The sum.  V_b = sum_p C_{b,p}(q) G_p(h) kappa_p^h + kappa_C^h (c+_b K_C+ + c-_b K_C-) with the integer Laurent polynomials of TABLE C8:
+   b  | E2&E1          p1             E4&E5          E5&E6          E6&E7          p7             p8             | c+_b          c-_b
+  ----+------------------------------------------------------------------------------------------------------------+--------------------
+   1  | 1              1              1              1              1              1              1              | 1             0
+   2  | b2             b2             b2             b2             b2             q^2+q^20       b2             | b2            0       b2 = q^2+q^12
+   2' | b2'            q^8+q^18       b2'            b2'            b2'            b2'            b2'            | b2'           0       b2' = q^8+q^14
+   3  | b3             b3             b3             b3             q^2+q^10+q^18  q^2+q^10+q^18  b3             | b3            0       b3 = q^2+q^10+q^12
+   3' | b3'            b3'            b3'            b3'            b3'            b3'            q^6+q^10+q^16  | b3'           0       b3' = q^6+q^10+q^14
+   4  | b4             b4             b4             b4+x4          b4+x4          b4+x4          b4             | b4            0       b4 = q^4+q^10+q^12+q^14, x4 = q^18-q^14
+   4' | b4'+y          b4'+y          b4'            b4'            b4'            b4'            b4'            | b4'           0       b4' = q^6+q^8+q^12+q^14, y = q^16-q^14
+   5  | b5             b5             b5+y           b5+y           b5+y           b5+y           b5             | b5            0       b5 = q^4+q^8+q^10+q^12+q^14
+   6  | b6             b6             b6             b6             b6             b6             b6             | b6-q^16       q^16    b6 = q^6+q^8+..+q^16 (6 terms)
+   (columns in units of G_p kappa_p^h; W_b = -(c+_b + c-_b) = -beta_b, R_b = 2i c-_b: R_6 = 2i q^16, all other R_b = 0.)
+     K_C- enters only through the start of T_6 (q^16); K_C+ through the start of T_1 and the 56 C-turns.  This reproduces a2's prediction 5.3 (c+-(T_b), derived
+     there from A^{-1}_pred and R(q)) -- here DERIVED from the strings.
+ (d) The matrix.  With J_p = z kappa_p^h, J_1C = z kappa_C^h, J_omega = -x3 kappa_C^h (p3) and the plateau lemma (d) for E8 (a2):
+       M_{b,p} = C_{b,p}(q) G_p(h)/z,   M_{b,1C} = (2 W_b(q) H_{-1-h} + pi R_b(q))/z,   M_{b,omega} = W_b(q),
+     and V_b = sum_c M_{b,c} J_c + kappa_C^h (c+_b rho_+ + c-_b rho_-), remainder O(t e^{-t} |kappa_C^h|).  (e8-M.m holds M with these columns.)
+PROOF.  (a1)-(a3) are lem:E6Icorner (b), (c), (e), E7's Lemma A3.2 and a2's Lemma A4 (b), (c), (e) read on the canonical chart of section 2: the passage in the
+gap n carries the bottom label B(s) of the canonical position s to the top label rho_n(B(s)), which is the canonical position pi_n(s); hence the transport
+rule; the value is sum_s c_s P_n[B(s)] (adding a constant to c changes nothing since the P_n of a corner sum to 0 over its sheets in every gap: EXACT, B1).
+For p7, B = (v1, v2, v5, v3, v4) by (I4) and the choice (t0, t3, t1, t2) above E6&E7; T = (t4, t0, t3, t1, t2) by pi_0 = id.  As in E6/E7, the labels must be
+read on an exact local chart in which |theta_p| is small along the model paths, so that the path in the log lambda^ex-plane runs through the same gap; for
+p7 no chart exists yet (a1 2.2.3, a4d): OPEN (stage C/D), exactly as E7's p6 Moebius-chart region was.  (a4), (a5), (b), (c), (d): as stated.  (c) is a
+finite computation in the root lattice and Z[q^+-1]: 874 events, data/b1-events.txt.                                                                 QED
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+5. THE GO/NO-GO IDENTITY  R(q) M(h) = A^{-1}_pred(h)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+O2 consumer checks (b1-book S0, all PASS): e8-s215.m sha256 83a5311a..., verdict ALL CHECKS PASSED (47 checks, 0 failed, 77/77 controls, mode full, 0 kernel
+messages), script e8-s215.wls sha256 999da24d... = the recorded hash, orb's sha256 b76d0fc5... recorded (inputs and the orb comparison line), no e8-s215.FAILED.m;
+det R = -4 q^210; R's columns = the labels, rows = rays {30, m}, m = 0, 8, 10, 17, 18, 26, 35, 49, 51 = e8lg-k2.m's rays in order.  A^{-1}_pred: e8lg-k2.m
+sha256 75efd75d... (verified); its closed form AinvClosed has the column structure LP_pk G_p/z, (2 LW_k H_{-1-h} + pi LR_k)/z, LW_k (checked exactly), with
+G_p from its tangent weights; ptNames = the engine's point columns = p3's column order.  Hence the identity is equivalent to the 81 Laurent identities
+     sum_b R_kb C_{b,p} = LP[[p,k]],  sum_b R_kb W_b = LW[[k]],  sum_b R_kb R_b = LR[[k]]   in Z[i][q^+-1]   (7 x 9 + 9 + 9 = 81).
+All 81 hold, and all 81 meromorphic entries of R(q) M(h) - A^{-1}_pred(h) simplify to 0 exactly (b1-book B4).  Rows of R (O2): ray 0 = 2 T_1;
+ray 8 = q^8(-T_3' + T_5); ray 10 = q^10(T_3 + T_3' - T_4'); ray 17 = q^16 T_2'; ray 18 = q^18(T_3 + T_4' - T_5); ray 26 = q^26(-T_1 + T_3'); ray 35 = q^34(-T_4 + T_6);
+ray 49 = q^48 T_2; ray 51 = q^50(-T_2' + T_4).  Example by hand, ray 49: E6&E7 column q^48(q^2 + q^12) = q^50 + q^60 = LP, p7 column q^48(q^2 + q^20) = q^50 + q^68 = LP
+(the one ray where the A3 and A4 columns of A^{-1}_pred differ, e8-lr.txt 1 (f)), W: -q^50 - q^60 = LW.  Ray 35: R entry q^34 (2i q^16) = 2i q^50 = LR.
+Numerical control: at h = -1/50 - i, -3/10 + i/5, -37/100 + 81i/100, -123/100 - 2i/5, -271/100 + 13i/10 (40 digits) the entrywise deviation |a - b|/(|a| + |b|) is
+0 in all 81 entries; with the rows of T_2 and T_2' exchanged it exceeds 1e-3 at every h (detected).
+identityEntriesEqual = 81, identityTotal = 81.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+6. STRUCTURE OF TABLE C8 (EXACT statements read off the table, b1-table T3; no interpretation attached)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ (i) On the nine columns of M every row is beta_b u + delta_b, u = (1,..,1 | W = -1, R = 0), beta_b = c+_b + c-_b = 1, q^2+q^12, q^8+q^14, q^2+q^10+q^12,
+     q^6+q^10+q^14, q^4+q^10+q^12+q^14, q^6+q^8+q^12+q^14, q^4+q^8+q^10+q^12+q^14, q^6+q^8+q^10+q^12+q^14+q^16.  delta_1 = 0; delta_6 = R_6 = 2i q^16; otherwise
+     delta_b is supported on the start corner of b and the corners above it on the same arm, where it equals q^{2 k_st} times the Laurent factor of the
+     OUTWARD half-thimble of that corner: q^14(q^2 - 1) for 3' (p8), 4' (E2&E1, p1), 5 (E4&E5, E5&E6, E6&E7, p7); q^16(q^2 - q^-2) for 2' (p1) and 4 (E5&E6, E6&E7, p7);
+     q^14(q^4 - q^-2) for 3 (E6&E7, p7, although its start is inward); q^16(q^4 - q^-4) for 2 (p7, inward start).  (Control: with q^4 - q^-2 for A4 the statement
+     fails.)  This is E7's rmk:E7ICstructure (i) pattern, extended to the four corners of the quintic arm.
+ (ii) All 81 entries are integer Laurent polynomials (Gaussian in R); no denominator, although R(q)^{-1} has denominators (det R = -4 q^210).
+ (iii) The only non-zero entry of the column R comes from the start of T_6, the only start at C-; no string passes through the level of C (G2b), so the
+     non-Laurent C-level passage of rmk:E6Iplateauother (ii) never occurs.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+7. MACHINE CHECKS (Mathematica 13.0 through P/work/e6i/run-wl-par.sh, one kernel at a time; final logs in B1/logs; every final log ALL CHECKS PASSED,
+   0 FAIL lines, no kernel messages)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+  script (sha256)                                                         log                checks (controls)   kernel s   kind
+  b1-geom.wls  825a25b7c944e38fd0a95be0e887d4760f5b47e67538bfcedf36a0b53f8380fa  b1-geom.log   26 (6/6)            236.6      NUM + EXACT limit
+      G0 hashes, tracker order, levels/types/corners, N re-derived (control: N_p7 = 7); G1 all 281 samples (tautness, far end, flip detector, fingerprint,
+      clearance; controls: flipped first bend not taut; flip detector fires on an artificial lift jump at level 201; shifted lift changes the fingerprint);
+      G2 skeleton at 10, 15, 20, C-level structure, partners (-19 pi/20, +pi/20), starts; G3 limit t -> infinity (regular crossings, limit tautness; controls:
+      two wrong limiting heights).  Writes data/b1-geom.m.
+  b1-book.wls  a99b93844d32cc1fad95e3b4c9c912bc023492a31fea3d9132baedf406ae60e6  b1-book.log   57 (16/16)          53.9       EXACT (+ NUM control)
+      with b1-lib.wl 39384eddb28388216f181c127acf356375636306d7052948ad9bbbb22e64400c.  S0 hashes, the four O2 consumer checks, shapes, orders; B1 charts derived =
+      hand derivation, inverses and roots->roots (240 roots, gaps -10..30, 7 corners), periods (A4 20 not 10/5/4, sheets 4; A3 12; A2 6; A1 2), gap-0 identity,
+      sheet sums 0, transcription vs a2 (A4 PnExpr, relabelTopExpr, hairpinExpr; A3; A4 passage of a root; A1/A2 passRoot*); B2 eps; B3 rows, events; B4 the
+      identity (rows = target 81/81, Laurent 81/81, meromorphic 81/81, numerical control), consistency with a2's 5.3; B5 chart independence (7 + 1 + the p7
+      top renaming), the only A4 start; B6 controls, each ONE wrong rule -> entries of the 81 that differ: A1 without the odd relabelling 64; A2 gap-0 everywhere
+      64; A3 gap-0 everywhere 64; A4 gap-0 relabelling 64; A4 gap-0 sheets 8; A4 relabelling shift of the wrong sign 32; naive p7 chart (no (I4)) 58; naive
+      E6&E7 chart (no (I3)) 40; passages one lift higher 63; C-turns one lift higher 8; U-turn gaps exchanged 64; no transport 64; starts without the lift
+      relabelling 48; A4 inward start with the next lift's small label 8; eps_2 = -1 detected.  Writes e8-M.m, data/b1-book.m, data/b1-events.txt,
+      data/b1-skeleton.txt.
+  b1-chart.wls 4443699e88dab8e50b0a52181d460aaae546a2381c09e414fd8e2b2b7e053c44  b1-chart.log  8 (4/4)              1.7        NUM
+      (I1)-(I4), section 2.  Writes data/b1-chart.m.
+  b1-table.wls 1b8e2c570f5affa1c7eb5174ef559035b1a44a34eb35f6b084ce2591269fe5aa  b1-table.log  9 (2/2)              1.0        EXACT
+      the event table accounts for every event and re-sums to the rows (control: one value changed); counts = skeleton; skeleton file; structure (i)-(iii).
+  b1-perm.wls  288e634edd183d4c1e8363c29420aa57bd02d67c06fe4a389cc8a33e80b9a861  b1-perm.log   6 (2/2)              < 10       EXACT
+      transport tables; E6&E7's = E7's (a2') table; A2/A1 tables = E6/E7's; the closed form (a2'') for 120 roots x 20 gaps (control: wrong sheet).
+  b1-explore.wls, b1-explore2.wls: input structure printouts, no verdict (logs/b1-explore*.log).
+  Total final runs: 106 checks, 30/30 controls, about 300 kernel s (+ about 60 s of failed development runs).
+FAILED RUNS, reported as they were (no check was weakened; each change is explained):
+ - b1-book run 1 (logs/b1-book-run1.log, 3 failures; the identity itself already held 81/81): (1) the sheet-sum check had nested pure functions (#[[1]]
+   inside an inner #-function referred to the inner argument; E7's b-book-a run-1 bug again): a bug of the check, fixed with Function; (2) the control "A4
+   relabelling shifted by one top label" was NOT detected and cannot be: the top chart T = rho_0(B) is built with the same rule, so every slot map
+   pi_n = T^{-1} rho_n B is unchanged, and no string starts outward at p7 -- it is a convention; now a POSITIVE check (B5), and the control is replaced by the
+   shift in n with the wrong sign (detected, 32 entries); (3) the control "A4 inward start with the lift-0 small label at every lift" was NOT detected because the
+   only A4 start is at k = 8 = 0 mod 4, where the rule already gives v2; this fact is now a positive check, and the control uses the next lift's label
+   v_{Mod[-k-1,4]+2} (detected, 8 entries).  Run 2: 57/57, 16/16.
+ - b1-chart run 1 (logs/b1-chart-run1-messages.log): ALL CHECKS PASSED but RandomReal::precw / NSolve::precw messages (machine bounds {0.2, 1} and machine
+   levels in the precision-120 data); bounds and levels made exact; run 2 identical results, no messages.
+ - b1-table run 1 (logs/b1-table-run1.log, 1 failure): the skeleton-file check also selected the file's header line (it contains "string: start"): a bug of
+   the check's line selector, fixed; run 2 passed.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+8. NOT ESTABLISHED HERE / OPEN (for stages C and D)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ C3  Certify the combinatorial type (S1)-(S4) for all t >= t0, with the start wedge of (S4) taken out to the nearest other corner level (r2, M1), not to
+     the first vertex (the analogue of thm:E7Istab; 9 strings, 582 crossings, 229 vertices; the tightest limiting
+     crossing margin 0.109 (first edge of T_6 at E5&E6), clearance 0.12, min turn 0.0054 at the p1 passes ~ c/t), and its continuation from the certified class
+     at t = 6 to t0.  Numerically: constant on [6, 20], and the exact t -> infinity limit has the same type with no degenerate crossing.  The skeleton files for
+     C3: data/b1-geom.m (machine-readable), data/b1-skeleton.txt (text), data/b1-events.txt (expected values and roots per event).
+ C2  Certify the labels of the corners and the lift offsets N_b (a1: NUM).
+ C/D Charts: the exact local charts with |theta_p| small along the model paths (analogue of lem:E6Ilocal (c)): for p7 NO chart exists (a1 2.2.3, a4d), so the
+     reading of the A4 rules on the true integrand is OPEN until the p7 design (P = P' = 0 / a4d's chart-free Phi_ij) is fixed; the E5&E6 -> E6&E7 handover has no
+     chart overlap (a1 K7: needs a band, D-4); explicit error bounds for (I1)-(I4) (HAND at leading order + NUM here).
+ H   H-b and H-theta (a1/a2) are hypotheses of the leading-order identifications.
+ D1  The analytic comparison T_b = V_b + (small) (lem:E6Isplit, lem:E6Ilocated analogues) with the E8 tail rates; then the identification (lem:E6Iident);
+     p3's O6: the largest level gap is 11, so the strip may be narrow.
+ D2  The C-turn lemma uses (S3) (partner outside the turn): NUM on [6, 20] and in the limit (direction -19 pi/20), not certified.
+ R   R = op's R is EXACT; "R is the ray matrix R_E8" is CONDITIONAL on lem:E8Inorm and PL(b) (O2/README.txt section 1).
+ None of these affects the GO: R(q) M(h) = A^{-1}_pred(h) is an exact identity for the M defined by the strings of (S1)-(S5).
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+9. INPUTS USED (read only; sha256 verified in the scripts)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ P/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/data/e8-defdata.m  cf25a98763f63b085c9d7a9df43bdf903db0d0f27ab0b5aa4384d8722a8518a0
+ P/work/route2e8/o2/s215/data/e8-s215.m                                              83a5311a94052cc4d750bbe153c7c63e7610e29f492ed44adfa67fcdb8a5836a
+ P/work/route2e8/o2/s215/e8-s215.wls (hash only)                                     999da24dbbc6b1380ca66a1fa70baf83338b6bbd46ae50299115ae6ee5e37034
+ P/work/eki/data/e8lg-k2.m                                                           75efd75d0c87c94edefad320f3075e7e16192d63ad1601a652b5b133e57e801f
+ P/scripts/data/e8/e8-group-data.m                                                   4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+ SP/lr8/a1/e8-corners.m                                                              05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896
+ SP/lr8/a2/e8-corner-integrals.m                                                     50b7501377020c3383458885ccd3e29f33998bd8246ae508cb342065fb12d8f2
+ SP/lr8/p3/e8-JZ-leading.m                                                           3f1f791a3864972c77c4b57f8305c9cbc29526a623df06932ecd42219c52554a
+ Read for the method: BRIEF-LR8.txt; s3s/main plan.txt, critic-plan.txt, e8-lr.txt, e7-lr-a.txt; P/work/route2e7/lr7/b (REPORT.txt, b-geom.wls, b-lib-a.wl,
+ b-book-a.wls), lr7/v/v-book.wl; LR8/a1, a2, p3 REPORTs; P/cluster/.../tracker/vt-events.wl (far-end convention).  Runner: P/work/e6i/run-wl-par.sh.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+10. FILES (B1) with sha256
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ e8-M.m             92263c062fa95090d1b9b5552f7025be02e15afa0bbec24badf92dfcc74c462d   THE DELIVERABLE: M(h) (note, labels, columns, C, cPlus, cMinus, W, R, M,
+                                                                                         eps, finalRoots, charts, identityEntriesEqual 81, identityTotal 81, inputs)
+ data/b1-geom.m     0c0481a1e83f61d52af498551b9b8277338f8e57fb8060804e0d79c3fa4c433f   the skeleton for C3 (note; per label start, edges with {j, corner, gap,
+                                                                                         nBelow}, vertices; counts; plateau partners; minTurn, minClear, limits)
+ data/b1-skeleton.txt 28691ad7f55bd45dbc6b56c0bb336378dacf06fd558fbf233ce6ae5691ea06c0 Appendix A (text)
+ data/b1-events.txt 95b0237c5951dfcd0f30db6560363be3016257447037ec2adfe9ad40bfc36ee6   the event lists (874 events, roots before/after, values)
+ data/b1-book.m     a2415cd341509f41d2da5dcfee58adb6deb59b13e4a9bb6d76fa9d9a3abbc517   rows, eps, final roots, events, target, flags, controls
+ data/b1-chart.m    92589048f5b54a35f51cf0d47bb65434c1e4055723f3b9a12b687cf0a964091d   (I1)-(I4) numerical summary
+ b1-lib.wl 39384edd..., b1-geom.wls 825a25b7..., b1-book.wls a99b9384..., b1-chart.wls 4443699e..., b1-table.wls 1b8e2c57..., b1-perm.wls 288e634e...
+ b1-explore.wls 27e8bc93..., b1-explore2.wls 7f9a4e84...; logs: b1-geom.log 5e44a833..., b1-book.log 4a9f39a5..., b1-chart.log a69dbe3e..., b1-table.log ef488211...,
+ b1-perm.log abeee9d0..., kept failed runs b1-book-run1.log df044f98..., b1-chart-run1-messages.log 27dec8b8..., b1-table-run1.log 866bb02e....
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+11. MEASURED COSTS
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ b1-geom 237 s (G1's 281 samples x 9 strings with the side tables dominate; E7's b-geom 65 s for 8 strings x 28 bends: x 3.6 here, 9 strings x 29 bends and a
+ 27-lift window); b1-book 54 s (the 81 meromorphic simplifications and 16 control reruns); b1-chart 2 s; b1-table 1 s; b1-perm < 10 s.  Plan estimate "<= 5 min
+ per run": met.  Nothing needs Stanage.
+
+APPENDIX A.  THE SKELETON = data/b1-skeleton.txt (one line per label; see (S1)).  In words: string 1: start C+ k=0 out, up across E2&E1, E4&E5, p8, E5&E6, p1
+(gap 0), pass E6&E7 {4,-7}+ (k=0), pass p7 {2,-7}+ (k=1), far.  Strings 2, 2', 3, 3', 4, 4', 5, 6: after their start (2: p7 in k=8; 2': p1 out k=8 -> U-turn
+p7 {2,0}- k=8; 3: E6&E7 in k=7; 3': p8 out k=7 -> U-turn E6&E7 {4,0}- k=7; 4: E5&E6 out k=8 -> U-turn p7 {2,0}- k=8; 4': E2&E1 out k=7 -> pass E4&E5
+{8,0}- -> U-turn E6&E7 {4,0}- k=7; 5: E4&E5 out k=7 -> U-turn E6&E7 {4,0}- k=7; 6: C- out k=8 -> U-turn p7 {2,0}- k=8), the common tail: for k = 7, 6, .., 2:
+pass E6&E7 {4, k-7}- (lift k) [except where the string arrived by a U-turn at E6&E7], down across p1, E5&E6, p8, E4&E5, E2&E1 (gap k), C-turn {1, k}+, up
+across E2&E1, E4&E5, p8, E5&E6 (gap k), pass p1 {3, k-7}- (lift k), up across E6&E7 (gap k), U-turn p7 {2, k-8}- (lift k); then pass E6&E7 {4,-6}- (k=1),
+down (gap 1), C-turn hairpin {1,1}+, up across E2&E1, E4&E5, p8, E5&E6, p1 (gap 1), pass E6&E7 {4,-6}+ (k=1), pass p7 {2,-6}+ (k=2), far.
+APPENDIX B.  THE EVENT TABLE = data/b1-events.txt (874 event lines, one header per label).

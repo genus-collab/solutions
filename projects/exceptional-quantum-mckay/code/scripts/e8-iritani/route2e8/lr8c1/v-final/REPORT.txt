@@ -1,0 +1,372 @@
+E8 LARGE RADIUS (STAGE 3), STAGE C1 (WORKFLOW lr8c1) -- AGENT v-final: FINAL VERIFICATION OF THE ASSEMBLY (c1-asm) AND THE BUNDLE (c1-bundle)
+=====================================================================================================================================
+Folder: LR8C1/v-final, LR8C1 = <scratch>/scratchpad/lr8c1
+15 Oct 2026, desktop.  Nothing was written, moved or run under P = G:/My Drive/Projects/TypeECRC or <user home>/tc-local except the
+runner P/work/e6i/run-wl-par.sh (one kernel at a time, every in-kernel limit <= 540 s; the longest run took 35 s wall).  A find over P
+for files newer than c1-asm/REPORT.txt (19:35) returned nothing.  Nothing was submitted: there is no sbatch, squeue or module command
+on this machine, and every submit.sh call went to my stand-ins.  Kinds: EXACT (machine identity or exact rational inequality), HAND,
+NUM (never a proof step), MOCK (a format test that proves nothing), OPEN.  E7 role mirrored: P/work/route2e7/lr7c1/v-rev.
+
+VERDICT: RIGOROUS.  No CRITICAL and no MAJOR finding.  There is one MINOR finding (F1): the two agents describe the post-Stanage binding
+of the S_3 result differently, and the bundle has no C1 assembly job.  Seven NOTEs.
+ - c1-asm.  Every input is bound by sha256 to the files of record.  The assembly reruns BYTE FOR BYTE from byte copies (mode=local: 291
+   passed, 29/29 controls; mode=bundle from a relocated copy: 269 passed, 29/29).
+ - My own independent exact check vf-asm.wls (no code shared with asm8-a, c1-pre or the reviewers) confirms:
+   - Step 5 for all 35 level pairs (smallest own slack 3.42798) and the C pair (own LB(s0) = 3.92778 >= 98/25), hence all 36 pairs and
+     all lifts;
+   - the order by modulus and the root-count numbers (positive roots generated from the Cartan matrix);
+   - t0 = 5 and every s0;
+   - every constant printed in the statement.
+   65 passed (50 checks + 15 controls).
+ - c1-bundle.  Rule 13 is met item by item, with one exception: the "dependent fit/assembly job" is a dependent CHECK job, not the C1
+   assembly (F1).
+   - The tarball b9f66341 unpacks to the 16 files of SHA256SUMS.txt, all OK.
+   - run-guarded.sh and tc-launch.wls are byte-identical to those of the five E8 bundles in P/scripts.
+   - The task inputs equal the project's files and c1-pre's.
+   - I reran task levi-S3 at pilot size through job.sbatch -> run-guarded.sh -> the bundle's tc-launch.wls -> levi-S3.wls: TEST-STOP with
+     a checkpoint (29 s), then RESUMED at block 6, PILOT-DONE (35 s), measured 1.61e-5 s per generated term (inside the README's range
+     1.56-2.07e-5).
+   - The check job then says NOT COMPLETE, exit 1, as it must.
+   - submit.sh (stand-ins) produces the stated sbatch lines and all six refusals.
+   - The README's times are measured, and its assumption is stated.
+ - C1 as assembled holds for every t >= 5, CONDITIONAL on H1(i = 3) (the S_3 Levi identity, Stanage task levi-S3, prepared, not run) and
+   on the cited inputs I1-I4.  This is exactly as c1-asm states it.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+1. WHAT WAS DONE
+-------------------------------------------------------------------------------------------------------------------------------------
+1a. Read.
+ - the brief BRIEF-LR8C1.txt; P/CLAUDE.md rule 13; LR8/README.txt and LR8/BRIEF-LR8.txt; E7's lr7c1 README and v-rev REPORT;
+ - the reports of c1-asm and c1-bundle in full, and the summaries of all other roles;
+ - in full: asm8-a.wls (589 lines) and c1-asm/stanage/README-DEPENDENT-JOB.txt;
+ - every file of the bundle: README.txt, tasks.tsv, job.sbatch, check.sbatch, check-c1.wls, lib.sh, submit.sh, resume.sh, status.sh,
+   run-guarded.sh, tc-launch.wls, tasks/levi-S3/levi-S3.wls (203 lines);
+ - c1-bundle/tools, and the bundle's dry-run logs and outputs (dryrun1, dryrun2);
+ - c1-pre's pilot logs.
+1b. Runs.  All through run-wl-par.sh, one kernel at a time.  Logs in v-final/logs.
+  run                                                     result                                              log
+  asm8-a.wls mode=local (byte-copy mirror, out=mine)      291 passed, 0 failed, 29/29; ALL CHECKS PASSED      vf-asm8-a-local.log
+                                                          both output files byte-identical to c1-asm/data (40a067c1, 38f9b1b0);
+                                                          PASS/FAIL lines identical to c1-asm's logs/asm8-a.log
+  asm8-a.wls mode=bundle (relocated copy)                 269 passed, 29/29; outputs byte-identical to c1-asm's bundle simulation
+                                                          (9da14699, 49b8b5cb)                                vf-asm8-a-bundle.log
+  steps156-d.wls t0=5 (unchanged copy, on a copy of final) 100 passed, 5/5: "STEP 5 ESTABLISHED for all 35 pairs"; check lines
+                                                          identical to c1-asm's steps156-d-final.log          vf-steps156-d.log
+  vf-asm.wls (mine, EXACT, independent)                   65 passed (50 checks, 15 controls), 0 failed        vf-asm.log
+                                                          (run 1: one control undersized, see F8)             vf-asm-run1-control-undersized.log
+  vf-mock.wls (builds the MOCK of 3c)                     no checks                                           vf-mock.log
+  asm8-a mode=bundle nowrite, leviS3 = MOCK (3c)          binder accepts; 269 passed (= 271 - the 2 write checks); status line
+                                                          UNCONDITIONAL; a FORMAT test only, proves nothing   vf-binder-MOCK-format-test.log
+  asm8-a mode=bundle nowrite, leviS3 = the bundle's real S_4 output       2 FAIL (the two A0s checks), status CONDITIONAL, as
+                                                                          required                            vf-binder-neg-bundleS4.log
+  asm8-a mode=bundle nowrite, leviS3 = the bundle's real S_3 pilot output 2 FAIL, CONDITIONAL, as required     vf-binder-neg-bundleS3pilot.log
+  bundle dry run, task 0 levi-S3 (my unpack of the tarball) TEST-STOP, then RESUMED, PILOT-DONE               vf-dry-levi-S3-a/b.out
+  bundle check job on that folder                         NOT COMPLETE, exit 1 (77 passed, 64 of them controls; 4 FAIL = the
+                                                          tasks not run or not complete)                      vf-dry-check.out
+  status.sh, resume.sh, submit.sh (no kernel; stand-ins)  see 3b                                              vf-dry-status.out,
+                                                                                                              vf-submit-tests.log,
+                                                                                                              vf-dry-resume-stub.out
+  Kernel time: about 100 s in all.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+2. c1-asm: THE ASSEMBLY, ITEM BY ITEM
+-------------------------------------------------------------------------------------------------------------------------------------
+2a. BINDING BY sha256 (EXACT; re-verified).
+ - c1-asm/SHA256SUMS.txt (92 files) and final/SHA256-final.txt (67 files) both check OK.
+ - The nine pinned corner files equal the agents' current files byte for byte:
+     C- 95fa41bf, C+ 630d4470, E2&E1 a6d4df1e, p1 c4b69da7, p8 66daf3b8, E4&E5 a9630c0b, E5&E6 67e5e9d3, E6&E7 71a3cd7a, p7 01ea2293.
+   They also equal the v-ver and v-att regenerations (checked by asm8-a's local mode in my rerun).
+ - asm8-a selects the nine files explicitly by these pins; the status field and the "smallest Ebar" play no role.  It binds each file
+   to its passing log of record (13 logs, pinned).  It checks each file's recorded inputs (exactly LR8/a1's ten pins) and recorded
+   scripts (exactly the frozen ones).  It requires the ten reviewer regeneration logs.  Its controls reject:
+   - c1-a4's information files;
+   - v-att's TA7 file (written by a failed run);
+   - v-att's TA2 file (a tampered R_3);
+   - a one-byte tamper.
+   I read this code (A0) and found it does what it states.
+ - My mode=local rerun from a byte-copy mirror passes every provenance check:
+   - built by scripts/mk-mirror.sh: 66 files plus final/, each compared by cmp, list in rep/m/MIRROR-SHA256.txt;
+   - the project originals are read in place: e8-corners.m 05571af1, e8-group-data.m 4a106673, e8-levi-1..8.m;
+   - so is c1-pre's levi-S3 task (cbd952ba, f28d8e18, 4a106673).
+2b. STEP 5: ALL 36 PAIRS AND ALL LIFTS (EXACT; re-derived by hand and re-proved with my own bounds).
+ - asm8-a's inequality.  For L_a < L_b and t >= 5:
+     min log|D_b(t)| - max log|D_a(t)| >= (L_b - L_a) 5 - U_ab - delta_a - delta_b - Ebar_a - Ebar_b.
+   The ingredients:
+   - U_ab >= |log|lambda*_b/lambda*_a||;
+   - delta_p >= |Re Log(1 + c_p)| (+ |2 Log(1 -+ r)| at C-+) on (0, s0];
+   - Ebar_p = E_p(s0) >= E_p(t) (non-negative coefficients).
+   The bound is correct, and the (L_b - L_a)(t - 5) term only helps.
+ - The C pair: Re(ell1_1 - ell1_6) = Re 4 artanh r + Re 2 artanh(r y), y = Q2 + Q4 + Q8, |r| = s.  This is correct with the principal
+   Logs, since |r| < 1 and |r y| < 1.
+ - Mine (vf-asm V3-V5), with different bounds:
+   - |Log(1 + z)| <= |z| + |z|^2/(2(1 - |z|)) and |artanh z| <= |z| + |z|^3/(3(1 - |z|^2));
+   - log 2, log 3, log 5 from 2 artanh series with explicit tails;
+   - cos(pi/20) >= 1 - (pi/20)^2/2 with pi < 22/7 (HAND: Dalzell's integral), giving cos(pi/20) > 0.987653;
+   - |c_p| majorised from the file's own cAlongPathS, term by term.
+   Results:
+   - all 35 different-level pairs have positive exact slack, the smallest 3.42798 (C-+ / E2&E1; c1-asm 3.42054, v-att 3.42054, v-ver
+     3.428188);
+   - the six gap-1 pairs: 3.42798 (twice), 4.98286, 4.98521, 4.99651, 4.46203;
+   - C pair: LB(s0) = 3.92778 >= 98/25.  The subtracted terms are non-decreasing on (0, s0], checked as polynomials with non-negative
+     coefficients and by the identity cb^3/s = s^8 (1 + s^2 + s^4)^3.
+ - Exactly one pair (C-, C+) is on a common level.  So all 36 pairs are separated in Re log.  Hence:
+   - the log-plane sets ell1_b + 2 pi i Z + closed disc(0, E_b) of different labels are disjoint for all lifts at once;
+   - the lifts of one label are disjoint because E_b(5) < 10^-4 < 3 < pi.
+ - The order 6 < 1 < 4' < 5 < 3' < 4 < 2' < 3 < 2 is implied, and equals the file's orderByModulus.
+ - The same holds with the compact polynomials.
+ - Controls (all rejected):
+   - a slack consumed;
+   - E4&E5 moved to level 200;
+   - E_1, E_6 each + 100 s^5;
+   - a false cos bound and a false log 2 bound;
+   - the C pair swapped.
+2c. THE ROOT COUNT (HAND, c1-asm section 3 / c1-pre section 3; numbers EXACT, mine from the Cartan matrix).
+ - The argument, re-read:
+   - each D_b(t) contains a root (corner agents + Step 1 + H1(i = 3) + I2);
+   - the nine sets are disjoint;
+   - deg_Lambda D <= 9 with a constant Lambda^9 coefficient;
+   - D(0; t) = Delta(X(t)) != 0.
+   Hence deg D = 9, there is exactly one root per set, and the roots are simple.  This is sound.
+ - The numbers, re-derived (V6):
+   - I generated the 120 positive roots myself (adding alpha_i where (beta, alpha_i) = -1; complete for simply-laced roots);
+   - 2 rho = (92,182,270,220,168,114,58,136) = 2 sum omega_i;
+   - (omega_i)_3 = (10,20,30,24,18,12,6,15), so only n = 9 e_3 reaches Lambda^9;
+   - beta . d >= 1 for all 120 positive roots;
+   - sum varpi_p = 2 rho, and prod lambda*_p(0) = 1/337500, so a_9 = -337500 is forced.
+   That last step uses a_9 constant, a_0 = Delta(X(t)) ~ e^{<2 rho, X>} and prod u_b ~ e^{<2 rho, X>} prod lambda* as t -> oo, which I
+   re-derived.
+ - Step 6 (continuity by Rouche with Hausdorff-continuous sets; the constant N_b): re-read; sound.
+2d. t0 (EXACT).
+ - All nine files have t0 = 5 and s0 = 41043/500000.
+ - My own certificate: e > sum_{k<=12} 1/k!, and e^5 > s0^-2.  So s0 > e^{-5/2}.
+ - Likewise s0(t1) for t1 = 21/4, 11/2, 23/4, 6 (e^n > s0^(-2m) for t1 = n/m).
+ - Controls: 82084/10^6 and 49787/10^6 are not certified.
+ - t0 = 5 <= 6, so it connects to the certificate on (0, 6].
+2e. THE STATEMENT AND ITS CONSTANTS (EXACT, V1, V7, V8).
+ - The assembled file e8-enclosures-t5.m against the nine corner files and the corner table:
+   - it transmits each certified Epoly unchanged;
+   - level, phase, lambda*, its canonical log, c_b and g_b equal the table;
+   - L_p = varpi.d and phi_p = -varpi.marks/60;
+   - its ell1 equals L t + i pi phi + log lambda*_can + Log(1 + c(t)) EXACTLY (my own canonical form), and equals the corner files' ell1 in
+     both storage formats;
+   - Et0, Estar and Et[t1] are the exact values;
+   - E_b(t) <= Estar_b e^{-g_b t} (Epoly/s^(2g) has non-negative coefficients).
+ - Every number printed in c1-asm's statement (REPORT section 7: E*_b, E_b(5), E_b(21/4), E_b(6) for all nine labels) is >= the exact
+   value and rounded up by less than one unit of the 6th digit.  Control: 6.07937e-5 for p7 is rejected.
+ - Also checked:
+   - max E_b(5) < 6.08e-5;
+   - minSlack >= 3.42054;
+   - LB(s0) >= 98/25 with |LB(s0) - 3.92788| < 1e-5;
+   - the status recorded is CONDITIONAL with S3 PENDING.
+ - The compact file:
+   - same exponents, coefficientwise >= with at most 8 significant digits, less than one unit of the 8th digit above the exact
+     coefficient;
+   - valid;
+   - its ell1 equals the exact file's;
+   - Step 5 and the C pair hold with it.
+ - The statement itself (c1-asm REPORT section 7) is the brief's CLAIM (a), (b) with t0 = 5.  It adds:
+   - the order by modulus;
+   - D = -337500 prod (Lambda - u_b);
+   - E_b(5) < 10^-4.
+   Its hypotheses are stated: H1(i = 3) PENDING; I1 Lemma 0; I2 Disc(u(X')) = Delta(X'); I3 group data, Levi forms i != 3, corner table;
+   I4 the coefficient certificate, only for the identification of D with the tracked polynomial and for the value of a_9.
+2f. Reviewer items addressed to c1-asm.  I confirm in the code:
+ - v-att F1, F3: explicit pins and logs of record;
+ - v-att F2: recorded inputs;
+ - v-att F5: both ell1 formats;
+ - v-att F6 and v-ver F7: steps156-c/-d on the final files;
+ - v-ver F4: D defined and the certificate cited;
+ - v-ver F12: the S_3 binder with controls.
+ They are closed.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+3. c1-bundle: THE BUNDLE, RULE 13 ITEM BY ITEM
+-------------------------------------------------------------------------------------------------------------------------------------
+3a. The tarball.
+ - c1-bundle/e8-lr-c1.tar.gz has sha256 b9f66341a844550fcd24e0f945279228f6e6ae875b76ae628d7bd737b781445c (as reported), 24 entries.
+ - Unpacked into v-final/bundle/unpack: SHA256SUMS.txt (ffad25ec) checks 16 of 16 OK.  The tree is identical (diff -r) to
+   c1-bundle/e8-lr-c1.  c1-bundle/SHA256SUMS.txt checks OK.
+ - LF line endings, ASCII, and every shell script passes bash -n.
+ - Inputs:
+   - levi-S3.wls = c1-pre's cbd952ba;
+   - e8-levi-3.m f28d8e18 and e8-levi-4.m f87586e3 = P/work/route2e8/s0/lr/data byte for byte;
+   - e8-group-data.m 4a106673 = P/scripts/data/e8 and c1-pre's copy;
+   - README-TASK.txt = c1-pre's f749bf63.
+3b. Rule 13 (P/CLAUDE.md), item by item.
+ - Self-contained, paths from SLURM_SUBMIT_DIR: YES.
+   - job.sbatch and check.sbatch refuse (126) if SLURM_SUBMIT_DIR is not the bundle; submit.sh, status.sh and resume.sh use their own
+     location;
+   - every task path is under the bundle (datadir, outdir, ckptdir);
+   - the data it reads are shipped.  (NOTE F4: tc-launch's temporary copy in $TemporaryDirectory.)
+ - Array job: YES, --array=0-3%THROTTLE, one task per list line.
+ - Dependent fit/assembly job: a dependent CHECK job (afterany), not the C1 assembly: F1 (MINOR).
+ - Submit and resume scripts: YES (submit.sh all | todo | pilot | check | ids; resume.sh = submit.sh todo; status.sh).
+ - README says what to adjust: YES.
+   - partition and account through SBATCH_EXTRA (not by editing: the files are sum-checked);
+   - THROTTLE;
+   - JOB_MEM, TC_MEM_BYTES, JOB_TIME, TASK_BUDGET.
+ - Sized for 20 concurrent kernels counting every bundle: YES, %20 by default, 4 tasks, with the README's rule for other bundles.
+ - Every job checkpoints: the array tasks YES.  levi-S3.wls checkpoints every 2000 / 1000 monomials and resumes from the newest valid one
+   (orbit, block parameters, Levi sha256, monomial-list hash, partial-sum hash and term count checked).  The check job is stateless and
+   takes seconds (NOTE F5).
+ - Start-up retry run-guarded.sh: YES, byte-identical (64c6350f) to e8-track-survey, e8-coef, e8-thim-trk, e8-k1x, e8-sheet.  So is
+   tc-launch.wls (f43b05e2).
+ - Module loading: YES.
+   - Every script that launches wolframscript (job.sbatch, check.sbatch) sets MODULE_LOAD="${MODULE_LOAD:-Mathematica/13.2.1}" and loads
+     it;
+   - it keeps the MODULE_LOAD and WOLFRAMSCRIPT overrides;
+   - it checks command -v and exits 2 at once;
+   - this is the same pattern as the e8-track-survey bundle (common.sh);
+   - submit.sh runs the same check and refuses (exit 4, tested);
+   - the README says no module needs loading by hand.
+ - Stanage limits: YES.
+   - --time 02:30:00 and --mem 8G passed explicitly; the check job 01:00:00 and 4G;
+   - in-kernel guards below the requests: TASK_BUDGET 8400 s < 9000 s, with the start-up reserve 2075 s inside it (hard limit about
+     6325 s, soft budget about 5725 s), and TC_MEM_BYTES 6.5e9 < 85 % of 8G;
+   - the check job: 925 s in-kernel + 2075 s reserve < 3600 s, guard 3e9 < 85 % of 4G.
+ - Told when ready, not submitted: YES.
+3c. Dry run (one task at pilot size; a fresh unpack v-final/bundle/dry).
+ - The set-up:
+   - SLURM_SUBMIT_DIR = the folder, SLURM_ARRAY_TASK_ID = 0, MODULE_LOAD = none;
+   - WOLFRAMSCRIPT = my stand-in scripts/wolframscript-shim.sh, which runs "<bundle>/tc-launch.wls LIM TARGET ARGS" through run-wl-par.sh
+     with limit 540 s;
+   - list = the levi-S3 line.
+ - The chain job.sbatch -> run-guarded.sh -> the bundle's tc-launch.wls -> levi-S3.wls ran:
+   - TC_DRYRUN_ARGS limit=1000,ckpt=400,stopAfter=600: TEST-STOP after block 5 (603 monomials), checkpoint ckpt-S3-b500-m200000-6.mx
+     (2.76 MB), 29 s wall;
+   - again with limit=1000,ckpt=400: "RESUMED ... blocks 1..5 done (603 monomials), partial sum 53069 terms", PILOT-DONE at 1000 monomials,
+     1.612e-5 s per generated term, 35 s wall.
+   The log shows the script's sha256 cbd952ba.  No marker was written (dry run), as designed.
+ - check.sbatch on that folder: K0 and K1 pass (64 controls rejected); K2: levi-S3 NOT COMPLETE (pilot), the other three MISSING.  Verdict
+   NOT COMPLETE, exit 1, as it must.  OUTPUT-SHA256SUMS.txt was written.
+ - status.sh reports PILOT-DONE / MISSING and the verdict.  resume.sh (stand-ins) resumes levi-S3 from its checkpoint and chains the check
+   job.
+ - submit.sh with stand-ins (nothing submitted), all as stated:
+   - 'all' with SBATCH_EXTRA gives sbatch --parsable --array=0-3%20 --time=02:30:00 --mem=8G --export=ALL --partition=... job.sbatch
+     lists/<stamp>.lst (4 lines), then --dependency=afterany:<id> --time=01:00:00 --mem=4G check.sbatch;
+   - 'pilot' gives --array=0-1%20 with the two S_4 tasks and no check job;
+   - refusals: TC_DRYRUN_ARGS (exit 8), a busy queue (3), wolframscript missing (4), JOB_TIME 02:00:00 (6), JOB_MEM 7G (6), an altered
+     tasks.tsv (6).
+ - Binder format test (MOCK, 1b).
+   - From the bundle's own PASSED S_4 dry run, I replaced the four S_4-specific lines by their S_3 forms (v-final/mock/MOCK-NOT-A-RESULT,
+     labelled; asm8-a run with nowrite).  asm8-a's S_3 binder ACCEPTS the log format produced by the bundle's chain.
+   - The bundle's real S_4 output and real S_3 pilot output are REJECTED (2 FAIL each, status CONDITIONAL).
+   So, once levi-S3 has run, its log and result will bind (see F1 for where).
+3d. The README's times.  The numbers quoted are those of the logs:
+ - c1-pre's S_3 pilot: 1.84-1.88e-5 s per generated term in part 1 (README "1.9e-5"), 2.067e-5 in part 2, 317-370 MB;
+ - dry runs: S_3 1.587e-5 / 1.639e-5, S_3 control 1.557e-5 / 1.605e-5, S_4 full 1.583e-5 / 1.655e-5 (122.5 s / 127.7 s, 587 MB), S_4
+   control 119.7 s / 124.2 s, 591 MB;
+ - mine: 1.612e-5.
+ The projection checks:
+ - 59,082,082 x (1.56 .. 2.07)e-5 = 922 .. 1223 s;
+ - x 1.25 = 1529 s;
+ - plus orbit sum, comparison, set-up and checkpoints: 16-27 desktop-kernel minutes per S_3 task.
+ The assumption is stated (time linear in the generated terms; Stanage speed not measured; S_3 memory 1-2 GB inferred, not measured).
+ The guards leave 3.5x.
+3e. Nothing submitted.
+ - There is no sbatch, squeue or module on this machine.  Every sbatch line in c1-bundle's and my tests went to stand-ins
+   (logs/vf-sbatch-stub*.log).
+ - The tarball's results/ is empty.
+ - There is no e8-lr-c1 copy-back in P/cluster.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+4. FINDINGS
+-------------------------------------------------------------------------------------------------------------------------------------
+ F1 [MINOR; c1-bundle and c1-asm; process, rule 13 "dependent fit/assembly job"]  The post-Stanage binding of the S_3 result is specified
+    two different ways, and the bundle has no C1 assembly job.
+    What:
+     - c1-asm wrote stanage/README-DEPENDENT-JOB.txt: ship asm8-a.wls + final/ and run "asm8-a.wls mode=bundle leviS3=... leviS3log=..."
+       afterok on levi-S3.  Its summary says "the same script runs in the bundle's dependent job".
+     - The final bundle ships neither: README and check.sbatch say "no assembly job".
+     - The bundle README's AFTER THE COPY-BACK step 3 leaves the binding to "c1-asm and later stages", without a command.  It says the
+       binding includes "the VERDICT line and the sha256 recorded in it", but asm8-a's binder reads only the result and the log, not
+       VERDICT.txt.  So the outcome of the two controls and of check-c1's K0 pins would not be bound by asm8-a.
+    Effect: none on the mathematics or on what the bundle proves.  After the copy-back, C1 stays CONDITIONAL until asm8-a is run with the
+    result (3 s, desktop).  Compatibility is shown (3c, MOCK).
+    Fix (cheapest, no rebuild): record ONE procedure in the handover.  After unpacking into P/cluster/e8-lr-c1:
+     (1) sha256sum -c results/OUTPUT-SHA256SUMS.txt;
+     (2) re-run check-c1.wls with out=<scratch> and require VERIFIED;
+     (3) run asm8-a.wls from the archived c1-asm (mode=bundle, or mode=local inside the archived lr8c1 tree) with out=<scratch>,
+         leviS3=<P>/cluster/e8-lr-c1/results/levi-S3/out/levi-S3-result.m and leviS3log=<P>/cluster/e8-lr-c1/logs/levi-S3.log.  Require
+         ALL CHECKS PASSED and "C1 STATEMENT STATUS: UNCONDITIONAL";
+     (4) check that the S3 record's resultSha256 and logSha256 in the new e8-enclosures-t5.m equal the two sha256 in VERDICT.txt.
+    Alternatively, rebuild the bundle with an assembly job: asm8-a.wls + final/ (1.6 MB), --time 00:15:00, --mem 2G, after the check job
+    with VERDICT required.  Then remake SHA256SUMS and the tarball, and dry-run it again.
+ F2 [NOTE; c1-asm A0s]  The S_3 log binder requires the S_3-specific lines (the orbit line, both L2 lines, "difference: 0", "wrote
+    ...levi-S3-result.m", ALL CHECKS PASSED, no FAIL).  It does not require:
+     - the log's own "script ... sha256 cbd952ba" line;
+     - its "PASS  input e8-levi-3.m" line;
+     - that the log and the result come from the same run.
+    My MOCK kept the S_4 header lines (orbit=4, e8-levi-4.m) and was accepted.  For a genuine output this is not a gap: the result record
+    pins scriptSha cbd952ba and leviSha f28d8e18, the S_3 L2 lines are printed only by an orbit-3 run of that script, and check-c1 requires
+    the sha line.  Optional: require those two lines, and the VERDICT sha256 as in F1 (4).
+ F3 [NOTE; c1-bundle check.sbatch]  OUTPUT-SHA256SUMS.txt hashes *.log, *.m, DONE, FAILED and VERDICT.txt.  The logs of earlier runs of a
+    resumed task (*.log.prev-*), start-up-failure logs and slurm-*.out/.err are copied back but not hashed.  The binding needs only the
+    final log and the result, which are hashed.
+ F4 [NOTE; c1-bundle README]  "Nothing outside the bundle directory is read or written" is slightly too strong.  tc-launch.wls writes a
+    temporary copy of the target into $TemporaryDirectory and deletes it, and the kernel uses the user's Wolfram base directory.  This is
+    the same in every E8 bundle (identical tc-launch.wls) and harmless.
+ F5 [NOTE; rule 13 "every job checkpoints"]  The check job does not checkpoint.  It is stateless, takes seconds, and can be run again at
+    any time (bash submit.sh check).  Acceptable.
+ F6 [NOTE; c1-asm A6]  Four of the 29 controls test a literal inequality rather than running the check on an altered input:
+     - "Ebar = m_ab/2 on both corners";
+     - "a wrong first correction";
+     - "a wrong critical value";
+     - "a swapped C pair".
+    The checks they stand for are shown non-vacuous elsewhere: asm8-a's level-swap, LB-enlargement, TA2/TA7 and one-byte controls, and
+    my VC controls, which run my code on altered inputs.  No fix needed.
+ F7 [NOTE; carried: c1-asm N2 = v-ver F1 = v-att F4]  The colliding pairs at E2&E1 and p1 are only illustrated.  C1 does not use them.
+ F8 [NOTE; v-final run history]  vf-asm run 1 (logs/vf-asm-run1-control-undersized.log): all 50 checks passed, but one control failed.
+    The control enlarged E_1 + E_6 by 100 s^5 in the SUM.  That lowers LB(s0) by 100 s0^4 = 0.0045, which is less than the margin
+    LB(s0) - 98/25 = 0.0078: an undersized control, not a defect of the check.  I strengthened it to 100 s^5 on EACH (0.0091 > 0.0078,
+    as asm8-a's control), and the run of record passes 65 of 65.  No check was weakened.
+ F9 [NOTE; packaging, as v-ver F6 / c1-bundle B6]  All of lr8c1, v-final included, lives in the session scratchpad.  Copy
+    e8-lr-c1.tar.gz to P/scripts/ and archive lr8c1 with its SHA256SUMS.  v-final/rep and v-final/bundle are re-creatable copies; their
+    sha256 lists are in rep/m/MIRROR-SHA256.txt and the tarball's SHA256SUMS.txt.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+5. PER-CORNER STATUS (as assembled; all bound by sha256; t0 = 5, s0 = 41043/500000)
+-------------------------------------------------------------------------------------------------------------------------------------
+ Every corner is CERTIFIED-LOCAL, CONDITIONAL on H1(i = 3).
+   corner   label   E_b(5)          sha256
+   C-       6       9.02459e-6      95fa41bf
+   C+       1       9.02459e-6      630d4470
+   E2&E1    4'      5.75592e-5      a6d4df1e
+   E4&E5    5       2.04370e-5      a9630c0b
+   p8       3'      4.15119e-9      66daf3b8
+   E5&E6    4       1.85496e-5      67e5e9d3
+   p1       2'      4.63067e-7      c4b69da7
+   E6&E7    3       2.33323e-5      71a3cd7a
+   p7       2       6.07938e-5      01ea2293
+ These are 6-digit upward roundings, checked in V7.  None is PENDING-STANAGE and none FAILED.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+6. OPEN ITEMS
+-------------------------------------------------------------------------------------------------------------------------------------
+ - H1(i = 3): the user submits e8-lr-c1 on Stanage (cd ~/TypeECRC/scripts && tar xzf e8-lr-c1.tar.gz && cd e8-lr-c1 &&
+   SBATCH_EXTRA="--partition=... --account=..." bash submit.sh all), copies back with the README's tar command, and the main session
+   binds the result by the procedure of F1.  Until then C1 is CONDITIONAL.
+ - Decide F1: the handover procedure (no rebuild) or a rebuilt bundle with an assembly job.
+ - C2 (labels, N_b, the link at t1 in [5, 6]), C3, and the optional items carried (F7; node E_b sharpening; t0 < 5).
+ - Archive lr8c1 into the project; packaging under rule 11 with the location block.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+7. FILES (LR8C1/v-final; sha256 prefixes; SHA256SUMS.txt holds the full list)
+-------------------------------------------------------------------------------------------------------------------------------------
+ REPORT.txt                          this report
+ scripts/vf-asm.wls          08542930   independent exact check of the assembled files (V0-V9, VC)
+ scripts/vf-mock.wls         57b6bd30   builds the labelled MOCK of 3c (format test only)
+ scripts/mk-mirror.sh        fe922436   byte-copy mirror for the mode=local rerun
+ scripts/wolframscript-shim.sh ff6f5714 WOLFRAMSCRIPT stand-in for the dry run (calls run-wl-par.sh)
+ scripts/sbatch-stub.sh      6bd2736e   records sbatch arguments, submits nothing
+ scripts/squeue-stub.sh      8264aee0
+ logs/vf-asm.log (eed693e0, run of record), vf-asm-run1-control-undersized.log (223d0c16), vf-asm8-a-local.log (d92cf69b),
+ vf-asm8-a-bundle.log (588aac36), vf-steps156-d.log (9bae75c0), vf-binder-MOCK-format-test.log (eb28c650), vf-binder-neg-bundleS4.log
+ (c9a62402), vf-binder-neg-bundleS3pilot.log (7097c7f1), vf-dry-levi-S3-a.out (c89b547d), vf-dry-levi-S3-b.out (9d3ccfea), vf-dry-check.out
+ (ee351901), vf-dry-status.out, vf-dry-resume-stub.out, vf-submit-tests.log (b7803465), vf-sbatch-stub*.log, vf-shim-calls.log, vf-mock.log
+ data/local/e8-enclosures-t5.m 40a067c1, -compact-t5.m 38f9b1b0 (= c1-asm's); data/bundle/... 9da14699, 49b8b5cb (= c1-asm's bundle-sim)
+ mock/MOCK-NOT-A-RESULT/             the MOCK (README-MOCK.txt says so); never bind or ship
+ rep/m/ (mirror, MIRROR-SHA256.txt cec756c3), rep/b/ (relocated asm8-a + final), rep/s156/ (steps156-d copy)
+ bundle/e8-lr-c1.tar.gz (b9f66341, copy), bundle/unpack, bundle/dry (the dry-run folder, its logs and results), bundle/shtest
+ Re-run (from v-final/scripts): bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 vf-asm.wls > ../logs/vf-asm.log 2>&1
+ (after scripts/mk-mirror.sh and the two asm8-a runs of 1b, which write data/local and data/bundle).

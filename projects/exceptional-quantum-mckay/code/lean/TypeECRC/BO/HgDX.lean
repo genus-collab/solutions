@@ -1,0 +1,85 @@
+module
+
+public import TypeECRC.BO.Link
+public import TypeECRC.BO.Ages
+public import TypeECRC.HgDX
+
+/-!
+# eq:hgDX on the 8 classes of 2O (abstract `D_X`)
+
+The general identity `TypeECRC.hgDX_paper` instantiated at `G = 2O`, `C = I = Fin 8`, `K = ℚ(√2)`,
+the certified table `chi`, the paper's ages (`0` on `{1}`, `1` on the seven other classes), any
+commutative `KO`-algebra `A`, any unit `ν` of `A`, and any diagonal `D_X = diag(d_c)`:
+
+  `(Ψ R)_{cb} = ν^{-δ_{c0}} d_c χ_b(γ_c)/|C(γ_c)|`,  i.e. `Ψ R = Δ_pre⁻¹ D_X (χ̄)⁻¹`,
+
+with `χ̄ = X.map σ = X` the conjugate table (`σ = id`; `hgDX_2O`, `hgDX_2O_matrix`). For 2O every class
+is self-inverse (`invClass_eq : c̄ = c`), so the hypothesis `d_{c̄} = d_c` of the general layer holds
+for EVERY `d` and does not appear. `hgDX_2O_ages`: the case `d_c = Φ(f_c)`.
+-/
+
+@[expose] public section
+
+open Matrix
+
+namespace TypeECRC
+
+namespace BO
+
+/-- the class of the inverse: `c̄ = c` -/
+theorem invClass_eq (c : Fin 8) : classData.invClass c = c := by
+  rw [ClassData.invClass, classOf_eq, classData_rep, rep_inv]
+
+/-- the paper's ages on `Fin 8`: `0` on `{1}`, `1` elsewhere -/
+theorem paperAge_eq (c : Fin 8) : paperAge classData c = if c = 0 then 0 else 1 := by
+  rw [paperAge, classOf_one]
+
+variable {A : Type*} [CommRing A] [Algebra KO A]
+
+/-- **eq:hgDX for 2O**: `(Ψ R)_{cb} = ν^{-δ_{c0}} d_c χ_b(γ_c)/|C(γ_c)|`, any `d` -/
+theorem hgDX_2O (ν : Aˣ) (d : Fin 8 → A) (c b : Fin 8) :
+    (Psi classData chi ν (paperAge classData) * Rop classData chi d) c b =
+      (if c = 0 then ((ν⁻¹ : Aˣ) : A) else 1) * d c * algebraMap KO A (chi b (rep c) / (cent c : KO)) := by
+  have hinv' : ∀ c, d (classData.invClass c) = d c := fun c => by rw [invClass_eq]
+  rw [hgDX_paper chi_isClassFn card_ne chi_firstOrth rfl ν d hinv' c b, classOf_one, classData_rep,
+    card_centralizer_rep]
+
+/-- **eq:hgDX for 2O, matrix form**: `Ψ R = Δ_pre⁻¹ D_X (χ̄)⁻¹`, `χ̄ = X.map σ`, `σ = id` -/
+theorem hgDX_2O_matrix (ν : Aˣ) (d : Fin 8 → A) :
+    Psi classData chi ν (paperAge classData) * Rop classData chi d =
+      diagonal (fun c => (if c = 0 then ((ν⁻¹ : Aˣ) : A) else 1) * d c) *
+        (((BO.X).map sigma)⁻¹).map (algebraMap KO A) := by
+  have hinv' : ∀ c, d (classData.invClass c) = d c := fun c => by rw [invClass_eq]
+  rw [hgDX_matrix sigma chi_inv_sigma chi_isClassFn card_ne chi_firstOrth ν
+    (paperAge classData) d hinv']
+  ext c b
+  rw [diagonal_mul, diagonal_mul, units_pow_paperAge_sub_one, classOf_one]
+  rfl
+
+/-- **eq:hgDX for 2O with `D_X|_c = Φ(f_c)`** -/
+theorem hgDX_2O_ages (ν : Aˣ) (Φ : ℚ → A) (c b : Fin 8) :
+    (Psi classData chi ν (paperAge classData) * Rop classData chi (fun c => Φ (fQ c))) c b =
+      (if c = 0 then ((ν⁻¹ : Aˣ) : A) else 1) * Φ (fQ c) *
+        algebraMap KO A (chi b (rep c) / (cent c : KO)) :=
+  hgDX_2O ν (fun c => Φ (fQ c)) c b
+
+/-- the order-0 part: `Ψ_{cb} = ν^{-δ_{c0}} χ_b(γ_c)/|C(γ_c)|` -/
+theorem Psi_2O (ν : Aˣ) (c b : Fin 8) :
+    Psi classData chi ν (paperAge classData) c b =
+      (if c = 0 then ((ν⁻¹ : Aˣ) : A) else 1) * algebraMap KO A (chi b (rep c) / (cent c : KO)) := by
+  rw [Psi_eq chi_isClassFn, units_pow_paperAge_sub_one, classOf_one,
+    TypeECRC.Ybar_eq_div_centralizer (D := classData) card_ne c b, classData_rep, card_centralizer_rep]
+
+/-- the frame `(f̃_b)` of 2O is orthonormal -/
+theorem ftil_orthonormal_2O (ν : Aˣ) (a b : Fin 8) :
+    etaBar KO classData ν (ftil classData chi ν a) (ftil classData chi ν b) = if a = b then 1 else 0 :=
+  etaBar_ftil chi_isClassFn card_ne chi_firstOrth ν a b
+
+/-- `R` is the matrix of `P = diag(d)` in the frame `(f̃_b)` (2O) -/
+theorem P_ftil_2O (ν : Aˣ) (d : Fin 8 → A) (b : Fin 8) :
+    Pop d (ftil classData chi ν b) = ∑ a, Rop classData chi d a b • ftil classData chi ν a :=
+  P_ftil chi_isClassFn card_ne chi_firstOrth rfl ν d b
+
+end BO
+
+end TypeECRC

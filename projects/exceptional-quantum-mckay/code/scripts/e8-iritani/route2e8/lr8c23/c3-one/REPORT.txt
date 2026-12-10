@@ -1,0 +1,395 @@
+E8 LARGE RADIUS, STAGE C3 (WORKFLOW lr8c23) -- AGENT c3-one: FIRST IMPLEMENTATION OF THE STABILITY CERTIFICATE FOR t >= 5
+(the E8 analogue of thm:E6Istab and lem:E6Iencl's consequences for the classes of the nine canonical strings, Step 6 with lem:E6Itaut)
+=====================================================================================================================================
+Folder: LR8C23/c3-one, LR8C23 = <scratch>/scratchpad/lr8c23
+15-16 Oct 2026, desktop.  Nothing was written, moved or run under P = G:/My Drive/Projects/TypeECRC or <user home>/tc-local except the
+runner P/work/e6i/run-wl-par.sh (one kernel at a time, limit 540 s; the longest run took 294 s).  The folder of c3-two was not read.  No
+plan mode, no Monitor, no SendMessage.  Kinds: EXACT (machine identity or exact rational inequality), BALL (certified in outward-rounded
+exact rational interval arithmetic), HAND (proved by hand here, on certified inputs), CITED (proved elsewhere, named), NUM (numerical, never a
+proof step), OPEN.  The E7 role mirrored: P/work/route2e7/lr7c23/c3-one (s1-lib.wl, s1-a..d.wls, REPORT.txt).
+Notation (brief section 1): tracker order j = 1..9 for the labels 1, 2, 2', 3, 3', 4, 4', 5, 6 at the corners C+, p7, p1, E6&E7, p8, E5&E6,
+E2&E1, E4&E5, C- (levels 199, 210, 204, 206, 202, 203, 200, 201, 199); an obstacle (c, n) = ell_c + 2 pi i n.  Ids are written with the
+LABEL of c, e.g. (6,1) = ell_6 + 2 pi i at C-, (3,-6) = ell_3 - 12 pi i at E6&E7 (data files store the tracker index: (9,1), (4,-6)).
+s = e^{-t/2}; Q_k = e^{i pi marks_k/60} s^{2 d_k}; r = e^{i pi/20} s.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+0. VERDICT
+-------------------------------------------------------------------------------------------------------------------------------------
+The E8 analogue of thm:E6Istab is CERTIFIED for every t >= 5, under the hypothesis N = (0, 8, 7, 7, 7, 8, 7, 7, 7) and C1's enclosures,
+with every clause as requested: (A), (B0), (B1) including the CONSTANT sign of every crossing pair AND of every plateau pair (unlike E7, no
+plateau side changes: E8's large-t plateau forms vanish only at t* = 2.116 < 5), (B2), (S4) with the start-wedge radius of M1, and in
+addition (S3) (every C partner behind the vertex on both legs, with its certified direction -19 pi/20 +- 0.0058 rad and distance
+4 s (1 +- 0.0058)).  5368 conditions, each certified on two complete covers of [5, infinity) (cover A: [5, 20] in 11 pieces + the tail box
+t >= 20; cover B: [5, 12] in 10 pieces + the tail box t >= 12); NO piece needed bisection; NO condition changes sign on [5, infinity).
+Consequence (Step 6, HAND with lem:E6Itaut): the nine canonical bend lists are valid at every t >= 5, their classes are constant on
+[5, infinity), and their combinatorial type is constant and EQUAL to LR8/b1's skeleton field by field (9 starts, 582 crossing lift intervals,
+229 vertices = 56 C-turns (all counterclockwise, 8 hairpins) + 54 U-turns + 119 passes; 874 events).  No same-argument event, insert,
+release or far-end switch occurs for t >= 5.  Every piece is CERTIFIED-LOCAL; there is NO Stanage task (stanage/NO-TASKS.txt).
+Runs of record (all on frozen code; ALL CHECKS PASSED; no kernel message):
+  s8-a.wls          inputs, exact positions, lift reconciliation, window lemma, partner bound, all 5368 conditions, large-t forms, the type vs b1
+                                                       68 passed, 0 failed, 7 of 7 controls   logs/s8-a.log        241.6 s
+  s8-b.wls A p/3    THE CERTIFICATE, cover A ([5, 20] + tail t >= 20), parts p = 1, 2, 3
+                                                       14 + 14 + 14 passed, 0 failed          logs/s8-b-A-p{1,2,3}of3.log  167.2 + 164.1 + 162.7 s
+  s8-b.wls B p/3    THE CERTIFICATE, cover B ([5, 12] + tail t >= 12), parts p = 1, 2, 3
+                                                       14 + 14 + 14 passed, 0 failed          logs/s8-b-B-p{1,2,3}of3.log  156.3 + 154.4 + 151.7 s
+  s8-c.wls 1, 2, 3  controls on altered positions      9 + 8 + 10 passed, 4 + 2 + 5 = 11 of 11 controls   logs/s8-c-{1,2,3}.log  294.3 + 167.8 + 202.5 s
+  s8-n.wls          numerical sanity on the 400-digit critical values (NOT part of the proof)
+                                                       18 passed, 0 failed, 2 of 2 controls   logs/s8-n.log        216.5 s
+  s8-d.wls          assembly: binding by sha256, both covers complete, class minima, the type vs b1, data/stab-one.m
+                                                       29 passed, 0 failed, 9 of 9 controls   logs/s8-d.log          9.1 s
+Verdict code: DONE.  Open items (section 8): the hypothesis N (stage C2, c2-link in parallel), the cited inputs (C1's I1-I4,
+lem:E6Itaut), and two HAND arguments on certified inputs (S3 "outside the turn", S4 "start wedge") for the C4 review.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+1. THE STATEMENT ESTABLISHED
+-------------------------------------------------------------------------------------------------------------------------------------
+INPUTS (read only; sha256 checked at run time, s8-a A0): C1's files of record LR8C1/post-s3/bind/asm/out/e8-enclosures-t5.m (6afcd0bb...)
+and e8-enclosures-compact-t5.m (120d2e87...; hash only), F/work/route2e8/cert8/tracker/data/e8-defdata.m (cf25a987...: the canonical
+strings), LR8/a1/e8-corners.m (05571af1...: corner table cross-check), LR8/b1/data/b1-geom.m (0c0481a1...: comparison only),
+LR8C1/v-kraw2/data/kr2e8-containment.m (73a73cb0...: the principal lifts, comparison only), LR8C1/c1-asm/data/steps156-c-truth.m
+(4759de43...: numerical sanity only).
+HYPOTHESIS (H).  For t >= 5 the continued logarithms ell_b (principal as t -> 0+, the logarithms in which the certificate labels the
+obstacles) satisfy ell_b = ell1_b + 2 pi i N_b + theta_b, |theta_b| <= E_b(t), with C1's ell1_b and E_b and N = (0, 8, 7, 7, 7, 8, 7, 7, 7)
+in tracker order.  This is C1 (b) together with the values of N, which stage C2 certifies; the theorem is stated with these N, as
+thm:E6Istab is stated with eq:E6IN.
+
+POSITIONS (EXACT; s8-a A1).  ell1_b + 2 pi i N_b = L_b t + l_b + i pi y_b + psi_b(t), checked as an exact symbolic identity against C1's
+ell1 Functions (logs of rationals reduced to log 2, log 3, log 5; arguments of the other Logs expanded):
+  b (tracker)  1 (C+)            2 (p7)          2' (p1)      3 (E6&E7)           3' (p8)      4 (E5&E6)          4' (E2&E1)        5 (E4&E5)        6 (C-)
+  L_b          199               210             204          206                 202          203                200               201              199
+  l_b          0                 -log(3125/256)  -log(27/4)   -log(256/27)        -log 4       -log(27/4)         -log 4            -log 4           0
+  y_b          -113/12           73/12           89/20        313/60              83/15        191/30             331/60            11/2             55/12
+  psi_b        2Log(1+r)+        Log(1-5Q7/4)    Log(1-3Q1/2) Log(1-4Q6/3-3Q7/4)  Log(1-2Q8)   Log(1-3Q5/2-2Q6/3) Log(1-Q1/2-2Q2)   Log(1-2Q4-Q5/2)  2Log(1-r)+
+               Log(1+r(Q2+Q4+Q8))                                                                                                                  Log(1-r(Q2+Q4+Q8))
+  o_b          1                 2               4            2                   6            2                  2                 2                1
+  E_b order    5                 4               6            4                   8            4                  4                 4                5
+y_b = phaseOverPi_b + arg(lambda*_b)/pi + 2 N_b; all y_b lie in (1/60) Z.  The c-term expansion reproduces C1's cAlongPathS exactly.  The
+corner table of LR8/a1 agrees with the C1 file in label, level, phase, model, lambda*, log lambda*_can, c_p, g_p and N_b.
+Same and close limiting arguments (EXACT): y_a - y_b is in 2 Z for exactly one pair, the node pair (1, 6) (y_1 - y_6 = -14); the next
+closest pairs are exactly (4', 5) and (3', 4') at distance pi/60 (LR8/a1 2.4 (iii), risk R7).
+THE TWO LIFT CONVENTIONS RECONCILED (s8-a A4; BALL + EXACT).  The principal logarithm is Log u_b = ell1_b + 2 pi i M_b + theta_b for every
+t >= 5 with M = (5, 5, 5, 4, 4, 5, 4, 4, 5) in tracker order: M_b is the integer with |phase_b + argQ_b + 2 M_b| < 1, and
+pi |phase_b + argQ_b + 2 M_b| + sup_{t>=5} |d_b| < pi is certified, so Im(Log u_b) stays in (-pi, pi) on all of [5, infinity).  These M_b are
+EXACTLY LR8C1/v-kraw2's principal-log lifts (5 for C-, C+, p1, E5&E6, p7; 4 for E2&E1, E4&E5, E6&E7, p8) and LR8/a1's largeTArgOverPi.
+Hence for t >= 5 the continued logarithm is ell_b = Log u_b + 2 pi i K_b with K = N - M = (-5, 3, 2, 3, 3, 3, 3, 3, 2) (tracker order): the
+winding of ell_b on (0, 5] relative to the principal branch.  The two conventions are consistent; they differ by these constant integers.
+
+THEOREM (E8 stability for t >= 5; certified under (H)).  For every t >= 5:
+ (A) For each of the 36 pairs a != b, Im(ell_a - ell_b) is not in 2 pi Z.  Precisely m_ab := Im(ell_a - ell_b) - 2 pi n_ab, n_ab the integer
+     nearest to (y_a - y_b)/2, satisfies 0 < |m_ab| < 2 pi with a constant sign (72 certified margins).  For the 35 pairs with y_a - y_b not in
+     2 Z, |m_ab| >= 0.04970 on [5, 6] and >= 0.05236 for t >= 20 (limit pi/60 = 0.052360 for (4', 5) and (3', 4')).  The node pair is
+     decided by the first corrections (rmk:E6Imargins (a)): m_16 = Im[4 artanh(r) + 2 artanh(r y)] + O(E) = 4 sin(pi/20) s + O(s^3) > 0,
+     certified m_16/s >= 0.6191 for all t >= 5 (limit 4 sin(pi/20) = 0.625738); 2 pi - m_16 > 6.23.
+ (B0) sign Re(ell_a - ell_b) = sign(L_a - L_b) whenever L_a != L_b (35 pairs, normalised margin >= 0.6883), and Re ell_1 > Re ell_6 with
+     Re(ell_1 - ell_6) = 4 cos(pi/20) s + O(s^3) >= 3.926 s.  This restates C1 (a)'s strict modulus order 6 < 1 < 4' < 5 < 3' < 4 < 2' < 3 < 2.
+     In particular 2 (p7) is the unique label of maximal Re ell and the far end is e_f(t) = log 50 + Re ell_2(t) + i pi k0.
+ (B1) For every canonical string, every edge [A, B] and every obstacle (c, n) other than A and B (all labels c, all n in Z, the start of the
+     string included), (c, n) is not on [A, B].  The sign of c = Im[(O - A) conj(B - A)] is constant on [5, infinity) for every one of the
+     1166 crossing pairs AND every one of the 114 plateau pairs (a C-turn vertex or a C start and its partner); the far pairs have
+     f < 0 (938) or f > |B - A|^2 (1110) on all of [5, infinity); the same-level pairs (1185) and the last-edge pairs (384) have c of constant
+     sign.  The plateau sides: +1 (left) w.r.t. the incoming edge and -1 (right) w.r.t. the outgoing edge at all 56 C-turns; at the start
+     (1,0) of T[1] the partner (6,-7) is on the side -1, at the start (6,1) of T[6] the partner (1,8) on the side +1.
+ (B2) side * T > 0 at each of the 221 bends that are not hairpins.  The 8 hairpins are the bends at (1,1) between two visits of (3,-6), one in
+     each string except T[1].
+ (S3) (added, LR8/b1 (S3)).  Every vertex on the level of C is a lift (1, k) of C+ with dIn = -1, dOut = +1 and side +1 (all 56 C-turns
+     counterclockwise).  Its partner O = (6, k - 7) (same local lift k) satisfies O = V - 4 r (1 + eps) with |eps| <= epsC = 0.005708 (so
+     direction -19 pi/20 within 0.00571 rad, distance 4 s (1 +- 0.0058)), and lies BEHIND the vertex on both legs: f > |B - A|^2 on the
+     incoming edge (56) and f < 0 on the outgoing edge (56); the partner (6,-7) of the start (1,0) of T[1] lies behind the start (f < 0).
+ (S4) (LR8/b1 (S4) with the radius of finding M1).  The starts are outward for 1 (C+, k = 0), 2' (p1, 8), 3' (p8, 7), 4 (E5&E6, 8), 4' (E2&E1,
+     7), 5 (E4&E5, 7), 6 (C-, 8) and inward for 2 (p7, 8) and 3 (E6&E7, 7), the inward ones clockwise (first edge in (-pi, -3 pi/4)); every
+     first edge satisfies |Re(B - A)| > |Im(B - A)|, i.e. | |theta| - pi/2 | > pi/4 (which implies b1's > 1/2 and b2's > pi/4); the partner
+     (1,8) of the start (6,1) of T[6] lies in the open first quadrant at the start (Re(O - A) >= 3.926 s, Im(O - A) >= 0.6191 s; direction
+     +pi/20 within 0.00571 rad), and the first edge of T[6] falls (theta in (-pi/4, 0)).  The wedge between each first edge and the horizontal
+     ray of its start contains no obstacle in the start's local region (out to the nearest other corner level): HAND, section 5.
+CONSEQUENCE (Step 6 with lem:E6Itaut; HAND, section 5): the canonical bend lists are valid at every t >= 5, their classes are constant on
+[5, infinity), and the combinatorial type is the same for all t >= 5 and equal to LR8/b1's skeleton.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+2. THE CONDITIONS (s8-a A5; data/s8-conds.m 80fcf8d2...)
+-------------------------------------------------------------------------------------------------------------------------------------
+Enumeration (Step 5, the imaginary window).  For every edge [A, B] of the 9 canonical strings (238 edges, 229 bends), every obstacle (c, n)
+with leading height pi (y_c + 2n) in [pi (ymin - 2), pi (ymax + 2)] (ymin, ymax: the leading heights of A and B in units of pi; the far end
+has the exact height pi k0), all 9 labels, all such n, except A and B themselves: 4897 (edge, obstacle) pairs, 34 of them own-start pairs.
+Window lemma (BALL; s8-a A4, re-checked in every s8-b part).  sup_{t >= 5} |psi_b + theta_b| <= (0.1649, 8.519e-3, 6.857e-5, 1.416e-2,
+6.160e-7, 1.472e-2, 1.365e-2, 3.486e-3, 0.1720) in tracker order, all < pi/2.  Leading heights lie in pi (1/60) Z, so an obstacle outside
+the window lies at least (2 + 1/60) pi outside the leading height range of the edge; (2 + 1/60) pi > 2 max |d_b|, so its height stays outside
+the actual height range of the edge (whose ends move by at most max |d_b|, the far end not at all) for every t >= 5.  No other (edge,
+obstacle) pair needs checking.
+The class "last edge" (E8 addition).  The nine last edges run from a lift of 2 (p7) to the far end; their ends lie on one level at leading
+order (Re(B - A) = log 50 + O(s)) while Im(B - A) is up to 8 pi.  For an obstacle below such an edge the foot f = Re[(O - A) conj(B - A)] is
+dominated by Im(O - A) Im(B - A) for t up to about 40, so E7's choice f < 0 ("far-behind") would change sign at finite t.  E8 uses c instead:
+its leading coefficient -(L_O - 210) pi (k0 - y_A) is nonzero, F0 >= 71 (EXACT sign check: s8-a A5).
+Classes (exact classification by the leading data L, l, y; weight t^k s^m; F0 = the t -> infinity limit of the normalised margin):
+  kind  class                                number  margin                                    weight     leading form F0
+  A     bounded (y_a - y_b not in 2Z)          35    m_ab                                      1          pi (y_a - y_b - 2 n_ab), |F0| >= pi/60
+  A     same limiting argument (node pair)      1    m_16                                      s          4 sin(pi/20) = 0.62574
+  A     the 2 pi sides                         36    2 pi - sign * m_ab                        1          >= 3.299 (bounded), 2 pi (node)
+  B0    levels                                 35    Re(ell_a - ell_b)                         t          L_a - L_b
+  B0    C pair                                  1    Re(ell_1 - ell_6)                         s          4 cos(pi/20) = 3.95075
+  B1    regular crossings                    1166    c                                         t          pi C1, C1 != 0 rational (min 23 pi/60 = 1.2043)
+  B1    same-level pairs                     1185    c                                         t (1)      2 pi dn dL (bounded weight on the last edges: 2 pi dn log 50)
+  B1    last edge                             384    c                                         t          -(L_O - 210) pi dy_edge (>= 71)
+  B1    foot behind the edge (far-behind)     938    f = Re[(O - A) conj(B - A)] < 0           t^2        dL_OA dL_BA < 0 (|.| >= 1)
+  B1    foot beyond the edge (far-beyond)    1110    f - |B - A|^2 > 0                         t^2        dL_OB dL_BA > 0 (>= 1)
+  B1    plateau pairs                         114    c                                         t s        -+4 sin(pi/20) |dL| (4.380 at dL = 7, 3.129 at 5, 6.883 at 11)
+  B2    turns                                 221    T = Im[(V_k+1 - V_k) conj(V_k - V_k-1)]   t          pi T1, T1 != 0, sign = side
+  S3    partner behind A / beyond B        57 / 56   f < 0 / f - |B - A|^2 > 0                 t s        -+4 cos(pi/20) |dL| + ...
+  S4    direction / rotation / non-vertical 9/9/9    Re(B-A) / Im(B-A) / Re((sR + i sI)(B-A))  t / 1 / t  dL / pi dy / |dL|
+  S4    C- start partner (T[6])                 2    Re(O - A), Im(O - A)                      s, s       4 cos(pi/20), 4 sin(pi/20)
+  total                                      5368
+Every margin decomposes EXACTLY as M00 + t A(d) + B(d) + Q(d) with an admissible weight (symbolic; also numerically, from an independent code
+path, in s8-n N1: deviation 0 at t = 5 and 20).  Every condition has a certified nonzero F0.  The certified F0 signs equal the exact leading
+forms (sign C1, sign of the last-edge coefficient, sign T1, sign of pi m_q, sign(L_a - L_b)).  There are NO crossings of order 1/t and none
+degenerate to all orders (unlike E6: 20 and 1; as in E7), and no bounded turn: every turn grows like t.  No obstacle lies on the level of an
+edge end with another l.  The degenerate margins (M00 = 0) are exactly: the node pair, the C pair, the 114 plateau pairs, the 113 (S3), the
+2 (S4) partner conditions (231, the "C set").
+Large-t forms (s8-a A5b, BALL): the explicit part of every normalised margin at s = 0, F_lead(u), u = 1/t in [0, 1/5], is certified of the
+sign of F0 for ALL 5368 conditions (bisection in u, depth <= 14): no condition has a large-t form changing sign on [5, infinity), so every sign
+schedule is the single segment [5, infinity) (E7 had two plateau exceptions).  For the plateau pairs at the E6&E7 legs the leading form is
+c = 4 s [sin(pi/20)(7 t - log(256/27)) - (19 pi/30) cos(pi/20)] + O(s^2) (incoming; the outgoing hairpin leg and the start of T[1] with the
+opposite sign), which vanishes at t* = (log(256/27) + (19 pi/30) cot(pi/20))/7 = 2.116 < 5; at the p1 legs
+c = -4 s [sin(pi/20)(5 t - log(27/4)) + (2 pi/15) cos(pi/20)] + O(s^2) has no zero for t > 0; at the start of T[6]
+c = 4 s [sin(pi/20)(11 t - log(3125/256)) + (pi/2) cos(pi/20)] + O(s^2) > 0.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+3. THE CERTIFICATE (s8-b; method of the proof of thm:E6Istab, Steps 1-4; library s8-lib.wl, port of E7's s1-lib.wl)
+-------------------------------------------------------------------------------------------------------------------------------------
+Step 1 (exact form; EXACT): every margin is Re or Im of p1 conj(p2) or of w p1 (w a Gaussian rational), p1, p2 signed sums of positions,
+2 pi i n and the far end; with d_b = psi_b + theta_b, M = M00(t) + t A(d) + B(d) + Q(d) exactly, M00 of degree <= 2 in t over
+Q[pi, log 2, log 3, log 5], A, B real-linear, Q quadratic; verified symbolically for all 5368 margins (remainder 0).
+Step 2 (normalisation): w = t^k s^m from the leading term; F = M/w is a polynomial in u = 1/t, s, v = t s, H_b, conj H_b (psi_b = s^{o_b} H_b)
+plus enclosure terms, with no negative power of s (order conditions checked for every margin).
+Step 3 (boxes; HAND): t in [ta, tb]: (u, s, v) in [1/tb, 1/ta] x [e^{-tb/2}, e^{-ta/2}] x [ta e^{-tb/2}, tb e^{-ta/2}]; all t >= T1:
+[0, 1/T1] x [0, e^{-T1/2}] x [0, T1 e^{-T1/2}] (t e^{-t/2} decreases for t > 2).  H_b through g(z) = Log(1+z)/z by a Horner sum with the tail
+bound rho^{K+1}/((K+2)(1 - rho)), |z| < 1/2; E_b(s)/s^j by Horner at the upper end of s (non-negative coefficients, every partial result
+rounded up); the theta terms bounded by (|alpha| + |beta|) E_b.
+Step 4 (BALL): exact rationals rounded outward to 2^-256 after every operation; pi by Machin; log 2, 3, 5 by atanh series with a geometric
+tail; sin, cos by alternating series; e^{-x} by alternating series and powers; exact integer square roots.  No float enters a decision.
+  Cover A: pieces [5,6], [6,7], ..., [11,12], [12,14], [14,16], [16,18], [18,20] and the tail box t >= 20 (T1 = 20); 5368 x 12 evaluations.
+  Cover B: pieces [5,11/2], [11/2,6], ..., [15/2,8], [8,9], [9,10], [10,11], [11,12] and the tail box t >= 12 (T1 = 12); 5368 x 11.
+  Each cover in three parts (positions i with i = p mod 3); s8-d checks that the parts are disjoint, cover all 5368 conditions, were made
+  from the same record file, library and script (sha256), and that every segment is tiled exactly with no failed piece and a certified tail.
+  Every piece certified at depth 0 (no bisection needed, maxDepth 12 allowed).
+Certified minimal normalised margins (lower bounds of sign * M/w; data/stab-one.m "classMinima"; s8-d D1):
+  class                                number  [5,6]      [5,20]     t>=20      [5,12]     t>=12      max R/explicit
+  A bounded                              35    4.970e-2   4.970e-2   5.236e-2   4.987e-2   5.236e-2   1.567e-3  (the pair (4',5))
+  A bounded, 2 pi side                   35    3.271      3.271      3.299      3.271      3.298      2.6e-5
+  A node pair (m_16/s)                    1    0.6191     0.6191     0.6257     0.6237     0.6250     3.6e-4
+  A node pair, 2 pi side                  1    6.230      6.230      6.283      6.231      6.282      2.9e-6
+  B0 C pair (Re(ell_1 - ell_6)/s)         1    3.926      3.926      3.951      3.944      3.948      5.6e-5
+  B0 levels                              35    0.6883     0.6883     0.9307     0.6885     0.8841     1.9e-5
+  B1 far-behind                         938    0.6834     0.6834     0.9303     0.6838     0.8830     3.0e-5
+  B1 far-beyond                        1110    1.001      0.9999     1.000      0.9999     1.000      3.0e-5
+  B1 last edge                          384    71.27      71.27      73.58      71.28      73.07      8.7e-6
+  B1 plateau                            114    2.440      2.440      3.129      2.497      3.125      7.2e-4
+  B1 regular crossings                 1166    1.201      1.201      1.204      1.230      1.198      4.7e-4
+  B1 same-level                        1185    6.285      6.283      6.283      6.283      6.283      1.6e-5
+  B2 turns                              221    0.6368     0.6306     0.6283     0.6321     0.6283     7.2e-4
+  S3 partner behind A                    57    17.92      17.92      19.36      18.02      19.09      6.8e-5
+  S3 partner beyond B                    56    25.79      25.79      27.27      25.93      27.00      6.8e-5
+  S4 C- start partner                     2    0.6191     0.6191     0.6257     0.6237     0.6250     3.6e-4
+  S4 direction                            9    1.000      1.000      1.000      1.000      1.000      1.6e-5
+  S4 non-vertical                         9    0.9898     0.9898     0.9974     0.9905     0.9956     3.2e-5
+  S4 rotation                             9    4.970e-2   4.970e-2   5.236e-2   4.987e-2   5.236e-2   1.567e-3  (T[4'], = the pair (4',5))
+The degenerate and tight margins analysed (s8-d D1b):
+ - the node pair: m_16/s >= 0.6191 (limit 4 sin(pi/20) = 0.62574); Re(ell_1 - ell_6)/s >= 3.926 (limit 4 cos(pi/20) = 3.95075); the two
+   (S4) partner conditions of T[6] are the same two quantities (O - A = ell_1 - ell_6 + 14 pi i).
+ - the closest bounded pairs (4', 5) and (3', 4'): |m| >= 0.04970 and 0.05236 on [5, 20] (limit pi/60 = 0.05236); the error ratio 1.6e-3 is
+   the largest of the whole certificate (|psi| of E2&E1 ~ 2 s^2 against pi/60).
+ - plateau pairs: three leading values 4 sin(pi/20) dL for dL = 7 (65 pairs at the E6&E7 legs: 56 incoming, 8 hairpin outgoing, the start of
+   T[1]), 5 (48 outgoing to p1), 11 (the start of T[6]); certified >= 2.440, 3.152, 7.115.
+ - the tightest crossing: T[6] e1 (6,1) -> (2,0) at the level of E5&E6, obstacle (4,0): C1 = -23/60, F0 = 23 pi/60 = 1.2043, i.e. the limiting
+   vertical distance 23 pi/660 = 0.1095 rad = (23/1320) 2 pi at the crossing level (b1's 0.109); certified c/t >= 1.201 on [5, 6].  Next:
+   T[4'] e2 and T[5] e1 at p8, C1 = 9/20 (0.283 rad), certified >= 1.397.
+ - turns by vertex: passes at E6&E7 (61; T1 = +-53/15) >= 9.93; passes at p7 (9) >= 71.3; C-turns (48 non-hairpin; T1 = 41/10) >= 11.9; passes at
+   p1 (48; T1 = -31/30) >= 2.674 (leading 31 pi/30 = 3.246; the turning ANGLE is about 0.108/t, b1's 0.0054 at t = 20, but side * T/t stays
+   >= 2.674: these are regular turns ~t, not degenerate margins); U-turns at p7 (51) >= 20.6; U-turns at E6&E7 (3) >= 14.0; the pass at E4&E5 of
+   T[4'] (1; T1 = -1/5, the incoming edge is short, dL = 1) >= 0.6306 (leading pi/5 = 0.6283): the smallest turn margin.
+ - far-behind: smallest 0.683 (T[4'] e1 (4',0) -> (5,0), obstacle (1,7)), no near-vanishing leading form (E7's binding 0.0047 has no E8
+   analogue).
+The binding conditions are the (4', 5) pair and the identical (S4) rotation of T[4'] (0.0497), then the node pair (0.619), then the E4&E5 pass.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+4. CONTROLS (each must be detected; all detected)
+-------------------------------------------------------------------------------------------------------------------------------------
+Certificate controls (s8-c; boxes A = [5, 51/10], M = [10, 11], T = the tail t >= 20; the original expected signs; baseline: all 5368
+certified on A, M and T):
+ C1  every expected sign flipped: all 5368 refused on A and on T (0 accepted).
+ C2  psi omitted (H_b = 0): all 231 degenerate conditions refused on A and on T.
+ C3  a wrong first correction where conditions are degenerate (the 3058 conditions with a C label; the others have no C component):
+     (a) the C corrections 2 Log(1 + r), 2 Log(1 - r) exchanged between C+ and C-: refused on A and on T EXACTLY the 231 conditions of the
+         C set, nothing else;
+     (b) the conjugate branch arg r = -pi/20: refused on A and on T the node pair m_16, the (S4) partner Im of T[6] and all 114 plateau pairs
+         (116 in all); specificity: the C pair (B0), whose leading form 4 cos(pi/20) s is the same on both branches, is NOT refused.
+ C4  a wrong lift (specs rebuilt; exactly the conditions whose symbolic margin changed recompiled): N_2 + 1 (p7): 54 refused; N_3 - 1 (E6&E7):
+     234 refused; N_6 + 1 (C-, the node): 118 refused; in each case every refused condition involves a lift of that label.
+ C5  a wrong far end: log(1/50) in place of log 50: 41 refused; the far end over 3 (E6&E7, level 206) in place of 2: 121 refused; in both
+     cases every refused condition lies on a last edge or at a last bend.
+ C6  every E_b x 1000: refused on A exactly (3', 4'), (4', 5) and the (S4) rotation of T[4'] (the largest error ratios): the enclosure errors
+     are really used.
+ C7  the tiling test detects a gap in a recorded cover.
+Controls of s8-a (statements of that script): a wrong canonical log lambda* (the i pi of E6&E7 missing; |lambda*| of p7 inverted) breaks
+the exact position identity; a wrong principal lift M_2 + 1 violates the principal-lift bound; exchanged C corrections fail the structure
+check of the partner bound; a flipped bend side is detected by the F0 comparison; a shifted nBelow is detected by the type comparison; the
+large-t test detects a synthetic sign change (Re(t - 6)) and accepts Re(t - 4); a zero window half-width fails the window inequality.
+Controls of s8-d (tampered copies in memory): a part bound to another record file, a part with verdict FAILED, a dropped condition, an
+uncertified tail, a removed piece, a segment with the wrong sign, a wrong vertex lift and a wrong crossing gap in the skeleton, a plateau side
+with a two-segment schedule: all detected.
+Numerical controls (s8-n): the containment test detects a perturbation 10^-6 i of ell_2 at t = 10; the sign test detects the truth continued
+with N_2 + 1 (62 margins of the wrong sign at t = 10).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+5. CONSEQUENCE (Step 6), THE HAND ARGUMENTS, AND THE COMBINATORIAL TYPE
+-------------------------------------------------------------------------------------------------------------------------------------
+Step 6 (HAND).  lem:E6Itaut (CITED, a general statement about strings in the ell-plane punctured at the lifts of simple roots) applies with
+J = [5, infinity): the roots are simple and continuous for t >= 5 (C1 (a), (b)); the obstacle labels (c, n) and the sides are fixed (the bend
+lists, with N fixed by (H)); the far end e_f = log 50 + Re ell_2 + i pi k0 moves continuously in the obstacle-free half-plane
+Re > max_c Re ell_c = Re ell_2 ((B0)).  Then:
+ - (B1) holds at every t >= 5, so the class of each canonical string is constant on [5, infinity) (lem:E6Itaut (a));
+ - with (B2) and the 8 structural hairpins (turning angle pi), the bend lists are valid at every t >= 5;
+ - (A) gives no same-argument event; (B0) gives no far-end switch; no obstacle meets an edge and no turn vanishes: no insert, no release.
+The vertex lifts are the obstacles of the bend lists (k = n + N_c).  The crossing lift interval of an edge w.r.t. a label whose level lies
+strictly between the end levels is fixed by the signs of c for the lifts in the window, all constant (1166 crossing pairs); lifts outside the
+window lie entirely above or below the edge's height range (window lemma).  The vertex types (C-turn, U-turn, pass) are fixed by the level
+order (B0).  The plateau sides and the partner positions are constant ((B1), (S3)).
+(S3) "outside the turn" (HAND on certified inputs; input of the C-turn rule (a4) of LR8/b1).  At a C-turn V = (1, k) both legs end on higher
+levels (B0), so both point into the open right half-plane at V; the partner O = V - 4 r (1 + eps), |eps| <= 0.005708, has
+Re(O - V) = -Re(ell_1 - ell_6) <= -3.926 s < 0 ((B0) C pair): it lies in the open left half-plane, at the direction -19 pi/20 +- 0.0058.
+Folding the legs onto Sigma_+ (the horizontal ray to the right of V) sweeps sectors inside the closed right half-plane, and a loop of radius
+< |V - O| = 4 s |1 + eps| > 0 around V misses O.  Equivalently: O is behind V on both legs (certified, 112 (S3) conditions).
+(S4) the start wedge (HAND on certified inputs; LR8/b1 (S4) with the radius of v-book M1).  Let A be the start of T_b, theta = arg(B - A),
+R_b := min over the labels c with L_c != L_b of |Re ell_c - Re A| (the distance to the nearest OTHER corner level; for a C start the partner
+lies on the same corner level 199), S_b the open strip |Re ell - Re A| < R_b, and W_b the closed sector at A between the horizontal ray of
+the start (direction 0 if outward, pi if inward) and the direction theta, intersected with S_b.  Claim: W_b contains no obstacle other than A.
+ (1) By (S4) direction and non-vertical, theta lies in (-pi/4, pi/4) (outward) or in (3 pi/4, 5 pi/4) (inward); so W_b has opening < pi/4,
+     lies in the closed half-plane Re >= Re A (outward) or Re <= Re A (inward), and meets the vertical line Re = Re A only at A.  The other
+     lifts of the start label lie on that line (at A + 2 pi i n, n != 0): none is in W_b.
+ (2) In S_b every other obstacle lies on a line of the same corner level, i.e. it is a C partner (only for the starts of T[1] and T[6]); the
+     lines of all other labels are at distance >= R_b, outside the open strip.  (R_b > |Re(ell_1 - ell_6)|: R_b >= Re(ell_4' - ell_1) >= 0.688 t
+     ((B0) levels) and |Re(ell_1 - ell_6)| <= 4 s (1 + epsC) <= 4 s0 (1 + epsC) < 0.331.)
+ (3) T[1] (start (1,0) at C+, outward, rising, theta in (0, pi/4)): the partner line Re = Re ell_6 < Re A lies in the open left half-plane,
+     outside W_1 (and the partner (6,-7) is behind the start, f < 0, certified).
+ (4) T[6] (start (6,1) at C-, outward, falling: (S4) rotation -1, so theta in (-pi/4, 0); W_6 = the sector [theta, 0]): the partner (1,8) has
+     O - A = ell_1 - ell_6 + 14 pi i = 4 r (1 + eps), so arg(O - A) in (pi/20 - 0.0058, pi/20 + 0.0058), certified also directly by (S4)
+     partner Re > 0 and Im > 0: arg > 0, not in W_6 (and c > 0, certified: it lies to the left of the first edge).  The other partner lifts
+     (1, n), n != 8, lie on the line Re = Re A + x, x = Re(ell_1 - ell_6) in (0, 0.331); W_6 meets that line in heights within
+     [Im A - x |tan theta|, Im A] (|tan theta| < 1), while |Im((1, n) - A)| >= 2 pi - 0.331 > 0.331: none is in W_6.
+ So the wedge out to the nearest other corner level is empty for every start and every t >= 5.  Read out to the first vertex it is not
+ (M1: on T[6] the p1 obstacle (2',1) lies in it; its passage is the crossing of that level in gap 7, certified as a crossing pair).
+THE TYPE (data/stab-one-type.txt; per string: start, then per edge "up/dn [corner:gap of each crossing in order]", per vertex
+"(label,n)side corner k type [partner, its side w.r.t. the incoming and outgoing edge, behind]"; gap convention of LR8/b1: A1/A3 gap n
+between the lifts n-1 and n, A2/A4 gap n between n and n+1).  In words: string 1: start (1,0) C+ k=0 out [partner (6,-7) side -1] | up
+[E21:0 E45:0 p8:0 E56:0 p1:0] | (3,-7)+ E6&E7 k=0 pass | up | (2,-7)+ p7 k=1 pass | up | far.  Strings 2, 2', 3, 3', 4, 4', 5, 6 after their
+start (2: p7 in clockwise k=8; 2': p1 out k=8 -> U-turn p7 (2,0)- k=8; 3: E6&E7 in clockwise k=7; 3': p8 out k=7 -> U-turn E6&E7 (3,0)- k=7;
+4: E5&E6 out k=8 -> U-turn p7 (2,0)- k=8; 4': E2&E1 out k=7 -> pass E4&E5 (5,0)- -> U-turn E6&E7 (3,0)- k=7; 5: E4&E5 out k=7 -> U-turn E6&E7
+(3,0)- k=7; 6: C- out k=8 [partner (1,8) side +1; the first edge crosses the C+ line between (1,7) and (1,8)] -> U-turn p7 (2,0)- k=8) share
+the tail: for k = 7, 6, .., 2: pass E6&E7 (3, k-7)- (lift k) [unless arrived by a U-turn there], down [p1:k E56:k p8:k E45:k E21:k], C-turn
+(1,k)+ [partner (6, k-7) in +1 out -1 behind], up [E21:k E45:k p8:k E56:k], pass p1 (2', k-7)- (lift k), up [E67:k], U-turn p7 (2, k-8)- (lift
+k); then pass E6&E7 (3,-6)- k=1, down [.. :1], C-turn hairpin (1,1)+ [partner (6,-6)], up [E21:1 E45:1 p8:1 E56:1 p1:1], pass E6&E7 (3,-6)+
+k=1, up, pass p7 (2,-6)+ k=2, up, far.
+Totals: 9 starts, 582 crossing lift intervals, 229 vertices = 56 C-turns (all counterclockwise, 8 hairpins at (1,1)) + 54 U-turns (51 at p7,
+3 at E6&E7) + 119 passes (61 at E6&E7, 48 at p1, 9 at p7, 1 at E4&E5); 874 events = 9 + 582 + 2 x 54 + 119 + 56.  Plateau sides (in, out) =
+(+1, -1) at all 56 C-turns.  Start partners: (6,-7) on the side -1 of the first edge of T[1] and behind the start; (1,8) on the side +1 of
+the first edge of T[6], in the open first quadrant at the start.
+COMPARISON WITH LR8/b1 (s8-a A6 and s8-d D2, all PASS).  The certified type equals b1-geom.m's skeleton in every start (id, label, corner,
+local lift, out/in, rotation), every edge (direction; the crossing lift intervals {label, corner, gap, nBelow}, 582 in all), and every
+vertex (id, label, corner, local lift, side, dIn, dOut, type, hairpin; 229); the counts equal b1-geom's; all 168 rows of b1-geom's plateau
+list (t = 10, 15, 20) and the 6 rows of its startC list have the certified signs.  Item by item, LR8/b1's (S1)-(S5) as needed by the
+bookkeeping:
+ (S1) CERTIFIED (bend lists valid, sides, lifts, types, counts, for all t >= 5).
+ (S2) CERTIFIED (the 582 lift intervals; the only edge crossing a C line is the first edge of T[6], across the C+ line between (1,7) and (1,8),
+      inside the start).
+ (S3) CERTIFIED (C-level vertices are C+ lifts with both legs to the right, all counterclockwise; partner behind both legs; direction
+      -19 pi/20 +- 0.0058 and distance 4 s (1 +- 0.0058)); "outside the turn": HAND above.
+ (S4) CERTIFIED in the stated form (out/in, clockwise inward starts, | |theta| - pi/2 | > pi/4 > 1/2, the C partners of the starts); the wedge
+      out to the nearest other corner level: HAND above.
+ (S5) The far end lies above every obstacle: CERTIFIED ((B0): 2 is the unique maximum; every string ends with an upward pass at a lift of 2).
+      The labels and N_b are the hypothesis (H) (stage C2); their principal-log counterparts M_b are reconciled in section 1.
+So LR8/b1's skeleton (Appendix A), assumed by the bookkeeping (the GO identity R(q) M(h) = A^-1_pred(h)), is certified for every t >= 5,
+given (H).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+6. NUMERICAL SANITY (NOT part of the proof; s8-n)
+-------------------------------------------------------------------------------------------------------------------------------------
+The truth: C1's 400-digit roots of D(.; t) at t = 5, 6, 8, 10, 12, 16, 20, continued as ell1_b + 2 pi i N_b + Log(u_b e^{-ell1_b}).
+ - Every one of the 5368 margins has its scheduled sign at all seven times, evaluated from the symbolic specs (Re/Im of X conj Y, a code path
+   independent of the compiled decomposition); at t = 5 and 20 the compiled expressions agree with the specs (deviation 0 at 120 digits).
+ - Containment: at t = 5, 8, 12, 20 the certified interval of every normalised margin on the point box contains its true value; 0 misses;
+   largest relative width 3.1e-3 at t = 5, 2.4e-16 at t = 20.
+ - Smallest true normalised margins at t = 5: (4', 5) 0.05023 (limit 0.05236), (3', 4') 0.05523, (3', 5) 0.1055, ..., node pair 0.6347, the
+   E4&E5 pass 0.6508; far-behind 0.6843; regular 1.270; plateau 2.576.
+ - The C partners: true |eps| = 0.005634 at t = 5 against the certified epsC = 0.005708 (sharp to 1.3 %), 3.8e-5 at t = 10; arg(O - V)/pi =
+   -0.94956 at t = 5.  First-edge angles at t = 5: | |theta| - pi/2 | >= 1.434 (T[2]); |Re|/|Im| >= 7.25.  Remark: b1's "observed >= 1.5"
+   holds on [6, 20] (1.502 for T[2] at t = 10) but not at t = 5 (1.434); the certified statement is > pi/4.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+7. RUN HISTORY (development runs kept as they were; no check weakened)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - logs/s8-explore.log, s8-explore2.log: input structure, pilot timing (information only, no verdict).
+ - logs/s8-a-run1.log: 1 FAIL: "|eps| <= epsC < 1/100" with epsC from the plain interval evaluation of (H_1 - H_9)/4 on the one box s in
+   [0, s0]: 0.0283.  Diagnosis: the dependency of interval arithmetic (the odd terms of g(r) and g(-r) cancel exactly but not in intervals).
+   The 1/100 was my pre-registered target from E7 (0.00574).  Fix: the cancellation done by hand (V - O = 4 artanh(r) + 2 artanh(r y) +
+   theta_1 - theta_6, exact series bounds, EXACT evaluation at s0): epsC = 0.005708 < 1/100; the interval bound is kept as a cross-check
+   (epsC <= epsBox).  The threshold was not changed.
+ - logs/s8-a-run2.log: ALL CHECKS PASSED but two N::meprec messages (a 120-digit N of a difference ~1e-77 in a sanity comparison); fixed by
+   comparing two separate 150-digit values.  logs/s8-a-run3.log: passed, no messages, but s8-a had no controls of its own; the control section
+   A10 was added.  logs/s8-a-run4.log: 1 control NOT detected: "the identity detects N_2 + 1" is a tautology (y_b contains 2 N_b and the
+   reconstruction subtracts it, so the identity does not depend on N); a design error of the control, replaced by a meaningful one (a wrong
+   canonical log lambda*).  logs/s8-a.log: the run of record (68 passed, 7/7); every s8-a run wrote data/s8-conds.m byte-identically
+   (80fcf8d2...) except run 1 (which stored the weaker epsBox as epsC; overwritten by run 2), so all s8-b, s8-c, s8-n runs used the record file.
+ - logs/s8-b-A-p1of3.log is the pilot run (measured 167 s); it ran on the frozen library and script with the record file, so it is the run of
+   record of cover A part 1 (renamed from s8-b-A-p1of3-pilot.log; content unchanged).
+ - logs/s8-d-run1.log: passed but a Do::itform message (a malformed iterator in an information print) and no controls; logs/s8-d-run2.log:
+   1 control NOT detected: its index pointed to an edge without crossings (Part::partw), a bug of the control; fixed to edge 1.
+   logs/s8-d.log: the run of record (29 passed, 9/9).
+ - s8-n.log, s8-c-2.log, s8-c-3.log: first runs, renamed from *-run1.log (content unchanged); they are the runs of record.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+8. NOT ESTABLISHED HERE / OPEN
+-------------------------------------------------------------------------------------------------------------------------------------
+ - The hypothesis (H): the values N = (0, 8, 7, 7, 7, 8, 7, 7, 7) of the continued logarithms (stage C2, c2-link in parallel).  The statement
+   holds for whatever logarithms satisfy (H); s8-c C4 shows that a different N falsifies part of it, and s8-n N4 that the truth with N_2 + 1
+   breaks 62 margins.
+ - CITED, not re-proved: C1 (UNCONDITIONAL given its inputs I1-I4: Lemma 0, lem:E8Icover (a), the group data / Levi forms / corner table, the
+   coefficient certificate); lem:E6Itaut (a general topological lemma, used verbatim for E8).
+ - HAND arguments on certified inputs, to be confirmed by the C4 review against LR8/b1's rules (a4), (a5): (S3) "outside the turn" and the
+   (S4) start wedge (section 5).
+ - The link [3/2, 6] -> [5, infinity) of the classes (that the certificate's canonical classes on [3/2, 6] continue as the classes certified
+   here) is C2's and c3-asm's: this report proves constancy on [5, infinity) for the canonical bend lists with the lifts N of (H).
+ - A second, independent implementation: c3-two (not read).  Packaging into scripts/ (rule 11): not done; the scripts read P by absolute paths
+   and locate themselves from First[$ScriptCommandLine].
+
+-------------------------------------------------------------------------------------------------------------------------------------
+9. FILES, RE-RUNNING, COSTS
+-------------------------------------------------------------------------------------------------------------------------------------
+Scripts (ASCII; brackets checked with P/work/e8/brackets.pl; frozen; sha256):
+  s8-lib.wl    6ac988214892a9d8a1ddaa083ed0fe4b8fd8bd4580afc47db3cca7cb9f396a7d   library (port of E7's s1-lib.wl + last edge, (S4), partner bound)
+  s8-a.wls     cb8585677125486990f5d9f32c48aa6d92d0d2921e3bb50ec317e15d0be90606   conditions, leading forms, type vs b1; writes data/s8-conds.m
+  s8-b.wls     b77f1cedc2386262d7572dc1dce3a5a3476c42b93b48cf1a6bb6741c5294b636   THE CERTIFICATE (GRID PART NPARTS); writes data/s8-cert-*.m
+  s8-c.wls     38e10f83c0992e9585d3b4af659a32dde579789b43d2bd16ce53b8be59ec0138   controls (PART 1, 2, 3)
+  s8-n.wls     21dd287318d6553387126bb74f81053faf1fe39d75788ed8a8ad3ff17855601d   numerical sanity (not proof)
+  s8-d.wls     6248fca255db61cc7035c47ccfc9203ab3ff378c6a254de6229dae7f77932d35   assembly; writes data/stab-one.m, data/stab-one-type.txt
+  s8-explore.wls, s8-explore2.wls   information only
+Data (sha256):
+  data/s8-conds.m          80fcf8d280ff0c5b665184c0b8d33097475d7ae7b751ea942edb6521bfa841b5   the 5368 conditions (leading data, expected signs, schedules)
+  data/s8-cert-A-p1of3.m   1c7971691d687d71f424613c2a2cfa022f9979feeb2418eb8993aa2f5b40b880   cover A, part 1 (every piece, lower bound, ratio; tails)
+  data/s8-cert-A-p2of3.m   61f482efc5978f3fd6fe14f2d15df8a4b0dbcf3c40b3d38072578cfcd168af72
+  data/s8-cert-A-p3of3.m   1c4261d7a229d67b876465050717e43cf1b6ffc0f309ac7c0bc49d5d07a02870
+  data/s8-cert-B-p1of3.m   63ac9c7e1ac0d0dccbc23742a54a10188d61f97f0ddbbc7a4e66a25a79591ea9
+  data/s8-cert-B-p2of3.m   7f96d102f74e94d4bfab9f44afd4326c013b7e45bf09d8738d491aab29ea745d
+  data/s8-cert-B-p3of3.m   baca3a0bf9cbd4c8133d1e170725c60df78bb0cdcff6cefd56b93ea55675c519
+  data/stab-one.m          32c4be4ce4395756270720aa8c71eb732d8758e4ec19d44d750a176cd057faf7   THE DELIVERABLE: conditions in canonical form (kind,
+                           class, id, string, edge, A, B, obstacle (tracker index, lift) or pair or bend, margin), expected signs, schedules;
+                           classMinima; type; counts; pieces (every piece of both covers: CERTIFIED-LOCAL with its part files); epsC; M; dBar;
+                           hypotheses; files
+  data/stab-one-type.txt   eb010fb3ce85a492ae431f59855ff9adc8a423d5c168427f1eb5dfe512a50fa0   the type as text
+  SHA256SUMS.txt lists every file of the folder.
+Re-run (Git Bash, from this folder, in this order; R = "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh"):
+  bash "$R" 540 s8-a.wls > logs/s8-a.log 2>&1                                   (242 s; writes data/s8-conds.m)
+  for g in A B; do for p in 1 2 3; do bash "$R" 540 s8-b.wls $g $p 3 > logs/s8-b-$g-p${p}of3.log 2>&1; done; done   (152-167 s each)
+  bash "$R" 540 s8-n.wls > logs/s8-n.log 2>&1                                   (217 s)
+  for p in 1 2 3; do bash "$R" 540 s8-c.wls $p > logs/s8-c-$p.log 2>&1; done     (294, 168, 203 s; part 1 reads data/s8-cert-A-p1of3.m)
+  bash "$R" 540 s8-d.wls > logs/s8-d.log 2>&1                                   (9 s)
+Measured costs: 10.5 ms per compiled margin (56 s for all 5368); 6.5-6.8 ms per condition per box; one cover part (1790 conditions x 12
+boxes) 152-167 s, memory <= 272 MB.  Runs of record: 2088 kernel s (34.8 min); all runs including development about 3100 kernel s.  The
+brief's pilot estimate (E7's c3: 856 + 173 s, E8 ~2.2x the events) is consistent: E8's two covers took 956 s.  No Stanage task.

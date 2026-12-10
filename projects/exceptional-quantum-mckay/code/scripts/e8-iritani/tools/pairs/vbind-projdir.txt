@@ -1,0 +1,7 @@
+@@@ OLD vbind-projdir: check A1 compares a library's parsed statement with the project path AS DATA (the library's original text): the literal is kept as data (Global`pkgOrigP = the project folder of the original runs, from tools/maps-e8i.tsv), not rewritten to the virtual folder
+   chk["A1 " <> L["file"] <> ": the project root is set once, projDir = \"G:/My Drive/Projects/TypeECRC\"",
+    stmtsNamed[hs, "projDir"] === {HoldComplete[projDir = "G:/My Drive/Projects/TypeECRC"]}];
+@@@ NEW
+   chk["A1 " <> L["file"] <> ": the project root is set once, projDir = \"" <> Global`pkgOrigP <> "\"",
+    stmtsNamed[hs, "projDir"] === With[{pkO = Global`pkgOrigP}, {HoldComplete[projDir = pkO]}]];   (* [pkg] pair vbind-projdir: the original path as data *)
+@@@ END

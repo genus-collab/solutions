@@ -1,0 +1,54 @@
+[tc-launch] running s8-b.wls with args {A, 1, 3} under a hard limit of 540 s
+s8-b.wls  Thu 15 Oct 2026 23:17:38  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)   grid A, part 1 of 3, maxDepth 12
+PASS  arguments: GRID in {A, B}, 1 <= PART <= NPARTS, MAXDEPTH a non-negative integer
+  T1 = 20;  grid points {5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20}
+PASS  T1 is an integer >= 6 (tail box [T1, infinity); t e^{-t/2} decreases for t >= 2); the grid starts at 5 and ends at T1
+  sha256: s8-conds.m 80fcf8d280ff0c5b665184c0b8d33097475d7ae7b751ea942edb6521bfa841b5, s8-lib.wl 6ac988214892a9d8a1ddaa083ed0fe4b8fd8bd4580afc47db3cca7cb9f396a7d, s8-b.wls b77f1cedc2386262d7572dc1dce3a5a3476c42b93b48cf1a6bb6741c5294b636
+
+=== B0  the conditions   [2.3 s]
+PASS  sha256 of G:/My Drive/Projects/TypeECRC/work/route2e8/lr8c1/post-s3/bind/asm/out/e8-enclosures-t5.m = 6afcd0bb6a1936ba...
+PASS  sha256 of G:/My Drive/Projects/TypeECRC/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/data/e8-defdata.m = cf25a98763f63b08...
+  1790 of 5368 conditions selected and compiled in 20.900000000000002 s
+PASS  a fresh enumeration reproduces data/s8-conds.m exactly (the same 5368 ids in the same order, kinds, classes, expected signs)
+PASS  every selected margin decomposes exactly (M00 + t A + B + Q) with an admissible weight
+PASS  the hypothesis N = (0, 8, 7, 7, 7, 8, 7, 7, 7) is the one of data/s8-conds.m
+  selected: {{{B1, same-level}, 373}, {{B1, far-beyond}, 368}, {{B1, regular}, 394}, {{B1, far-behind}, 327}, {{B1, last edge}, 129}, {{B1, plateau}, 42}, {{B2, turn ~t}, 73}, {{A, bounded}, 12}, {{B0, levels}, 12}, {{A, bounded (2pi side)}, 12}, {{S3, partner behind A}, 19}, {{S3, partner beyond B}, 19}, {{S4, rotation}, 9}, {{S4, C-start partner}, 1}}
+PASS  every schedule starts at t = 5, its segments are disjoint and ordered, and the last one extends to infinity
+
+=== B1  the window lemma: sup_{t >= 5} |psi_b + theta_b| < pi/2 for every label (certified)   [23.5 s]
+PASS  s0 >= e^{-5/2} and every |d_b| < pi/2 for all t >= 5, (2 + 1/60) pi > 2 max|d| (so obstacles outside the windows stay off the edges); dBar as in data/s8-conds.m
+
+=== B2  the cover of [5, T1] and the tail [T1, infinity)   [23.7 s]
+  grid boxes and the tail box built in 1.4000000000000001 s
+  certification time 138.9 s (77.60000000000001 ms per condition);  distinct piece boxes: 11
+PASS  every segment of every selected condition is certified on every piece of its cover (19690 pieces in total; failed pieces: 0)
+PASS  for every segment the certified pieces tile [lo, min(hi, T1)] exactly
+PASS  every selected condition is certified on the tail box (all t >= T1) with the sign of its last segment
+PASS  the certified signs are the scheduled ones (each segment carries its own sign; every piece and the tail were evaluated with it)
+  per class: #conditions, max bisection depth, min certified lower bound of sgn F on [5, 6] / over the cover / on the tail:
+    A bounded                                  12  depth <= 0   [5,6]: 4.970e-2   cover: 4.970e-2 (arg 4',5 (m), t in [5.`6., 6.`6.])   tail: 5.236e-2
+    A bounded (2pi side)                       12  depth <= 0   [5,6]: 3.313e0   cover: 3.299e0 (arg 1,3' (2pi - |m|), t in [18.`6., 20.`6.])   tail: 3.299e0
+    B0 levels                                  12  depth <= 0   [5,6]: 1.000e0   cover: 10.000e-1 (Re 4' - 5, t in [12.`6., 14.`6.])   tail: 10.000e-1
+    B1 far-behind                             327  depth <= 0   [5,6]: 6.940e-1   cover: 6.940e-1 (T[4'] e1 (4',0)->(5,0) / (1,8), t in [5.`6., 6.`6.])   tail: 9.303e-1
+    B1 far-beyond                             368  depth <= 0   [5,6]: 1.898e0   cover: 1.898e0 (T[4'] e1 (4',0)->(5,0) / (4,-1), t in [5.`6., 6.`6.])   tail: 1.974e0
+    B1 last edge                              129  depth <= 0   [5,6]: 7.127e1   cover: 7.127e1 (T[4'] e30 (2,-6)->far / (3,-6), t in [5.`6., 6.`6.])   tail: 7.358e1
+    B1 plateau                                 42  depth <= 0   [5,6]: 2.440e0   cover: 2.440e0 (T[2] e27 (1,1)->(3,-6) / (6,-6), t in [5.`6., 6.`6.])   tail: 3.129e0
+    B1 regular                                394  depth <= 0   [5,6]: 1.397e0   cover: 1.397e0 (T[5] e1 (5,0)->(3,0) / (3',0), t in [5.`6., 6.`6.])   tail: 1.409e0
+    B1 same-level                             373  depth <= 0   [5,6]: 6.285e0   cover: 6.283e0 (T[4'] e1 (4',0)->(5,0) / (4',1), t in [12.`6., 14.`6.])   tail: 6.283e0
+    B2 turn ~t                                 73  depth <= 0   [5,6]: 2.674e0   cover: 2.674e0 (T[2'] bend 16 at (2',-3), t in [5.`6., 6.`6.])   tail: 3.149e0
+    S3 partner behind A                        19  depth <= 0   [5,6]: 1.792e1   cover: 1.792e1 (T[2] e11 (1,5)->(2',-2) / (6,-2) (behind), t in [5.`6., 6.`6.])   tail: 1.936e1
+    S3 partner beyond B                        19  depth <= 0   [5,6]: 2.579e1   cover: 2.579e1 (T[2'] e15 (3,-3)->(1,4) / (6,-3) (beyond), t in [5.`6., 6.`6.])   tail: 2.727e1
+    S4 C-start partner                          1  depth <= 0   [5,6]: 6.191e-1   cover: 6.191e-1 (T[6] start (6,1) partner (1,8) (Im), t in [5.`6., 6.`6.])   tail: 6.257e-1
+    S4 rotation                                 9  depth <= 0   [5,6]: 4.970e-2   cover: 4.970e-2 (T[4'] start (4',0)->(5,0) (rotation), t in [5.`6., 6.`6.])   tail: 5.236e-2
+  conditions that needed bisection: 0
+
+=== B3  margin against the enclosure error: R/(explicit part)   [164.6 s]
+  largest error-to-margin ratio over the cover: arg 4',5 (m) (A bounded), ratio 1.567e-3;  on the tails: 1.187e-16
+PASS  the enclosure errors are strictly smaller than the explicit margins everywhere (every ratio R/explicit < 1)
+
+=== B4  data   [164.7 s]
+  wrote <scratch>\scratchpad\lr8c23\c3-one\data\s8-cert-A-p1of3.m sha256 1c7971691d687d71f424613c2a2cfa022f9979feeb2418eb8993aa2f5b40b880
+
+=== SUMMARY   [167.2 s]
+  checks: 14 passed, 0 failed;  controls: 0 of 0 detected;  run time 167.20000000000002 s;  memory 189 MB
+ALL CHECKS PASSED

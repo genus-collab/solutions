@@ -1,0 +1,299 @@
+m6-jet -- NUMERICAL CONFIRMATIONS OF PROP. B (i), (ii) FOR E8          agent m6-jet, workflow lr8m6 (E8 Iritani form, M6), 18 Oct 2026
+====================================================================================================================================
+(the E8 analogues of E7M6/m6-B m6B-num.wls and m6B-jet.wls; NOT inputs of the theorem; the user's decision W-1 = (i), brief section 0)
+Folder: LR8M6/m6-jet = <scratch>/scratchpad/lr8m6/m6-jet
+(scripts at the top, logs/, data/, tools/; data/superseded/ = outputs of superseded runs, kept as records).
+P = G:/My Drive/Projects/TypeECRC was only READ; nothing was written under P or <user home>/tc-local.  Every kernel run went through
+P/work/e6i/run-wl-par.sh with a limit <= 540 s, one kernel of mine at a time, in the foreground; no kernel was killed; no MathLM stall.
+The user's T_l dictionary (P/DictFileRed.bin, P/SolFileE8Red.bin) was READ IN PLACE and never copied (section 3.2 says why it is needed).
+Kinds: EXACT (machine identity in exact arithmetic), NUM (numerical; significance arithmetic, not interval arithmetic; thresholds fixed before
+the runs), HAND.  Notation: nu = 1, h = 2/z, q = e^{i pi h}, w = e^{2 pi i/120}; rays m in {0, 8, 10, 17, 18, 26, 35, 49, 51} on C_30
+(mu = e^{i pi m/30} e^u, Lambda_B = mu^30 + mu^-30 = (-1)^m 2 cosh 30u), sectors ([-1], [4], [3], [6], [5], [5'], [10], [10']).
+
+
+0. SHORT ANSWER
+---------------
+(2) Prop. B (ii), NUM.  Fresh quadratures of the nine Pi_r(0) and of the 72 derivatives d Pi_r/d tau_c (0) (from the insertions on C_30 of
+    P/scripts/data/e8/e8lg-ins.m) along Part B's paths, at h0 = -140/101 - 14 i/101 (Part B's) and h1 = -6/5 + 2 i/5, agree with Part B's closed
+    recipe (EKI e8lg-rays.m) to <= 2.6e-64 (h0) and <= 8.7e-58 (h1, limited by the tail cutoff |Re u| <= 18/5) relative, on all nine rays.
+    Also: Part B's stored Bclosed reproduced to 1e-40 (its 40 digits); Part B's own laptop numerics (e8lg-rays-num<i>.m) agree (Pi(0) to <= 6e-40,
+    central differences to <= 2.4e-13 |h Pi(0)|); the C_30 insertions equal the curve's -(sum_i dP/du_i LW_ic)/(dP/dLambda) + LW_3c at 20 nodes per
+    ray (deviation zero to at least 71 digits).  Controls detected: a wrong ray (>= 0.73), [5] <-> [5'] exchanged (>= 0.041), the opposite branch (>= 0.999), the
+    [5'] insertion for [5] (0.995).  num0.wls: 30 checks + 8 controls, ALL CHECKS PASSED.
+(3) J^OP to degree 4, EXACT.  The Taylor polynomial at tau = 0 of total degree <= 4 in the eight tau_c of the nine components J^X_c
+    (c = 0, [-1], ..., [10']) of the solution of eq:QDEtau with the E8 constants (eq:E8cres, |G| = 120) and the 1-jets of eq:E6IJX for E8, at the
+    fixed z = -10/7 + i/7 of the check, in EXACT arithmetic over Q(zeta_120) (z = (-10 + w^30)/7 is in Q(zeta_120)).  The 1-jet is checked
+    exactly; the recursion is CONSISTENT exactly at the orders used: all 112 multi-indices of degree 3 and all 322 of degree 4 that admit two
+    different pairs (i, j) give identical results for all nine solutions; one constant of order 0, 1 or 2 altered by 1 breaks it (exact nonzero
+    rational differences: 235, 11, 23 coordinates).  jop.wls: 24 checks + 5 controls, ALL CHECKS PASSED.  Data: data/jop.m, data/jop-exact.m.
+(4) Prop. B (i) order by order, NUM.  At tau1 = 3e-10 v1 and tau2 = 3e-9 v2 (|tau|_max = 1.6e-10, 1.6e-9; data/jop.m), on all nine rays:
+        D_d := |Pi_r(tau) - sum_c B_rc J^OP_c(degree <= d)(tau)| / |Pi_r(0)|,
+    with Pi_r(tau) by quadrature on the branch continued numerically from Lambda_B on the curve at u(X(tau)):
+      tau1:  D_1 in [1.8e-19, 3.1e-18],  D_2 in [1.5e-28, 4.0e-27],  D_3 in [2.0e-38, 4.2e-36],  D_4 in [2.6e-47, 4.6e-45];
+      tau2:  D_1 in [1.8e-17, 4.0e-16],  D_2 in [5.0e-26, 5.1e-24],  D_3 in [9.6e-35, 6.1e-32],  D_4 in [1.9e-43, 7.0e-40].
+    D_d equals s_{d+1} := |sum_c B_rc J^OP_c,d+1(tau)|/|Pi_r(0)| (the next-order term of B J^OP) to within 1.31e-8 relative for d = 1, 2, 3 (so each
+    order of J^OP is present in the period with its value), and D_4 <= 1.15e-8 s_4: the degree-4 terms of J^OP are reproduced by the periods to
+    1.15e-8 relative or better, D_4 being at the degree-5 level.  Calibration at tau = 0 (same code, Newton on the curve at y0): <= 1.45e-65; quadrature
+    error at tau2 (40 against 30 nodes per panel): <= 1.9e-66.  Newton from Lambda_B converged at every node (1 iteration at tau = 0, 5 at tau1,
+    tau2).  NUMERICAL MARGIN: along every path the followed root stays at relative distance >= 0.122 (ray 8) from the other eight roots of the fibre
+    (per ray 0.122 .. 0.432, the same at tau = 0, tau1, tau2 to three digits), while it moves from Lambda_B by at most 8.5e-8.  Controls detected at
+    the predicted sizes (J^OP truncated at degree 3; the Galois pair [5]<->[5'] with [10]<->[10'] exchanged; [-1]<->[4] exchanged; B_{r,[-1]}
+    perturbed by 1e-6; another ray's row).  THE POINTS LIE OUTSIDE THE CERTIFIED SHEET RADIUS (|u(X(tau)) - y0| = 1.1e-9 and 1.0e-8 against set 1
+    r_* = 1.768e-39): this check is NUM.  jet.wls 3 runs: 3 x (46 checks + 31 controls); jet-asm.wls 8 checks + 1 bookkeeping control; ALL PASSED.
+    Data: data/jet.m (and the per-ray data/jet-r<m>.m).
+(1) Pilot and cost.  Pilot on ray 8 (the thinnest certified tube): Pi_8(0) 0.4 s (exact integrand) / 13.3 s (Newton on the curve at y0); u(X(tau1))
+    37.5 s (+ 14 s for the Weyl orbits, once); the curve at u(X(tau1)) from the dictionary 48.7 s (+ 7 s read, once); Pi_8(tau1) 22.1 s.  Projection:
+    about 20 kernel-minutes, far below 2 kernel-hours, so nothing was cut.  Measured: runs of record 1054 s (17.6 min); all runs including superseded
+    and diagnostic ones 3668 s (1.02 kernel-hours).  Field "cost" of the structured result; section 6.
+
+
+1. SETTING (what is compared; nothing beyond the brief's objects is assumed)
+---------------------------------------------------------------------------
+- B (def:E6IU(i) for E8): B_{r,0} = Pi_r(0)/z, B_{r,c} = d Pi_r/d tau_c (0) in tau-columns (tau = M x, M = Mmat of P/scripts/data/e8/e8-group-data.m),
+  given by Part B's recipe (e8lg-rays.m "recipe", e8lg-rays.wls): row m = {e^{i pi h m} G(-h,0)/(30 z), h e^{i pi (h-1) m} sum_n a_{c,n} e^{i pi n m/30}
+  G(1-h, n/30)/30}, G(s, b) = Gamma((s+b)/2) Gamma((s-b)/2)/(2 Gamma(s)), with the C_30 insertions iota_c = a_c (mu^n + mu^-n), |n| = 30 (1 - 2 f_1(c))
+  (one monomial pair per sector: checked in num0.wls S0).  The recipe was evaluated at 160 digits and reproduces Part B's stored "Bclosed" (jop.wls).
+- The periods (Part B, LR8/p1 section 2): Pi_m(tau) = int over P_m of Lambda(u; tau)^h du, Lambda^h := e^{i pi h m} exp(h Log((-1)^m Lambda)), P_m =
+  Part B's path: special rays (-oo, -1/25] + the upper half-circle |u| = 1/25 (phi from pi to 0) + [1/25, oo); the clean rays 17, 49: the real axis
+  (as Part B integrates them; LR8/p1 (b) moves them onto the 1/75 detour by a Cauchy step, the period being the same).  Lambda(u; tau) = the root of
+  P(mu, Lambda; u(X(tau))) continued from Lambda_B.
+- The point X(tau) = xi + sum_l x_l alpha_l, x = Minv tau; u(X) = the eight fundamental characters (u-order of SEC15); y0 = u(xi) = cfpt =
+  (1, 3, 0, 3, -3, 3, -2, -2).
+- J^X = J^OP (brief note (e); the E8 eq:E6IJX): the solution of eq:QDEtau with C^m_gk(tau) = sum_{beta > 0} l_{beta,g} l_{beta,k} (M beta)_m
+  Theta(Q_beta(tau)), C^0 = 120 eta, Theta(Q) = (1+Q)/(1-Q), Q_beta = q^beta e^{-u_beta}, q^beta = w^{m_beta}, the string equation d_0 Phi = Phi/z,
+  and J_0(0) = z, d_g J_0(0) = 0, J_c(0) = 0, d_g J_c(0) = delta_gc.  All twisted sectors have age 1 (checked), so nu = 1 suffices (rmk:E6Ihomog).
+- The claim checked numerically is Prop. B (i) near tau = 0: Pi_r = sum_c B_rc J^X_c.  If it holds, D_d = s_{d+1} (1 + O(|tau|/R)) for d <= 3 and
+  D_4 = O(|tau|^5); if a degree-n term of J^OP were wrong (or absent), D_{n-1} would differ from s_n and D_n, ..., D_4 would stay at the size of
+  the error.
+
+
+2. THE STATEMENTS (suggested labels in brackets; all NUM unless marked; none is an input of the theorem)
+------------------------------------------------------------------------------------------------------
+[num:E8IBii] (item 2)  For h in {h0, h1} and each of the nine rays r, the quadratures along Part B's path of Lambda_B^h and of h Lambda_B^h iota_c/Lambda_B
+  (c = [-1], ..., [10']) equal z B_{r,0} and B_{r,c} of Part B's recipe to the relative accuracy max_c |quad - recipe|/max_c |recipe| <= 2.6e-64 at h0
+  and <= 8.7e-58 at h1 (table in logs/num0-4.log S1).  Part B's own numerics agree as stated in section 0.  [NUM]
+[jop:E8] (item 3)  At z = -10/7 + i/7 the coefficients D^n J_c(0), |n| <= 4 in the root coordinates x, of the solution above are the exact elements of
+  Q(zeta_120) in data/jop-exact.m (495 multi-indices x 9 components x 32 rational coordinates); in tau, J_c(tau) = sum_n Tx[n]_c x^n/n! with x = Minv tau,
+  of total degree <= 4.  Checks [EXACT]: the 1-jet; the constants: Theta-derivatives symbolically, the x-eikonal at the orbifold point solved by the nine
+  M^T w^(alpha) (LR8/p1 S5, with c^0 = -120 C), symmetry in (i, j), every constant and coefficient an exact rational vector; the consistency of the
+  recursion at degrees 3 and 4 (counts above); controls: Theta -> -Theta, altered constants of orders 0, 1, 2.  [EXACT]
+[num:E8IBi] (item 4)  For the nine rays and the points tau1, tau2: D_1..D_4 as tabulated in section 4.4; |D_d/s_{d+1} - 1| <= 1.31e-8 (d = 1, 2, 3) and
+  D_4/s_4 <= 1.15e-8, with the root margins and Newton figures of section 4.4; the points lie outside the certified sheet radius.  [NUM]
+[num:E8Iupts] (input of item 4)  u(X(tau)) from the weights agrees with the exact 4-jets of LR8/p1 (data/e8-xijets.m): |u - T_K(x)|_max for K = 0..4 is
+  1.1e-9, 3.4e-19, 2.2e-29, 5.4e-39, 1.0e-48 at tau1 and 1.0e-8, 3.3e-17, 8.4e-26, 4.6e-35, 2.3e-43 at tau2 (falling about 1e-10 per order: the jets
+  match through order 4, the remainder is of order 5).  [NUM; the orbit data checked EXACTLY: sizes, dimensions, u(xi) = cfpt, du/dx(xi) = Lx]
+[num:E8Icurve] (input of item 4)  The curve at u(X(tau1)), u(X(tau2)) from the dictionary: absolute error bound 2.1e-159 per coefficient (rounding at
+  10^-180 and the precision of the monomials, computed); at u(xi) the dictionary reproduces curveE8-op.m EXACTLY; at the two points: palindromic, A_9
+  the constant of eq:E8A9, A_0 monic with constant term 1, and H-C3 A_0(mu) = prod over the 240 roots (mu - e^{<beta, X>}) to 9.3e-181 at three mu;
+  against e8-prep.m: delta_K = max |P - P_K| = 6.0e-3, 2.1e-11, 3.9e-20, 7.9e-29 (tau1) and 6.6e-2, 2.4e-9, 5.1e-17, 9.0e-25 (tau2) for K = 0..3.  [NUM]
+
+
+3. METHODS AND THEIR JUSTIFICATION
+----------------------------------
+3.1 J^OP (jop.wls).  In x-coordinates the QDE reads z D_i D_j Phi = -120 C_ij Phi/z + sum_k c^k_ij(x) D_k Phi with c^k_ij(x) = sum_{beta>0} <a_i,beta>
+  <a_j,beta> b_k g_{q^beta}(<beta, x>), g_q(s) = Theta(q e^{-s}) (LR8/p1 section 2; HAND there: d/dtau_g = sum_i Minv_ig D_i and M^T eta M = -C).  So
+  D^a c^k_ij(0) = sum_beta dyn_i dyn_j b_k dyn^a g^(|a|)(q^beta) with dyn = C b, g^(0) = (1+q)/(1-q), g^(1) = -2q/(1-q)^2, g^(2) = 2q(1+q)/(1-q)^3
+  (checked symbolically), grouped by the 78 values of m_beta.  For |n| >= 2 and a pair (i, j) in n, n' = n - e_i - e_j:
+       D^n Phi(0) = (1/z) [ -120 C_ij D^n' Phi(0)/z + sum_k sum_{a <= n'} binom(n', a) D^a c^k_ij(0) D^{n'-a+e_k} Phi(0) ],
+  which needs the constants to order |n| - 2 <= 2; this determines a solution from its 1-jet (D_i J_c(0) = M_ci, J_0(0) = z).  The recursion was run
+  for the nine 1-jets at once with K = Q(zeta_120) as 32-vectors (products by convolution and the fixed reduction modulo Phi_120; checked against
+  polynomial arithmetic).  Two different pairs give the same D^n exactly for every multi-index that has two (this is the flatness of the QDE at the
+  orbifold point to the orders used: associativity of the algebra at 0 and the symmetry of the derivatives of the constants).  The tau-form of the
+  1-jet: sum_i Minv_ig D_i J_c(0) = delta_gc exactly.
+  CHOICE OF THE POINTS (item (4), "say why"): from the exact J^OP and Part B's B, the predicted sizes s_d(tau) = |B_r J^OP_d(tau)|/|Pi_r(0)| were
+  tabulated (jop.wls S5) for directions v1, v2 and scales 1e-10 .. 1e-8; the ratio s_{d+1}/s_d is |tau|/R with an effective radius R of 0.03 .. 0.1
+  in tau.  With tau1 = 3e-10 v1 and tau2 = 3e-9 v2 the orders separate by factors <= 4.7e-9 and <= 1.6e-8 per degree on every ray (rule fixed in the
+  script: <= 1e-4), D_4 ~ |tau|^5 R^-5 (1e-47 .. 1e-40) lies more than 18 orders above the quadrature floor (1e-65), and the D4 threshold 1e-3 s_4
+  (>= 2e-41) more than 1e8 above it; D_1 ~ 1e-19 .. 1e-16 keeps the linearisation regime.  The factor 10 between the scales (and different directions)
+  also tests that D_d scales like |tau|^{d+1}.
+3.2 THE CURVE AT u(X(tau)) -- WHY THE DICTIONARY.  The brief's curve sources (LR8/p1, e8-prep.m, curveE8-op.m) give P at y0 exactly and its Taylor
+  data D1, H2, C3 to THIRD order in u.  A curve built from them differs from the true curve at u(X(tau)) by the fourth-order terms, delta_3 = 7.9e-29
+  (tau1) and 9.0e-25 (tau2) in the coefficients ([num:E8Icurve]); these change Pi(tau) at order |tau|^4, exactly the degree tested (s_4 ~ 1e-38 ..
+  4e-36 at tau1), so the degree-4 check cannot be done with third-order data (it would test degrees <= 3 only, i.e. silently lower the degree).
+  The curve at the two points was therefore computed from the user's T_l dictionary, the definition of the curve (eq:E8red; the files of H-C3),
+  READ IN PLACE in the project root and never copied (CLAUDE.md rule 15 allows reading; the brief's "you should not need them" did not anticipate the
+  fourth order; earlier workflows read the same files in place: P/scripts/e8/e8lg-prep.wls, P/work/steinberg/nb/nb4-curve.wls, work/route2e8/s0/coef).
+  Formulas (as e8lg-prep.wls, nb4-curve.wls): T_l(u) = sum_I n_{I,l} u^{M_I} (l = 1..120), T_0 = 1, r_j = sum_l (-1)^l C(j-l+7, 7) T_l, P_0 = sum_j
+  r_j (mu^j + mu^{240-j}) (r_120 once); P(mu, Lambda; u) = P_0(mu; u - Lambda e_3) = sum_e A_e(mu) Lambda^e, the u_3-exponent of the rows giving the
+  Lambda-dependence exactly.  At a numerical u the 949468 monomials (200 digits) are rounded to Gaussian integers at 10^-180 and the dot products with
+  the Integer64 table are EXACT integer dot products; the absolute error of every coefficient is bounded by the rounding (10^-180 sum |n|) plus the
+  precision of the monomials (sum |n| |m_I| 10^-prec), computed: 2.1e-159.  Ties to the project data: the exact pass at u(xi) = curveE8-op.m (all
+  2410 coefficients); agreement with e8-prep.m through order 3; H-C3 at the numerical points; palindromy, A_9, monicity.  Control: a wrong integer
+  point; the root product at the other point; the Lambda-shift of the wrong sign.  The SHA-256 of the binaries are not recorded elsewhere in the
+  project: DictFileRed.bin 4e2fc11cbb2133bc439522a844a025479c68a5e353f638cd54ca5c26238c8f44, SolFileE8Red.bin
+  37757139ad5fa9b25b6f64bfb085650c917cd9aba54278c63315f09f6446dc64 (bound and checked at the start of every script that reads them).
+3.3 u(X(tau)) FROM THE WEIGHTS (upts.wls; jet-lib.wl (B)).  The 24 dominant weights of u_3 in e8-orbits.m contain those of all eight fundamental
+  representations; their Weyl orbits (3207121 weights, the lowering-reflection code of LR8/p1 p1-mom.wls, 13 s) give u_i(X) = cfpt_i + sum over the
+  orbits of mult_i sum_v w^{p(v)} (e^{<v, x>} - 1), p(v) = -(v . marks) mod 120, <v, x> = (Dynkin labels of v) . x, at 200 digits.  Exact checks:
+  orbit sizes = |W lambda|, sum mult |W lambda| = dim u_i, u(xi) = cfpt and du/dx(xi) = Lx (control: the phases of -xi change the linear parts).  The
+  240 roots enter the check H-C3 of the curve at the numerical points (P(mu, 0; u(X)) = prod (mu - e^{<beta, X>}), e^{<beta,X>} = w^{-m_beta} e^{<beta,x>}).
+3.4 THE QUADRATURE (jet-lib.wl (D), jet-quad.wl).  Panels: the path pieces (exact endpoints) bisected until every panel has half-length <= min(1/20,
+  d/7), d = the distance of its centre from the singular points at tau = 0 near the path (computed: the crossings of C_30 with C_5, C_6, C_10, C_15 and
+  Q, the zeros of Lambda_30, the vertical lines A_9 = 0); |Re u| <= 18/5 (e^{30 Re(h) 18/5} = 7e-66); 30 Gauss-Legendre nodes per panel; 150 .. 182
+  panels (4500 .. 5460 nodes) per ray; the nearest singular point at tau = 0 is 1.9e-3 from the path on rays 8, 10, 18, 26 (u = i pi/75; on ray 8 the
+  crossing of C_30 with C_5, checked by hand), 5.1e-3 on rays 35, 51 (u = i pi/90; on ray 35 the crossing with the double component C_15), 1.2e-2 on
+  ray 0 (the zero i pi/60 of Lambda_30), 2.1e-2 and 1.5e-2 on the clean rays 17, 49 (printed per ray in the jet logs; the same as the sheet lemma's
+  "least distance of a special point" for the special rays).  At every node: the ten coefficients a_e(mu) (palindromic halves, 140
+  digits), Newton from Lambda_B at FIXED precision 120 with the stopping rule |dLambda| <= 1e-80 |Lambda| (attainable: about 30 digits are lost to
+  cancellation in the degree-240 coefficients -- the E7 lesson of m6B-jet run 1), cap 40 (used: 1 iteration at tau = 0, 5 at tau1, tau2), the
+  integrand at 85 digits.  Calibration: the same code at tau = 0 on curveE8-op.m against the closed form.  Quadrature error: the tau2 integral repeated
+  with 40 nodes per panel.
+3.5 THE NUMERICAL MARGIN (jet-quad.wl).  At each node f(t) = sum_e a_e t^e is deflated by (t - Lambda); the roots s_j of the deflated polynomial at
+  t = Lambda s give min_j |s_j - 1| = min_j |Lambda_j - Lambda|/|Lambda|.  Machine-precision eigenvalues of the scaled companion matrix locate the
+  minimum along the path (about 1 ms per node); the margin of record is recomputed at 40 digits at the minimising node (entries below 1e-80 relative,
+  the accuracy of the deflated coefficients, set to 0).  Validated against the exact roots of the tau = 0 fibre (Lambda_5, Lambda_6, Lambda_10 (twice),
+  Lambda_15 (twice), +-sqrt(mu^15 + 2 + mu^-15)) at six nodes per ray to 1e-6 (deviations <= 3.4e-20, logs/diag-margin2-1.log), and the machine value
+  at the minimising node agrees with the 40-digit one to 1e-5.  Also: the machine root of f nearest to the Newton root is within 1e-8 (relative) of it
+  at every node (<= 3.9e-12).  Minimising nodes: the arc top u = i/25 on rays 8, 10, 18, 26 (next to the C_30 x C_5 crossing at i pi/75; margin 0.122,
+  0.184); u = +-1/25 on rays 0, 35, 51 (0.403, 0.432, 0.403); u ~ 0 on the clean rays 17, 49 (0.293, 0.134).
+
+
+4. MACHINE CHECKS (final runs of record; one frozen code version; logs in logs/)
+-----------------------------------------------------------------------------
+4.1 jop.wls -> logs/jop-2.log: 29 PASS lines = 24 checks + 5 detected controls, 0 FAIL, ALL CHECKS PASSED, 118.1 s, peak 227 MB.  EXACT (S0-S4), NUM (S5).
+    Inputs: e8-group-data.m 4a106673..., e8lg-rays.m d7732b22....  Writes data/jop.m (status DONE), data/jop-exact.m.
+4.2 upts.wls -> logs/upts-4.log: 18 PASS = 15 checks + 3 controls, ALL CHECKS PASSED, 86.3 s, peak 1084 MB.  Inputs: e8-group-data.m, e8-orbits.m f4eb6bb4...,
+    LR8/p1 data/e8-xijets.m 939ae3ac..., data/jop.m.  Controls: hash separation; the phases of -xi in du/dx; the 4-jet with u_3's order-4 term doubled
+    (5.4e-39 > 1e3 x 1.0e-48).  Writes data/upts.m.
+4.3 curve-pts.wls -> logs/curve-pts-3.log: 25 PASS = 21 checks + 4 controls, ALL CHECKS PASSED, 135.2 s, peak 2666 MB.  Inputs: e8-group-data.m, curveE8-op.m
+    e2a7413d..., e8-prep.m 9cad2e38..., DictFileRed.bin 4e2fc11c..., SolFileE8Red.bin 37757139..., data/upts.m.  Controls: hash; the wrong integer point;
+    the root product at the other point (6.4e-10 > 1e-15); the Lambda-shift of the wrong sign (1.0e-2 > 1e2 x 7.9e-29).  Writes data/curve-pts.m.
+    num0.wls -> logs/num0-4.log: 38 PASS = 30 checks + 8 controls, ALL CHECKS PASSED, 27.7 s, peak 149 MB.  Inputs: e8-group-data.m, e8lg-rays.m,
+    e8lg-ins.m 6ca0ff86..., curveE8-op.m, e8-prep.m, the nine e8lg-rays-num<i>.m (d7a3d429, 3017036e, 056309a2, dcc5e0a6, 8ed79ed8, b81a8a4d, fadf0370,
+    7320f580, 5dd9c1cc...).  Writes data/num0.m.
+4.4 jet.wls 0,8,10 -> logs/jet-a-3.log (223.5 s); 17,18,26 -> logs/jet-b-3.log (231.3 s); 35,49,51 -> logs/jet-c-2.log (229.6 s): each 77 PASS =
+    46 checks + 31 controls (30 per-ray controls + the hash control), ALL CHECKS PASSED, peak 166 MB.  jet-asm.wls -> logs/jet-asm-1.log: 9 PASS =
+    8 checks + 1 bookkeeping control (that the D4 criterion rejects a residual of size 1e3 s_4: a statement about the criterion, not evidence),
+    ALL CHECKS PASSED, 2.7 s; writes data/jet.m.  Per ray (3 significant digits; D_1..D_4; D_4/s_4; max_d |D_d/s_{d+1} - 1|; margin; max|L/L_B - 1|):
+    ray 0  (special) tau1 4.45e-19 3.10e-28 2.09e-37 1.39e-46; 6.6e-10; 9.4e-11  tau2 3.29e-16 2.99e-24 1.93e-32 7.13e-41; 3.7e-9; 6.4e-9;  0.403; 2.3e-9, 4.2e-8
+    ray 8  (special) tau1 1.03e-18 3.45e-28 1.96e-37 5.87e-47; 3.0e-10; 3.4e-10  tau2 4.11e-17 2.24e-25 6.81e-34 2.23e-42; 3.3e-9; 4.8e-9;  0.122; 9.6e-9, 7.8e-8
+    ray 10 (special) tau1 7.86e-19 3.60e-28 1.56e-37 6.06e-47; 3.9e-10; 4.4e-10  tau2 4.28e-17 2.17e-25 7.39e-34 2.08e-42; 2.8e-9; 5.1e-9;  0.184; 5.2e-9, 6.6e-8
+    ray 17 (clean)   tau1 3.11e-18 3.75e-27 4.22e-36 4.58e-45; 1.1e-9;  1.2e-9   tau2 3.86e-16 5.06e-24 6.08e-32 6.95e-40; 1.1e-8; 1.3e-8;  0.293; 2.7e-9, 2.3e-8
+    ray 18 (special) tau1 1.78e-19 8.32e-28 1.97e-38 1.17e-46; 5.9e-9;  1.6e-9   tau2 1.94e-17 1.83e-25 1.47e-34 1.24e-42; 8.4e-9; 9.0e-9;  0.184; 6.4e-9, 4.6e-8
+    ray 26 (special) tau1 5.00e-19 1.51e-28 8.15e-38 7.51e-47; 9.2e-10; 4.4e-10  tau2 1.47e-16 1.51e-24 9.96e-33 3.42e-41; 3.4e-9; 9.8e-9;  0.184; 2.0e-9, 4.1e-8
+    ray 35 (special) tau1 4.61e-19 2.36e-28 7.97e-38 2.64e-47; 3.3e-10; 3.7e-10  tau2 1.83e-17 5.04e-26 9.64e-35 1.88e-43; 2.0e-9; 1.7e-9;  0.432; 2.3e-9, 4.4e-8
+    ray 49 (clean)   tau1 9.90e-19 6.03e-28 3.24e-37 1.65e-46; 5.1e-10; 6.5e-11  tau2 3.83e-16 4.68e-24 5.10e-32 5.21e-40; 1.0e-8; 1.6e-9;  0.134; 1.6e-9, 2.8e-8
+    ray 51 (special) tau1 2.57e-18 3.95e-27 4.15e-36 4.60e-45; 1.1e-9;  1.5e-9   tau2 3.96e-16 5.04e-24 6.08e-32 6.95e-40; 1.1e-8; 1.3e-8;  0.403; 1.0e-8, 8.5e-8
+    Calibration 1.26e-65 .. 1.45e-65; quadrature error at tau2 1.1e-74 .. 1.9e-66; Newton iterations {1, 5, 5} on every ray.
+    CONTROLS (thresholds fixed before the runs; the first four against 1e-1 s_4 = 100 x the D4 threshold), sizes over the rays at tau1 / tau2:
+      J^OP truncated at degree 3: D_3 = 2.0e-38 .. 4.2e-36 / 9.6e-35 .. 6.1e-32 (= s_4: the degree-4 terms are tested);
+      the Galois pair [5]<->[5'] with [10]<->[10'] exchanged in tau: 1.5e-10 .. 2.8e-9 / 1.0e-9 .. 3.7e-8 (seen at FIRST order on every ray: on C_30 all
+        eight insertions are nonzero monomials with distinct exponents, so B_{r,[5]} != B_{r,[5']}, B_{r,[10]} != B_{r,[10']}; unlike E7, m6B-jet run 1 (b));
+      [-1]<->[4] exchanged in tau: 9.3e-11 .. 3.1e-9 / 8.7e-10 .. 2.9e-8 (first order; B_{r,[4]} = 0 on the odd rays, B_{r,[-1]} != 0);
+      B_{r,[-1]} perturbed by 1e-6 |B_{r,[-1]}|: 5.8e-17 / 4.5e-16;  another ray's row: 1.0 .. 445.
+    Inputs bound in the jet runs: e8-group-data.m, curveE8-op.m, e8lg-rays.m, data/jop.m, data/curve-pts.m, data/upts.m (sha256 in every data/jet-r<m>.m).
+SHA-256 of the final files (scripts; logs of record; data):
+  jop.wls        6b4140f57a456179353c3b42193cfb0f5113de1ea765bfeac3f9ce82ea13fd98   logs/jop-2.log        dc1820fb62584f83ed7888b4be1de24d663ac28911ffe6b14a81727cacd9aee5
+  jet-lib.wl     2914da118eafa53a8073767a7e8905ee7108b68d5247ebdb56f4671f0a3314ea   logs/upts-4.log       72b1a6477bfe6a10ecdbd5d5be0867d159d240eb8b94be25b2f09f858afa272a
+  jet-quad.wl    21682d8d44bbda9a879f6700422994b534f9a1d6a2398b62c68cee8514311226   logs/curve-pts-3.log  2ec2861682658337f362022de86edf9d5da6158508c91cccb7a3e2972312a094
+  upts.wls       0ecc1732b0200d5e3eb43c7a66397a1b0b642fcb5d9f2e33e62b6642713eb76d   logs/num0-4.log       64acd2f4e220182181dfe4b10f3c7fd668f5bc01099c83b7ed30c538c4088764
+  curve-pts.wls  bd5b2bff4bdcd68392efafb18b214707f04866dedfa9e241e658cda0326d140b   logs/jet-a-3.log      59330a303d0eb36c08e1f724830dfcb68e65a82cae025686d0541a92f898b13a
+  num0.wls       6aaf74e6d2f73ea83a683dfd55d588b3af7bcbeb714762f888d8ccfed9f1aaaf   logs/jet-b-3.log      7a6fa90323fd8c6b08be6b514e606cc6548efb779b584de9da832c46192aeb97
+  jet.wls        1f811a5578a3d1354392951173c24888425a37401241bf95d2bc5107e5280e9d   logs/jet-c-2.log      28c6aaca9afbb9211766e0808dc98adc6e46f2553833e8ff27558b6d3d6c1612
+  jet-asm.wls    c3e83e1d2318f9b3c857b7a81ed434d67144b547949856597edd3d44c8ea293a   logs/jet-asm-1.log    139bf2f7ff9bf447c32183bb76de8abe52a0dbf203d5c9a6a6bc12f2c7477920
+  data/jop.m 7bb39850d61f7803c9715d8efab245a06dc238be5a0ccd3425684edeb8ee9d86      data/jop-exact.m 98a5f246b3f9dca52d47ec4ee72131c2ba43c0fb39bde2885c00d852f6e43278
+  data/upts.m 8a5a05281b88aab172395de7487d34944abf54b650f127cd2408974b37400a65     data/curve-pts.m 4c5ebbfd34825e2d348f907670423ab675426e9b920643cb3a91aec2527e94a6
+  data/num0.m e5f032e29c762a1bcfbde62b14403ba540c6089ad2e417a20ff7473a7a4bec07     data/jet.m d87dbd97ed0825475b2a2ce1dcf6a42dcec4e60e91b9ebeb5d793cca70849b7f
+  (the per-ray files data/jet-r<m>.m and everything else: SHA256SUMS.txt)
+
+
+5. RUN HISTORY (failures as they were; no check was weakened, no threshold was changed after a run)
+----------------------------------------------------------------------------------------------
+- jop run 1 (logs/jop-1.log, SOME CHECKS FAILED): the root weights used Times @@ (dyn^a), and 0^0 is Indeterminate in Mathematica for the zero
+  Dynkin labels: the constants became Indeterminate.  The eikonal check FAILED (correctly), but the consistency checks PASSED VACUOUSLY
+  (Indeterminate === Indeterminate) and the numerics were Indeterminate.  Fix (run 2): a safe power, and every constant and Taylor coefficient is
+  checked to be an exact rational vector before any comparison (two new checks); the consistency and the controls compare exact rationals only.
+  Output of run 1 kept as data/jop-run1.FAILED.m.
+- pilot-a run 1 (logs/pilot-a-1.log): the control "u(xi) with the phases of -xi differs from cfpt" was NOT detected: it is ILL-POSED (-1 is in W(E8),
+  every weight multiset is symmetric, the conjugate phases give the same real value).  Replaced (in jet-lib.wl) by p1-mom's first-order check du/dx(xi) =
+  Lx exactly with its control (the phases of -xi change the odd moments), detected in upts runs 1-4.
+- upts run 1 (logs/upts-1.log, FAILED): |u - T_4| > |u - T_3|: my validation wrote (Times @@ (counts)!), which Mathematica parses as (Times @@ counts)!
+  (Apply binds tighter than Factorial); the factor of the order-4 tuples (a,a,b,b) was 1/24 instead of 1/4.  A bug of the validation, not of u (H-C3
+  had already confirmed u(X(tau1)) to 1e-181 in the pilot).  Fixed; run 2 passed.  Output kept as data/upts-run1.FAILED.m.
+- num0 run 1 (logs/num0-1.log, MEMORY LIMIT, exit 125, after S1, S2 had passed): a Module initialiser referred to another local of the SAME list
+  (muS = N[Exp[I Pi m/30], 90] with m a local): it saw the global symbol m and the computation became symbolic (the brief's pitfall).  Fixed; a
+  balanced-brace audit of every Module initialiser of the folder (tools/modaudit.pl, with a control file that it flags) found no other case.
+- jet run b-1 (logs/jet-b-1.log, 1 FAIL): the margin routine (machine precision) against the exact tau = 0 margin failed on ray 18 by 2.4e-6 > 1e-6:
+  the tau = 0 fibre has the EXACTLY DOUBLE roots Lambda_10, Lambda_15, whose machine-precision eigenvalues carry errors of order sqrt(eps) times a
+  conditioning factor (logs/diag-margin-1.log: 40 digits give 1e-24, 8 ms per call).  Fix: the machine routine only locates the minimum; the margin
+  of record is recomputed at 40 digits at the minimising node; same threshold.
+- jet run c-1 (logs/jet-c-1.log, 1 FAIL): the 40-digit routine failed the same validation on ray 49 at u = 0 (0.130 against the exact 0.134;
+  General::ovfl): there the tau = 0 fibre has a DOUBLE ROOT AT Lambda = 0 (Lambda_15(mu) = 0), the two lowest scaled coefficients are noise of size
+  1e-120 relative, and the arbitrary-precision eigensolver broke down on them.  Fix: entries below 1e-80 relative set to exact 0
+  (logs/diag-margin2-1.log: all validation nodes of the nine rays within 3.4e-20).  The margins OF RECORD were not affected in either failing run
+  (the minimising nodes are elsewhere and the machine and 40-digit values agreed there); the failures were in the validation of the routine.
+- Frozen code: after each library change the whole chain was rerun (upts 2 -> 3 -> 4, curve-pts 1 -> 2 -> 3, num0 2 -> 3 -> 4, jet a 1 -> 2 -> 3,
+  b 1 -> 2 -> 3, c 1 -> 2) so that all runs of record use one version (jet-lib.wl 2914da11..., jet-quad.wl 21682d8d...); jet-asm checks it.  The
+  superseded outputs are in data/superseded/ (by library hash).  Superseded runs gave the same numbers wherever they ran.
+- Diagnostics (no checks of record): diag-ins.wls (the memory failure), diag-margin.wls, diag-margin2.wls.  The pilot scripts pilot-a.wls,
+  pilot-b.wls ran with an earlier jet-lib.wl (before the control replacement and the split into jet-lib.wl + jet-quad.wl); their logs are timing
+  records and a preview, not runs of record.
+
+
+6. COSTS (desktop, Mathematica 13.0, one kernel; measured)
+---------------------------------------------------------
+PILOT (logs/pilot-a-1.log, pilot-b-1.log), on ray 8: chosen because its certified tube is the thinnest (eps = 4.71e-4; the special point i pi/75 at
+1.89e-3 from the top of the detour), so it has the most panels (182) and the smallest root margin: its cost bounds the other rays'.
+  Weyl orbits (once) 14.0 s; u(X(tau1)) at 200 digits 37.5 s;  dictionary read (once) 7.1 s, exact pass at cfpt 0.7 s, numerical pass at u(X(tau1))
+  48.7 s (monomials 8.5 s, exact integer dot products 36.5 s);  Pi_8(0): exact integrand 0.4 s (5460 nodes, 1.4e-65), Newton on the y0 curve 13.3 s;
+  Pi_8(tau1) with Newton and margins 22.1 s; the 40-node repetition 22.4 s (difference 1.1e-74);  preview of D_1..D_4 at tau1: 1.03e-18, 3.45e-28,
+  1.96e-37, 5.9e-47.
+PROJECTION (made after the pilot): item (4) 9 rays x (13 + 2 x 22 + 22) s ~ 12 min; u and the curves at two points ~ 3 min; item (2) ~ 1 min; J^OP
+  2 min: about 18-20 kernel-minutes.  Assumption: ray 8 bounds the per-ray cost and the costs add (one kernel at a time).  Far below 2 kernel-hours:
+  the tau != 0 part was done on all nine rays, at the full degree 4 and the stated precision.
+MEASURED: runs of record jop 118 s, upts 86 s, curve-pts 135 s, num0 28 s, jet 224 + 231 + 230 s, jet-asm 3 s = 1054 s (17.6 min); all runs
+  including the superseded, failed and diagnostic ones about 3668 s (1.02 kernel-hours; num0 run 1 counted at its wall clock, 500 s, since it ended at
+  the memory limit without a timing line).  Peak memory 2.9 GB (the dictionary pass of the pilot; 2.7 GB in curve-pts).
+
+
+7. NOT ESTABLISHED, CAVEATS, OPEN
+---------------------------------
+- Everything here is a NUMERICAL CONFIRMATION (NUM), not an input of Prop. B or of the theorem; the J^OP recursion and its consistency are EXACT.
+  The numerics use significance arithmetic, not interval arithmetic; no enclosure is claimed.
+- The points tau1, tau2 lie OUTSIDE the certified sheet radius of the sheet lemma (set 1, r_* = 1.768e-39 in |u - y0|; here 1.1e-9 and 1.0e-8): the
+  branch is the numerical continuation from Lambda_B by Newton at every node, and the evidence that it is the sheet of Lemma P1 is the numerical
+  margin (>= 0.122 against a displacement <= 8.5e-8).  E7 compared inside half its certified radius; for E8 that would need |tau| <= 1e-40 and
+  quadratures of over 200 digits: not attempted (decision W-1 = (i)).
+- The check uses the dictionary binaries in place (3.2).  If the user prefers that agents never open them, the degree-4 check is not available from
+  e8-prep.m (third order); a fourth-order Taylor file would have to be generated from the dictionary once (as e8lg-prep.wls did to third order).
+- One value of h for item (4) (Part B's), two for item (2), as the task asks.  The clean rays are integrated along the real axis (Part B's path);
+  the 1/75 detour of LR8/p1 was not run (the period is the same by Cauchy; not needed for the check).
+- Not done (outside the task): the QDE residual of the nine ray integrals in all 36 components at tau = 0 (E7 p1-num; LR8/p1 6(f)).  Given the 1-jets,
+  the second-order part of (i) is equivalent to the QDE for Pi_r at tau = 0; D_1 = s_2 (1 + O(1e-8)) confirms it in the directions of tau1 and tau2
+  only, not component by component.
+
+
+8. INPUTS (read only; sha256 checked at the start of every script that reads them, with a control)
+--------------------------------------------------------------------------------------------------
+  P/scripts/data/e8/e8-group-data.m 4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550   P/scripts/data/e8/e8-orbits.m f4eb6bb437bf7f28cd70171114f41edec105ac816b8ce8806771614e9588a285
+  P/scripts/data/e8/curveE8-op.m e2a7413da3863472a890e6ae7506c9294edd2da6f81347989f6943fd57f94f93      P/scripts/data/e8/e8-prep.m 9cad2e38d74930de6fb8f613c01bdd96abeac48d9570ea429d3a04ec4bb76429
+  P/scripts/data/e8/e8lg-ins.m 6ca0ff86a14d46743efb125bb191b7b6478d14fd4fb00a03cb2c147f7db061a1        P/work/eki/data/e8lg-rays.m d7732b22b7a4d00181f129343b93798c59274ef15c965c15c4d3ecc7520238e8
+  P/work/eki/data/e8lg-rays-num1..9.m (hashes in jet-lib.wl and data/num0.m)                         P/work/route2e8/lr8/p1/data/e8-xijets.m 939ae3acc37087cd9d617ed5b444a149a641a1b9d8cdb43df0963ce2d3b25cca
+  P/DictFileRed.bin 4e2fc11cbb2133bc439522a844a025479c68a5e353f638cd54ca5c26238c8f44                  P/SolFileE8Red.bin 37757139ad5fa9b25b6f64bfb085650c917cd9aba54278c63315f09f6446dc64
+  Read, not used numerically: P/work/eki/e8lg-rays.wls cab5ae09..., e8rays-tail3.wl eb216bfe... (the recipe and Part B's numerics), LR8/p1/REPORT.txt
+  80328fae... (section 2), P/cluster/e8-run1/e8-sheet/results/e8-sheet.m 666a6ef0... and logs/asm.log (r_*, eps, dmin, the special points), SEC15 (eq:E8cres),
+  the E7 template E7M6/m6-B (REPORT.txt, m6B-num.wls, m6B-jet.wls, m6B-jetdiag.wls, logs).
+
+
+9. DATA FILES (Associations with "status", "scripts" (sha256), "inputs" (sha256), "note")
+-----------------------------------------------------------------------------------------
+data/jop.m       J^OP: "Tx" (x-Taylor coefficients, 160 digits; exact ones in data/jop-exact.m "Tx"), "Minv", "Bn" (Part B's rows at h0), "tau1", "tau2",
+                 "v1", "v2", "Jdeg1", "Jdeg2" (degree parts 0..4 at the points), "s1", "s2" (predicted sizes per ray), "Pdeg1", "Pdeg2", "consistency".
+data/upts.m      "tau", "x", "u", "du" (200 digits), "errJets".
+data/curve-pts.m "lists" (the curve at the two points, 10 x 241 per point), "errBound", "deltaTaylor", "hc3", "passDiag".
+data/num0.m      item (2): "rows" (per h and ray: quadrature row, recipe row, deviation), "insertionCheck".
+data/jet-r<m>.m  item (4) per ray: "D", "s", "Pi" (Pi(0), Pi(tau1), Pi(tau2)), "Pi2n40", "cal", "qerr", "controls", "newton", "minMargin",
+                 "minMarginMachine", "uMinMargin", "maxRelLB", "rootId", "marginValidation", "thresholds", "settings", "seconds".
+data/jet.m       item (4) assembled: "D", "s", "margin", "maxRelLB", "newton", "cal", "qerr", "controls" per ray; "summary"; "costs"; "points"; "thresholds".
+
+
+10. FOR THE ASSEMBLY AND THE REVIEW
+-----------------------------------
+- Prop. B (i) and (ii) are numerically confirmed for all nine rays (sections 0, 4): the remark "numerical confirmation, not used" of E7's prop:E7IB
+  carries over with the numbers of section 0 (for E8: the jet check OUTSIDE the certified radius, NUM; the inputs of the curve beyond third order
+  from the dictionary).
+- The jet check is also numerical evidence for Lemma P1 (c) (the twisted-period property) far beyond the certified radius, to fourth order.
+- data/jop-exact.m holds the exact degree-4 J^OP at z = -10/7 + i/7 (the brief's note (e): no E8 J^OP data existed in the project).
+- Lessons for the record: 0^0 in exact constants makes structural comparisons vacuous (guard with exactness checks); Apply binds tighter than
+  Factorial; the Module-initialiser pitfall (audit tool); exactly double roots of the tau = 0 fibre (machine eigenvalues) and a double root at
+  Lambda = 0 (noise entries) in root-margin computations.

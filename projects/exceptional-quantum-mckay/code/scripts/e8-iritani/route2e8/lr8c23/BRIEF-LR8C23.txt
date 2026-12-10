@@ -1,0 +1,85 @@
+E8 LARGE RADIUS (STAGE 3), STAGES C2-C4 -- WORKFLOW 3 = lr8c23: THE LINK, STABILITY FOR t >= 5, REVIEW -- COMMON BRIEF
+(15-16 Oct 2026; the stage-3 plan was agreed on 14 Oct; WF3 launched on the user's "yes go ahead" after C1 was completed)
+
+NAMES
+  P      = G:/My Drive/Projects/TypeECRC  (READ ONLY for you; see RULES)
+  SP     = <scratch>/scratchpad
+  LR8C23 = SP/lr8c23  (this workflow; your folder is LR8C23/<role>/, write only there)
+  LR8    = P/work/route2e8/lr8    (stages P, A, B: README.txt; a1/e8-corners.m 05571af1 = the corner table; b1, b2, v-book = the bookkeeping, its
+           skeleton and the (S1)-(S5) lists; read LR8/README.txt, b1/REPORT.txt, b2/REPORT.txt, v-book/REPORT.txt)
+  LR8C1  = P/work/route2e8/lr8c1  (stage C1, UNCONDITIONAL for t >= 5 given its cited inputs: README.txt incl. section POST-STANAGE; THE C1
+           FILES OF RECORD: LR8C1/post-s3/bind/asm/out/e8-enclosures-t5.m 6afcd0bb and e8-enclosures-compact-t5.m 120d2e87; c1-asm/REPORT.txt;
+           the nine corner files */data/enc-*.m; v-kraw/data/kraw-squares.m and v-kraw2: certified Krawczyk squares of the nine roots at
+           t in {5, 21/4, 11/2, 6, 7, 8, 10, 12, 15, 20} and their containment in the enclosures)
+  F      = P/cluster/e8-track-final/e8-track-survey  (the certified validated-tracker run: results/VERDICT.txt = CERTIFIED (0, 6], "link None
+           (large-radius link OPEN)" -- THIS WORKFLOW CLOSES IT; anchor CODE-SHA256SUMS.txt sha256 0e43a0cc9d0b36a7469fb20c6d1e14a5a8f02d64b91b33226ed6e266bd290557
+           over 33 pinned files; tasks.tsv: 24 pieces, fixed (canonical) pieces fx-00..fx-17 on [3/2, 6], fx-13 = [19/4, 5], fx-14 = [5, 21/4],
+           fx-15 = [21/4, 11/2], fx-16 = [11/2, 23/4], fx-17 = [23/4, 6]; results/jobs/<piece>/result.m, ckpt.m; results/jobs/assembly.m.  Its code
+           and data are pinned: F/work/route2e8/cert8/tracker (vt-arith.wl, vt-core.wl, vt-events-e8.wl, e8-def.wl, data/e8-defdata.m cf25a987,
+           data/e8-coef.m balls 28904148); use ONLY these pinned copies)
+  O2     = P/work/route2e8/o2  (R_E8: README.txt section 1; the classes of the T_b on [3/2, 6] are the canonical strings, lem:E8IRcert (a))
+  E7C3   = P/work/route2e7/lr7c23  (the E7 workflow 3: BRIEF.txt, README.txt, c2-link, c3-one, c3-two, c3-asm, v-rev3: THE TEMPLATE; the survey
+           SP/s3s/main/e7-lr-a.txt section 4 (W3) and its lessons summarise it)
+  E6     = lem:E6Itaut (P/work/writeup/parts/sec16-04-lambda.tex line 393); rmk:E6Iconditions, eq:E6Ipositions, thm:E6Istab with its proof Steps
+           1-6, tab:E6Iclasses, rmk:E6Imargins (sec16-09-combinatorics.tex lines 268-450); lem:E6Iencl (c) and Step 7 of its proof (141-250).
+           E6 scripts P/work/route2/lr4/{stab, comb, verify/verify4-a.wls, asym/asym-match.wl}.
+
+0. WHERE WE ARE
+Done for E8: stages P, A, B (LR8: GO, R(q) M(h) = A^-1_pred(h) exactly in 81 entries) and C1 (LR8C1: the E8 lem:E6Iencl (a), (b) for every
+t >= 5).  Still numerical inputs of the bookkeeping: the large-t combinatorial type of the nine canonical strings ((S1)-(S5) of LR8/b1), the
+corner labels and the lift integers N_b.  This workflow certifies them:
+  C2: the link with the certificate at t1 = 5 (the E8 analogue of lem:E6Iencl (c)): the labels of the corners and the N_b;
+  C3: stability for every t >= 5 (the E8 analogue of thm:E6Istab), two independent implementations, and its consequence for the classes;
+  C4: an adversarial rigour review with reruns (the plan's "third certification").
+
+1. NOTATION AND DATA (the files rule; check every item)
+- s = e^{-t/2}; Q_k, r (arg r = pi/20), D(Lambda; t), ell1_b, rho_b, E_b: as in LR8C1 (its BRIEF-LR8C1.txt section 1 and the C1 files of record).
+- Positions (t >= 5), as eq:E6Ipositions: ell_b(t) = L_p t + l_p + i pi y_b + psi_b(t) + theta_b(t), l_p = log|lambda*_p|, y_b = (phaseOverPi_p +
+  arg lambda*_p/pi) + 2 N_b, psi_b = Log(1 + c_p) (plus 2 Log(1 -+ r) at C-+), |theta_b(t)| <= E_b(t).  Derive the exact form from the C1 files.
+- Tracker order (F's defdata "labels"): (1, 2, 2', 3, 3', 4, 4', 5, 6) <-> corners (C+, p7, p1, E6&E7, p8, E5&E6, E2&E1, E4&E5, C-), levels (199,
+  210, 204, 206, 202, 203, 200, 201, 199) (LR8/a1 2.4 (iv): labels NUM).  The integers N_b of the continued logarithms (principal as t -> 0+)
+  are, NUMERICALLY (LR8/a1 A1d, F4), N = (0, 8, 7, 7, 7, 8, 7, 7, 7) in tracker order.  C2 certifies them; C3 is stated with them.  NOTE:
+  LR8C1/v-kraw2 reports PRINCIPAL-log lifts at large t (5 for C-, C+, p1, E5&E6, p7; 4 for E2&E1, E4&E5, E6&E7, p8): a different convention;
+  reconcile the two explicitly (they must be consistent).
+- Limiting arguments (LR8/a1 2.4 (iii), EXACT): arg u_p -> pi phaseOverPi + arg lambda*_p are pairwise distinct modulo 2 pi except the NODE
+  PAIR (C-, C+); the closest other pairs differ by pi/60: (E2&E1, E4&E5) and (E2&E1, p8), the A1 corners at levels 200, 201, 202 (risk R7).
+  The node pair is decided by the first corrections (as rmk:E6Imargins (a)).
+- Canonical strings: F's e8-defdata.m (cf25a987): "strings" (label, jo, nStart, k0, canon = the bend list), "canonFrom" -> 3/2; obstacles (j, n)
+  = ell_j + 2 pi i n; the far end as defined by the pinned code (vt-core.wl / e8-def.wl; read it); by C1 the strictly largest modulus for t >= 5
+  is label 2 (p7, level 210).  By the certificate and O2 (lem:E8IRcert (a)), for t in [3/2, 6] the class of each string is its canonical string.
+- The type found numerically by the bookkeeping (LR8/b1 REPORT (S1)-(S5) with the start-wedge radius of finding M1; data/b1-skeleton.txt,
+  b1-events.txt, b1-geom.m; b2's equivalents; v-book confirmed b1 = b2 event by event): 874 events = 9 starts + 582 crossings + 229 vertices
+  (56 C-turns, all counterclockwise, 8 of them hairpins; 54 U-turns; 119 passes).  All 582 crossings are regular in the limit t -> oo (smallest
+  limiting margin 23/1320 x 2 pi; tightest 0.109 rad, first edge of T_6 at E5&E6); all 221 non-hairpin bends taut in the limit; C-turn
+  partners at -19 pi/20, behind both legs; p1 pass turns ~ c/t (0.0054 at t = 20); partner projections u_out down to -1.3e-6.
+- Lessons from E7 (E7C3 and the survey): the plateau pairs and same-argument pairs are degenerate margins needing their first correction; a
+  piece cover of [5, T] plus a tail box with a proved monotonicity argument; Mathematica exact rationals grow (round bounds outward).
+
+2. CERTIFICATION RULES (all agents; rule 6)
+- Proof steps in exact rational arithmetic, or interval/ball arithmetic with exact rational end points rounded outward.  Constants (pi, logs,
+  cos, sin, e^{-x}) only through certified series with explicit remainders.  Numerics only for sanity checks, marked as such.
+- Statements for all t >= 5: a finite cover of [5, T] by pieces that tile it exactly, plus a tail box for all t >= T with a proved monotonicity
+  or box argument.  (Edge, obstacle) pairs not checked must be excluded by a proved window argument (Step 5 of the E6 proof).
+- Every certified check has a control that must fail.  Never weaken a check.  Frozen code for every run of record; bind inputs by sha256.
+
+3. RUNS AND THE STANAGE BUNDLE
+- Desktop: one kernel per agent, runs <= 540 s.  PILOT one piece first, measure time and memory; if the whole certificate of an implementation
+  fits locally (every run <= 540 s, total <= ~30 min of kernel time), run it locally on frozen code; otherwise write its pieces as Stanage tasks
+  in LR8C23/<role>/stanage/ (script, inputs with sha256, expected output, measured pilot cost and the projection with its assumption; note:
+  Stanage was measured ~1.4x SLOWER per kernel than the desktop on the S_3 task) for the bundle agent.
+- The bundle e8-lr-c3 follows P/CLAUDE.md rule 13 exactly (as LR8C1/c1-bundle did: self-contained, SLURM_SUBMIT_DIR, array %20 counting every
+  bundle, a dependent assembly/check job, checkpoints, run-guarded.sh, module load in every launching script with MODULE_LOAD/WOLFRAMSCRIPT
+  overrides and command -v check, submit/resume/status, README with the copy-back tar command; --time explicit; guards below requests).  The user
+  submits; nobody else.  Templates: LR8C1/c1-bundle/e8-lr-c1 (read only).
+
+4. RULES: as P/work/route2e8/lr8/BRIEF-LR8.txt section 1 (read it): P and <user home>/tc-local read only; Mathematica only through
+bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT <script.wls> [args] > <log> 2>&1 (LIMIT <= 540, Bash timeout 600000); never call
+wolframscript directly; ASCII .wls; brackets check with perl "G:/My Drive/Projects/TypeECRC/work/e8/brackets.pl"; Mathematica 13.0 pitfalls (And@@
+over a nested Table; Module initialisers; Module locals capture contexts; Dt protected; IntegerSqrt; UTF-8; rules Global`n -> n inside n_ patterns
+are no-ops; a comment containing (v*) closes early); judge runs by their logs; never kill kernels; MathLM check if silent; Python only for file
+handling; Write tool for files (heredocs break on apostrophes and primed labels such as 3'); .txt not .md; never EnterPlanMode/ExitPlanMode (if in
+plan mode, save progress, return PARTIAL); no Monitor tools, no chained background jobs, no SendMessage.
+
+5. OUTPUT
+LR8C23/<role>/REPORT.txt (statements with hypotheses and kind; proofs or certified checks: script sha256, log, check and control counts, kernel s;
+OPEN items; inputs with sha256; measured costs).  Then return the structured result.

@@ -1,0 +1,324 @@
+REPORT a4d -- E8 LARGE RADIUS (STAGE 3), WORKFLOW lr8 (WF1), THE A4 DESIGN SURVEY (rule 5; plan WF1 a4d; no certified run)     15 Oct 2026
+=====================================================================================================================================
+Folder: LR8/a4d = <scratch>/scratchpad/lr8/a4d
+(scripts/, logs/, data/).  Nothing was written under P or tc-local; no E8 root input was opened; every kernel run went through
+P/work/e6i/run-wl-par.sh, one kernel at a time, limit 540 s.  Kinds: HAND (proved by hand), EXACT (machine identity / exact rational
+inequality), BALL (certified), NUM (confirmation only, never an input), INFER (my inference, not checked), OPEN.  For check-in 1 (D-3, D-4).
+Notation: s = e^{-t/2}, delta = s^2 = e^{-t}; Q_k = e^{2 pi i n_k/120} s^{2 d_k}, n = (2,4,6,5,4,3,2,3), d = (2,1,1,2,1,1,1,3), so
+|Q4| = s^4, |Q5| = |Q6| = |Q7| = s^2.  Arm quintic in v = mu/b1: P(v) = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - bf, al2 = Q7 b2/b1^2 (|al2| ~ s^2),
+al3 = Q7^2 Q6 b3/b1^3 (~ s^6), al4 = Q7^3 Q6^2 Q5 b4/b1^4 (~ s^12), bf = Q7^4 Q6^3 Q5^2 Q4 w3/b1^5 (LR/REPORT.txt:150-153).  Offsets at p7:
+o = L - 210, y = |lambda| = e^{o t}.
+REVISION r2 (fix round of lr8, F4 of LR8/v-rev/REPORT.txt:213 ff, 15 Oct 2026; the original is r1/REPORT.txt, the changes are in
+LR8/fix/DIFF-a4d-REPORT-r1-r2.txt and DIFF-a4d-a4d-p7b-r1-r2.txt).  The NUM runs of a4d-p7b.wls without any check (modes p7c, crit, scan)
+printed "ALL CHECKS PASSED" with 0 checks.  a4d-p7b.wls now ends a run without checks with the verdict "NUM EXPLORATION, no checks" (never
+a PASS verdict); all five runs of record of the script (p7c, crit, scan, e67 direct, e67 defl) were rerun: every printed number is
+identical to r1's, only timings and the verdict lines differ (section 8).  Nothing else changed.
+
+0. VERDICT (short)
+-------------------
+ (1) C1 at p7 by the wall-map fixed point P = P' = 0: the route works and t0 = 5 is reachable with margin (NUM pilot).  The structural new fact:
+     the contraction constant is of order |Q7| = s^2 (E7's p6: |Q6| = s^8), because d7 = 1.  Measured: spectral radius of DF at the fixed point
+     0.94 s^2, weighted Lipschitz at the fixed point 1.25 s^2 (6.4e-3 at t = 5).  With E7's polydisc design (centre = leading values, radii twice
+     the deviation) the sampled sup over the polydisc is 41 s^2 = 0.28 and the self-map ratio 0.69 at t = 5 (1.04 at t = 4: fails): thin margins
+     for crude majorants.  Centred at the second iterate c_2 = F(F(c_0)) the sampled sup is 0.94 s^2 (6.4e-3) and the self-map ratio 0.50 at
+     t = 5, and still 0.049 / 0.52 at t = 3.  RECOMMENDATION: c1-a4 centres the polydisc at an explicit second-order centre.  The p7 region
+     lemma D_A4 is FEASIBLE at t0 = 5: its inequalities hold in exact rational arithmetic for |al2| <= 1/100 (margin 1.5 over the measured
+     6.7e-3), |al3| <= 1e-4, |al4| <= 1e-8 and every |bf| >= 1/1000.  Wall-map value = the stage-1 track's label 2 to 1.2e-18 (t = 5) and
+     3.7e-20 (t = 10).
+ (2) D3 at p7 without an exact chart: the E6 framework (lem:E6Ilocal) needs an exact REDUCTION (theta, Phi defined so that the identities hold)
+     and majorants, not a Moebius-exact chart.  PROPOSED: the critical-value-rescaled model chart lam := lambda lambda*/lambda_c(t): theta is
+     CONSTANT along the fibre (= log(lambda*/lambda_c), bounded by C1's E_p7), Phi_ij := log(f_i/f_j) - log(u_i/u_j) is bounded by certified root
+     localisation in three pieces (top, the pair at the critical value, the bottom).  NUM: max_i |log(v_i/u_i)| = 1.77 |al2| uniformly near the
+     critical value (no square-root blow-up), rate 1 above 210, rate (L - 206)/4 below.  Cost: minutes, local (extrapolated); OPEN as a
+     certified construction.
+ (3) E6&E7 (A3, f2 = f3) inside the quintic: C1 needs NO deflation: P = P' = 0 in z = v/al2 is E7's A3 wall map plus a term -al2 z^5;
+     contraction 2.75 s^2 (0.0185 at t = 5), value = the track's label 3 to 1.6e-18 / 2.8e-20.  First correction (HAND, leading order; NUM
+     confirmed): c_E6E7 = -(4/3) Q6 - (3/4) Q7 (the -(3/4) Q7 is new: the big root's coupling).  The deflated route (E7's chart reuse) works only
+     with cancellation-free deflated coefficients (the naive ones lost two orders: the first run hit the 540 s limit).  E7's region lemma D6
+     (|A2| <= 1/100) holds at t0 = 5 with margin 1.5 (|A2| = 1.0 s^2 = 6.7e-3).  For D3: E7's exact Hessian-root chart on the deflated quartic is
+     usable on levels (204, 208) only: zero-rate ends at 204 (|iota'| = 1/12 for t = 8, 12, 16: E7's 114 mechanism) and at 208 (|jota'| = 5/3 for
+     every t: a new reciprocal defect).
+ (4) Handovers (NUM scan + INFER): 206 -> 210 OVERLAPS with the rescaled A4 chart on (206, 208), best split about 207.6 at rate 0.4 (no band);
+     203 -> 206 almost certainly does NOT overlap (204; E7's exact identity transferred, INFER, supported by |iota'(204)| = 1/12): a band around
+     204 with rates about 1/4 of E7's; 201 -> 203 and 200 -> 204: overlap expected by E7 scaling (INFER).  The node and its plateau
+     (arg r = pi/20) do not affect C1 or the p7/E6&E7 designs; transfers marked INFER.
+
+1. STATEMENTS ESTABLISHED (precise, with kind)
+-----------------------------------------------
+ S1 [EXACT] The Levi data LR/data/e8-levi-1..8.m: the grade-0 part of S_i is (a1, a2, w3, b4, b3, b2, b1, g)_i; every R_i is a polynomial in
+    (base, Uu = 1/w3, Q) with integer coefficients; monomial counts 61, 1312, 12133, 3854, 944, 158, 15, 311 (a4d-p7.log P0; control: a swapped
+    assignment detected).
+ S2 [EXACT] s-orders of R_i with |Q_k| = s^{2 d_k}, base O(1), |Uu| = s^22 (p7, |M_p7| = |Q4 Q5^2 Q6^3 Q7^4| = s^22): min orders of R_1..R_8 =
+    30, 22, 16, 22, 26, 30, 34, 30; with |Uu| = s^14 (E6&E7, |Q4 Q5^2 Q6^3| = s^14): 22, 18, 16, 20, 22, 24, 26, 22; Uu-exponents 0..6 (P1).
+    The exact majorants with |base| <= 101/100, |Uu| <= 2 s^22 give base-radius orders (S1, S2, S4, S5, S6, S7, S8) = 30, 22, 22, 26, 30, 34, 30
+    (P3).  The weighted Lipschitz entries of the base-nu column have s-orders 2, 6, 8, 6, 4, 2, 2 and the base-base block >= 22 (P3).
+ S3 [HAND] The p7 wall map.  p7 is the alpha_7 wall, e^{<alpha_7, X'>} = f1/f2 (LR/REPORT.txt:145).  A fixed point of
+      F(x) = ( sigma_j - R_j(base, M_p nu) (j in S1, S2, S4..S8);  4/5 - (3 al2 v^2 - 2 al3 v + al4)/(5 v^3);  1/(B1^5 bfv(v)) ),
+      bfv(v) = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v,   w3 = 1/(M_p nu),
+    is exactly a base solution with P(v) = P'(v) = 0 (the E7 c1-a3 argument, c1-a3/REPORT.txt:95-112, with the quintic: P'(v) = v^3 (5v - 4)
+    + 3 al2 v^2 - 2 al3 v + al4, and P(v) = 0 <=> bf = bfv(v) <=> nu = 1/(B1^5 bfv(v))).  The value is lambda = M_p (sigma_3 - R_3) - 1/nu.
+    Contraction order: dF_v/dv = O(al2) = O(s^2), and the base-nu coupling is O(s^2) (S2); so the Lipschitz constant is K s^2 (E7 p6: s^8).
+ S4 [HAND, leading order; NUM confirmed] c_p7 = -(5/4) Q7: at the fixed point lambda = -B1^5 bfv(v*) and bfv is stationary at v*, so
+    lambda = (1 + 5 Q7)(256/3125 - (64/125) al2) + O(s^4) = (256/3125)(1 - (5/4) Q7) + O(s^4) (b1 = 1 + Q7 + .., al2 = Q7 + ..).  NUM: |rho - 1|
+    = 1.26, 1.23, 1.22, 1.21, 1.21, 1.21 s^4 at t = 3, 4, 5, 6, 8, 10, rho = lambda/(lambda*(1 + c)) (a4d-p7.log); so 2 g_p7 = 4 and
+    E_p7(5) ~ 5.5e-5 (NUM, sharp value; the certified bound is c1-a4's).  The exact cancellation to order s^4 is C1's (GTM), OPEN.
+ S5 [NUM] At t = 3, 4, 5, 6, 8, 10 the p7 wall map iterates to a fixed point (198, 148, 119, 99, 75, 60 iterations to 1e-260); at it P has the
+    double root v* (|v* - 4/5| = 0.75 s^2) and three roots of modulus <= 0.5139 (t = 10) / 0.5096 (t = 5) / 0.4818 (t = 3); |al2| = 6.69e-3,
+    |al3| = 3.0e-7, |al4| = 9.1e-14, |bf + 256/3125| = 3.4e-3 at t = 5.  lambda/sigma_3 equals the stage-1 track's u/(u_3(X) e^{<v_p, X>}) for
+    label 2 (events.log t = 5 and t = 10 rows) to 1.25e-18 and 3.7e-20 (the track's stored digits), checks with controls (lambda*(1 + c) alone
+    differs by > 1e-6).
+ S6 [NUM] Contraction measurements (a4d-p7.log, a4d-p7c.log), x* the fixed point, radii r = 2|x* - centre|, weighted norm, 24-40 random and
+    corner samples of the polydisc:
+        t   spectral radius DF(x*)  Lw(x*)      sampled sup Lw: centre c0 / c1 / c2      sampled max |F - c|/r: c0 / c1 / c2
+        3   4.87e-2 (0.98 s^2)      6.5e-2      4.36 / 0.43 / 0.049                      2.50 / 1.14 / 0.52
+        4   1.74e-2 (0.95 s^2)      2.3e-2      0.91 / 0.14 / 0.017                      1.07 / 0.70 / 0.51
+        5   6.35e-3 (0.94 s^2)      8.5e-3      0.28 / 0.048 / 0.0064                    0.69 / 0.57 / 0.50
+        6   2.33e-3                 3.1e-3      0.094 (c0)                               0.54 (c0)
+        8   3.15e-4                 4.2e-4      0.013 (c0)                               0.51 (c0)
+       10   4.26e-5                 5.7e-5      0.0018 (c0)                              0.50 (c0)
+    c0 = (sigma; 4/5; -3125/256) (E7's choice), c_k = F^k(c0).  The large c0 values come from dF_nu/dv = -(P'(v)/bfv(v)^2)/B1^5 with
+    |P'(v)| ~ P''(v*) |v - v*| up to 3 r_v on the c0-polydisc, weighted by r_v/r_nu (my analysis of the measured numbers).  Radii at t = 5:
+    r_v = 1.50 s^2 (c0), 1.41 s^4 (c1), 1.33 s^6 (c2).
+ S7 [HAND + EXACT, exploratory constants] Region lemma D_A4(A, B, Cc, C) for P with |a| <= A, |b| <= B, |c| <= Cc, |f - fs| <= C, fs = -256/3125:
+    every multiple root v* satisfies |v* - 4/5| <= rho, is exactly double, and the other three roots have modulus < R1 < 4/5 - rho <= |v*|.
+    Proof (HAND): (R0) |v| < 2; (R1) 5P - vP' = -v^4 + 2a v^3 - 3b v^2 + 4c v - 5f, so |v*| > r0 whenever r0^4 + 2A r0^3 + 3B r0^2 + 4Cc r0 <
+    5(|fs| - C); (R2) P'(v*) = 0 gives |5v* - 4| <= 3A/r0 + 2B/r0^2 + Cc/r0^3, iterated; (R3) |P''(v*) - 64/25| < 64/25; (R4) P = (v - v*)^2
+    (v^3 + p v^2 + q v + r), p = 2v* - 1, q = a + 3v*^2 - 2v*, r = -b + 2v* q - v*^2 p (EXACT identity given P(v*) = P'(v*) = 0, with a control),
+    and Rouche on |v| = R1 against m(v) = v^3 + (3/5)v^2 + (8/25)v + 16/125 (roots certified of modulus < 0.515; min |m| on |v| = 7/10 bounded
+    below by 802 exact rational points and a Lipschitz bound: >= 0.145 - 0.0046).  EXACT instances (a4d-region.log):
+      - D_A4(1/100, 1e-4, 1e-8, 1/50) and D_A4(1/100, 1e-4, 1e-8, |fs| - 1/1000) hold with R1 = 7/10: rho = 7.64e-3, |P'' - 64/25| <= 0.50,
+        cubic perturbation 0.093 + 0.005 < 0.145.  So for |al2| <= 1/100 and |bf| >= 1/1000 the only possible multiple root is the top one.
+      - controls: a region containing f = (27/256) a^4 (the lower, E6&E7-type collision, which exists there: checked) is not certified;
+        A = 1/8 is not certified.
+      - NOT certified by this (crude) R4: A = 1/50 (t >= 4) for R1 = 0.70, 0.72, 0.75 (perturbation 0.19 against 0.145-0.196): a sharper R4
+        is needed only if t0 < 5 is wanted.
+    So at t0 = 5 the fixed point (|al2| = 6.7e-3 + the radius, NUM) lies inside D_A4(1/100, ...) with margin 1.5; certifying that it lies inside
+    for all t >= 5 is c1-a4's polydisc bound (OPEN).
+ S8 [HAND, leading order; NUM confirmed] E6&E7 without deflation: with v = al2 z, -P(al2 z)/al2^4 = z^4 - z^3 - al2 z^5 + A2 z^2 - A3 z + Bt,
+    A2 = al3/al2^2 (~ Q6), A3 = al4/al2^3 (~ s^6), Bt = bf/al2^4 = B1^3/(nu B2^4) (w3 = 1/(M_q nu), M_q = Q4 Q5^2 Q6^3).  Wall map:
+    z = 3/4 + (5 al2 z^4 - 2 A2 z + A3)/(4 z^2), nu = B1^3/(B2^4 Bt(z)), Bt(z) = -(z^4 - z^3 - al2 z^5 + A2 z^2 - A3 z); value
+    lambda_E6E7 = M_q (sigma_3 - R_3) - 1/nu.  Leading order: rho - 1 = 4 Q6 - 3 Q7 (from B2^4/B1^3) - (16/3) Q6 (A2 term) + (9/4) Q7 (the z^5
+    term) = -(4/3) Q6 - (3/4) Q7.  NUM: (rho - 1)/Q6 = -2.08232 + 0.03924 i at t = 10 against -4/3 - (3/4) e^{-i pi/60} = -2.08230 + 0.03925 i.
+ S9 [NUM] E6&E7 pilot (a4d-e67-direct.log, a4d-e67-defl.log): converged at t = 5 (63 iterations) and 10 (49); rate 1.85e-2 = 2.75 s^2 (t = 5),
+    1.25e-4 = 2.76 s^2 (t = 10); sampled sup Lw = pointwise value (2.75 s^2), self-map ratio 0.51 (centre c0); |A2| = 1.00 s^2 = 6.7e-3,
+    |A3| = 3.0e-7, |Bt - 27/256| = 2.2e-3 (t = 5); roots of P: 0.993 (big), 5.02e-3 (double), 2.88e-3, 2.88e-3; lambda/sigma_3 = the track's
+    label 3 to 1.57e-18 (t = 5), 2.84e-20 (t = 10), with controls.  The deflation form (cancellation-free, below) gives the same value to all
+    printed digits; rate 9.5e-3; centre c2: sup 1.42 s^2, self-map 0.51; deflated-quartic parameters |A2| = 0.99 s^2, |A3| = 6.9e-4,
+    |Bf - 27/256| = 4.3e-3, |iota| = 1.7e-3, |jota| = 1.8e-2 at t = 5.
+ S10 [HAND] Cancellation-free deflation.  If P(vB) = 0 and P(v) = (v - vB)(v^4 + e3 v^3 + e2 v^2 + e1 v + e0), then
+      e3 = -(al2 vB^3 - al3 vB^2 + al4 vB - bf)/vB^4,  e2 = (al3 - al4/vB + bf/vB^2)/vB,  e1 = (bf/vB - al4)/vB,  e0 = bf/vB
+    (coefficient matching, then P(vB)/vB^4 = 0 used to remove the cancellation in e2 = al2 + vB (vB - 1), which is O(s^6) from terms of O(s^2)).
+ S11 [NUM] Handover scan (a4d-scan.log; base = sigma and x = T3/lambda neglected, relative errors <= s^22 and e^{-5t}; max over 4 arguments of
+    lambda; t = 8, 12, 16):
+      level L               204     205      206      206.5    207      207.5    208     208.5   209     210.5..212
+      E6&E7: |iota'|        1/12    1e-4..4e-8 ...    (8.4e-5 at t = 8 on 206..208.5)             1.4e-4  0.11-0.17
+      E6&E7: |jota'|        9e-4    9e-4     9e-4     9e-4     1.4e-3   3.1e-2   5/3     94      2.7e4   2-3   (t = 8)
+      E6&E7: |theta_shape|  0.26    2.1e-3   2.0e-3   2.1e-3   3.1e-3   6.4e-2   4.79    10.7    20.4    6.3   (t = 8)
+             (t = 12)       0.26    3.9e-5   3.7e-5   3.7e-5   5.8e-5   8.3e-3   4.79    14.2    28.4
+      A4 rescaled: max_i |log(v_i/u_i)|   t = 8:  4.07  2.14  0.322  0.101  0.035  0.0127  5.0e-3  2.1e-3  1.1e-3  4.6e-4..4.2e-4
+                                         t = 12: 6.05  3.09  0.322  0.059  0.0126 2.8e-3  6.3e-4  1.5e-4  3.9e-5  8e-6
+                                         t = 16: 8.04  4.07  0.322  0.035  4.6e-3 6.2e-4  8.4e-5  1.2e-5  1.7e-6  1.4e-7
+    Fitted rates (decay per unit t at fixed L): A4 rescaled chart (L - 206)/4 up to about 209, then 1; E6&E7 chart (theta_shape) 208 - L
+    near 208 and L - 204 near 204, own rate 1 in between; the normalisation part log(-Bf/lam') has a zero-rate point at 209 (3.46 for every t).
+ S12 [NUM] The rescaled A4 chart near the critical value (a4d-crit.log): for lambda = lambda_c e^eps, eps in {0, 1e-8, 1e-4, +-1e-2, 1e-2 i,
+    +-0.1, 0.1 i, +-0.5}, max_i |log(v_i/u_i)| / |al2| = 1.71 .. 1.85 at t = 5, 8, 12 (no square-root growth at the double root, because the true
+    and the model pairs collide at the matched parameter).  lambda_c(base = sigma)/(lambda*(1 + c)) - 1 = 1.4e-7, 4.6e-11, 1.5e-14 at t = 8, 12, 16.
+
+2. ITEM (1): C1 AT p7 BY P = P' = 0 -- STRUCTURE, COMPUTATION, OPEN
+---------------------------------------------------------------------
+Structural argument (HAND, S3): the E7 c1-a3 proof (P6 (i)-(v), c1-a3/REPORT.txt:43-69) transfers with the quintic: the wall map F, Brouwer on
+a polydisc for every s in (0, s0], the contraction (uniqueness, continuity in t), the region lemma (it is the f1 = f2 collision), the value
+with |Log rho| <= E_p7(t), lifts.  Changes: (a) the contraction is O(s^2), not O(s^8) (d7 = 1); (b) 2 g_p7 = 4 (c at s^2, remainder s^4) so the
+GTM for the value only goes to order 4-6, where no R_j enters (their orders at p7 are >= 16 for R_3 times |M_p| = s^22, >= 22 for the base):
+the value expansion is an arm-only computation; (c) the region lemma is the quintic D_A4 of S7 (no invariants J, lamEx are needed for C1).
+Is t0 = 5 reachable?  YES on the numerical evidence, with margin, if the polydisc is centred at a second-order centre (S6).  With E7's centre
+the sampled sup is 0.28 and the self-map ratio 0.69 at t = 5: a certified majorant bound (sup of |derivatives| over the polydisc, triangle
+inequalities) is typically a few times the sampled sup, so E7's design would be marginal at t0 = 5 (INFER: the overestimation factor was not
+measured).  Recommended design for c1-a4:
+  - centre c* := an explicit second-order approximation of x* (e.g. v* = 4/5 - (3/4) al2 + O(s^4) evaluated at the sigma's, nu correspondingly,
+    or c_2 = F(F(c0)) expanded in a GTM), radii r = K s^n with n_v = n_nu = 6 and the base orders of S2;
+  - self-map from the contraction principle: |F(x) - c*| <= |F(c*) - c*| + L ||x - c*||, with |F(c*) - c*| from a GTM (exact cancellation of
+    the low orders) and L from the derivative majorants; both are s-polys with non-negative coefficients, valid for all s <= s0 by monotonicity
+    (E7's mechanism);
+  - region lemma D_A4(1/100, 1e-4, 1e-8, C) of S7 with the polydisc bounds of al2, al3, al4, bf.
+Computation needed and cost (MEASURED parts): the exact majorant layer of all R_j and of the 7 x 8 derivative block at p7 takes 2.5 s + 4.9 s
+(a4d-p7.log P3; E7's whole c1a3-b took 12-18 s).  The GTM for the centre and the value to order 4-6 involves only the arm map in 8 Q-symbols
+and a few deviation symbols (not measured).  Estimate for the certified c1-a4 run: 1-3 min, local (EXTRAPOLATION: assumes the GTM to order 6
+stays below about 1e4 monomials; E7's GTM to order 14 fitted in 12-18 s).  No Stanage task.  The p7 part of Step 5: p7's nearest level is
+206 (gap 4): Re(ell_p7 - ell_E6E7) >= 4 t0 - |log((256/3125)/(27/256))| - .. = 20 - 0.25 - .. at t0 = 5 (HAND arithmetic), so any
+E_p7(5) <= 1 suffices; E_p7(5) ~ 5.5e-5 (NUM).
+OPEN: (i) the certified polydisc, contraction and GTM (c1-a4); (ii) the majorant overestimation factor at t0 = 5 (measure in the c1-a4 pilot);
+(iii) a sharper R4 if t0 < 5 were ever needed.
+
+3. ITEM (2): A D3 LOCAL-BOUND MAJORANT AT p7 WITHOUT AN EXACT CHART
+---------------------------------------------------------------------
+Structural reading (rule 5; for the user).  What D3 must deliver (lr7d4/BRIEF.txt:42-49): the exact reduction to the model (theta_p and the
+Phi terms), majorants Theta_p, PhiBar_p on an offset range, validity certified with proved monotonicity, a t-independent bound, Cauchy bounds,
+overlaps at the handovers.  In E7 the Moebius chart made theta and Phi closed forms (d3-a3/REPORT.txt:55-90); the reduction itself is a
+DEFINITION: for any parameter map lam(lambda) and labelling, Phi_ij := log(f_i/f_j) - log(u_i(lam)/u_j(lam)) gives f_i/f_j = (u_i/u_j) e^{Phi_ij}
+exactly.  So an exact chart is a convenience for the bounds, not a requirement of the framework (INFER from the E7 text; to confirm against
+sec17-08-bounds.tex lem:E7Ilocal/lem:E7Ilocated in WF4/WF5 that nothing else of the Moebius structure is used -- OPEN).
+PROPOSED CHART (new): lam := lambda * lambda*/lambda_c(t), the model u^5 - u^4 + lam = 0, u_i labelled by continuity with the true v_i = f_i/b1.
+  - theta := log(lam/lambda) = log(lambda*/lambda_c) is CONSTANT along the fibre: dtheta = 0, and |theta + log(1 + c_p7)| <= E_p7(t) from C1.
+  - The true and the model double roots occur at the same parameter, so Phi_12 = 0 at the critical value exactly, as in E7.
+  - NUM (S11, S12): max_i |log(v_i/u_i)| ~ 1.8 |al2| near and at the critical value; own rate 1 at and above 210; rate (L - 206)/4 below 210
+    (mechanism: the al2 v^3 term against v^4 at the small-root scale |v| = y^{1/4}: al2/|v| = e^{-(L - 206) t/4}).
+Majorant construction (three pieces; all chart-free root localisation, as E7's band lemma (lr7d5 w5-band (b)-(c)) and d3a3-c):
+  (T) top, |lambda/lambda_c - 1| >= rho_C/2 and L >= 210 - eps_T: five simple roots, each in a certified disc around u_i(lam) by Rouche or a
+      Newton-Kantorovich bound on P_lambda - m_lam = al2 v^3 - al3 v^2 + al4 v + (lambda (1 + x)/b1^5 - lam); majorant
+      |log(v_i/u_i)| <~ delta (|u|^3 + |lambda|)/(|m'(u)| |u|): own rate 1, top order 1/5;
+  (C) critical, |lambda/lambda_c - 1| <= rho_C: the pair by a certified quadratic factor P = (v^2 + p v + q) c3(v) (a contraction in (p, q),
+      as the identity of S7 (R4)), v_{1,2} = (-p +- sqrt(p^2 - 4q))/2, and the same for the model; p^2 - 4q = kappa(lambda)(lambda - lambda_c)
+      with kappa/kappa_model = 1 + O(delta), so Phi_12 = O(delta) uniformly (S12); the three other roots as in (T);
+  (B) bottom, 206 + eps_B <= L <= 210 - eps'_B: the big root vB by the contraction vB = 1 - al2/vB + al3/vB^2 - al4/vB^3 + bf/vB^4, the deflated
+      quartic with the cancellation-free coefficients of S10, fourth-root localisation y_k = w_k (1 + r_k), w_k^4 = -e0 (E7's cube-root
+      localisation with n = 4), the model's four small roots by the same method; majorant rate min((L - 206)/4, 1).
+  Plus: the base polydisc along the fibre for lambda in the whole range (E7 d3a3-b B1; the majorant layer of S2/P3), Cauchy bounds of radius 1/2
+  in log lambda away from lambda_c (roots simple there; at lambda_c only |Phi| is used, as E7 d3-a3/REPORT.txt:184-191), and the A4 model tails
+  (top order 1/5, bottom 1 and 1/4: E7 d3a3-c with n = 4, HAND transfer INFER).
+Why not an approximate Moebius chart (4 matched parameters plus a residual): its parameter is invariant-type, and by E7's mechanism such charts
+have a forced lower end where |bf| ~ |al2|^2 (E7: 114 = 122 - 2 d6), here 210 - 2 = 208, exactly where the E6&E7 chart ends (S11): no overlap
+(INFER, not computed).  The chart-free choice reaches down to 206 and overlaps (item 4).
+Cost (EXTRAPOLATED): base polydisc as b-polys in (ep, yh): the R-majorant layer is 7.4 s at fixed radii (MEASURED), a few times that with the
+y-dependence; root localisation pieces are arm-only (independent of LM): E7's band-b took 82 s for one quartic band, so (T) + (C) + (B) about
+3-10 min (ASSUMES box counts like E7's; factor 2-5 for five roots and three pieces).  Each piece is a separate run of <= 10 min, else three
+Stanage tasks (T, C, B) + an assembly.  Memory: small (arm polynomials).
+OPEN: the whole certified construction (WF4 d3-a4); the confirmation that WF5's located bound needs only |theta|, |Phi|, Cauchy bounds and
+the tails (with dtheta = 0); rho_C, eps_T, eps_B to be fixed so that the pieces overlap.
+
+4. ITEM (3): THE A3 CORNER E6&E7 INSIDE THE QUINTIC
+-----------------------------------------------------
+C1 (structure, HAND + NUM): two equivalent wall maps.
+  (a) DIRECT, no deflation (recommended for C1): S8.  It is E7's A3 wall map with one extra term -al2 z^5 (the big root seen from the small
+      roots).  Contraction 2.75 s^2 (0.0185 at t = 5), and the c0-centred polydisc already has sampled sup = pointwise value (S9).
+      Region lemma: E7's D6 (|A2|, |A3| <= 1/100, |Bt - 27/256| <= 1/20, c1-a3/REPORT.txt:156-176) must be re-proved for the quartic plus
+      -al2 z^5: on |z| <= 2 the extra term is up to 32 |al2| = 0.21, too big for Rouche, so the root localisation must be done on |z| <= 6/5
+      together with a separation lemma for the big root (|v| > 1/2 > all others, Rouche on |v| = 1/2) -- OPEN, small.  At t0 = 5 |A2| = 1.0 s^2 =
+      6.7e-3 (margin 1.5 against 1/100); at t0 = 4.6 it would reach 1/100 (INFER), so E7's constants put the limit near 4.6 unless enlarged.
+      First correction c_E6E7 = -(4/3) Q6 - (3/4) Q7 (S8): the C1 cancellation check must use this c, not the [p] pattern (LR/REPORT.txt:136
+      leaves it "[stage A]").
+  (b) DEFLATION (E7's chart reuse): unknowns (base, vB, z, nu); vB = 1 - al2/vB + al3/vB^2 - al4/vB^3 + bf/vB^4; the deflated quartic
+      normalised by y = -e3 z: z^4 - z^3 + A2 z^2 - A3 z + Bf with A2 = e2/e3^2, A3 = e1/e3^3, Bf = e0/e3^4 (S10 coefficients); E7's z-map and
+      nu = Q7^4/(B1^5 vB e3^4 Bf(z)).  Same value; contraction 1.4 s^2 (centre c2).  The NAIVE coefficients e2 = al2 + vB e3 lose two orders
+      (e2 = O(s^6) from O(s^2) terms): the first run did not converge and hit the 540 s limit (a4d-e67-run1.log).
+Deflation bounds needed (for D3, where E7's exact Hessian-root chart (d3-a3/REPORT.txt:59-74) is applied to the deflated quartic):
+  (i)  the vB map is a contraction on |vB - 1| <= 2|al2| with Lipschitz <= |al2| + 4|bf| + .. (HAND estimate), valid while the four small roots
+       stay well inside |v| < 1/2, i.e. for L <= 210 - eps (|bf| small);
+  (ii) majorants of e3, e2, e1, e0 from S10 (no cancellation; b-polys in (ep, yh));
+  (iii) E7's validity table transferred to (A2, A3, Bf).  Its range is limited by the invariants, not by the deflation: NUM (S11) |iota'| = 1/12
+       at 204 for every t (E7's forced lower end, 206 - 2 d6), and |jota'| = 5/3, |theta| = 4.79 at 208 for every t (jota' = (8/3) A2 + ..,
+       A2 ~ bf/al2^2 grows like e^{(L - 208) t}: a reciprocal defect at 210 - 2 d7).  So the E6&E7 chart is t-uniform on (204, 208) with rate
+       min(L - 204, 208 - L, 1) (NUM fit).
+Cost: C1 at E6&E7 as c1-a4 (minutes, local; the majorant layer at |Uu| = s^14 has base orders >= 18, S2).  D3 E6&E7: E7's d3a3-b (6 s) x LM
+for the base (EXTRAPOLATION, about 2-3 min) + the deflation layer (arm-only, seconds).
+OPEN: D6' for the quartic with -al2 z^5 (or the deflated version); the certified E6&E7 chart; the exact identity behind the 208 defect (an
+analogue of E7's v4-ident, lr7d4/v-rev4/REPORT.txt:29-33).
+
+5. ITEM (4): THE NODE PLATEAU AND THE HANDOVER CHARTS AS THEY BEAR ON C1/D3
+---------------------------------------------------------------------------
+Node (no run; INFER): the node pair lambda*_C-+ = (1 -+ r)^2, r = e^{i pi/20} s: |lambda*_C- - lambda*_C+| = 4s as in E7 (r = e^{i pi/12} s);
+the C1 node wall map (E7 c1-node: stepC, Brouwer, C-pair separation (96/25) s) depends on |r| only, so it transfers; arg r = pi/20 enters the
+plateau's geometric lemma (the angles of Sigma_+-: A2c, agent a2) and B's turn rules, not C1.  D3 node chart: E7 covered levels up to
+102 + 31/48 and the first corner chart started at 102.25 (gap 1, d2 = 1); E8's first corners are at gaps 1 (E2&E1, d2 = 1), 2 (E4&E5, d4 = 2),
+3 (p8, d8 = 3), E7's at 1, 2, 5: the binding node -> E2&E1 overlap has the same d2 = 1 and |Q3| = s^2, so E7's [L_C + 1/4, L_C + 31/48]
+should transfer (INFER).  None of this affects p7 or E6&E7 (their nearest levels are 4 and 2 away).
+Handovers (for D-4: bands only where the exact overlap test fails; A1e of agent a1 does the exact test):
+   arm      handover          status                                                                    evidence
+   quintic  201 -> 203        overlap expected                                                          INFER: E7's 104 -> 110 overlapped on
+            (A1 -> A2)                                                                                  [104.16, 106.67] = [L1 + 0.05 d5, L1 + 0.89 d5];
+                                                                                                        E8 d5 = 1: about [201.05, 201.89]
+   quintic  203 -> 206        NO overlap at 204: a band (E7-type closure (A))                           NUM: |iota'(204)| = 1/12 for t = 8, 12, 16 (the
+            (A2 -> A3)        band rates (L - 203)/3 and (206 - L)/3 (1/4 of E7's)                      A3 side); the A2 side by E7's exact identity
+                                                                                                        3 al' iota = -1/4 (INFER, not computed)
+   quintic  206 -> 210        OVERLAP on (206, 208) with the rescaled A4 chart; split near 207.6,       NUM S11 (t = 8, 12, 16)
+            (A3 -> A4)        rate 0.4; at 207.5, t = 8: A4 0.013, A3 0.064
+   cubic    200 -> 204        overlap expected                                                          INFER: E7's 103 -> 105 overlapped on
+            (A1 -> A2)                                                                                  [103.11, 103.69]; E8 d1 = 2 scales it to
+                                                                                                        about [200.2, 201.4]
+The rates on the quintic arm are proportional to d5 = d6 = d7 = 1 (E7: 3, 4): every overlap and band on this arm has rates about 1/3-1/4 of
+E7's; this lowers the strip a* of the located bound (WF5) but does not break the scheme (INFER).
+
+6. MEASURED COSTS (in-kernel seconds from the logs' run-time lines; desktop, Mathematica 13.0, one kernel)
+--------------------------------------------------------------------------------------------------------
+  a4d-p7.wls 300            271.7 s   (P0-P1 6 s; P2 6 values of t x (fixed point at 300 digits + 24 Jacobian samples) about 43 s each; P3 7.4 s)
+  a4d-p7b.wls p7c           324.7 s (v1), 329.9 s (final file)   3 values of t x 4 centres x 40 samples, 140 digits
+  a4d-p7b.wls e67 direct    68.2 s, 69.2 s    (t = 5, 10)
+  a4d-p7b.wls e67 defl      36.9 s, 33.3 s    (t = 5)
+  a4d-p7b.wls e67 (naive)   540 s HARD TIME LIMIT (development, section 8)
+  a4d-p7b.wls scan          7.9 s, 8.1 s;   crit 7.2 s;   a4d-region.wls 3.5 s (run1), 4.5 s
+  Total about 1705 kernel-seconds (28 kernel-minutes).
+  r2 (fix round F4) reruns of a4d-p7b.wls: p7c 308.0 s, crit 6.6 s, scan 7.4 s, e67 direct 62.3 s, e67 defl 31.3 s: 416 kernel-seconds.
+Projected certified runs (EXTRAPOLATIONS, assumptions stated in sections 2-4): c1-a4 1-3 min; c1-a3 (E6&E7) 1-3 min; d3-a4 3-10 min (or three
+Stanage tasks); d3-a3 (E6&E7) 2-3 min.  None is a cluster item by these estimates.  Basis: the measured majorant layer (7.4 s) and E7's
+SUMMARY.tsv times (c1a3-b 12-18 s, d3a3-b 6 s, band-b 82 s).
+
+7. OPEN (consolidated)
+-----------------------
+ O1 c1-a4: the certified polydisc at the second-order centre, the contraction and self-map majorants for all s <= s0 = e^{-5/2}, the GTM for the
+    value with the exact cancellation through s^4 (c_p7 = -(5/4) Q7), E_p7(t); the majorant overestimation factor at t0 = 5 (pilot first).
+ O2 the p7 region lemma as a certified statement on the polydisc for all t >= 5 (S7 gives the constants; the membership is c1-a4's).
+ O3 c1-a3 (E6&E7): D6' for z^4 - z^3 - al2 z^5 + .. with the big-root separation; the cancellation check with c = -(4/3) Q6 - (3/4) Q7.
+ O4 d3-a4: the rescaled chart's majorants (pieces T, C, B), Cauchy bounds, A4 tails; the check (WF4/WF5) that the located bound uses only
+    |theta|, |Phi|, Cauchy bounds and tails when dtheta = 0.
+ O5 d3-a3 at E6&E7: the deflation layer (S10) and E7's Hessian-root chart on (204, 208); the exact form of the 208 defect.
+ O6 the handovers: exact overlap tests (A1e) for 201 -> 203, 200 -> 204, 206 -> 210; the band at 204 (D-4) and its rates.
+ O7 the node: transfers of C1-node and the node -> E2&E1 overlap (INFER only).
+ All NUM items above are confirmations, not inputs.
+
+8. SCRIPTS, LOGS, CHECKS; RUN HISTORY
+-------------------------------------
+  scripts/a4d-lib.wl      sha256 ad5352f3ec4cc58ed107c11564adee01347961e9ad39005059fccea30d28b689  (Levi data, Q along the path, sigma, p7 data)
+  scripts/a4d-p7.wls      sha256 32e072c9e4dd7c883223429e49b0716876edee5085dca427a45c77102a657d3d  logs/a4d-p7-run1.log (b0ad4769...)
+                          9 check lines (P0: 3 EXACT + 1 control; P2: 2 NUM + 2 controls; P3: 1 EXACT), 3/3 controls, ALL CHECKS PASSED
+  scripts/a4d-p7b.wls     sha256 3d2dca385b819545f8fca11f18c91b3df901665e65e35a12c9f71e49682fece9 (r2)  modes p7c, e67, crit, scan
+                          logs/a4d-p7c.log (4ee3831e...; NUM, no checks; 308.0 s), a4d-crit.log (d3636048...; NUM, no checks; 6.6 s),
+                          a4d-scan.log (1eaf05cf...; NUM table, no checks; 7.4 s): each ends "NUM EXPLORATION, no checks" (r2);
+                          a4d-e67-direct.log (b1d9ff31...; 4 checks, 2/2 controls; 62.3 s), a4d-e67-defl.log (95f50c14...; 2 checks, 1/1;
+                          31.3 s): ALL CHECKS PASSED.
+                          (r1: sha256 d42aa092..., logs now in r1/logs/: a4d-p7c.log 76dbfe6c..., a4d-e67-direct.log 0fd9e8b0..., a4d-e67-defl.log
+                          438d4460..., a4d-scan.log 857af3e4..., a4d-crit.log 505b3833...; the three NUM logs printed "ALL CHECKS PASSED" with 0
+                          checks.  The r2 reruns reproduce every printed number of r1 exactly; only the section timings, the run time and the
+                          verdict line differ: diff of each pair in LR8/fix/fix-REPORT.txt, F4.)
+  scripts/a4d-region.wls  sha256 4108fa4635a987a77c19e6146e9e5ed356183ac6f7f36dffb72ee0226e715f9a  logs/a4d-region.log (76725fd2...)
+                          9 checks, 3/3 controls, ALL CHECKS PASSED (exact rational arithmetic)
+  scripts/lr-lib-copy.wl  byte copy of LR/lr-lib.wl (a889979b...), kept for reference; not loaded by the final scripts.
+Run history (failed or superseded runs kept; no check was weakened):
+  - a4d-e67-run1.log: the deflation map with the naive coefficients e2 = al2 + vB e3, e1 = vB e2 - al3: no output in 540 s (HARD TIME LIMIT).
+    Diagnosis: from the leading-value centre, e2 = O(s^4) instead of O(s^6), so A2 = O(1) and the z-map is far from a contraction.  Fixed by the
+    cancellation-free coefficients of S10 (a design finding for the deflation bounds) and by the direct form S8.
+  - a4d-region-run1.log: 2 FAILs.  (a) "D_A4(1/50, 1e-4, 1e-8, 1/25) holds" failed at (R4) (0.189 + 0.005 > 0.145): the crude cubic
+    perturbation bound does not cover t >= 4.  This is a real negative result of the method; in the final script it is an INFO line for
+    R1 = 0.70, 0.72, 0.75 (all False), reported in S7.  (b) The control "a region reaching towards the lower collisions, |f - fs| <= |fs| - 1/1000,
+    is NOT certified" was NOT detected because the control was ILL-POSED: the lemma is TRUE there (the lower collisions need |f| ~ (27/256) |a|^4
+    ~ 1e-9).  The final script checks that statement as a positive result and uses a correct control: a region containing f = (27/256) a^4,
+    where a double root near 3a/4 exists (verified by FindRoot in the same script), is not certified.
+  - The first a4d-region attempt did not parse: a comment contained "(v*)", which closes a Mathematica comment (the known pitfall); renamed vs.
+  - a4d-p7b.wls was extended (e67 rewritten, crit added) after the first p7c and scan runs; both were rerun on the final file: identical output
+    apart from timings (logs *-v1.log kept: a4d-p7c-v1.log cdfda102..., a4d-scan-v1.log b09e4ac2..., a4d-e67-direct-v1.log fdf0025f...,
+    a4d-e67-defl-v1.log 92397141...).  r2: a4d-p7c-v1.log and a4d-scan-v1.log, which also print "ALL CHECKS PASSED" with 0 checks, were
+    moved to r1/logs/ with the other superseded logs; the two e67 v1 logs (with checks) stay in logs/.
+  - (r2, fix round F4) the NUM verdict: see section 8, a4d-p7b.wls.  Not changed in the fix round (it is not part of F4 as the fix brief
+    states it): a4d-p7.wls P0's control "a wrong assignment (b1 <-> b2) is detected" compares the data with a swapped literal list; v-rev F4
+    calls it weak (it cannot fail while the check passes).
+  - a4d-p7.wls P2 printed one General::ovfl message at t = 10 (in a sample with a huge weighted ratio at a corner; it does not affect the printed
+    values, which were cross-checked against the track).
+
+9. INPUTS (read only)
+---------------------
+  P/work/route2e8/s0/lr/data/e8-levi-1..8.m  sha256 9afc349f.., 4cd6d009.., f28d8e18.., f87586e3.., 0c188f6c.., 3eb2101c.., e791ad6f.., 886e6e24..
+     (full sha256, computed 15 Oct: 9afc349f0624d80fe586c5bf4f26ed1968f008c524a84936ffe7032d73eba805,
+     4cd6d009abc4143835ddf7b4f41dc58dc4dc79cfbd3b9524446749bdb3f04707, f28d8e189a2640ede54dff45b9e213516ae9da2763606775d0782687deab6b5a,
+     f87586e3db6732733f0c684eae81b338a5b8ae9046eade1cb6199e21aeab15c0, 0c188f6c15069551cadd260b6dee7c4005a249dfea2757f347a3be5441f38930,
+     3eb2101cdb893f9bfb6d33b540f21230da2add709a3d3ec5e1ca8f1b1d09c9c7, e791ad6ff8bed7598fa5a425a9ddefa7c834fe4b64cb39d58de6ed7f0ad793d2,
+     886e6e24a14db5aa55451c48bd449df256b10c036e04da22531cf5172ea0ebea)
+  P/scripts/data/e8/e8-group-data.m  4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550 (marks; not loaded by the final scripts,
+     which hard-code marks = (2,4,6,5,4,3,2,3) and d as in LR/REPORT.txt section 0)
+  P/cluster/e8-run1/e8-track/logs/events.log, rows "t = 5." and "t = 10." (the labels 2 and 3 ratios, 18 digits; typed into a4d-p7*.wls)
+  Read for orientation: S3S plan.txt, critic-plan.txt, e8-lr.txt, e7-lr-a.txt, e7-lr-b.txt; LR/REPORT.txt:1-200, lr-lib.wl;
+  P/work/route2e7/lr7c1/c1-a3/REPORT.txt, c1a3-lib.wl, c1a3-b.wls (grep); P/work/route2e7/lr7d4/BRIEF.txt, d3-a3/REPORT.txt.
+
+10. DATA FILE
+-------------
+  data/a4d-p7-pilot.m  sha256 01d89f3c7151988eef9db836ca2e3e539d2fcbbc58b1debd57c816e7f31086c2  (has a "note"; NUM pilot results of a4d-p7.wls
+  per t: iterations, Lw, Lsup, spectral radius, self-map ratio, |al2|, |v - 4/5|, |bf + 256/3125|, rho - 1, other root moduli, deviations;
+  base-radius orders; order statistics at p7 and E6&E7; majorant times).  For c1-a4 / d3-a4 as orientation only (NUM, not an input).

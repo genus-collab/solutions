@@ -1,0 +1,37 @@
+[tc-launch] running va-sets.wls with args {} under a hard limit of 540 s
+=== V0 inputs
+PASS  V0 sha256: C1 file 6afcd0bb..., defdata cf25a987..., stab-one.m 32c4be4c... (c3-one SHA256SUMS), stab-two.m 3109e14d... (c3-two SHA256SUMS)  
+PASS  V0 tracker order (1, 2, 2', 3, 3', 4, 4', 5, 6) in the C1 file and in the defdata  
+  L = {199, 210, 204, 206, 202, 203, 200, 201, 199};  y = {-113/12, 73/12, 89/20, 313/60, 83/15, 191/30, 331/60, 11/2, 55/12}
+PASS  V0 y = (-113/12, 73/12, 89/20, 313/60, 83/15, 191/30, 331/60, 11/2, 55/12) (as C2's link.m)  
+=== V1 the (B1) enumeration
+  pairs: mine 4897, c3-one 4897, c3-two 4897
+PASS  V1 my enumeration (window [y_lo - 2, y_hi + 2] in units of pi around each edge, every label and lift, own starts included, edge ends excluded) has 4897 pairs, no duplicates  
+PASS  V1 the (B1) sets of c3-one, c3-two and mine are EQUAL (as sets of {string, edge, obstacle}); none has duplicates  
+PASS  V1 34 own-start pairs (the start of the string as an obstacle of a later edge), in all three  
+PASS  V1 the nine last edges (to the far end) are enumerated: 425 pairs; c3-one's class 'last edge' (384) + same-level pairs on the last edges = these  
+PASS  V1 every lift outside a window is at least 121/60 pi from the edge's leading Im range (exact minimum); 121/60 pi > 2 x 0.1720 (= 2 max sup|d_b| of both agents)  121/60
+=== V2 classification and the expected signs
+  my classes: {{same-level@A, 615}, {far-beyond, 1110}, {crossing, 1166}, {same-level@B, 570}, {plateau@A, 58}, {far-behind, 1322}, {plateau@B, 56}}
+PASS  V2 my classes = c3-two's classes for all 4897 pairs  
+PASS  V2 my classes = c3-one's classes (regular = crossing; its 'last edge' = far-behind on a last edge; plateau / same-level at A or B) for all 4897 pairs  
+PASS  V2 1166 crossing pairs; every one regular (C1 != 0); the sign of c: mine (sign C1) = c3-one's expected sign = c3-two's expected sign (skeleton nBelow) for all of them  
+PASS  V2 1185 same-level pairs: the sign of c (mine: dir x sign of the lift difference) = c3-one's = c3-two's  
+PASS  V2 114 plateau pairs (the C partners): c3-one's expected sign of c (from its certified F0) = c3-two's certified constant sign of c (cSign) for all of them  
+PASS  V2 the 384 last-edge pairs: c3-one's expected sign of c = c3-two's certified constant sign of c (cSign) = sign((210 - L_O)(k0 - y_A)) (leading form)  
+PASS  V2 the other far pairs (2048): c3-one's foot relation and sign (f < 0 behind: -1, f > l beyond: +1) = c3-two's (fb -1, fa +1)  
+=== V3 the other kinds
+PASS  V3 (B2): 221 non-hairpin bends in all three; the expected sign is the canonical side in both implementations  
+PASS  V3 (A): the 36 pairs; sign of m: mine (sign of the leading argument difference; node pair +, 4 sin(pi/20) s) = c3-one's = c3-two's; the 2 pi sides +1 in both  
+PASS  V3 (B0): the 36 pairs; sign Re(ell_a - ell_b): mine (sign of the level difference; C pair (1, 6) +, 4 cos(pi/20) s) = c3-one's = c3-two's  
+PASS  V3 (S4): direction and rotation of the nine first edges: mine (leading data) = c3-one's = c3-two's (skeleton); outward 1, 2', 3', 4, 4', 5, 6, inward 2, 3; T[1] rises, the others fall  
+=== V4 controls (each must be refused)
+PASS  CONTROL refused: (K1) my enumeration with window half-width 1 equals the agents' set
+PASS  CONTROL refused: (K2) my enumeration with the own starts excluded equals the agents' set
+PASS  CONTROL refused: (K3) my enumeration without the last edges equals the agents' set
+PASS  CONTROL refused: (K4) one crossing sign flipped (the first crossing pair) agrees with c3-two
+PASS  CONTROL refused: (K5) the crossing signs with the conjugate convention (sign(-C1)) agree with c3-one everywhere
+PASS  CONTROL refused: (K6) the far end at log(1/50): the last edges' directions (leading) are all +1
+
+SUMMARY  checks passed 19, failed 0;  controls refused 6 of 6;  4 s
+ALL CHECKS PASSED

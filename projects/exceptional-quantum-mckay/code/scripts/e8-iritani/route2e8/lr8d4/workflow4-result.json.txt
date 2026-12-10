@@ -1,0 +1,1381 @@
+{
+  "summary": "E8 stage 3, workflow 4 (lr8d4): D1 QDE lemma, D2 exact relation (+ WDVV over 1120 A2 planes), D3 certified local bounds at the nine corners (t_D = 8 target), review, fixes, assembly (coverage, windows), bundle e8-lr-d3 if needed, final verifier",
+  "agentCount": 11,
+  "logs": [
+    "charts: d12 DONE; d3-node DONE tD=8; d3-cub DONE tD=8; d3-quint DONE tD=8; d3-a3 DONE tD=8; d3-a4 DONE tD=8",
+    "review: RIGOROUS / RIGOROUS; CRITICAL/MAJOR: 0",
+    "assembly: DONE_WITH_GAPS tD=8; bundle: DONE"
+  ],
+  "result": {
+    "d12": {
+      "role": "d12",
+      "verdict": "DONE",
+      "summary": "I finished both parts. D1 (the E8 version of lem:E6Iqde) and D2 (the E8 version of prop:E6Iexact, parts (a)-(e)) are proved. They rest on cited inputs: LR8/p1, LR8/p3, the PL notes, O2, the certified tracker run, C1, C23, the published chain behind the E8 sheet lemma, and the input H-C3.\n\nMain new result: associativity (WDVV) of the E8 structure constants is now proved exactly, as an identity of functions off the walls. The proof reduces it to the 1120 A2 planes: an exact coefficient match on all 1792 index tuples, then the Theta addition formula on each plane. The constant left over vanishes exactly for c0 = -120 C. Seven controls are all detected, including |G| = 60, |G| = 48 and the wrong sign. This step took 146.6 s.\n\nThe order-4 sheet equation was checked over F_p (p = 2^31 - 1) at two random torus points, as a check only (rule 3), not a proof.\n\nResume: the attempt of 16 Oct left no REPORT. Its logs record no script sha256, and its assembly named a d12-a.wls version that no longer exists. I froze the scripts and reran all three as the runs of record:\n- d12-a: 84 checks, 23/23 controls, ALL CHECKS PASSED, 150.4 s. Its check lines match the earlier passing run and data/d12-a.m is byte-identical.\n- d12-b: 45 checks, 9/9 controls, ALL CHECKS PASSED, 134.7 s. Check lines match the earlier passing run.\n- d12-c: 35 checks, 10/10 controls, ALL CHECKS PASSED, 3.4 s. It ties each script to its log and checks the sha256 of 13 cited or certified input files.\n\nOne earlier statement was wrong and is corrected: H-C3 is not used by D1's general statement, but it is used by the thimble part. On (0, 5) the simple roots come from the certificate, and the certificate's polynomial equals D only through the coefficient certificate plus H-C3.\n\nREPORT.txt and data/d12.m are written. Nothing was written under P. No Stanage task.",
+      "established": [
+        "LEMMA D1 (E8 analogue of lem:E6Iqde) [HAND on cited/certified inputs + EXACT checks]: for X_0 off the walls and Re h < 0, I(X) = int_Gamma e^{h ell} d_ell f d ell converges absolutely, is holomorphic on U x {Re h < 0} and satisfies eq:QDEtau (C^0 = 120 eta, eq:E8cres) in all eight twisted directions of 2I. Conditions: Gamma avoids the points over the critical values, its two ends run to Re ell = +oo in a horizontal strip, f is a branch of <mu_*, X'>, mu_* a weight (Q = P). Every thimble T_b (tail coefficient dim b/30) satisfies it near every X(t), t > 0.",
+        "D1's inputs: the E8 sheet lemma (LR8/p1 Lemma P1 (c) Step 1: node 3, c = 2 with its sign, giving the coefficients 1/4 = 1/c^2 and 1/2 = 1/c); lem:E8Icover (a), (b), (d); the Puiseux ends; deg D = 9 with constant a_9 = -337500 (also derived by C1, without the T_k data); z h = 2 (d12-a S9). H-C3 is used only in the thimble part, through D_cert = D on (0, 5).",
+        "PROP D2 (a): W = {X(t) + Y : t >= 0, |<beta, Y>| < 2 pi/120} is open, convex, wall-free (2 <= m_beta <= 119, <beta, d> >= 1). For h != 0, dim V_W(h) = 9 and v(Phi)(X) is an isomorphism onto C^9. Flatness: potentiality, the unit blocks, and associativity, which is cited (MR2411404) AND PROVED EXACTLY over the 1120 A2 planes (d12-a S2).",
+        "D2 (b): for h in Omega = {Re h < 0} minus P_J, P_J = (Z/3 u Z/4) minus {0}, the nine J^Z_c are a basis of V(h), linearly independent along the path on every [t', oo). Inputs: point levels 200, 204, 201, 203, 206, 210, 202 (distinct, > 199), C at 199, x_3 = t - i pi/10.",
+        "D2 (c): the nine ray periods Pi_m (LR8/p1 (d)) and the nine thimbles T_b lie in V(h). For T_b: lem:E8Icont (a) with J = (0, oo); simple nonzero roots on (0, 6] from CERT (D_cert = D) and for t >= 5 from C1; the classes are canonical for t >= 3/2 (CERT + lem:E8IRcert (a), C23).",
+        "D2 (d): for h in Omega there are unique A^-1(h), N(h), independent of X, with Pi = A^-1 J^Z, T = N J^Z on W, and A^-1 = R(q) N; both are holomorphic on Omega. Since R M = A^-1_pred exactly (81/81, rechecked) and det R = -4 q^210, A^-1 = A^-1_pred iff N = M. 'R is the ray matrix' (Pi = R T near X(t), 0 < t < t_PL, prop:E8Idecomp (i)) rests on lem:E8Inorm (O2) and PL(b) (LR8/pl, HAND, reviewed RIGOROUS), plus H-C3, the certified sheet lemma, the certified run's human items and the exact orbifold data.",
+        "D2 (e): T_b(X(t)) is holomorphic on Re h < 0 and meromorphic on C, with simple poles at most at 0 and j/n (30 | n; n not needed). J^Z_c is holomorphic on C minus ({0} u P_J). The poles of M and A^-1_pred in Re h < 0 lie in (Z u Z/2 u Z/3 u Z/4)_{<0} = P_J n {Re h < 0}. The exceptional set is (Z/3 u Z/4)_{<0}, with maximum -1/4, so the strip -1/4 < Re h < 0 lies in Omega.",
+        "P_J = (Z/3 u Z/4) minus {0} from the 56 ordered pairs: 14 resonant, 14 reverses, 28 mixed; gcds 1 (x10), 2 (x2), 3, 4. The A4 pair p7/E6&E7 brings in Z/4 (EXACT, d12-a S5).",
+        "WDVV certificate (EXACT): Qm + Qm^T = K on all 1792 tuples; 1120 planes and 3360 pairs, each non-orthogonal pair in exactly one plane; the plane pattern K_alga = K_bega = -K_albe; the constant vanishes for c0 = -120 C. Controls detected: |G| = 60, |G| = 48, c0 = +120 C, |<g_r,g_s>|, the wrong-sign formula (1792/1792), a wrong Theta.",
+        "Order-4 sheet-equation CHECK (d12-b, over F_p at two random torus points): D_i D_j F_n = (n^2/4) c0 F_n - (n/2) sum c^k D_k F_n for n = 1..4. 288/288 second derivatives are nonzero, so the check is not vacuous; the truncation is exact; 6 controls detected. Kind: consistency evidence, not a proof.",
+        "data/d12.m (0c72a3bd...) is written for WF5: statements, inputs with sha256, R, R^-1, det R, M, A^-1_pred, Gamma factors, levels, phases, leading terms, P_J, Omega, tube, tail coefficients, instanton rates (1,2,1,1,1,1,3,1,1), relations.",
+        "Runs of record are bound to frozen scripts (logs/FROZEN-SHA256.txt; each log prints its script's sha256). 164 PASS lines, 42 controls detected, 0 FAIL, 288.5 kernel-s, peak 974 MB."
+      ],
+      "openItems": [
+        "N = M (hence A^-1 = A^-1_pred) is not established here. It is workflow 5 (D4-D6). D2(d) reduces it to N = M on any nonempty open subset of Omega, e.g. inside the strip -1/4 < Re h < 0.",
+        "CITED, not proved here (as for E6 and E7): the chain behind the E8 sheet lemma ([MR1606165] for E8 with node 3, [brini2025dubrovin] for E8, [MR2070050]); the Bryan-Gholampour product and the string/divisor equations behind J^Z; virtual localisation (LR8/p3 (e)); linear ODE theory.",
+        "INPUT H-C3 (D-11), the E8 curve is the characteristic polynomial. It enters D1 only through D_cert = D in the thimble part on (0, 5). It enters D2 through D_cert = D, through Lemma P1 (c) Step 2 (the ray periods) and through PL Step 1 (Pi = R T).",
+        "Human items inherited by the certified inputs: the tracker run's H-READ and H-TRUST (and H-rT, H-E3, H-HP, H-E5, H-E2, H1-H9 for the classes on [3/2, 6]); C1's cited inputs I1-I4.",
+        "Not determined and not needed: the far-end ramification order n (only 30 | n); an explicit t_PL; the constants of Lemma P3.2 for h in E_R minus P_J, which are only finite, by the maximum principle.",
+        "The order-4 sheet expansion was checked over F_p at two random points, not over Q. It is consistency evidence for the cited normalisation (rule 3), not a proof."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d12/REPORT.txt",
+      "checks": "Runs of record, 17 Oct 2026 (Mathematica 13.0 via work/e6i/run-wl-par.sh, limit 540 s, one kernel; logs/FROZEN-SHA256.txt a9357932; each log prints its script's sha256):\n- d12-a.wls 426149feeefdf803b5f5fab011816c2f42320ef41833fde6ab4c1144db92d29a -> logs/d12-a-3.log 60ba7eeb: 84 passed, 0 failed, 23/23 controls, ALL CHECKS PASSED, 150.4 s, peak 135 MB (WDVV section 146.6 s). Wrote data/d12-a.m 5647335d, byte-identical to the 16 Oct outputs.\n- d12-b.wls 930bbb8631980cdbd139c1ffb7f5d20f0f87d0fdae9be429551c67b61352521b, args 8101 20261016 -> logs/d12-b-3.log bb2daf12: 45 passed, 0 failed, 9/9, ALL CHECKS PASSED, 134.7 s, peak 974 MB.\n- d12-c.wls 7e019ab906017ffc4791b21e1b9c599b59dc6d0bc078f4371023c282e5106db0 -> logs/d12-c-4.log 7c5c851b: 35 passed, 0 failed, 10/10, ALL CHECKS PASSED, 3.4 s, peak 122 MB. Wrote data/d12.m 0c72a3bd.\nTotals: 164 PASS lines, 42 controls, 0 FAIL, 288.5 kernel-s.\n\nEarlier logs, kept and explained in REPORT section 5:\n- d12-a-1 and d12-a-2: passed, but no script hash in the logs.\n- d12-b-1: FAILED, 3 test artefacts (Part::pkspec1).\n- d12-b-2: passed; its script r1/d12-b.wls 39709a08 is confirmed.\n- d12-c-1: FAILED, wrong key lookup.\n- d12-c-2: passed (r1/d12-c.wls 7df8db52).\n- d12-c-3 (17 Oct): passed; superseded because of the H-C3 statement text (script kept as r2/d12-c-run3.wls 6599fffd).\nNo check was weakened.",
+      "stanageTasks": "none (every run under 3 minutes on the desktop)",
+      "ranges": "not applicable (d12 has no chart; D1-D2 hold for every t > 0 along the path and on the whole tube W)",
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d12/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/d12/data/d12.m",
+        "<scratch>/scratchpad/lr8d4/d12/data/d12-a.m",
+        "<scratch>/scratchpad/lr8d4/d12/d12-a.wls",
+        "<scratch>/scratchpad/lr8d4/d12/d12-b.wls",
+        "<scratch>/scratchpad/lr8d4/d12/d12-c.wls",
+        "<scratch>/scratchpad/lr8d4/d12/logs/FROZEN-SHA256.txt",
+        "<scratch>/scratchpad/lr8d4/d12/logs/d12-a-3.log",
+        "<scratch>/scratchpad/lr8d4/d12/logs/d12-b-3.log",
+        "<scratch>/scratchpad/lr8d4/d12/logs/d12-c-4.log",
+        "<scratch>/scratchpad/lr8d4/d12/r1",
+        "<scratch>/scratchpad/lr8d4/d12/r2",
+        "<scratch>/scratchpad/lr8d4/d12/tools/revert-c3.py"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "NOTE",
+          "role": "d12",
+          "title": "H-C3 enters D1's thimble part through D_cert = D",
+          "detail": "The earlier attempt wrote 'D1 does not use H-C3', following the E7 template. That is true only of D1's general statement (Steps 1-3; a_9 != 0 also comes from C1). The thimble part needs simple roots along the path. On (0, 5) the only source is the certificate, and its polynomial equals D only by the coefficient certificate (CRT on the user's T_k data) plus H-C3. The same qualification may apply to point (3) of the E7 d12 REPORT; I did not check E7.",
+          "fix": "Corrected in d12-c run 4 (statement texts) and in REPORT sections 0, 2 and 7(3)."
+        },
+        {
+          "id": "F2",
+          "severity": "NOTE",
+          "role": "LR8/p3",
+          "title": "Wording of LR8/p3 6(d): 'the other 42 ordered pairs have mixed signs'",
+          "detail": "Of those 42, 14 are the reverses of the resonant pairs (u in -N^8 minus 0) and 28 have mixed signs (d12-a S5). P_J is unaffected.",
+          "fix": "Reword in the write-up."
+        },
+        {
+          "id": "F3",
+          "severity": "NOTE",
+          "role": "LR8/p1, LR8/p3",
+          "title": "Associativity was cited only in LR8/p1 4(ii) and LR8/p3 O2; it is now machine-proved",
+          "detail": "d12-a S2 proves WDVV exactly over the 1120 A2 planes, so D2(a) no longer rests on the citation alone. Separately, LR8/p1 4(i) gives the range 1 <= m_beta <= 119; the exact range is 2..119. Harmless.",
+          "fix": "None needed."
+        },
+        {
+          "id": "F4",
+          "severity": "NOTE",
+          "role": "d12 (earlier attempt)",
+          "title": "Earlier runs were not bound to their scripts",
+          "detail": "The 16 Oct logs print no script sha256. r1/data/d12.m names a d12-a.wls hash (b7e14ea8) that matches no file kept. I resolved this by freezing the scripts, adding a line that prints each script's own sha256, adding the binding sections C0 and C5 to the assembly, and rerunning all three. The check lines are unchanged and data/d12-a.m is byte-identical.",
+          "fix": "Done."
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "role": "d12",
+          "title": "Numerical sanity print at h = -1/50 - i has no significance",
+          "detail": "The printed max |R M - A^-1_pred| = 0. has accuracy -60 digits: |q| = e^pi and the 30-digit products cancel. It is not a check; the identity itself is proved exactly in d12-a S6 and d12-c C3.",
+          "fix": "None needed; documented in REPORT section 5."
+        }
+      ]
+    },
+    "node": {
+      "role": "d3-node",
+      "verdict": "DONE",
+      "summary": "E8 node chart C-+ (level 199) and the base: the E8 analogue of lem:E6Ilocal (a) for the node and base, (b)(i)-(iii), the node row of (c) with Cauchy bounds, and lem:E6Itails (c). Certified for all t >= tD = 8 in exact rational arithmetic, with proved monotonicity in e^{-t/2} and |w3|. Status CERTIFIED-LOCAL; no Stanage task (the certified run takes 33 s and 287 MB). The template is E7's lr7d4/d3-node. The arms are cubic {2,1}, quintic {4,5,6,7} (the quintic recursion for w4, plus a new w5 identity), and quadratic {8}. Headline: base map Lipschitz <= 7.523e-5; upper root nu(2) <= 1.000682, Kw = 1.33537; DeltaBar <= 4.32307 e^{-3t/2}; the first correction -Q3(Q2+Q4+Q8)/w3 is certified, |Delta_C + Q3 y1/w3| <= 17.5641 e^{-2t}; |L - log(sigma2 sigma4 sigma8)| <= 0.0743854; exactly two wall points, |zeta_pm -+ 1| <= 1.07974 e^{-t}, and they are certified to be LR8C1's C1 fixed points. Offsets relative to 199: node chart (-oo, 31/48] (wide variant (-oo, 13/16], c2 frontier 97/400, the cubic-arm collision); upper root [3/32, oo). All final logs pass: d8n-a 53/0 with 10/10 controls, d8n-b 58/0 with 17/17. The numerical sanity runs d8n-c pass at t = 8, 10, 15, 20 (39/0 with 7/7 each; orbit sums of all 881760 weights verify the fibre points); the bounds are sharp, actual/bound 0.91 to 1.00.",
+      "established": [
+        "2.1 EXACT (d8n-a, 53 checks, 10/10 controls): the Levi form structure (counts 61, 1312, 12133, 3854, 944, 158, 15, 311; m3 >= 1; 2 m3 - k >= 1; grade-one parts Q3 a2 b4 g/w3 and Q2 Q3 a1 b4 g/w3; R3rest of grade >= 2 and node order >= 9); u(1) solves the base system with lambda_C = 0 at X' = X; the node chart lambda_C = (1 - w3)(1 - Q3/w3) + Delta_C with Delta_C = (sigma3 - 1 - Q3) - Q3 (a2 b4 g - 1)/w3 - R3rest; the first-correction identity Delta_C + Q3 (Q2 + Q4 + Q8)/w3 = (sigma3 - 1 - Q3) - Q3 (a2 b4 g - 1 - y1)/w3 - R3rest, with sigma2 sigma4 sigma8 - 1 - y1 of ep-order >= 4; the arm maps v2 (cubic), v4 (quintic recursion = C1's Phi4/b4), v8, v1, v5 (new: w5 = e_3(f1,f2,f3)/(Q7^2 Q6) in closed form) are exact identities; the A1 parameters of the bottom pairs E2&E1, E4&E5, p8; Cartan row 3 = (0,-1,2,-1,0,0,0,-1), so <alpha_3, dX'> = dlog(w3^2/Q3) - dL with L = log(w2 w4 w8); the C-model identities. Inputs: the Levi identities, proved by LR8/a1 (i != 3) and Stanage levi-S3 (i = 3), sha256-bound.",
+        "N1 (CERT, B1): for t >= 8 and |w3| >= e^{-t/2}/4, the base map Psi(a) = sigma - R(a, 1/w3) on the seven unknowns (a1, a2, b4, b3, b2, b1, g) maps {|a_j - 1| <= 1/100} into {|a_j - 1| <= 3.610e-4} and contracts with Lipschitz constant <= 7.523e-5. Its fixed point is analytic in w3 and gives the true base data along every path in the chart from X' = X; |a_j - sigma_j| <= Mmaj_j (explicit, leading 1.0303 delta^2/|w3| for a2). Frontier of the base map alone: c1 = 1/1024 (fails at 1/2048).",
+        "N2 (CERT, B2): every chart root has |w3 + lambda_C| <= 1.075824. For |lambda_C| >= 2 there is a unique upper root, a contraction fixed point with kappa <= 1.385e-3, analytic in lambda_C, with |w3 + lambda_C| <= nu(|lambda_C|) = 1 + delta (1 + 1.0303/(|lambda_C| - 1.001)) + ..., nu(2) <= 1.000682, and nu <= 1.0003421 for |lambda_C| >= e^{t/2} (E6: 1.00035). For |lambda_C| >= 4, |dlog w3/dlog lambda_C - 1| <= 1.33537/|lambda_C|. Offset ranges [3/32, oo) and [17/96, oo) relative to 199.",
+        "N3 (CERT, B3) on e^{-t/2}/4 <= |w3| <= e^t/16: |Delta_C| <= DeltaBar ~ delta^2 (1 + 1/|w3|) <= 4.32307 e^{-3t/2}, valid for all |w3| >= ep/4. |Delta_C + Q3 (Q2+Q4+Q8)/w3| <= DeltaBar1 ~ delta^2 + delta^3 (1 + 1/|w3| + 1.03/|w3|^2) <= 17.5641 e^{-2t}; the correction is resolved (factor 12 at the bottom end). Arm discs: tau(v2) 0.0692, tau(v4) 2.16e-5, tau(v8) 7.18e-9, tau(v1) 1.32e-7, tau(v5) 3.49e-4; the true data at X' = X lie inside. |L - L0| <= LBar ~ 1.10712 delta |w3| + delta^2 (...); every log argument is <= 0.0692; LBarSup = 0.0743854 (t-independent). The bottom pairs are separated: at the top end |e3/e2| <= 0.0743, |f5/f4| <= 2.16e-5, |lamEx(p8)| <= 7.2e-9. Cauchy bounds of radius 1/2 in log w3 (B4).",
+        "Ranges, all certified at tD = 8 hence for all t >= 8: the node chart covers chart roots at offsets s = L - 199 <= 31/48 (7/12 with the Cauchy margin); the overlap with the upper root is [3/32, 31/48]. Wide variant c2 = 97/400: s <= 13/16 (Cauchy 3/4), LBarSup 0.96051; it fails at c2 = 49/200 and at 1/4 (the cubic-arm collision e2 = e3, corner E2&E1). Wider sheet c1 = 1/16 with the same constants: all 58 checks pass (KDelta 20.862, LBarSup 0.0744615); it fails at c1 = 1/32 (the refined upper-root bound 1.00121 exceeds nu0 = 1.001, and the first correction is no longer resolved at the bottom end).",
+        "N5 (CERT, B4c and B4d): in the chart the alpha_3-wall consists of exactly two points zeta_pm, with |zeta_pm -+ 1| <= 1.07974 e^{-t} and <= 3.622e-4. For t >= 8 the C1 polydiscs of LR8C1 c1-node lie in the base polydisc, the chart and the arm discs, so the C1 fixed points ARE zeta_pm: C- gives zeta_+ and C+ gives zeta_-; also |zeta - sg| <= 1.43958 e^{-t} from C1.",
+        "N6 (CERT, B5; HAND consequence): for the C model with |Q3| <= e^{-8} and |lambda| >= 4, |w + lambda| <= 1.000559 and |w_C - 2| <= 2.66876/|lambda| <= 2.68/|lambda|; the lem:E6Itails integral bound along horizontal rays for Re h < 1. The true node satisfies the same with 1.33537/|lambda_C| (N2 c).",
+        "tD diagnostics: below tD = 8 only the chosen constants fail; in relaxed mode tD = 7 and 6 pass every check; tD = 5 fails nu0 = 1.01 against the refined bound 1.0174, exactly as E7. The node does not limit tD.",
+        "Numerical sanity, NUM (d8n-c, t = 8, 10, 15, 20, 39 checks and 7/7 controls each): every stored bound holds at 52 chart, 30 upper-root, 2 wall and 25 tail samples. The fibre points are verified by 881760-weight orbit sums to 1.5e-54. The critical values lie inside the C1 enclosures (|Log rho|/E_b = 0.12-0.13); every control (wrong model, L0 -> 0, dropped grade-one terms, wrong first correction, nu0 = 1) is violated."
+      ],
+      "openItems": [
+        "WF5: the use of these bounds in lem:E6Irest (the rest in B_C through the arm data (d) of N3) and in lem:E6Ilocated (the C pieces, the change of lambda_C by Delta_C, the L tails by parts, the critical-point shift, the end connectors); the choice of S0 - 199 in [3/32 + margin, 7/12].",
+        "WF5 (E7's MAJOR-1): the representatives must stay on the canonical sheet |w3| >= e^{-t/2}/4 (or /16 with the certified variant). (E7's MAJOR-2): the geometry of the true C pieces in the zeta-plane, i.e. their distance from |zeta| = 1/4. Remark 2.9 covers the model preimages only (HAND).",
+        "Cited input, not proved here: that the alpha_3-wall points are the critical points of lambda_C(w3) on the chart (Lambda-projection theory, as E6, E7 and LR8C1 Step 2). Numerically |dlambda_C/dw3| ~ 1e-48 there. B4d certifies that the wall points are the C1 fixed points, whose values are roots of D by C1 Step 2.",
+        "Coverage check for d3-asm: the node chart reaches, relative to the corners, E2&E1 -17/48 (wide -3/16), E4&E5 -65/48 (-19/16) and p8 -113/48 (-35/16). The corner charts of d3-cub and d3-quint must start below these. The upper root covers offsets >= 3/32 - (L_p - 199) for every corner.",
+        "Possible extension, not done: the quintic and quadratic arm maps alone (v4, v5, v8, with the A1 parameters of E4&E5 and p8) extend arm-wise far above the chart top. Only the full chart, limited by the cubic arm, is certified."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d3-node/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d3-node/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/d3-node/d8n-lib.wl",
+        "<scratch>/scratchpad/lr8d4/d3-node/d8n-a.wls",
+        "<scratch>/scratchpad/lr8d4/d3-node/d8n-b.wls",
+        "<scratch>/scratchpad/lr8d4/d3-node/d8n-c.wls",
+        "<scratch>/scratchpad/lr8d4/d3-node/d8n-inspect.wls",
+        "<scratch>/scratchpad/lr8d4/d3-node/data/local-C.m",
+        "<scratch>/scratchpad/lr8d4/d3-node/data/local-base.m",
+        "<scratch>/scratchpad/lr8d4/d3-node/data/local-C-t8-c1o16-c2-1o16.m",
+        "<scratch>/scratchpad/lr8d4/d3-node/data/local-base-t8-c1o16-c2-1o16.m",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-a.log",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-b-t8.log",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-b-t8-c1o16.log",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-c-t8.log",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-c-t10.log",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-c-t15.log",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-c-t20.log",
+        "<scratch>/scratchpad/lr8d4/d3-node/logs/d8n-inspect.log"
+      ],
+      "checks": "Scripts (sha256): d8n-lib.wl cff79d644e680e2baf691e7e4c563723821fc08a86cfcf75b5efdd4a0f716bb7; d8n-a.wls eb7f00da963657781baa17c55ed708d96b366ce44102c735b3a3c9e7fbabeda9; d8n-b.wls 4e26cf3c54dba195e1a50a11cea5083a1cf61766e554fd533012b9cf5c976d3f; d8n-c.wls 196ec02ccbe2157f5bdc9015593d3101571d8dea926bacf9e7227250c4751e66; d8n-inspect.wls a91dbb833e7ae0f1f2ba433c0f193059b3e4c32c8172110fbb47453fcecebb44. Final logs: logs/d8n-a.log 53 passed / 0 failed, 10/10 controls, 170.8 s, 472 MB. logs/d8n-b-t8.log (\"d8n-b.wls 8 1/4 1/16 out\", of record) 58/0, 17/17 controls, 32.8 s, 287 MB. logs/d8n-b-t8-c1o16.log (wider-sheet variant) 58/0, 17/17, 58.9 s. logs/d8n-c-t{8,10,15,20}.log 39/0 and 7/7 each, 319.0 / 336.4 / 287.9 / 308.4 s, 663 MB. logs/d8n-inspect.log 11/0, 1/1. Diagnostics with the frozen d8n-b: c1 = 1/32, 1/64, 1/128, 1/256, 1/1024 give 51/3, 46/8, 47/7, 47/7, 47/7; tD = 7, 6, 5 give 55/3, 53/5, 50/8; relaxed tD = 7 and 6 give 57/0, tD = 5 gives 54/3. Development: pilot d8n-b-pilot1.log 53/1, 39.0 s, 274 MB. Its one FAIL was B4d, an over-strong condition of mine (C1's om-radius <= eta), replaced by the condition the proof needs (|om - sg| < 1); this is documented and no mathematical check was weakened. d8n-b-run1.log 58/0. d8n-a-run1.log 53/0. Data: local-C.m e16101a3ac9203dc36d2c323f150d335013f529ac99c4ea9afbf937d2d64905a; local-base.m 6d54d185f96071458a0524b869cadf168a1a16faa46a8c5377d10ab2997801f8; local-C-t8-c1o16-c2-1o16.m f97c11cb8be9e96e9149c5d0452152ca7e1c527ec2040179a08c5852fc6fb3e1; local-base-t8-c1o16-c2-1o16.m bffce45fbb4a1395383237f580d6532ef19156d8a09b215d9327792bd5eaf6dc. Inputs: e8-levi-1..8.m (9afc349f, 4cd6d009, f28d8e18, f87586e3, 0c188f6c, 3eb2101c, e791ad6f, 886e6e24), e8-group-data.m 4a106673, e8-corners.m 05571af1, enc-Cminus.m 95fa41bf, enc-Cplus.m 630d4470. Total kernel time about 2300 s (38 min), one kernel at a time, every run <= 540 s.",
+      "ranges": "All CERTIFIED-LOCAL for t >= tD = 8; offsets s = L - 199 (|lambda_C| = e^{s t}).\nNODE CHART C-+ (main, c1 = 1/4, c2 = 1/16): the sheet e^{-t/2}/4 <= |w3| <= e^t/16. It covers the chart roots at offsets s in (-oo, 31/48] ((-oo, 7/12] with the Cauchy margin). Wider fails: 31/48 + 1/96 fails (exact enclosure), because a root with larger offset can have |w3| > e^t/16.\nWIDE in c2: c2 = 97/400 gives (-oo, 13/16] ((-oo, 3/4] with Cauchy) and LBarSup 0.96051. It fails at c2 = 49/200 and 1/4: the bound of beta2 reaches 1/4, so the v2 map has no invariant disc of radius < 1/2 and |e3/e2| -> 1. This is the cubic-arm collision e2 = e3 (corner E2&E1); the chart cannot continue past offset ~ 1 - log(4)/t.\nWIDER SHEET in c1: c1 = 1/16 is certified with the same constants. It fails at c1 = 1/32: the refined upper-root bound is 1.00121 > nu0 = 1.001 (nuLow 1.604), and the first correction is not resolved at the bottom end. At c1 <= 1/64, nuLow >= 2.2, so the upper-root argument breaks, and the Lipschitz target fails.\nBASE MAP: |w3| >= e^{-t/2}/4 with no upper limit; the base map alone holds down to c1 = 1/1024 and fails at 1/2048 (a2's grade-one term exceeds the radius 1/100). DeltaBar and DeltaBar1 hold for every |w3| >= e^{-t/2}/4.\nUPPER ROOT (|lambda_C| >= 2): offsets [3/32, +oo) ([17/96, +oo) for the derivative bound); 3/32 - 1/96 fails (|lambda_C| < 2 possible at t = 8). Overlap with the node chart: [3/32, 31/48].\nRelative to the isolated corners: node chart top (main / wide) E2&E1 -17/48 / -3/16, E4&E5 -65/48 / -19/16, p8 -113/48 / -35/16. Upper root bottom: E2&E1 -29/32, E4&E5 -61/32, p8 -93/32, E5&E6 -125/32, p1 -157/32, E6&E7 -221/32, p7 -349/32.\nC MODEL TAIL: |lambda| >= 4, constant 2.66876 <= 67/25 (13/5 fails).",
+      "stanageTasks": "None. All certified runs fit locally (d8n-b 33 s, 287 MB; d8n-a 171 s; d8n-c 288-336 s per t); no stanage/ folder was created.",
+      "tD": 8,
+      "findings": [
+        {
+          "id": "N-1",
+          "severity": "NOTE",
+          "title": "Pilot FAIL in B4d was a design error of the check, corrected",
+          "detail": "The first d8n-b pilot required C1's om-radius Kw eB^2 = 4.83e-4 to be <= eta = 3.62e-4 (C1's Kw = 1.4396 > Keta = 1.0797). The identification does not need this: the C1 point is a chart wall point, B4c puts every wall point in D_+ or D_-, and |om - sg| < 1 excludes D_{-sg}. The condition was replaced, with the reasoning in a comment. The conclusion is unchanged, the log is kept (logs/d8n-b-pilot1.log), and no mathematical check was weakened.",
+          "role": "d3-node"
+        },
+        {
+          "id": "N-2",
+          "severity": "NOTE",
+          "title": "tD = 5 diagnostic: strict inequality artefact in B4d",
+          "detail": "At tD = 5 the certified eB equals C1's s0 = 41043/500000 exactly. The check 's0 > eB' is strict, but C1's radii hold for s <= s0. This affects only the tD = 5 diagnostic, never tD = 8 (eB = 0.018317). It was not changed, to keep the frozen code.",
+          "role": "d3-node"
+        },
+        {
+          "id": "N-3",
+          "severity": "NOTE",
+          "title": "Pre-freeze diagnostic logs deleted and redone",
+          "detail": "Six c1-frontier diagnostics first ran with the pre-freeze d8n-b, whose B0-B7 code is identical to the frozen one. I deleted their logs when redoing them. All six were redone with the frozen script (logs/d8n-b-t8-c1o*), with the same numbers. The first d8n-inspect log was overwritten after a mislabelled check (it named LBar but tested only DeltaBar) was corrected; inspection only, not part of the proof.",
+          "role": "d3-node"
+        },
+        {
+          "id": "N-4",
+          "severity": "NOTE",
+          "title": "Wall points = critical points is still a cited input; new certified link to C1",
+          "detail": "As for E6 and E7, that the alpha_3-wall points are the critical points of lambda_C(w3) on the chart is cited from the Lambda-projection theory. New for E8: B4d certifies that the two chart wall points are exactly LR8C1's C1 fixed points, whose values are roots of D by C1 Step 2.",
+          "role": "d3-node"
+        },
+        {
+          "id": "N-5",
+          "severity": "NOTE",
+          "title": "E8 node numbers coincide with E7's",
+          "detail": "rhoStar 3.610e-4, Lipschitz 7.523e-5, nuLow 1.07582, Kw 1.33537, LBarSup 0.0743854 and Keta 1.07974 equal E7's to 3-4 digits. The leading terms come from |Q2| = |Q3| = delta, as in E7, and the longer quintic arm and |Q8| = delta^3 enter only at higher order. The binding limit of the chart is again the cubic-arm collision (c2 < 1/4).",
+          "role": "d3-node"
+        },
+        {
+          "id": "N-6",
+          "severity": "NOTE",
+          "title": "Arm-wise extension of the node chart not done",
+          "detail": "The quintic (v4, v5) and quadratic (v8) maps alone extend far above the chart top, since beta4 ~ delta^2 |w3| and beta8 ~ delta^3 |w3|. Only the full chart is certified. d3-asm should check that the E4&E5 and p8 charts start below -65/48 and -113/48 relative to their corners.",
+          "role": "d3-node"
+        }
+      ]
+    },
+    "cub": {
+      "role": "d3-cub",
+      "verdict": "DONE",
+      "summary": "I certified the local bounds at E2&E1 (200, A1, e2 = e3), p1 (204, A2, e1 = e2) and p8 (202, A1, g1 = g2) for all t >= t_D = 8. This is the E8 analogue of lem:E6Ilocal (a)-(c) with lem:E6IL, ported from the E7 role d3-a12 with the E8 degrees |Q1| = delta^2, |Q2| = delta, |Q8| = delta^3.\n\nWhat each chart has:\n- The exact reduction to its model (theta_p, and for p1 the Phi_gamma terms with N(gamma) <= 1 on all 120 positive roots).\n- Explicit majorants Theta_p(y, delta), the Phi bound PhiBar at p1, and a second-order Theta2 around the leading form thetaLead. The leading form recovers the certified first corrections c_p from C1.\n- Validity conditions certified on every box of width 1/64 in exact rational arithmetic, with monotonicity in t, in delta and in the offset proved (not sampled).\n- Two tiers: Tier S uses the E6/E7 bound Theta <= 1/3 and is the main deliverable; Tier X keeps the same validity conditions with Theta <= 1 (E2&E1 and p8 only).\n- Cauchy bounds of radius 1/2 in log lambda on the usable ranges.\n\nCertified usable ranges (Tier S): E2&E1 offsets [-3/4, 27/16], levels [199.25, 201.6875]; p1 [-249/64, oo), levels from 200.109375; p8 [-11/4, oo), levels from 199.25. The cubic arm overlaps on [200.109375, 201.6875], the certified finite-t form of LR8/a1's tropical overlap (200, 202).\n\nCollisions: certified along the whole ranges (e2 = e3 at E2&E1, e1 = e2 at p1, g1 = g2 at p8). The C1 fixed points of labels 4', 2', 3' are shown to be the upper-sheet points of these charts, which closes the C1 carry-over (v-ver F1 / v-att F4).\n\nRuns: final logs d3-a 57/0 PASS lines with 8/8 controls, d3-b 101/0 with 34/34 controls; six numerical-sanity runs all pass, majorants sharp (ratios tend to 1). Every final run fits locally (longest 269 s, at most 733 MB), so there is no Stanage task.\n\nOpen (outside these charts, as in E7): O1, that the canonical chart is the upper sheet (node/base chart and bookkeeping, WF5); O2, no Cauchy bound for Phi near lambda* (square-root branch point), only |Phi| is bounded.",
+      "established": [
+        "[INPUT check] Inputs and conventions (d3-a.log): every input matches its sha256 (group data, Levi forms 1..8, corner table 05571af1, C1 file of record 6afcd0bb). The eight BFS orbits have the right sizes, are closed under the eight reflections, have distinct elements and exponent vectors >= 0, so the histogram majorant of sigma_i - 1 is exact. The Levi form s_i + R_i reproduces the orbit sum S_i(Q, w) at a random point mod 2^61 - 1 for i = 1..8, a consistency check of the conventions; the identities themselves were proved elsewhere (LR8/a1 and the Stanage task levi-S3).",
+        "[EXACT] Lemma D3-a (exact reduction): E7's chart (d1) at E2&E1 (theta = log(-w3/lC) + log a1 - 2 log a2 + log vB - 2 log(1 - be/(al vB)), lambda = Q2 lC), chart (d2) at p1 (theta = log(-w3/lC + c^2(1-2c)a1^3/lambda) - 3 log(a1 sA), lambda = Q1^2 Q2 lC; Phi_gamma = a12(phi1 - phi2) + b12(phi2 - phi3), |Phi_gamma| <= N(gamma) PhiBar, N(gamma) in {0, 2/3, 1}) and the quadratic arm at p8 (theta = log(-w3/lC) - 2 log g, lambda = Q8 lC). Also checked: the arm polynomials, the walls, the A1/A2 model facts and the root lower bound.",
+        "[EXACT] Lemma D3-b (base and upper sheet): for |w3| >= e^{-t/2}/4 and t >= 8 the base map is a self-map of P_{1/100} with Lipschitz constant <= 7.527e-5, and nu1 <= 1.07584. On every range of both tiers, |lambda_C| >= 2 nu1, so the upper root w3 is the unique node root with |w3| >= e^{-t/2}/4. It lies in D = {|w3 + lambda_C| <= nu} with nu <= 1.00049 (Tier S) / 1.00062 (Tier X), and the node map contracts D (nodeLip <= 2.8e-4 / 9.7e-4).",
+        "[EXACT] Lemma D3-c (pointwise bounds): for t >= 8, at the upper-sheet point, |theta_p| <= Theta_p on the whole widened range. Tier S: E2&E1 R~ = [-13/16, 7/4], Theta <= 0.314175; p1 R~ = [-253/64, oo), Theta <= 0.208455, with |Phi_gamma| <= N(gamma) PhiBar <= 1.92418 N(gamma); p8 R~ = [-45/16, oo), Theta <= 0.287928. Tier X: E2&E1 [-57/64, 119/64], Theta <= 0.963947; p8 [-185/64, oo), Theta <= 0.717383. Leading forms: delta(2 + 1/y), (3/2) delta^2, delta^3 (2 + 1/y). Every validity condition (base, node, q, uniq, tau, LipG, beta, 3A, Xb, w1, xPhi, pairSmall, pairLarge) is certified on every box with proved monotonicity in t, delta and the offset. On the usable ranges R = R~ shrunk by 1/16 the Cauchy bounds hold: |d^k theta/d(log lambda)^k| <= k! 2^k ThetaC, with ThetaC <= 0.314456 / 0.208651 / 0.288216 (Tier S) and 0.965055 / 0.718339 (Tier X).",
+        "[EXACT] Lemma D3-d (leading form): |theta - thetaLead| <= Theta2, with thetaLead = -(2 Q1 lambda + 2 Q2 + Q2/lambda), (3/2) Q1 + Q1^2/(4 lambda), -Q8 (2 + 1/lambda). Theta2 is of second order relative to the own rates 1, 2, 3, which equal the corner table's. thetaLead(lambda*) = -c_p to first order, recovering c_p = -Q1/2 - 2 Q2, -3 Q1/2, -2 Q8 (certified in C1).",
+        "[EXACT] Lemma D3-e (collisions, C1 carry-over): along the ranges, the only multiple root of the cubic arm at E2&E1 is e2 = e3, the two smallest roots, at lamEx = -1/4, with |e2| <= 7.9e-8 |e1|. At p1 it is e1 = e2, the two largest roots, at lamEx = 4/27 (|sA| > 6|c|, lamEx != 0). At p8 it is g1 = g2. The C1 fixed points of labels 4', 2', 3' (polydisc, wall bound and offset checked) are the upper-sheet points of these charts, so their double roots are these pairs.",
+        "[EXACT] Certified handover: the cubic-arm charts overlap on usable levels [200.109375, 201.6875] (pointwise [200.046875, 201.75]); p1 and p8 run to +infinity; both arms reach down to level 199.25 (Tier S) / 199.171875 (Tier X).",
+        "[EXACT] Range ends are on the 1/64 grid, and the next grid point fails by a certified lower bound at t = 8: E2&E1 at -53/64 Theta >= 0.3393 and at 113/64 Theta >= 0.3630; p1 at -127/32 xPhi >= 0.5214; p8 at -181/64 Theta >= 0.3385; Tier X: E2&E1 at -29/32 uniq >= 1.016 and at 15/8 Theta >= 1.165; p8 at -93/32 uniq >= 1.016.",
+        "[NUM, sanity only] d3-c at t = 8, 12, 16, 5 phases, offsets of both tiers: |theta| <= Theta at all 405 samples, with ratios up to 0.99934 / 0.99865 / 0.99998 at t = 8, tending to 1. |theta - thetaLead| <= Theta2 and |phi_i - phi_j| <= PhiBar (ratio 0.846). The Cauchy derivative is at most 0.30 x 2 ThetaC. Raw orbit sums (881760 weights) hold to < 1e-73. At the critical values the colliding pairs are the certified ones and the values lie in the C1 enclosures (|Log rho|/E_b = 0.97-0.999999)."
+      ],
+      "openItems": [
+        "O1: that the canonical chart of the strings at these levels (>= 199.17) is the upper sheet. This is the E8 analogue of the last statement of lem:E6Ilocal (b), for the node/base chart (d3-node) and WF5. The uniqueness half (the upper root is the only node root with |w3| >= e^{-t/2}/4 and base in P_rho) is certified on all ranges.",
+        "O2: there is no Cauchy bound for Phi_gamma near lambda*_p1 (square-root branch point); only |Phi_gamma| <= N(gamma) PhiBar is certified, which is what the E6 located bound uses.",
+        "The node-side handover: both arms start at level 199.25 (Tier S) / 199.171875 (Tier X); the node chart (d3-node) must overlap there. This was not checked here.",
+        "Cited inputs not re-proved here: the Levi identities (bound by sha256), the fibre description (HAND, as E7 and C1 H2, with Lemma 0 of LR8/a1 F0), the corner table, and the C1 file of record."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d3-cub/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d3-cub/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/d3-cub/data/local-E2E1.m",
+        "<scratch>/scratchpad/lr8d4/d3-cub/data/local-p1.m",
+        "<scratch>/scratchpad/lr8d4/d3-cub/data/local-p8.m",
+        "<scratch>/scratchpad/lr8d4/d3-cub/d3lib.wl",
+        "<scratch>/scratchpad/lr8d4/d3-cub/d3charts.wl",
+        "<scratch>/scratchpad/lr8d4/d3-cub/d3-a.wls",
+        "<scratch>/scratchpad/lr8d4/d3-cub/d3-b.wls",
+        "<scratch>/scratchpad/lr8d4/d3-cub/d3-c.wls",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-a.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-b.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-b-search.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-c-E2E1-t8.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-c-E2E1-t12-16.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-c-p1-t8.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-c-p1-t12-16.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-c-p8-t8.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/d3-c-p8-t12-16.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/probe1.log",
+        "<scratch>/scratchpad/lr8d4/d3-cub/logs/FROZEN-before-final.sha256",
+        "<scratch>/scratchpad/lr8d4/d3-cub/SHA256SUMS.txt"
+      ],
+      "checks": "Frozen scripts (sha256): d3lib.wl f325db2bdc3299946cb88cfe7133bfeb70fe24e0a65dd6d380a6208c44d149dd; d3charts.wl 4f4e41e7fd493457e1970c27d4d7adec170ad023e34b7b03dfe85095921986ad; d3-a.wls 798449b0796c9641cb2935947d943a666c9be1deccb9c0b0a5bbdc690c04c554; d3-b.wls 4ed23ecbfb32f1462cfd89e61ddfcb92dbbb62e0ff3fdbe604f7bf3304fc7dec; d3-c.wls a9a65e3575428dbc02fb5675fd3817510aa12ac18733fe8e529e523277a00559.\n\nFinal logs (pass counts include the detected controls):\n- logs/d3-a.log (477a1328): 57 passed, 0 failed (49 checks + 8/8 controls); 45 s, 409 MB.\n- logs/d3-b.log (f1a496d1): 101 passed, 0 failed (67 checks + 34/34 controls); 132 s, 358 MB. The controls include 7 range ends moved past the certified ones, 3 wrong first corrections, 3 wrong first-order parts and 7 certified dropped majorant terms. It wrote the data files local-E2E1.m 2b81f274, local-p1.m 0c437762, local-p8.m cb5ea6e5, status CERTIFIED-LOCAL.\n- NUMERICAL sanity d3-c (not proof): E2E1 t8 12 passed, 4/4 controls, 269 s, 732 MB; E2E1 t12-16 12, 4/4, 264 s; p1 t8 14, 4/4, 160 s; p1 t12-16 14, 4/4, 88 s; p8 t8 11, 3/3, 165 s, 733 MB; p8 t12-16 11, 3/3, 130 s.\n\nPilot: probe1 took 29.5 s and 358 MB with all three corners at full size; the search mode took 58 s. Total kernel time across all runs is about 2000 s. Peak memory 733 MB.",
+      "ranges": "All CERTIFIED-LOCAL, t_D = 8, offsets exact; R~ = pointwise range, R = R~ shrunk by 1/16 at each finite end (the usable range, where the Cauchy bounds also hold).\n\nE2&E1, Tier S: R~ = [-13/16, 7/4] (levels 199.1875 to 201.75); R = [-3/4, 27/16] (levels 199.25 to 201.6875).\n- A wider range fails at -53/64 (Theta >= 0.3393) and at 113/64 (Theta >= 0.3630).\n- Lower end: binding term Ups(q), structural limit -1 (the node C at level 199).\n- Upper end: binding term 2 Ups(beta), structural limit 2 (level 202, where be/(al vB) -> 1).\n\nE2&E1, Tier X (Theta <= 1): R~ = [-57/64, 119/64]; R = [-53/64, 115/64] (levels 199.171875 to 201.796875).\n- Fails at -29/32 (uniq >= 1.016, i.e. |lambda_C| < 2 nu1) and at 15/8 (Theta >= 1.165).\n\np1 (Tier S only): R~ = [-253/64, oo) (level 200.046875); R = [-249/64, oo) (level 200.109375).\n- Fails at -127/32 (xPhi >= 0.5214; Theta is only 0.243 there).\n- Structural limit -4 (level 200, the e2 = e3 collision, where the Phi terms blow up).\n- No Tier X: the Phi bound uses Theta <= 1/3 and the end is set by xPhi <= 1/2.\n\np8, Tier S: R~ = [-45/16, oo) (level 199.1875); R = [-11/4, oo) (level 199.25).\n- Fails at -181/64 (Theta >= 0.3385); binding term Ups(q), structural limit -3 (level 199).\n\np8, Tier X: R~ = [-185/64, oo); R = [-181/64, oo) (level 199.171875).\n- Fails at -93/32 (uniq >= 1.016).\n\nCubic overlap (usable): [200.109375, 201.6875]. p1 and p8 run to +oo.",
+      "stanageTasks": "None. Every final run fits in one local run within 540 s (the certificate d3-b takes 132 s, 358 MB; the longest run is 269 s). No bundle was written.",
+      "tD": 8,
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "C1 carry-over (v-ver F1, v-att F4, c1-asm N2) closed",
+          "detail": "The colliding pairs at E2&E1 (e2 = e3) and p1 (e1 = e2) were only illustrated in C1. They are now certified along the whole D3 ranges (tau, LipG and pairSmall at E2&E1, Theta and pairLarge at p1, on every box). The C1 fixed points of labels 4', 2', 3' from the file of record 6afcd0bb are proved to be the upper-sheet points of these charts.",
+          "role": "d3-cub"
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "Two tiers; p1 has none of Tier X",
+          "detail": "Tier S (Theta <= 1/3) is the main deliverable. Tier X (Theta <= 1, same validity conditions) widens E2&E1 and p8 by 5-7/64 at the ends; there the lower ends are set by the uniqueness condition |lambda_C| >= 2 nu1. p1 has no Tier X: its end is set by xPhi <= 1/2, and its Phi bound needs Theta <= 1/3.",
+          "role": "d3-cub"
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "Process incident without a kernel",
+          "detail": "One Bash command began with a stray 'python -' (the Windows Store stub), which blocked; I stopped that shell task. No Mathematica process of mine had started (no log was created). The edits and the run were then redone in the foreground. Recorded in REPORT section 10.",
+          "role": "d3-cub"
+        }
+      ]
+    },
+    "quint": {
+      "role": "d3-quint",
+      "verdict": "DONE",
+      "summary": "I certified the local bounds at both quintic-arm corners of E8: E4&E5 (label 5, level 201, A1, f4 = f5) and E5&E6 (label 4, level 203, A2, f3 = f4). They hold for all t >= tD = 8, at every point and every phase of lambda on the stated ranges. The method is E7's monotone-majorant box argument (exact rationals, outward rounding, monotonicity in t checked per monomial), ported to E8, with new exact charts for general lambda that extend LR8C1/c1-quint's wall maps. The E4&E5 chart has unknowns (X2, X3, W) and writes P = C(v)(v^2 - p1 v + p2), with lamEx = -bt X3/W^2. The E5&E6 chart has unknowns (p, P = p q) and writes P = Qd(v) Cu(v); al' is eliminated, which removes the Gauss-Seidel coupling. A new tool (lmaj/lmajD) gives majorants and scaled Jacobian rows for these Laurent maps. Terms beyond delta^12 are lumped into one term, valid on every piece where Ue <= 16, which is checked; this made evaluation 30 times faster with identical values. Both theta majorants keep the exact cancellations (Q5 in B3 X3, Q5 in W = B3^2(1 - 3 al'), Q6 in B2 p), so their leading forms match the true theta: 2.02 delta y + O(delta^2) and (3/2) delta + (9/2) delta y + delta^2/(4y). Fixed ranges certified: E4&E5 Tier S [-107/64, 43/64] (Theta <= 0.26028), Tier X [-59/32, 27/32] (1.3179); E5&E6 Tier S [-59/32, 17/32] (0.18685, PhiBar <= 0.59693), Tier X [-119/64, 45/64] (0.93045, 0.65941). Threshold ends are certified at their largest K (resolution 1/1000), each with a control at K + 1/1000 that fails. The 201 -> 203 handover overlaps with explicit margins for every t >= 8: Tier X on levels [201.140625, 201.84375], Tier S on [201.15625, 201.671875]. E5&E6 reaches upwards to X = delta|lambda_E56| <= 199/1000 (Cauchy radius 1/2), 51/200 (1/4), 289/1000 (1/8), 41/125 (pointwise). That is about 98 % of the intrinsic limit X = e^{-r}/3, where 3 al' -> 1 and s' -> 0 (the equilateral degeneration). Root scales are certified along all ranges: the A1 pair is the two smallest roots, and the A2 triple is the three smallest roots, with f3 = f4 at the critical point. Two controls are tied to the certified C1 enclosures: the majorants with their own-rate term dropped fall below the lower bound of |theta_crit(8)|, and a wrong first correction is refuted. Numerical sanity at 150 true fibre points (full orbit sums) finds every quantity below its majorant, with ratio up to 0.9997 (the majorants are sharp). Final runs: a 36 s, b 52 s / 308 MB, c 72 s, d 14 s. No Stanage task.",
+      "established": [
+        "Exact reduction (EXACT, d3qi-a 34 checks + 20 controls): the quintic normalisation P(v) = v^5 - v^4 + a v^3 - b v^2 + c v - e with b = k6 a^2, c = k5 k6^2 a^3, e = bt k5^2 k6^3 a^4; the E4&E5 identity P - C Qd = a(F_X2 - X2) v^3 - k6 a^2 (F_X3 - X3) v^2 + k5 k6^2 a^3 (F_W - W) v; lamEx = -p2/p1^2 = -bt X3/W^2; theta_E45 = Log(-w3/lambda_C) + Log(B3 X3) - 2 Log B4 - 2 Log W; the E5&E6 identity P - Qd Cu = a(F_p - p) v^3 + k6 a^2 (P - F_P) v^2; the A2 reduction; theta_E56 = 2 Log(B2 p) - 3 Log P - (3/2) Log W + Log(1 + x); the identities that give the cancellations (B3 X3 - 1, W - 1 = -Q5 + ..., B2 p - 1); the Phi terms L_i = Log(1 + c'/(s' u_i)).",
+        "Base and node (BALL): self-map and contraction on D = {|B_j - 1| <= 1/100} x {|w3 + lambda_C| <= 201/200} on every piece of every certified range, for all t >= 8 (contraction <= 1.2e-3 on the fixed ranges, <= 0.27 at the widest lower threshold end).",
+        "E4&E5 (BALL, all t >= 8): Tier S offsets [-107/64, 43/64] (levels 199.328..201.672), Theta <= 0.26028 <= 1/3; Tier X [-59/32, 27/32] (199.156..201.844), Theta <= 1.3179. Threshold ends: lower {|lambda_C| >= 1/K} with K <= 543/1000 (q <= 9/10) or K <= 281/500 (q <= 99/100); upper {delta|lambda| <= K} with K <= 37/125 (rW = 1/2), 267/500 (9/10), 587/1000 (99/100). Each is the largest K; K + 1/1000 fails (control).",
+        "E5&E6 (BALL, all t >= 8): Tier S [-59/32, 17/32] (201.156..203.531), Theta <= 0.18685, PhiBar <= 0.59693; Tier X [-119/64, 45/64] (201.141..203.703), Theta <= 0.93045, PhiBar <= 0.65941. Lower threshold {|lambda_E45| >= 1/K}, K <= 43/125. Upper threshold {X = delta|lambda_E56| <= K}: K* = 199/1000 (r = 1/2), 51/200 (r = 1/4), 289/1000 (r = 1/8), 41/125 (r = 0), with Theta about 6.5-6.7 there; K* + 1/1000 fails (controls).",
+        "Every fixed end is the widest at resolution 1/64: each end moved outward by 1/64 fails (8 controls). Binding conditions: E4&E5 below q -> 1 (node level 199), above |F_W - 1| -> 1 (W -> 0, the A1 pole near level 202); E5&E6 below |x| and xPhi (the E4&E5 collision is lamEx = 0 of this chart, near level 201), above 3|al'| and w1 (Tier S/X), and xPhi -> 3|al'| -> 1 at the threshold top (intrinsic: s' -> 0).",
+        "Handover 201 -> 203 certified with margins for every t >= 8: Tier X overlap on levels [201.140625, 201.84375], Tier S on [201.15625, 201.671875]. On [201 + 3/16, 201 + 5/8] Theta_E45 <= 0.175, Theta_E56 <= 0.098, PhiBar <= 0.496; at 201.5 +- 1/64 the bounds are 0.0429, 0.0057, 0.093. In threshold form the overlap 3 <= |lambda_E45| <= e^t/4 holds for every t >= 8.",
+        "Root scales (BALL): E4&E5 Rouche on |v| = 4 delta and |v| = 4 delta^2 gives |v1| > |v2| > 4 delta^2 > |v3| > 2 max(|v4|,|v5|), so the A1 pair is the two smallest roots (f4, f5). E5&E6: |v1| > 2|v2| > 4 max|triple|, so the A2 triple is the three smallest roots (f3, f4, f5). Both hold on every piece of every range, thresholds included.",
+        "Theta_p and PhiBar are explicit majorants (DAGs in the data files), non-decreasing in delta at fixed y (checked structurally). Cauchy bounds of radius 1/2 in log lambda for theta_p on the ranges (widened by 1/16 >= 1/(2t)); radius r on the threshold regions.",
+        "Consistency with C1 at t = 8 (BALL, d3qi-b B8): the majorants exceed the certified lower bound of |theta_crit| from c1-quint's enclosures. With the own-rate term dropped (2 nu(|W - 1|), resp. (3/2) nu(w1)) they fall below it (controls). A wrong first correction is refuted: -2Q4 - (3/5)Q5 would force |theta_crit| >= 2.0098e-4 > 1.7293e-4, and -(3/2)Q5 - Q6 would force >= 8.3798e-4 > 7.3262e-4.",
+        "Data files data/local-E4E5.m (e4ec048c...) and data/local-E5E6.m (cdaa80f7...) have the keys of the brief, status CERTIFIED-LOCAL. d3qi-d loads the stored DAGs into a fresh node table without d3qi-maj.wl and reproduces the stored per-piece profiles exactly (51 resp. 50 pieces); the stored script hashes match the frozen code.",
+        "Numerical sanity (NUM, d3qi-c, 150 true fibre points at t = 8 and 12, full orbit sums): the charts reproduce the roots (lamEx = the A1 parameter of the two smallest roots, resp. the A2 parameter of the three smallest); every true quantity is below its majorant (max ratios up to 0.99996); the own-rate-dropped majorants are exceeded (control). At the critical points (t = 8, 10, 12), |theta_crit + Log(1 + c)|/delta^2 = 0.4376 resp. 0.4021, which matches C1's |z_4|, and the colliding pairs are f4 = f5 resp. f3 = f4."
+      ],
+      "openItems": [
+        "(H6) Identification of the chart's branch (base in D, node at its upper root) with the sheet of the canonical strings: an input, as in E6 and E7; it must be continued from the node chart (d3-node). E7's MAJOR-1 (representatives on the canonical sheet) belongs to WF5.",
+        "Cauchy bounds for the Phi terms L_i within distance 1/2 in log lambda of the E5&E6 critical value (branch point) are not given; |L_i| <= PhiBar holds everywhere, as for E6 and E7.",
+        "The 203 -> 206 band is WF5's. My side is certified up to X = delta|lambda_E56| <= K*(r) (199/1000 for r = 1/2, 51/200, 289/1000, 41/125 for r = 1/4, 1/8, 0), i.e. up to the level 204 - log(1/K*)/t. The identity 3 al' iota' -> -1/4 is LR8/a1's (K7), not re-derived here.",
+        "Rest terms (other arms, other coefficients of the quintic arm) belong to WF5 (lem:E6Irest); the auxiliary bounds (DAGs) are in the data files.",
+        "Fixed ranges for tD > 8 (which would be wider) were not computed; the threshold forms give the t-uniform statements.",
+        "Packaging (CLAUDE.md rule 11): d3qi-lib.wl uses the absolute path projDir = G:/My Drive/Projects/TypeECRC; replace it by the work/README.md location block when packaging."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d3-quint/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d3-quint/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/d3-quint/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d4/d3-quint/data/local-E4E5.m",
+        "<scratch>/scratchpad/lr8d4/d3-quint/data/local-E5E6.m",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-lib.wl",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-maj.wl",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-a.wls",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-b.wls",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-c.wls",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-d.wls",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-search.wls",
+        "<scratch>/scratchpad/lr8d4/d3-quint/d3qi-search2.wls",
+        "<scratch>/scratchpad/lr8d4/d3-quint/logs/d3qi-a.log",
+        "<scratch>/scratchpad/lr8d4/d3-quint/logs/d3qi-b.log",
+        "<scratch>/scratchpad/lr8d4/d3-quint/logs/d3qi-c.log",
+        "<scratch>/scratchpad/lr8d4/d3-quint/logs/d3qi-d.log",
+        "<scratch>/scratchpad/lr8d4/d3-quint/logs/d3qi-search.log",
+        "<scratch>/scratchpad/lr8d4/d3-quint/logs/d3qi-search2.log",
+        "<scratch>/scratchpad/lr8d4/d3-quint/logs/d3qi-pilot.log"
+      ],
+      "findings": [
+        {
+          "id": "Q1",
+          "severity": "NOTE",
+          "title": "E5&E6 upper end: the formal binder is xPhi, the intrinsic limit is 3 al' -> 1",
+          "detail": "At the largest certified K the condition that fails first is xPhi <= 1/2 (the (1 - 3|al'|)^{-1/2} factor of the Phi bound); 3|al'| <= 0.9885 there. Relaxing the design threshold to xPhi <= 9/10 moves K* only from 199/1000 to 1/5 (r = 1/2), and 3|al'| < 1 itself fails at K = 21/100. So the reach is limited by the A2 model's equilateral degeneration, as in E7.",
+          "role": "d3-quint"
+        },
+        {
+          "id": "Q2",
+          "severity": "NOTE",
+          "title": "A second, valid lower bound of |lamEx| raised the E5&E6 top",
+          "detail": "Besides E7's |lamEx| >= y e^{-Theta}, I use |lamEx| >= (|be'| - |c'|^2(1 + 2|c'|))/(1 + 3|al'|)^{3/2}. It is sharper near the top, where Re theta > 0. It raised K*(r) from 47/250, 241/1000, 137/500, 31/100 to 199/1000, 51/200, 289/1000, 41/125. This is a sharper valid bound, not a relaxed condition (REPORT 2.2, 9).",
+          "role": "d3-quint"
+        },
+        {
+          "id": "Q3",
+          "severity": "NOTE",
+          "title": "Tail lumping and nuBar adapted for E8",
+          "detail": "Terms of delta-order > 12 are lumped into dl^12 Ctail, valid where Ue <= 16 (a checked condition; max Ue = 13.47). nuBar = 201/200 instead of E7's 1001/1000, because R_3 contains c Q3 Uu with sum |c|(1+rho)^3 = 1.03 and nu reaches 1.0034. A code comment in d3qi-maj.wl that calls the tails 'below 10^-30 of the bounds' is loose; nothing relies on it (REPORT 9).",
+          "role": "d3-quint"
+        }
+      ],
+      "checks": "Runs of record (frozen code, through run-wl-par.sh, one kernel, LIMIT <= 540 s): d3qi-a.wls (8a5a67f3) 54 passed = 34 checks + 20 controls, 36.4 s, 304 MB, logs/d3qi-a.log 6ab4435a; d3qi-b.wls (4cdc0f54) 80 passed = 50 checks + 30 controls, 51.9 s, 308 MB, logs/d3qi-b.log 23eaffec, writes data/local-E4E5.m e4ec048c, data/local-E5E6.m cdaa80f7; d3qi-c.wls all (3e556ca7) sanity 14 = 10 + 4 controls, 72.2 s, 518 MB, logs/d3qi-c.log af5f4f14; d3qi-d.wls (479fb8bb) 13 = 11 + 2 controls, 14.2 s, 178 MB, logs/d3qi-d.log 1fcbc321. Libraries: d3qi-lib.wl 5401c42b, d3qi-maj.wl 32156f76. Searches (information): d3qi-search 81 s, d3qi-search2 60 s. Pilot: 0.1 s per piece after tail lumping (3.3 s before), 308 MB. Total about 1650 kernel s, including one 540 s time-limit development run of the sanity script. Controls: every fixed end moved outward by 1/64 (8); every threshold K at its largest value moved by 1/1000 (11); the evaluator rejects decay-free bounds; own-rate terms dropped refuted by C1 (2); wrong first corrections refuted by C1 (2); algebra controls on altered input (20); sanity controls (4). Failed development runs are kept in logs/dev with diagnoses (REPORT section 9); no check was weakened. SHA256SUMS.txt lists all 34 files.",
+      "ranges": "E4&E5 (offset s = L - 201): Tier S [-107/64, 43/64] CERTIFIED-LOCAL (Theta <= 0.26028); Tier X [-59/32, 27/32] CERTIFIED-LOCAL (Theta <= 1.3179). A wider range fails: below on q = nuBar delta^2/y (q <= 1/8 resp. 1/2; node level 199), above on |F_W - 1| <= rW (W -> 0, the A1 pole near level 202); each fails at 1/64 further out. Threshold ends CERTIFIED-LOCAL: lower {|lambda_C| >= 1/K} K* = 543/1000 (q <= 9/10; binding q) or 281/500 (q <= 99/100; binding the node condition nu <= 201/200); upper {delta|lambda| <= K} K* = 37/125 (rW = 1/2), 267/500 (rW = 9/10), 587/1000 (rW = 99/100); binding |F_W - 1| <= rW, limit e^{-1/2}. E5&E6 (s = L - 203): Tier S [-59/32, 17/32] CERTIFIED-LOCAL (Theta <= 0.18685, PhiBar <= 0.59693); Tier X [-119/64, 45/64] CERTIFIED-LOCAL (Theta <= 0.93045, PhiBar <= 0.65941). A wider range fails: below on |x| <= 1/8 (S) or xPhi <= 1/2 (X), where the E4&E5 collision is lamEx = 0 of this chart; above on 3|al'| and w1 (S) or w1 <= 1/2 (X). Lower threshold {|lambda_E45| >= 1/K} K* = 43/125 (binding xPhi). Upper threshold {X = delta|lambda_E56| = e^{(L-204)t} <= K} K* = 199/1000 (r = 1/2), 51/200 (1/4), 289/1000 (1/8), 41/125 (r = 0); K* + 1/1000 fails on xPhi as 3|al'| -> 1, since s' -> 0 is intrinsic to A2. That is about 98 % of e^{-r}/3, i.e. up to the level 204 - log(1/K*)/t (203.80 at t = 8 for r = 1/2). Overlap 201 -> 203: levels [201.140625, 201.84375] (Tier X) and [201.15625, 201.671875] (Tier S) for all t >= 8.",
+      "stanageTasks": "None. All final runs fit locally in under 10 minutes on frozen code (certification 52 s, 308 MB).",
+      "tD": 8
+    },
+    "a3": {
+      "role": "d3-a3",
+      "verdict": "DONE",
+      "summary": "The A3 chart at E6&E7 (label 3, level 206, collision f2 = f3 inside the quintic arm) is certified locally for all t >= tD = 8; status CERTIFIED-LOCAL. Method: cancellation-free deflation of the big root f1, then E7's Hessian-root Moebius chart on the normalised deflated quartic. Certified offset ranges (o = L - 206): Tier X [-2, 115/64] with Theta <= 1.08862295 and PhiBar <= 1.39413941; Tier S [-2, 3/2] with Theta <= 0.32638654 < 1/3 and PhiBar <= 0.30969001. Cauchy bounds of radius 1/2 in log lambda hold on [-31/16, 111/64] and [-31/16, 23/16].\n\nVerification on 17 Oct. The 16 Oct logs do not print their own script's sha256, so all six runs of record were rerun from byte-identical copies of the frozen scripts, with hashes recorded before and after each run. Every rerun log matches its log of record line for line (only timings, dates and the folder differ), and the certificate rewrote the data file of record byte for byte (a8d4ab71). Every script was read in full and each majorant traced to its identity.\n\nTwo gaps, both in failure statements and not in the certified ranges, are closed by the new run e67-e.wls (37 PASS = 26 checks + 11/11 controls, 140.7 s, 322 MB). It embeds e67-b's code verbatim and checks that byte for byte.\n- B6: I(Pn) != 0 at the J = 0 point was checked only at the outer circle; |iota'| <= 8.41e-5 now holds on the whole annulus.\n- B5 (ii): the jota' bracket was not checked to be present in the rest; it now is.\n\ne67-e also locates the method's limits on finer grids. The Tier X end 115/64 is sharp to 1/1024, Tier S extends to 1549/1024, and the threshold forms reach K = 63/320 (upper) and K' = 249/64 (lower), against 1/6 and 3 on the coarse list of record. These go to a separate supplementary data file; the data file of record is untouched.\n\nREPORT.txt corrections: the missing SHA256SUMS.txt is now written; bounds that had been rounded the wrong way are fixed; the run history is corrected; HAND statements are marked as such. The 16 Oct text is kept as REPORT-16oct.txt. No Stanage task is needed.",
+      "established": [
+        "EXACT (e67-a, 52 identities + 10/10 controls): the deflation P(v) = (v - vB)(v^4 - E1 v^3 + E2 v^2 - E3 v + E4) with cancellation-free coefficients (E1 = al2 mu = 1 - vB); the normalised quartic Pn; lamEx = -(27/64) I^3/J^2 = -A4 (1 + iota')^3/(1 - jota')^2 = lambda e^theta; E7's Hessian-root chart identity; Phi identity; E8 corner part (a6 - 3a7/4, a5 - a7/2, a4 - a7/4) plus the W_p-invariant rest; first correction exact: theta = (4/3) Q6 + (3/4) Q7 + O(delta^2) = -c (the corner table's c).",
+        "Base system (e67-b B1): for all t >= 8 and |lambda| >= delta^3 the base map is a self-map and a contraction (weighted Lipschitz <= 6.351e-15) of an explicit polydisc, so the fixed point is unique and holomorphic in lambda.",
+        "Deflation layer (B2) on {t >= 8, o >= -3, delta^2 |lambda| <= 2}: the big-root map G is a contraction of |v - 1| <= 1/50 (|G'| <= 3.509e-4); Rouche on |v| = 1/2 gives exactly four small roots; vB is simple; |vB - 1| <= 3.364e-4 and |mu - 1| <= 1.013e-3.",
+        "Tier X range [-2, 115/64] (levels [204, 207.796875]) for all t >= 8: every validity condition <= 1/2 (|vB - 1| <= 1/50) and the A-disc self-map hold; the t-independent bounds Theta <= 1.08862295 and PhiBar <= 1.39413941 are stored, rounded up. All majorants are monotone tri-polys in (ep, yh, yu) with non-negative exponents, so monotonicity in delta and in the offset is proved; the values were certified at the region corner in exact rational arithmetic.",
+        "Tier S range [-2, 3/2] (E6 lem:E6IL-type conditions <= 1/8): Theta <= 0.32638654 < 1/3, PhiBar <= 0.30969001. Refined in the supplement: [-2, 1549/1024] holds with Theta <= 0.33319.",
+        "Exact majorants Theta(y, delta) = (25/12) delta + ThetaSharp ~ (25/12) delta + (1/4) delta^2/y + (10/3) delta^2 y, ThetaSharp ~ 97.7 delta^2 + ...; PhiBar = 2 Ups(X1) + 2 Ups(X2) with X1, X2 <= 1/2; all stored in data/local-E6E7.m.",
+        "Cauchy bounds of radius 1/2 in log lambda on [-31/16, 111/64] (Tier X) and [-31/16, 23/16] (Tier S): |d^k theta/d(log lambda)^k| <= k! 2^k Theta*.",
+        "Lower end forced at o = -2 (level 204): there |theta| >= 0.23645 for every t >= 8 and every arg lambda, and |iota'| is in [0.08271, 0.08396]. At o = -2 - 1/16 and t = 64, |theta| > 1/3 for every branch; the supplement certifies that the rest used there includes the jota' bracket.",
+        "Upper singularity (B6 + supplement E1): for every t >= 8, 1 - jota' has exactly one zero lambda_J with 59/100 < delta^2 |lambda_J| < 61/100. There J(Pn) = 0 while I(Pn) != 0 (|iota'| <= 8.41e-5 on the whole closed annulus), so lamEx = oo and no Moebius chart onto the A3 model exists (level about 207.936 at t = 8). At o = 2, sup |theta| > 1/3 for every t.",
+        "The method's upper end is the S' != 0 condition |Q'(gam) + 1| <= 1/2: 0.49922 at 115/64; 1841/1024 fails (the end is sharp to 1/1024).",
+        "Threshold forms (Tier X conditions). Upper {o >= -2, delta^2 |lambda| <= 63/320}: levels up to 208 - 1.6252/t, Theta <= 1.0885, PhiBar <= 1.3932; 379/1920 fails. Lower {delta^2/|lambda| <= 249/64, o <= 3/2}: levels down to 204 - 1.3585/t, Theta <= 1.2795, PhiBar <= 2.2322; 125/32 fails on X2. The coarse record values were 1/6 and 3.",
+        "Multiple roots (B7): for every t >= 8 there is exactly one critical value lambda*(t) in the Tier X region. There the double root is the image of the model's 3/4 and is the top pair f2 = f3 of the four small roots; this agrees with C1 (c1-a3's fixed point is ours by uniqueness).",
+        "Tails of the A3 model (e67-c, 15 checks + 3/3 controls): Puiseux orders 1/4 at the top, 1/3 (small roots) and 1 (big root) at the bottom; explicit density bounds Dtop = 1/(16(|lam|^(1/4) - 1)), (176/149)|lam| and (2/9)|lam|^(1/3); ray integrals finite for -1/3 < Re hbar < 1/4; the E8 corner form has slope 0 at the top and -kappa_big/3 at the bottom.",
+        "Numerical sanity (e67-d, NUM only): at 120 true fibre points every true quantity is below its stored majorant (max ratio for theta 0.99968); the J = 0 point lies inside the certified annulus at t = 8 and 12.",
+        "Verification: all six runs of record were reproduced from byte-identical frozen scripts with recorded hashes; logs identical modulo timings, dates and path; data file byte-identical (a8d4ab71...)."
+      ],
+      "openItems": [
+        "(H6) The branch (an input, as in E6 and E7): that the canonical strings run on the branch described by this chart at levels 204-207.8 is for workflow 5.",
+        "Handover 206 -> 210 (OPEN; not this role's): the p7 chart (d3-a4) must reach down to level 207.797 (fixed range) or to 208 - 1.6252/t (refined threshold form) for an overlap. The E6&E7 side stops below the J = 0 singularity at about 207.936.",
+        "Band 203 -> 206 (workflow 5): this chart starts at 204 (fixed range) or at 204 - 1.3585/t (threshold form). According to d3-quint's report (not verified here), the pointwise validity regions of E5&E6 and E6&E7 overlap on 3.049 <= yh <= 3.891, but both errors are O(1) there (zero rate), so the band remains.",
+        "HAND, not machine-checked: the extension of B5 (ii) from t = 64 to every t > 64 at o = -2 - 1/16 (the B5 check label overstates this), and the statements that |theta| -> oo for fixed offsets beyond either end as t -> oo.",
+        "Cauchy bounds for the Phi terms near lambda*: only |Phi| is used there, as in E6 and E7.",
+        "Design decisions for the user to audit: |c1|, |c2| and |S - 1| carry no threshold. E7's table had |c2| <= 1/10 and |S - 1| <= 1/8; with |S - 1| <= 1/2 Tier X would end at 113/64. E7's PhiBar <= 1/4 is not imposed; E6's x_Phi <= 1/2 is (lem:E6IL).",
+        "Tier X uses margin 1/2 on every condition; a larger margin for S' != 0 would widen the range somewhat (not certified). No information run at tD = 5 was made."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d3-a3/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d3-a3/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a3/REPORT-16oct.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a3/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a3/data/local-E6E7.m",
+        "<scratch>/scratchpad/lr8d4/d3-a3/data/local-E6E7-supp.m",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/e67-lib.wl",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/e67-a.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/e67-b.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/e67-c.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/e67-d.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/e67-info.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/e67-e.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/gen-e67-e/gen-e67-e.py",
+        "<scratch>/scratchpad/lr8d4/d3-a3/scripts/gen-e67-e/e67-e-template.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a3/logs/e67-b.log",
+        "<scratch>/scratchpad/lr8d4/d3-a3/logs/e67-e.log",
+        "<scratch>/scratchpad/lr8d4/d3-a3/logs/e67-e-run-record.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a3/rerun-17oct/RERUN-RECORD.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a3/rerun-17oct/logs",
+        "<scratch>/scratchpad/lr8d4/d3-a3/stanage/NO-STANAGE-TASK.txt"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "MINOR",
+          "title": "B6: I(Pn) != 0 at lambda_J certified only on the outer circle",
+          "detail": "e67-b B6 used |iota'| < 1 from the corner (epD, epD^8/K2, K2), which covers the outer circle of the annulus but not its interior, where lambda_J lies. Without I != 0 the claim that no Moebius chart exists at lambda_J would not follow, since I = J = 0 is the model at lam = 0.",
+          "fix": "e67-e E1 certifies |iota'| <= 8.41e-5 on the region {yh <= epD^8/K1, yu <= K2}, which contains the closed annulus for every t >= 8 (control: the test fails at yh = 13).",
+          "role": "d3-a3"
+        },
+        {
+          "id": "F2",
+          "severity": "MINOR",
+          "title": "B5 (ii): label overstates; jota' bracket presence unchecked",
+          "detail": "The B5 check label claims the result 'for every t >= 64', but only t = 64 is machine-checked. armPart defines the jota' bracket only when |jota'| < 1 at the corner, and B5 did not check that it was present, so the rest could have been silently too small.",
+          "fix": "e67-e E2 certifies |jota'| <= 2.2671e-3 at that corner and that the rest is the full six-bracket sum (rest <= 3.203e-3; (|iota'| - 1)^3 >= 43.64 > e^(1/3 + rest)). The extension to t > 64 is marked HAND in the report, with the decay-exponent argument.",
+          "role": "d3-a3"
+        },
+        {
+          "id": "F3",
+          "severity": "MINOR",
+          "title": "REPORT cited a nonexistent SHA256SUMS.txt; logs lack script hashes",
+          "detail": "The 16 Oct REPORT gave the hashes of e67-b.log, e67-info.wls and the data file 'in SHA256SUMS.txt', which did not exist. The logs do not print their own script's sha256.",
+          "fix": "SHA256SUMS.txt is written (57 files, all verify). All runs of record were rerun from byte-identical copies with hashes recorded before and after each run (rerun-17oct/RERUN-RECORD.txt): logs identical modulo timings, dates and path; data file byte-identical.",
+          "role": "d3-a3"
+        },
+        {
+          "id": "F4",
+          "severity": "MINOR",
+          "title": "Bounds in the REPORT rounded in the wrong direction",
+          "detail": "Examples: |theta| >= 0.23646 at o = -2 (exact 0.2364584); |iota'| >= 0.08272; |vB - 1| <= 3.363e-4; |mu - 1| <= 1.01e-3; VERDICT Theta <= 1.0886 and PhiBar <= 1.394 (stored 1.08862295, 1.39413941). The scripts' decisions were exact; only the report's quotations were affected.",
+          "fix": "Bounds are now quoted rounded outward (e67-e E4 prints them from the data file), with a stated rounding convention.",
+          "role": "d3-a3"
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "Run-history inaccuracies corrected",
+          "detail": "|c1| never had a threshold (only |c2| and |S - 1|), and the log differences between run4/run5 and the final run were misdescribed. The diffs of the dev scripts and logs against the frozen ones confirm that no check was weakened.",
+          "fix": "Corrected in REPORT section 13; the removal of the |c2| and |S - 1| thresholds (the |c2| one was implied by X2 <= 1/2) is flagged as a design decision for the user (section 14).",
+          "role": "d3-a3"
+        },
+        {
+          "id": "F6",
+          "severity": "NOTE",
+          "title": "Ends of the method localised on finer grids",
+          "detail": "Same tiers and the same e67-b code (verbatim, checked by sha256): Tier X end 115/64 sharp to 1/1024; Tier S to 1549/1024; upper threshold K = 63/320 (record 1/6); lower threshold K' = 249/64 (record 3). Each has a control one grid step further.",
+          "fix": "Stored in data/local-E6E7-supp.m with their own majorant functions; the record data/local-E6E7.m is unchanged.",
+          "role": "d3-a3"
+        },
+        {
+          "id": "F7",
+          "severity": "NOTE",
+          "title": "Information for WF5 on the band 203 -> 206",
+          "detail": "yh(E6&E7) = 1/X(E5&E6) exactly, by the corner table. With d3-quint's pointwise E5&E6 end X <= 41/125 (not verified here), the pointwise validity regions overlap on 3.049 <= yh <= 3.891, at zero rate on both sides, so the band remains.",
+          "fix": "Reported in REPORT section 7 as information.",
+          "role": "d3-a3"
+        }
+      ],
+      "checks": "Scripts (sha256), logs of record, counts as PASS = checks + controls, kernel time, peak memory:\n- e67-lib.wl 9ef8f8dc7942a43163e6170d4165721d7da2e958b19145c612605b377a647ac9 (library).\n- e67-a.wls 264185cc...: logs/e67-a.log (edd2e799...), 62 = 52 + 10/10, 11.6 s, 243 MB.\n- e67-b.wls 7ea8f33f7e437ec6f04abfb28722a330a6829dea1e2c16f083475576e373bec1 (the certificate): logs/e67-b.log (005af90f...), 51 = 35 + 16/16, 174.2 s, 333 MB. Pilot logs/e67-b-pilot.log (0beaaaec...), 20 = 16 + 4/4, 104.0 s, 333 MB.\n- e67-c.wls 5bcf866b...: logs/e67-c.log (f3b19d52...), 18 = 15 + 3/3, 7.5 s, 174 MB.\n- e67-d.wls bf34951c... (NUM only): logs/e67-d.log (1086862e...), 8 = 6 + 2/2, 391.7 s, 576 MB.\n- e67-info.wls 7a4fb169...: logs/e67-info.log (837ccce7...), 3 = 2 + 1/1, 5.2 s, 161 MB.\n- e67-e.wls 9f3effd6f72f175fcceac0cb0b5a1cbbb91ee48723aa0fb06f8ee29d433dea73 (17 Oct supplement; embeds e67-b lines 25-276 and 356-361 verbatim, checked): logs/e67-e.log (5db81573...), 37 = 26 + 11/11, 140.7 s, 322 MB.\n- Verification reruns, 17 Oct, from byte copies (rerun-17oct/RERUN-RECORD.txt; script hashes unchanged before and after; exit code 0): e67-a 15.2 s, e67-c 4.9 s, e67-b pilot 107.9 s, e67-b final 189.8 s, e67-info 5.8 s, e67-d 389.8 s. Every log matches its log of record after removing timings, dates and the path (0 differing lines), and the rerun data file is byte-identical to the record (a8d4ab713e828c76275689ecf5121350269ba4cd397acae529ea2e7f248a356d).\n- Kernel time: 16 Oct about 2800 s (runs of record 694 s); 17 Oct 854 s. Peak memory 576 MB.\n- Data files: data/local-E6E7.m a8d4ab71... (record); data/local-E6E7-supp.m eddddeb146bc1179abc08c4c1dac0f6e5041826ec7588373cb865f674c10d434. REPORT.txt 8b7ad253b4d3c5658cfed683032c00495ab5a02257e3a35d3bb0df6dc592f9a1; every file is listed in SHA256SUMS.txt.",
+      "ranges": "E6&E7 (A3 chart, level 206, offset o = L - 206), tD = 8, status CERTIFIED-LOCAL for all t >= 8.\n\nFixed ranges (data/local-E6E7.m):\n- Tier X [-2, 115/64]: Theta <= 1.08862295, PhiBar <= 1.39413941; Cauchy range [-31/16, 111/64]. Fails at 116/64, and at 1841/1024 on the 1/1024 grid: |Q'(gam) + 1| > 1/2 (the S' != 0 condition).\n- Tier S [-2, 3/2]: Theta <= 0.32638654 < 1/3; Cauchy range [-31/16, 23/16]. Fails at 97/64 on Theta <= 1/3. Refined, also CERTIFIED-LOCAL (data/local-E6E7-supp.m): [-2, 1549/1024], failing at 775/512.\n\nLower end -2 (level 204) is forced: at o = -2, |theta| >= 0.23645 for every t; below it, |theta| > 1/3 at o = -2 - 1/16, t = 64 (t-uniformity impossible, since iota' ~ yh/12).\n\nUpper intrinsic limit: the J = 0 singularity at delta^2 |lambda_J| in (0.59, 0.61) (level about 207.936 at t = 8), so no fixed range can pass 1.9382.\n\nThreshold forms (Tier X conditions):\n- Upper {o >= -2, delta^2 |lambda| <= 63/320}: levels up to 208 - 1.6252/t; record K = 1/6; 379/1920 fails on S' != 0.\n- Lower {delta^2/|lambda| <= 249/64, o <= 3/2}: levels down to 204 - 1.3585/t; record K' = 3; 125/32 fails on X2 <= 1/2.\n\nHandover 206 -> 210 is OPEN (p7 side, d3-a4). The band 203 -> 206 is workflow 5's.",
+      "stanageTasks": "None. Every certified run fits locally (one kernel, at most 190 s per run). See stanage/NO-STANAGE-TASK.txt; nothing for the bundle e8-lr-d3.",
+      "tD": 8
+    },
+    "a4": {
+      "role": "d3-a4",
+      "verdict": "DONE",
+      "summary": "The A4 chart at p7 (label 2, level 210, collision f1 = f2, the top of the quintic arm) is certified for all t >= 8 on offsets o = L - 210 in [-4, oo), status CERTIFIED-LOCAL. The chart rescales lambda by its critical value: lam := lambda lambdaS/lambda_c(t), so theta = log(lambdaS/lambda_c) is CONSTANT along the fibre (|theta| <= 4.1985e-4, first correction (5/4) Q7, Cauchy bounds trivial). The majorant max_i |phi_i| <= PhiBar = 2.4219612 delta + 0.39683816 yh^{1/4} + 0.41979020 delta yh^{1/2} + 0.44392079 delta^3 yh^{3/4} (yh = delta^4/y) is PROVED, not sampled. It comes from certified root localisation in three pieces: single-root Rouche on a cover by 3522 cells plus |u| >= 8; the colliding pair by Rouche, a discriminant zero count and the maximum principle; the four small roots by Rouche and the Schwarz lemma on a rescaled equation. All arithmetic is exact rational, and monotonicity is proved by non-negative coefficients in (s, yh). The lower end L = 206 is exact and forced: by a Vieta identity, max_i |phi_i| >= 0.108986 at 206 for every t and every labelling, and the lower bound tends to infinity below 206. The chart's rate is min((L - 206)/4, 1). Combined with d3-a3's E6&E7 chart (certified up to 207.797), the handover 206 -> 210 overlaps on (206, 207.797]; the best split is near 207.6 with rate 0.4; d3-asm to confirm. Resume work (17 Oct): every 16 Oct script and data file matched its recorded sha256, and all seven runs of record were rerun from byte copies with identical results. data/local-p7.m regenerated byte for byte (1fc59089). The t = 12 and t = 16 sanity runs of 16 Oct had read an earlier data file; their reruns read the file of record. Answering a4d O4 against E7's WF5 precedent, I found one thing WF5 needs that the first attempt did not deliver: a Phi bound that decays on the last run to +oo. It is now certified in the new script d3a4-e.wls: |phi_i - c| <= 0.73810352 delta y^{-1/5} for y >= 32, where c = (1/5) Log(1 + eta) is a common shift, so traceless Phi terms decay. d3a4-e.wls also gives explicit model-density bounds. NUM checks at 180 true fibre points confirm every stored bound. REPORT.txt is written; no Stanage task.",
+      "established": [
+        "[EXACT, d3a4-a] Exact reduction: the arm roots are b1 times the roots of P(v) = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - bf, with bf = -lambda(1 + x)/b1^5 and lambda' := -bf = lam (1 + eta). The reduction f_i/f_j = (u_i/u_j) e^{Phi_ij}, phi_i = Log(v_i/u_i), holds exactly by definition. The true critical value maps EXACTLY to lambdaS = 256/3125, and Phi_12 = 0 there. The corner form is traceless: sum c_i dlog f_i = (model form at lam) + dPhi_gamma, with dlog lam = d ell.",
+        "[EXACT + HAND, d3a4-b B1] Base along the fibre for |lambda| >= s^10 and all t >= 8: a self-map and contraction of an explicit polydisc (Lipschitz <= 7.2177e-22), with a unique fixed point holomorphic in lambda. It contains C1's fixed point, so P has the top double root at lambda_c.",
+        "[EXACT, B0/B2] theta_p7 = log(lambdaS/lambda_c) is constant along the fibre. |theta| <= Theta = 1.2505246 delta + 1.3000911 delta^2 + 5.7754189 delta^3, which is 4.1985e-4 <= 1/3 at deltaD. |theta - (5/4) Q7| <= ThetaSharp = 2.0816690 delta^2 + 5.7754189 delta^3. The wrong first correction (4/3) Q7 is rejected.",
+        "[EXACT, B4-B7] Certified root localisation for all t >= 8 on yh <= e^{1/2}. (a) SR (single-root Rouche) radii kappa <= K delta (MH cells, K <= 2.38152; top KT = 1.60175), and kappa <= 1.80161 delta + 0.371283 zeta + ... for |u| <= 1/4. (b) Critical disc |lam - lambdaS| <= 1/400: exactly one true pair, colliding ONLY at lambda_c; |phi_1|, |phi_2| <= 2.42196 delta. (c) Bottom |lam| <= 1e-8: the four small roots satisfy |log X| <= (1/2)(Kal/R_al) yh^{1/4}. One continuous labelling covers all three regimes, and the only multiple root is at lambda_c.",
+        "[EXACT, B8] For all t >= 8 and o >= -4 (in fact yh <= e^{1/2}): max_i |phi_i| <= PhiBar = 2.4219612 delta + 0.39683816 yh^{1/4} + 0.41979020 delta yh^{1/2} + 0.44392079 delta^3 yh^{3/4}; |Phi_ij| <= 2 PhiBar; |Phi_gamma| <= N(gamma) PhiBar. All validity quantities are non-decreasing in (s, yh); the 12-entry validity table is certified at both range ends. t-independent bounds: PhiBar <= 0.45067 on the certified set and 0.39779 at L = 206.",
+        "[EXACT + HAND, B8] Cauchy bounds of radius 1/2 in log lambda on [-4, oo). For theta they are trivial (d theta = 0). For Phi_gamma, on discs avoiding the lifts of log lambda_c: |d^k Phi/d ell^k| <= k! 2^k N PhiBar(y e^{-1/2}, delta). Near lambda_c only |Phi| is used.",
+        "[EXACT, B9/B10] The lower end o = -4 (L = 206) is FORCED for any A4 chart with bounded theta. At 206, max_i |phi_i| >= 0.108986 for every t >= 8, every arg and every labelling (rate 0). At o = -4 - 1/16, t = 64, it is >= 0.223913. For fixed o in [-5, -4) the lower bound tends to infinity. The chart's rate at level L is min((L - 206)/4, 1).",
+        "[EXACT, d3a4-e, NEW] Top decay: for every t >= 8 and y >= 32, |phi_i - c| <= PhiTop = 0.73810352 delta y^{-1/5}, where c = (1/5) Log(1 + eta). Hence |Phi_gamma| <= N(gamma) PhiTop for traceless gamma and |Phi_ij| <= 2 PhiTop (rate 1 + (L - 210)/5). Proof: Rouche against the shifted model v^5 - e^c v^4 + e^{5c} lam, whose difference from P has no lam(1 + eta) term, anchored to the top SR discs by an open-closed argument.",
+        "[EXACT, d3a4-e, NEW] Model density: |w_i - 1/5| = 1/(25|u_i - 4/5|) exactly. It is <= 400/419 for |lam - lambdaS| >= 1/400. Near lambdaS, the pair satisfies |w - 1/5| <= 0.048127 |lam - lambdaS|^{-1/2} and the other three roots <= 2/5.",
+        "[EXACT, d3a4-c] Tails of the A4 model. Top Puiseux order 1/5: |w - 1/5| <= 1/(25(|lam|^{1/5} - 1)). Bottom orders 1/4 (small roots, |w - 1/4| <= (15/92)|lam|^{1/4}) and 1 (big root, |w| <= (1408/1170)|lam|). Slopes 0 (top) and -c_B/4 (bottom). Horizontal-ray integrals are finite for -1/4 < Re hbar < 1/5. Densities near lambdaS are integrable.",
+        "[INFER from d3-a3's certificate] Handover 206 -> 210: the p7 range [206, oo) and E6&E7's certified [204, 207.797] (Tier X) / [204, 207.5] (Tier S) overlap on (206, 207.797]. The best split is about 207.6 at rate 0.4 (Tier X), or 207.5 at rate 0.375 (Tier S).",
+        "[HAND reading of lem:E6Ilocated/E6Irest and E7 w5-loc] a4d O4 answered: with PhiTop and the density bounds, |theta|, |Phi| and the tails suffice for WF5. d theta = 0, p7 is never a rest chart, and obstacles map exactly to the lifts of log lambdaS.",
+        "[Resume audit] All 16 Oct scripts and data match their recorded sha256. All seven runs of record were rerun from byte copies with identical results, and data/local-p7.m regenerated byte-identically (1fc59089).",
+        "[NUM, d3a4-d/d3a4-f] Checked at 180 true fibre points (t = 8, 12, 16). Max ratios: max|phi|/PhiBar 0.812 at L = 206, |theta|/Theta 0.99976, max|phi - c|/PhiTop 0.367. The decay constant tends to 0.25 = |c|/(5 delta)."
+      ],
+      "openItems": [
+        "d3-asm/WF5 to confirm combining this chart with d3-a3's E6&E7 chart at a split S in (206, 207.797] (best near 207.6, rate 0.4); this rests on d3-a3's certificate.",
+        "(I4) explicit error bounds (E6&E7 top labels = p7 small bottom labels) are WF5's job; the p7 side is available from B7 (v = u'_k X_k, |log X_k| <= 0.37023 yh^{1/4}, sectors of half-width rhoS/3).",
+        "Canonical-sheet statement along the representatives (the analogue of E7's MAJOR-1): WF5 must show that the fibre point this chart describes (base polydisc around sigma, node upper sheet) is the one on Gamma*_b.",
+        "The located bound itself (WF5), using local-p7.m together with local-p7-top.m.",
+        "Not done, not needed: tD < 7, sharper constants (PhiBar is about 1.2-2x the truth, PhiTop about 3x), any threshold form below yh = e^{1/2} (the lower end is forced)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d3-a4/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d3-a4/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a4/data/local-p7.m",
+        "<scratch>/scratchpad/lr8d4/d3-a4/data/local-p7-top.m",
+        "<scratch>/scratchpad/lr8d4/d3-a4/scripts/d3a4-lib.wl",
+        "<scratch>/scratchpad/lr8d4/d3-a4/scripts/d3a4-a.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a4/scripts/d3a4-b.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a4/scripts/d3a4-c.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a4/scripts/d3a4-d.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a4/scripts/d3a4-e.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a4/scripts/d3a4-f.wls",
+        "<scratch>/scratchpad/lr8d4/d3-a4/logs/FROZEN-SHA256-r2.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a4/rerun/logs/RERUN-MANIFEST.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a4/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d4/d3-a4/stanage/NO-STANAGE-TASK.txt"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "MAJOR",
+          "role": "d3-a4",
+          "title": "The located bound needs a decaying Phi bound on the last run at p7 (closed here)",
+          "detail": "PhiBar tends to p0 delta as y -> oo, and no bound on max_i |phi_i| can decay, because each phi_i tends to the common shift c = (1/5) Log(1 + eta), |c| ~ 1.25 delta. E7's WF5 (w5-loc F3/F4) needed a decaying bound at the top corner to avoid a 1/|Re h| factor in the by-parts step.",
+          "fix": "Certified on resume in d3a4-e.wls: |phi_i - c| <= 0.73810352 delta y^{-1/5} for y >= 32, so traceless Phi terms decay (data/local-p7-top.m). WF5 should use it beyond 210 + 1/2."
+        },
+        {
+          "id": "F2",
+          "severity": "MINOR",
+          "role": "d3-a4",
+          "title": "The t = 12, 16 sanity runs of 16 Oct read a pre-final data file",
+          "detail": "logs/d3a4-d-t12.log and -t16.log read data file a0c4e6e6 (the same majorant functions, but an older file hash), because d3a4-b.wls was edited and rerun afterwards.",
+          "fix": "Rerun on 17 Oct from byte copies against the file of record (rerun/logs/d3a4-d-t12.log, -t16.log): identical numbers."
+        },
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "role": "d3-a4",
+          "title": "B3 check text says 'every lambda in the base region'",
+          "detail": "The Z bound uses XB, which is valid on the certified set yh <= e^{1/2}; that set is the only place the bound is used.",
+          "fix": "Wording only; stated precisely in REPORT section 4."
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "role": "d3-a4",
+          "title": "B9 check text says 'every fixed o < -4'",
+          "detail": "The base is certified only for o >= -5, so the blow-up statement holds for o in [-5, -4).",
+          "fix": "Wording only; REPORT section 7."
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "role": "d3-a4",
+          "title": "B10's last control is weak",
+          "detail": "The control 'ThetaSharp with the delta term added back is not of order delta^2' tests an exponent, not the statement. The genuine first-correction controls are B2's exact rejection of (4/3) Q7 and d3a4-d's NUM control.",
+          "fix": "None needed; recorded."
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "role": "d3-a4",
+          "title": "d3a4-c header comment says 33/20 where the check says 21/5",
+          "detail": "Comment typo only; d3a4-e E5 sharpens the bound to |w - 1/5| <= 2/5.",
+          "fix": "Recorded."
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "role": "d3-a4",
+          "title": "local-p7.m 'handover' field is out of date",
+          "detail": "It was written before d3-a3's result was known. With d3-a3 the overlap is (206, 207.797].",
+          "fix": "Superseded by REPORT section 8; the frozen output file is not edited."
+        }
+      ],
+      "checks": "Scripts (sha256): d3a4-lib.wl f7778d59, d3a4-a c58cf3df, d3a4-b 888d225d, d3a4-c 8efd9ef5, d3a4-d 69106697, explore1 22cf12ad, d3a4-e (new) d9759b67, d3a4-f (new) 3c38c357. The 16 Oct six are unchanged (logs/FROZEN-SHA256.txt); all eight are in logs/FROZEN-SHA256-r2.txt. Runs of record, all ALL CHECKS PASSED (PASS counts include the detected controls): d3a4-a 30 = 22 + 8/8 controls, 1.0 s, 100 MB; d3a4-b tD = 8 59 = 48 + 11/11, 46.1 s, 367 MB (rerun 53.3 s; data byte-identical); d3a4-b tD = 7 info 59 = 48 + 11/11, 47.1 s; d3a4-c 16 = 13 + 3/3, 1.3 s; d3a4-e 22 = 15 + 7/7, 2.3 s, 111 MB. NUM: d3a4-d t = 8/12/16 each 5 = 3 + 2/2, 192-228 s, 170 MB; d3a4-f t = 8/12/16 each 4 = 2 + 2/2, 107 s, 171 MB. Kernel time: 16 Oct about 1690 s logged, plus two truncated development runs (at most 124 s and 588 s); 17 Oct 748 s of reruns plus 326 s new. Peak memory 367 MB. Development failures are kept and explained in REPORT section 14 (a-run1, c-run1, b-info-t7 first, b-run1 huge, d-run1 flpar, d-run2 540 s limit). No check was weakened.",
+      "ranges": "p7 (A4, label 2): CERTIFIED-LOCAL, tD = 8. Pointwise offsets o = L - 210 in [-4, oo) for every t >= 8, on the widened set yh = delta^4/y <= e^{1/2} (o >= -4 - 1/(2t)). Cauchy range [-4, oo). Base [-5, oo). Top-decay supplement: y >= 32 (o >= log(32)/t), every t >= 8. A wider range fails at o = -4, and the failure is structural: at L = 206 the true max_i |phi_i| >= 0.108986 for every t (rate 0), and for fixed o in [-5, -4) it tends to infinity. This holds for any A4 chart with bounded theta and any labelling (Vieta e_2 = al2 versus 0). The method's own limit is just below, where the bottom polydisc condition Kal yh^{1/4} < R_al fails at yh ~ 3.33. tD = 7 information run: the same ranges also pass.",
+      "stanageTasks": "None. Every certified run takes under 1 minute locally; see stanage/NO-STANAGE-TASK.txt.",
+      "tD": 8
+    },
+    "ver": {
+      "role": "v-ver",
+      "verdict": "RIGOROUS",
+      "summary": "Round-1 verification of d12 and of the five chart agents of lr8d4 (E8 Iritani form, stage 3, D part 1): d3-node, d3-cub, d3-quint, d3-a3, d3-a4. No CRITICAL and no MAJOR finding, so the verdict is RIGOROUS. There is 1 MINOR finding, about my own process (record only), and 11 NOTEs.\n\n(1) Reproduction. I re-ran all 22 final certified runs from unchanged byte copies (one kernel, limit 540 s). Every PASS, FAIL and CONTROL line matches the logs of record; only timings, dates, memory figures and the folder name were normalised. Totals: 1013 PASS lines, 265 of 265 controls detected, 0 FAIL. All 15 certified data files were regenerated byte for byte. I also re-ran six of the agents' numerical sanity runs: 78 PASS, 21 of 21 controls, no differing lines.\n\n(2) Static review. D1/D2 is a complete argument, including WDVV by reduction to the 1120 A2 planes, with every input stated. The conditional status of R is stated correctly. For D3, the majorants of every chart are complete and exact rational. Monotonicity and validity for all t >= 8 over each whole range are proved, not sampled. I re-derived the A3 deflation layer and Moebius chart at E6&E7, and the A4 root localisation at p7, line by line. The colliding pairs, the ranges and their failure points, and the controls are all as claimed.\n\n(3) Independent numerical stress test with my own code. About 40000 upper-sheet fibre points at t = 8, 12 and 16. The worst point of every chart was re-verified on the raw orbit sums of all 881760 weights (defect <= 2.1e-47). Every stored bound holds. The largest ratios of true value to majorant are 0.9999999999 (node DeltaBar at t = 16) and 0.99999978 to 0.99502 for the corner thetas; the margins shrink like delta.\n\nOpen and carried forward, not WF4 claims: the canonical-sheet and C-piece geometry statements (WF5), the band from 203 to 206 (WF5), and confirmation of the 206 to 210 handover (d3-asm). No Stanage task was needed.",
+      "established": [
+        "REPRODUCTION (EXACT). All 22 final certified runs of d12, d3-node, d3-cub, d3-quint, d3-a3 and d3-a4 were re-run from byte copies through the parallel runner (one kernel, <= 540 s): copies/ holds 236 files, and copies-sha256.txt equals originals-sha256.txt. Every check line is identical to the log of record after normalisation: 1013 PASS lines, 265/265 controls, 0 FAIL. The 15 certified data files were regenerated byte-identically: d12-a.m 5647335d, d12.m 0c72a3bd, local-C.m e16101a3, local-base.m 6d54d185, the c1 = 1/16 variants f97c11cb and bffce45f, local-E2E1.m 2b81f274, local-p1.m 0c437762, local-p8.m cb5ea6e5, local-E4E5.m e4ec048c, local-E5E6.m cdaa80f7, local-E6E7.m a8d4ab71, local-E6E7-supp.m eddddeb1, local-p7.m 1fc59089, local-p7-top.m acc8a8b3. Script hashes recorded before and after each run equal the agents' SHA256SUMS/FROZEN lists. After all runs, copies/ and the six original folders are unchanged.",
+        "NUM reruns of six agent sanity runs: d8n-c 8, d3-c E2E1 8, d3qi-c all, e67-d, d3a4-d 8, d3a4-f 8. In total 78 PASS and 21/21 controls, with 0 differing lines against the logs of record.",
+        "D1/D2 (d12; EXACT re-run plus HAND).\n- E8 constants: |2I| = 120, eight age-1 sectors, pairing diag(1/|C(g)|), M^T eta M = -C, hence c0 = -120 C. The integration by parts with z h = 2 and the sheet coefficients 1/4 = 1/c^2, 1/2 = 1/c.\n- WDVV is a complete proof. I re-derived the pair coefficient K_rs; each non-orthogonal pair of positive roots lies in exactly one of the 1120 A2 planes, with K_alga = K_bega = -K_albe. The Theta addition formula makes the quadratic part the constant -sum K_albe, which vanishes for c0 = -120 C on all 4096 entries. The coefficient match holds on 1792 tuples.\n- The tube W is open, convex and wall-free.\n- The J^Z are independent along the path: distinct point levels > 199, plus the division by t at 199; Lemma P3.2 (c) is cited.\n- Thimbles lie in V(h). Uniqueness and holomorphy hold on the connected Omega.\n- A^-1 = R N, with its conditional status stated correctly: lem:E8Inorm, PL(b), H-C3, the certified sheet lemma.\n- R M = A^-1_pred (81/81), det R = -4 q^210, R^-1 entire.\n- Meromorphy: poles in P_J = (Z/3 u Z/4) minus {0}, min |h| = 1/4.\n- Every cited input is stated with its role.",
+        "LOCAL BOUNDS (HAND).\n- Every majorant is complete and exact rational. I re-derived the reductions from the identities for E2&E1, p1, p8, E4&E5, E5&E6, E6&E7, p7 and the node chart.\n- Monotonicity in delta and in the offset is proved by each agent's machinery: E7's grammar (monoCheck/supB), the tri-polys with yh yu = ep^8, the b-polys with non-negative coefficients, the eB-values.\n- Validity at the boxes, pieces or region corners implies validity on the whole range for all t >= 8.\n- The t-independent bounds and the Cauchy bounds are correct (radius 1/2 in log lambda moves the offset by <= 1/16). Near critical values only |Phi| is claimed.",
+        "A3 LAYER AT E6&E7, re-derived line by line:\n- the deflation G(v) and Rouche on |v| = 1/2;\n- the cancellation-free E4 = bf/vB, E3, E2;\n- the decompositions of iota' and jota' (exact 8/3 - 1 = 5/3);\n- lamEx = -A4 (1 + iota')^3/(1 - jota')^2 and the theta formula, with sharp first-order part (4/3) Q6 + (3/4) Q7;\n- the Moebius chart identities: Taylor data p0, p1, p2; T(A) - A = h(A)/(24 p0); T'(A); the inverse chart without E7's |c2| and |S - 1| thresholds (justified);\n- the forced lower end |theta| >= 0.23645 at o = -2;\n- exactly one J = 0 point, by winding numbers;\n- exactly one critical value, with colliding pair f2 = f3.",
+        "A4 ROOT LOCALISATION AT p7, re-derived line by line:\n- the rescaled chart lam = lambda lambdaS/lambda_c, with theta a function of t only;\n- Z and the tuned residual N(u) = (125/64) Z + (u - 4/5) Nt(u);\n- the SR Rouche cells: Brk, disc disjointness, grid coverage, effCell only shrinking;\n- the critical piece: Rouche on |v - 4/5| = 3/50, with the pair discriminant vanishing exactly at lambda_c;\n- the bottom piece: the X-equation, the certified |X - X^-3| enclosures with arc loss, the Schwarz lemma, disjoint regions and one continuous labelling;\n- PhiBar dominating every regime;\n- the Vieta bound max_i |phi_i| >= 0.108986 at L = 206, so 206 is the t-uniform lower end of any A4 chart with bounded theta;\n- the top decay against mt = E^5 m_lam(v/E), with PhiTop = Ktop delta y^{-1/5};\n- the tails.",
+        "COLLIDING PAIRS:\n- E2&E1: e2 = e3; p1: e1 = e2; p8: g1 = g2. All three are linked to C1 by uniqueness, which closes the C1 carry-over along the whole ranges.\n- E4&E5: the two smallest roots.\n- E5&E6: f3 = f4, certified by C1 at the critical point and transferred by uniqueness.\n- E6&E7: f2 = f3. p7: f1 = f2.",
+        "RANGES AND HANDOVERS, re-checked from the stored ranges. All are CERTIFIED-LOCAL at tD = 8 (see the ranges field).\n- E2&E1 -> p1: usable overlap [200.109375, 201.6875].\n- E4&E5 -> E5&E6: [201.140625, 201.84375] (Tier X) and [201.15625, 201.671875] (Tier S).\n- Node chart top 199 + 7/12 (Cauchy) lies above the corner charts' lower usable ends 199.25 and 199.328.",
+        "CONTROLS are non-vacuous. Every certificate has range ends moved past, dropped majorant terms refuted by certified lower bounds of the TRUE quantity, wrong first corrections, and wrong models or scales. All of them fail for their stated reasons in the reruns.",
+        "INDEPENDENT STRESS TEST (NUM, my own code; not a proof). Every stored bound holds.\n- Coverage: about 40000 upper-sheet fibre points at t = 8, 12, 16, at every certified range end and at interior offsets of all nine corner/tier combinations; 24 phases plus a 16-step golden-section refinement per offset.\n- Raw check: the worst points satisfy the raw orbit sums of all 881760 weights (defect <= 2.1e-47).\n- theta ratios (true/majorant, t = 8 / 12 / 16): E2&E1 0.99934 / 0.999988 / 0.99999978; p1 0.99865 / 0.999975 / 0.9999995; p8 0.999984 / 0.9999997 / 0.999999994; E4&E5 0.99528 / 0.99502 / 0.99502; E5&E6 0.99641 / 0.999934 / 0.9999988; E6&E7 <= 0.99968; p7 0.99976.\n- Node chart: DeltaBar 0.99999944 / 0.9999999915 / 0.99999999985; LBar 0.966; upper root 0.99998; Kw 0.9992; wall points 0.48.\n- Phi ratios <= 0.936; PhiTop 0.367; threshold regions <= 0.99808.\n- The margins shrink like delta: sharp leading coefficients with positive next-order slack.",
+        "NUM CONFIRMATIONS of the structural statements:\n- WDVV vanishes at random complex points for c0 = -120 C and not for -60 C or -48 C.\n- E6&E7: min |theta| at o = -2 is 0.2401 (certified 0.23645).\n- p7: min over phases of max |phi| at L = 206 is 0.3029 (certified 0.108986).\n- The band 203 -> 206 is structural: 3 al'(E5&E6) iota'(E6&E7) = -1/4 (1 + O(delta)) at level 204 (-0.24985, -0.249997, -0.2499999)."
+      ],
+      "openItems": [
+        "WF5 (not WF4 claims; every agent states them as OPEN): that the canonical representatives stay on the upper sheet (E7's MAJOR-1), and the geometry of the true C pieces in the zeta-plane (E7's MAJOR-2).",
+        "WF5: there is no certified overlap from 203 to 206; this is structural (3 al' iota' -> -1/4). It needs a corner-free band with a certified tail bound of the true quintic arm, as in E7's closure (A1)-(A2). Its edges come from d3-quint's upper threshold forms and d3-a3's lower ones.",
+        "d3-asm: confirm the 206 -> 210 handover on (206, 207.797]. This is d3-a4's INFER from d3-a3's certified range, with positive rates. The 'handover' field of local-p7.m is out of date (d3-a4 N5).",
+        "WF5 must carry e^{|h| Theta} with the Tier X t-independent bounds above 1/3 (up to 1.3179). It must use the stored exact rationals, never decimal truncations, because several majorants are sharp to a relative O(delta).",
+        "Inputs carried as stated and not re-proved here: R is the ray matrix conditionally on lem:E8Inorm (O2), PL(b), H-C3 and the certified sheet lemma; also Lemma P3.2 (c), C1, C23, CERT and the other cited LR8 items.",
+        "Not re-run (NUM only; replaced by the stress test): the agents' sanity runs at further t, namely d8n-c 10, 15, 20; d3-c p1, p8 and t = 12, 16; d3a4-d and d3a4-f at 12, 16."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/v-ver/REPORT.txt",
+      "checks": "CERTIFIED RERUNS\n- Driver scripts/rr.sh (sha256 6fb2bc16e5e538e503cded858b4e3bc5815ee837562970ae17ca38f899559b0a) records, in logs/RERUN-RECORD.txt: the script and library sha256 before and after each run, the exit code and the log sha256.\n- Logs compared by scripts/cmplog.pl (ff40f503812e106c3d3885e1a8ac62858fcbfad2cf6555bdafeb7b4c73e00573).\n- 22 runs: 1013 PASS lines including 265/265 controls, 0 FAIL; about 1400 kernel s; peak 974 MB (d12-b). 15 data files byte-identical.\n\nNUM RERUNS\n- d8n-c 8: 39 PASS, 7/7 controls, 306 s.\n- d3-c E2E1 8: 12 PASS, 4/4, 214 s.\n- d3qi-c all: 10 PASS, 4/4, 59 s.\n- e67-d: 8 PASS, 2/2, 359 s.\n- d3a4-d 8: 5 PASS, 2/2, 197 s.\n- d3a4-f 8: 4 PASS, 2/2, 108 s.\n- Totals: 78 PASS, 21/21 controls, 0 differing lines, 1243 kernel s.\n\nSTRESS TEST (my own code)\n- Frozen in logs/FROZEN-v8.txt; run through scripts/v8run.sh (97fa627bd43cbbd8e1beecf8a1486b680ff27194bd778307df897d309f7a7f9e); record in logs/V8-RUN-RECORD.txt.\n- Script hashes:\n  - v8lib.wl b2cacf0025d2ce32cb84241611c97927209bafb1a4a5409536b33b2ab36fcbdb\n  - v8-scan.wls 9fff63ca51b28c1f1e7ef154f71631e8b4f637efe090685b66a3971feccae285\n  - v8-node.wls e916979a39dc43997923c4217187ba78e3113dd9fa55662e7e13673e9ed168ef\n  - v8-thr.wls e30ac2dee5f8ff559c1e3483798876a4153fdb2c525bf3f49f035f539300bac8\n  - v8-misc.wls 6ace68d41ec92265f7578e13b1b559602f67ef61df7bc680b60bac0e2406365d\n- 19 runs of record (12 scans, 3 node, 3 threshold, 1 misc): 129 PASS lines including 35/35 controls, 0 FAIL; 1527 kernel s; peak 959 MB. About 1100 s of development runs are in logs/dev/ (library v1 in logs/dev/libv1/).\n\nINTEGRITY\n- copies/ (236 files) and the six original folders are unchanged after all runs (logs/copies-sha256-after.txt, logs/originals-sha256-after.txt).\n- 59 recorded runs, no time overlap; one kernel of mine at a time, limit 540 s; no kernel killed.\n- E8 root inputs not opened. Nothing written under P or tc-local.",
+      "findings": [
+        {
+          "id": "MINOR-1",
+          "severity": "MINOR",
+          "role": "v-ver",
+          "title": "Process: one detached rerun and one chained background rerun pair (my own runs)",
+          "detail": "Two deviations of mine:\n(a) The d12-b rerun was started with a trailing '&' (a detached run).\n(b) The NUM reruns d3a4-f (t = 8) and d3qi-c ran as one background command, in sequence (a chained background job).\nBoth runs completed within 540 s, one kernel at a time, with no other kernel of mine running meanwhile. The start/end times of all 59 recorded runs show no overlap. Several foreground commands ran 2-6 runs one after the other. No agent check is affected.",
+          "fix": "None needed (recorded). Future reruns should be single foreground or single background runs."
+        },
+        {
+          "id": "N-0a",
+          "severity": "NOTE",
+          "role": "d3-quint",
+          "title": "local-E5E6.m stores one majorant DAG for both tiers",
+          "detail": "The 'Theta' and 'PhiBar' DAGs serve Tier S and Tier X alike. E5&E6 has one parameter set (radii 1/100); the tiers differ only in their regions and thresholds (d3qi-b c56S, c56X). E4&E5, whose rW differ, stores separate X, S and T DAGs.",
+          "fix": "WF5 reads Tier S from the same DAG on rangeSWidened; optionally note this in the data file."
+        },
+        {
+          "id": "N-0b",
+          "severity": "NOTE",
+          "role": "d12, d3-a3, d3-a4",
+          "title": "The 16 Oct logs of the resume carry no script sha256",
+          "detail": "The binding to the scripts rests on the 17 Oct reruns from byte copies (the agents report this themselves). My reruns reproduce those logs and their data byte for byte.",
+          "fix": "None."
+        },
+        {
+          "id": "N-1",
+          "severity": "NOTE",
+          "role": "all chart agents -> WF5",
+          "title": "Upper-sheet point only; canonical-sheet and C-piece geometry open",
+          "detail": "The charts describe the upper-sheet point: base in the polydisc, node at the upper root. Two statements are WF5's and are stated as OPEN by every agent: that the canonical representatives stay on that sheet (E7 MAJOR-1), and the geometry of the true C pieces (E7 MAJOR-2).",
+          "fix": "WF5 to prove both."
+        },
+        {
+          "id": "N-2",
+          "severity": "NOTE",
+          "role": "d3-quint, d3-a3 -> WF5",
+          "title": "No certified overlap from 203 to 206 (structural band)",
+          "detail": "At level 204, 3 al' iota' = -1/4 (1 + O(delta)), confirmed on the true fibre. Both models are O(1)-wrong in the only window where both are defined.",
+          "fix": "WF5: a corner-free band with a certified tail bound of the true quintic arm (E7's closure (A1)-(A2)). Its edges come from d3-quint's upper and d3-a3's lower threshold forms."
+        },
+        {
+          "id": "N-3",
+          "severity": "NOTE",
+          "role": "d3-a4, d3-a3 -> d3-asm",
+          "title": "The 206 -> 210 overlap (206, 207.797] is an INFER",
+          "detail": "d3-a4 infers it from d3-a3's certified range (positive rates; best split near 207.6). The handover field of local-p7.m is out of date.",
+          "fix": "d3-asm to confirm, and to update the handover field."
+        },
+        {
+          "id": "N-4",
+          "severity": "NOTE",
+          "role": "d3-cub, d3-quint, d3-a3",
+          "title": "Tier X t-independent bounds exceed 1/3",
+          "detail": "The bounds go up to 1.3179 (E4&E5); E5&E6 0.930, E6&E7 1.0886, E2&E1 0.964, p8 0.717. They are admissible as t-independent bounds.",
+          "fix": "WF5 must carry e^{|h| Theta} (as E7 MINOR-9)."
+        },
+        {
+          "id": "N-5",
+          "severity": "NOTE",
+          "role": "all",
+          "title": "Several majorants are sharp to a relative O(delta)",
+          "detail": "At the worst points the margins are E2&E1 6.6e-4 / 1.2e-5 / 2.2e-7, p8 1.6e-5 / 3.0e-7 / 5.5e-9 and node DeltaBar 5.6e-7 / 8.5e-9 / 1.5e-10. The bounds are valid by the certificates.",
+          "fix": "Downstream use must keep the stored exact rationals (rounded up), never decimal truncations."
+        },
+        {
+          "id": "N-6",
+          "severity": "NOTE",
+          "role": "d3-a3",
+          "title": "Removal of E7's |c2| <= 1/10 and |S - 1| <= 1/8 thresholds is justified",
+          "detail": "No bound uses them. S != 0 follows from Slo > 0, and 1 + c2 u_k != 0 from X2 < 1. This is the agent's listed design decision.",
+          "fix": "None; flag it for the user's audit."
+        },
+        {
+          "id": "N-7",
+          "severity": "NOTE",
+          "role": "d3-quint",
+          "title": "The E5&E6 colliding pair is fixed at the critical point, not along the range",
+          "detail": "f3 = f4 is certified by C1 at the critical point and transferred by uniqueness (d3qi-b B8). This is sufficient, since the collision occurs only there (cf. E7 MINOR-7).",
+          "fix": "None."
+        },
+        {
+          "id": "N-8",
+          "severity": "NOTE",
+          "role": "d3-a4",
+          "title": "The critical-disc bound 2 Ups(Kb delta) can be halved",
+          "detail": "The true and model branch points coincide exactly (lam = lamS iff lambda = lambda_c). So phi_i is holomorphic on the double cover and the maximum principle gives Ups(Kb delta). The stored PhiBar is valid.",
+          "fix": "Optional sharpening; information only."
+        },
+        {
+          "id": "N-9",
+          "severity": "NOTE",
+          "role": "d12",
+          "title": "d12's own NOTEs F1-F5 confirmed",
+          "detail": "F1: H-C3 enters D1's thimble part. F2: LR8/p3's '42 mixed pairs' wording. F3: associativity is now proved. F4: the d12-a hash of the earlier attempt. F5: the meaningless numerical print at h = -1/50 - i.",
+          "fix": "As d12 proposes."
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8d4/v-ver/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/v8lib.wl",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/v8-scan.wls",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/v8-node.wls",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/v8-thr.wls",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/v8-misc.wls",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/rr.sh",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/cmplog.pl",
+        "<scratch>/scratchpad/lr8d4/v-ver/scripts/v8run.sh",
+        "<scratch>/scratchpad/lr8d4/v-ver/logs/RERUN-RECORD.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/logs/V8-RUN-RECORD.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/logs/FROZEN-v8.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/logs/copies-sha256-after.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/logs/originals-sha256-after.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/originals-sha256.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/copies-sha256.txt",
+        "<scratch>/scratchpad/lr8d4/v-ver/logs (rr-*.log reruns; v8-scan-{cub,quint,a3,a4}-t{8,12,16}.log, v8-node-t{8,12,16}.log, v8-thr-t{8,12,16}.log, v8-misc.log; dev/)",
+        "<scratch>/scratchpad/lr8d4/v-ver/data (v8-scan-*.m, v8-node-*.m)",
+        "<scratch>/scratchpad/lr8d4/v-ver/copies (byte copies of the six agent folders)"
+      ],
+      "ranges": "All ranges are CERTIFIED-LOCAL at tD = 8. Offsets o are exact; level = corner level + o. R~ is the pointwise range and R the usable range after the Cauchy shrink. A one-step wider range fails by a certified bound.\n\n- Node chart C-+ (level 199):\n  - Sheet: e^{-t/2}/4 <= |w3| <= e^t/16, offsets <= 31/48 (Cauchy 7/12).\n  - Wide variant: c2 = 97/400 (Cauchy 3/4); fails at 49/200 (cubic-arm collision e2 = e3).\n  - Wider sheet: c1 = 1/16 certified; fails at 1/32 (nu0 and the first-correction resolution).\n  - Upper root: offsets >= 3/32.\n- E2&E1 (200):\n  - Tier S: R~ [-13/16, 7/4], R [-3/4, 27/16].\n  - Tier X: R~ [-57/64, 119/64], R [-53/64, 115/64].\n  - Next grid point fails: at -53/64 Theta >= 0.3393 (S lower); at -29/32 uniq >= 1.016 (X lower); at 113/64 Theta >= 0.3630 (S upper); at 15/8 Theta >= 1.165 (X upper).\n  - Structural limits: s -> -1 and s -> 2.\n- p1 (204): R~ [-253/64, oo), R [-249/64, oo). At -127/32 xPhi >= 0.5214. Limit s -> -4.\n- p8 (202):\n  - Tier S: R~ [-45/16, oo), R [-11/4, oo); at -181/64 Theta >= 0.3385.\n  - Tier X: R~ [-185/64, oo), R [-181/64, oo); at -93/32 uniq >= 1.016.\n  - Limit s -> -3.\n- E4&E5 (201):\n  - S [-107/64, 43/64], X [-59/32, 27/32], at 1/64 resolution.\n  - Threshold forms: lower K = 543/1000 (q <= 9/10) or 281/500 (q <= 99/100); upper K <= 37/125, 267/500 or 587/1000.\n  - Binding: below, q -> 1 at the node level 199; above, |F_W - 1|, at the pole of the A1 model at 202.\n- E5&E6 (203):\n  - S [-59/32, 17/32], X [-119/64, 45/64].\n  - Thresholds: lower K <= 43/125; upper tops 199/1000, 51/200, 289/1000, 41/125 for r = 1/2, 1/4, 1/8, 0.\n  - Binding below: |x| and xPhi (the E4&E5 collision at 201).\n  - Binding above: xPhi with the factor (1 - 3|al'|)^{-1/2} (equilateral degeneration as 3 al' -> 1, at about 98 % of X = e^{-r}/3).\n- E6&E7 (206):\n  - Tier X [-2, 115/64], sharp to 1/1024: 1841/1024 fails with |Q'(gam) + 1| = 0.50139 > 1/2.\n  - Tier S [-2, 3/2] (97/64 fails, Theta 0.3349 > 1/3); refined to [-2, 1549/1024] (Theta 0.33319).\n  - Thresholds: K = 63/320 (upper), K' = 249/64 (lower).\n  - Lower end -2 is forced: the true |theta| >= 0.23645 at o = -2.\n  - Intrinsic upper limit: the J = 0 point (no fixed range beyond 1.9382).\n- p7 (210):\n  - [-4, oo) on the certified set yh <= e^{1/2}; top decay for y >= 32.\n  - Lower end -4 is forced for any A4 chart with bounded theta (Vieta: max_i |phi_i| >= 0.108986 at L = 206).\n  - The method's own limit is yh ~ 3.33 (o ~ -4 - 1.20/t).\n- Handovers:\n  - E2&E1 -> p1: [200.109375, 201.6875].\n  - E4&E5 -> E5&E6: [201.140625, 201.84375] (X) and [201.15625, 201.671875] (S).\n  - 203 -> 206: none (structural band, WF5).\n  - 206 -> 210: (206, 207.797], d3-a4's INFER; d3-asm to confirm.\n- PENDING-STANAGE: none.",
+      "stanageTasks": "None. A fuller scan is not warranted: the margins are understood (sharp leading coefficients, margins shrinking like delta), and every rerun and stress-test run fits the desktop within 540 s.",
+      "tD": 8
+    },
+    "att": {
+      "role": "v-att",
+      "verdict": "RIGOROUS",
+      "summary": "I attacked d12 and the five chart agents on every item of the task. There are no CRITICAL or MAJOR findings: nothing the agents certify turned out to be wrong.\n\nEvery tamper that makes a certified statement false ended one of three ways:\n- the certificate refused it;\n- the agents' own numerical sanity runs refuted it;\n- it sat in a hand-proved step, which I re-derived and found correct.\n\nWhat I found are process hazards and gaps in the safety nets (3 MINOR, 9 NOTE).\n\n**MINOR F1 (status written regardless of outcome).** d3-quint's d3qi-b and d3-a3's e67-b and e67-e write status CERTIFIED-LOCAL whatever happens. Two tamper runs moved a range end past the certified one:\n- TA4 (quintic E4&E5 Tier S end 43/64 -> 44/64): the run ended SOME CHECKS FAILED, yet wrote a CERTIFIED-LOCAL file with the false range.\n- TA6 (E6&E7 Tier S end 3/2 -> 97/64): the same, and the file records thetaBoundS = 0.33486 > 1/3.\n\nThis repeats LR8C1 v-att F1. d3-node, d3-cub and d3-a4 handle the status correctly (TA8 and TA12 wrote FAILED; TA11 wrote nothing).\n\n**MINOR F2 (inputs not bound).** The certificates of record d8n-b and d3qi-b neither check nor record the sha256 of their inputs (Levi forms, group data, corner table). On a tampered Levi set (TA2, TA3) both pass every check and write data files identical to the files of record except for the library hash. This repeats LR8C1 F2.\n\n**MINOR F3 (dropped-term controls incomplete).** Only d3-cub has a certified control for every majorant term that does not cancel. In d3-quint, a Theta_E45 with its node term nlog1m(q) removed (TA5) passes d3qi-b with 80/0 and 30/30, yet the numerical sanity run d3qi-c shows it is false by a factor of 8.7e9 at the lower end. d3-node and d3-a4 have similar uncovered terms. The formulas of record are complete.\n\n**NOTEs.**\n- The identity-to-majorant transcription and the A4 cell cover are hand steps the certificates cannot see.\n  - TA10 drops the Y part of the |A2| majorant. It still passes and widens Tier X to 59/32; only e67-d catches it.\n  - TA9b makes the cell cover incomplete. It passes, and 6086 of 16335 sampled model roots then lie in no certified cell; no existing sanity run would notice.\n  - The code of record is correct, and the real cover was confirmed numerically on all 16335 roots.\n- Six d3-quint threshold regions are empty at t = 8. This repeats E7 MINOR-4.\n- d3-node's Kw bound needs monotonicity in |lambda_C|; this is a hand argument, though the report says \"checked\".\n- d3-node's first correction is resolved only in its Q2 term.\n- d3-quint's dlExpsOK has a latent hole; the evaluator masks it.\n- E7 MINOR-7 is closed for E8: the E5&E6 colliding pair f3 = f4 now follows on both tiers from the stored certified maxima.\n- The data-file conventions differ (\"thetaBound\", \"range\").\n- The WDVV proof rejects all six wrong-plane tampers.\n\n**Detected as designed.** Both Cauchy-radius-too-large tampers (TA11, TA12), the wrong first correction with pins updated (TA8), and the fully broken cell cover (TA9) were caught. No floats enter a proof decision, no monotonicity is sampled, and no certificate has a vacuous control.\n\nAbout 1370 kernel-seconds in 21 runs, one at a time, longest 370 s, peak 576 MB. No Stanage task. Nothing was written under P.",
+      "established": [
+        "[EXACT, vatt-wdvv 13/0] The WDVV proof of d12-a S2 rejects every wrong plane. T1: a plane's third root replaced (the pair-coverage test and the plane pattern fail; the constant alone still vanishes). T2: a plane dropped. T3: a plane duplicated in place of another. T4: a plane permuted to (al, ga, be) (coverage passes, the pattern fails). T5: a non-A2 triangle in place of a plane. T6: the list rebuilt from differences. The pattern fails on all 400 tested non-A2 triangles in every labelling, and ga = al + be holds on all 1120 planes.",
+        "[HAND] Every majorant formula re-derived term by term from the exact identities (E2&E1, p1, p8, E4&E5, E5&E6, E6&E7 armPart and sharp form, the p7 SR/critical/bottom/top pieces, the node DeltaBar/DeltaBar1/LBar/arm maps): complete and correctly coded. D1, D2 and the WDVV logic re-derived: no defect.",
+        "[EXACT, vatt-mono 32/0] All five monotonicity mechanisms, loaded from verbatim library blocks, reject negative coefficients, negative exponents, negative powers of non-monomials and t-increasing monomials: monoEpQ/capEp, monoCheck, supB/supT, st/tpMonotone, bMonotone/epCheck. d3-cub's monoCheck and d3-quint's supB are textually E7's (diffed).",
+        "[TAMPER, detected] Wrong first correction with the corner-table pin updated (TA8): 2 FAIL, status FAILED. Cauchy radius too large: TA11 (d3-a4) 1 FAIL with no data written; TA12 (d3-cub) 5 FAIL with status FAILED. Fully broken A4 cover (TA9): B5 FAIL, then an abort.",
+        "[TAMPER, passes the certificate] TA2 (d8n-b) and TA3 (d3qi-b) on a tampered Levi set: ALL CHECKS PASSED, data identical to the files of record except the library hash. TA5 (Theta_E45 without nlog1m(q)): passes, caught only by d3qi-c (ratio 8.7e9). TA10 (|A2| without its Y part): passes and widens Tier X to 59/32, caught only by e67-d (c1 ratio 1.45, S-1 ratio 1.48). TA9b (incomplete cover): passes, and 6086 of 16335 sampled roots lie in no certified cell.",
+        "[TAMPER, status hazard] TA4 (d3qi-b) and TA6 (e67-b): a range end moved past the certified one gives SOME CHECKS FAILED, but CERTIFIED-LOCAL data files are written with the false range (TA6 also records thetaBoundS 0.33486 > 1/3).",
+        "[NUM, vatt-a4cover 7/0] The real A4 cover holds every one of 16335 sampled model roots with 9/1000 <= |u| <= 8 and |u - 4/5| >= r1; the model facts 5.1 (i) and (v) hold at all 3636 sampled lam.",
+        "[EXACT, vatt-misc M1] E5&E6 on Tier S and Tier X: 1 - 3 max|al'| > 36 max|c'|^2 (0.882 > 0.0147 and 0.537 > 0.285), so the double root of the triple is its larger pair, f3 = f4, along both ranges. This closes the E7 v-rev4 MINOR-7 analogue.",
+        "[EXACT + HAND, vatt-misc M2] d3-node N2 (c) holds for all |lambda_C| >= 4. The ingredients are exact: M3 and sdev3 have non-negative coefficients, nuOf = 1 + sdev3 + M3(1/(LL - nu0)), and q(4), p(4) < 1. LL Dw(LL) decreases from 1.33537 at LL = 4 to 1.00034 at LL = 2^20.",
+        "[EXACT, vatt-misc M3, M4] N(gamma) takes the values 0 (36 roots), 2/3 (81), 1 (3). Six d3-quint threshold regions are empty at t = 8: E4&E5 upper and lower with K = 1/8 (non-empty from t = 16.85) and K = 1/4 (9.45), E5&E6 lower with K = 1/8 (20.2) and K = 1/4 (11.3). Every largest certified K is non-empty at t = 8.",
+        "No floats in proof decisions, no sampled monotonicity, no vacuous control in any certificate. TA2 and TA3 reproduce d8n-b and d3qi-b line for line, and TA8 reproduces d3-b outside the tampered lines."
+      ],
+      "openItems": [
+        "d3-asm: bind every data file of record by sha256 to its log of record (F1); check that d8n-b and d3qi-b read the same input bytes as the pinned d8n-a and d3qi-a runs (F2); normalise the thetaBound and range conventions across charts (F10); use each threshold form only from the t at which it is non-empty (F5).",
+        "Optional fix round (MINOR): gate the status field on the run outcome in d3qi-b, e67-b and e67-e (F1); add the input-pin check and an inputs field to d8n-b and d3qi-b (F2); add certified lower-bound controls at the range ends for d3-quint's node terms nlog1m(q) and nlog1m(Px), and for the top-end terms of d3-node and d3-a4 (F3).",
+        "Wording, NOTE only: d3-node's Kw step is a hand argument, not 'checked' (F6); d3-node's first correction is certified only in its Q2 term (F7); d3a4-b's B5 coverage check machine-checks only the grid end points (F4).",
+        "Unchanged and not this role's: H6 / the canonical sheet along the representatives (E7 MAJOR-1), the true C pieces (E7 MAJOR-2), the band 203 -> 206, and N = M (WF5)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/v-att/REPORT.txt",
+      "checks": "My scripts (sha256 prefix), all ALL CHECKS PASSED:\n- vatt-wdvv.wls 09063492: 13 checks, 65.9 s, 112 MB.\n- vatt-mono.wls 8ea3ed6e: 32 checks, 2.6 s.\n- vatt-a4cover.wls 5c15c152: 7 checks, 10.3 s (NUM).\n- vatt-misc.wls 08a48600: 10 checks, 2.8 s.\n- vatt-mk-tamper.wls 2e2a69a6: input builder, no checks.\n\nTamper runs (logs in v-att/logs):\n- TA2 d8n-b: 58 passed incl. 17/17 controls, 39 s, PASS.\n- TA3 d3qi-b: 80, 30/30, 50 s, PASS.\n- TA4 d3qi-b: 79 passed / 1 FAIL, but writes CERTIFIED-LOCAL.\n- TA5 d3qi-b: 80/0, PASS; then d3qi-c part 45: S2 FAIL, ratio 8.7e9, 45 s, 518 MB.\n- TA6 e67-b: 50 / 1 FAIL, but writes CERTIFIED-LOCAL, 180 s.\n- TA8 d3-b: 99 / 2 FAIL, status FAILED, 96 s.\n- TA9 d3a4-b: B5 FAIL, then abort.\n- TA9b d3a4-b: 59/0, 11/11, PASS, 52 s.\n- TA10 e67-b: 51/0, 16/16, PASS, 147 s; then e67-d: D1 FAIL, 370 s, 576 MB.\n- TA11 d3a4-b: 58 / 1 FAIL, no data written.\n- TA12 d3-b: 96 / 5 FAIL, status FAILED, 100 s.\n\nTotals: about 1370 kernel-s in 21 runs, one at a time; peak 576 MB.\n\nHashes of every file of my folder are in v-att/SHA256SUMS.txt (118 files, all verified).",
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "MINOR",
+          "role": "d3-quint, d3-a3",
+          "title": "Status CERTIFIED-LOCAL is written whatever the run outcome",
+          "detail": "d3qi-b writes CERTIFIED-LOCAL whenever writeOut is set, e67-b whenever mode is final, and e67-e always, in each case before summaryExit. In TA4 (E4&E5 Tier S end moved to 44/64) and TA6 (E6&E7 Tier S end moved to 97/64) the run ended SOME CHECKS FAILED but wrote CERTIFIED-LOCAL files with the uncertified range; TA6's file also records thetaBoundS 0.33486 > 1/3. The files of record come from passing runs. Repeats LR8C1 v-att F1.",
+          "fix": "Set the status from the run outcome, as d3-cub, d3-node and d3-a4 do; or have d3-asm bind each data file by sha256 to its log of record."
+        },
+        {
+          "id": "F2",
+          "severity": "MINOR",
+          "role": "d3-node, d3-quint",
+          "title": "Certificates d8n-b and d3qi-b neither check nor record their input sha256",
+          "detail": "Only the -a scripts check the pins of the Levi forms, group data and corner table. On a tampered Levi set, TA2 and TA3 pass ALL CHECKS and write data files that differ from the files of record only in the library hash. The paths point into read-only P and the files are pinned elsewhere, so this is a process hazard. Repeats LR8C1 v-att F2.",
+          "fix": "Add the pin check and an inputs field to d8n-b and d3qi-b, as d3-cub, d3-a3 and d3-a4 already do; or have d3-asm cross-check against the -a runs."
+        },
+        {
+          "id": "F3",
+          "severity": "MINOR",
+          "role": "d3-quint (also d3-node, d3-a4)",
+          "title": "Certified dropped-term controls do not cover the dominant terms",
+          "detail": "d3-quint certifies only the own-rate terms at the critical point. TA5 drops the node term nlog1m(q) from Theta_E45: it passes d3qi-b (80/0, 30/30) and is false by a factor of 8.7e9 at the lower end (d3qi-c, NUM). Also uncovered: nlog1m(G), 2 nlog1m(eB4), and in E5&E6 nlog1m(BP), nlog1m(PP), nlog1m(Px). d3-node does not cover sdev3p or the arm parts of LBar at the top; d3-a4 does not cover PhiBar's delta term. The formulas of record are complete (re-derived), and the numerical sanity runs test them.",
+          "fix": "Add certified lower-bound controls at the range ends, following d3-cub's B4 pattern."
+        },
+        {
+          "id": "F4",
+          "severity": "NOTE",
+          "role": "d3-a3, d3-a4",
+          "title": "Majorant transcription and the A4 cell cover are hand steps the certificates cannot see",
+          "detail": "TA10 drops the Y part of the |A2| majorant: it passes e67-b and widens Tier X to 59/32; only e67-d catches it (c1 ratio 1.45, S-1 ratio 1.48). TA9b makes the cover incomplete: it passes d3a4-b and 6086 of 16335 sampled model roots then lie in no certified cell, which d3a4-d would not see. The code of record is correct, and the true cover was confirmed on 16335 roots. The B5 coverage check machine-checks only the grid end points.",
+          "fix": "Correct the B5 check wording; optionally add an independent exact cover check."
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "role": "d3-quint",
+          "title": "Six threshold regions are empty at t = 8",
+          "detail": "E4&E5 upper and lower with K = 1/8 (non-empty from t = 16.85) and K = 1/4 (9.45); E5&E6 lower with K = 1/8 (20.2) and K = 1/4 (11.3). The certified statements on the union with the widened fixed ranges remain correct, and every largest K is non-empty at t = 8. Same point as E7 v-rev4 MINOR-4.",
+          "fix": "State, for each listed threshold form, the t from which it is non-empty."
+        },
+        {
+          "id": "F6",
+          "severity": "NOTE",
+          "role": "d3-node",
+          "title": "Kw for all |lambda_C| >= 4 rests on a hand monotonicity argument",
+          "detail": "The REPORT says '(checked)', but d8n-b checks only the ep-monotonicity at LL = 4. The hand argument is complete, and vatt-misc M2 confirms its ingredients.",
+          "fix": "Wording."
+        },
+        {
+          "id": "F7",
+          "severity": "NOTE",
+          "role": "d3-node",
+          "title": "The first correction is resolved only in its Q2 term",
+          "detail": "The B7 controls detect a wrong Q2 coefficient only. The Q4 and Q8 parts of -Q3(Q2 + Q4 + Q8)/w3 lie at or below the resolution of DeltaBar1. The stated bound itself is true.",
+          "fix": "Wording."
+        },
+        {
+          "id": "F8",
+          "severity": "NOTE",
+          "role": "d3-quint",
+          "title": "Latent hole in dlExpsOK",
+          "detail": "dlExpsOK does not test a bare power dl^k outside a product: dlExpsOK[1 + dl^-1] returns True. This is harmless because supB aborts on such a term, so no certified majorant can contain one.",
+          "fix": "Optional."
+        },
+        {
+          "id": "F9",
+          "severity": "NOTE",
+          "role": "d3-quint",
+          "title": "E5&E6 colliding pair f3 = f4 certified along both tiers from the stored maxima",
+          "detail": "From the stored certified maxima, 1 - 3 max|al'| > 36 max|c'|^2 holds on Tier S and Tier X (vatt-misc M1). So the double root of the triple is its larger pair, which closes the E7 MINOR-7 analogue for E8.",
+          "fix": "None needed."
+        },
+        {
+          "id": "F10",
+          "severity": "NOTE",
+          "role": "d3-cub, d3-quint, d3-a3, d3-a4",
+          "title": "Data-file conventions differ across charts",
+          "detail": "'thetaBound' is the threshold 1/3 in d3-cub but the certified maximum in d3-quint and d3-a3. 'range' is the Tier S usable range in d3-cub but the Tier X range in d3-quint and d3-a3.",
+          "fix": "d3-asm should normalise before use."
+        },
+        {
+          "id": "F11",
+          "severity": "NOTE",
+          "role": "d12",
+          "title": "WDVV proof robust against wrong planes",
+          "detail": "All six wrong-plane tampers are rejected. The vanishing constant alone does not detect a wrong third root; the coverage test and the plane pattern do, and d12-a checks all three.",
+          "fix": "None."
+        },
+        {
+          "id": "F12",
+          "severity": "NOTE",
+          "role": "all",
+          "title": "tc-launch globals are visible to the scripts",
+          "detail": "The launcher's globals args, limit, target, rest, src, tmp and res are visible inside the scripts it runs. My first builder run failed loudly on a clash with src. In the agents' code only d12-a (target) and d12-b (args) assign such names at top level, which is harmless.",
+          "fix": "Process note."
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8d4/v-att/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/v-att/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d4/v-att/scripts/vatt-wdvv.wls",
+        "<scratch>/scratchpad/lr8d4/v-att/scripts/vatt-mono.wls",
+        "<scratch>/scratchpad/lr8d4/v-att/scripts/vatt-a4cover.wls",
+        "<scratch>/scratchpad/lr8d4/v-att/scripts/vatt-misc.wls",
+        "<scratch>/scratchpad/lr8d4/v-att/scripts/vatt-mk-tamper.wls",
+        "<scratch>/scratchpad/lr8d4/v-att/logs",
+        "<scratch>/scratchpad/lr8d4/v-att/rep",
+        "<scratch>/scratchpad/lr8d4/v-att/tamper"
+      ],
+      "stanageTasks": "None. Every run fit locally (longest 370 s)."
+    },
+    "fixes": [],
+    "asm": {
+      "role": "d3-asm",
+      "verdict": "DONE_WITH_GAPS",
+      "summary": "The assembly of workflow 4 (E8 Iritani form, stage D part 1) is done on the frozen files, with t_D = 8 for every chart. Every chart is CERTIFIED-LOCAL; none is PENDING-STANAGE, so there is no Stanage task. The exact assembly certificate d8asm-a.wls passes: 101 PASS lines (80 checks + 21/21 controls), 5.9 s, 148 MB. It establishes six things. (1) The six agents use one convention, checked against the corner table and the group data. (2) All agent logs of record pass. (3) Each of the 15 data files of record is bound by sha256 to a passing run of its frozen script, and v-ver's reruns regenerated all 15 byte for byte; this neutralises v-att F1 and F2 for the record. (4) All charts describe one fibre point, the upper node root with base data in P_1/100. (5) Coverage and the admissible windows S_0..S_6 are exact. (6) The handovers are exact, and the E6&E7 -> p7 handover is confirmed with usable end 207.734375. The cubic and quadratic arms are covered from 199.25 (Tier S) to +oo. The quintic arm has exactly one uncovered interval, the band between E5&E6 and E6&E7: (203+45/64, 204+1/16) with fixed Tier X ranges, and (203.79819, 204) t-uniformly with the threshold forms. Structural finding: for every admissible split set the band lies inside B_p1, where p1 is the cubic corner at 204 and the quintic arm is only a rest arm. So it needs a certified tail bound of the true quintic arm in the rest bound of B_p1, and no new region. The closure is specified but not done. The report writes out the E8 statements: D1 (lem:E6Iqde), D2 (prop:E6Iexact), D3 (lem:E6Ilocal (a)-(c)) with Table D3, D3-L (lem:E6IL, 275 stored maxima all within threshold) and D3-T (lem:E6Itails, strip -1/4 < Re h < 0). A numerical cross-check, d8asm-b (not part of the proof), evaluates all charts at 342 common upper-sheet points: every stored majorant holds (largest ratio 0.99999999449). It also confirms that on the true fibre the band is in its tail regime at the tropical rates.",
+      "established": [
+        "Conventions are uniform across d12, d3-node, d3-cub, d3-quint, d3-a3 and d3-a4 (EXACT, d8asm-a A2-A3). This covers: Q_k = e^{pi i marks_k/60} delta^{d_k} with |Q_k| = delta^{d_k} exactly; x_3 = t - i pi/10, r = e^{i pi/20} e^{-t/2}, r^2 = Q3; the scales M_p = kappa_C/kappa_p and the levels 200, 204, 202, 201, 203, 206, 210, 199; the labels and colliding pairs; the first corrections (thetaLead(lambda*) = -c_p, at p1 up to (27/16) Q1^2); the own rates; t_D = 8 in all 13 chart files; the constants >= e^{-4}.",
+        "All 41 final logs of record of the six agents end ALL CHECKS PASSED (1299 PASS lines incl. 334 detected controls, 0 FAIL); with the agents' own reruns 52 logs (1630 PASS, 405 controls). v-ver's 47 rerun and stress logs and v-att's 4 logs pass the same test. Failed and time-limit development logs are rejected by it (control), d8asm-a A11.",
+        "Binding (A1): each of the 15 data files of record is the output of a passing run of its frozen script. 13 of 15 writer logs print the file's sha256 (e67-b and e67-e do not print hashes). v-ver's reruns from byte copies rewrote all 15 byte-identically within their time windows. The 21 P inputs keep their pins and are older than workflow 4. This resolves v-att F1 and F2 for the files of record.",
+        "One fibre point (A6): every corner chart lies at levels >= 199 + 3/32, where N2(b) gives a unique upper node root; nu(2) = 1.000682 is at most every chart's node radius; the base polydiscs of d3-a3 and d3-a4 lie in P_1/100. The node chart overlaps the upper-root statement on [199+3/32, 199+7/12] and overlaps every arm's bottom chart.",
+        "Coverage (A7): the cubic arm is covered from 199.25 (S) / 199.171875 (X) to +oo with no gap (E2&E1 -> p1 overlap [200.109375, 201.6875]). The quadratic arm (p8) is covered from 199.25 / 199.171875 to +oo. The quintic arm has exactly one uncovered interval. Its handovers are E4&E5 -> E5&E6 on [201.140625, 201.84375] (X) and E6&E7 -> p7 on [206, 207.734375] (usable, X), which CONFIRMS the 206 -> 210 handover.",
+        "The band, exact (A7-A9): (203+45/64, 204+1/16) with fixed Tier X ranges; (203+17/32, 204+1/16) Tier S; (203+49/64, 204) pointwise. With the threshold forms, for every t >= 8 the usable uncovered set is X = e^{(L-204)t} in (199/1000, (64/249)e^{1/2}) = (0.199, 0.4238); t-uniformly at fixed levels it is (204 - log(1000/199)/8, 204) = (203.79819, 204). For every admissible split set the band lies in the interior of B_p1 = [S_4, S_5], where the quintic arm is a rest arm.",
+        "Windows (A9, all non-empty): S_0 in [199+17/96, 199+7/12] (Tier X; [199+21/64, 199+7/12] Tier S; to 199+3/4 with the wide node chart); S_1 in (200,201); S_2 in (201, 201+27/32] (X; 201+43/64 S); S_3 in (202,203); S_4 in (203, 203+45/64] (X; 203+17/32 S; 203+51/64 with the threshold form); S_5 in [204+1/16, 206) (fixed) or (204, 206) (threshold form); S_6 in (206, 207+47/64] (X; 207+7/16 S).",
+        "Threshold forms (A8, exact): exactly six stored regions are empty at t = 8 (E4&E5 lower and upper with K = 1/8 and 1/4, E5&E6 lower with K = 1/8 and 1/4), each with the t from which it is non-empty. Every K used is non-empty at t = 8. The t-uniform fixed-level extensions are: E5&E6 usable up to 203+51/64 (Theta <= 6.70); E6&E7 usable from 204 (Theta <= 1.2795); E4&E5 up to 201+29/32 (Theta <= 4.59).",
+        "Lemma D3-L (A4): all 275 stored certified validity maxima of 14 chart-tiers (the p7 top piece and the base included) are <= their thresholds. The largest relative to its threshold per chart are: E2&E1 S Theta 0.314175; p1 xPhi 0.49034; p8 X uniq 0.898233; E4&E5 X node 1.0006464 (threshold 1.005); E6&E7 X LA 0.4992138; p7 |T3|/s^22 1.0003357 (threshold 1.01); base B2 refined 1.0007097 (threshold 1.001). The usable ranges are the pointwise ranges shrunk by exactly 1/16 (15 chart-tiers), and the t-independent and Phi bounds are tabulated (Table D3).",
+        "D1 (lem:E6Iqde) and D2 (prop:E6Iexact) are written for E8 from d12, with their cited inputs, and agree with the corner data (A10): column levels and phases; max P_J on Re h < 0 is -1/4; tail coefficients dim(b)/30; det R = -4 q^210. D3 (lem:E6Ilocal (a)-(c)) is written with Table D3, and D3-T (lem:E6Itails: C, A1, A2, A3, A4 tails; strip -1/4 < Re h < 0).",
+        "NUM (d8asm-b, not part of the proof), at 342 common upper-sheet fibre points (t = 8, 12, 16; 38 levels 199.15..214; 3 phases): every stored majorant of every chart valid at the point holds (largest ratios 0.99999999449 p8, 0.99999955 p1, 0.999928 E2&E1, 0.999922 E5&E6, 0.999761 p7, 0.999679 E6&E7, 0.995022 E4&E5; node 0.999995), and the wrong-normalisation controls are refuted. In the band the true small roots have density deviation from 1/3 equal to the tropical scale (1/9)(e^{-(L-203)t/3} + e^{-(206-L)t/3}) within 0.996-1.064, and f2's density is e^{-(206-L)t} within 1.000-1.001. A control with every rate raised by 1/3 fails at every sample, so the test resolves the rates."
+      ],
+      "openItems": [
+        "The band (workflow 5; the user decides [S_a, S_b]). Needed: a certified tail bound of the TRUE quintic arm on a band [S_a, S_b] inside B_p1 containing (203.79819, 204), for example [203+3/4, 204+1/2], where the band's rate beats both charts' rates. The bound: |dlog f_i/dlog lambda - 1/3| <= C(e^{-(L-203)t/3} + e^{-(206-L)t/3}) for i = 3, 4, 5; f2 density <= C e^{-(206-L)t}; f1 density <= C e^{-(210-L)t}; for all t >= 8. Ingredients: d3-a3's deflation of f1 (certified on levels >= 203), the A3 big-root contraction, a cube-root localisation of the triple. Then lem:E6Irest for B_p1 reads the quintic arm in E5&E6's chart below S_a, the band bound on [S_a, S_b], and E6&E7's chart above S_b; no new split lines. Cost estimate: minutes of local kernel time, assuming machinery like d3qi-b and e67-b.",
+        "def:E6Irep for E8: choose S in the windows; the canonical representatives from the nine E8 event lists (A3 events at E6&E7, A4 events at p7, C-turns); the machine-checked combinatorial facts; the obstacles' distances from the split lines for t >= 8 (not computed).",
+        "Canonical sheet along the representatives (E7 MAJOR-1; d3-cub O1, d3-quint H6, d3-a3 H6, d3-a4 section 17): the fibre point along Gamma*_b is the upper-sheet point the charts describe. Also the geometry of the TRUE C pieces in the zeta-plane (E7 MAJOR-2; d3-node Remark 2.9 covers the model preimages only).",
+        "lem:E6Irest for E8. The rates in REPORT section 7 item 4 are orientation only, not established. Inputs provided: N2(c), N3(b)/(d), the aux bounds, the Cauchy bounds. The quintic arm in B_p1 needs the band.",
+        "lem:E6Isplit for E8: nine rows; r^J_b from C+-; the analogue of lem:E6Iplateau; strip -1/4 < Re h < 0.",
+        "lem:E6Ilocated for E8: rho_S, c_S(a), a*(S) = min rho_S(L)/(210 - L); the pieces at C (Delta_C, L by parts, the wall-point shift N5, the end connectors); p7's constant theta and decaying PhiTop. Orientation only (not established): the binding split is S_4 = 203.6 with rho = 1/5, so a* <= 1/32.",
+        "lem:E6Iident for E8: peeling with the nine columns; the p7 column (level gap 11) is separated only in a strip of width at most 1/11 (LR8/p3 O6). Then N = M on such a strip and on Omega by D2(d), giving A^{-1} = R M = A^{-1}_pred.",
+        "Carried over, none blocking: Cauchy bounds for the Phi terms hold only away from lambda*_p; d3-a3's HAND items (t > 64; |theta| -> oo beyond the ends); d3-a4's (I4) explicit label-identification error bounds; v-att F3 (dropped-term controls, a MINOR safety net); optional packaging hardening per v-att F1/F2 (status from the outcome in d3qi-b, e67-b, e67-e; input pins in d8n-b, d3qi-b)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d3-asm/REPORT.txt",
+      "tD": 8,
+      "ranges": "All charts: t_D = 8, status CERTIFIED-LOCAL; none PENDING-STANAGE. Offsets o = L - L_p. Usable range (Cauchy radius 1/2 in log lambda) = pointwise range shrunk by 1/16 at each finite end; at p7 pointwise = usable.\n\nnode C (199): pointwise s <= 31/48, usable s <= 7/12 (levels <= 199.583333). Wide variant c2 = 97/400: 13/16 / 3/4; it fails at c2 = 49/200 (the cubic collision e2 = e3). The wider sheet c1 = 1/16 holds; 1/32 fails. Upper root: s >= 3/32 (derivative bound s >= 17/96).\n\nE2&E1 (200), Tier S: pointwise [-13/16, 7/4], usable [-3/4, 27/16] (levels [199.25, 201.6875]). Tier X: [-57/64, 119/64] / [-53/64, 115/64] ([199.171875, 201.796875]). Wider fails: -53/64 (Theta >= 0.3393), 113/64 (Theta >= 0.3630); X: -29/32 (uniq >= 1.016), 15/8 (Theta >= 1.165).\n\np1 (204): pointwise [-253/64, oo), usable [-249/64, oo) (from 200.109375). Wider fails: -127/32 (xPhi >= 0.5214).\n\np8 (202), Tier S: [-45/16, oo) / [-11/4, oo). Tier X: [-185/64, oo) / [-181/64, oo). Wider fails: -181/64 (Theta >= 0.3385); X: -93/32 (uniq >= 1.016).\n\nE4&E5 (201), Tier S: [-111/64, 47/64] / [-107/64, 43/64]. Tier X: [-61/32, 29/32] / [-59/32, 27/32]. One step 1/64 further fails (q below, |F_W - 1| above). Threshold forms: below to |lambda_C| >= 1/K with K <= 543/1000; above to delta|lambda| <= 37/125, 267/500 or 587/1000.\n\nE5&E6 (203), Tier S: [-61/32, 19/32] / [-59/32, 17/32]. Tier X: [-123/64, 49/64] / [-119/64, 45/64]. One step further fails. Threshold forms: top X = delta|lambda| <= 199/1000 (r = 1/2); K + 1/1000 fails on xPhi; the intrinsic limit is X = e^{-r}/3. Bottom: 1/|lambda_E4E5| <= 43/125.\n\nE6&E7 (206), Tier S: [-2, 3/2] / [-31/16, 23/16]; refined S [-2, 1549/1024] (775/512 fails on Theta). Tier X: [-2, 115/64] / [-31/16, 111/64] (levels to 207.734375); 1841/1024 fails (|Q'(gam)+1| = 0.50139). The lower end -2 is forced (|theta| >= 0.23645 for every t). There is a genuine J = 0 singularity below level 207.938. Threshold forms: lower delta^2/|lambda| <= 249/64; upper delta^2|lambda| <= 63/320.\n\np7 (210): [-4, oo) pointwise = usable (from 206). The lower end is forced at L = 206 (max|phi_i| >= 0.108986). PhiTop holds for y >= 32.\n\nQuintic-arm gap: (203+45/64, 204+1/16) with fixed Tier X ranges; (203.79819, 204) t-uniformly with the threshold forms. It lies inside B_p1.",
+      "checks": "d8asm-lib.wl sha256 386d4a4a891f1a3a53b2be839119d6b6a109ae0ef9101d7e276deae4fc954c69.\n\nd8asm-a.wls (exact assembly certificate) sha256 a6774d1c57c0544791c5ac012e82a55ada6dad9ea0060587e8ce36b35f54d473. Run of record logs/d8asm-a.log (sha256 a8e4d66cde3bd97a27a726e9c8cdfdb6fa6b8b3f35dfa934ae324bb0534a005c; 17 Oct 2026 19:51:18-19:51:28): 101 PASS lines = 80 checks + 21/21 controls, 0 failed, ALL CHECKS PASSED, 5.9 s kernel, 148 MB peak. It writes data/d8asm-a.m (sha256 376c8f5d4a8d4fe79013efd02b4e96614e19978782d450ff526aa21d7f2a31fb). Script hashes before = after.\n\nd8asm-b.wls (numerical cross-chart sanity, NOT part of the proof; uses v-ver's frozen v8lib.wl, sha256 b2cacf0025d2ce32cb84241611c97927209bafb1a4a5409536b33b2ab36fcbdb) sha256 f64f3f87250473ff0ab34282316f72c9d8a022d2d8537e29046d6c97839921c9, run with t = 8 12 16. Log logs/d8asm-b.log (sha256 da74eed7ba37bc2e2d2ec52436d95a0242eb689cfc9d70950a53fcaa17b0f8f6): 18 PASS = 13 checks + 5/5 controls, 0 failed, ALL CHECKS PASSED, 215.7 s, 956 MB. Data: data/d8asm-b-t8-12-16.m (sha256 7dd3825138b6db35618b5c38774ba7b4ad0ba7ef8e725067300270c378936a44).\n\nDevelopment runs kept in logs/dev:\n- d8asm-a run1: 97 passed / 4 failed (two bugs in my script: the A1 binding table was built without its keys; expEncl[0] gave 0^0).\n- d8asm-a run2: 101/0.\n- d8asm-a run3: 101/0, the former run of record. Two PASS labels stated wrong counts (\"11 of 15\", \"13 chart-tiers\"); the labels now compute the counts, the checks are unchanged, and the data file was rewritten byte-identically.\n- d8asm-b pilot: 17/0.\n- d8asm-b run1: 15/2 (the p8 parameter computed from the roots lost its digits, replaced by the Vieta form; an ill-posed sensitivity control).\n- d8asm-b run2: 17/1 (my redesigned control was ill-posed, replaced by a rate-resolution control).\nNo check was weakened. Total kernel time about 780 s, one kernel at a time, peak memory 956 MB.\n\nAgents' logs verified by A11: 41 logs of record (1299 PASS incl. 334 controls); 52 with the reruns (1630 PASS, 405 controls); v-ver 47 logs; v-att 4 logs; all pass.\n\nSHA256SUMS.txt lists all 32 files of the folder; all verify.",
+      "stanageTasks": "none (no chart is PENDING-STANAGE; every certified run is local; no bundle or Stanage script was needed)",
+      "findings": [
+        {
+          "id": "G1",
+          "severity": "NOTE",
+          "title": "The quintic band 203 -> 206 lies inside B_p1 for every admissible split set (structural)",
+          "detail": "The only uncovered interval is located exactly. With fixed ranges it is (203+45/64, 204+1/16) Tier X. With the threshold forms it is X in (0.199, 0.4238) for every t >= 8, and (203.79819, 204) at fixed levels. Both charts are pointwise valid on X in [0.257, 0.328], but with bounds 6.70 and 1.28 that do not decay. Since S_4 <= 203+51/64 < 204 < S_5 and p1 (a cubic corner) sits at 204, the quintic arm is a rest arm there. Unlike E7's gap at 114, no region without a corner is needed. NUM: the true triple is in its tail regime at the rate min((L-203)/3, (206-L)/3).",
+          "fix": "Workflow 5: certify the band tail bound (A1) on [S_a, S_b] inside B_p1 and use it in lem:E6Irest for B_p1 (A2); REPORT section 6.",
+          "role": "d3-quint, d3-a3 -> WF5"
+        },
+        {
+          "id": "G2",
+          "severity": "NOTE",
+          "title": "The E6&E7 -> p7 handover is confirmed; the usable end is 207.734375, not the pointwise 207.797",
+          "detail": "The usable overlap is [206, 207.734375] (Tier X), so S_6 is in (206, 207+47/64]. d3-a4 quoted E6&E7's pointwise end 207.797. d3-a4's best split 207.6 (rate 0.4) is inside the window. The handover field of local-p7.m is superseded (d3-a4 N5).",
+          "fix": "Use S_6 <= 207+47/64 (Tier X) or <= 207+7/16 (Tier S).",
+          "role": "d3-a4, d3-a3"
+        },
+        {
+          "id": "G3",
+          "severity": "NOTE",
+          "title": "v-att F1 and F2 are resolved for the files of record by the sha256 binding",
+          "detail": "Every data file of record is the output of a passing run of its frozen script on the pinned inputs, and v-ver's reruns reproduced each byte for byte.",
+          "fix": "Optional for packaging: write the status from the outcome in d3qi-b, e67-b and e67-e; add input pins to d8n-b and d3qi-b.",
+          "role": "d3-quint, d3-a3, d3-node"
+        },
+        {
+          "id": "G4",
+          "severity": "NOTE",
+          "title": "Six threshold regions are empty at t = 8",
+          "detail": "The empty regions are E4&E5 lower and upper with K = 1/8 (non-empty from t = 16.85) and K = 1/4 (from t = 9.45), and E5&E6 lower with K = 1/8 (20.22) and 1/4 (11.34). Every K used in the windows is non-empty at t = 8.",
+          "fix": "Workflow 5: use a threshold form only from the t at which it is non-empty, or use the t-uniform fixed-level forms.",
+          "role": "d3-quint"
+        },
+        {
+          "id": "G5",
+          "severity": "NOTE",
+          "title": "Data-file conventions differ between agents (v-att F10)",
+          "detail": "'thetaBound' is the threshold 1/3 in d3-cub but the certified Tier X maximum in d3-quint and d3-a3. 'range' is the Tier S usable range in d3-cub, the Tier X usable range in d3-quint, and an Association {pointwise, cauchy} in d3-a3 and d3-a4.",
+          "fix": "Workflow 5 should read the normalised table in d3-asm/data/d8asm-a.m.",
+          "role": "d3-cub, d3-quint, d3-a3, d3-a4"
+        },
+        {
+          "id": "G6",
+          "severity": "NOTE",
+          "title": "Threshold forms extend some windows t-uniformly, with large constants",
+          "detail": "S_4 can reach 203+51/64 (Theta <= 6.70), S_2 201+29/32 (Theta <= 4.59), and S_5 can go down to 204 (Theta <= 1.28). The price is the factor e^{|h| Theta} and zero or small rates near the ends.",
+          "fix": "None needed; a choice for the split set in workflow 5.",
+          "role": "d3-quint, d3-a3"
+        },
+        {
+          "id": "G7",
+          "severity": "NOTE",
+          "title": "d3-quint's REPORT misstates some numbers (wording only)",
+          "detail": "It states 14 = 10 + 4 and 13 = 11 + 2 for d3qi-c and d3qi-d; the logs have 10 = 6 + 4 and 11 = 9 + 2. Its VERDICT gives PhiBar <= 0.672 for the E5&E6 lower threshold K = 43/125, but the data file stores 0.691835 (0.673890 is the value for K = 1/3).",
+          "fix": "Use the data file of record.",
+          "role": "d3-quint"
+        },
+        {
+          "id": "G8",
+          "severity": "NOTE",
+          "title": "Computing the p8 parameter from the roots loses digits at large offsets",
+          "detail": "-g1 g2/(g1+g2)^2 cancels catastrophically above level 208 at t = 12 and 16. The exact Vieta form -Q8 w3/g^2 is accurate. v-ver's scan went only up to offset 4, where the cancellation is harmless at its working precision, and its maxima agree with mine. No agent result is affected.",
+          "fix": "Use the Vieta form in any numerical sampling of p8 (done in d8asm-b).",
+          "role": "d3-asm (own NUM), v-ver"
+        },
+        {
+          "id": "G9",
+          "severity": "NOTE",
+          "title": "d12's caveats stand; no new CRITICAL or MAJOR finding",
+          "detail": "H-C3 enters D1's thimble part and D2(c),(d), not D1's general statement. The far-end ramification order is undetermined (only 30 | n). LR8/p3's '42 mixed pairs' (14 reverses + 28 mixed) and LR8/p1's '1 <= m_beta' (exactly 2..119) are wording points. v-ver's and v-att's NOTEs stand as reported.",
+          "fix": "None.",
+          "role": "d12"
+        },
+        {
+          "id": "G10",
+          "severity": "NOTE",
+          "title": "Own process: mislabelled counts and ill-posed controls, fixed before the runs of record",
+          "detail": "In the former run of record (run3) of d8asm-a two PASS labels stated wrong counts: '11 of 15' where 13 of 15 writer logs print the data hash, and '13 chart-tiers' where there are 14. The labels now compute the counts, and the rerun's data file is byte-identical. In d8asm-b two sensitivity controls were ill-posed in development and were replaced by a two-sided test with a rate-resolution control. No check was weakened.",
+          "fix": "Done; the runs of record were made after the last edits.",
+          "role": "d3-asm"
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d3-asm/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/d3-asm/d8asm-lib.wl",
+        "<scratch>/scratchpad/lr8d4/d3-asm/d8asm-a.wls",
+        "<scratch>/scratchpad/lr8d4/d3-asm/d8asm-b.wls",
+        "<scratch>/scratchpad/lr8d4/d3-asm/d8asm-inspect.wls",
+        "<scratch>/scratchpad/lr8d4/d3-asm/d8asm-inspect2.wls",
+        "<scratch>/scratchpad/lr8d4/d3-asm/data/d8asm-a.m",
+        "<scratch>/scratchpad/lr8d4/d3-asm/data/d8asm-b-t8-12-16.m",
+        "<scratch>/scratchpad/lr8d4/d3-asm/logs/d8asm-a.log",
+        "<scratch>/scratchpad/lr8d4/d3-asm/logs/d8asm-b.log",
+        "<scratch>/scratchpad/lr8d4/d3-asm/logs/d8asm-a-run-record.txt",
+        "<scratch>/scratchpad/lr8d4/d3-asm/logs/d8asm-b-run-record.txt",
+        "<scratch>/scratchpad/lr8d4/d3-asm/logs/dev",
+        "<scratch>/scratchpad/lr8d4/d3-asm/SHA256SUMS.txt"
+      ]
+    },
+    "bun": {
+      "role": "d3-bundle",
+      "verdict": "DONE",
+      "summary": "No agent of workflow 4 wrote a Stanage task. As the task directs, I built no bundle e8-lr-d3 and wrote NO-BUNDLE.txt. There is nothing for the user to submit, nothing to dry-run, and nothing to copy back into P/cluster/.\n\nWhat I checked (files only; no Mathematica kernel started):\n- The only stanage/ folders are d3-a3/stanage/ and d3-a4/stanage/. Each holds just a NO-STANAGE-TASK.txt note (sha256 ac03b81f and a93bc3cd), not a task. The other six agents have no stanage/ folder, and all eight REPORTs say there is no Stanage task.\n- The lr8d4 tree has no SLURM script, no tarball and no other path whose name contains \"stanage\". The three .sh files are local rerun wrappers around the parallel runner.\n- None of the 13 chart data files of record is PENDING-STANAGE: all are CERTIFIED-LOCAL. Their sha256 match the files v-ver regenerated byte for byte. Because of v-att F1 (some scripts write CERTIFIED-LOCAL whatever the outcome), I use the status field only for this point. The evidence that the runs passed is v-ver's reproduction.\n- Only two logs hit the 540 s limit. Both are superseded development runs of numerical sanity scripts (d3a4-d run2 and d3qi-c dev run1). Each was replaced by passing runs well within the limit, so nothing was left for the cluster.\n- No fix round ran. d3-asm runs in parallel with me; at 18:35 its folder had no stanage/ folder. Its task asks for a Stanage-dependent assembly only if a chart is PENDING-STANAGE, and none is.\n\nThis follows the same outcome and form as LR8C23's c3-bundle/NO-BUNDLE.txt in workflow 3. REPORT.txt gives the evidence with sha256 values and REPORT line references.",
+      "established": [
+        "No Stanage task exists in LR8D4/*/stanage/. The only such folders are d3-a3/stanage/ and d3-a4/stanage/, each holding one note that states there is none: NO-STANAGE-TASK.txt, sha256 ac03b81f5966b1d27b8a6ffdd48db1169d01353d436534ca73e71a0fecf295f9 (d3-a3) and a93bc3cd490049707fb25eb0844aa399d782f60568a580e27420dd295693ef24 (d3-a4). v-ver/copies holds byte copies of both (same sha256).",
+        "d12, d3-node, d3-cub, d3-quint, v-ver and v-att have no stanage/ folder. The LR8D4 tree has no other path containing 'stanage' (case-insensitive) and no *.sbatch, *.slurm, *.tar.gz or *.tgz file. The only *.sh files (d3-a3/rerun-17oct/rr.sh, v-ver/scripts/rr.sh, v-ver/scripts/v8run.sh) are local runner wrappers, with no SBATCH, sbatch, srun, module load or SLURM line.",
+        "All eight REPORTs state that there is no Stanage task: d12 lines 7 and 522, d3-node 10 and 418, d3-cub 20 and 351, d3-quint 24 and 378, d3-a3 14 and 407, d3-a4 11 and 410, v-ver 306, v-att 247. Their other Stanage/cluster mentions refer to earlier work (levi-S3 in bundle e8-lr-c1, done on 15 Oct; the tracker and coefficient-certificate runs under P/cluster).",
+        "No chart is PENDING-STANAGE. All 13 chart data files of record have status CERTIFIED-LOCAL (local-E6E7-supp.m: 'CERTIFIED-LOCAL (supplement)'). d12's d12.m and d12-a.m have no status field. No .m file of the six producing agents contains 'pending' in any case. The sha256 of all 15 data files of record equal v-ver's byte-identical regenerations (5647335d, 0c72a3bd, e16101a3, 6d54d185, f97c11cb, bffce45f, 2b81f274, 0c437762, cb5ea6e5, e4ec048c, cdaa80f7, a8d4ab71, eddddeb1, 1fc59089, acc8a8b3). The only FAILED statuses are in v-att's deliberate tamper runs TA8 and TA12.",
+        "Every certified run fits the local budget as the agents measured it: one kernel, under 540 s, which is under the brief's 10 min. The longest are e67-b 189.8 s (rerun), d8n-a 171 s and d12-a 150.4 s; the longest NUM run is e67-d 391.7 s; peak 974 MB (d12). v-ver re-ran the 22 final certified runs (and six of the NUM runs) one kernel at a time, each within 540 s.",
+        "Only two logs in LR8D4 hit the 540 s limit. Both are superseded development runs of numerical sanity scripts, not runs of record. d3-a4/logs/d3a4-d-run2.log (all t in one run) was replaced by one run per t, each ALL CHECKS PASSED (195.9, 211, 218.5 s; reruns 228, 224, 191.6 s). d3-quint/logs/dev/d3qi-c-45-run1-timelimit.log was replaced by d3qi-c.log, ALL CHECKS PASSED in 72.2 s.",
+        "No fix round ran: v-ver and v-att returned RIGOROUS with no CRITICAL or MAJOR finding, and there is no d4-fix folder. d3-asm runs in parallel with this role; at 18:35 its folder (created 18:32) held d8asm-inspect.wls, data/ and logs/, with no stanage/ folder. Its task asks for a Stanage-dependent assembly only if a chart is PENDING-STANAGE, and none is.",
+        "Hence no bundle e8-lr-d3, no tarball and no dry run; nothing to submit; 0 kernel s used. NO-BUNDLE.txt (sha256 0d14b954be84bb97e2ee2980e06b56c202d78593f0bf490ccdf8482684f9fe3a) and REPORT.txt (658c7c7894819b84df289f4c8fcbe82e68f477f7b6a92c0fc463f95d3afde87b) are written, ASCII only, and nothing was written under P or <user home>/tc-local."
+      ],
+      "openItems": [
+        "For v-rev4: if d3-asm (still running at 18:35) writes LR8D4/d3-asm/stanage/ later, check the bundle condition again and build the bundle from P/CLAUDE.md rule 13 with P/work/route2e8/lr8c1/c1-bundle/e8-lr-c1 as the template. This is not expected: d3-asm's task asks for one only if a chart is PENDING-STANAGE, and none is.",
+        "Workflow 4's open items belong to other roles, not to d3-bundle: WF5 (the 203 -> 206 band, the canonical sheet along the representatives, the C pieces), d3-asm (confirming the 206 -> 210 handover), and v-att's MINOR findings F1-F3."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/d3-bundle/REPORT.txt",
+      "stanageTasks": "None. No agent wrote a Stanage task in LR8D4/*/stanage/; only the notes d3-a3/stanage/NO-STANAGE-TASK.txt and d3-a4/stanage/NO-STANAGE-TASK.txt exist. So there is no bundle e8-lr-d3 and nothing to submit.",
+      "ranges": "Not applicable: this role certifies no chart. Status of every chart of record: CERTIFIED-LOCAL (node and base, E2&E1, p1, p8, E4&E5, E5&E6, E6&E7 with its supplement, p7 with its top supplement); none is PENDING-STANAGE. The certified ranges are in the chart agents' REPORTs and data files.",
+      "checks": "No Mathematica run: 0 kernel s, no kernel memory. The checks were file-based (Git Bash find, grep, sha256sum, file) over LR8D4, at 18:24-18:35 on 17 Oct 2026, host TEN04D4C40663AB. Inputs, with sha256: BRIEF-LR8D4.txt 7ed21a03...303c; wf4-script-before-resume.js aa4d0a5a...0982; log-entry-wf4-resume.txt 34c33d9a...c9f2; the two NO-STANAGE-TASK.txt notes (ac03b81f..., a93bc3cd...); the eight REPORTs (d12 2bed714e, d3-node ec691c6d, d3-cub 12f9957c, d3-quint 68ed57de, d3-a3 8b7ad253, d3-a4 b7f70a13, v-ver a5a6b0b5, v-att c88a6471); the 15 data files of record (full sha256 in REPORT E4). Outputs: NO-BUNDLE.txt 0d14b954be84bb97e2ee2980e06b56c202d78593f0bf490ccdf8482684f9fe3a (3043 bytes, ASCII); REPORT.txt 658c7c7894819b84df289f4c8fcbe82e68f477f7b6a92c0fc463f95d3afde87b (11411 bytes, ASCII).",
+      "findings": [
+        {
+          "id": "B-1",
+          "severity": "NOTE",
+          "role": "d3-bundle -> v-rev4",
+          "title": "Bundle condition checked while d3-asm was still running",
+          "detail": "The workflow runs d3-asm and d3-bundle in parallel. At 18:35 d3-asm's folder had no stanage/ folder. Its task asks for a Stanage-dependent assembly only if a chart is PENDING-STANAGE, and every chart of record is CERTIFIED-LOCAL, so no late task is expected.",
+          "fix": "v-rev4: confirm that LR8D4/d3-asm/stanage/ still does not exist; if it does, build the bundle then (rule 13, e8-lr-c1 template)."
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8d4/d3-bundle/NO-BUNDLE.txt",
+        "<scratch>/scratchpad/lr8d4/d3-bundle/REPORT.txt"
+      ]
+    },
+    "fin": {
+      "role": "v-rev4",
+      "verdict": "RIGOROUS",
+      "tD": 8,
+      "summary": "Final adversarial review of workflow 4 (E8 Iritani form, D1-D3). Verdict RIGOROUS: no CRITICAL or MAJOR finding. There are 2 MINOR findings: one documentation slip of d3-asm, and one process slip of my own on a development run.\n\n(1) Reproduction. I copied all ten workflow folders byte for byte, keeping modification times (732 files). From these copies I re-ran every final certified script: the 23 certified runs of d12 and the five chart agents (v-ver's 22 plus d8n-inspect) and d3-asm's assembly certificate d8asm-a.\n- 24 runs: 1125 PASS lines including 287 of 287 controls, 0 FAIL.\n- Every check line is identical to its log of record.\n- Script and library hashes are the same before and after each run and equal the frozen ones.\n- All 16 data files written by these certificates were regenerated byte-identically.\n- d3-asm's numerical cross-check d8asm-b also reproduces (all 278 log lines identical).\n- After all runs the copies are still byte-identical to the originals, and the originals are unchanged.\n\n(2) Coverage, band, handovers and windows. I re-derived them exactly and independently (v8r-cov: 57 checks incl. 14/14 controls), reading each agent's own data fields and the corner table, not d3-asm's table or code.\n- Every level interval, overlap and coverage statement of d3-asm is exactly right.\n- The band 203->206 is right in all four forms, and it lies in the interior of B_p1 for every admissible split set.\n- The 206->210 handover is right: the usable overlap is [206, 207.734375]. The 207.797 that d3-a4 quotes is E6&E7's pointwise end.\n- All 15 windows S_0..S_6 equal d3-asm's record field by field.\n- Finding MINOR-1: 11 of the 37 t-independent bounds quoted in d3-asm's REPORT are rounded DOWN below the certified stored values (e.g. 4.59 for 4.5937, 0.26028 for 0.2602806).\n\n(3) Independent numerical stress test (NUM, not a proof). My own code uses the raw orbit sums of all 881760 weights, with no Levi form and no agent's or v-ver's code. It reproduces d3-c's printed ratios to 1e-9 and d3a4-d's lambda_c.\n- About 6600 exact-fibre points at t = 8, 12, 16: all range ends, interior offsets, refined worst phases, twelve threshold regions, and the band.\n- Every stored majorant holds. The largest ratios tend to 1 like 1 - O(delta) (e.g. p8 0.999999994 and E2&E1 0.99999978 at t = 16; threshold regions up to 0.99999811).\n- The maxima agree with v-ver's where both found the same worst point; at two points not sampled by v-ver they are slightly higher, still below 1.\n- The band behaves as d3-asm describes: 3 al' iota' + 1/4 = 2.4e-4 / 4.4e-6 / 8.0e-8 at level 204, both chart thetas stay O(1), and the true quintic arm follows the stated tropical rates.\n\n(4) Bundle. None exists and none is needed: no Stanage task, no PENDING-STANAGE file, and d3-asm has no stanage/ folder. Rule 13 has nothing to apply to. No kernel was killed, and nothing was written outside v-rev4.",
+      "established": [
+        "REPRODUCTION (EXACT). The 24 final certified runs were re-run from unchanged byte copies (copies/, 732 files, sha256 and mtimes identical): d8asm-a; d12-a, d12-b 8101 20261016, d12-c; d8n-a, d8n-b 8 1/4 1/16 out, d8n-b 8 1/16 1/16 out, d8n-inspect; d3-a, d3-b; d3qi-a, d3qi-b, d3qi-d; e67-a, e67-b 8 final, e67-b 8 pilot, e67-c, e67-info, e67-e; d3a4-a, d3a4-b 8 full, d3a4-b 7 info, d3a4-c, d3a4-e. Totals: 1125 PASS lines, 287/287 controls, 0 FAIL; every check line identical to the log of record; script and library hashes before = after = frozen. All 16 written data files were regenerated byte-identically: d12-a.m 5647335d, d12.m 0c72a3bd, local-C e16101a3, local-base 6d54d185, the c1=1/16 pair f97c11cb/bffce45f, local-E2E1 2b81f274, p1 0c437762, p8 cb5ea6e5, E4E5 e4ec048c, E5E6 cdaa80f7, E6E7 a8d4ab71, E6E7-supp eddddeb1, p7 1fc59089, p7-top acc8a8b3, d8asm-a.m 376c8f5d. d8asm-b (NUM) also reproduces: 18/5, 278 of 278 lines identical, data 7dd38251. Afterwards the copies equal the originals and the originals are unchanged.",
+        "COVERAGE (EXACT, v8r-cov 57/14). Recomputed from the chart files' own fields and the corner table, d3-asm's 15 usable and 15 pointwise level intervals are exact. The cubic arm is covered from 199.25 (S) / 199.171875 (X) to +oo, with E2&E1->p1 overlap [200.109375, 201.6875]. The quadratic arm is covered by p8 from 199.25 / 199.171875. The quintic arm has exactly one uncovered interval: (203.53125, 204.0625) Tier S, (203.703125, 204.0625) Tier X usable, (203.765625, 204) pointwise. Its overlaps are E4&E5->E5&E6 [201.140625, 201.84375] (X) and E6&E7->p7 [206, 207.734375] (X usable).",
+        "THE BAND (EXACT). X = delta|lambda_E5E6| = e^{(L-204)t} = 1/yh(E6&E7) exactly. For every t >= 8 the usable uncovered set is X in (199/1000, (64/249)e^{1/2}) = (0.199, 0.4238). Pointwise, both charts hold on [0.25703, 0.32810], but only with t-independent bounds. At fixed levels, uniformly in t, the band is (204 - log(1000/199)/8, 204), with lower end in (203.7981936, 203.7981938). No other chart is usable there.",
+        "WINDOWS AND HANDOVERS (EXACT). Recomputed from the constraints, the 15 windows equal d3-asm's record field by field: S_0 [199+17/96, 199+7/12] X / [199+21/64, ...] S / to 199+3/4 wide; S_1 (200,201); S_2 (201, 201+27/32] / 201+43/64; S_3 (202,203); S_4 (203, 203+45/64] / 203+17/32 / 203+51/64 (threshold); S_5 [204+1/16, 206) / (204, 206); S_6 (206, 207+47/64] / 207+7/16 / 206+1549/1024-1/16. Every rest arm of every region is covered except the quintic arm in B_p1. The band lies inside B_p1 for every admissible split set, where p1's corner arm is the cubic arm, so no corner-free region is needed. The E6&E7->p7 handover at S_6 is confirmed, with usable end 207.734375.",
+        "QUOTED BOUNDS (EXACT, V8). 26 of the 37 t-independent bounds quoted by d3-asm are valid upper bounds of the stored values. 11 are rounded down: E4&E5 S 0.26028 / X 1.31787; E5&E6 PhiBar 0.59693 / 0.65941; p7 4.1985e-4, 0.45067, 0.39779; E4&E5 upper thresholds 1.38 / 4.59 / 8.96; E5&E6 lower 0.154.",
+        "STRESS TEST (NUM, independent code). Raw orbit sums of all 881760 weights; the orbits from my own BFS (sizes and closure checked); Newton in log w, or in the arm coefficients near walls and at large offsets; model parameters from the roots only; majorants as stored (my own DAG evaluator). Cross-validated: d3-c's printed ratios reproduced to 1e-9, and d3a4-d's lambda_c (1.3632e-7) and |theta_p7| (4.1955e-4) reproduced.",
+        "STRESS TEST RESULTS (NUM). About 6600 fibre points, all converged upper-sheet points (base deviation <= 3.4e-4, |w3 + lambda_C| <= 1.000615). Every stored majorant holds. Largest ratios at t = 8/12/16: E2&E1 0.99934223/0.99998795/0.99999978; p1 0.99865234/0.99997529/0.99999955; p8 0.99998358/0.99999970/0.999999994; E4&E5 X 0.99527733/0.99502446/0.99502447; E5&E6 0.99640786/0.99993389/0.99999879; E6&E7 X 0.99095571/0.99939535/0.99967890, S 0.99270743/0.99940511/0.99967908; p7 0.99976063/0.99958378/0.99958053. Phi ratios are at most 0.937, PhiTop at most 0.367, threshold regions at most 0.99999811. Controls: a wrong normalisation is violated at every point, and the majorant at delta e^{-1/50} is violated at every worst point.",
+        "BAND ON THE TRUE FIBRE (NUM). At level 204, |3 al' iota' + 1/4| = 2.4e-4 / 4.4e-6 / 8.0e-8. At fixed X both chart thetas stay O(1): at 204, |theta_E5E6| = 2.1-2.9 and |theta_E6E7| = 0.24-0.25 for every t. The largest small-root density deviation divided by (1/9)(e^{-(L-203)t/3} + e^{-(206-L)t/3}) lies in [0.90, 1.08]. f2's density is e^{-(206-L)t} to relative 7e-4 or better, and f1's is about e^{-(210-L)t}. A control with every rate raised by 1/3 fails at every point.",
+        "BUNDLE. None exists and none is needed: only the NO-STANAGE-TASK notes of d3-a3 and d3-a4; no PENDING-STANAGE status; d3-asm has no stanage/ folder; no SLURM file or tarball; the only time-limit logs are two superseded development runs. d3-bundle's NO-BUNDLE.txt (0d14b954) is correct."
+      ],
+      "openItems": [
+        "WF5 (unchanged, every agent marks it OPEN): close the band with a certified tail bound of the true quintic arm on [S_a, S_b] inside B_p1 (d3-asm A1-A2). My NUM supports its rates: bound each small root's deviation by C times the tropical scale; the largest deviation attains the scale, an individual root can deviate much less.",
+        "WF5: the Tier X and threshold-form windows use corner charts with Theta > 1/2 (up to 6.70). Re-derive E6's steps that use |theta| <= 1/3, i.e. |lamEx| = |Lambda/kappa| e^{+-1/3}, |dlog lamEx/d ell| <= 5/3, and d3-quint's injectivity argument, with the actual bounds; or use the Tier S windows, which are all non-empty.",
+        "WF5: read the t-independent bounds from the data files or data/d8asm-a.m, never from the rounded REPORT text (MINOR-1).",
+        "Carried over: canonical sheet along the representatives (E7 MAJOR-1), the true C pieces (E7 MAJOR-2), def:E6Irep, lem:E6Irest, lem:E6Isplit, lem:E6Ilocated, lem:E6Iident, N = M.",
+        "Packaging, optional (v-att F1/F2): gate the status field on the run outcome in d3qi-b, e67-b and e67-e; add input pins to d8n-b and d3qi-b."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d4/v-rev4/REPORT.txt",
+      "findings": [
+        {
+          "id": "MINOR-1",
+          "severity": "MINOR",
+          "role": "d3-asm (same numbers in the d3-quint and d3-a4 summaries)",
+          "title": "11 of 37 quoted t-independent bounds are rounded down below the certified values",
+          "detail": "d3-asm's REPORT (3.1, Table D3, 3.3, 6) quotes these bounds below the values stored in the data files: E4&E5 S Theta 0.26028 (stored 0.2602806) and X 1.31787 (1.3178740); E5&E6 PhiBar S 0.59693 (0.5969307) and X 0.65941 (0.6594117); p7 Theta 4.1985e-4 (4.1985074e-4), PhiBar 0.45067 (0.4506703), at 206 0.39779 (0.3977919); E4&E5 upper thresholds 1.38, 4.59, 8.96 (1.3806690, 4.5937126, 8.9622679); E5&E6 lower threshold 0.154 (0.1543919). As written these inequalities are not certified. The excess is at most 0.0037 (relative <= 2.6e-3), and no coverage, window or band statement depends on them. Checked by exact comparison (v8r-cov V8).",
+          "fix": "Quote every bound rounded outward, or quote the stored exact values; WF5 reads the data files or d8asm-a.m."
+        },
+        {
+          "id": "MINOR-2",
+          "severity": "MINOR",
+          "role": "v-rev4 (own process)",
+          "title": "One development scan was started as a detached run (trailing &)",
+          "detail": "v8r-scan cubB t=8, version 1, ran from 21:16:53 to 21:19:36 and is superseded (logs/dev/scan-v1). It was one kernel, and the next run started at 21:19:44, so there was no overlap. No result of record comes from it.",
+          "fix": "None needed (recorded)."
+        },
+        {
+          "id": "NOTE-1",
+          "severity": "NOTE",
+          "role": "d3-asm -> WF5",
+          "title": "Coverage, band, handovers and windows confirmed exactly by an independent derivation",
+          "detail": "Confirmed exactly: the band in its four forms; its position inside B_p1 for every admissible split set (a rest-arm statement); the 206->210 handover with usable end 207.734375 (the 207.797 is the pointwise end); the 15 windows, equal to the record field by field. The decimals 203.79819, 1.6145 and 0.8586 are harmless roundings of exact expressions also given.",
+          "fix": "None."
+        },
+        {
+          "id": "NOTE-2",
+          "severity": "NOTE",
+          "role": "d3-asm, v-ver N-4 -> WF5",
+          "title": "Windows with corner charts whose Theta exceeds 1/2",
+          "detail": "The windows S_2 <= 201+27/32, S_4 <= 203+45/64 or 203+51/64 (Theta 6.70), S_6 <= 207+47/64 and S_5 down to 204 use corner charts with Theta > 1/2. E6 line 525 says any t-independent bound would do. But E6 lines 627-628 (e^{+-1/3}) and 828 (|dlog lamEx/d ell| <= 5/3), and d3-quint 1(e) (injectivity from 2 thetaBound < 1), use the small bound.",
+          "fix": "WF5: re-derive those steps with the actual bounds, or use the Tier S windows (all non-empty)."
+        },
+        {
+          "id": "NOTE-3",
+          "severity": "NOTE",
+          "role": "all chart agents",
+          "title": "Independent stress test confirms every stored bound; margins O(delta)",
+          "detail": "About 6600 raw-fibre points, my own code. Two worst points are slightly beyond v-ver's (E6&E7 X at offset 5/4, t=8: 0.990956; E6&E7 S refined at offset 0, t=12/16: 0.999405 / 0.999679). All ratios are below 1.",
+          "fix": "Use the stored exact rationals downstream (v-ver N-5)."
+        },
+        {
+          "id": "NOTE-4",
+          "severity": "NOTE",
+          "role": "d3-asm section 6",
+          "title": "Band NUM refined: the tropical scale bounds each root's deviation",
+          "detail": "The largest small-root deviation divided by the scale is 0.90-1.08 at t=8 and 0.91-1.02 at t=16. A single root can deviate as little as 0.11 of the scale at 204.5, where the two tails partly cancel.",
+          "fix": "In A1, bound each root's deviation by C times the scale, as d3-asm writes it."
+        },
+        {
+          "id": "NOTE-5",
+          "severity": "NOTE",
+          "role": "d3-bundle",
+          "title": "No bundle is the correct outcome",
+          "detail": "Checked on the final state including d3-asm: no stanage/ folder, no Stanage task, no PENDING-STANAGE status. d3-bundle's open item B-1 is closed.",
+          "fix": "None."
+        },
+        {
+          "id": "NOTE-6",
+          "severity": "NOTE",
+          "role": "d3-asm A1, v-att F1/F2",
+          "title": "Binding of the files of record reproduced by a second rerun",
+          "detail": "All 16 data files were regenerated byte for byte from the frozen scripts on the pinned inputs, now by two independent reruns (v-ver's and mine).",
+          "fix": "Optional packaging hardening as v-att proposed."
+        }
+      ],
+      "checks": "Reproduction: scripts/rr4.sh 61e237fb, scripts/cmp4.pl 0d69ed99, logs/RERUN-RECORD.txt, logs/rr-*.log. 25 runs: the 24 certified ones (1125 PASS lines incl. 287/287 controls, 0 FAIL, about 1276 s) plus d8asm-b (18 PASS incl. 5/5 controls, 217 s). Peak memory 974 MB (d12-b) and 956 MB (d8asm-b).\nCoverage: scripts/v8r-cov.wls be8ad550, logs/v8r-cov-r2.log c51b691d, 57 PASS incl. 14/14 controls, 2.6 s, 116 MB; data/v8r-cov.m 8bba7875.\nStress test: v8r-lib.wl f57ccdd2, v8r-pilot.wls f72d8471 (6 PASS incl. 2/2 controls, 49 s), v8r-scan.wls 2ef668ca (15 runs, groups cubA/cubB/quint/a3/a4 at t = 8, 12, 16, 8-14 PASS incl. 2/2 controls each, 110-300 s each), v8r-band.wls 4a689b92 (3 runs, 12 PASS incl. 2/2 controls each, 103-126 s). All ALL CHECKS PASSED, at most 394 MB. Frozen hashes in logs/FROZEN-v8r.txt; records in logs/V8R-RUN-RECORD.txt.\nKernel time: runs of record about 2900 s, development about 1500 s. One kernel at a time throughout, limits <= 540 s.",
+      "ranges": "All CERTIFIED-LOCAL at t_D = 8, none PENDING-STANAGE; verified exactly in v8r-cov. Pointwise / usable offset ranges:\n- node C (199): pointwise s <= 31/48, usable s <= 7/12 (wide 13/16 / 3/4).\n- E2&E1 (200): S [-13/16, 7/4] / [-3/4, 27/16]; X [-57/64, 119/64] / [-53/64, 115/64].\n- p1 (204): [-253/64, oo) / [-249/64, oo).\n- p8 (202): S [-45/16, oo) / [-11/4, oo); X [-185/64, oo) / [-181/64, oo).\n- E4&E5 (201): S [-111/64, 47/64] / [-107/64, 43/64]; X [-61/32, 29/32] / [-59/32, 27/32].\n- E5&E6 (203): S [-61/32, 19/32] / [-59/32, 17/32]; X [-123/64, 49/64] / [-119/64, 45/64]; upper threshold to X <= 199/1000 usable (K e^{1/2} pointwise).\n- E6&E7 (206): S [-2, 3/2] / [-31/16, 23/16] (refined end 1549/1024); X [-2, 115/64] / [-31/16, 111/64]; lower threshold yh <= 249/64.\n- p7 (210): [-4, oo) / [-4, oo).\nWhere wider ranges fail: as the agents certified (one 1/64 grid step beyond each end fails).",
+      "stanageTasks": "None. No agent wrote a Stanage task, no data file is PENDING-STANAGE, and d3-asm has no stanage/ folder. No bundle e8-lr-d3 exists or is needed, so there is nothing to submit.",
+      "files": [
+        "<scratch>/scratchpad/lr8d4/v-rev4/REPORT.txt",
+        "<scratch>/scratchpad/lr8d4/v-rev4/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/v8r-cov.wls",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/v8r-lib.wl",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/v8r-scan.wls",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/v8r-band.wls",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/v8r-pilot.wls",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/rr4.sh",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/cmp4.pl",
+        "<scratch>/scratchpad/lr8d4/v-rev4/scripts/v8rrun.sh",
+        "<scratch>/scratchpad/lr8d4/v-rev4/logs/RERUN-RECORD.txt",
+        "<scratch>/scratchpad/lr8d4/v-rev4/logs/V8R-RUN-RECORD.txt",
+        "<scratch>/scratchpad/lr8d4/v-rev4/logs/FROZEN-v8r.txt",
+        "<scratch>/scratchpad/lr8d4/v-rev4/logs/v8r-cov-r2.log",
+        "<scratch>/scratchpad/lr8d4/v-rev4/logs (rr-*.log, v8r-scan-*-t{8,12,16}.log, v8r-band-t{8,12,16}.log, v8r-pilot.log, copies-sha256-after.txt, originals-sha256-after.txt, dev/)",
+        "<scratch>/scratchpad/lr8d4/v-rev4/data (v8r-cov.m, v8r-scan-*.m, v8r-band-t*.m)",
+        "<scratch>/scratchpad/lr8d4/v-rev4/copies (byte copies of the ten workflow folders; originals-sha256.txt, copies-sha256.txt)"
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Charts"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Fix"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 4,
+      "title": "Assembly"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 5,
+      "title": "Final"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "d3-node node and base",
+      "phaseIndex": 1,
+      "phaseTitle": "Charts",
+      "agentId": "ae4910ca8d4a10c5e",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792245511081,
+      "lastProgressAt": 1792245511081,
+      "cached": true,
+      "resultPreview": "{\"role\":\"d3-node\",\"verdict\":\"DONE\",\"summary\":\"E8 node chart C-+ (level 199) and the base: the E8 analogue of lem:E6Ilocal (a) for the node and base, (b)(i)-(iii), the node row of (c) with Cauchy bounds, and lem:E6Itails (c). Certified for all t >= tD = 8 in exact rational arithmetic, with proved monotonicity in e^{-t/2} and |w3|. Status CERTIFIED-LOCAL; no Stanage task (the certified run takes 33 …",
+      "promptPreview": "You are the \"d3-node\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "d3-cub E2&E1, p1, p8",
+      "phaseIndex": 1,
+      "phaseTitle": "Charts",
+      "agentId": "a92ad88e0de024278",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792245511082,
+      "lastProgressAt": 1792245511082,
+      "cached": true,
+      "resultPreview": "{\"role\":\"d3-cub\",\"verdict\":\"DONE\",\"summary\":\"I certified the local bounds at E2&E1 (200, A1, e2 = e3), p1 (204, A2, e1 = e2) and p8 (202, A1, g1 = g2) for all t >= t_D = 8. This is the E8 analogue of lem:E6Ilocal (a)-(c) with lem:E6IL, ported from the E7 role d3-a12 with the E8 degrees |Q1| = delta^2, |Q2| = delta, |Q8| = delta^3.\\n\\nWhat each chart has:\\n- The exact reduction to its model (theta_…",
+      "promptPreview": "You are the \"d3-cub\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "d3-quint E4&E5, E5&E6",
+      "phaseIndex": 1,
+      "phaseTitle": "Charts",
+      "agentId": "a27d94cbba65d4157",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792245511082,
+      "lastProgressAt": 1792245511082,
+      "cached": true,
+      "resultPreview": "{\"role\":\"d3-quint\",\"verdict\":\"DONE\",\"summary\":\"I certified the local bounds at both quintic-arm corners of E8: E4&E5 (label 5, level 201, A1, f4 = f5) and E5&E6 (label 4, level 203, A2, f3 = f4). They hold for all t >= tD = 8, at every point and every phase of lambda on the stated ranges. The method is E7's monotone-majorant box argument (exact rationals, outward rounding, monotonicity in t checke…",
+      "promptPreview": "You are the \"d3-quint\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Iloca…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "d3-a3 E6&E7 (A3, deflated)",
+      "phaseIndex": 1,
+      "phaseTitle": "Charts",
+      "agentId": "a4fe22e4c74b3a403",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792245511113,
+      "queuedAt": 1792245511082,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "d3-a3",
+      "promptPreview": "You are the \"d3-a3\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal w…",
+      "promptFramed": true,
+      "lastProgressAt": 1792248693770,
+      "tokens": 514997,
+      "toolCalls": 68,
+      "durationMs": 3182657,
+      "resultPreview": "{\"role\":\"d3-a3\",\"verdict\":\"DONE\",\"summary\":\"The A3 chart at E6&E7 (label 3, level 206, collision f2 = f3 inside the quintic arm) is certified locally for all t >= tD = 8; status CERTIFIED-LOCAL. Method: cancellation-free deflation of the big root f1, then E7's Hessian-root Moebius chart on the normalised deflated quartic. Certified offset ranges (o = L - 206): Tier X [-2, 115/64] with Theta <= 1.0…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "d3-a4 p7 (A4, root localisation)",
+      "phaseIndex": 1,
+      "phaseTitle": "Charts",
+      "agentId": "a29a570db6137afab",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792245511113,
+      "queuedAt": 1792245511082,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "d3-a4",
+      "promptPreview": "You are the \"d3-a4\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal w…",
+      "promptFramed": true,
+      "lastProgressAt": 1792249347303,
+      "tokens": 626410,
+      "toolCalls": 97,
+      "durationMs": 3831461,
+      "resultPreview": "{\"role\":\"d3-a4\",\"verdict\":\"DONE\",\"summary\":\"The A4 chart at p7 (label 2, level 210, collision f1 = f2, the top of the quintic arm) is certified for all t >= 8 on offsets o = L - 210 in [-4, oo), status CERTIFIED-LOCAL. The chart rescales lambda by its critical value: lam := lambda lambdaS/lambda_c(t), so theta = log(lambdaS/lambda_c) is CONSTANT along the fibre (|theta| <= 4.1985e-4, first correct…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "d12 QDE, exact relation, WDVV",
+      "phaseIndex": 1,
+      "phaseTitle": "Charts",
+      "agentId": "afa126d3cb179873b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792245511115,
+      "queuedAt": 1792245511108,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "d12",
+      "promptPreview": "You are the \"d12\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal wit…",
+      "promptFramed": true,
+      "lastProgressAt": 1792247998923,
+      "tokens": 570972,
+      "toolCalls": 121,
+      "durationMs": 2483080,
+      "resultPreview": "{\"role\":\"d12\",\"verdict\":\"DONE\",\"summary\":\"I finished both parts. D1 (the E8 version of lem:E6Iqde) and D2 (the E8 version of prop:E6Iexact, parts (a)-(e)) are proved. They rest on cited inputs: LR8/p1, LR8/p3, the PL notes, O2, the certified tracker run, C1, C23, the published chain behind the E8 sheet lemma, and the input H-C3.\\n\\nMain new result: associativity (WDVV) of the E8 structure constant…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "v-ver verifier + stress test",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "a666058e2b3b5b73a",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792249350621,
+      "queuedAt": 1792249350616,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-ver",
+      "promptPreview": "You are the \"v-ver\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal w…",
+      "promptFramed": true,
+      "lastProgressAt": 1792258156021,
+      "tokens": 162839,
+      "toolCalls": 244,
+      "durationMs": 8805399,
+      "resultPreview": "{\"role\":\"v-ver\",\"verdict\":\"RIGOROUS\",\"summary\":\"Round-1 verification of d12 and of the five chart agents of lr8d4 (E8 Iritani form, stage 3, D part 1): d3-node, d3-cub, d3-quint, d3-a3, d3-a4. No CRITICAL and no MAJOR finding, so the verdict is RIGOROUS. There is 1 MINOR finding, about my own process (record only), and 11 NOTEs.\\n\\n(1) Reproduction. I re-ran all 22 final certified runs from unchan…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "v-att attacker",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "aaf80b43d922b3089",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792249350621,
+      "queuedAt": 1792249350616,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-att",
+      "promptPreview": "You are the \"v-att\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal w…",
+      "promptFramed": true,
+      "lastProgressAt": 1792253948312,
+      "tokens": 945637,
+      "toolCalls": 111,
+      "durationMs": 4597689,
+      "resultPreview": "{\"role\":\"v-att\",\"verdict\":\"RIGOROUS\",\"summary\":\"I attacked d12 and the five chart agents on every item of the task. There are no CRITICAL or MAJOR findings: nothing the agents certify turned out to be wrong.\\n\\nEvery tamper that makes a certified statement false ended one of three ways:\\n- the certificate refused it;\\n- the agents' own numerical sanity runs refuted it;\\n- it sat in a hand-proved s…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "d3-asm assembly",
+      "phaseIndex": 4,
+      "phaseTitle": "Assembly",
+      "agentId": "a32aee14f4bc278c1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792258159719,
+      "queuedAt": 1792258159714,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "d3-asm",
+      "promptPreview": "You are the \"d3-asm\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal …",
+      "promptFramed": true,
+      "lastProgressAt": 1792263831397,
+      "tokens": 426694,
+      "toolCalls": 227,
+      "durationMs": 5671677,
+      "resultPreview": "{\"role\":\"d3-asm\",\"verdict\":\"DONE_WITH_GAPS\",\"summary\":\"The assembly of workflow 4 (E8 Iritani form, stage D part 1) is done on the frozen files, with t_D = 8 for every chart. Every chart is CERTIFIED-LOCAL; none is PENDING-STANAGE, so there is no Stanage task. The exact assembly certificate d8asm-a.wls passes: 101 PASS lines (80 checks + 21/21 controls), 5.9 s, 148 MB. It establishes six things. (…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "d3-bundle e8-lr-d3 (if needed)",
+      "phaseIndex": 4,
+      "phaseTitle": "Assembly",
+      "agentId": "ac3a8c81781190189",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792258159719,
+      "queuedAt": 1792258159715,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "d3-bundle",
+      "promptPreview": "You are the \"d3-bundle\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Iloc…",
+      "promptFramed": true,
+      "lastProgressAt": 1792258562730,
+      "tokens": 172304,
+      "toolCalls": 26,
+      "durationMs": 403009,
+      "resultPreview": "{\"role\":\"d3-bundle\",\"verdict\":\"DONE\",\"summary\":\"No agent of workflow 4 wrote a Stanage task. As the task directs, I built no bundle e8-lr-d3 and wrote NO-BUNDLE.txt. There is nothing for the user to submit, nothing to dry-run, and nothing to copy back into P/cluster/.\\n\\nWhat I checked (files only; no Mathematica kernel started):\\n- The only stanage/ folders are d3-a3/stanage/ and d3-a4/stanage/. …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 11,
+      "label": "v-rev4 final review",
+      "phaseIndex": 5,
+      "phaseTitle": "Final",
+      "agentId": "a30a32e09ceca1d04",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792263835461,
+      "queuedAt": 1792263835457,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-rev4",
+      "promptPreview": "You are the \"v-rev4\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 1: the quantum differential equation for the thimbles and the exact relation (the E8 analogues of lem:E6Iqde and prop:E6Iexact), and the certified local bounds at the corners (the E8 analogue of lem:E6Ilocal …",
+      "promptFramed": true,
+      "lastProgressAt": 1792272673909,
+      "tokens": 886762,
+      "toolCalls": 216,
+      "durationMs": 8838447,
+      "resultPreview": "{\"role\":\"v-rev4\",\"verdict\":\"RIGOROUS\",\"tD\":8,\"summary\":\"Final adversarial review of workflow 4 (E8 Iritani form, D1-D3). Verdict RIGOROUS: no CRITICAL or MAJOR finding. There are 2 MINOR findings: one documentation slip of d3-asm, and one process slip of my own on a development run.\\n\\n(1) Reproduction. I copied all ten workflow folders byte for byte, keeping modification times (732 files). From t…"
+    }
+  ],
+  "totalTokens": 4306615,
+  "totalToolCalls": 1110
+}

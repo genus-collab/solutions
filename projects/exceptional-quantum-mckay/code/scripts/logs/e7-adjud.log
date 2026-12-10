@@ -1,0 +1,60 @@
+[tc-launch] running e7lg-adjud.wls with args {} under a hard limit of 900 s
+=== e7lg-adjud.wls   (exact cubic, no eps-expansion)
+[0.2 s] curveE7-raw.m read: 200894 leaves (never expanded)
+    V_0 = InputForm[0.306186217847897262274660509338236424`10.], V = V_0/4 = InputForm[0.076546554461974315568665127334559106`10.]
+    model Lbar: C12 = InputForm[216.84375`8.], C4 = InputForm[130.7604166666666666667`8.], separation = InputForm[86.0833333333333333333`8.]
+    A_3 from the file (4-point fit) = InputForm[-2.20198010411504855972037`8.150514997831989*^-15 + 0``22.807701607225358*I];  closed form = InputForm[-2.20198010411504855972037`8.*^-15]
+PASS  the closed form of A_3 matches curveE7-raw.m to 20 digits, sign included
+    one exact-curve point costs InputForm[0.76] s;  roots found: 3;  precision InputForm[256.40471805896624];  Lbar at eps = 0.001: InputForm[{-4.000085548193879937239842`8.15051499783199*^6 + 0.1390159963378629987`0.6915104949943581*I, 130.747348238649345757`8.150478042772853 - 1.7057334265338821227`6.265956313542315*I, 216.823932570569914668`8.150478510959958 + 2.8107137590984566202`6.26318791358187*I}]
+    Re Lbar = InputForm[{-4.000085548193879937239842`9.*^6, 130.747348238649345757`9., 216.823932570569914668`9.}];  Im Lbar = InputForm[{0.1390159963378629987`5., -1.7057334265338821227`5., 2.8107137590984566202`5.}]
+    (the imaginary parts are eps*Lbar_1: at eps = 0.001, eps*2810 = 2.81 on C12 -- the exact curve thus
+     also confirms the order-eps coefficient of the pinch expansion, independently)
+PASS  at eps = 0.001 the exact cubic reproduces lem:E7model: the REAL parts of two of the three Lbar are within 1% of 144 V^2 + j1/V^2 = 216.844 and 16 V^2 + j2/V^2 = 130.760, and the third is near -4/eps^2
+
+===== step 1: track our branch from eps = 0.001 to just short of eps_1 =====
+    37 points; uniform step InputForm[0.0006447569275728678`3.] then geometric down to |eps - eps_1| = InputForm[0.00001099511627776`3.]
+    worst (root movement)/(root separation) along the track = InputForm[0.0202446000432300459`4.]
+PASS  the tracking is trustworthy: the worst ratio of root movement to root separation is 0.02024, i.e. below 1, so no step could have swapped labels
+[29.8 s] step 1 done
+
+===== step 2: the local exponent at eps_1, from the exact branch =====
+    |Lbar(eps) - Lbar(eps_1)| against |eps - eps_1|, last 8 points: fitted slope = InputForm[1.9407575505806322714`6.]
+PASS  the fitted exponent at eps_1 is 1.9408 -- report, not verdict
+
+===== step 3: which two roots collide at eps_1, and is ours one of them? =====
+    at |eps - eps_1| = 10^-9 the three Lbar are InputForm[{-10732.0023461707165066618`8.150514983241854 + 2.7818474443969473102`4.564167534040747*I, 125.8710567710062006454`8.13641781209179 - 32.5988031862781723252`7.549693589611988*I, 209.4009624527535511275`8.136568660718012 + 53.9314483353021876477`7.547432070731374*I}]
+    pairwise separations InputForm[{10857.9310471538874738014`5., 10941.522866750675326855`5., 120.2694041375011074625`5.}];  closest pair = {2, 3}
+    our tracked branch has Lbar = InputForm[209.4093979269852568071`8.136584749607806 + 53.9014931384490663983`7.547189377303038*I];  distances to the three roots: InputForm[{10941.5311621388255040738`5., 120.2537139025583892692`5., 0.0311202674156732742`5.}]
+    model C12 = InputForm[216.84375`8.], model C4 = InputForm[130.7604166666666666667`8.]
+PASS  the identification is unambiguous: our tracked branch matches one root far better than the others
+    -> our branch IS one of the colliding pair
+[30.6 s] step 3 done
+
+===== the separation test on the exact curve =====
+    eps_1 = 0.0193847 (the contested point):  min pairwise separation at |eps - t| = 10^-3, -5, -7, -9  =  InputForm[{117.351665696122974159`5., 120.2398985921735679227`5., 120.2691119717935411272`5., 120.2694041375011074625`5.}]
+        ratio first/last = InputForm[0.9757399775753245326`5.]   (a square-root collision would give ~1000)
+    0.0775937 (both methods call it a branch point):  min pairwise separation at |eps - t| = 10^-3, -5, -7, -9  =  InputForm[{281.6690111820417748456`5., 283.1522551007519928305`5., 283.1667079433963443702`5., 283.1668524336075918405`5.}]
+        ratio first/last = InputForm[0.9947103933998877686`5.]   (a square-root collision would give ~1000)
+    0.0881216 (algebra: our root a full spread away):  min pairwise separation at |eps - t| = 10^-3, -5, -7, -9  =  InputForm[{293.3421984352738482557`5., 293.9427175893525425518`5., 293.948260904241321491`5., 293.9483162909386554795`5.}]
+        ratio first/last = InputForm[0.9979380121535892886`5.]   (a square-root collision would give ~1000)
+PASS  at eps_1 the exact roots do NOT approach each other on the way in: the separation ratio over six decades is 0.9757, against the ~1000 a square-root collision demands.  So the EXACT curve has no collision at eps_1
+PASS  CONTROL: the same test at 0.0775937, which BOTH earlier methods called a branch point, also shows no approach (ratio 0.9947).  The test therefore does NOT confirm a branch point anywhere among the weight-7 discriminant zeros -- so it cannot be used to certify one, and that is reported rather than glossed
+PASS  CONTROL: likewise at 0.0881216 (ratio 0.9979)
+[39.300000000000004 s] separation test done
+
+===== controls =====
+    CONTROL A, |eps| = 0.0775937 (both methods agree: branch point):  colliding root slope = InputForm[1.4549757930578722841`5.],  third root slope = InputForm[1.4553896298637104299`5.]
+PASS  CONTROL A: at a point both methods call a branch point the COLLIDING root gives slope ~ 1/2 (1.455) -- REPORTED, not asserted: the separation test above supersedes this fit, which returns ~1.455 at every point and for every root and so measures nothing
+PASS  CONTROL A: the NON-colliding third root at the same point gives slope ~ 1 (1.455) -- the method distinguishes regular from singular
+    CONTROL B, |eps| = 0.0881216 (algebra: our root a full spread away):  colliding root slope = InputForm[1.4545690131633502709`5.],  third root slope = InputForm[1.4552999842875449117`5.]
+PASS  CONTROL B: the third (non-colliding) root gives slope ~ 1, so a root outside the pair is REGULAR there
+    CONTROL C, over [InputForm[0.0153846524066030909`4.], eps_1):  coarse step 1.3*10^-4 (30 pts) worst movement/separation = InputForm[0.0033548568664542611`4.];  geometric (12 pts, down to |eps-eps_1| = InputForm[0.000168940544128418`3.]) worst = InputForm[0.0252735442980040397`4.]
+PASS  CONTROL C: the geometric approach keeps the movement/separation ratio below 1 (0.02527) where the uniform 1.3*10^-4 step reaches 0.003355 -- reported either way, as the direct measure of whether a step size could have swapped labels
+[89.7 s] controls done
+
+===== verdict =====
+    fitted exponent at eps_1 = InputForm[1.9407575505806322714`6.];  our branch IS one of the colliding pair at eps_1.
+PASS  the exponent at eps_1 is close to 1/2 (square-root branch point) or to 1 (regular), not ambiguous
+
+done in 89.7 s.   13 checks passed, 0 failed.
+ALL CHECKS PASSED

@@ -1,0 +1,250 @@
+E8 LARGE RADIUS (STAGE 3), STAGE D PART 1 (WORKFLOW lr8d4) -- AGENT v-att: ADVERSARIAL ATTACK ON d12 AND THE FIVE CHART AGENTS (ROUND 1)
+==========================================================================================================================================
+Folder: LR8D4/v-att, LR8D4 = <scratch>/scratchpad/lr8d4
+17 Oct 2026, desktop.  Attacked: d12 (D1, D2, the WDVV proof), d3-node, d3-cub, d3-quint, d3-a3, d3-a4.  Nothing was written under P or
+<user home>/tc-local; nothing outside LR8D4/v-att was written.  Every kernel ran through P/work/e6i/run-wl-par.sh, ONE at a time, foreground,
+limit <= 540 s (longest 369.7 s).  No kernel was killed.  Kinds: EXACT (machine identity / exact rational inequality), HAND, NUM (numerical,
+evidence only), OPEN.  Mirrored role: the C1 attacker LR8C1/v-att (P/work/route2e8/lr8c1/v-att/REPORT.txt) and E7's reviewer E7D4/v-rev4.
+
+VERDICT: RIGOROUS (no CRITICAL, no MAJOR finding).
+I attacked every item of the task.  Nothing that the agents CERTIFY is wrong: every tamper that makes a certified statement false is either
+refused by the certificate, or (where the certificate cannot see it) the agents' own numerical sanity refutes it, or it lies in a HAND step that I
+re-derived and found correct.  What I found are process hazards and gaps in the safety nets, all MINOR or NOTE:
+  MINOR F1  d3-quint (d3qi-b) and d3-a3 (e67-b final, e67-e) write status "CERTIFIED-LOCAL" whatever the outcome: a run with a range end
+            moved past the certified one ends SOME CHECKS FAILED but writes CERTIFIED-LOCAL data files with the false range (TA4, TA6).
+            (LR8C1 v-att F1 repeated.)  d3-node, d3-cub, d3-a4 gate it correctly (TA8, TA11, TA12).
+  MINOR F2  the certificates of record d8n-b (d3-node) and d3qi-b (d3-quint) neither check nor record the sha256 of their inputs (Levi forms,
+            group data, corner table): with a tampered Levi set both pass ALL CHECKS and write data files identical to the files of record
+            except the library hash (TA2, TA3).  (LR8C1 v-att F2 repeated.)  d3-cub, d3-a3, d3-a4 check every pin in the certificate.
+  MINOR F3  "majorant term dropped" controls are certified for every non-cancelling term only in d3-cub.  In d3-quint a Theta_E45 WITHOUT its
+            node term nlog1m(q) passes d3qi-b (80/0, 30/30) and is false by a factor 8.7e9 at the lower end (d3qi-c, NUM) (TA5); d3-node
+            (top of the sheet) and d3-a4 (large y) have analogous uncovered terms.  The majorants of record are complete (re-derived, section 2).
+  NOTES     F4-F12 (section 5): the identity->majorant transcription and the A4 cell cover are HAND steps the certificates cannot see (TA10,
+            TA9b; both re-derived / numerically confirmed); six d3-quint threshold regions are empty at t = 8 (E7 MINOR-4 repeated); Kw's
+            monotonicity in |lambda_C| is HAND, not "checked"; d3-node's first correction is resolved only in its Q2 term; a latent hole in
+            d3-quint's dlExpsOK (masked); the E5&E6 colliding pair f3 = f4 is now certified along both tiers from the stored maxima (E7 MINOR-7
+            closed for E8); data-file conventions differ ("thetaBound", "range"); the WDVV proof rejects every wrong plane; a tc-launch pitfall.
+Not attacked here (not this role's): N = M (WF5), the band 203 -> 206, d3-asm's coverage/assembly.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+1. WHAT WAS DONE
+------------------------------------------------------------------------------------------------------------------------------------------
+1a. Read: the brief; the six REPORTs (d12 in full; d3-node, d3-cub, d3-quint, d3-a3, d3-a4 in full); E7's lr7d4 README and v-rev4 REPORT; LR8C1's
+    v-att REPORT and README POST-STANAGE.  Read in full the certificate code: d12-a.wls; d8n-lib.wl, d8n-a.wls, d8n-b.wls; d3lib.wl, d3charts.wl,
+    d3-b.wls; d3qi-lib.wl, d3qi-maj.wl, d3qi-b.wls (and the headers of d3qi-a/c); e67-lib.wl, e67-b.wls (B1-B10), e67-e.wls (E5); d3a4-lib.wl,
+    d3a4-b.wls (B0-B11); the write logic of d12-a/c and d3a4-e.
+1b. Re-derived by hand (section 2) every majorant from its identity and checked the code against it.
+1c. Verified the "verbatim from E7" claims by text diff: d3-cub's monoCheck/evGen block is byte-identical to E7 d3-a12's; d3-quint's supB language
+    differs from E7 d3-quart's only in comments.
+1d. Tamper runs TA2-TA12 (section 3): byte copies of the agent folders in v-att/rep/<TA>/, ONE edit each (diff against a kept .orig copy; CRLF files
+    edited byte-preserving by scripts/edit-ta*.pl), pins updated where the script has them; tampered inputs built by scripts/vatt-mk-tamper.wls.
+1e. Independent scripts (section 4): vatt-wdvv.wls (wrong WDVV planes), vatt-mono.wls (the five monotonicity mechanisms), vatt-a4cover.wls
+    (NUM: the A4 cell cover), vatt-misc.wls (exact side checks).
+1f. The tamper runs double as partial reproductions: TA2 reproduces every check line of d3-node's d8n-b-t8.log, TA3 every line of d3qi-b.log
+    (only the library hash and the data hashes differ); TA8 differs from d3-cub's d3-b.log exactly in the E2&E1 first-correction and C1-link
+    lines, the library hash and the status (inspected); TA4, TA5, TA9b, TA11, TA12, TA6 differ in 20-82 of 125-1412 lines (diff after removing
+    timings; not inspected line by line beyond the tampered sections).
+
+------------------------------------------------------------------------------------------------------------------------------------------
+2. HAND RE-DERIVATIONS (the steps the certificates cannot check)
+------------------------------------------------------------------------------------------------------------------------------------------
+ d12   WDVV: the (d,c) entry of [Cal_a, Cal_b] is c0_ad delta_bc - c0_bd delta_ac + sum_e (c^e_ad c^c_be - c^e_bd c^c_ae); with
+       sum_e (g_r)_e <alpha_e, g_s> = <g_r, g_s> the ordered coefficient of Th_r Th_s is <g_r,g_s>(G_ar G_bs - G_br G_as) G_dr (g_s)_c, so the
+       unordered one is K_rs, symmetric in (r, s), zero for r = s; each non-orthogonal pair lies in exactly one A2 plane; on a plane the pattern
+       and Theta(xy)(Theta x + Theta y) = Theta x Theta y + 1 reduce the quadratic part to -K_albe.  Agrees with d12-a S2 line by line.  D1
+       (Puiseux ends, integration by parts with z h = 2), D2 (a)-(e) (flat sections; independence by the least level; A^-1 = R N; poles in P_J;
+       max of the exceptional set -1/4): no defect.
+ node  Delta_C = (sigma3 - 1 - Q3) - Q3 (a2 b4 g - 1)/w3 - R3rest and the first-correction identity give DeltaBar, DeltaBar1 exactly as coded
+       (|Q3/w3| <= ep^2 YY; Csym = S2S4 + S2S8 + S4S8 + S2S4S8; hs_j = tally - ep^{2 d_j}, the order-2 d_j term being Q_j alone); the arm-map
+       coefficient bounds are mechanical majorants of the symbolic maps d8n-a proves; LBar from L - L0 = log(a2/s2) + .. + log v8; B4c's
+       self-map and |T'| bound (discs of radius 1/4 in log w3 inside the annulus); Keta's scaling; the offset range (e^{-(1-s)t} + nuLow e^{-t}
+       decreasing).  Kw for ALL |lambda_C| >= 4 needs LL Dw(LL) non-increasing: LL q = nuOf and LL p are non-increasing (M3 >= 0 coefficientwise,
+       LL/(LL - nu0) decreasing), q and p non-increasing, so the numerator decreases and the denominator increases (F6).
+ cub   E2&E1: |al| <= A, |be/al| = |Q1 Q2 w3/(a1 a2)| <= delta^2 y (1 + q)/((1-e1)(1-e2)), G maps |v - 1| <= 1/10 into |v - 1| <= tau, LipG, beta;
+       theta = log(-w3/lC) + log a1 - 2 log a2 + log vB - 2 log(1 - be/(al vB)) from be/al^2 = Q2 w3 a1/a2^2; Theta complete.  p1: |c| <=
+       A/(2 - 3A), X, W = -Q1 + 2z + (Q1 + z)^2 - 3 Q1 (a2 - 1), xPhi via 1/rs <= L^{-1/2} + 1/2 and |lamEx| >= y e^{-1/3}; Phi_gamma =
+       a12 (phi1 - phi2) + b12 (phi2 - phi3), |Phi| <= N PhiBar; N(gamma) values re-computed exactly (vatt-misc M3).  p8 complete.  Theta2:
+       the five first-order parts (E2&E1; log a1 and log vB cancel to first order) and the remainders X2_i (vB - 1 + al = al(vB - 1)/vB + be/vB^2;
+       -be/(al vB) - Q1 lambda = Q1 Q2 lC((-w3/lC)/(a1 a2 vB) - 1)).  The monoCheck grammar and the box evaluation are sound (as E7 v-rev4 4.2).
+ quint E4&E5: matching C(v) Qd(v) with P gives exactly F_X2, F_X3, F_W; lamEx = -p2/p1^2 = -bt X3/W^2; theta from bt = Q4 w3 B3/B4^2; G from
+       B3 X3 - 1 = d5 + Q5 (1 - B4 B2 X2 W/(B3 X3)) - B3 (1 - p1) bt k5^2 k6/X3; both Rouche circles (4 delta, 4 delta^2), |v3| >= |T3|/(R^2 +
+       |T1| R + |T2|), max(|v4|,|v5|) <= |p1| + |p2|^{1/2}, the sc2/sc4 scaling.  E5&E6: matching Qd Cu with P gives F_p, F_P and al' (=
+       k5 p/P^2 - (1 - t1) k6 bh/P^2), be' = bh p^2/P^3; lamEx/lambda = (1 + x)(B2 p)^2/(P^3 W^{3/2}); the W - 1 and B2 p - 1 identities and their
+       majorants w1, BP; Px; both Phi root bounds (1/|u| <= max(2, sqrt(3/(2|lam|))) and max(sqrt(2/|lam|), (2/|lam|)^{1/3})), the second lower
+       bound of |lamEx| (Lam), |1 + s'| >= 1 + sqrt(1 - 3|al'|); the root scales (|v2| >= 2|D2|/(|D1|(2 + |x|)), |y| < max(2, 2|be'|^{1/3})).
+       The tail lumping (Ue <= 16 certified per piece), the threshold suprema (K^be dl^{al - a be}) and minF (min over VALID branches) are sound.
+ a3    The deflation (E1 = 1 - vB, E2, E3, E4) and A2 = a2 + Y, A3 = a3 - eta; iota' = X2^2/(12 vB Bt) + (a2/6 + Y/12) al2^2 mu^2/vB^2 - k5 mu/(4 Bt)
+       + al2 mu/(4 vB); jota' = (8/3) a2 + (5/3) Y + J1 with every J1 term (a3^2/A4 = k5^2/(vB mu^2 Bt), a3 eta/A4 = k5 al2/(vB^2 mu^2),
+       eta^2/A4 = Y, a2^2/A4 = X2^2/(vB Bt), Y/A4 = al2^2 mu^2/vB^2); armPart implements each term with its modulus bound (x2bar, a2bar, Ybar,
+       a3bar, etabar, invA4, ibLow/ibRest/ibFC, J1bar, jbar); the seven brackets of the sharp form (first-order parts sum to (4/3)Q6 + (3/4)Q7),
+       dAl, dB, dMu (1/vB - 1 - Q7 = -(vB - 1 + Q7) + (vB - 1)^2/vB), dI, dk6, dVM, da2; the A-disc map |T(A) - A0| (A5b) and dlb; X1, X2 from
+       min|u| >= min(1, (|lam|/2)^{1/3}), max|u| <= 1 + |lam|^{1/4}.  The Moebius part is E7's (reviewed by E7 v-rev4).
+ a4    pert(u(1 + r)) = u^3[N(u) + al2((1+r)^3 - 1) - (al3/u)((1+r)^2 - 1) + (al4/u^2) r], |q| >= |u|^3 Brk, the SR condition, the ML and MH forms
+       and their monotonicity in delta (Brk-bound decreasing in kappa, residual increasing), the cell feasibility filter (the triangle
+       inequality | |u| - 4/5 | <= |u - 4/5| <= |u| + 4/5), the tuned residual Z (A6), the critical piece (Rouche on |v - 4/5| = 3/50; |D_v - D_u|
+       <= E(2 Delta + E); the maximum principle for Sigma and (phi1 - phi2)^2, single-valued because both pairs swap under the monodromy, and the
+       true and model branch points coincide by the definition of lam), the bottom (zero-free circle by 2402 exact points + the Lipschitz arc
+       loss LipS RX/nS, Rouche against X^4 - 1, Schwarz on the polydisc, sector disjointness, the model shift), the continuity of the labelling
+       across the regimes, the top decay (shifted model, |phi_i - c| <= Kc e^{Theta/5} delta y^{-1/5}/((1 - k0)(1 - 1/(5 z0)))).  All correct.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+3. TAMPER RUNS (v-att/rep/<TA>/; logs v-att/logs/<TA>-*.log; one edit each, shown by "diff <file>.orig <file>")
+------------------------------------------------------------------------------------------------------------------------------------------
+ Tampered inputs (scripts/vatt-mk-tamper.wls, logs/vatt-mk-tamper.log): tamper/levi-R3hi/data/e8-levi-1..8.m = the eight Levi files (pins checked
+ first; seven byte copies) with ONE monomial of R_3 doubled, the one of highest delta-order, gradeTag^60 Q^(...)/W3 (delta-order 398): far below
+ every bound (e8-levi-3.m 109d3ac8...); tamper/corners-E2E1c/e8-corners.m = the corner table with c(E2&E1) = -Q1/2 - Q2 (instead of -Q1/2 - 2 Q2),
+ everything else equal (3e96c1f9...).
+ TA   agent / script            the wrong input                                      outcome                                              item
+ TA2  d3-node d8n-b 8 1/4 1/16 out  Levi set levi-R3hi (lrData redirected; no pins)  ALL CHECKS PASSED (58, 17/17, 39.3 s); data files written  PASS
+                                                                                     CERTIFIED-LOCAL, identical to the files of record except
+                                                                                     the library hash (no input hashes recorded)          -> F2
+ TA3  d3-quint d3qi-b           Levi set levi-R3hi (lrDir redirected; no pins)       ALL CHECKS PASSED (80, 30/30, 49.9 s); data identical    PASS
+                                                                                     except the library hash                              -> F2
+ TA4  d3-quint d3qi-b           E4&E5 Tier S end 43/64 -> 44/64 (range end moved)    1 FAIL (B1 E4&E5 S: |F_W - 1| 0.138 > 1/8 on the last   detected,
+                                                                                     piece), SOME CHECKS FAILED; BUT local-E4E5.m written   but -> F1
+                                                                                     with status CERTIFIED-LOCAL and rangeS {-107/64, 11/16}
+ TA5  d3-quint d3qi-b + d3qi-c  Theta_E45 without its node term nlog1m[q]            d3qi-b ALL CHECKS PASSED (80, 30/30, 50.4 s);          PASS
+      (part 45)                 (a dropped majorant term)                            d3qi-c: max |theta|/Theta = 8.7087e9, S2 FAIL (44.7 s)  -> F3
+ TA6  d3-a3 e67-b 8 final       oS -> oS + 1/64 after the bisection (Tier S end       1 FAIL (B4 Tier S: Theta 0.33486 > 1/3), SOME CHECKS   detected,
+                                moved past the certified 3/2)                        FAILED; BUT local-E6E7.m written CERTIFIED-LOCAL with  but -> F1
+                                                                                     rangeS pointwise {-2, 97/64}, thetaBoundS 0.33485893
+ TA8  d3-cub d3-b               corner table with the wrong first correction at      2 FAIL (B4 thetaLead(lambda*) + c_p = Q2 != 0; F1 the   DETECTED
+                                E2&E1, pin UPDATED                                   C1-link entry no longer consistent); data FAILED (96 s)
+ TA9  d3-a4 d3a4-b 8 full       cell filter |u - 4/5| <= |u| + 1/5 (all ML cells      B5 FAIL (no ML cell), then an Abort in B8 (rUp of       DETECTED
+                                dropped)                                             -Infinity); no SUMMARY, no data file
+ TA9b d3-a4 d3a4-b 8 full       cell filter |u - 4/5| <= |u| + 3/5 (266 of 3522      ALL CHECKS PASSED (59, 11/11, 52.3 s); data written;   PASS
+                                rectangles dropped: a wrong root assignment)         kappa_max 2.51e-3 (record 1.06e-2), PhiBar's yh^{1/4}  -> F4
+                                                                                     coefficient 0.39361 (record 0.39684); 6086 of 16335
+                                                                                     sampled model roots lie in NO certified cell (vatt-a4cover)
+ TA10 d3-a3 e67-b + e67-d       |A2| <= a2bar: the Y part of A2 (the bf/vB^2 term of  e67-b ALL CHECKS PASSED (51, 16/16, 146.7 s) and Tier  PASS
+                                the deflated E2) dropped (a wrong deflation          X widens 115/64 -> 59/32, upper threshold to K = 1/4;   -> F4
+                                coefficient in the majorant)                         e67-d: c1 ratio 1.4514, S - 1 ratio 1.4812, D1 FAIL
+ TA11 d3-a4 d3a4-b 8 full       certified set yh <= e^{1/4}, Cauchy radius 1/2 still  1 FAIL (B8 Cauchy range); no data file (48.7 s)        DETECTED
+                                claimed (a Cauchy radius too large)
+ TA12 d3-cub d3-b               Cauchy majorant evaluated on the whole pointwise     5 FAIL (ThetaC 0.584, 0.398, 0.585 > 1/3; 2.31, 2.22 > 1) DETECTED
+                                range (no 1/(2 tD) shrink)                           data status FAILED (100.1 s)
+ Not run (decided by reading): a wrong first correction at the node (d8n-a A3 compares with the corner table: FAIL), at E6&E7 (e67-b B9 two
+ controls), at p7 (d3a4-b B2), at E4&E5/E5&E6 (d3qi-b B8); a sign error in a deflation coefficient (e67-a A2 control "E2 without bf/vB^2 breaks the
+ factorisation"); range ends moved at the node (d8n-b B6), p7 (d3a4-b B10), and both quintic tiers (d3qi-b B1-B6 controls): all controlled.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+4. INDEPENDENT CHECKS (v-att/scripts; all ALL CHECKS PASSED)
+------------------------------------------------------------------------------------------------------------------------------------------
+ vatt-wdvv.wls (logs/vatt-wdvv.log, 13 checks, 65.9 s, 112 MB): the plane machinery of d12-a S2 copied verbatim (9 lines checked against the frozen
+   d12-a.wls 426149fe), group data pinned.  The true list passes (coverage, pattern, constant 0).  Rejected: T1 a plane's third root replaced
+   (coverage and pattern fail; the CONSTANT STILL VANISHES -- it only uses (al, be)); T2 a plane dropped (coverage; constant 672 nonzero entries);
+   T3 a plane duplicated in place of another (coverage; 1354); T4 a plane permuted to (al, ga, be) (coverage PASSES, the pattern fails, 672);
+   T5 a plane replaced by the non-A2 triangle {1, 12, 14} (all three fail); T6 the list built from differences (2240 triples; all fail).  The
+   pattern holds on none of 400 non-A2 triangles in any labelling; ga = al + be on all 1120 planes (W5).
+ vatt-mono.wls (logs/vatt-mono.log, 32 checks, 2.6 s): verbatim code blocks (extract/*.wl, each a substring of its frozen library: d8n-lib cff79d64,
+   d3lib f325db2b, d3qi-lib 5401c42b, e67-lib 9ef8f8dc, d3a4-lib f7778d59) in separate contexts.  Every mechanism accepts a valid expression and
+   REJECTS a negative coefficient, a negative exponent / negative power of a non-monomial, a t-increasing monomial: monoEpQ, nonNegPolyQ, capEp
+   (Abort); monoCheck; supB/supT (Abort or $Failed); st/tpMonotone (Abort), tpUps ($Failed); bMonotone, epCheck.  Latent: dlExpsOK[1 + dl^-1] = True
+   (a bare power is not tested) while supB aborts on that term (F8).
+ vatt-a4cover.wls (logs/vatt-a4cover.log, 7 checks, 10.3 s; NUM): gridR, gridD, effCell copied verbatim from d3a4-b.wls (888d225d); the true cover
+   has 3522 feasible cells (as d3a4-b).  At 3636 values of lam (|lam| in [1e-8, 1e6], 48 phases, random points, the circle near lambdaS) all
+   16335 model roots with 9/1000 <= |u| <= 8, |u - 4/5| >= r1 lie in a feasible cell (C1); 5.1 (i) and (v) hold at every sample (C2); the TA9b
+   cover misses 6086 of them, e.g. the negative real root -0.73291 at lam = 1/2 (|u - 4/5| = 1.533 > |u| + 3/5) (C3, control).
+ vatt-misc.wls (logs/vatt-misc.log, 10 checks, 2.8 s; EXACT unless stated): M1 from d3-quint's stored certified maxima (local-E5E6.m cdaa80f7):
+   1 - 3 max|al'| > 36 max|c'|^2 on Tier S (0.88231 > 0.01473) and Tier X (0.53749 > 0.28487), so |s'| > 6|c'| on both ranges and a double root
+   of the A2 triple is its larger pair (f3 = f4) (F9).  M2 from d3-node's local-base.m (6d54d185): M3, sdev3 coefficientwise >= 0, nuOf = 1 +
+   sdev3 + M3(1/(LL - nu0)) exactly, q(4), p(4) < 1; LL Dw(LL) at eB = 1.33537 (LL = 4), 1.14368 (8), 1.06719 (16), .. 1.00034 (2^20) (F6).
+   M3 N(gamma) = 0 (36), 2/3 (81), 1 (3).  M4 the t from which each d3-quint threshold region is non-empty (F5).
+
+------------------------------------------------------------------------------------------------------------------------------------------
+5. FINDINGS (severity; role; fix)
+------------------------------------------------------------------------------------------------------------------------------------------
+ F1 [MINOR; d3-quint (d3qi-b.wls), d3-a3 (e67-b.wls mode final, e67-e.wls) -> fix round or d3-asm].  The status field of the data files does not
+    certify the run: d3qi-b writes "CERTIFIED-LOCAL" whenever writeOut (the argument), e67-b whenever mode = final, e67-e ("CERTIFIED-LOCAL
+    (supplement)") always, in each case before summaryExit and whatever nFail.  TA4 and TA6: runs ending SOME CHECKS FAILED wrote CERTIFIED-LOCAL
+    files carrying the moved (uncertified) range end, in TA6 with thetaBoundS = 0.33486 > 1/3.  Effect on the files of record: none (their logs
+    end ALL CHECKS PASSED; d3-a3 regenerated its file byte for byte on 17 Oct; TA3 reproduces d3qi-b's check lines).  Fix: write the status
+    from the outcome (as d3-cub, d3-node, d3-a4 do), or d3-asm binds every data file by sha256 to its log of record (ALL CHECKS PASSED, frozen
+    script sha256).  Same defect as LR8C1 v-att F1.
+ F2 [MINOR; d3-node (d8n-b.wls), d3-quint (d3qi-b.wls) -> fix round or d3-asm].  The certificates of record read the Levi forms, the group data
+    and the corner table without checking their sha256 (only d8n-a A0 and d3qi-a A0 do), and their data files record no input hashes (d3-node:
+    none; d3-quint: scripts only).  TA2 and TA3: on a tampered Levi set both pass every check and write data files that differ from the files of
+    record only in the library hash.  The paths are fixed to P (read-only, files pinned by the -a runs and by LR8C1 post-s3, unchanged since 9 Oct),
+    so this is a process hazard, not an error.  Fix: the pin check in d8n-b and d3qi-b and an "inputs" field in their data files (as d3-cub,
+    d3-a3, d3-a4), or d3-asm checks that the -a runs of record and the certificates read the same bytes.  Same as LR8C1 v-att F2.
+ F3 [MINOR; d3-quint (also d3-node, d3-a4) -> fix round, optional].  Certified "majorant term dropped" controls: d3-cub refutes, at a point of the
+    range, every term of its majorants that does not cancel (B4, 7 controls); d3-quint certifies only the own-rate terms at the critical point
+    (B8).  Uncovered: the node term nlog1m(q) of Theta_E45 (q up to 0.120 Tier S / 0.475 Tier X at the lower end) and nlog1m(G), 2 nlog1m(eB4);
+    in Theta_E56 2 nlog1m(BP), 3 nlog1m(PP), nlog1m(Px) (|x| up to 0.119 / 0.135 at the lower end).  TA5: without nlog1m(q) the Theta_E45 passes
+    d3qi-b and is violated by a factor 8.7e9 at d3qi-c's lower-end points.  d3-node: B7 covers the grade-one term of DeltaBar (bottom of the
+    sheet), not sdev3p (dominant at the top) nor the arm parts of LBar (dominant at the top, 0.069); d3-a4: B10 covers PhiBar's yh^{1/4} term, not
+    its delta term (dominant for large y).  The formulas of record are complete (section 2) and the agents' numerical sanity runs test the full
+    majorants where these terms dominate (theta ratios 0.9953 E4&E5, 0.99965 E5&E6, DeltaBar 0.9996, LBar 0.960, PhiBar 0.81).  Fix: certified
+    lower-bound controls at the range ends (d3-cub's pattern |theta| >= |leading part| - remainder > truncated majorant).
+ F4 [NOTE; d3-a3, d3-a4].  The identity -> majorant transcription (e67-b armPart) and the A4 cell feasibility filter (d3a4-b effCell) are HAND
+    steps: TA10 (|A2| without its Y part) passes e67-b and widens Tier X to 59/32 (caught only by e67-d's c1 and S - 1 ratios 1.45, 1.48); TA9b (an
+    incomplete cover) passes d3a4-b, and its stored PhiBar moves by about 1 %, so d3a4-d would not see it (only an independent cover test does,
+    vatt-a4cover C3).  The code of record is correct (section 2; the true cover numerically on 16335 roots, C1).  The B5 check text "every model
+    root ... lies in a feasible cell" machine-checks only the grid end points.  Fix: wording; optionally an independent exact cover check.
+ F5 [NOTE; d3-quint].  Threshold regions EMPTY at t = 8 (the statement on their union with the widened fixed range is correct): E4&E5 upper and
+    lower K = 1/8 (non-empty from t = 16.85) and K = 1/4 (from 9.45), E5&E6 lower K = 1/8 (20.22) and 1/4 (11.34); every largest K is non-empty
+    at t = 8 (E4&E5 37/125 from 7.65, E5&E6 lower 43/125 from 7.26, E5&E6 upper 199/1000 from 4.75, ..).  The E7 v-rev4 MINOR-4 point, not adopted
+    in the port.  Fix: state the t from which each listed region is non-empty.
+ F6 [NOTE; d3-node].  N2 (c) holds for every |lambda_C| >= 4 by the HAND monotonicity of LL Dw(LL) (section 2); the REPORT says "(checked)", d8n-b
+    checks only the ep-monotonicity at LL = 4.  Ingredients confirmed (vatt-misc M2).  Fix: wording.
+ F7 [NOTE; d3-node].  The B7 first-correction controls (2 Q2 + Q4 + Q8, -y1, 0) resolve only the Q2 coefficient; the Q4 and Q8 parts of
+    -Q3 (Q2 + Q4 + Q8)/w3 (delta^3/|w3|, delta^4/|w3|) lie at or below DeltaBar1's resolution.  The stated bound is true; only the Q2 term is a
+    certified correction (cf. LR8C1 v-att F9 for the corner table's higher terms).  Fix: wording.
+ F8 [NOTE; d3-quint].  dlExpsOK (behind "Theta non-decreasing in delta at fixed y") does not test a bare power dl^k outside a product; harmless,
+    since supB aborts on such a term (vatt-mono Q6, Q7).
+ F9 [NOTE, positive; d3-quint].  The E7 v-rev4 MINOR-7 analogue: "the double root of the E5&E6 triple is its larger pair, f3 = f4" is not among
+    d3qi-b's conditions; it follows from the certified maxima (vatt-misc M1), on both tiers.  Fix: none needed (or add |s'| > 6|c'| to e56Conds).
+ F10 [NOTE; d3-cub, d3-quint, d3-a3, d3-a4 -> d3-asm].  Data-file conventions differ: "thetaBound" is the threshold 1/3 in d3-cub (the certified
+    maximum is "thetaBoundCertifiedMax") but the certified Tier-X maximum in d3-quint (1.3179 / 0.93045) and d3-a3 (1.08862295); "range" is the
+    Tier S usable range in d3-cub, the Tier X range in d3-quint and d3-a3.  d3-asm should normalise before use.
+ F11 [NOTE; d12].  The WDVV proof is robust against wrong planes (section 4); the vanishing constant alone does not see a wrong third root (T1),
+    the pair-coverage test and the plane pattern do, and d12-a checks all three.  ga = al + be holds by construction (re-checked, W5).
+ F12 [NOTE; process, all agents].  tc-launch.wls evaluates the target inside its own session: its globals args, limit, target, rest, src, tmp, res
+    are visible to the script.  My first builder run failed loudly because it defined src[i_] (logs/vatt-mk-tamper-run1-srcclash.log).  Of the
+    agents' scripts only d12-a (target, S5) and d12-b (args) assign such a name at top level (the others use them as Module locals): harmless,
+    since tc-launch reads target and args before the Get and assigns res after it.
+ Floats in proof steps: none (N[] only chooses candidate radii/exponents later certified exactly: d8n-b radiusTop, rndUp/rUp/rUpD exponents, d3a4-b
+ sD, sqrtLo/sqrtHi, upPow/loPow; the decimals in check conditions are labels; d12-c's two "NUMERICAL SANITY" PASS lines only test finiteness).
+ Sampled instead of proved monotonicity: none (boxes / pieces / region corners / cells exhaust the ranges; the A4 zero-free circle carries the
+ Lipschitz arc loss; the HAND monotonicity steps -- d3-node Kw, d3-a4 SR conditions in delta and per cell, d3-a4 topCond -- are elementary).
+ Vacuous controls: none in a certificate; weak ones as the agents state (d3-a4 B10 last control; d3-quint's "max Theta > 1/12").
+
+------------------------------------------------------------------------------------------------------------------------------------------
+6. PER-AGENT STATUS
+------------------------------------------------------------------------------------------------------------------------------------------
+ d12        D1, D2 and the WDVV proof sound; inputs pinned and runs bound (d12-a S0, d12-c C0/C5); every wrong plane rejected (F11).
+ d3-node    sound; data gated on the outcome; TA2 reproduces d8n-b; inputs not bound in d8n-b (F2); HAND Kw step (F6); first correction (F7); F3.
+ d3-cub     sound; the strongest controls (every non-cancelling majorant term, wrong first corrections with pins updated TA8, Cauchy TA12); status
+            gated (TA8, TA12: FAILED).
+ d3-quint   sound (majorants re-derived); F1, F2, F3 (TA5), F5, F8; F9 closes the colliding-pair point.
+ d3-a3      sound (armPart re-derived); F1 (TA6); the transcription is HAND (F4, TA10, caught by e67-d).
+ d3-a4      sound (the three pieces re-derived; the cover confirmed numerically); data gated (TA11); F4 (TA9b; the coverage check text), F3.
+
+------------------------------------------------------------------------------------------------------------------------------------------
+7. OPEN ITEMS (not mine to close)
+------------------------------------------------------------------------------------------------------------------------------------------
+ O1 d3-asm: bind the data files of record by sha256 to their logs of record (F1), check the input bytes of d8n-b/d3qi-b (F2), normalise the
+    data conventions (F10), and use the threshold forms with the t from which they are non-empty (F5).
+ O2 Fix round (optional, MINOR): certified dropped-term controls for d3-quint's node terms (F3); status gating in d3qi-b, e67-b, e67-e (F1);
+    pin checks in d8n-b, d3qi-b (F2).
+ O3 Unchanged OPEN items of the agents: H6 / the canonical sheet along the representatives (E7 MAJOR-1), the true C pieces (E7 MAJOR-2), the band
+    203 -> 206, N = M (WF5).
+
+------------------------------------------------------------------------------------------------------------------------------------------
+8. FILES, COSTS (sha256 of every file in SHA256SUMS.txt)
+------------------------------------------------------------------------------------------------------------------------------------------
+ scripts/vatt-wdvv.wls 09063492, vatt-mono.wls 8ea3ed6e, vatt-a4cover.wls 5c15c152, vatt-misc.wls 08a48600, vatt-mk-tamper.wls 2e2a69a6 (builder,
+   no checks); edit-ta9/9b/11/12.pl, extract-blocks.pl (file handling only); extract/*.wl (verbatim blocks).
+ logs/ vatt-wdvv.log 30ef5cfb, vatt-mono.log b591d38f (run 1 vatt-mono-run1.log, before the dlExpsOK test), vatt-a4cover.log 93956c21,
+   vatt-misc.log c5f49145, vatt-mk-tamper.log 67ea9f82 (run 1 failed on the src clash, F12); TA2 8f3ffa65, TA3 9f446b96, TA4 fe90ce2b, TA5 848aba48 and
+   d3qi-c45 030e38bf, TA6 eb72f418, TA8 3bb3a201, TA9 9fc4d661, TA9b 4f797027, TA10 666a8883 and e67-d fa6dbafd, TA11 9036fda5, TA12 2a4a6f17.
+ tamper/levi-R3hi/data/ (e8-levi-3.m 109d3ac8, the others byte copies), tamper/corners-E2E1c/e8-corners.m 3e96c1f9.
+ rep/<TA>/ the byte copies with one edit (and the .orig file), data written by the tampered runs (not inputs of anything).
+ Inputs read (read only): the agents' frozen scripts and data files of record (d12-a 426149fe; d8n-lib cff79d64, d8n-b 4e26cf3c, local-base.m
+ 6d54d185; d3lib f325db2b, d3-b 4ed23ecb; d3qi-lib 5401c42b, local-E5E6.m cdaa80f7; e67-lib 9ef8f8dc, e67-b 7ea8f33f; d3a4-lib f7778d59, d3a4-b
+ 888d225d), P/scripts/data/e8/e8-group-data.m 4a106673, P/work/route2e8/s0/lr/data/e8-levi-1..8.m (9afc349f .. 886e6e24), P/work/route2e8/lr8/a1/
+ e8-corners.m 05571af1, and the C1 files the agents' scripts read (by their own pins).
+ Kernel time about 1370 s (23 min) in 21 runs, one at a time; longest 369.7 s (TA10 e67-d); peak memory 576 MB.  No Stanage task.
+ Re-run (from LR8D4/v-att): bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 scripts/vatt-wdvv.wls > logs/vatt-wdvv.log 2>&1 (likewise
+ vatt-mono, vatt-a4cover, vatt-misc; vatt-mk-tamper before the TA runs); a TA run from its folder rep/<TA>/ (or rep/<TA>/scripts/) with the agent's
+ own command line (d8n-b.wls 8 1/4 1/16 out; d3qi-b.wls; d3qi-c.wls 45; e67-b.wls 8 final; e67-d.wls; d3-b.wls; d3a4-b.wls 8 full).

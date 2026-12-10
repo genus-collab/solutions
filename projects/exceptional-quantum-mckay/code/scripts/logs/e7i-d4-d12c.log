@@ -1,0 +1,40 @@
+[tc-launch] running d12-c.wls with args {} under a hard limit of 600 s
+[pkg] e7-iritani package: script <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7d4/d12/d12-c.wls; inputs <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/data; outputs <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani
+d12-c.wls   Thu 8 Oct 2026 19:19:49   folder <scratch>\scratchpad\e7pk\stage\scripts\e7-iritani\route2e7\lr7d4\d12\
+  input <scratch>\scratchpad\e7pk\stage\scripts\e7-iritani\route2e7\lr7d4\d12\data\d12-a.m  sha256 8cdbd12a4eb484b36b63dabb43b7d4effb8f023a31db60cc0e12e5460ae078d3
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/logs/e7i-d4-d12a.log
+  input <scratch>\scratchpad\e7pk\stage\scripts\e7-iritani\route2e7\lr7d4\d12\logs\d12-a-5.log  sha256 8bafd916a1560105678defda8902e43f324b24a7c1bddbbe3282f661f5a0dc00
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/logs/e7i-d4-d12b.log
+  input <scratch>\scratchpad\e7pk\stage\scripts\e7-iritani\route2e7\lr7d4\d12\logs\d12-b-1-n4.log  sha256 908c4e901005548331350194a705f389548727fea14ef440cb3f98085e98dec4
+  input <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/@project/work/route2e7/lr7/p3/e7-JZ-leading.m  sha256 8d0a40f957a2c24fd851a4c3bb048716f50e559ef2c983672c48f85d3de9133a
+
+=== C1  the final logs   [2.8 s]
+PASS  logs/d12-a-5.log: ALL CHECKS PASSED, 0 failed, no FAIL line
+PASS  logs/d12-b-1-n4.log: ALL CHECKS PASSED, 0 failed, no FAIL line
+PASS  CONTROL detected: the development log logs/d12-a-1.log (one failed check) is not accepted
+  d12-a: {{69, 0, 19, 19}};  d12-b: {{27, 0, 5, 5}}
+PASS  the counts of d12-a's final log agree with those stored in data/d12-a.m
+
+=== C2  the leading terms against lr7/p3   [2.8 s]
+PASS  leadingTermsPath of data/d12-a.m equals leadingTermPath of e7-JZ-leading.m in all 8 columns (exact)
+PASS  CONTROL detected: the columns E2&E1 and E4&E5 exchanged: the comparison fails
+
+=== C3  read back: R M = A^{-1}_pred, det R   [2.9 s]
+PASS  det R = 16 q^22
+PASS  R(q) M(h) - A^{-1}_pred(h) = 0 in all 64 entries (as read back from data/d12-a.m)
+PASS  CONTROL detected: M with its first two rows exchanged: R M != A^{-1}_pred
+
+=== C4  numerical sanity (not a proof): finiteness at two points of Omega   [2.9 s]
+PASS  h = -1/50 - I: M(h), A^{-1}_pred(h) and the leading terms at t = 10 are finite complex numbers
+  h = -1/50 - I:  max |M_bc| = 5.56767222444714929574874044943896`5.*^13,  max |R M - A^{-1}_pred| = 0``5.344407454807922
+PASS  h = -3/10 + I/5: M(h), A^{-1}_pred(h) and the leading terms at t = 10 are finite complex numbers
+  h = -3/10 + I/5:  max |M_bc| = 1.`5.,  max |R M - A^{-1}_pred| = 0``30.493031854679035
+
+=== write data/d12.m   [3. s]
+[pkg] write -> <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7d4/d12/data/d12.m
+  written <scratch>\scratchpad\e7pk\stage\scripts\e7-iritani\route2e7\lr7d4\d12\data\d12.m  sha256 3103bf9ffea2567e898ffe4eca1b7dc77035933df1bfbdf5c888f7364df70a4a
+PASS  data/d12.m reads back as an Association with the statements, R, M, A^{-1}_pred and the column data
+
+=== SUMMARY   [3. s]
+  checks: 12 passed, 0 failed;  controls: 3 of 3 detected   [3. s]
+ALL CHECKS PASSED

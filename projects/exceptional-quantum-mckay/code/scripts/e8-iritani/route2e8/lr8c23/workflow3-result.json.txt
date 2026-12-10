@@ -1,0 +1,908 @@
+{
+  "summary": "E8 stage 3, workflow 3 (lr8c23): C2 link at t1 = 5 on F, C3 stability for t >= 5 (two independent implementations), review, fixes, bundle e8-lr-c3 if needed, assembly, C4",
+  "agentCount": 8,
+  "logs": [
+    "build: c2-link DONE [CERTIFIED-LOCAL (all of C2; no Stanage piece)]; c3-one DONE [CERTIFIED-LOCAL: every piece of both covers and both tails; no piece is PENDING-STANAGE.]; c3-two DONE [CERTIFIED-LOCAL (complete; no piece pending for Stanage). Conditional only on (H2) N = (0,8,7,7,7,8,7,7,7), which is stage C2.]",
+    "review: RIGOROUS / RIGOROUS; CRITICAL/MAJOR: 0",
+    "assembly: DONE [CERTIFIED-LOCAL. Every piece of the four covers is certified locally: c3-one A (11 pieces + tail) and B (10 + tail), c3-two T1 = 12 (14 + tail) and T1 = 20 (30 + tail). Nothing is PENDING-STANAGE, and there is no task for the bundle agent.]; bundle: DONE"
+  ],
+  "result": {
+    "c2": {
+      "role": "c2-link",
+      "verdict": "DONE",
+      "summary": "The E8 link (the analogue of lem:E6Iencl (c) and eq:E6IN) is certified at t1 = 5 for all nine tracker labels. N = (0, 8, 7, 7, 7, 8, 7, 7, 7) in tracker order (1, 2, 2', 3, 3', 4, 4', 5, 6). Label map: 1 C+, 2 p7, 2' p1, 3 E6&E7, 3' p8, 4 E5&E6, 4' E2&E1, 5 E4&E5, 6 C-. The proof holds on both certified enclosures of ell^trk(5): fx-14 startBalls and fx-13 endBalls. The same N and map also pass, as checks, at the seven ball sets at 21/4, 11/2, 23/4 and 6.\n\nThe tracker balls are continued logarithms, principal as t -> 0+ (sigma = (0, 1, -1, 0, 0, 1, 0, 0, -1)), in defdata label order. startBalls and endBalls enclose ell^trk at T1 and T2; this was read from the pinned vtrack-job/vt-core and the exact subinterval chain.\n\nBefore any input was used, the anchor 0e43a0cc and all 33 pinned files were verified. assembly.m was read with the assembler's own data reader. The boundary lemma H1 was re-checked at 5, 21/4, 11/2 and 23/4.\n\nCertified margins at t1 = 5:\n- C pair real-part gap >= 0.325986 (0.197073 at t = 6).\n- Other gaps >= 3.4438.\n- Lift margins >= 3.1415.\n- ell1 ball radii <= 8.1e-118; tracker radii <= 1.4e-24.\n\nStep 7 (hand argument) then gives three results:\n- Each tracker label is its corner on [5, 6].\n- The continued log satisfies the C1 enclosure with this N_b for every t >= 5.\n- Exact position formulas hold: y_b = (-113/12, 73/12, 89/20, 313/60, 83/15, 191/30, 331/60, 11/2, 55/12). The only same-argument pair is the node pair (1, 6). The closest other pairs are pi/60 apart: (4', 5) and (3', 4').\n\nReconciliation with v-kraw2: N^pr_b = N_b - k_b with k = (-5, 3, 2, 3, 3, 3, 3, 3, 2) = round(y_b/2). This is certified at the ball sets of t = 5, 21/4, 11/2 and 6, including against v-kraw's Krawczyk squares, and proved for every t >= 5 by an exact bound. The tightest case is E6&E7: 0.0143 against 13 pi/60.\n\nRuns:\n- link-a.wls: 297 passed, 0 failed, 143 of 143 controls refused, 11 s kernel, 118 MB.\n- link-c.wls (numerical sanity): 18 passed, 4 of 4 controls refused, 4 s. Its first run failed one sanity check because my a-priori threshold was wrong; I diagnosed it and fixed the test.\n- verdict-recheck.sh gives CERTIFIED (0, 6]; its control with a wrong ANCHOR gives NOT CERTIFIED.\n\nNothing needs Stanage.",
+      "established": [
+        "[CERT] At t1 = 5, for each tracker label b, on fx-14 startBalls and again on fx-13 endBalls: (others) the ball misses ell1_c(5) + 2 pi i Z + closed disc(0, E_c(5)) for every c != b, by real parts. (lift) |Im(z_b - z'_b)| + rho_b + rho'_b + E_b(5) < pi with N = (0, 8, 7, 7, 7, 8, 7, 7, 7). Margins: C-pair gap >= 0.325986; other gaps >= 3.4438; A1 corners 4', 5, 3' separated by >= 5.00; lift margin >= 3.1415 (link-a A3).",
+        "[HAND, Step 7a-d] Given inputs (i)-(iii): for t in [5, 6], exp ell^trk_b(t) = u_b(t), i.e. tracker label b is the corner 1 C+, 2 p7, 2' p1, 3 E6&E7, 3' p8, 4 E5&E6, 4' E2&E1, 5 E4&E5, 6 C-. The continuation ell_b of ell^trk_b along u_b satisfies ell_b = ell1_b + 2 pi i N_b + theta_b with |theta_b| <= E_b(t) for every t >= 5.",
+        "[CERT, checks] The same N and map pass others, lift, own and inside at 21/4 (fx-14 end, fx-15 start), 11/2 (fx-15 end, fx-16 start), 23/4 (fx-16 end, fx-17 start) and 6 (fx-17 end). sup |theta|/E at t = 6 is up to 0.999927 (p8): E_b is nearly sharp at p8, p1, E5&E6, E4&E5.",
+        "[EXACT] Positions: ell1_b + 2 pi i N_b = L t + l_p + i pi y_b + psi_b. y_b = (-113/12, 73/12, 89/20, 313/60, 83/15, 191/30, 331/60, 11/2, 55/12); y_b mod 2 = LR8/a1's largeTArgOverPi. l_p = (0, -log(3125/256), -log(27/4), -log(256/27), -log 4, -log(27/4), -log 4, -log 4, 0). Only the node pair (1, 6) has the same argument (y difference -14). The closest other pairs are pi/60 apart: exactly (4', 5) and (3', 4').",
+        "[CERT] At all nine ball sets the real parts are strictly ordered 6 < 1 < 4' < 5 < 3' < 4 < 2' < 3 < 2 (C1's order). Label 2 (p7) is the far-end label; the certificate's single far switch 1 -> 2 lies in [1/2, 1].",
+        "[CERT + HAND] Reconciliation with LR8C1/v-kraw2: k_b = N_b - N^pr_b = (-5, 3, 2, 3, 3, 3, 3, 3, 2) = round(y_b/2). At the seven ball sets of t = 5, 21/4, 11/2, 6, Im ball - 2 pi k_b lies in (-pi, pi) and the shifted ball meets v-kraw's Krawczyk square (M = N^pr). For every t >= 5, |Im ell_b - pi y_b| <= B_b < pi (1 - |y_b - 2 k_b|) exactly, so Log u_b = ell_b - 2 pi i k_b and N^pr_b = (5, 5, 5, 4, 4, 5, 4, 4, 5).",
+        "[CERT] Inputs bound: anchor 0e43a0cc and its 33 pinned files; VERDICT; assembly.m 8451084f (data reader; manifest 14 keys; 25 pieces tiling (0, 6]); start/theory; fx-13..fx-17 (hashes = assembly record, CERTIFIED, fixed, no events, manifest, exact chain); boundary lemma H1 re-checked at 5, 21/4, 11/2, 23/4; coefficient files 28904148 / 6d98e6c6 and crt.log; C1 file 6afcd0bb = LR8/a1 corner table.",
+        "[file-based] verdict-recheck.sh (the pinned verdict-e8.sh, changed only in its cd and output lines): VERDICT CERTIFIED (0, 6] with ANCHOR = 0e43a0cc. Control with a wrong ANCHOR: NOT CERTIFIED. The project's VERDICT.txt is unchanged.",
+        "[NUM] link-c: the tracker roots equal C1's truth roots (Newton on the exact coefficients) to 6.4e-109 relative at t = 5 and 6 under the certified map; the C-pair and (4', 5) exchanges are refused; the start regime is consistent with log 2 + i pi sigma_b + Log(1 + t V_b(0)/Lambda0)."
+      ],
+      "openItems": [
+        "None for C2, given inputs (i)-(iii).",
+        "Cited, not re-proved: (i) the certificate's own theorem ((C1')-(C3'), reviewed tracker S2.10/S2.11 under anchor 0e43a0cc); (ii) the coefficient certificate 6d98e6c6 / 28904148 (its CRT bound rests on the user's T_k data) together with H-C3, 'the E8 curve is the characteristic polynomial', an INPUT by decision D-11; (iii) C1 (UNCONDITIONAL given its inputs I1-I4).",
+        "Not asked and not done: C3 (stability for t >= 5) and C4 (review).",
+        "Packaging: link-a.wls and link-c.wls read P by absolute path; they need the work/README.md location block when the main session archives this folder into P/work/route2e8 (D-1)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/c2-link/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8c23/c2-link/REPORT.txt",
+        "<scratch>/scratchpad/lr8c23/c2-link/link-a.wls",
+        "<scratch>/scratchpad/lr8c23/c2-link/lib/link8-lib.wl",
+        "<scratch>/scratchpad/lr8c23/c2-link/lib/vt-arith.wl",
+        "<scratch>/scratchpad/lr8c23/c2-link/link-c.wls",
+        "<scratch>/scratchpad/lr8c23/c2-link/verdict-recheck.sh",
+        "<scratch>/scratchpad/lr8c23/c2-link/data/link.m",
+        "<scratch>/scratchpad/lr8c23/c2-link/logs/link-a.log",
+        "<scratch>/scratchpad/lr8c23/c2-link/logs/link-c.log",
+        "<scratch>/scratchpad/lr8c23/c2-link/logs/verdict-recheck.txt",
+        "<scratch>/scratchpad/lr8c23/c2-link/SHA256SUMS.txt"
+      ],
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "E_b is nearly sharp at p8, p1, E5&E6, E4&E5",
+          "detail": "sup |theta_b|/E_b reaches 0.999710 (p8, t = 5) and 0.999927 (p8, t = 6); also 0.9965-0.999 at p1, E5&E6, E4&E5. This is valid and not used by the link (only others and lift are), but C3 must not count on any slack in E_b at these corners."
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "K5 control uses E/20, not E7's E/10",
+          "detail": "At C- the ratio sup |theta|/E = 0.0805 at t = 5, so E/10 is not a violation there. E/20 is a violation for every label and is the control used."
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "link-c run 1: one sanity check failed (wrong a-priori threshold), diagnosed",
+          "detail": "S5 assumed |ell^trk(1/10000) - log 2 - i pi sigma| < 0.01. The start slopes reach |V| = 4087 (label 1), so the deviation is 0.204, equal to Log(1 + t V(0)/Lambda0) (dev/diag-start.wls). S5 now compares with the start formula and tests the branch. Numerical sanity only; no certified check was changed."
+        }
+      ],
+      "checks": "link-a.wls (f7ee3314): 297 PASS, 0 FAIL, 143/143 controls refused; 11 s kernel, 118 MB. By section: A0 69, A0b 4, A1 2, A2 2, A3 55, A4 63, A5 15, A6 10, A7 76, A9 1. Controls: K1 18, K2 37, K3a-d 36, K4 1, K5 9, K6 2, K7 6, K8 4, K9 7, K10 1, K11 3, K12 19. link-c.wls (70379155, numerical sanity): 18 PASS, 4/4 controls, 4 s. verdict-recheck.sh: CERTIFIED (0, 6]; wrong-ANCHOR control gives NOT CERTIFIED. data/link.m sha256 744b05d79c57d1651deecee9125ac80439344f9b13ff05c960a789cb8464315c.",
+      "status": "CERTIFIED-LOCAL (all of C2; no Stanage piece)",
+      "stanageTasks": "none (the whole certificate runs in 11 s of kernel time locally)"
+    },
+    "one": {
+      "role": "c3-one",
+      "verdict": "DONE",
+      "summary": "I proved the E8 analogue of thm:E6Istab for every t >= 5, assuming C1's enclosures and the lifts N = (0,8,7,7,7,8,7,7,7) (stage C2, checked in parallel by c2-link). Every clause asked for is certified: (A), (B0), (B1) with a constant sign for every crossing pair and every plateau pair, (B2), (S4) with the start-wedge radius of finding M1, and in addition (S3). That is 5368 conditions, each certified on two complete covers of [5, oo) in exact rational interval arithmetic: cover A is 11 pieces of [5,20] plus a tail box t >= 20; cover B is 10 pieces of [5,12] plus a tail box t >= 12. No piece needed bisection and no condition changes sign on [5, oo). Unlike E7, every plateau side is constant: their large-t forms vanish only at t* = 2.116 < 5. The consequence, by hand with lem:E6Itaut: the nine canonical bend lists are valid for all t >= 5, their classes are constant, and the combinatorial type equals LR8/b1's skeleton field by field (9 starts, 582 crossing lift intervals, 229 vertices = 56 counterclockwise C-turns (8 hairpins) + 54 U-turns + 119 passes, 874 events). The two lift conventions are consistent: principal lifts M = (5,5,5,4,4,5,4,4,5), equal to v-kraw2's, and N - M = (-5,3,2,3,3,3,3,3,2) is the winding of the continued logarithm relative to the principal branch. A pilot cover part took 167 kernel s, so everything ran locally on frozen code: the runs of record took 2088 kernel s, the longest 294 s. All runs of record end ALL CHECKS PASSED: 163 checks and 29 of 29 controls in the certificate runs (s8-a, s8-b, s8-c, s8-d), plus 18 checks and 2 controls in the numerical sanity run s8-n. Every piece is CERTIFIED-LOCAL; there is no Stanage task.",
+      "established": [
+        "(A) EXACT+BALL, all t >= 5: for all 36 pairs, 0 < |m_ab| < 2 pi with a constant sign (72 margins). The node pair (C+, C-) is the only pair with the same limiting argument; it is decided by its first corrections: m_16 = 4 sin(pi/20) s + O(s^3), certified m_16/s >= 0.6191 (limit 0.62574). The closest other pairs, (4',5) and (3',4'), differ by pi/60: certified |m| >= 0.04970 (limit 0.05236).",
+        "(B0) BALL: the strict level order holds, sign Re(ell_a - ell_b) = sign(L_a - L_b), normalised margin >= 0.688. The C pair has Re(ell_1 - ell_6) >= 3.926 s (limit 4 cos(pi/20) s). So label 2 (p7) is the unique maximum and the far end is e_f = log 50 + Re ell_2 + i pi k0. This restates C1's modulus order 6<1<4'<5<3'<4<2'<3<2.",
+        "(B1) BALL + window lemma (sup|psi+theta| <= 0.172 < pi/2, leading heights in pi Z/60): no obstacle (c, n), for any label, lift or the own start (34 own-start pairs), lies on any edge, for any t >= 5. Inside the windows there are 4897 pairs: 1166 regular crossings, 114 plateau pairs, 1185 same-level pairs, 384 last-edge pairs, 938 far-behind pairs and 1110 far-beyond pairs. The sign of c is constant for every crossing pair and every plateau pair. The plateau sides are +1 on the incoming leg and -1 on the outgoing leg at all 56 C-turns.",
+        "(B2) BALL: side*T > 0 at all 221 non-hairpin bends. The 8 hairpins sit at (1,1) between two visits of (3,-6). Every turn grows like t; the p1 passes have side*T/t >= 2.674, although their turning angle is about 0.108/t.",
+        "(S3) BALL+EXACT: every C-level vertex is a C+ lift (1,k) with both legs to the right. Its partner (6,k-7) is V - 4r(1+eps) with |eps| <= 0.005708 (hand cancellation through artanh, then exact evaluation; the true value at t = 5 is 0.005634). The partner lies behind the vertex on both legs (113 margins, including the start of T[1]).",
+        "(S4) BALL: outward starts for 1, 2', 3', 4, 4', 5, 6; inward and clockwise for 2 and 3. Every first edge has | |theta| - pi/2 | > pi/4, which implies both b1's and b2's wording. The partner (1,8) of the start of T[6] lies in the open first quadrant (direction pi/20 +- 0.0058) and the first edge of T[6] falls. The start wedge, out to the nearest other corner level, contains no obstacle (HAND, on these certified inputs).",
+        "Lift conventions reconciled (BALL+EXACT): Log u_b = ell1_b + 2 pi i M_b + theta_b for all t >= 5 with M = (5,5,5,4,4,5,4,4,5) = v-kraw2's lifts, so ell_b = Log u_b + 2 pi i (N - M) with N - M = (-5,3,2,3,3,3,3,3,2).",
+        "Exact form of the positions (EXACT): ell1_b + 2 pi i N_b = L t + l + i pi y + psi, checked symbolically against C1's ell1 for all nine labels. Every margin decomposes exactly as M00 + tA + B + Q. There are no crossings of order 1/t or degenerate to all orders, and no bounded turns.",
+        "Consequence, Step 6 (HAND with lem:E6Itaut): the canonical bend lists are valid and their classes constant on [5, oo); there is no same-argument event, insert, release or far-end switch. The combinatorial type equals LR8/b1's b1-geom.m skeleton in every start, edge (582 crossing intervals with gap and nBelow) and vertex (229), and agrees with its 168 plateau rows and 6 startC rows. LR8/b1's (S1)-(S5) are therefore certified for t >= 5, given N.",
+        "Controls, all detected: flipped signs; psi omitted; C corrections exchanged (refuses exactly the 231-condition C set); conjugate branch arg r = -pi/20 (refuses the node pair and the 114 plateau pairs, but not the C pair); wrong N for p7, E6&E7 and C- (only conditions involving that label refused); far end at log(1/50) and far end over E6&E7 (only last edges and last bends refused); E x 1000; tiling gaps; tampered certificate parts and skeletons in the assembly."
+      ],
+      "openItems": [
+        "Hypothesis (H): the values N = (0,8,7,7,7,8,7,7,7) of the continued logarithms are stage C2 (c2-link, in parallel). The theorem is stated with them, as thm:E6Istab is stated with eq:E6IN.",
+        "Cited, not re-proved: C1 (unconditional given its inputs I1-I4) and lem:E6Itaut (used verbatim).",
+        "Two hand arguments on certified inputs, for the C4 review against LR8/b1's rules (a4) and (a5): (S3) 'outside the turn' and the (S4) start wedge out to the nearest other corner level (REPORT section 5).",
+        "That the certificate's canonical classes on [3/2, 6] continue as the classes certified here is for C2 and c3-asm; this report proves constancy on [5, oo) given N.",
+        "The independent second implementation is c3-two (not read). Packaging into scripts/ (rule 11) is not done; the scripts read P by absolute path."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/c3-one/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8c23/c3-one/REPORT.txt",
+        "<scratch>/scratchpad/lr8c23/c3-one/data/stab-one.m",
+        "<scratch>/scratchpad/lr8c23/c3-one/data/stab-one-type.txt",
+        "<scratch>/scratchpad/lr8c23/c3-one/data/s8-conds.m",
+        "<scratch>/scratchpad/lr8c23/c3-one/data/s8-cert-A-p1of3.m (and p2, p3; B-p1..p3)",
+        "<scratch>/scratchpad/lr8c23/c3-one/s8-lib.wl",
+        "<scratch>/scratchpad/lr8c23/c3-one/s8-a.wls",
+        "<scratch>/scratchpad/lr8c23/c3-one/s8-b.wls",
+        "<scratch>/scratchpad/lr8c23/c3-one/s8-c.wls",
+        "<scratch>/scratchpad/lr8c23/c3-one/s8-n.wls",
+        "<scratch>/scratchpad/lr8c23/c3-one/s8-d.wls",
+        "<scratch>/scratchpad/lr8c23/c3-one/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8c23/c3-one/stanage/NO-TASKS.txt"
+      ],
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "The last edges need c, not f (E8-specific)",
+          "detail": "The nine last edges run from a lift of p7 to the far end. Their horizontal extent is log 50 but their vertical extent reaches about 8 pi. For obstacles below such an edge the foot f is dominated by Im(O-A)Im(B-A) up to about t = 40, so E7's far-behind margin f < 0 would change sign at finite t. The 384 last-edge pairs are certified with the crossing function c instead: its leading coefficient is -(L_O - 210) pi dy_edge, and the certified F >= 71.27.",
+          "fix": "c3-two and the C4 review should use, or check, the same choice; nothing to change in the proof.",
+          "role": "c3-one"
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "The partner-direction bound needs the cancellation done by hand",
+          "detail": "Evaluating (H_1 - H_9)/4 as plain intervals on one box over all s in [0, s0] gives |eps| <= 0.0283: interval arithmetic does not see that the odd terms of g(r) and g(-r) cancel. Writing V - O = 4 artanh(r) + 2 artanh(r y) + theta_1 - theta_6 with exact series bounds gives epsC = 0.005708, against a true 0.005634 at t = 5. The pre-registered target 1/100 was kept.",
+          "role": "c3-one"
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "Every E8 plateau side is constant (E7 had two that changed)",
+          "detail": "The large-t plateau forms at the E6&E7 legs vanish at t* = (log(256/27) + (19 pi/30) cot(pi/20))/7 = 2.116 < 5. At the p1 legs and at the start of T[6] they have no zero for t > 0. So the E6-style clause 'the sign of every plateau pair is constant' holds for E8. The foot relation (S3) is certified as well.",
+          "role": "c3-one"
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "b1's 'observed >= 1.5' for the first-edge angles holds on [6,20] but not at t = 5",
+          "detail": "Numerically (NUM), | |theta| - pi/2 | = 1.434 for T[2] at t = 5. b1's stated criterion (> 1/2) and b2's (> pi/4) are both certified, the latter giving the former.",
+          "role": "c3-one"
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "title": "The two lift conventions are reconciled",
+          "detail": "The principal lifts M_b of v-kraw2 hold for all t >= 5 (certified), and they equal LR8/a1's largeTArgOverPi. The continued logarithm is ell_b = Log u_b + 2 pi i (N_b - M_b) with N - M = (-5,3,2,3,3,3,3,3,2). The two conventions are consistent.",
+          "role": "c3-one"
+        }
+      ],
+      "checks": "Runs of record, all ALL CHECKS PASSED, frozen code, library s8-lib.wl 6ac98821:\n- s8-a (cb858567): 68 checks, 7/7 controls, 241.6 s.\n- s8-b (b77f1ced), six parts: 6 x 14 checks, 151.7-167.2 s each.\n- s8-c (38e10f83), three parts: 27 checks, 11/11 controls, 664.6 s.\n- s8-d (6248fca2): 29 checks, 9/9 controls, 9.1 s.\n- s8-n (21dd2873), numerical sanity, not proof: 18 checks, 2/2 controls, 216.5 s.\nTotal 181 checks and 29/29 certificate controls (plus 2 numerical); 2088 kernel s.\nDevelopment runs are kept and explained (REPORT section 7). s8-a: one guessed threshold that the plain interval bound missed (fixed by the hand cancellation, threshold unchanged), one run with meprec messages, one control that was a tautology. s8-d: a malformed print iterator and one control with a wrong index.",
+      "conditions": "5368 conditions:\n- (A): 72 = 35 bounded pairs, the node pair, and 36 2-pi sides.\n- (B0): 36 = 35 levels + the C pair.\n- (B1): 4897 = 1166 regular crossings, 1185 same-level, 384 last-edge, 938 far-behind, 1110 far-beyond, 114 plateau; 34 of them are own-start pairs.\n- (B2): 221 turns.\n- (S3): 113 = 57 behind A + 56 beyond B.\n- (S4): 29 = 9 direction, 9 rotation, 9 non-vertical, 2 for the C- start partner.\nCover A: [5,6], [6,7], ..., [11,12], [12,14], [14,16], [16,18], [18,20], plus the tail box t >= 20. Cover B: half-unit pieces on [5,8], unit pieces on [8,12], plus the tail box t >= 12. Bisection depth 0 everywhere.\nCertified minimal normalised margins (lower bounds of sign*M/(t^k s^m)) on [5,6], [5,20] and t >= 20:\n- A bounded: 0.04970, 0.04970, 0.05236.\n- node pair m/s: 0.6191, 0.6191, 0.6257.\n- C pair Re/s: 3.926, 3.926, 3.951.\n- B0 levels: 0.6883, 0.6883, 0.9307.\n- far-behind: 0.6834, 0.6834, 0.9303.\n- far-beyond: 1.001, 0.9999, 1.000.\n- last edge: 71.27, 71.27, 73.58.\n- plateau: 2.440, 2.440, 3.129.\n- regular crossings: 1.201, 1.201, 1.204 (tightest: T[6] e1 at E5&E6, 23 pi/60, i.e. 0.1095 rad).\n- same-level: 6.285, 6.283, 6.283.\n- turns: 0.6368, 0.6306, 0.6283.\n- S3 behind: 17.92, 17.92, 19.36.\n- S3 beyond: 25.79, 25.79, 27.27.\n- S4 non-vertical: 0.9898, 0.9898, 0.9974.\n- S4 rotation: 0.04970, 0.04970, 0.05236.\nLargest error-to-margin ratio: 1.6e-3, at the pair (4',5).",
+      "status": "CERTIFIED-LOCAL: every piece of both covers and both tails; no piece is PENDING-STANAGE.",
+      "stanageTasks": "None. A pilot cover part took 167 kernel s; all runs fit locally (longest 294 s; 2088 kernel s in all). See stanage/NO-TASKS.txt."
+    },
+    "two": {
+      "role": "c3-two",
+      "verdict": "DONE",
+      "status": "CERTIFIED-LOCAL (complete; no piece pending for Stanage). Conditional only on (H2) N = (0,8,7,7,7,8,7,7,7), which is stage C2.",
+      "summary": "The second, independent implementation of E8 stage C3 is done; the c3-one folder was never read. It assumes the C1 enclosure lemma (files of record 6afcd0bb / 120d2e87) and N = (0,8,7,7,7,8,7,7,7). Under these, every t >= 5 satisfies all 5497 sign conditions: (A), (B0), (B1) (every obstacle, including the 34 own-start pairs), (B2), the 238 edge directions and (S4). They are decided in exact rational interval arithmetic rounded outward to 2^-200, using my own constants: Gauss's formula for pi, Mercator series for log 2, 3 and 5, the phases e^{i pi k/60} from exact radicals (3 deg = 18 deg - 15 deg), and e^{-x} as 1/e^x. Each condition is certified on two complete covers of [5, oo): half-unit pieces of [5, 12] plus the tail t >= 12, and half-unit pieces of [5, 20] plus the tail t >= 20. No piece needed bisection.\n\nExpected signs come directly from LR8/b2's skeleton where it tabulates them: crossings via nBelow, the C-level crossing of T[6], the C-turn partners, the start partners, turns, edge and start directions. b2-geom.m is checked against b2-skeleton.txt and against all 874 events of b2-events.txt. The remaining signs are derived, and each condition records its source.\n\nThe pilot took 4.3 s per piece, so everything ran locally. Runs of record: st8-a T12 (80 checks passed, 13/13 controls, 230 s), st8-a T20 (80 passed, 13/13, 349 s), and the assembly st8-b (14 passed, 4/4 controls). The deliverable is data/stab-two.m.\n\n(S4) is certified as follows. Starts are outward for 1, 2', 3', 4, 4', 5, 6 and inward for 2, 3; both inward starts turn clockwise. Every first edge has |Re|/|Im| >= 7.251, so its angle with the vertical is at least 1.434 for all t >= 5. The C-start partners lie outside the wedge. The wedge statement itself is a hand argument (Step 7) on these certified inputs, using finding M1's radius (out to the nearest other corner line).\n\nThe tightest margins are the two (A) pairs pi/60 apart, (4',5) and (3',4'): 0.0502 rad. The node pair is bounded by e^{t/2} m >= 0.6243.",
+      "established": [
+        "THEOREM (E8 stability for t >= 5; BALL + HAND). Hypotheses: (H1) the C1 lemma (LR8C1 files of record 6afcd0bb / 120d2e87, UNCONDITIONAL given I1-I4) and (H2) N = (0,8,7,7,7,8,7,7,7) in tracker order. Then for every t >= 5:",
+        "(A) All 36 pairs: 0 < sg m_ab < 2 pi with a fixed sign. The 35 pairs with y_a - y_b not in 2Z have |m_ab| >= 0.05016; the binding pairs are (4',5) and (3',4'), pi/60 apart at leading order. The node pair (1,6) has e^{t/2} m_16 >= 0.6243 (limit 4 sin(pi/20)). So there is no same-argument event for t >= 5.",
+        "(B0) The 35 different-level pairs have the sign of the level difference (Re diff/t >= 0.6885, binding pair (1,4')). The C pair has e^{t/2} Re(ell_1 - ell_6) >= 3.944. So p7 is the unique maximum of Re ell, and e_f = log 50 + Re ell_2 + i pi k0.",
+        "(B1) For every edge and every obstacle except the edge's endpoints, own start included, the obstacle is not on the closed edge. 4897 pairs lie in the Im windows: 1166 crossings with the skeleton's sides (c/t >= 1.204), 1185 same-level (c/t >= 6.283), 114 C partners, 1322 far-behind and 1110 far-beyond. The C partners are beyond on the 56 incoming legs (fa/(ts) >= 25.9) and behind on the 56 outgoing legs and at the start of T[1] (-fb/(ts) >= 18.01); at the start of T[6], (1,8) lies to the left of the first edge (c/(ts) >= 6.883). All other obstacles are excluded by the window lemma: lifts outside the windows are at least 121/60 pi away, and 121/60 pi - 2 max sup|d| > 0 is certified.",
+        "(B2) side x T > 0 at all 221 non-hairpin bends, with T/t >= pi/5. The 8 hairpins at (1,1) are structural.",
+        "(DIR) All 238 edge directions are those of the skeleton.",
+        "(S4) The start in/out directions and rotation senses are certified. Every first edge has |Re(B-A)| > |Im(B-A)|, with ratio >= 7.251 (binding: T[2]); so the angle with the vertical is >= 1.434, and both b1's (> 1/2) and b2's (> pi/4) criteria hold. At T[1], Re(P-A) < 0 for (9,-8), (9,-7), (9,-6). At T[6], Im(P-A) > 0 for (1,8) and (1,9), and c < 0 for (1,7). Hence (Step 7, hand) the start wedge contains no obstacle in the start's local region, out to the nearest other corner line.",
+        "(S3') The C partner (9,k-7) of every C+ vertex (1,k) lies at -4r(1+eps) with |eps| <= 0.0263, certified for all t >= 5.",
+        "CONSEQUENCE (hand, lem:E6Itaut (a)). The nine canonical bend lists are valid for all t >= 5. Their classes and full combinatorial type are constant there: 582 crossing lift intervals, the C-level crossing of T[6], 114 partner relations, 56 C-turns (all counterclockwise), 54 U-turns, 119 passes, start data. These are b1/b2's (S1)-(S4) plus the far-end part of (S5). No insert, release, same-argument event or far-end switch occurs.",
+        "Reconciliation with v-kraw2 (EXACT). The principal-log lifts of ell1 are (5,5,5,4,4,5,4,4,5) in tracker order, exactly v-kraw2's numbers, so ell_b = Log u_b + 2 pi i (N_b - P_b) with N - P = (-5,3,2,3,3,3,3,3,2). The two conventions are consistent.",
+        "Skeleton reading (EXACT checks). b2-geom.m equals the canonical strings and equals b2-skeleton.txt. Its crossing lists are the leading-order ones. nBelow is consistent with the gap conventions for all 582 crossings. The 874 events of b2-events.txt are re-derived exactly from the skeleton, including pass and U-turn gaps from the vertex sides."
+      ],
+      "openItems": [
+        "(H2) N = (0,8,7,7,7,8,7,7,7) and the corner labels: stage C2. The statement is conditional on them. Controls show sensitivity: shifting N_4 breaks all 117 E5&E6 crossing entries; shifting N_2 breaks 3 sides.",
+        "The chain 'canonical string = continued class for all t >= 3/2' also needs C2 (and cites the certified run on [3/2, 6]).",
+        "Cited, not re-proved: C1 (H1); lem:E6Itaut (a), a hand lemma with a type-independent proof; the certified run's classes on [3/2, 6].",
+        "Not part of C3: the bookkeeping's identifications I1-I4 under H-b and H-theta, the exact local charts, and the A4 handover (stage C/D).",
+        "Packaging into scripts/ is not done. The scripts read P by absolute path."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/c3-two/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8c23/c3-two/REPORT.txt",
+        "<scratch>/scratchpad/lr8c23/c3-two/data/stab-two.m (3109e14ddb5a0430274e4742b19f87e398dbecff71b71c772b5b41c93b4f10f3)",
+        "<scratch>/scratchpad/lr8c23/c3-two/data/stab-two-T12.m (b7d8543e...)",
+        "<scratch>/scratchpad/lr8c23/c3-two/data/stab-two-T20.m (d1a1b4b7...)",
+        "<scratch>/scratchpad/lr8c23/c3-two/st8-lib.wl (9c1cdc69...)",
+        "<scratch>/scratchpad/lr8c23/c3-two/st8-a.wls (666d35ba...)",
+        "<scratch>/scratchpad/lr8c23/c3-two/st8-b.wls (9e6cc3c4...)",
+        "<scratch>/scratchpad/lr8c23/c3-two/logs/st8-a-T12.log",
+        "<scratch>/scratchpad/lr8c23/c3-two/logs/st8-a-T20.log",
+        "<scratch>/scratchpad/lr8c23/c3-two/logs/st8-b.log",
+        "<scratch>/scratchpad/lr8c23/c3-two/logs/st8-a-pilot1.log",
+        "<scratch>/scratchpad/lr8c23/c3-two/logs/x-report.log",
+        "<scratch>/scratchpad/lr8c23/c3-two/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8c23/c3-two/stanage/NO-STANAGE-TASK.txt"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "MINOR",
+          "title": "The foot relation f < 0 fails on part of [5, oo) for 223 far-behind pairs, all on the nine last edges",
+          "detail": "A last edge runs from the final label-2 vertex to the far end: Re(B-A) = log 50, Im(B-A) is about 6 to 8 pi. So f = Re(O-A) log 50 + Im(O-A) Im(B-A) changes sign at a finite t for obstacles high in the window (per string 31, 27, 27, 21, 21, 27, 21, 21, 27). On [5, 11/2] the reversed relation is certified for 215 of them. These pairs are certified by c, whose sign is certified constant on every piece and tail (|c|/t >= 74.35). In fact c is constant for all 2432 far pairs. An implementation that insists on f < 0 for every far-behind pair, as E7 could, fails here.",
+          "fix": "Assembly/C4: state the far pairs by exclusion (f < 0, or c != 0 of constant sign, or f > l). data/stab-two.m records relationOfRecord = c for these 223 and the foot relation for the other 2209."
+        },
+        {
+          "id": "F2",
+          "severity": "NOTE",
+          "title": "Unlike E7, the sign of c is constant for all 114 C partners",
+          "detail": "Certified on every piece and tail: -1 at the 56 outgoing legs and at the start of T[1], +1 at the 56 incoming legs, +1 at the start of T[6] by its relation. The relation of record is still b2's (S3) foot relation, behind on both legs, which is what the C-turn rule (a4) uses.",
+          "fix": "None needed; both are available in data/stab-two.m (cSign)."
+        },
+        {
+          "id": "F3",
+          "severity": "NOTE",
+          "title": "(S4) holds in a strong form; b1's parenthetical 'observed >= 1.5' must not be quoted for t >= 5",
+          "detail": "Certified |Re|/|Im| >= 7.251 (T[2] at t = 5), i.e. | |theta| - pi/2 | >= 1.434 for every first edge and every t >= 5, so both b1's (> 1/2) and b2's (> pi/4) criteria hold. b1's 1.5 comes from t = 10, 15, 20; at leading order T[2] has about 1.434 at t = 5 and 1.457 at t = 6. The wedge is a hand argument on certified inputs (Step 7, radius of M1).",
+          "fix": "Quote the certified bound 1.434 (or > pi/4) in the text."
+        },
+        {
+          "id": "F4",
+          "severity": "NOTE",
+          "title": "(S3) constant",
+          "detail": "P - V = -4 r (1 + eps) with |eps| <= 0.0263 for every C-turn, certified on one box covering all t >= 5.",
+          "fix": ""
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "Binding margins and N sensitivity",
+          "detail": "Tightest are the (A) pairs (4',5) and (3',4'): 0.0502 rad on [5, 11/2], limit pi/60. Next: far-behind fb 0.259; node pair 0.624 (weight s); turns pi/5; crossings c/t >= 1.204. No bisection was needed. Shifting N_2 breaks only 3 of 608 sides, because label 2 is never a crossing obstacle; shifting N_4 breaks all 117 E5&E6 crossing entries.",
+          "fix": ""
+        }
+      ],
+      "checks": "Runs of record: st8-a.wls 12 (logs/st8-a-T12.log: 80 checks passed, 0 failed, 13/13 controls, 230.1 s), st8-a.wls 20 (logs/st8-a-T20.log: 80 passed, 0 failed, 13/13, 349.2 s), st8-b.wls (logs/st8-b.log: 14 passed, 0 failed, 4/4 controls, 9.7 s). All three report ALL CHECKS PASSED and run on frozen code (st8-a.wls 666d35ba, st8-lib.wl 9c1cdc69; the hashes are recorded in both data files and checked by st8-b).\n\nControls (each must fail, and does):\n- flipped signs refused (3065 conditions);\n- reversed foot relations refused on the tail (2432);\n- psi omitted: none of the 120 weight-s conditions certified;\n- node data exchanged: all 120 refused;\n- N_2 shift: 3 refused; N_4 shift: 117 of 117 refused;\n- one skeleton nBelow changed: refused;\n- C-partner relations swapped: 112 of 112 refused;\n- zero-width windows: exclusion inequality not certified;\n- tiling test detects a removed piece;\n- (S4) in/out exchanged: 9 of 9 refused; (S4) 10x vertical criterion refused for T[2];\n- compiled-vs-direct comparison resolves a 1e-25 change of one coefficient;\n- assembly: flipped sign, missing condition, uncertified condition and changed weight each detected.\n\nNumerical sanity (NUM, not part of the proof): C1's 400-digit roots at t = 5, 6, 8, 10, 12, 16, 20. 72527 relation values per cover; compiled = direct to 0 deviation, every value inside its box interval, every certified sign confirmed.\n\nDevelopment history:\n- pilot: one library bug, expPos at x = 0; fixed, check unchanged;\n- earlier full runs passed;\n- controls were strengthened, never weakened;\n- one information-line field and the far-pair margin reporting were fixed.\nAll development logs are kept in logs/.",
+      "conditions": "5497 conditions in all:\n- (B1) 4897 (edge, obstacle) pairs in the Im windows, including 34 own-start pairs: crossing 1166, same-level 615 + 570, plateau / C partners 58 + 56, far-behind 1322, far-beyond 1110;\n- (B2) 221 turns;\n- (A) 36 pairs x 2 = 72;\n- (B0) 36;\n- DIR 238;\n- (S4) 33 (9 dir, 9 rot, 9 vert, 6 wedge).\n\nCover 1: the 14 half-unit pieces of [5, 12] plus the tail box t >= 12. Cover 2: the 30 half-unit pieces of [5, 20] plus the tail box t >= 20. Each cover tiles [5, T1] exactly; bisection up to depth 4 was allowed and depth 0 was used everywhere. Per piece the status is ALL CERTIFIED (5497/5497) on all 15 and 31 pieces including the tails. The tail argument: after normalisation no term has a positive t-power, so every t^p s^q is non-increasing.\n\nMinimal certified normalised margins over all t >= 5 (relation of record):\n- (A) bounded 0.05016 (4',5); 2pi side 3.271; node pair 0.6243 (weight s);\n- (B0) levels 0.6885 (1,4'); C pair 3.944 (weight s);\n- crossings 1.204 (T[6] e1 / E5&E6 lift (4,0));\n- same-level 6.283;\n- C partners: fb 18.01 and fa 25.9 (weight t s); start of T[6], c: 6.883;\n- far-behind: fb 0.2591 (1099 pairs); c 74.35 (223 last-edge pairs);\n- far-beyond fa 0.9999;\n- own start >= 4.833;\n- turns 0.6283 (pi/5);\n- DIR 1.0;\n- (S4) dir 1.0, rot 0.05016, vert 0.9908, wedge 0.6243.\n\nWindow: 121/60 pi. sup|d| <= 0.172 (C-) and 0.1649 (C+), the rest smaller.",
+      "stanageTasks": "None. The pilot took 4.3 s per piece (202 MB); the runs of record took 230 s and 349 s on the desktop, under the 540 s limit, 589 kernel s in all. See stanage/NO-STANAGE-TASK.txt."
+    },
+    "ver": {
+      "role": "v-ver",
+      "verdict": "RIGOROUS",
+      "status": "CERTIFIED-LOCAL: every rerun and every check of mine ran locally (one kernel of mine at a time, about 2915 kernel s). Neither C3 implementation has a Stanage task, so nothing is PENDING-STANAGE.",
+      "summary": "Round-1 verification of C2 (c2-link) and of both C3 implementations (c3-one, c3-two). There are no CRITICAL and no MAJOR findings, so the verdict is RIGOROUS, given the cited inputs: (i) the tracker certificate, (ii) D_cert = D, (iii) C1, and lem:E6Itaut.\n\n(a) Reruns. I re-ran every final certified run and every pilot from byte copies. The sha256 of all 88 files matched the originals before the reruns.\n- c2-link: link-a gives 297 checks and 143/143 controls; link.m is byte-identical. link-c and the verdict re-check (and its control) reproduce.\n- c3-one: s8-a gives a byte-identical s8-conds.m. The six cover parts of s8-b differ from the originals only in their recorded certTime. s8-n, s8-c 1-3 and s8-d reproduce. Run on the original parts, s8-d writes a byte-identical stab-one.m and type file.\n- c3-two: the T12 and T20 runs and st8-b write byte-identical data files. The pilot on the frozen code certifies all 5497 conditions on [5, 11/2] and on the tail.\n\n(b) vv-a (EXACT). My own brute-force enumeration finds 4897 pairs, 34 of them own-start pairs, with 238 edges, 221 turns and 8 hairpins. My leading-order derivation of every expected sign agrees with BOTH implementations, as sets and sign by sign. The window distance is 121/60 pi.\n\n(c) vv-b (BALL + HAND). A third, structurally different certification covering all t >= 5 at once. It uses uniform deviation rectangles on [5, oo), exact quadratic positivity in t, the C partners through Delta = 4 r (1 + eps) with |eps| <= 0.0057082, and my own constants. It certifies ALL 5368 conditions of c3-one and ALL 5497 of c3-two, with 6/6 controls.\n\n(d) vv-c (BALL). The link inequalities with my own arithmetic agree with c2-link: C-pair gap 0.3259865 at t = 5 and 0.1970735 at t = 6, lift margin >= 3.1415.\n\n(e) vv-n (NUM). Against the admissible model theta = 0 at 84 times in [5, 100], there are 0 violations in 1,465,564 comparisons with the certified lower bounds, with 5/5 controls.\n\nFindings:\n- MINOR: c3-two's report rounds two lower bounds up: 1.434 should be 1.4337, and \"T/t >= pi/5\" should be 0.62831853.\n- MINOR, urgent: everything is still in the scratchpad and needs packaging.\n- NOTEs: on the report text and the assembly. My own process deviation: one chained background loop of reruns, and one run detached with a stray \"&\". One kernel at a time was kept throughout and nothing was killed.",
+      "established": [
+        "[RERUN] Every final certified run of c2-link, c3-one and c3-two, and every pilot, re-run from byte copies. The check lines are identical. Byte-identical outputs: link.m 744b05d7, s8-conds.m 80fcf8d2, stab-one.m 32c4be4c (on the original parts), stab-one-type.txt eb010fb3, stab-two-T12.m b7d8543e, stab-two-T20.m d1a1b4b7, stab-two.m 3109e14d. The c3-one certificate parts differ only in their certTime field. The verdict re-check gives CERTIFIED (0, 6], and its wrong-anchor control gives NOT CERTIFIED.",
+        "[C2 confirmed] (L1)-(L6) of c2-link follow from (i)-(iii). Tracker label b is the corner cornerOfLabel[b]. With N = (0,8,7,7,7,8,7,7,7), ell_b = ell1_b + 2 pi i N_b + theta_b and |theta_b| <= E_b(t) for every t >= 5. The principal lifts are N^pr = (5,5,5,4,4,5,4,4,5) for every t >= 5, matching v-kraw2. I read the pinned code: the startBalls and endBalls are TM balls of the continued logarithms at T1 and T2. Steps 7a-7e are correct.",
+        "[BALL, vv-c] The (others) and (lift) inequalities hold with my own arithmetic on fx-14 startBalls, fx-13 endBalls and fx-17 endBalls. Gaps: C pair 0.3259865 at t = 5 and 0.1970735 at t = 6; the others >= 3.444. Lift margin >= 3.14151. Controls: N +- 1, all 36 ball exchanges, and the wrong time (consistency).",
+        "[EXACT, vv-a] Independent brute-force enumeration: 4897 (edge, obstacle) pairs, 34 of them own-start pairs; 238 edges, so the first and last edges are included; 221 non-hairpin turns and 8 hairpins at (1,1). These equal c3-one's and c3-two's as sets. All 582 crossing lift intervals switch exactly once inside the window. The window lemma minimum is 121/60 pi. My leading signs equal every expected sign of both implementations. c3-two's certified constant c signs equal mine on all 4897 pairs.",
+        "[BALL+HAND, vv-b] Third certification for all t >= 5 at once, with no cover and no normalisation: all 5368 conditions of c3-one and all 5497 of c3-two are certified. This includes the 231 degenerate conditions (node pair, C pair, 114 plateau pairs, 113 (S3) partners, 2 (S4) partners), the 384 last-edge pairs, 2432 far pairs, 221 turns (the p1 passes among them), 1166 crossings and 1185 same-level pairs. The C-partner bound |eps| <= 0.0057082 is re-derived; (121/60) pi > 2 max|d|.",
+        "[NUM, vv-n] The model theta = 0 is admissible. At 84 times in [5, 100] it is above every certified lower bound of both implementations: 1,003,816 + 461,748 comparisons with 0 violations. Controls: psi omitted, N_6 + 1, flipped signs and a wrong far end are each detected.",
+        "[REVIEW] Completeness, exact form, normalisation (no negative s-powers, admissible weights), tails, covers, constants (every bracket read) and independence (no shared code lines) are verified for both implementations. The degenerate margins are analysed correctly. The p1 passes turn by an angle of about 0.108/t, but T itself grows like t, so weight t is correct. The hand arguments (S3) 'outside the turn' and the (S4) start wedge out to the nearest corner level (M1) are correct as written. Every development failure is accounted for, and no check was weakened.",
+        "[CONSEQUENCE, HAND, lem:E6Itaut (a)] The nine canonical bend lists are valid and their classes and combinatorial type are constant on [5, oo), equal to LR8/b1 = b2's skeleton (582 crossing lift intervals, 229 vertices, 874 events). This gives (S1)-(S4) of LR8/b1 and the far-end part of (S5) for t >= 5, given (H) = C1 + N, and N is discharged by C2."
+      ],
+      "openItems": [
+        "Cited, not re-proved: the certificate's theorem (C1')-(C3') under the anchor 0e43a0cc and the canonical classes on [3/2, 6] (O2, lem:E8IRcert (a)); D_cert = D with the INPUT H-C3 (D-11); C1 with I1-I4; lem:E6Itaut (a); LR8/b1's rules (a4), (a5).",
+        "For c3-asm: join the classes on [3/2, 6] to those on [5, oo) through C2 (L1)-(L2); compare the two condition lists as described in finding V5; quote the corrected constants of V1 and V7.",
+        "Packaging, finding V8, urgent: LR8C23 exists only in the session scratchpad and must be archived into P with SHA256SUMS.",
+        "Not part of C2-C4: the stage C/D items (the identifications I1-I4 under H-b, H-theta, the exact local charts, the A4 handover)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/v-ver/REPORT.txt",
+      "findings": [
+        {
+          "id": "V1",
+          "severity": "MINOR",
+          "role": "c3-two",
+          "title": "Two certified lower bounds quoted rounded up in the report",
+          "detail": "(a) '| |theta| - pi/2 | >= arctan 7.251 = 1.434': arctan 7.251 = 1.433749, so the bound is >= 1.4337; the ratio 7.251 itself is correct. (b) The summary says '(B2) ... T/t >= pi/5', but the certified minimum (T[4'] bend 1, tail of cover 1) is 0.62831853 < pi/5. REPORT line 89 correctly says 0.6283. No proof step uses these numbers.",
+          "fix": "Quote >= 1.4337 (or > pi/4) and >= 0.6283 in c3-asm and in the text."
+        },
+        {
+          "id": "V8",
+          "severity": "MINOR",
+          "role": "main session",
+          "title": "URGENT packaging: all workflow-3 certificates exist only in the temporary scratchpad",
+          "detail": "c2-link, c3-one, c3-two and v-ver live in SP/lr8c23, which is not backed up. Their scripts read P (and mine read LR8C23) by absolute path.",
+          "fix": "Archive LR8C23 into P (e.g. work/route2e8/lr8c23) with SHA256SUMS, then apply the location block of work/README.md (CLAUDE.md rule 11)."
+        },
+        {
+          "id": "V2",
+          "severity": "NOTE",
+          "role": "c3-two",
+          "title": "Principal-lift reconciliation labelled EXACT; its all-t validity needs the certified deviation bound",
+          "detail": "For every t >= 5 the claim needs sup|Im d_b| < pi (1 - |y_b - 2k_b|). This holds by c3-two's own dSup (<= 0.172 < 0.681) but is not stated. c2-link (L5) and c3-one A4 certify it explicitly.",
+          "fix": "Cite c2-link (L5) in the assembly."
+        },
+        {
+          "id": "V3",
+          "severity": "NOTE",
+          "role": "c2-link",
+          "title": "TM domain wording in REPORT section 2",
+          "detail": "The report says 'the subinterval being |t - tm| <= rho'. That is the complex disc of the Taylor models; the certified real subinterval is [t, t + rho] (s in [-1/2, 1/2]). The conclusions are correct.",
+          "fix": "Text only."
+        },
+        {
+          "id": "V4",
+          "severity": "NOTE",
+          "role": "text",
+          "title": "LR8/b1 (S4) 'observed >= 1.5' fails at t = 5",
+          "detail": "Both implementations already report this. T[2] gives 1.434 numerically. The certified statements are > pi/4, and >= 1.4337 from c3-two.",
+          "fix": "Quote the certified statement in the E8 text."
+        },
+        {
+          "id": "V5",
+          "severity": "NOTE",
+          "role": "c3-asm",
+          "title": "The two condition lists coincide only in (B1), (B2), (A), (B0)",
+          "detail": "c3-one decides the 114 C partners by c and adds 113 (S3) and 29 (S4) conditions. c3-two decides them by foot relations (with cSign as information) and adds DIR (238) and 33 (S4) conditions. The correspondences hold sign by sign (vv-a), and vv-b certifies the union.",
+          "fix": "Compare as sets with this mapping in c3-asm."
+        },
+        {
+          "id": "V6",
+          "severity": "NOTE",
+          "role": "c3-one",
+          "title": "Certificate parts record certTime, so they are not byte-reproducible",
+          "detail": "Reruns differ from the originals only in certTime. stab-one.m records the parts' hashes. On the original parts, s8-d reproduces stab-one.m byte for byte.",
+          "fix": "Optional: keep timings out of data files of record."
+        },
+        {
+          "id": "V7",
+          "severity": "NOTE",
+          "role": "c3-two",
+          "title": "Loose C-partner constant",
+          "detail": "|eps| <= 0.0263 (one plain interval box) is valid. c3-one's hand-cancelled epsC = 0.005708 is re-derived in vv-b (0.0057082).",
+          "fix": "Quote 0.005708 for the partner direction and distance."
+        },
+        {
+          "id": "V9",
+          "severity": "NOTE",
+          "role": "v-ver",
+          "title": "My own process: one chained background loop and one detached run",
+          "detail": "The six s8-b reruns ran as one sequential background loop, and the st8-a 20 rerun was detached by a stray '&'. One kernel at a time was kept, both completed, and nothing was killed. My development failures were bugs in my own scripts; no check was weakened.",
+          "fix": "None needed for the results; noted for the record."
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8c23/v-ver/REPORT.txt",
+        "<scratch>/scratchpad/lr8c23/v-ver/vv-a.wls",
+        "<scratch>/scratchpad/lr8c23/v-ver/vv-b.wls",
+        "<scratch>/scratchpad/lr8c23/v-ver/vv-c.wls",
+        "<scratch>/scratchpad/lr8c23/v-ver/vv-n.wls",
+        "<scratch>/scratchpad/lr8c23/v-ver/logs/vv-a.log",
+        "<scratch>/scratchpad/lr8c23/v-ver/logs/vv-b.log",
+        "<scratch>/scratchpad/lr8c23/v-ver/logs/vv-c.log",
+        "<scratch>/scratchpad/lr8c23/v-ver/logs/vv-n.log",
+        "<scratch>/scratchpad/lr8c23/v-ver/data/vv-a.m",
+        "<scratch>/scratchpad/lr8c23/v-ver/data/vv-b.m",
+        "<scratch>/scratchpad/lr8c23/v-ver/data/vv-n.m",
+        "<scratch>/scratchpad/lr8c23/v-ver/orig-hashes.txt",
+        "<scratch>/scratchpad/lr8c23/v-ver/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8c23/v-ver/rerun/ (byte copies of the three agent folders; rerun logs rr-*.log)",
+        "<scratch>/scratchpad/lr8c23/v-ver/rerun2/c3-one/ (byte copy used for s8-d on the original parts)"
+      ],
+      "checks": "Reruns (agents' scripts, from byte copies):\n- link-a: 297 checks, 143/143 controls. link-c: 18 checks, 4/4 controls. verdict-recheck: CERTIFIED, and its control NOT CERTIFIED.\n- s8-a: 68 checks, 7/7 controls. s8-b x6: 14 checks each. s8-n: 18 checks, 2/2 controls. s8-c: 9 + 8 + 10 checks, 11/11 controls. s8-d: 29 checks, 9/9 controls (run twice).\n- st8-a T12: 80 checks, 13/13 controls. st8-a T20: 80 checks, 13/13 controls. st8-b: 14 checks, 4/4 controls. The pilot on the frozen code: no FAIL line.\n\nMy own scripts:\n- vv-a: 41 checks, 6/6 controls.\n- vv-b: 14 checks, 6/6 controls.\n- vv-c: 11 checks, 4/4 controls.\n- vv-n: 6 checks, 5/5 controls.\n\nDevelopment logs kept: vv-a-run1, vv-b-run1, vv-c-run1. Each failure was a bug in my own script, described in REPORT section 2.",
+      "conditions": "c3-one: 5368 conditions.\n- (A) 72, (B0) 36, (B1) 4897, (B2) 221, (S3) 113, (S4) 29.\n- Cover A: [5, 20] in 11 pieces plus the tail t >= 20. Cover B: [5, 12] in 10 pieces plus the tail t >= 12.\n\nc3-two: 5497 conditions.\n- (B1) 4897, (B2) 221, (A) 72, (B0) 36, DIR 238, (S4) 33.\n- Covers: half-unit pieces of [5, 12] plus the tail t >= 12, and half-unit pieces of [5, 20] plus the tail t >= 20.\n\nCommon to both:\n- The (B1) sets are equal: 1166 crossing, 1185 same-level, 114 C partners, 1322 far-behind (384 of them on the last edges), 1110 far-beyond.\n- No piece needed bisection in either implementation.\n\nvv-b certifies all conditions of both lists for all t >= 5 at once, with no cover.\n\nMinimal normalised margins:\n- (A) (4', 5): 0.0497 (c3-one, [5, 6]) and 0.0502 (c3-two); the model value at t = 5 is 0.05024.\n- Node pair m/s: 0.619 / 0.624.\n- C pair Re/s: 3.926 / 3.944.\n- Crossings c/t: 1.201 / 1.204.\n- Turns T/t: 0.6306 / 0.62831853.\n- p1 passes T/t: 2.674 / 2.678.\n- Last edges, c/t: 71.27 (c3-one); 74.35 (c3-two, the 223 pairs it decides by c). c3-two's far-behind foot relation: 0.259.",
+      "stanageTasks": "none (neither implementation has a Stanage task; every rerun and my own checks ran locally)"
+    },
+    "att": {
+      "role": "v-att",
+      "verdict": "RIGOROUS",
+      "status": "CERTIFIED-LOCAL: every attack ran locally; nothing for Stanage",
+      "summary": "No CRITICAL or MAJOR finding: the verdict is RIGOROUS, with 4 MINOR findings and 5 NOTEs.\n\nMethod: 33 attacks in 34 kernel runs, about 50 min of kernel time, one kernel at a time, each run <= 540 s. Each attack ran on a byte copy of the agents' code. Either an input or the code was altered, and the pins (sha256 values and hard-coded expected values) were updated so that only the mathematics could refuse. In C3 the expected signs were regenerated from the wrong input.\n\nC2 (link-a.wls): all 10 attacks are refused. The unchanged copy reproduces data/link.m byte for byte. The attacks were:\n- a wrong lift;\n- the C pair, or the A1 corners, exchanged or rotated in all ten ball sets;\n- a wrong N_5;\n- the C corrections exchanged in the C1 file;\n- the conjugate branch of r in the C1 file;\n- a ball moved inside the C1 disc;\n- a gap in the certified cover;\n- a missing subinterval.\n\nTwo of these are caught only by the consistency checks (A1, own/inside, A5) or by v-kraw's Krawczyk squares (A7), not by the proof conditions: the conjugate branch and the ball moved inside the disc.\n\nc3-one refuses most attacks. Refused:\n- wrong N_5;\n- every N + 1 (by the pins of N only);\n- 4'<->5 exchanged; the C pair exchanged;\n- the conjugate branch at the node pair;\n- window 0; the last edges removed;\n- a shifted piece boundary.\n\nc3-one PASSES on three wrong inputs:\n- the far end at log(1/50): s8-a passes all 68 checks, 5368 of 5368 conditions are certified, and s8-b cover B part 1/3 passes. Only 41 last-edge same-level signs change;\n- the 34 own-start obstacles removed: s8-a passes all 68 checks. The 'BAD crossing lift interval' lines are only printed;\n- the tail box started at T1 + 1: s8-b reports CERTIFIED.\n\nc3-two refuses:\n- the wrong far end;\n- wrong N_5;\n- the label exchanges and the rotation;\n- the conjugate branch;\n- the own starts removed;\n- window 0;\n- the gap.\n\nc3-two does not refuse three attacks with a certification check:\n- every N + 1, by design;\n- the last edges removed: only st8-b's pinned count 4897 would refuse it;\n- the tail box at T1 + 1: caught only by the numerical sanity check S8, by luck at t = 8.\n\nNone of the passing attacks applies to the runs of record:\n- The far end of record matches the pinned vt-events.wl line 154: ef = Re L_m + log 50 + i pi k0.\n- My own third enumeration (va-sets.wls: 19 checks passed, 6 of 6 controls refused) gives 4897 pairs, including 34 own-start and 425 last-edge pairs. These are equal as sets to both agents' pairs, with the same classes and expected signs.\n- Both codes build the tail box from the same T1 as the end of the piece grid.\n\nCode review:\n- No floats in proof steps; every monotonicity claim is justified.\n- No shared code between c3-one and c3-two.\n- Both derive the node-pair (A) sign from the same corrections that the margin certifies. This is harmless: any fixed sign excludes a same-argument event.",
+      "established": [
+        "[CERT, attack runs] C2: every one of the 10 attacks on byte copies of link-a.wls (pins updated) is REFUSED. The attacks:\n- a wrong lift (label 3 moved by 2 pi i);\n- the C pair exchanged in all ten ball sets;\n- 4' <-> 5 exchanged in all ten ball sets;\n- the A1 rotation 4' -> 5 -> 3' -> 4' in all ten ball sets;\n- N_5 = 8;\n- the C1 file with the C corrections exchanged;\n- the C1 file with the conjugate branch;\n- a ball moved by E_2/100 inside the C1 disc;\n- an assembly gap [5, 51/10];\n- a job missing its first subinterval.\nThe unchanged copy gives 297 passed, 143 of 143 controls refused, and data/link.m 744b05d7, byte-identical.",
+        "[CERT] C2 detail: the conjugate branch in C1's ell1 (T5b) and the ball moved inside the disc (T6) pass the proof conditions. The run still fails: T5b through the consistency checks (A1, A3/A4 own/inside, A5), T6 through the A7 comparison with v-kraw's certified Krawczyk squares.",
+        "[CERT, attack runs] c3-one refuses, with its expected signs regenerated:\n- wrong N_5;\n- every N + 1 (pins of N only);\n- 4' <-> 5 exchanged; the C pair exchanged;\n- the conjugate branch rPh = -1/20;\n- enumeration window 0;\n- the last edges removed;\n- a shifted piece boundary (tilesQ).\nc3-one PASSES on three wrong inputs:\n- the far end at log(1/50): s8-a passes all 68 checks, 7 of 7 controls, 5368 of 5368 on [5,6] and t >= 20; s8-b B 1/3 passes all checks;\n- the 34 own starts removed: s8-a passes all 68 checks;\n- the tail box at T1 + 1: s8-b passes, verdict CERTIFIED.",
+        "[CERT, attack runs] c3-two refuses:\n- the far end at log(1/50) (b2 direction check; 50 conditions refused);\n- wrong N_5;\n- 4' <-> 5, the C pair, and the rotation of the A1 corners;\n- the conjugate branch (only 2 conditions refused, from the skeleton, plus sanity and pin checks);\n- the own starts removed;\n- window 0;\n- a shifted piece boundary.\nc3-two passes all certification checks on three wrong inputs:\n- every N + 1;\n- the last edges removed (st8-b's count would refuse it);\n- the tail at T1 + 1 (only the numerical S8 refused it, at t = 8).",
+        "[EXACT] Third enumeration (va-sets.wls 442ef432; 19 checks passed, 6 of 6 controls refused):\n- 4897 (B1) pairs, 34 own-start pairs, 425 last-edge pairs;\n- equal as sets to c3-one's and to c3-two's;\n- exact exclusion distance 121/60 pi > 2 x 0.172;\n- the classes agree with both implementations;\n- the expected signs agree with both implementations for all of: crossings 1166 (sign C1 = skeleton = F0), same-level 1185, plateau 114, last edge 384, other far pairs 2048, B2 221, A 36, B0 36, S4 18.",
+        "[HAND] The far end of both implementations is the pinned code's. vt-events.wl line 154: ef = VTCReTM[L_m] + $log50 + i pi k0, with $log50 = bLogR[50] and m = the label of maximal Re.",
+        "[HAND] In the code of record the tail box starts at the end of the piece grid: c3-one s8-b line 59 (tailBox = boxTail[T1], grid checked to end at T1); c3-two st8-lib lines 242-243.",
+        "[HAND] Code review:\n- no floats in proof steps;\n- every monotonicity use is justified (E_b non-negative coefficients; t e^{-t/2} decreasing for t > 2; t^p s^q non-increasing for p <= 0 <= q; the partner bound re-derived);\n- the constants and series brackets are correct;\n- c3-one and c3-two share no code (only 3 identical comment lines);\n- the agents' 88 files are unchanged; nothing was written under P."
+      ],
+      "openItems": [
+        "Hand arguments: (S3) 'outside the turn' and the (S4) start wedge were read and found correct. Matching them to stage D's needs is the C4 review's job.",
+        "The C3 runs of record were not re-run (not asked). The passing attack copies reproduce the input hashes and the counts of record.",
+        "Cited, not re-proved:\n- the certificate's theorem (anchor 0e43a0cc);\n- the coefficient certificate with H-C3 (D-11);\n- C1;\n- lem:E6Itaut.",
+        "Packaging (rule 11) is for the main session: this folder is in the temporary scratchpad."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/v-att/REPORT.txt",
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "MINOR",
+          "role": "c3-one",
+          "title": "Far-end convention not cross-checked; last-edge direction hard-coded in the type comparison",
+          "detail": "crossOf, vtype and s8-d's typeOf set dir/dOut = 1 whenever B is the far end, so b1's last-edge direction cannot catch an error. The attack O1far (far end log(1/50) + Re ell_2 + i pi k0) passes:\n- s8-a: 68 checks passed, 7 of 7 controls, 5368 of 5368 conditions on [5,6] and t >= 20;\n- s8-b cover B part 1/3: all checks passed.\nThe regenerated record differs from the record only in the 41 same-level signs on the last edges. The run of record is unaffected: its far end equals the pinned vt-events.wl line 154, and c3-two refuses this attack (W1far).",
+          "fix": "Derive the last-edge direction from the leading data, or add DIR conditions as c3-two does. Cite vt-events.wl line 154."
+        },
+        {
+          "id": "F2",
+          "severity": "MINOR",
+          "role": "c3-one",
+          "title": "Completeness of the enumeration not protected by any check",
+          "detail": "The attack O5own (the 34 own-start obstacles removed in enumB1) passes s8-a: 68 checks passed, 7 of 7 controls, 4863 pairs.\n- crossOf prints 'BAD crossing lift interval' 10 times but does not fail;\n- s8-d's 'consistent' test does not require the lift nBelow+1;\n- no count of B1 pairs is pinned.\nThe run of record is unaffected: 4897 pairs, 34 own-start pairs, no BAD line, and the set equals c3-two's and v-att's. c3-two refuses this attack (W5own).",
+          "fix": "Make the BAD condition a FAIL. Require the lifts nBelow and nBelow+1 in s8-d. Pin the counts 4897/34/425, or compare with an independent enumeration."
+        },
+        {
+          "id": "F3",
+          "severity": "MINOR",
+          "role": "c3-one, c3-two",
+          "title": "Tail box lower end neither recorded nor checked against the end of the piece cover",
+          "detail": "G2tail (tail from T1 + 1):\n- c3-one: s8-b passes all checks and the part file says CERTIFIED. s8-d reads no field that would expose the uncovered [T1, T1+1).\n- c3-two: every certification check passes. Only the numerical sanity S8 refused it, at t = 8, where 7 last-edge far pairs use a tail relation that fails there.\nThe runs of record are unaffected: both codes build the tail box from the same T1 as the end of the grid (checked by reading).",
+          "fix": "Record the tail box's lower end with the tail result, and check in s8-d/st8-b that it equals the end of the cover."
+        },
+        {
+          "id": "F4",
+          "severity": "MINOR",
+          "role": "c3-one",
+          "title": "Window-lemma check decoupled from the enumeration window",
+          "detail": "s8-a A4 and s8-b B1 test (2 + 1/60) pi > 2 max|d| with a literal 2, independent of enumB1's window. With the enumeration window set to 0 (O5win0), the lemma check still passes; the run fails only in the b1 type comparison. The run of record is consistent: half-width 2 in both places, exact distance 121/60 pi. c3-two derives minOut from its enumeration, and its own window check refuses window 0 (W5win0).",
+          "fix": "Compute the exclusion distance from enumB1's actual window, as c3-two does."
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "role": "c3-two",
+          "title": "st8-a alone does not pin the number of B1 pairs",
+          "detail": "W5noLast (the 425 last-edge pairs removed) passes all S0-S6 checks and certifies everything that is left. Only st8-b's hard-coded count 4897/34 would refuse it.",
+          "fix": "Optional: pin the counts in st8-a as well."
+        },
+        {
+          "id": "N6",
+          "severity": "NOTE",
+          "role": "c3-one, c3-two",
+          "title": "Node-pair (A) sign derived from the corrections being certified",
+          "detail": "Both implementations derive the node-pair sign from the first corrections that the margin certifies. Under the conjugate branch both certify m_16 < 0 (W4conj: sign -1, lower bound 0.6219). This is harmless for (A). The wrong branch is refused through other information: the S4 fixed signs, b1 plateau/startC, the skeleton side of (1,8), and the cAlongPathS/S1/(S3') checks.",
+          "fix": "Do not quote the node-pair sign as independently confirmed: it is rmk:E6Imargins (a) applied to C1's corrections."
+        },
+        {
+          "id": "N7",
+          "severity": "NOTE",
+          "role": "c3-one, c3-two",
+          "title": "C3 is invariant under a common shift of all N_b",
+          "detail": "O2Nall and W2Nall certify every condition: all obstacles move by 2 pi i and the far end stays in the free half-plane. Only the pins of N refuse: c3-one's y table and b1 local lifts; c3-two's hypN pins and the numerical S8. This is consistent with C3 being stated under hypothesis N; C2 certifies N.",
+          "fix": "None."
+        },
+        {
+          "id": "N8",
+          "severity": "NOTE",
+          "role": "c2-link",
+          "title": "Consistency and reconciliation checks bind the link to correct inputs",
+          "detail": "The proof conditions pass for T5b (the conjugate node correction in C1's ell1) and for T6 (a ball moved inside the C1 disc). These attacks are refused only by A1, A3/A4 own/inside, A5 and A7 (v-kraw's squares).",
+          "fix": "Keep these checks as chk lines of the certificate; do not demote them to information."
+        },
+        {
+          "id": "N9",
+          "severity": "NOTE",
+          "role": "c3-one, c3-two",
+          "title": "Some controls are near-automatic",
+          "detail": "- c3-one A10's structure-check control tests a hard-coded constant.\n- The all-signs-flipped controls are nearly automatic.\n- c3-two's control 6 refuses only 3 of 608.\nNo certified claim lacks a meaningful control, and v-att's attack runs add substantive negative controls.",
+          "fix": "Optional: add a tail control and a far-end control with regenerated signs."
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8c23/v-att/REPORT.txt",
+        "<scratch>/scratchpad/lr8c23/v-att/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8c23/v-att/orig-hashes.txt",
+        "<scratch>/scratchpad/lr8c23/v-att/va-sets.wls",
+        "<scratch>/scratchpad/lr8c23/v-att/logs/va-sets.log",
+        "<scratch>/scratchpad/lr8c23/v-att/va-mkvariant.pl",
+        "<scratch>/scratchpad/lr8c23/v-att/va-c2-mk.wls",
+        "<scratch>/scratchpad/lr8c23/v-att/va-c2-mk2.wls",
+        "<scratch>/scratchpad/lr8c23/v-att/va-c2-mk5.wls",
+        "<scratch>/scratchpad/lr8c23/v-att/va-c3one-diff.wls",
+        "<scratch>/scratchpad/lr8c23/v-att/c2/ (base, T1-T8, T3b, T5a, T5b: link-a.wls variants and logs)",
+        "<scratch>/scratchpad/lr8c23/v-att/c3one/ (O1far, O2N5, O2Nall, O3swap, O3Cpair, O4conj, O5own, O5win0, O5noLast, G1gap, G2tail)",
+        "<scratch>/scratchpad/lr8c23/v-att/c3two/ (W1far, W2N5, W2Nall, W3swap, W3Cpair, W3rot, W4conj, W5own, W5win0, W5noLast, G1gap, G2tail)",
+        "<scratch>/scratchpad/lr8c23/v-att/tamper/ (tampered job results, assembly.m, C1 files)",
+        "<scratch>/scratchpad/lr8c23/v-att/rules/ (the literal alterations of every variant)"
+      ],
+      "checks": "va-sets.wls: 19 checks passed, 0 failed, 6 of 6 controls refused.\n\nThe link-a byte copy reproduces the run of record: 297 checks passed, 143 of 143 controls refused, link.m identical.\n\n34 attack runs, each judged by its log. Total kernel time about 50 min, one kernel at a time.",
+      "stanageTasks": "none"
+    },
+    "fixes": [],
+    "asm": {
+      "role": "c3-asm",
+      "verdict": "DONE",
+      "status": "CERTIFIED-LOCAL. Every piece of the four covers is certified locally: c3-one A (11 pieces + tail) and B (10 + tail), c3-two T1 = 12 (14 + tail) and T1 = 20 (30 + tail). Nothing is PENDING-STANAGE, and there is no task for the bundle agent.",
+      "summary": "I assembled C2 and C3 from the frozen files of record. No fix round ran: both reviews were RIGOROUS and no fix folder exists. The 88 agent files I used are exactly the files v-ver and v-att reviewed.\n\nOne script, asm8.wls (sha256 a893d5d9...), does the assembly. Its run of record is logs/asm8.log: 149 checks passed, 0 failed, 0 pending, 24 of 24 controls detected, STATUS CERTIFIED-LOCAL, about 32 s of one kernel.\n\nItem (1), comparison of the two implementations:\n- They have 4870 common (key, relation) conditions. Expected signs, weights and leading normalised forms agree on all of them (to 1e-8).\n- The 4897 (B1) pairs are the same set in both, and equal to a fourth enumeration made here (34 own-start pairs, 425 on the last edges).\n- The other conditions are decided in D1-D4, with no check weakened:\n  - D1: c3-two certifies the same constant sign of c on the 384 last-edge pairs. There f < 0 fails at finite t for 223 of them, so c is the relation of record.\n  - D2: both certify the 113 plateau c-sides as constant. The E6 clause therefore holds for E8, unlike E7.\n  - D3: DIR is the (B0) condition of its pair exactly, or log 50 on the last edges.\n  - D4: the (S4) partner conditions are exact identities with (A) and (B0).\n- Both implementations certify every condition on two complete covers, with tails.\n- Three v-att MINOR findings are closed inside the assembly: F1 (far end, checked against the pinned vt-events.wl text), F2 (the enumeration), F4 (window constant computed from my own window).\n- F3 (where the tail starts) is checked on the sha256-bound code of record, and backed by v-ver's cover-free certification.\n\nItem (2): N is discharged by C2's (L2). The E8 stability theorem is stated with every constant. The tightest margins are the (A) pairs (4',5) and (3',4'), 0.05015 against a limit of pi/60. The report also gives the margin table and the degenerate conditions.\n\nItem (3), the consequence:\n- The type derived from EACH implementation's certified signs equals b1-geom.m and b2-geom.m (the files the two bookkeeping engines read), Appendix A and c3-one's type.\n- The 874 events generated from it equal b1-events.txt and b2-events.txt event by event.\n- LR8/b1's (S1)-(S5) are certified item by item for t >= 5. With the certificate on [3/2, 6], the classes are the canonical ones for every t >= 3/2. Two statements need the text corrections in REPORT 4.4.",
+      "established": [
+        "[CERT, asm8 S0] Every input is sha256-bound: the 85 files of the c2-link, c3-one and c3-two SHA256SUMS lists (88 with the lists themselves) = v-att's orig-hashes (the files reviewed); the final logs pass as recorded; the C1 file 6afcd0bb; the defdata cf25a987 and the pinned vt-events.wl ee8fb94c, both listed in the anchor 0e43a0cc; VERDICT CERTIFIED (0, 6]; the LR8/b1 and b2 skeletons, event tables and engines; O2's e8-s215.m.",
+        "[CERT + EXACT, S2] Discharge: c3-one's (H) and c3-two's (H1)+(H2) equal c2-link's (L2). The N of the link, both implementations, b1-geom and b2-geom is (0,8,7,7,7,8,7,7,7). One tracker order and one corner map are used throughout. y is recomputed exactly from the C1 file, l_p exactly. The link's proof and consistency hold at all nine ball sets. N^pr = (5,5,5,4,4,5,4,4,5) holds for all t >= 5 with all three sets of sup bounds (v-ver V2). The far end log 50 + Re ell_2 + i pi k0 is the pinned code's (text check; control K9).",
+        "[EXACT, S3] Fourth enumeration (mine), window half-width 2 pi with the own start included: 4897 pairs = 1166 + 615 + 570 + 58 + 56 + 1322 + 1110, 34 own-start pairs, 425 on the last edges. It equals the sets of c3-one and c3-two. The window lemma's constant 121/60 pi is computed from my window, and (121/60) pi > 2 x 0.17196 with both implementations' bounds. There are 8 hairpins, at (1,1).",
+        "[CERT, S4] 4870 common conditions with equal expected signs. D1-D4 decide the 498 conditions only c3-one has and the 627 only c3-two has: c3-two certifies the c-sides of the 384 last-edge pairs and of the 113 plateau pairs as constant (cSign, cMinLB > 0), and DIR and the (S4) partner conditions are exact identities with (B0) and (A).",
+        "[CERT, S5] c3-one: the six parts are bound to their record file, library and script; each cover partitions the 5368 conditions; the grid pieces tile [5, T1] exactly at depth 0 and the tails are certified. c3-two: both covers have every condition certified on every piece and tail, and 5497 of 5497 on each of the 15 and 31 pieces. In both codes of record the tail box starts at T1, the end of the grid (v-att F3).",
+        "[EXACT + NUM, S6] Weights are equal on all 4870 common conditions. c3-one's F0 equals c3-two's exact leading forms at D_b(0). Exact leading coefficients: crossings C1 != 0, min |C1|/|dL| = 23/660; turns T1 != 0, min 1/5; last-edge c coefficient -(L_O - 210) pi (k0 - y_A) != 0, min 71 pi/3; the signs match both implementations.",
+        "[THEOREM, BALL + HAND] For every t >= 5, given (i) the certificate, (ii) D_cert = D, (iii) C1, and C2:\n- (A) |m_ab| >= 0.05015, constant sign; e^{t/2} m_16 >= 0.6243.\n- (B0) normalised margin >= 0.6884; e^{t/2} Re(ell_1 - ell_6) >= 3.944; label 2 is the unique maximum.\n- (B1) every obstacle is off every closed edge (crossings c/t >= 1.204; last edges c >= 71.28; feet 0.6839 and 0.9999; C partners behind on both legs, 18.02 and 25.93; plateau c constant, >= 2.496; start partner of T[6] 6.882).\n- (B2) T/t >= 0.6283.\n- (S4) |Re|/|Im| >= 7.2508, so the angle from the vertical is >= 1.4337 > pi/4.\n- (S3') the partner is at -4 r (1 + eps) with |eps| <= 0.0057082 (exact).",
+        "[EXACT, S7] Degenerate conditions: the node pair (4 sin(pi/20) s), the C pair (4 cos(pi/20) s), the C partners (4 cos(pi/20) |dL| t s), the plateau c-sides (4 sin(pi/20) |dL| t s), the start partner (44 sin(pi/20) t s). The list of conditions whose weight carries a power of s is complete: 120 (c3-two) and 231 (c3-one). Both class tables are reproduced exactly.",
+        "[CERT + HAND, S8] The type derived from EACH implementation's certified signs is the same, and equals b1-geom.m and b2-geom.m (the files read by bkRun and runStr; fields checked in the engine code text), Appendix A, b2-skeleton.txt and c3-one's type. The 874 generated events equal b1-events.txt and b2-events.txt. LR8/b1 (S1)-(S5) are certified item by item for t >= 5 (two text corrections in REPORT 4.4).",
+        "[HAND on CERT/CITED, S9] The classes are the canonical ones for every t >= 3/2. On [3/2, 6] this is cited from the certificate and O2 lem:E8IRcert (a); O2's replay record has canonicalAtCanonFrom and canonicalAt6 True. On [5, 6] the obstacles and the far end coincide (C2). On [5, oo) the classes are constant by C3 and lem:E6Itaut (a), and agree by uniqueness of continuation."
+      ],
+      "openItems": [
+        "C4: the adversarial review of C2, C3 and this assembly (v-rev3, next stage).",
+        "Stage D, as LR8/README.txt:\n- the identifications I1-I4 under H-b and H-theta, with error bounds;\n- the exact local charts: there is no p7 chart, the 206 -> 210 handover and the band at 203 -> 206 are open;\n- the analytic comparison T_b = V_b + small (analogues of lem:E6Isplit, lem:E6Ilocated, lem:E6Iident);\n- 'R is the ray matrix' holds only given lem:E8Inorm and PL(b).",
+        "Cited, not re-proved:\n- the certificate's theorem under anchor 0e43a0cc, and O2 lem:E8IRcert (a) with its human items;\n- D_cert = D, with H-C3 an INPUT (D-11);\n- C1 with I1-I4;\n- lem:E6Itaut (a);\n- LR8/b1's rules (a1)-(a5).",
+        "Hand arguments, reviewed correct by v-ver and v-att, for C4 to confirm against stage D's needs: (S3) 'outside the turn' and the (S4) start wedge out to the nearest other corner level (radius of M1).",
+        "Text corrections (REPORT 4.4):\n- (S4) 'observed >= 1.5' becomes '> pi/4, in fact >= 1.4337';\n- state the far pairs by exclusion: c (of constant sign) on the last edges;\n- for E8, quote the constant plateau c-signs together with the foot relations;\n- quote 0.0057082 and T/t >= 0.6283.",
+        "URGENT packaging (v-ver V8): all of LR8C23 is in the temporary scratchpad. It must be archived into P/work/route2e8/lr8c23 with SHA256SUMS and the location block of work/README.md."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/c3-asm/REPORT.txt",
+      "checks": "asm8.wls (a893d5d9...), run of record logs/asm8.log: 149 checks passed, 0 failed, 0 pending; 24 of 24 controls detected; STATUS: CERTIFIED-LOCAL; ALL CHECKS PASSED; 32 s; 314 MB.\n\nDevelopment runs:\n- run 1: 1 FAIL, a bug of my own comparison. c3-one's minCoverA is a minimum over pieces only, and I had compared it with a minimum that included the tail. The check was fixed and is now stricter: it compares five fields.\n- runs 2-4: pass. Changes were display, pending-aware controls and control K24.\n- The check lines of the run of record are identical to those of run 4.\n\nAbout 3.5 kernel minutes in all.",
+      "conditions": "Common to both implementations: 4870 conditions. Only in c3-one: 498 = 384 last-edge c + 113 plateau c + 1 (S4) Re. Only in c3-two: 627 = 384 last-edge f + 238 DIR + 5 (S4) wedge.\n\nCovers:\n- c3-one A: [5, 20] in 11 pieces + tail t >= 20.\n- c3-one B: [5, 12] in 10 pieces + tail t >= 12.\n- c3-two: half-unit pieces of [5, 12] + tail, and of [5, 20] + tail.\n- Depth 0 everywhere.\n\nMinimal normalised margins, c3-one / c3-two, all t >= 5:\n- (A) bounded: 0.04987 / 0.05015\n- node pair: 0.6236 / 0.6243\n- 2 pi side: 3.270 / 3.270\n- (B0) levels: 0.6884 / 0.6884\n- C pair: 3.943 / 3.944\n- crossings: 1.200 / 1.204\n- same-level: 6.283 / 6.283\n- last-edge c: 71.28 / 71.29\n- f < 0: 0.6837 / 0.6839\n- f > l: 0.9999 / 0.9999\n- C partner behind: 18.02 / 18.00\n- C partner beyond: 25.93 / 25.90\n- start partner of T[6]: 6.882 / 6.882\n- plateau c: 2.496 / 2.491\n- turns: 0.6283 / 0.6283\n- (S4) rotation: 0.04987 / 0.05015\n- non-vertical: 0.9905 / 0.9908",
+      "stanageTasks": "None. Neither implementation has a Stanage task: their stanage/ folders hold only the NO-TASK notes, which are checked in S1. The assembly itself runs in 32 s on one local kernel.",
+      "findings": [
+        {
+          "id": "A1",
+          "severity": "NOTE",
+          "title": "Far pairs must be stated by exclusion; on the last edges c is the relation of record",
+          "detail": "On the last edges f < 0 fails at finite t for 223 of the 384 far-behind pairs (c3-two's F1). Both implementations certify the same constant sign of c on all 384, so the E7 wording 'far-behind pairs have f < 0' does not transfer to E8.",
+          "fix": "Text: write '(c, n) not on [A, B] by f < 0, f > l, or c of constant sign'.",
+          "role": "text"
+        },
+        {
+          "id": "A2",
+          "severity": "NOTE",
+          "title": "E8 keeps E6's plateau clause",
+          "detail": "The 113 plateau c-sides have constant sign; both implementations certify it, unlike E7. The (S3) foot relations are certified twice as well.",
+          "fix": "Quote both in the E8 version of thm:E6Istab (B1).",
+          "role": "text"
+        },
+        {
+          "id": "A3",
+          "severity": "NOTE",
+          "title": "LR8/b1 (S4) 'observed >= 1.5' is false at t = 5",
+          "detail": "T[2] gives 1.4338 at t = 5 (NUM). The certified statements are > pi/4 and >= 1.4337 (exact, from c3-two's ratio 7.2508).",
+          "fix": "Text correction, REPORT 4.4 (a).",
+          "role": "text"
+        },
+        {
+          "id": "A4",
+          "severity": "NOTE",
+          "title": "c3-two's smallest foot margin 0.259 does not bind the theorem",
+          "detail": "These are four last-edge pairs against (4,-5) whose relation of record is f. Their c-sides are certified >= 71.29, so the theorem's binding margins are the (A) pairs pi/60 apart (0.05015).",
+          "fix": "None.",
+          "role": "text"
+        },
+        {
+          "id": "A5",
+          "severity": "NOTE",
+          "title": "Scope of the pending mechanism",
+          "detail": "A missing piece file (a c3-one part or a c3-two cover file) is reported PENDING-STANAGE and the run exits 2. The implementations' assembled files stab-one.m and stab-two.m must first be regenerated by s8-d and st8-b, then asm8 is rerun unchanged. No piece is pending now.",
+          "fix": "None needed.",
+          "role": "c3-asm"
+        },
+        {
+          "id": "A6",
+          "severity": "MINOR",
+          "title": "Packaging is urgent (v-ver V8)",
+          "detail": "All workflow-3 certificates, this assembly included, are only in the temporary scratchpad. asm8.wls reads P by absolute path and finds LR8C23 as the parent of its own folder.",
+          "fix": "Archive LR8C23 into P/work/route2e8/lr8c23 with SHA256SUMS and apply the location block of work/README.md.",
+          "role": "main session"
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8c23/c3-asm/REPORT.txt",
+        "<scratch>/scratchpad/lr8c23/c3-asm/asm8.wls",
+        "<scratch>/scratchpad/lr8c23/c3-asm/logs/asm8.log",
+        "<scratch>/scratchpad/lr8c23/c3-asm/data/asm8.m",
+        "<scratch>/scratchpad/lr8c23/c3-asm/logs/asm8-run1.log",
+        "<scratch>/scratchpad/lr8c23/c3-asm/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8c23/c3-asm/x-explore.wls",
+        "<scratch>/scratchpad/lr8c23/c3-asm/x-explore2.wls"
+      ]
+    },
+    "bun": {
+      "role": "c3-bundle",
+      "verdict": "DONE",
+      "status": "CERTIFIED-LOCAL: no agent wrote a Stanage task, so there is no bundle e8-lr-c3 and nothing is pending on Stanage.",
+      "summary": "I did not build the bundle, because no agent wrote a Stanage task. I searched LR8C23/*/stanage/ and the whole LR8C23 tree for any path containing \"stanage\". The stanage/ folders hold only notes saying there are no tasks:\n- c3-one/stanage/NO-TASKS.txt (sha256 2edf1223...89b3): 2088 kernel s in all, longest run 295 s.\n- c3-two/stanage/NO-STANAGE-TASK.txt (sha256 da3fcfda...a926): 589 kernel s in all, longest run 349 s.\n- v-ver's rerun folders: byte copies of these two notes.\n\nc2-link, v-ver and v-att have no stanage/ folder, and their reports say they ran everything locally. The c3-asm folder was empty when I checked at 01:42.\n\nFollowing the task's condition, I wrote NO-BUNDLE.txt and REPORT.txt in c3-bundle/. There is no tarball and nothing to submit. I ran no dry run and started no kernel. Nothing was written under P or tc-local.",
+      "established": [
+        "[file-based] There are no Stanage tasks in LR8C23. The only stanage/ contents are c3-one/stanage/NO-TASKS.txt (2edf12237bcbb03c363c5d97eced087f8517adae9109180894e7b315f5f989b3) and c3-two/stanage/NO-STANAGE-TASK.txt (da3fcfda7ea62cb7466359a70fe223eb43a33e622342e10682746a18d305a926), plus v-ver's byte copies of them (same sha256).",
+        "[file-based] c2-link, v-ver and v-att have no stanage/ folder, and their reports state that nothing needs Stanage. The c3-asm folder was empty at 01:42 on 16 Oct 2026.",
+        "[file-based] By the task's condition, the bundle e8-lr-c3 and its tarball were not built, no dry run was needed, and nothing is ready to submit on Stanage. The brief read was BRIEF-LR8C23.txt, sha256 0fff4f10e3bcd29d2eb933732383a2f3298664b793f3285c0e7703be04f7d7d2."
+      ],
+      "openItems": [
+        "None for this role. If a later stage (c3-asm or C4) writes Stanage tasks, build e8-lr-c3 then, per P/CLAUDE.md rule 13, using LR8C1/c1-bundle/e8-lr-c1 as the template."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/c3-bundle/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8c23/c3-bundle/NO-BUNDLE.txt",
+        "<scratch>/scratchpad/lr8c23/c3-bundle/REPORT.txt"
+      ],
+      "stanageTasks": "none (no agent wrote a Stanage task; no bundle built)",
+      "checks": "File-based only: listed and hashed the stanage/ contents and grepped each REPORT.txt for Stanage. No Mathematica run."
+    },
+    "rev": {
+      "role": "v-rev3",
+      "verdict": "RIGOROUS",
+      "status": "CERTIFIED-LOCAL: every rerun and every check of mine ran locally, one kernel at a time, about 3050 kernel s in all. No agent wrote a Stanage task and no e8-lr-c3 bundle exists, so nothing is PENDING-STANAGE.",
+      "summary": "C4 review of C2 and C3. There is no CRITICAL and no MAJOR finding, so the verdict is RIGOROUS. This rests on the cited inputs: (i) the tracker certificate (anchor 0e43a0cc), (ii) D_cert = D with H-C3 (D-11), (iii) C1 (6afcd0bb), and lem:E6Itaut (a).\n\n(1) Reruns. I reran every final certified run of c2-link, c3-one, c3-two and c3-asm from byte copies; no paths needed changing. Every check line is identical, and every deterministic data file is byte-identical:\n- link.m, s8-conds.m, stab-one.m (when s8-d runs on the original parts), stab-one-type.txt, stab-two-T12.m, stab-two-T20.m, stab-two.m, asm8.m.\n- The six c3-one parts differ only in their certTime field.\n- verdict-recheck gives CERTIFIED (0, 6]; its control gives NOT CERTIFIED.\n- Reruns took 2688 kernel s.\n\n(2) Third certification, vr8-b.wls with vr8-lib.wl. It is my own code and shares none with c3-one, c3-two or v-ver. It has its own pieces:\n- outward rounding to 2^-180;\n- pi by Stormer's formula and logs by the 4-term arcoth formulas, both with their identities checked exactly;\n- its own enumeration and expected signs;\n- my own cover: 28 pieces tiling [5, 16];\n- my own tail argument: one box for all t >= 16, with an exact minimum over u = 1/t.\nIt certifies all 368 conditions of the tightest classes, the random sample of 300 (seed 16102026), and in fact all 5610 conditions of my enumeration. It re-certifies the link at t = 5 on both ball sets and at t = 6. It derives the type from my own certified signs and finds it equal to b1-geom.m and b2-geom.m field by field. Run: 55 checks, 13/13 controls, 152 s.\n\n(3) vr8-c.wls checks the records behind \"canonical on [3/2, 6]\": the 18 fixed pieces and O2's replay record (8 checks, 4/4 controls).\n\n(4) The review confirms the link, the enumerations (six now agree as sets), the window lemma, the degenerate analysis, the covers and tails, the independence of the implementations, the consequence and the controls.\n\nFindings: 4 MINOR and 6 NOTE.\n- MINOR: packaging is urgent.\n- MINOR: c3-one's own code does not protect itself on three points (v-att F1, F2, F4); its runs of record are unaffected.\n- MINOR: the tail lower end is not recorded (v-att F3).\n- MINOR: the hand arguments (S3) and (S4) still have to be written into the E8 text.",
+      "established": [
+        "[RERUN] Every final certified run reproduces from byte copies. The sha256 of all copied files equalled the originals before the reruns. Results:\n- link-a: 297 passed, 143/143 controls; link.m 744b05d7 byte-identical.\n- link-c: whole log identical.\n- verdict-recheck: CERTIFIED (0, 6]; its wrong-ANCHOR control gives NOT CERTIFIED; VERDICT.txt unchanged.\n- s8-a: 68 passed, 7/7; s8-conds.m 80fcf8d2 byte-identical.\n- s8-b A1-A3 and B1-B3: 14 passed each; parts differ only in the certTime line.\n- s8-d on my rerun parts: stab-one.m differs only in the recorded part hashes. On the original parts: stab-one.m 32c4be4c and stab-one-type.txt eb010fb3 byte-identical.\n- s8-n: 18 passed, 2/2.\n- s8-c 1-3: 9 + 8 + 10 passed, 11/11.\n- st8-a T12 and T20: 80 passed, 13/13 each; b7d8543e and d1a1b4b7 byte-identical.\n- st8-b: 14 passed, 4/4; stab-two.m 3109e14d byte-identical.\n- asm8: 149 passed, 0 pending, 24/24; asm8.m df918f19 byte-identical.",
+        "[BALL, vr8-b] Third certification with my own code, for all t >= 5.\n- Cover: [5, 6] by 1/8, [6, 8] by 1/4, [8, 12] by 1/2, [12, 16] by 1 (28 pieces), plus one tail box for all t >= 16.\n- Tail argument: s in [0, s16] and E_b(s) <= E_b(s16) (Epoly has non-negative coefficients, exponents >= 4). On each box the margin is enclosed exactly as s^m (K2 t^2 + K1 t + K0), and the bound is the exact minimum over u = 1/t of a polynomial with rational coefficients.\n- Certified on every piece and on the tail: all 368 conditions of the tightest classes (node pair, C pair, 114 plateau c-sides, 113 partner foot relations, the A1 corners and T[4'] rotation, the 24 crossings of T[6] e1 including the tightest one at E5&E6, 48 p1 passes, the (S4) starts and 6 C-start partners, 34 own-start pairs), the random sample of 300 others, and ALL 5610 conditions of my enumeration.",
+        "[BALL, vr8-b] Certified minimal normalised margins over t >= 5:\n- (A) (4', 5): 0.0500785.\n- Node pair m/s: 0.62475.\n- C pair Re/s: 3.94731.\n- Crossings c/t: 1.20312.\n- Far-behind: 0.68379; far-beyond: 0.99995.\n- Last edge c/t: 71.30.\n- Plateau c/(t s): 2.5516; foot relations: 18.12 and 26.07.\n- Turns T/t: 0.628318; p1 passes: 2.6814.\n- (S4) vert: 0.9915; T[2] |Re| > 7 |Im|.\nAll are consistent with c3-one's and c3-two's bounds. At 8 sample times the theta = 0 model lies above every bound (44880 comparisons, 0 violations; NUM).",
+        "[EXACT, vr8-b S4/S5] My own enumeration:\n- 238 edges, 229 bends, 8 hairpins, 221 turns.\n- 4897 pairs = 1166 crossing + 1185 same-level + 114 plateau + 938 far-behind + 384 last-edge + 1110 far-beyond; 34 own-start pairs; 425 on the last edges.\n- Equal as sets to c3-one's and c3-two's pairs (the sixth enumeration).\n- Window lemma: exact minimum distance 121 pi/60 > 2 sup |Im d| = 0.056.\nMy leading-order expected signs equal c3-two's on all 5609 shared conditions and c3-one's on all 5368. All 582 crossing lift intervals are complete.",
+        "[EXACT on certified signs, vr8-b S6b] The type derived from MY certified signs equals b1-geom.m (0c0481a1) and b2-geom.m (3b232e18) field by field, including b2's C-level list and start rotations: 582 crossing intervals; 229 vertices = 56 C-turns + 54 U-turns + 119 passes; 8 hairpins; 874 events. By grep, the engines read only these fields.",
+        "[BALL, vr8-b S3] The link with my own enclosures: (others) and (lift) hold on fx-14 startBalls and fx-13 endBalls at t = 5, and on fx-17 endBalls at t = 6, with N = (0,8,7,7,7,8,7,7,7) and the identity label map. The C-pair gap is 0.325986. All 18 N +- 1 and all 36 ball exchanges are refused. Principal lifts N - k = (5,5,5,4,4,5,4,4,5) for every t >= 5.",
+        "[EXACT, vr8-c] The fixed pieces fx-00 .. fx-17:\n- they tile [3/2, 6], have the hashes recorded in assembly.m, are CERTIFIED, fixed and canonical;\n- in each, the start and end bend lists equal the defdata canon;\n- the only recorded event is a same-argument event of (4', 5) in fx-01 at t = 1.9704, which is not a string event.\nO2's e8-s215.m: ALL CHECKS PASSED, bound as BRIEF-LR8 requires, canonicalAtCanonFrom and canonicalAt6 True.",
+        "[HAND, review] The following are correct as written:\n- c2-link Steps 7a-7e;\n- lem:E6Itaut (a), which applies on J = [5, oo) (read: it needs only (B1), simple roots, fixed labels and a continuous far end in H);\n- c3-asm's join of [3/2, 6] with [5, oo);\n- the (S3) 'outside the turn' and (S4) start-wedge arguments;\n- the partner bound |eps| <= 0.0057081, re-derived by hand.\nThe corrections in c3-asm 4.4 are confirmed. No check was weakened by any agent.",
+        "[file-based] There is no Stanage task and no e8-lr-c3 bundle, so c3-bundle's NO-BUNDLE decision is correct. Nothing under P changed during this role (find -newer). The 103 agent files are unchanged."
+      ],
+      "openItems": [
+        "Cited, not re-proved:\n- the certificate's theorem (C1')-(C3') with chaining lemma H1, under anchor 0e43a0cc;\n- O2 lem:E8IRcert (a) with its human items (only the replay record was checked);\n- D_cert = D with H-C3 an INPUT (D-11);\n- C1 with I1-I4;\n- lem:E6Itaut (a);\n- LR8/b1 rules (a1)-(a5).",
+        "Stage D (as LR8/README.txt):\n- the identifications I1-I4 under H-b, H-theta;\n- the exact local charts (no p7 chart; the 206 -> 210 handover; the band at 203 -> 206);\n- T_b = V_b + small (lem:E6Isplit, lem:E6Ilocated, lem:E6Iident analogues);\n- confirm that the (S3) and (S4) hand statements are exactly the hypotheses the local model paths need (R4).",
+        "Text: write the (S3) and (S4) hand arguments into the E8 analogue of lem:E6Ibook's proof (R4), and apply c3-asm 4.4's corrections (R5).",
+        "URGENT packaging (R1): archive LR8C23, this folder included, into P/work/route2e8/lr8c23 with SHA256SUMS and the work/README.md location block. Optional before packaging: patch c3-one's self-protection (R2) and record the tail lower end (R3), or document that asm8.wls is the protecting layer."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c23/v-rev3/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8c23/v-rev3/REPORT.txt",
+        "<scratch>/scratchpad/lr8c23/v-rev3/vr8-lib.wl",
+        "<scratch>/scratchpad/lr8c23/v-rev3/vr8-b.wls",
+        "<scratch>/scratchpad/lr8c23/v-rev3/vr8-c.wls",
+        "<scratch>/scratchpad/lr8c23/v-rev3/logs/vr8-b.log",
+        "<scratch>/scratchpad/lr8c23/v-rev3/logs/vr8-c.log",
+        "<scratch>/scratchpad/lr8c23/v-rev3/data/vr8-b.m",
+        "<scratch>/scratchpad/lr8c23/v-rev3/orig-hashes.txt",
+        "<scratch>/scratchpad/lr8c23/v-rev3/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8c23/v-rev3/rerun/ (byte copies of c2-link, c3-one, c3-two; my logs rr-*.log)",
+        "<scratch>/scratchpad/lr8c23/v-rev3/rerun-asm/ (pristine copies for asm8 and for s8-d on the original parts)"
+      ],
+      "findings": [
+        {
+          "id": "R1",
+          "severity": "MINOR",
+          "role": "main session",
+          "title": "URGENT packaging: all workflow-3 certificates exist only in the temporary scratchpad",
+          "detail": "c2-link, c3-one, c3-two, c3-asm, c3-bundle, v-ver, v-att and v-rev3 live in SP/lr8c23, which is not backed up. The scripts read P by absolute path; asm8.wls and vr8-b.wls find LR8C23 as the parent of their own folder.",
+          "fix": "Archive LR8C23 into P/work/route2e8/lr8c23 with SHA256SUMS before the session ends, then apply the work/README.md location block (CLAUDE.md rule 11)."
+        },
+        {
+          "id": "R2",
+          "severity": "MINOR",
+          "role": "c3-one",
+          "title": "c3-one's own code does not protect itself against a wrong far end, a missing pair or a narrowed window (v-att F1, F2, F4)",
+          "detail": "c3-one's code has three weaknesses:\n- it hard-codes the last-edge direction (+1);\n- it does not pin the (B1) counts or fail on 'BAD crossing lift interval';\n- it tests the window lemma with a literal 2, decoupled from enumB1.\nThe runs of record are unaffected:\n- the far end is the pinned code's (vt-events.wl text checked);\n- six enumerations agree as sets;\n- the window distance 121/60 is computed from the enumeration by c3-two, asm8 and vr8-b.\nThe protection now sits in asm8 and vr8-b.",
+          "fix": "Optional: patch c3-one as v-att proposes and rerun, or state in the package README that asm8.wls is the protecting layer for these three points."
+        },
+        {
+          "id": "R3",
+          "severity": "MINOR",
+          "role": "c3-one, c3-two",
+          "title": "The tail box's lower end is not recorded or checked in the assemblies (v-att F3)",
+          "detail": "In both codes of record the tail starts at the end of the grid. I read this in the code: s8-b.wls has tailBox = boxTail[T1] with the grid checked to end at T1, and st8-lib.wl lines 242-243 do the same. s8-d and st8-b cannot see a gap. vr8-b certifies everything again with its own tail from t = 16, and its control K11 shows that its tail bound depends on T.",
+          "fix": "Optional: record the tail's lower end in the cover files and check that it equals the end of the cover."
+        },
+        {
+          "id": "R4",
+          "severity": "MINOR",
+          "role": "text / stage D",
+          "title": "The (S3) 'outside the turn' and (S4) start-wedge hand arguments still have to be written into the E8 text",
+          "detail": "Both arguments are correct as written in c3-one section 5 and c3-two Steps 7-8, but they exist only in the agents' reports. They are inputs of LR8/b1's rules (a4) and (a5).",
+          "fix": "Write them into the E8 analogue of lem:E6Ibook's proof with the certified constants: |eps| <= 0.0057082, ||theta| - pi/2| >= 1.4337, Re(ell_1 - ell_6) >= 3.944 s. Stage D must confirm they are exactly the hypotheses of its local model paths."
+        },
+        {
+          "id": "R5",
+          "severity": "NOTE",
+          "role": "text",
+          "title": "c3-asm 4.4's text corrections are confirmed",
+          "detail": "Four corrections are needed:\n- (S4) 'observed >= 1.5' is false at t = 5: T[2] has ratio about 7.252 and angle 1.4338 (NUM);\n- state the far pairs by exclusion, with c of constant sign on the last edges;\n- E8 keeps E6's plateau clause;\n- quote 0.0057082 and T/t >= 0.6283, not pi/5.",
+          "fix": "Apply them as c3-asm 4.4 proposes."
+        },
+        {
+          "id": "R6",
+          "severity": "NOTE",
+          "role": "text",
+          "title": "The theorem's constants are the better of several certified lower bounds",
+          "detail": "For example, (A) (4', 5) has certified lower bounds 0.04987 (c3-one), 0.05016 (c3-two) and 0.05008 (vr8-b). The theta = 0 model gives 0.05024 at t = 5. Every bound is valid.",
+          "fix": "If a text cites only one implementation, quote that implementation's number."
+        },
+        {
+          "id": "R7",
+          "severity": "NOTE",
+          "role": "text",
+          "title": "One same-argument event in the fixed pieces on [3/2, 6]",
+          "detail": "fx-01 records a same-argument event of the A1 pair (4', 5) at t = 1.9704. It is not a string event, so the classes are unaffected, and the agents' wording 'no string event' is accurate. For t >= 5, (A) excludes such events.",
+          "fix": "Do not shorten the wording to 'no event'."
+        },
+        {
+          "id": "R8",
+          "severity": "NOTE",
+          "role": "c3-one, c3-two, v-rev3",
+          "title": "The node-pair sign comes from C1's first corrections in every implementation",
+          "detail": "Every implementation derives the node pair's (A) sign from C1's first corrections: this is rmk:E6Imargins (a) applied to C1's data. This includes mine (vr8-b), and v-att N6 makes the same point.",
+          "fix": "Do not quote the sign as independently confirmed."
+        },
+        {
+          "id": "R9",
+          "severity": "NOTE",
+          "role": "v-rev3",
+          "title": "My deviation bounds are looser than the agents', with no effect",
+          "detail": "I bound |z| by |Re z| + |Im z|, so my sup|d_b| bounds are 0.189 and 0.198 at C+ and C-, against the agents' 0.165 and 0.172. The window lemma still holds with wide room: 0.056 against 6.34.",
+          "fix": "None."
+        },
+        {
+          "id": "R10",
+          "severity": "NOTE",
+          "role": "v-rev3",
+          "title": "My own development runs",
+          "detail": "Four development runs failed on bugs of mine:\n- dev1: a false a-priori sanity statement 's(16) < 1/8800' (e^{-8} = 1/2981), corrected to the true 's(16) < 1/2900', which no decision uses; and an Abort from Simplify rewriting e^{i pi q} as (-1)^q;\n- dev2: a key bug in my comparison with c3-one;\n- dev3: a part-assignment bug in control K12;\n- vr8-c run 1: a check stated 'no event' where 'no string event' is meant, and Cases did not descend into Associations.\nNo check was weakened. Every run was a single run, never chained.",
+          "fix": "None."
+        }
+      ],
+      "checks": "My scripts:\n- vr8-b.wls: 55 checks passed, 0 failed, 13/13 controls refused, 152 s, 305 MB (logs/vr8-b.log).\n- vr8-c.wls: 8 passed, 0 failed, 4/4 controls (logs/vr8-c.log).\n\nReruns (all ALL CHECKS PASSED, check lines identical to the records):\n- c2-link: link-a 297/0 with 143/143; link-c 18/0 with 4/4; verdict-recheck CERTIFIED, its control NOT CERTIFIED.\n- c3-one: s8-a 68/0 with 7/7; s8-b x6 14/0 each; s8-d x2 29/0 with 9/9; s8-n 18/0 with 2/2; s8-c 27/0 with 11/11.\n- c3-two: st8-a T12 and T20 80/0 with 13/13 each; st8-b 14/0 with 4/4.\n- c3-asm: asm8 149/0, 0 pending, 24/24.",
+      "conditions": "5610 conditions in my enumeration:\n- (B1): 4897 pairs = 1166 crossing + 1185 same-level + 114 plateau c + 938 far-behind + 384 last-edge (c) + 1110 far-beyond; 34 of them own-start pairs.\n- 113 partner foot relations; 221 turns; 72 (A); 36 (B0); 238 DIR; 27 (S4); 6 C-start partners.\n- Selections: the tightest classes are 368 conditions; the random sample is 300 others.\n\nCover: [5, 6] by 1/8, [6, 8] by 1/4, [8, 12] by 1/2, [12, 16] by 1, plus the tail box of all t >= 16 (exact minimum over u = 1/t in [0, 1/16]).\n\nMinimal normalised margins (certified, over all t >= 5):\n- (A) (4', 5): 0.0500785; (3', 4'): 0.05236; node pair m/s: 0.62475.\n- (B0) C pair Re/s: 3.94731; levels: 0.68867.\n- Crossings c/t: 1.20312 (T[6] e1 / (4,0)); same-level: 6.2832; last edge: 71.298.\n- Far-behind: 0.68379; far-beyond: 0.99995.\n- Plateau c/(t s): 2.5516; partner foot relations: 18.118 and 26.069.\n- Turns: 0.628318; p1 passes: 2.6814.\n- (S4) rot: 0.0500785; vert: 0.9915; T[2] |Re| > 7 |Im|.",
+      "stanageTasks": "none"
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Build"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Fix"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 4,
+      "title": "Assembly"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 5,
+      "title": "C4"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "c2-link",
+      "phaseIndex": 1,
+      "phaseTitle": "Build",
+      "agentId": "a3a47c9dfc28dd299",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792100921598,
+      "queuedAt": 1792100921572,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c2-link",
+      "promptPreview": "You are the \"c2-link\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab; …",
+      "promptFramed": true,
+      "lastProgressAt": 1792102459196,
+      "tokens": 454660,
+      "toolCalls": 93,
+      "durationMs": 1537597,
+      "resultPreview": "{\"role\":\"c2-link\",\"verdict\":\"DONE\",\"summary\":\"The E8 link (the analogue of lem:E6Iencl (c) and eq:E6IN) is certified at t1 = 5 for all nine tracker labels. N = (0, 8, 7, 7, 7, 8, 7, 7, 7) in tracker order (1, 2, 2', 3, 3', 4, 4', 5, 6). Label map: 1 C+, 2 p7, 2' p1, 3 E6&E7, 3' p8, 4 E5&E6, 4' E2&E1, 5 E4&E5, 6 C-. The proof holds on both certified enclosures of ell^trk(5): fx-14 startBalls and fx…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "c3-one stability (impl. 1)",
+      "phaseIndex": 1,
+      "phaseTitle": "Build",
+      "agentId": "ada9376789309cb53",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792100921598,
+      "queuedAt": 1792100921572,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c3-one",
+      "promptPreview": "You are the \"c3-one\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab; t…",
+      "promptFramed": true,
+      "lastProgressAt": 1792106406478,
+      "tokens": 578158,
+      "toolCalls": 97,
+      "durationMs": 5482997,
+      "resultPreview": "{\"role\":\"c3-one\",\"verdict\":\"DONE\",\"summary\":\"I proved the E8 analogue of thm:E6Istab for every t >= 5, assuming C1's enclosures and the lifts N = (0,8,7,7,7,8,7,7,7) (stage C2, checked in parallel by c2-link). Every clause asked for is certified: (A), (B0), (B1) with a constant sign for every crossing pair and every plateau pair, (B2), (S4) with the start-wedge radius of finding M1, and in additio…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "c3-two stability (impl. 2)",
+      "phaseIndex": 1,
+      "phaseTitle": "Build",
+      "agentId": "a1e1eeb8732c7723b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792100921598,
+      "queuedAt": 1792100921573,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c3-two",
+      "promptPreview": "You are the \"c3-two\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab; t…",
+      "promptFramed": true,
+      "lastProgressAt": 1792104896665,
+      "tokens": 534705,
+      "toolCalls": 88,
+      "durationMs": 3973182,
+      "resultPreview": "{\"role\":\"c3-two\",\"verdict\":\"DONE\",\"status\":\"CERTIFIED-LOCAL (complete; no piece pending for Stanage). Conditional only on (H2) N = (0,8,7,7,7,8,7,7,7), which is stage C2.\",\"summary\":\"The second, independent implementation of E8 stage C3 is done; the c3-one folder was never read. It assumes the C1 enclosure lemma (files of record 6afcd0bb / 120d2e87) and N = (0,8,7,7,7,8,7,7,7). Under these, every …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "v-ver verifier",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "a000889d5367c27b8",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792106410277,
+      "queuedAt": 1792106410273,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-ver",
+      "promptPreview": "You are the \"v-ver\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab; th…",
+      "promptFramed": true,
+      "lastProgressAt": 1792110148533,
+      "tokens": 727481,
+      "toolCalls": 257,
+      "durationMs": 3738256,
+      "resultPreview": "{\"role\":\"v-ver\",\"verdict\":\"RIGOROUS\",\"status\":\"CERTIFIED-LOCAL: every rerun and every check of mine ran locally (one kernel of mine at a time, about 2915 kernel s). Neither C3 implementation has a Stanage task, so nothing is PENDING-STANAGE.\",\"summary\":\"Round-1 verification of C2 (c2-link) and of both C3 implementations (c3-one, c3-two). There are no CRITICAL and no MAJOR findings, so the verdict …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "v-att attacker",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "adb185587c7386ff1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792106410277,
+      "queuedAt": 1792106410273,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-att",
+      "promptPreview": "You are the \"v-att\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab; th…",
+      "promptFramed": true,
+      "lastProgressAt": 1792111299248,
+      "tokens": 581489,
+      "toolCalls": 112,
+      "durationMs": 4888970,
+      "resultPreview": "{\"role\":\"v-att\",\"verdict\":\"RIGOROUS\",\"status\":\"CERTIFIED-LOCAL: every attack ran locally; nothing for Stanage\",\"summary\":\"No CRITICAL or MAJOR finding: the verdict is RIGOROUS, with 4 MINOR findings and 5 NOTEs.\\n\\nMethod: 33 attacks in 34 kernel runs, about 50 min of kernel time, one kernel at a time, each run <= 540 s. Each attack ran on a byte copy of the agents' code. Either an input or the co…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "c3-asm assembly",
+      "phaseIndex": 4,
+      "phaseTitle": "Assembly",
+      "agentId": "af5b1be48dc5b0469",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792111302340,
+      "queuedAt": 1792111302336,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c3-asm",
+      "promptPreview": "You are the \"c3-asm\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab; t…",
+      "promptFramed": true,
+      "lastProgressAt": 1792113808896,
+      "tokens": 711139,
+      "toolCalls": 112,
+      "durationMs": 2506555,
+      "resultPreview": "{\"role\":\"c3-asm\",\"verdict\":\"DONE\",\"status\":\"CERTIFIED-LOCAL. Every piece of the four covers is certified locally: c3-one A (11 pieces + tail) and B (10 + tail), c3-two T1 = 12 (14 + tail) and T1 = 20 (30 + tail). Nothing is PENDING-STANAGE, and there is no task for the bundle agent.\",\"summary\":\"I assembled C2 and C3 from the frozen files of record. No fix round ran: both reviews were RIGOROUS and …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "c3-bundle e8-lr-c3 (if needed)",
+      "phaseIndex": 4,
+      "phaseTitle": "Assembly",
+      "agentId": "a0ba7f5ffa82f7d28",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792111302340,
+      "queuedAt": 1792111302336,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "c3-bundle",
+      "promptPreview": "You are the \"c3-bundle\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab…",
+      "promptFramed": true,
+      "lastProgressAt": 1792111370840,
+      "tokens": 93741,
+      "toolCalls": 8,
+      "durationMs": 68498,
+      "resultPreview": "{\"role\":\"c3-bundle\",\"verdict\":\"DONE\",\"status\":\"CERTIFIED-LOCAL: no agent wrote a Stanage task, so there is no bundle e8-lr-c3 and nothing is pending on Stanage.\",\"summary\":\"I did not build the bundle, because no agent wrote a Stanage task. I searched LR8C23/*/stanage/ and the whole LR8C23 tree for any path containing \\\"stanage\\\". The stanage/ folders hold only notes saying there are no tasks:\\n- c…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "v-rev3 C4 review + third certification",
+      "phaseIndex": 5,
+      "phaseTitle": "C4",
+      "agentId": "ac8a5b9de7fd29559",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792113812760,
+      "queuedAt": 1792113812757,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-rev3",
+      "promptPreview": "You are the \"v-rev3\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, C2-C4: the link of the large-radius enclosures with the validated-tracker certificate, and the certified stability of the nine canonical strings for all t >= 5, the E8 analogues of lem:E6Iencl (c) and thm:E6Istab; t…",
+      "promptFramed": true,
+      "lastProgressAt": 1792118555075,
+      "tokens": 654127,
+      "toolCalls": 167,
+      "durationMs": 4742315,
+      "resultPreview": "{\"role\":\"v-rev3\",\"verdict\":\"RIGOROUS\",\"status\":\"CERTIFIED-LOCAL: every rerun and every check of mine ran locally, one kernel at a time, about 3050 kernel s in all. No agent wrote a Stanage task and no e8-lr-c3 bundle exists, so nothing is PENDING-STANAGE.\",\"summary\":\"C4 review of C2 and C3. There is no CRITICAL and no MAJOR finding, so the verdict is RIGOROUS. This rests on the cited inputs: (i) t…"
+    }
+  ],
+  "totalTokens": 4335500,
+  "totalToolCalls": 934
+}

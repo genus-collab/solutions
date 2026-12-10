@@ -1,0 +1,529 @@
+\section{A finite Beta-sum formula for \texorpdfstring{$J^{\mathrm{OP}}$}{J\^{}OP}}\label{sec:betasum}
+
+The integral representation \eqref{eq:BinvPi} makes every Taylor coefficient of $J^{\mathrm{OP}}$
+explicit. In this section we derive a formula that writes each one as a finite sum of Beta functions of
+$h = 2\lambda/z$. Every such Beta function, together with the power of $2$ that accompanies it, is a
+rational function of $h$ times one of four Gamma-function families. Up to the factor $\re^{-2\pi\ri h}$, these families are the entries of the first
+row of $\cB$ (\Cref{lem:families}). A single period, $\Pi_1$, together with a reflection symmetry of the
+mirror, determines all five components. In coordinates adapted to the superpotential the sums can be
+carried out in closed form (\Cref{ssec:isum}). The derivation rests on an expansion by regions, and we
+do not write out its justification (see the proof of \Cref{prop:betasum}). Both formulas are checked in
+exact arithmetic (\Cref{rmk:betasumcheck,rmk:isumcheck}).
+
+\subsection{Conventions}
+
+We use the conventions of the companion draft (\Cref{rmk:dictD}), except that its equivariant
+parameter $\nu$, its superpotential $\lambda$ and its orbifold coordinates $x_g$ are written $\lambda$,
+$\mathsf W$ and $\tau_g$ here. We write
+$J^{[a]}, J^{[b]}, J^{[ab]}, J^{[-1]}, J^{0}$ for the coefficients of
+$\unit_2,\unit_3,\unit_4,\unit_1,\unit_0$ in $J^{\mathrm{OP}}$, and we index the orbifold coordinates by the
+same labels: $\tau_{-1} = \tau_1$, $\tau_a = \tau_2$, $\tau_b = \tau_3$, $\tau_{ab} = \tau_4$. The twisted components, and $J^0/\lambda$, depend on $z$ and $\lambda$ only through
+\[
+h := \frac{2\lambda}{z},
+\]
+and below we set $\lambda = 1$. In these conventions the superpotential is
+\beq\label{eq:Wbetasum}
+\mathsf{W}(\mu) = \frac{\prod_{i=1}^4(\mu-\kappa_i)(\mu-\kappa_i^{-1})}{\mu^2(\mu^2-1)^2},
+\eeq
+where, with $c = \ri/(2\sqrt2)$,
+\[
+\log\kappa_1 = -\pi\ri + h_1,\quad \log\kappa_4 = h_4,\quad
+\log\kappa_2 = -\tfrac{3\pi\ri}{4} + c\,\tau_a + \tfrac{\ri}{4}\tau_{-1},\quad
+\log\kappa_3 = -\tfrac{\pi\ri}{4} + c\,\tau_a - \tfrac{\ri}{4}\tau_{-1},
+\]
+\[
+h_1 = c\,(\tau_b + \tau_{ab}),\qquad h_4 = c\,(\tau_b - \tau_{ab}).
+\]
+In terms of the flat coordinates $x$ of $Y$ (\Cref{sec:QDE}), through $\tau = Mx$ of \eqref{eq:Mdict},
+$h_1 = x_2$ and $h_4 = x_4 - x_3$, and in general $\kappa_i = \zeta_i\,\re^{\bra e_i,x\ket}$, where
+$x = \sum_{k=1}^4 x_k\alpha_k$, $\zeta_i$ is the value of $\kappa_i$ at the orbifold point, and the $e_i$
+are as in the notation table at the end of the Introduction.
+The periods are $\Pi_j = \int_{\gamma_j}\mathsf{W}^h\,\rd\mu/\mu$, with $\gamma_j = [0,\kappa_j^{-1}]$ for
+$j\le4$ and $\gamma_5 = [0,1]$. Only $\Pi_1$ and $\Pi_4$ appear below, and $\Pi_4$ enters only through the
+reflection $\Pi_1(\tau) = \re^{-2\pi\ri h}\Pi_4(\tau')$ in the proof of \Cref{prop:betasum}. For $j\le4$ the branch of
+$\mathsf{W}^h$ is fixed by $\arg\mathsf{W}\to2\,\mathrm{Im}\log\kappa_j$ as $\mu\to0$ along $\gamma_j$. The
+integrals converge for $-1<\mathrm{Re}\,h<0$ and are continued analytically in $h$.
+
+At the orbifold point $\mathsf{W} = \mu^2+\mu^{-2}$. There the pair of zeros $\kappa_1^{\pm1}$ sits on the
+double pole $\mu = -1$, and the pair $\kappa_4^{\pm1}$ sits on the double pole $\mu = 1$. The coordinates
+$h_1$ and $h_4$ measure how far these two pairs are displaced.
+
+Further notation:
+\begin{itemize}
+\item $s_i = \cosh h_i - 1$;
+\item $(a)_n = \Gamma(a+n)/\Gamma(a)$ for all $n\in\bbZ$;
+\item $\binom hk = h(h-1)\cdots(h-k+1)/k!$ for $k\in\bbN$.
+\end{itemize}
+Below, $v$ is the variable of the substitution $\mu = -\re^{v}$, and $C = \cosh v$. The following symbols
+are local to this section:
+\begin{itemize}
+\item the variables $v$, $w$, $C$, $D$, $X$, $Y$, $\xi$;
+\item the contours $\gamma_j$;
+\item $c$ and $s_i$;
+\item the function $G(v)$ defined before \Cref{prop:betasum};
+\item the functions $E_a,\dots,E_0$ of \eqref{eq:families};
+\item the integral $\mathrm{I}$;
+\item the quantities $M$, $N$, $j$, $\cP$, $\Phi$ of \Cref{prop:isum};
+\item the summation indices.
+\end{itemize}
+They are unrelated to the Cartan matrix $C$, the matrices $D$ and $M$ of \Cref{rmk:dictD} and
+\eqref{eq:Mdict}, the numbers $s_j$ and classes $\gamma_j$ of \eqref{eq:Mdict}, the structure constants
+$c_{ab}^{\,c}$, the group $G$, the resolution $Y$ and the exceptional curves.
+
+\subsection{The four families}
+
+Put
+\beq\label{eq:families}
+\begin{aligned}
+E_a &= -2^{h-\frac32}\sqrt\pi\,\frac{\Gamma(\frac12-h)}{\Gamma(-h)}, &
+E_b &= -\ri\,2^{h-\frac32}\sqrt\pi\,\frac{\Gamma(1+h)}{\Gamma(\frac12+h)},\\
+E_{-1} &= -2^{h-2}\sqrt\pi\,\frac{\Gamma(\frac12-\frac h2)}{\Gamma(-\frac h2)}, &
+E_0 &= -2^{h-2}\sqrt\pi\,\frac{\Gamma(1-\frac h2)}{\Gamma(\frac12-\frac h2)}.
+\end{aligned}
+\eeq
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:families}
+In the column order $([a],[b],[ab],[-1],0)$, the first and fourth rows of $\cB$ are
+\[
+\cB_{1\bullet} = \re^{-2\pi\ri h}\,(E_a,\,E_b,\,E_b,\,E_{-1},\,E_0),\qquad
+\cB_{4\bullet} = (-E_a,\,E_b,\,-E_b,\,E_{-1},\,E_0).
+\]
+The functions $E_a,E_b,E_{-1},E_0$ are linearly independent over $\bbC(h)$.
+\end{lem}
+
+\begin{proof}
+The first statement is a rewriting of the closed form of $\cB$ in the companion draft (its $D_4$ case),
+using the duplication and reflection formulas; \texttt{verify-BetaSum.wls} also checks it numerically. For the second, note where the four functions have poles:
+$E_a$ at the positive half-integers, $E_b$ at the negative integers, $E_{-1}$ at the positive odd
+integers and $E_0$ at the positive even integers. At the poles of any one of them, the other three are
+regular. Suppose $\sum r_\bullet E_\bullet = 0$ with $r_\bullet\in\bbC(h)$. Then each $r_\bullet$ vanishes
+at all but finitely many poles of $E_\bullet$, so each $r_\bullet$ is zero.
+\end{proof}
+
+For a rational function $\rho$ whose poles lie only at $C = \pm1$, put
+\[
+\mathrm{I}(a;\rho) = \frac12\,\mathrm{FP}\!\int_{\bbR}(2\cosh 2v)^a\,\rho(\cosh v)\,\rd v.
+\]
+Here $\mathrm{FP}$ is the finite part. At $v = \pm\infty$ it is the analytic continuation in $a$. At
+$v = 0$, where $\rho(\cosh v)$ may have a pole, the integrand is even, so the pole has zero residue,
+and the integral is taken along $\mathrm{Im}\,v = \epsilon$ for any $0<\epsilon<\pi/4$.
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:Ired}
+Decompose $\rho$ in three steps.
+\begin{itemize}
+\item Write $\rho(C) = \rho_{\mathrm e}(C) + C\rho_{\mathrm o}(C)$ with $\rho_{\mathrm e},\rho_{\mathrm o}$ even.
+\item Write $\rho_{\mathrm e}\big(\sqrt{(1+D)/2}\big) = \varrho_{\mathrm e}(D) + D\varrho_{\mathrm o}(D)$ with
+$\varrho_{\mathrm e},\varrho_{\mathrm o}$ even.
+\item Expand in finite Laurent series:
+\[
+\rho_{\mathrm o}\big(\sqrt{1+X^2}\big) = \sum_p\alpha_pX^{2p},\qquad
+\varrho_{\mathrm o}\big(\sqrt{1+X^2}\big) = \sum_p\beta_pX^{2p},\qquad
+\varrho_{\mathrm e}\big(\sqrt{1+Y}\big) = \sum_p\gamma_pY^{p}.
+\]
+\end{itemize}
+Then
+\[
+\mathrm{I}(a;\rho) = \sum_p\alpha_p\,2^{a-p-\frac32}\,\mathrm{B}\big(p+\tfrac12,\,-a-p-\tfrac12\big)
++\sum_p\beta_p\,2^{a-2}\,\mathrm{B}\big(p+\tfrac12,\,-\tfrac a2-p-\tfrac12\big)
++\sum_p\gamma_p\,2^{a-2}\,\mathrm{B}\big(p+\tfrac12,\,-\tfrac a2-p\big).
+\]
+\end{lem}
+
+\begin{proof}
+Integrate the part odd in $C$ with $X = \sinh v$, using $2\cosh2v = 2+4X^2$. The part even in $C$ is a
+function of $D = \cosh2v$. Integrate its odd part in $D$ with $X = \sinh2v$, and its even part in $D$
+with $Y = \sinh^22v$. Each monomial then gives a Beta integral. At infinity it is continued analytically
+in $a$. At $X = 0$ or $Y = 0$, where negative powers occur, the contour $\mathrm{Im}\,v = \epsilon$ gives
+the analytic continuation in the exponent, because the integrand is even.
+\end{proof}
+
+\subsection{The formula}
+
+For a function $F$ of $(h_1,h_4,\tau_a,\tau_{-1})$, write $[m]F$ for its Taylor coefficient at the monomial
+$m = h_1^{p_1}h_4^{p_4}\tau_a^{q}\tau_{-1}^{r}$. Put $\tilde m = h_1^{p_4}h_4^{p_1}\tau_a^{q}\tau_{-1}^{r}$, and let
+\[
+G(v) = \prod_{i=2,3}\big(2\cosh v + 2\cosh\log\kappa_i\big),\qquad
+d_2 = 2\cosh\log\kappa_2 + \sqrt2,\qquad d_3 = 2\cosh\log\kappa_3 - \sqrt2.
+\]
+At the orbifold point $G = 2\cosh2v$ and $d_2 = d_3 = 0$.
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:betasum}
+Assume that, for every monomial $m$, $\re^{2\pi\ri h}[m]\Pi_1$ equals the sum of the outer-region and
+inner-region contributions obtained term by term in step (b) of the proof below (the expansion by
+regions). Let $m = h_1^{p_1}h_4^{p_4}\tau_a^q\tau_{-1}^r$.
+\ben
+\item[(i)] \emph{Periods.} $[m]\Pi_1 = 0$ if $p_4$ is odd. If $p_1$ and $p_4$ are both even, then
+\beq\label{eq:outer}
+\re^{2\pi\ri h}[m]\Pi_1 = \sum_{k=0}^{p_1/2}\,\sum_{n=0}^{p_4/2}\,\sum_{J=0}^{q+r}\,\sum_{j=0}^{J}
+a_{p_1,k}\,a'_{p_4,n}\,c^{\,q,r}_{J,j}\;\mathrm{I}\big(h-J;\,C^j(C-1)^{-k}(C+1)^{-n}\big).
+\eeq
+The coefficients are
+\[
+a_{p,k} = \binom hk\,[h_1^p](-s_1)^k,\qquad a'_{p,n} = \binom hn\,[h_4^p]\,s_4^n,
+\qquad
+[\vartheta^p]\,(\cosh\vartheta-1)^k = 2^{-k}\sum_{l=0}^{2k}(-1)^l\binom{2k}{l}\frac{(k-l)^p}{p!}\quad(0^0 = 1),
+\]
+\[
+c^{\,q,r}_{J,j} = \sum_{i_2+i_3=J}\binom h{i_2}\binom h{i_3}\,[\tau_a^q\tau_{-1}^r]\big(d_2^{\,i_2}d_3^{\,i_3}\big)\,
+[C^j]\big((2C+\sqrt2)^{i_2}(2C-\sqrt2)^{i_3}\big).
+\]
+If $p_1$ is odd and $p_4$ is even, then
+\beq\label{eq:inner}
+\re^{2\pi\ri h}[m]\Pi_1 = \sum_{j=0}^{(p_1-1)/2} f_j\;2^{h-1}\,\mathrm{B}\big(-j-\tfrac12,\,h+1\big).
+\eeq
+Here $f_j$ is the coefficient of $h_1^{p_1-1}h_4^{p_4}\tau_a^q\tau_{-1}^rw^{2j}$ in the expansion of
+\[
+\Big(\tfrac12G(h_1w)\Big)^h
+\bigg(\frac{\cosh(h_1w)-\cosh h_1}{(\cosh(h_1w)-1)(1-w^{-2})}\bigg)^h
+\bigg(1+\frac{s_4}{\cosh(h_1w)+1}\bigg)^h.
+\]
+\item[(ii)] \emph{Reduction.} With $J' = \lfloor J/2\rfloor$, every Beta function in (i) is a rational
+function of $h$ times one of the families \eqref{eq:families}. For the $\alpha$- and inner-region
+terms:
+\[
+\begin{aligned}
+2^{h-J-p-\frac32}\,\mathrm{B}\big(p+\tfrac12,\,J-h-p-\tfrac12\big) &=
+-E_a\,2^{-J-p}\,\frac{(\frac12)_p\,(\frac12-h)_{J-p-1}}{(-h)_J},\\
+2^{h-1}\,\mathrm{B}\big(-j-\tfrac12,\,h+1\big) &= \ri\sqrt2\,E_b\,(\tfrac12)_{-j-1}\,(h+\tfrac12-j)_j.
+\end{aligned}
+\]
+For the $\beta$-terms:
+\[
+2^{h-J-2}\,\mathrm{B}\big(p+\tfrac12,\,\tfrac{J-h}2-p-\tfrac12\big) =
+\begin{cases}
+-E_{-1}\,2^{-J}\,\dfrac{(\frac12)_p\,(\frac12-\frac h2)_{J'-p-1}}{(-\frac h2)_{J'}} & J\text{ even},\\[8pt]
+-E_0\,2^{-J}\,\dfrac{(\frac12)_p\,(1-\frac h2)_{J'-p-1}}{(\frac12-\frac h2)_{J'}} & J\text{ odd}.
+\end{cases}
+\]
+For the $\gamma$-terms:
+\[
+2^{h-J-2}\,\mathrm{B}\big(p+\tfrac12,\,\tfrac{J-h}2-p\big) =
+\begin{cases}
+-E_0\,2^{-J}\,\dfrac{(\frac12)_p\,(1-\frac h2)_{J'-p-1}}{(\frac12-\frac h2)_{J'}} & J\text{ even},\\[8pt]
+-E_{-1}\,2^{-J}\,\dfrac{(\frac12)_p\,(\frac12-\frac h2)_{J'-p}}{(-\frac h2)_{J'+1}} & J\text{ odd}.
+\end{cases}
+\]
+Hence $\re^{2\pi\ri h}[m]\Pi_1 = E_aP_a[m] + E_bP_b[m] + E_{-1}P_{-1}[m] + E_0P_0[m]$, with each
+$P_\bullet[m]$ a finite sum of Pochhammer ratios. Moreover $P_b[m] = 0$ unless $p_1$ is odd, and
+$P_a[m] = P_{-1}[m] = P_0[m] = 0$ unless $p_1$ is even.
+\item[(iii)] \emph{Components.} With $z = 2/h$,
+\[
+[m]J^{[a]} = P_a[m],\qquad [m]J^{[-1]} = P_{-1}[m],\qquad [m]J^{0} = P_0[m],
+\]
+\[
+[m]J^{[b]} = \tfrac12\big(P_b[m] + (-1)^qP_b[\tilde m]\big),\qquad
+[m]J^{[ab]} = \tfrac12\big(P_b[m] - (-1)^qP_b[\tilde m]\big).
+\]
+The Taylor coefficients in $\tau_b, \tau_{ab}$ follow by substituting $h_1 = c(\tau_b+\tau_{ab})$ and
+$h_4 = c(\tau_b-\tau_{ab})$.
+\een
+\end{prop}
+
+\begin{proof}[Sketch of proof]
+\emph{(a) Local form.} Substitute $\mu = -\re^{v}$. Then $\gamma_1$ becomes $v\in(-\infty,-h_1]$, and
+$\rd\mu/\mu = \rd v$. The superpotential factorises as
+\[
+\mathsf{W} = G(v)\,R_1R_4,\qquad
+R_1 = \frac{\cosh v-\cosh h_1}{\cosh v-1} = 1-\frac{s_1}{C-1},\qquad
+R_4 = \frac{\cosh v+\cosh h_4}{\cosh v+1} = 1+\frac{s_4}{C+1}.
+\]
+The branch prescription gives $\re^{2\pi\ri h}\Pi_1 = \int_{-\infty}^{-h_1}(GR_1R_4)^h\,\rd v$, with
+$(GR_1R_4)^h\sim\re^{-2hv}$ as $v\to-\infty$. The factor $R_4$ is regular along the contour and depends
+on $h_4$ only through $s_4$. Hence $[m]\Pi_1 = 0$ for odd $p_4$.
+
+\emph{(b) Expansion by regions.} In the outer region, expand $R_1^hR_4^h$ in $s_1$ and $s_4$, and $G^h$
+in $d_2$ and $d_3$, using $(2C\mp\sqrt2)^{-1} = (2C\pm\sqrt2)/(2\cosh2v)$. Each term is then
+$(2\cosh2v)^{h-J}C^j(C-1)^{-k}(C+1)^{-n}$ integrated over $(-\infty,0]$, which by evenness is
+$\mathrm{I}(h-J;\cdot)$. This gives \eqref{eq:outer}, which contains only even powers of $h_1$. In the
+inner region, put $v = h_1w$ with $w\in(-\infty,-1]$. Then $R_1^h\to(1-w^{-2})^h$, and
+$\mathrm{FP}\!\int_{-\infty}^{-1}(1-w^{-2})^hw^{2j}\,\rd w = \frac12\mathrm{B}(-j-\frac12,h+1)$. This gives
+\eqref{eq:inner}, which contains only odd powers of $h_1$. All the integrands are even in $v$ and in $w$,
+so no logarithms of $h_1$ occur.
+
+\emph{(c) Reduction.} Part (ii) follows from $\mathrm{B}(\sigma_1,\sigma_2) = \Gamma(\sigma_1)\Gamma(\sigma_2)/\Gamma(\sigma_1+\sigma_2)$, from
+$\Gamma(a+n) = (a)_n\Gamma(a)$, and from \Cref{lem:Ired}.
+
+\emph{(d) Components.} By \eqref{eq:BinvPi} and \Cref{lem:families},
+\[
+\re^{2\pi\ri h}\Pi_1 = E_aJ^{[a]} + E_b\big(J^{[b]}+J^{[ab]}\big) + E_{-1}J^{[-1]} + E_0J^0 .
+\]
+The Taylor coefficients of $J^{\mathrm{OP}}$ are Laurent polynomials in $z$, by the recursion following
+\Cref{def:JOP} and the $z$-order bound of \Cref{rmk:allz}, hence rational in $h$. By the linear independence in
+\Cref{lem:families}, this gives the first three formulas in (iii), and also
+$P_b[m] = [m](J^{[b]}+J^{[ab]})$. For the difference, consider the substitution $\mu\mapsto-\mu$.
+\begin{itemize}
+\item It maps $\mathsf{W}(\,\cdot\,;\tau)$ to $\mathsf{W}(\,\cdot\,;\tau')$, where $\tau'$ exchanges $h_1$ with
+$h_4$ and changes the sign of $\tau_a$.
+\item It maps $\gamma_1(\tau)$ onto $\gamma_4(\tau')$.
+\item Comparing the branch prescriptions at $\mu = 0$ gives $\Pi_1(\tau) = \re^{-2\pi\ri h}\Pi_4(\tau')$.
+\end{itemize}
+With the fourth row of $\cB$ in \Cref{lem:families}, this gives $[m](J^{[b]}-J^{[ab]}) =
+(-1)^qP_b[\tilde m]$.
+
+The one step not written out in full here is the justification of the expansion by regions in (b).
+Its output is checked in exact arithmetic in \Cref{rmk:betasumcheck}.
+\end{proof}
+
+\begin{rmk}[structure]\label{rmk:betasumstructure}
+\ben
+\item[(a)] All the Gamma functions of the individual Beta terms are carried by the four families
+\eqref{eq:families}. Up to $\re^{-2\pi\ri h}$ these are the entries of the first row of $\cB$, so they cancel
+in $\cB^{-1}\Pi$. What remains, coefficient by coefficient, is
+a finite sum of Pochhammer ratios in $h$. In the coordinates $\tau$ the resulting Taylor coefficients have
+rational coefficients.
+\item[(b)] The selection rules are visible in the formula:
+\begin{itemize}
+\item $J^{[a]}$, $J^{[-1]}$ and $J^0$ involve only even $p_1$ and even $p_4$;
+\item $J^{[b]}+J^{[ab]}$ involves only odd $p_1$ and even $p_4$;
+\item $J^{[b]}-J^{[ab]}$ involves only even $p_1$ and odd $p_4$.
+\end{itemize}
+The odd powers of $h_1$ come from the inner region, that is, from the collision of $\kappa_1^{\pm1}$
+with the pole $\mu = -1$.
+\item[(c)] Only $\Pi_1$ is needed. Row $1$ of $\cB$ gives four independent combinations of the five
+components, and the reflection $\mu\mapsto-\mu$ supplies the fifth.
+\item[(d)] The numbers $\alpha_p,\beta_p,\gamma_p$ of \Cref{lem:Ired} and $f_j$ of \eqref{eq:inner} are
+Laurent and Taylor coefficients of explicit elementary functions. So \Cref{prop:betasum} computes each
+coefficient by a finite algorithm; it is not a single closed sum.
+\een
+\end{rmk}
+
+\begin{rmk}[verification]\label{rmk:betasumcheck}
+The script \texttt{verify-BetaSum.wls} tests \Cref{prop:betasum} in exact arithmetic.
+\ben
+\item[(a)] \emph{Implementation.} The proposition is implemented in \texttt{betasum-formula.wl}, which
+reads no data.
+\item[(b)] \emph{Comparison.} It is compared with $J^{\mathrm{OP}}$, computed from \eqref{eq:QDEtw} as in
+\Cref{rmk:verification6}, and with the twisted $J$-function of \Cref{sec:birkhoff}.
+\item[(c)] \emph{Result.} Through total degree $6$, all $1050$ Taylor coefficients of the five components
+agree, $263$ of them nonzero, and the two $J$-functions agree with each other.
+\item[(d)] \emph{Nothing is fitted.} In the coordinates $(h_1,h_4,\tau_a,\tau_{-1})$ the comparison consists
+of $1050$ row-by-row identities: the coefficient identities obtained from row $1$ of $\cB$ and, via the
+reflection, from row $4$.
+\begin{itemize}
+\item Of these, $504$, with $106$ nonzero, have degree $5$ or $6$ and are not row-$1$ identities on the
+hyperplane $h_4 = 0$. They are the row-$1$ identities of degree $5$ or $6$ with $p_4\ge1$, together with
+all row-$4$ identities of degree $5$ or $6$.
+\item Of these $504$, $455$, with $85$ nonzero, use Taylor coefficients of $\Pi_1$ off that hyperplane.
+\end{itemize}
+\item[(e)] \emph{Negative controls.} Each of the following changes produces mismatches. They are detected
+numerically, at $h = -\frac3{10}+\frac{\ri}5$ with $50$ digits. The number of the $1050$ coefficients
+affected is in brackets.
+\begin{itemize}
+\item dropping the inner region [$100$];
+\item taking the principal branch for $\Pi_1$ [$263$];
+\item dropping the lowest $\gamma$-term of \Cref{lem:Ired} wherever there are at least two [$80$];
+\item the reflection without $\tau_a\mapsto-\tau_a$ [$80$];
+\item the reflection with the inverse phase $\re^{2\pi\ri h}$ in place of $\re^{-2\pi\ri h}$ [$200$];
+\item the wrong sign of $s_4$ in $R_4$ [$304$];
+\item replacing $\mathrm{I}\big(h-J;C^j(C-1)^{-k}(C+1)^{-n}\big)$ by $\mathrm{I}\big(h-J;C^j(C-1)^{-k}\big)$ in
+\eqref{eq:outer} [$246$];
+\item dropping $R_4$ in the inner region [$58$].
+\end{itemize}
+\een
+\end{rmk}
+
+\subsection{Closed form in mirror coordinates}\label{ssec:isum}
+
+In coordinates adapted to $\mathsf{W}$, the finite algorithm of \Cref{prop:betasum} collapses to
+explicit double sums of Pochhammer symbols. Write $\xi = \mu+\mu^{-1}$ and
+$\mathsf K_i = \kappa_i+\kappa_i^{-1}$, and let $\mathsf e_1,\dots,\mathsf e_4$ be the elementary symmetric functions of
+$\mathsf K_1,\dots,\mathsf K_4$. Then
+\[
+\mathsf{W} = \frac{\prod_{i=1}^4(\xi-\mathsf K_i)}{\xi^2-4}
+= \xi^2-\mathsf e_1\xi+(\mathsf e_2+4)+\frac{\omega_+}{\xi-2}+\frac{\omega_-}{\xi+2},\qquad
+\omega_+ = \frac14\prod_{i=1}^4(2-\mathsf K_i),\quad \omega_- = -\frac14\prod_{i=1}^4(2+\mathsf K_i).
+\]
+At the orbifold point $\mathsf e_1 = 0$, $\mathsf e_2 = -6$ and $\omega_\pm = 0$. Put
+\beq\label{eq:ycoords}
+y_a = \mathsf e_1,\qquad y_{-1} = \mathsf e_2+6,\qquad y_b = \sqrt{-\omega_-}+\sqrt{\omega_+},\qquad
+y_{ab} = \sqrt{-\omega_-}-\sqrt{\omega_+},
+\eeq
+with the square roots fixed by $y_g = \tau_g+O(\tau^2)$. These are the mirror coordinates $y$ of the
+notation table at the end of the Introduction. Since $y_b^2+y_{ab}^2 = 2(\omega_+-\omega_-)$ and $y_by_{ab} = -(\omega_++\omega_-)$,
+\beq\label{eq:Wy}
+\mathsf{W} = \xi^2-2-y_a\xi+y_{-1}+\frac{y_b^2+y_{ab}^2-y_by_{ab}\xi}{\xi^2-4}.
+\eeq
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:mirrorA}
+Put $S_g = 2\sqrt2\,\sin\big(\tau_g/(2\sqrt2)\big)$ for $g\in\{a,b,ab\}$, and
+$\varsigma = \cos(\tau_{-1}/4)+\sin(\tau_{-1}/4)$. Then
+\[
+y_g = \varsigma\,S_g+\tfrac12\,S_{g'}S_{g''}\quad\big(\{g,g',g''\} = \{a,b,ab\}\big),\qquad
+y_{-1} = 2\sin(\tau_{-1}/2)+\tfrac12\big(S_a^2+S_b^2+S_{ab}^2\big)+\tfrac12\,\varsigma\,S_aS_bS_{ab}.
+\]
+In particular $\tau\mapsto y$ is invertible near the orbifold point, and it commutes with the permutations
+of $\{a,b,ab\}$ acting on the indices of $\tau$ and $y$.
+\end{lem}
+
+\begin{proof}
+Put $u_1 = (\tau_b+\tau_{ab})/(2\sqrt2)$, $u_4 = (\tau_b-\tau_{ab})/(2\sqrt2)$,
+$\theta_2 = \frac{3\pi}4-\frac{\tau_a}{2\sqrt2}-\frac{\tau_{-1}}4$ and
+$\theta_3 = \frac\pi4-\frac{\tau_a}{2\sqrt2}+\frac{\tau_{-1}}4$. Then
+\[
+\mathsf K_1 = -2\cos u_1,\qquad \mathsf K_4 = 2\cos u_4,\qquad \mathsf K_2 = 2\cos\theta_2,\qquad
+\mathsf K_3 = 2\cos\theta_3 .
+\]
+The sum-to-product formulas give
+\[
+\mathsf K_1+\mathsf K_4 = \tfrac12S_bS_{ab},\qquad \mathsf K_2+\mathsf K_3 = \varsigma S_a,\qquad
+\mathsf K_1\mathsf K_4 = -4+\tfrac12\big(S_b^2+S_{ab}^2\big),\qquad
+\mathsf K_2\mathsf K_3 = -2+\tfrac12S_a^2+2\sin(\tau_{-1}/2).
+\]
+Expanding $\mathsf e_1$ and $\mathsf e_2$ in these four quantities gives $y_a$ and $y_{-1}$. Next, $2\pm\mathsf K_i$ is
+$4\cos^2$ or $4\sin^2$ of half the corresponding angle. Hence
+$\sqrt{-\omega_-} = 8\sin\frac{u_1}2\cos\frac{u_4}2\cos\frac{\theta_2}2\cos\frac{\theta_3}2$ and
+$\sqrt{\omega_+} = 8\cos\frac{u_1}2\sin\frac{u_4}2\sin\frac{\theta_2}2\sin\frac{\theta_3}2$, with the signs fixed
+by the linear terms. Applying the product-to-sum formulas to the factors in $\theta_2,\theta_3$ gives
+\[
+\sqrt{-\omega_-}\pm\sqrt{\omega_+} = 2\sqrt2\,\varsigma\,\sin\frac{u_1\pm u_4}2 + 4\sin\frac{\tau_a}{2\sqrt2}\,\sin\frac{u_1\mp u_4}2,
+\]
+which is the formula for $y_b$ and $y_{ab}$. The formulas are symmetric under the permutations of
+$\{a,b,ab\}$.
+\end{proof}
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:isum}
+Assume the hypothesis of \Cref{prop:betasum}. In the coordinates \eqref{eq:ycoords},
+\[
+J^{\bullet} = \sum_{n}I^{\bullet}_{n}(h)\;y_a^{n_a}y_b^{n_b}y_{ab}^{n_{ab}}y_{-1}^{n_{-1}},\qquad
+n = (n_a,n_b,n_{ab},n_{-1})\in\bbN^4,\quad \bullet\in\{[a],[b],[ab],[-1],0\},
+\]
+where $|n| = n_a+n_b+n_{ab}+n_{-1}$ and
+where the coefficients are as follows.
+\begin{itemize}
+\item For $\bullet\in\{[a],[-1],0\}$, $I^\bullet_n = 0$ unless $n_b\equiv n_{ab}\pmod2$. For
+$\bullet = [b],[ab]$ the coefficients are given by (iii).
+\item For $\bullet\in\{[a],[-1],0\}$ and $n_b\equiv n_{ab}\pmod2$, put $M = \frac12(n_b+n_{ab})$ and
+$N = n_a+n_{-1}+M$. Let $n_4$ run over $\{0,\dots,\min(n_b,n_{ab})\}$ with $n_4\equiv n_b\pmod2$, and
+for each such $n_4$ put
+\[
+j = n_a+n_4,\qquad \cP = \tfrac j2+M,\qquad
+\Phi = n_a!\;n_{-1}!\;\Big(\frac{n_b-n_4}2\Big)!\;\Big(\frac{n_{ab}-n_4}2\Big)!\;n_4!\;.
+\]
+\end{itemize}
+\ben
+\item[(i)] If $n_a+n_b$ is odd, then
+\[
+I^{[a]}_n = \sum_{n_4}\frac{(-1)^{N+1}}{\Phi}\sum_{l=0}^{(j-1)/2}2^{\,j-M-N-l}\binom{(j-1)/2}{l}
+\big(\tfrac12\big)_{l-M}\big(\tfrac12-h\big)_{N+M-l-1};
+\]
+otherwise $I^{[a]}_n = 0$.
+\item[(ii)] Put
+\[
+A_r = 2^{\cP-2r-1}\binom{\cP-r-1}{r}\quad\text{for }0\le r\le\tfrac{\cP-1}2,\qquad
+\tilde A_r = 2^{\cP-2r-1}\,\frac{\cP}{\cP-r}\binom{\cP-r}{r}\quad\text{for }0\le r\le\tfrac{\cP}2,
+\]
+with $\tilde A_0 = 1$ if $\cP = 0$. Let $(\varpi_r,\varpi'_r) = (A_r,\tilde A_r)$ if $N$ is even and
+$(\tilde A_r,A_r)$ if $N$ is odd. If $n_a\equiv n_b\equiv n_{ab}\pmod2$, then
+\[
+\begin{aligned}
+I^{[-1]}_n &= \sum_{n_4}\frac{(-1)^{N+1}\,2^{\,j/2-M}}{\Phi}\sum_{r}\big(\tfrac12\big)_{r-M}\,\varpi_r\,
+\big(\tfrac12-\tfrac h2\big)_{\lfloor N/2\rfloor}\,\big(\tfrac12-\tfrac h2\big)_{\lceil N/2\rceil+M-r-1},\\
+I^{0}_n &= -\frac2h\sum_{n_4}\frac{(-1)^{N+1}\,2^{\,j/2-M}}{\Phi}\sum_{r}\big(\tfrac12\big)_{r-M}\,\varpi'_r\,
+\big(-\tfrac h2\big)_{\lceil N/2\rceil}\,\big(-\tfrac h2\big)_{\lfloor N/2\rfloor+M-r},
+\end{aligned}
+\]
+with $r$ running over the range of $\varpi_r$, respectively $\varpi'_r$. Otherwise $I^{[-1]}_n = I^0_n = 0$.
+\item[(iii)] $I^{[b]}_{(n_a,n_b,n_{ab},n_{-1})} = I^{[a]}_{(n_b,n_a,n_{ab},n_{-1})}$ and
+$I^{[ab]}_{(n_a,n_b,n_{ab},n_{-1})} = I^{[a]}_{(n_{ab},n_b,n_a,n_{-1})}$.
+\een
+Here $z = 2/h$, and the Pochhammer symbols with negative index are as in the conventions above.
+\end{prop}
+
+Some values:
+\begin{itemize}
+\item $I^0_{(0,0,0,0)} = 2/h = z$;
+\item $I^{[a]}_{(1,0,0,0)} = I^{[-1]}_{(0,0,0,1)} = 1$;
+\item $I^{[-1]}_{(2,0,0,0)} = I^{[-1]}_{(0,2,0,0)} = I^{[-1]}_{(0,0,2,0)} = \frac12(h-1)$;
+\item every other $I^{[-1]}_n$ with $|n|\le2$ is zero.
+\end{itemize}
+With \Cref{lem:mirrorA} these reproduce $J^{[-1]} = \tau_{-1}+(\tau_a^2+\tau_b^2+\tau_{ab}^2)/z+O(\tau^3)$.
+
+\begin{proof}[Sketch of proof]
+By \Cref{prop:betasum}, $J^{[a]}$, $J^{[-1]}$ and $J^0$ are the $E_a$-, $E_{-1}$- and $E_0$-parts of the
+outer-region expansion of $\re^{2\pi\ri h}\Pi_1$. That is, they come from applying
+$\frac12\mathrm{FP}\!\int_{\bbR}\cdot\,\rd v$ term by term to the expansion of $\mathsf{W}(-\re^{v})^h$ around
+the orbifold point. The inner region contributes only to $E_b$. With $\xi = -2C$, \eqref{eq:Wy} reads
+\[
+\mathsf{W} = 2\cosh2v+2y_aC+y_{-1}+\frac{y_b^2+y_{ab}^2+2y_by_{ab}C}{4(C^2-1)}.
+\]
+Expand $\mathsf{W}^h$ multinomially in $y$, writing $n_4$ for the number of factors $2y_by_{ab}C$. This
+gives
+\[
+[y^n]\;\re^{2\pi\ri h}\Pi_1^{\mathrm{outer}} = \sum_{n_4}\frac{h(h-1)\cdots(h-N+1)}{\Phi}\;2^{\,n_a+n_4}\,4^{-M}\;
+\mathrm{I}\big(h-N;\,C^{\,j}(C^2-1)^{-M}\big).
+\]
+\Cref{lem:Ired} and the reductions of \Cref{prop:betasum}(ii) turn this into (i) and (ii). The $l$-sums
+are the binomial expansion of $(1+X^2)^{(j-1)/2}$ in \Cref{lem:Ired}. The $r$-sums come from the
+identities
+\[
+\sum_k\binom{\cP}{2k+1}\binom kr = 2^{\cP-2r-1}\binom{\cP-r-1}{r},\qquad
+\sum_k\binom{\cP}{2k}\binom kr = 2^{\cP-2r-1}\,\frac{\cP}{\cP-r}\binom{\cP-r}{r},
+\]
+valid for $\cP\ge1$ and $0\le r\le\cP-1$. For $\cP = 0$ the first sum vanishes, and the second equals
+$\tilde A_0 = 1$ at $r = 0$ and vanishes for $r\ge1$.
+
+For (iii), let $\sigma$ permute $\{a,b,ab\}$.
+\begin{itemize}
+\item $\sigma$ is induced by an automorphism of $2D_4$ (\Cref{rmk:trialityB}). It permutes the three classes
+of order four and, correspondingly, the three nontrivial one-dimensional characters, that is, the three
+outer nodes of the $D_4$ diagram.
+\item This permutation of the nodes preserves the Cartan matrix and the positive roots, hence the
+pairing.
+\item It fixes the orbifold point. The position of that point is determined by the dimensions of the
+irreducible representations, and these are all equal to $1$ at the outer nodes. Together with the
+previous point, this gives the invariance of the structure constants \eqref{eq:cres} at the orbifold
+point.
+\item The character $\chi_V$ vanishes on the classes of order four. The character table of $2D_4$ is
+invariant under permuting these classes and the three characters simultaneously. Hence
+\eqref{eq:Mdict} intertwines the two permutations.
+\item By the uniqueness in \Cref{def:JOP}, $J^{\mathrm{OP}}$ is therefore invariant under $\sigma$ acting on
+$\tau$ and on the components together.
+\end{itemize}
+By \Cref{lem:mirrorA} the map $\tau\mapsto y$ commutes with $\sigma$, and (iii) follows.
+\end{proof}
+
+\begin{rmk}\label{rmk:isum}
+\ben
+\item[(a)] \Cref{prop:isum} uses only the outer region of $\Pi_1$. The components $J^{[b]}$ and $J^{[ab]}$,
+which \Cref{prop:betasum} obtains from the inner region and the reflection, come here from the
+triality (iii).
+\item[(b)] The $l$-sum in (i) equals
+$2^{\,j-M-N}\big(\tfrac12\big)_{-M}\big(\tfrac12-h\big)_{N+M-1}\,
+{}_2F_1\big(\tfrac{1-j}2,\tfrac12-M;\tfrac32+h-N-M;\tfrac12\big)$, a terminating series. Each $r$-sum in
+(ii) equals its $r = 0$ term times ${}_3F_2\big(a_1,a_2,\tfrac12-M;\,1-\cP,\,b;\,1\big)$, summed over the
+range of $r$. The parameters are as follows.
+\begin{itemize}
+\item $(a_1,a_2) = (\frac{1-\cP}2,\frac{2-\cP}2)$ for $A_r$, and $(-\frac\cP2,\frac{1-\cP}2)$ for $\tilde A_r$.
+\item $b = \frac32+\frac h2-\lceil N/2\rceil-M$ in $I^{[-1]}_n$, and $b = 1+\frac h2-\lfloor N/2\rfloor-M$ in
+$I^0_n$.
+\end{itemize}
+The series terminates at the end of that range, where $(a_1)_r(a_2)_r$ first vanishes, and
+$(1-\cP)_r\ne0$ on it.
+\item[(c)] For $|n|\le6$, $253$ of the $263$ nonzero $I^\bullet_n$ are products of linear factors in $h$
+over $\bbQ$. Each of the other $10$ has one factor that is an irreducible quadratic over $\bbQ$. They are
+$I^{[a]}$ at $n = (5,0,0,0)$, $(5,0,0,1)$, $(4,1,1,0)$ and $I^0$ at $(2,2,2,0)$, together with the images of
+the first three under (iii).
+\een
+\end{rmk}
+
+\begin{rmk}[verification]\label{rmk:isumcheck}
+The script \texttt{verify-ISum.wls} checks \Cref{lem:mirrorA} and \Cref{prop:isum} in exact arithmetic.
+The proposition is implemented in \texttt{isum-formula.wl}, which reads no data. The script checks:
+\ben
+\item[(a)] the mirror map of \Cref{lem:mirrorA} against the definition \eqref{eq:ycoords}, as power
+series through total degree $8$, including the choice of the square roots, and \eqref{eq:Wy};
+\item[(b)] the closed forms (i) and (ii) against the outer-region expansion in the proof, for all $n$
+with $|n|\le8$;
+\item[(c)] the resulting $J^\bullet$ against $J^{\mathrm{OP}}$ through total degree $6$: all $1050$
+coefficients agree, $263$ of them nonzero;
+\item[(d)] the $600$ coefficients of degree $7$, $149$ of them nonzero, against $J^{\mathrm{OP}}$ computed
+from \eqref{eq:QDEtw} in the conventions of \Cref{rmk:dictD}, and against \Cref{prop:betasum}.
+\een
+No coefficient of degree $7$ was used in arriving at either formula. Each of the following is detected:
+\begin{itemize}
+\item a changed coefficient of the mirror map;
+\item a shifted Pochhammer symbol in (i) or in (ii);
+\item permuted components;
+\item a wrongly applied triality.
+\end{itemize}
+\end{rmk}

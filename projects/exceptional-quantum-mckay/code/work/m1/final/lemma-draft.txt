@@ -1,0 +1,185 @@
+M1 LEMMA DRAFT (9 Nov 2026, fixer's version after the two reviews; nothing applied).
+The LaTeX of lem:hgcalOP, its proof and rmk:hgZong, to go into work/writeup/parts/sec19-02-orbifold.tex right after the
+proof of lem:hgages (after line 51, before prop:hgorbifold), since the proof uses the closed form of lem:hgages.
+The display eq:hgDX stays where it is (sec19-02 lines 16-18), corrected by pair P1 of text-pairs.txt to the conjugate
+table; the lemma proves it and does not repeat it under a new label (the builder's eq:hgDXbar is dropped, so every
+\eqref{eq:hgDX} of prop:hgorbifold, rmk:hgorbifoldcheck, sec19-05 and main-sec-hg stays valid).
+Macros are those of sec19-02 (\cX, \eu, \mathscr D_\cX, \mathsf R_\cX, \Psi_\cX, \unit, \bbC, \Gm, \beq/\eeq, \Cref,
+\re, \ri, \rk, \bra/\ket); \overline\chi_G is introduced in P1.  Labels cited all exist in main_E_backup.tex (checked:
+lem:classalgebra, eq:idempotents, eq:sectortoidem, eq:twistedidentification, eq:Deltafinal, eq:sk, eq:QDEtau, eq:eikonal,
+eq:E6IJX, eq:E6cres, eq:E7Icres (NOT eq:E7cres, which does not exist), eq:E8cres, rmk:E6Ihomog, rmk:hgconventions,
+rmk:hgverification).  Bib keys: all in refs.bib (MR1666787 3220, MR2578300 7371, MR1950944 4082, MR2917177 7287,
+MR1901075 3048, MR1866444 3085, MR2104605 8072, MR2450211 28, Zong:2016jnz 8555, Brini:2019wts 8545, Brini:2026kyf 8517).
+
+Changes against the builder's draft (lemma-draft.builder.txt in build/), answering the reviews:
+ - Zong's Section 6.1 treats G acting diagonally (Zong Sec. 2.1: the representation splits into r characters because the
+   torus weights on the axes are independent), hence abelian G.  The proof no longer says "this is [Zong, Thm 6.1]"; it
+   applies Tseng's theorem directly and uses Zong only as the template of the three steps (review 1, MUST 1).
+ - The Tseng step is written out: the z^0 prefactor Delta_0, the isometry eta_BG -> eta_X, the dilaton equation, the
+   series part Delta_{>0} = P, and where the factor nu^{-delta_c0} comes from (lowering the index; it is Delta_0^{-1})
+   (review 1, MUST 2).
+ - The identification of the theory of X with a twisted theory of BG is by virtual localisation (equivariant, all
+   sectors), not by eq:twistedidentification, which is the non-equivariant concave case (review 1, SHOULD 3).
+ - The sign of eq:sk is stated (the standard s_k carry (-1)^k; with them the series part of Delta is D_X itself) (review 1,
+   optional; and SHOULD 4 through pair P2b).
+ - rmk:hgZong: display (10) is right in Zong's own (abelian) scope; the class weight is needed in the extension.
+
+======================================================================================================================
+LaTeX
+======================================================================================================================
+
+\begin{lem}[the calibration at the orbifold point]\label{lem:hgcalOP}
+Let $G<SU(2)$ be finite and $\cX = [\bbC^2/G]$ with the scalar action of $\Gm$, of weights $(\nu,\nu)$ on $T_0\bbC^2$.
+Let $\unit_c$ be the fundamental class of the sector of the conjugacy class $c$ ($c = 0$ the identity), $\gamma_c\in c$,
+$\bar\unit_c := \nu^{-\operatorname{age}(c)}\unit_c$, $f_b = \frac{\dim b}{|G|}\sum_c\chi_b(\gamma_c^{-1})\,\bar\unit_c$ the
+idempotent of the irreducible representation $b$ at the orbifold point, as in \eqref{eq:idempotents} (with the complex
+conjugate when the characters are not real), and $\tilde f_b = \frac{|G|\nu}{\dim b}f_b$. Let $(\Psi_\cX)_{cb} :=
+\eta_\cX(\unit_c,\tilde f_b)$, the component on $\unit_c$ of the differential of the $b$-th normalised canonical
+coordinate (the components $\partial_{\tau_c}$ of the gradients of the solutions of \eqref{eq:QDEtau}). Assume, as in
+the rest of this section, Teleman's classification over $\bbC(\nu)$ (\Cref{rmk:hgstatus}, (M2)). Then
+\eqref{eq:hgDX} holds, that is,
+\[
+\big(\Psi_\cX\mathsf R_\cX\big|_{\mathrm{OP}}\big)_{cb} \;=\; \nu^{-\delta_{c0}}\,\mathscr D_\cX|_c\,\frac{\chi_b(\gamma_c)}{|C(\gamma_c)|},
+\]
+with $\mathscr D_\cX|_c$ the series of \Cref{lem:hgages} (for any $G<SU(2)$, with the age fraction $f_c$ of the sector),
+and $(\eu(V^{(0)}))^{-1/2}$ is the inverse of the prefactor of order $z^0$ of Tseng's $\Delta$ in \eqref{eq:Deltafinal}.
+The matrix of $\mathsf R_\cX|_{\mathrm{OP}}$ in the frame $(\tilde f_b)$ is
+$\frac1{|G|}\sum_{g\in G}\chi_a(g)\,\chi_b(g^{-1})\,\mathscr D_\cX(g)$, the sum over the elements of $G$.
+\end{lem}
+
+\begin{proof}
+We follow the three steps of \cite[\S6.1]{Zong:2016jnz}, which treats a group acting diagonally (see the remark below),
+and prove each step for $G$ non-abelian.
+
+\emph{The theory of $\cX$ as a twisted theory of $BG$.} The fixed locus of the scalar action on $\cX$ is the origin
+$BG$, and $\cX$ has no compact curves, so every stable map to $\cX$ has degree $0$ and the $\Gm$-fixed maps are the maps
+to $BG$. By virtual localisation \cite{MR1666787} the equivariant invariants of $\cX$, in every genus and for all
+sectors, are those of $BG$ twisted by the inverse equivariant Euler class of $R\pi_*f^*V$, $V = \bbC^2$ with its
+weights $(\nu,\nu)$; where $V$ is concave this is \eqref{eq:twistedidentification}.
+
+\emph{The algebra at the orbifold point.} At $\tau = 0$ there are no Novikov variables, and the quantum product is the
+$\Gm$-equivariant Chen--Ruan product. A nontrivial element of $G$ has the eigenvalues $\re^{\pm2\pi\ri f}$, $f\in(0,1)$, so
+its fixed locus is the origin and its age is $1$. For $g_1g_2g_3 = 1$ and $H = \bra g_1,g_2\ket$ the obstruction bundle of
+the degree-zero three-pointed maps is $(H^1(C,\cO_C)\otimes V)^H$, of rank $\sum_i\operatorname{age}(g_i)-\operatorname{codim}V^H$
+\cite{MR2104605,MR2450211}, and $\Gm$ acts on it with the weight $\nu$; integration over $V^H$ contributes
+$\nu^{-\dim V^H}$. Hence, with $N_{abc}$ the number of triples $(g_1,g_2,g_3)\in a\times b\times c$ with $g_1g_2g_3 = 1$,
+\[
+\bra\bar\unit_a,\bar\unit_b,\bar\unit_c\ket^\cX_{0,3} \;=\; \nu^{-2}\,\frac{N_{abc}}{|G|}
+\]
+for all sectors (three trivial elements; a pair $g,g^{-1}$ with the identity; or three nontrivial elements, where the
+ranks are $0$, $0$ and $1$). By \Cref{lem:classalgebra}, whose proof holds for any finite group, $\bar\unit_c\mapsto K_c$
+(the class sum) is an isomorphism of algebras onto the centre of $\bbC[G]$, and $\eta_\cX = \theta/\nu^2$; in the
+coordinates $\tau$ this is $C^m_{gk} = \nu\,\#\{(s_1,s_2)\in g\times k: s_1s_2 = \gamma_m\}$ and $C^0_{gk} =
+\nu^2|G|\,\eta_{gk}|_{\nu=1}$, the constants \eqref{eq:E6cres}, \eqref{eq:E7Icres}, \eqref{eq:E8cres} at $\tau = 0$
+(\Cref{rmk:E6Ihomog}). The central idempotent $e_b = \frac{\dim b}{|G|}\sum_{g\in G}\chi_b(g^{-1})\,g$ is a sum over the
+elements of $G$; grouped by classes it is $\frac{\dim b}{|G|}\sum_c\chi_b(\gamma_c^{-1})K_c$, each class contributing $|c|$
+equal terms, and its image is $f_b$. Since $\theta(e_b) = (\dim b/|G|)^2$, $\eta_\cX(f_b,f_b) = (\dim b/|G|)^2/\nu^2$, so
+$\tilde f_b = \nu\sum_c\chi_b(\gamma_c^{-1})\bar\unit_c$ is an orthonormal idempotent frame with
+$\tilde f_b\star\tilde f_b = \frac{|G|\nu}{\dim b}\tilde f_b$. Let $\mathsf Z_{\mathrm I}$ be the trivial theory of the
+Frobenius algebra $(H(\cX),\star|_{\mathrm{OP}},\eta_\cX)$: its correlators vanish unless all insertions lie on one
+$\tilde f_b$, and are then $(|G|\nu/\dim b)^{2g-2+k}$ times those of a point.
+
+\emph{Tseng's theorem.} Tseng's orbifold quantum Riemann--Roch theorem \cite[Thm.~1]{MR2578300}, which holds for any
+orbifold, any vector bundle and any invertible multiplicative class, gives $\mathsf Z_\cX = \widehat\Delta\,\mathsf Z_{BG}$,
+with $\Delta$ diagonal on the sectors. It uses the bundle only through its restriction to each sector and the
+decomposition of that restriction into the eigenbundles $E^{(\ell)}$ of the element of the sector; here each $h\in G$
+is diagonalisable on $V$, with the ages $(f_c,1-f_c)$, and $\Gm$ acts on both eigenlines with the weight $\nu$. No
+global splitting of $V$ into characters of $G$ is needed. The class is $\eu_{\Gm}^{-1}$, so
+$\log\eu_{\Gm}^{-1}(L) = -\log(\nu+x) = \sum_ks_k\,x^k/k!$ on a line $L$ of weight $\nu$, with $s_0 = -\log\nu$ and
+$s_k = (-1)^k(k-1)!/\nu^k$ for $k\ge1$ (the coefficients \eqref{eq:sk} carry the opposite sign for $k\ge1$, which is why
+\Cref{lem:hgages} writes $\mathscr D_\cX = \exp[-\log\Delta_c]$). Then $\Delta = \Delta_0\,\Delta_{>0}$ on the sector $c$,
+where
+\[
+\Delta_0 = \nu^{(\frac12-f_c)+(\frac12-(1-f_c))} = 1\ (c\ne0),\qquad \Delta_0 = \nu\ (c = 0),\qquad\text{so}\quad
+\Delta_0 = \big(\eu(V^{(0)})\big)^{1/2},
+\]
+and, by the reflection $B_{m+1}(1-f) = (-1)^{m+1}B_{m+1}(f)$,
+\[
+\log\Delta_{>0}|_c \;=\; \sum_{m\ge1}\frac{(-1)^m}{m(m+1)}\big(B_{m+1}(f_c)+B_{m+1}(1-f_c)\big)\Big(\frac z\nu\Big)^m
+\;=\; -2\sum_{j\ge1}\frac{B_{2j}(f_c)}{2j(2j-1)}\Big(\frac z\nu\Big)^{2j-1} \;=\; \log\mathscr D_\cX|_c ,
+\]
+so $\Delta_{>0} = P$, the operator diagonal on the $\bar\unit_c$ with the eigenvalues $F_c(z) := \mathscr D_\cX|_c$ (for
+$c = 0$, $f_0 = 0$ and $F_0 = \mathscr D_{(\nu,\nu)}$, Givental's factor of \Cref{rmk:hgconventions}); this is the
+operator $P$ of \cite[\S6.1]{Zong:2016jnz} with $w_1 = w_2 = \nu$.
+
+\emph{The factor $\Delta_0$ and the dilaton equation.} The pairing of $BG$ is $\eta_{BG}(\unit_a,\unit_c) =
+\delta_{c,\bar a}/|C(\gamma_a)|$ for all sectors, $\bar a$ the class of $\gamma_a^{-1}$, and $\eta_\cX$ differs from it
+only by $\eta_\cX(\unit_0,\unit_0) = 1/(|G|\nu^2)$; so $\Delta_0$ is an isometry $(H,\eta_{BG})\to(H,\eta_\cX)$, and it maps
+the orthonormal idempotent frame $e_b = \sum_c\chi_b(\gamma_c^{-1})\unit_c$ of $BG$ \cite[Props.~4.1 and 4.2]{MR1950944}
+to $\tilde f_b$. Its quantisation is the change of variables $\mathbf q\mapsto\Delta_0^{-1}\mathbf q$, which carries the
+dilaton shift $-z\unit_0$ of $\cX$ to $-\nu^{-1}z\unit_0$. The genus-$g$ potential of $BG$ is homogeneous of degree $2-2g$
+in the dilaton-shifted coordinates (the dilaton equation), so $\widehat\Delta_0\mathsf Z_{BG}$ has, in the basis
+$\bar\unit_c$, the correlators of $BG$ in the basis $\unit_c$ times $\nu^{2g-2}$; on $\tilde f_b$ these are
+$\nu^{2g-2+k}(|G|/\dim b)^{2g-2+k}$, those of $\mathsf Z_{\mathrm I}$. At genus $0$ with three points this is the
+formula of the previous step. As $P$ and $\Delta_0$ are both diagonal on the sectors,
+\[
+\mathsf Z_\cX \;=\; \widehat P\,\mathsf Z_{\mathrm I}.
+\]
+
+\emph{Givental--Teleman.} At $\tau = 0$ the descendant and the ancestor potentials of $\cX$ agree (the $S$-calibration is
+the identity there, there being no Novikov variables), and in the normalisation of \eqref{eq:E6IJX} the canonical
+coordinates vanish. By Givental's formula \cite{MR1866444,MR1901075} and Teleman's classification \cite{MR2917177},
+$\mathsf Z_\cX = \widehat{\mathsf R}\,\mathsf Z_{\mathrm I}$ with $\mathsf R = \mathsf R_\cX|_{\mathrm{OP}}$ in the frame
+$(\tilde f_b)$, and the $R$-matrix of a semisimple theory is unique \cite{MR2917177}: the right multiplications by
+$\exp(a_1z+a_3z^3+\dots)$, $a_j$ constant diagonal, which preserve the genus-zero theory \cite{MR1901075}, change the
+higher-genus potential. So $\mathsf R_\cX|_{\mathrm{OP}}$ is the matrix of $P$ in the frame $(\tilde f_b)$.
+
+\emph{The change of basis.} $P$ is diagonal on the sectors with $F_{\bar c} = F_c$ (the ages of $\gamma_c^{-1}$ are those
+of $\gamma_c$), so it is self-adjoint for $\eta_\cX$, and the matrix of $P$ in the frame $(\tilde f_b)$ is
+\[
+\big(\mathsf R_\cX|_{\mathrm{OP}}\big)_{ab} \;=\; \eta_\cX(\tilde f_a,P\tilde f_b)
+\;=\; \sum_c\frac{\chi_a(\gamma_c)\,\chi_b(\gamma_c^{-1})}{|C(\gamma_c)|}\,F_c
+\;=\; \frac1{|G|}\sum_{g\in G}\chi_a(g)\,\chi_b(g^{-1})\,F(g),
+\]
+the sum over the elements of $G$. The entry $(c,b)$ of $\Psi_\cX\mathsf R_\cX|_{\mathrm{OP}}$ is
+$\eta_\cX(\unit_c,P\tilde f_b) = F_c\,\eta_\cX(\unit_c,\Delta_0e_b)$, and since $\Delta_0$ is an isometry and is
+diagonal, $\eta_\cX(\unit_c,\Delta_0e_b) = \Delta_0|_c^{-1}\,\eta_{BG}(\unit_c,e_b) = \Delta_0|_c^{-1}\,
+\chi_b(\gamma_c)/|C(\gamma_c)|$. Hence
+\[
+\big(\Psi_\cX\mathsf R_\cX\big|_{\mathrm{OP}}\big)_{cb} \;=\; \Delta_0|_c^{-1}\,F_c\,\frac{\chi_b(\gamma_c)}{|C(\gamma_c)|}
+\;=\; \nu^{-\delta_{c0}}\,\mathscr D_\cX|_c\,\frac{\chi_b(\gamma_c)}{|C(\gamma_c)|},
+\]
+which is \eqref{eq:hgDX}: $\Delta_0^{-1} = (\eu(V^{(0)}))^{-1/2}$, and $(\overline\chi_G^{\,-1})_{cb} =
+\chi_b(\gamma_c)/|C(\gamma_c)|$ by the orthogonality of the columns of $\chi_G$. The factor $\nu^{-1}$ of the untwisted
+sector thus comes from lowering the index with $\eta_\cX$: the vector components of $P\tilde f_b$ on $\unit_c$ are
+$\nu^{\delta_{c0}}F_c\,\chi_b(\gamma_c^{-1})$ instead.
+
+The hypotheses of \cite[\S6.1]{Zong:2016jnz} (a torus action of GKM type, so that $G$ acts on $T_p$ through $r$
+characters with independent torus weights, \cite[\S2.1]{Zong:2016jnz}) imply that $G$ acts diagonally, hence is
+abelian; a non-abelian $G<SU(2)$ with the scalar action does not satisfy them. The argument above does not use them: the
+twisted theory comes from localisation at the single fixed point, Tseng's theorem uses only the eigenbundle decomposition
+on each sector, and the algebra and the change of basis use the class algebra of an arbitrary finite group.
+(\texttt{hg-m1.wls} verifies, for $2T$, $2O$ and $2I$, exactly over the field of the character table: the class algebra,
+its idempotents and norms, and the structure constants \eqref{eq:E6cres}, \eqref{eq:E7Icres}, \eqref{eq:E8cres} at
+$\tau = 0$ against it; the series part of $\Delta$ with the standard $s_k$ against $\mathscr D_\cX$; the matrix of $P$
+in the frame $(\tilde f_b)$, its unitarity and \eqref{eq:hgDX} to order $z^4$; the prefactor $\Delta_0$, its isometry
+property and $\Psi_\cX = \Delta_0^{-1}\eta_{BG}E_{BG}$; the genus-zero three-point form of the dilaton step at
+$\lambda = \nu$; and, from \eqref{eq:QDEtau} itself, that the normalised gradients of the asymptotic solutions labelled
+by \eqref{eq:sectortoidem} are the columns of \eqref{eq:hgDX} at $z^0$, with $\nu^{-1}$ and the conjugate table. It
+does not verify the identification $\mathsf Z_\cX = \widehat P\,\mathsf Z_{\mathrm I}$ in higher genus or the uniqueness
+of the $R$-matrix. Its controls are listed in \Cref{rmk:hgverification}.)
+\end{proof}
+
+\begin{rmk}[on {\cite[(10)]{Zong:2016jnz}}]\label{rmk:hgZong}
+The display (10) of \cite[\S6.1]{Zong:2016jnz} gives the entries of $\mathsf R|_{\mathrm{OP}}$ as
+$\frac1{|G|}\sum_{(h)}\chi_{\alpha_j}(h)\chi_{\alpha_i}(h^{-1})F_z(h)$, the sum over the conjugacy classes. Under the
+hypotheses of that paper $G$ is abelian, every class has one element, and the formula is right. In the extension to
+non-abelian $G$ above the class $(h)$ carries the weight $|(h)|/|G| = 1/|C(h)|$; with the weight $1/|G|$ the matrix is
+not that of $P$, nor unitary (for $G = S_3$ and $F = 1$ it gives $\tfrac12$ instead of $1$ for the trivial
+representation). For $G<SU(2)$ with the scalar action $F(h) = F(h^{-1})$, so the matrix is symmetric and the order of
+the two indices in (10) is immaterial.
+\end{rmk}
+
+======================================================================================================================
+Open points of this text (for the user)
+======================================================================================================================
+(i) The dilaton step: the text states that the quantised Delta_0 is the change of variables q -> Delta_0^{-1} q and
+    resolves the non-preserved dilaton shift by the homogeneity of the genus-g potential.  The precise form in which
+    Tseng's Theorem 1 handles the dilaton shift of the twisted theory (his Section 1 / the twisted symplectic space)
+    should be matched to this sentence and cited with its section number; I could not read MR2578300 here.  hg-m1 E
+    checks the genus-0 three-point form at lambda = nu (nu^-2, not the nu^-3 of the change of variables alone).
+(ii) Theorem numbers for the rank of the Chen-Ruan obstruction bundle (MR2104605, MR2450211) and for the uniqueness of
+    the R-matrix in Teleman (MR2917177) are not given; the user should supply or confirm them.
+(iii) Virtual localisation is cited as MR1666787 (Graber-Pandharipande), as sec19-05 already does for prop:hgblock;
+    for an orbifold target the orbifold form of the localisation formula is meant.
+(iv) The lemma rests on (M2), as all of Section 19 does.

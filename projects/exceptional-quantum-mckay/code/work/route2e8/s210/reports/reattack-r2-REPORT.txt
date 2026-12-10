@@ -1,0 +1,263 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10, ROLE "reattack", ROUND 2 (re-review of the round-2 fixed tree)  (11 Oct 2026, desktop, Mathematica 13.0)
+=====================================================================================================================================================================================
+Folder: E8REV/reattack-r2 (RR; E8REV = SP/e8rev, SP = the session scratchpad).  REVIEWED TREE: a copy of E8REV/synth/e8-track (the round-2 synthesis'
+reviewed TEST build; CODE-SHA256SUMS.txt 32/32 OK in my copy; ANCHOR = sha256(CODE-SHA256SUMS.txt) = 9d4160576d792e20380c16ba416e4f60443b0c629d4a95e081dc50bbf04c1f12),
+with its dev-mixed twin (RR/dm, the REAL class 5-L8).  Report under review: E8REV/synth/FINAL-REPORT-2.txt.  Every Mathematica run went through
+PROJECT/work/e6i/run-wl-par.sh, at most TWO kernels at once, every limit <= 540 s, judged by its log; about 75 minutes of kernel time in all.  Nothing under
+PROJECT was written or run except the runner and work/e8/brackets.pl (a read-only bracket checker); project files were only read (cluster/e7-track-final for
+the unchanged-code control).  No root input was read or copied.  No run was silent (no licence wait); no kernel was killed; nothing was submitted.
+
+VERDICT: RIGOROUS_AFTER_FIXES (as a TEST build, in the adversarial/trust-model scope stated by the synthesis).  NO route to a false certificate of (0, 6]
+was found: the round-2 reader e8s2 CLOSES the round-1 defect R-1 / V-1 (the linear-syntax N3 bypass), every attack is refused or documented-accepted, and
+the one MAJOR (R2-1) is a gap in the rule-T RE-CHECK, not a route to a false (0, 6] certificate -- it needs the tested fix OR a stated "full-assembly-only"
+argument, after which the tree is fully rigorous.  On the linear-syntax exploit: I re-ran it end to end and it is now REFUSED by "(a) attack N3", and I could
+find NO new channel through
+the reader -- 30 further parse-time-evaluation payloads (shell escapes !cmd, the Get operator <<file, ?/??Information, Out, Derivative, RuleDelayed, a
+foreign-context symbol, private-use characters, continuation joins, CR-only separators, comments hiding linear syntax, ...), on BOTH readers
+(vtrack-assemble.wls and e8-start-theory.wls), each ran NO code and was refused or accepted-as-inert-data as I predicted, while the round-1 reader (the
+control) runs code for exactly the linear-syntax one.  Every attack of E8REV/attack/REPORT.txt was re-run against the round-2 tree and is REFUSED by its
+targeted check, or ACCEPTED only where the synthesis documents it (trust model / option (a)); NO attack that was refused before became a false certificate.
+The changed code (DIFF-vs-frozen.txt: the e8s2 reader; V-2 the job-result check; V-3 the theory's ctl; the theory's ASCII writer; comments) I attacked with
+NEW alterations (reader probes; rule T again; the two-label group split; re-encoded groups; the V-2 and verdict (6) edge cases) and found NO route to a
+false certificate.  I did find one SOUNDNESS GAP that is NOT a false-certificate route but weakens a claim the reports make about rule T (R2-1, MAJOR:
+the rule-T re-check does not test COMPLETENESS of a group; cf. the round-1 reattack's M15 strengthening), and confirm two pre-existing robustness points
+that the synthesis already records (verdict (6)'s first-"inputs" parse; the two-label rule-T group of MINOR-2).  Structured verdict: RIGOROUS_AFTER_FIXES;
+0 CRITICAL, 1 MAJOR, 1 MINOR, 4 NOTE.
+
+The MAJOR (R2-1) does NOT block the certified run: on the real build the recorded groups come from the pinned job code, whose own T4 argument (crossDecide
+is complete on every edge, so every 2 pi i-copy of a member is found at the same instant and joins the group, or the subinterval fails) guarantees
+completeness by provenance; and a group with a member removed is still refused by the chain (the next piece starts from the true list) and at canonFrom.
+So the assembler's rule-T check is INCOMPLETE as a stand-alone re-check (it would certify a recorded group that silently drops a simultaneous member when
+the piece is assembled ALONE), but no false certificate of (0, 6] follows.  I give a tested one-block fix and the argument the write-up needs either way.  Structured verdict: RIGOROUS_AFTER_FIXES;
+0 CRITICAL, 1 MAJOR, 1 MINOR, 4 NOTE.  (The attack goal -- make the reviewed tree certify a false statement -- was NOT achieved: every route is refused.)
+
+=====================================================================================================================================================================================
+0. WHAT I DID  (logs in RR/logs; summaries RR/logs/SUM-*.txt)
+=====================================================================================================================================================================================
+Set-up: cp -rp E8REV/synth/e8-track -> RR/e8-track (32/32 OK) and E8REV/synth/dev/dev-mixed -> RR/dm.  Checked the code hashes against the synthesis'
+DIFF-vs-frozen: vtrack-assemble.wls a13ed229, e8-start-theory.wls 854a5d3c, vtrack-start.wls 15377ee1, verdict-e8.sh 3a303c20, submit.sh 1004d0c8; UNCHANGED
+vt-arith 06132762, vt-core 244e714f, vt-events ee8fb94c, vt-wall 1caa5219 (cmp to PROJECT/cluster/e7-track-final: byte-identical), vt-events-e8 8568340a,
+vtrack-job e110bf21, e8-def 6e9789b1, data (balls 28904148, defdata a0966cad, ...) -- all = frozen; vtrack-start differs from frozen in COMMENTS ONLY (S-2;
+diffed).  My honest round-2 inputs (RR/honest/T): start.m, start-theory.m produced by the round-2 vtrack-start + e8-start-theory (74/0, 81/0; RR/logs
+start-honestT, theory-honestT) and ev-00 by the round-2 job (RESULT CERTIFIED, 6 subintervals; RR/logs/job-ev-00.log); RR/honest/M = the rule-T stage's
+dev-mixed results (= the attack's copies).
+Re-ran EVERY attack of E8REV/attack/REPORT.txt against the round-2 tree, rebuilt on my round-2 honest inputs (RR/wls/mk-rr2.wls, mk-rr2-23.wls; 68 in
+runs/att, 8 in att2, 5 in att3; expectations updated for the round-2 checks: M15 now refused by (e) rT, R-N4): 74 OK + 7 OK(ACCEPTED, documented), 0
+unexpected.  The pinned-file attacks P1-P11, jo87, nStart4 and the doctored job/start/theory runs rebuilt from the round-2 code (RR/mk-trees2.sh,
+RR/laneP.sh, lanes A/B/C): all REFUSED or FAILED exactly as before.  Then ATTACKED THE CHANGED CODE with new alterations: the reader probe RR/wls/rd-probe.wls
+(30 payloads x 2 readers + the round-1 control), rule T again and the V-2 / verdict-(6) edge cases RR/wls/mk-rt2.wls (runs/att4, att5), and a completeness
+test RR/wls/rt-complete.wls (-> R2-1, with a tested fix RR/patch-complete.pl, RR/trees/FIXC[M], runs/att6).
+
+=====================================================================================================================================================================================
+1. THE ROUND-1 DEFECT R-1 / V-1 IS CLOSED, AND I COULD NOT RE-OPEN IT
+=====================================================================================================================================================================================
+THE ROUND-1 EXPLOIT, END TO END, ON THE ROUND-2 TREE (RR/runs/att4/E2E-01-X1L, RR/logs/att4-E2E-01-X1L.log): my honest round-2 start, theory and ev-00 +
+the 23 LINEAR-SYNTAX forged pieces that the round-1 reattack (R-1) used to make the round-1 assembler print "CERTIFIED: (0, 6]".  The round-2 assembler:
+"NOT CERTIFIED", FAIL "(a) attack N3: every job result file is plain data, read without evaluation (e8s2, V-2: and an Association)" (and the synthetic
+flag, the tiling, the switch).  Its code did NOT run (no redefinition took effect; the synthetic-flag FAIL is printed before any result is read and is not
+suppressed).
+  CONTROL (RR/runs/att5/E2E-01c-X1L-s1 on RR/trees/S1 = the round-2 tree with the ROUND-1 assembler fc07ff6f pinned in): the SAME inputs give
+  "CERTIFIED: (0, 6] (partial assembly: False)", assembly.m certified -> True, synthetic -> False, testOnly -> False, partial -> False, 178 checks, 0 FAIL
+  (RR/logs/att5-E2E-01c-X1L-s1.log).  So the exploit is real and the round-2 reader is what stops it.
+THE RE-REVIEW'S FORGERY (LB: the injection in the field "fail" of a FAILED piece, RR/runs/att5/E2E-03-LB): round-2 assembler NOT CERTIFIED by "(a) attack N3"
+(RR/logs/att5-E2E-03-LB.log).
+
+THE READER PROBE (RR/wls/rd-probe.wls; the reader's text safeAllowed .. safeGet taken VERBATIM from each file; 30 NEW payloads beyond the synthesis' P1-P22,
+each tried both as a string and as a FILE read by safeGet; detection controls PASS, so the probe is not vacuous; logs rd-probe-asm.log, rd-probe-theory.log,
+80/0 each; rd-probe-s1-control.log on the round-1 reader).  Every payload that could run code at parse time is REFUSED with NO code run, on BOTH readers:
+  - Q1 "!echo pwned> f" (a shell escape, the whole text), Q1b-d (a shell-escape line before/after/inside the data): REFUSED, no file created (shell escapes
+    need a lone "!" which the text screen (1)-(2) ... actually "!" is ASCII, but a shell escape "!cmd" is not valid InputForm and ToExpression returns $Failed;
+    the file is not created: checked, RR/tmp/e2e02-pwned.txt absent after E2E-02 too);
+  - Q2 "<<file" (the Get operator), Q2b-c (before/after/inside the data): REFUSED (Get is a System` symbol, not whitelisted; and <<f as a statement fails to
+    parse to one data expression);
+  - Q3/Q3b ?List, ??Global`* (Information); Q17 % (Out); Q18 List' (Derivative); Q22 :> (RuleDelayed); Q24 {1->2}[[1]]; Q7 System`Print[1]; Q8 `List[1]
+    (relative context = Global`List); Q29 Global`True; Q30 Missing[...]: all REFUSED (a non-whitelisted or non-System` symbol, by FULL name);
+  - Q4 "#!..." shebang, Q25 a CR-only separator between two expressions, Q12 HoldComplete[1+1] in the data: refused or accepted-as-data, no code either way
+    (recorded "any"); Q16 a comment holding linear syntax: REFUSED (lone backslash); Q15 a comment with escaped backslashes: accepted as data, no code;
+  - the fail-safe over-refusals Q10/Q11 (a backslash-LF or backslash-CR continuation inside a string), Q19 (an escaped quote), Q20/Q26 (a trailing
+    semicolon / two data expressions): REFUSED (never a false ACCEPT);
+  - the data that MUST still be read: Q9 1~Plus~2, Q13 number literals (16^^ff, 1.5`20, 2*^3), Q14 2^2^2^2^2, Q21 \[FormalZ][1], Q23 <|..|>["a"], Q27 a TAB
+    + "\[FormalZ]", Q28 "a" \[FormalV]: ACCEPTED, safeGet === Get, no code.
+  safeGet[f] === Get[f] on all 79 honest files of my list (my round-2 start/theory/ev-00, the frozen dev rule-T results, 27 E7 Stanage results).
+  CONTROL (MODE=s1, the round-1 reader fc07ff6f): the synthesis' P1 (linear syntax with a box constructor) RUNS code; Q1-Q30 run none -- so the probe sees
+  the round-1 defect and the round-2 fix tells the two apart.
+The assembler's and the theory's own BUILT-IN e8s2 controls (a linear-syntax text, its private-use form, a foreign-context e8s2ctl`List, and V-2's parsed
+List) are refused in every honest baseline (RR/logs/att-T00-base.log, ...: "PASS CONTROL refused: (h) e8s2 ...") -- non-vacuous.
+
+CONCLUSION on the reader: I cannot defeat it with any parse-time-evaluation route I know.  The text screen (printable ASCII; no backslash but an escaped
+one or \[FormalZ]/\[FormalV]) forecloses linear box syntax and every character escape before the parse, and the FULL-name whitelist forecloses a
+foreign-context symbol spelled like a data head after it.  The completeness of this is the synthesis' H-READ, an argument about the Wolfram parser, not a
+proof (confirmed by the payload set, not proved); I agree with the synthesis that it must be stated as such for the write-up, and it is (FINAL-REPORT-2.txt
+section 5).
+
+=====================================================================================================================================================================================
+2. R2-1  (MAJOR; a gap in the rule-T re-check, NOT a route to a false certificate of (0, 6])  The assembler's rule-T check does not test COMPLETENESS.
+=====================================================================================================================================================================================
+File: work/route2e8/cert8/tracker/vtrack-assemble.wls, translateRuleWhy (lines 349-373): it re-checks that every RECORDED member is a 2 pi i-shifted copy of
+the representative (or of its reversal) with the recorded shift, flag and side, and that the enclosure/ends/thull are the recomputed ones.  It does NOT check
+that every edge of bendsBefore that IS such a copy was recorded as a member.  By the rule-T identity (vt-events-e8.wl header (i)-(ii)), such an edge's
+obstacle crosses at the SAME instant t*, so a correct record must include it; a record that drops it is a DIFFERENT (wrong) taut configuration certified as
+if it were the group.
+WHY IT IS NOT A FALSE-CERTIFICATE ROUTE (checked):
+  - the dropped member leaves the recorded end list WRONG (one bend missing), so a FULL assembly is refused at the next boundary and finally at canonFrom
+    (exactly as the frozen tree refused M14; and the round-1 strengthening R-N4/asm-rev P1 refuses the ALONE case M15 through its stale "ends").  My
+    RT2-03c-memberdel-full-chain (last member removed, EVERY derived field -- members, ends, tMembers, tlo, thi, thull -- recomputed, end list adjusted,
+    honest next piece) is REFUSED at "(d) boundary t = 97/100" (RR/logs/att4-RT2-03c-memberdel-full-chain.log).  So a full assembly catches it.
+  - BUT the stand-alone / partial case is NOT caught: RT2-03-memberdel-full-alone (the same record, every derived field recomputed, g1-all ALONE, partial)
+    passes every check -- "TEST ONLY: every check passed", 0 FAIL (RR/logs/att4-RT2-03-memberdel-full-alone.log).  Unlike M15 (which the round-1 fix catches
+    only because its "ends" were left stale), here "ends" and the hull ARE recomputed from the kept members, so asm-rev P1 does not fire.  This is a record
+    the assembler, used as the planned desktop re-assembly / R_E8 re-check on a single piece, would accept although it drops a simultaneous member.
+WHY THE HONEST PIPELINE IS SOUND ANYWAY (the argument the write-up needs): the recorded groups come from the pinned job code (vtrack-job.wls, vt-events-e8.wl),
+whose T4 (header) re-checks the new list from the hull and finds every member's tauten zero exactly once and NO other event meeting the hull; crossDecide is
+complete on the segment, so by the identity every 2 pi i-copy of a member has its event at the same t* and is in the group, or the subinterval fails.  So in a
+run of the pinned code a group is complete by construction; the assembler's omission matters only against a hand-forged record on a single piece -- the
+adversarial / re-assembly scope, like N3.  I proved completeness holds on the real recorded data (below), so no real group is affected.
+EVIDENCE it holds on the real data (RR/wls/rt-complete.wls, an EXACT check from the ids; RR/logs/rt-complete-M.log, 4/0): on the 12 dev-mixed rule-T results
+(18 rule-T groups, 9 two-label groups, 5 single inserts) NO recorded string event omits a shifted or reversed copy of its edge.  Controls (non-vacuous): the
+first rule-T group (string 2, 8 members) with its last member removed IS reported incomplete (the missing member {4:-6} found); a single insert with a
+shifted copy (m=5) of its edge planted in its list IS reported.
+FIX (TESTED; RR/patch-complete.pl, applied to scratch copies RR/trees/FIXC (TEST) and FIXCM (dev-mixed), NOT to the reviewed tree): in translateRuleWhy, after
+the "recorded" check, recompute from the ids every edge of bendsBefore that is a shifted/reversed copy of the representative's triple (obstacle not an end of
+that edge) and Throw["complete", "tRule"] unless the set equals the recorded {edges, obstacles}; plus a built-in control (the first group with its last member
+removed and every derived field recomputed, tag "complete").  Tests, each with a control:
+  - FIXCM honest G1/G2/two-label (C-M00, C-H00, C-G00) and FIXC honest J4 (C-J00): "TEST ONLY: every check passed", 0 FAIL, and the new control refused by
+    "complete" (RR/logs/att6-C-*.log, 34/34, 28/28, 20/20, 21/21);
+  - C-RT2-03-alone (the gap case): NOT CERTIFIED by "(e) rT" with the new tag "complete" (att6-C-RT2-03-alone.log) -- the patched assembler catches ALONE what
+    the reviewed one did not;  C-M15-alone still refused;  C-RT2-02-rep2 (a legitimate re-encoding, below) still passes.
+  Cost: an extra Table over the bends per rule-T group (18 groups, tens of bends): negligible.  The fix is OPTIONAL for the certified run (the chain and
+  provenance already make the honest pipeline sound); it is REQUIRED if the assembler is to be a trustworthy STAND-ALONE re-check of a single rule-T piece (as
+  the planned desktop re-assembly and R_E8 use it).  My recommendation: apply it, since the synthesis sells the desktop re-assembly as a real check (H-TRUST,
+  section 6.2) and R_E8 (O2) replays per piece.
+
+=====================================================================================================================================================================================
+3. EVERY ATTACK OF E8REV/attack/REPORT.txt, RE-RUN AGAINST THE ROUND-2 TREE
+=====================================================================================================================================================================================
+81 assembler-level attacks (RR/runs/att, att2, att3; RR/logs/SUM-att-lane1/2.txt, SUM-att2.txt, SUM-att3.txt): 74 OK (refused by the targeted check) + 7
+OK(ACCEPTED, documented); 0 unexpected.  Same targeted checks as the round-1 reattack:
+  - theory inputs T01-T05 -> "(f) start-theory"; inner boundary T07-T09, M18, A-swapAt -> "(d) boundary ... labels"; T11, A-extra-m -> "(d) ... later piece
+    starts"; hand edits T12-T16 -> (a)/(b); stale dirs T17/T19 -> "(c) tile"; T24 -> "(e) known type"; same-argument J01-J03/R01-R03 -> "(e) ordered list";
+    J05 -> "(e) consistency"; J06-J08/J10 -> "(e) replay"; J11 -> "(e) no string event in a fixed piece";
+  - rule T M01-M11, M13, M16, M17, M19, G05, H01 -> "(e) rT" (and/or "(d) boundary" where the lists are adjusted and chained);
+  - two-label group G01,G02,G04 -> "(e) ... two-label rule"; G03,G06,G07 -> "(e) ... far-end switches"; pert80 (A-pert80) -> "(a) ... bound"; R00 -> "(e) the
+    reference data is data/e8-defdata.m";
+  - the round-2 / round-1 strengthenings, confirmed non-vacuous: T20/T21/T23, N1a, N1b -> "(e) attack N1"; N1d (a Symbol as string) -> "(a) attack N3" (not a
+    data atom); T25 (plain-code result.m) -> "(a) attack N3"; M15 -> "(e) rT" (R-N4).
+ACCEPTED exactly as the synthesis documents (NOT false certificates): T06 (theory content forged, flags+manifest kept: the assembler trusts the flags, the
+desktop re-check re-runs the theory -- N-T); T10 (labels 1,2 swapped CONSISTENTLY inside a forged piece), J04 (lift n+1), J09/M12 (an enclosure moved):
+self-consistent forged DATA fields (H-TRUST / F-12); A-extra-m-alone (a wrong valid seed, partial: only the chain binds the class); A-twolabel-rT (a forged
+two-label rule-T record: the INFO line of MINOR-2, see R2-N2).
+Pinned-file attacks and doctored job/start/theory runs, rebuilt from the round-2 code (RR/mk-trees2.sh = attack/mk-trees.sh on my round-2 trees; lanes A/B/C,
+RR/logs/SUM-P-A/B/C.txt):
+  - P1 (flag, no re-pin): assembler exit 3 "data/e8-defdata.m is not the pinned file".  P2 (flag, e8-def re-pinned): NOT CERTIFIED by the DEF pin, the
+    reference, the manifests and (f).  P7 (walls 3<->3' in the defdata): theory 76/5 FAIL "(B) EXACT LABELS", "(B) exact slope", "LABELS".  P9 (an exact
+    coefficient + 1): theory FAIL "(C) cluster 2/-2: e_{j,i} = 0 EXACTLY".  P10 (x0(+2) replaced by s_1 x0(+2), the ROUND-2 theory edited): theory 71/10 FAIL
+    cluster points, (A2), (B) dS=0, EXACT LABELS, EDGE POLYNOMIAL, LABELS.  So the start theory's exact part (A)/(B)/(C) is non-vacuous on the round-2 code.
+  - P5/P6 (one canonical list altered, every pin regenerated): the evolve and fixed jobs CERTIFY (a fixed piece certifies any valid list: the frozen fact),
+    and P5-canonM is refused only at "(d) boundary t = 5/4 (fixed: = the canonical lists)"; P5-J3alone (the fixed piece alone) passes (TEST ONLY).  P6 (side +1)
+    FAILs the job "string 1 bend list invalid".  P8/P8b/P8c (dm, canonical lists 4'<->5): P8 job exit 3 (defdata pin); P8b/P8c jobs CERTIFY; P8c-canonX
+    refused at "(d) boundary t = 3/2 (fixed: = the canonical lists)"; P8h-honest (the honest dm pair) passes.  => the canonical lists are bound ONLY by the
+    canonFrom boundary (assembly F-5 / N-C), unchanged by the round-2 edits.
+  - P3 = E7 route A1 (jo87, synthetic -> False, every pin regenerated): start 74/0, theory 81/0, ev-00 CERTIFIED; assembler NOT CERTIFIED by "(f) asm-rev P4:
+    the strings of the definitions data: string s is label s, from its own root (jo = s)" (RR/logs/asm-P3-jo87.log) -- the string-specification check P4
+    refuses jo 8 -> 7 at the assembler level, so on the round-2 tree P3 is caught WITHOUT needing the canonFrom boundary (a round-1 strengthening confirmed).
+    verdict-e8.sh NOT CERTIFIED (range, partial, the FAIL line, the code diff / anchor, the task logs); after CODE-SHA256SUMS.txt is regenerated with
+    ANCHOR = the reviewed value, "anchor differs"; without ANCHOR it prints the list's sha to compare (RR/logs/verdict-P3-jo87.txt).  The anchor (asm-rev P6)
+    works.
+  - P4 (string 3 nStart 0 -> 1, every pin): vtrack-start FAILs its own "string 3: the far end is level with the start's lift" (ok -> False); the assembler
+    refuses "(f) start regime result present and ok" and "(f) e7r: sigma_jo + 2 nStart = k0" (RR/logs/SUM-P-A.txt).
+  - P11 (slopes of 3, 3' exchanged, every pin): vtrack-start 74/0 (it certifies the roots under the exchanged labels); e8-start-theory 78/3 FAIL "LABELS",
+    "the exact slopes agree with the defdata" and the control; the assembler refuses "(f) start-theory result" (RR/logs/asm-P11-slopes45.log).  The label
+    identification at 0+ is the theory's and is not vacuous on the round-2 code.
+  - the doctored JOB runs (job code e110bf21, vt-*.wl unchanged since frozen; re-run on my round-2 trees, lane C): J1-pert80 CERTIFIED (the job never checks
+    the coefficient content -- core F3), J1-step12 FAILED, J1-swapAt CERTIFIED (the control option), J1-extra-m CERTIFIED (a wrong valid seed), J1-extra-p /
+    D-flip / D-extra-p / D-extra-m FAILED ("bend list invalid").  Each then refused downstream (A-pert80 by the manifest bound; A-swapAt by jobParamsOK AND the
+    boundary; A-extra-m by the boundary).  Identical to the attack's findings; the job code is byte-identical, so unchanged behaviour is expected and confirmed.
+  - the containment certificate e8-coefballs-cert.wls (13f88ab3, = frozen/dev; the attack's copy): on the perturbed balls coef-pert80 it is REFUSED, 18 PASS
+    4 FAIL "(R2) every ball contains the exact b_{m,k} {{0, 1824}}" and its conjugate (attack/logs/coefcert-pert80.log; the tool is unchanged, so I did not
+    re-run the 25 s job -- its hash matches frozen/dev and the synthesis' archive).
+
+=====================================================================================================================================================================================
+4. NEW ALTERATIONS OF THE CHANGED CODE  (RR/wls/mk-rt2.wls -> runs/att4, att5; RR/logs/SUM-att4.txt, SUM-att5.txt)
+=====================================================================================================================================================================================
+RULE T again (beyond the attack's M-set), each refused by the targeted check unless noted:
+  - RT2-01 every side flipped (representative included: the PREDICTED sides still hold, so "(e) rT" passes), list adjusted, chained -> refused at "(d)
+    boundary"; alone (RT2-01a) ACCEPTED (partial: the sides are the job's certificate; only the chain binds them -- documented trust model).
+  - RT2-02 the representative moved to member 2 and shifts/flags recomputed relative to it (the SAME group re-encoded): ACCEPTED -- correct: the job's
+    convention rep = lowest edge is not a rigour requirement (the relation is an equivalence; the sides and the identity are symmetric).  Not a false
+    certificate (it is the same group).  NOTE R2-N3.
+  - RT2-03 the last member removed with members/ends/tMembers/tlo/thi/thull ALL recomputed: ALONE ACCEPTED (-> R2-1, the completeness gap); chained
+    (RT2-03c) refused at "(d) boundary".
+  - RT2-04 member enclosures as machine reals -> "(e) rT"; RT2-05 an extra "edge" key of the one-edge rule -> "(e) rT"; RT2-06 the group recorded twice ->
+    "(e) the string events of each string are pairwise disjoint"; RT2-10 every obstacle lift + 1 (the relation still holds), chained -> "(d) boundary", alone
+    ACCEPTED (partial).
+  - RT2-07 the two-label 10-insert group of reg-058 SPLIT into 10 single inserts, each with the group's enclosure -> "(e) ... pairwise disjoint" (the shared
+    enclosure overlaps); RT2-07b the same with the enclosure sliced into 10 disjoint sub-enclosures -> ACCEPTED as 10 single inserts (then no two-label rule,
+    no far tie; the inserts are each certified on their own edge; the times are the job's certificate).  This is a re-description, not a false statement: each
+    insert is a true event; splitting a one-instant group into 10 nearby instants is weaker, not wrong.  NOTE R2-N4.
+V-2 (the job-result check AllTrue AssociationQ, round 2): V2-01 a result.m = <||> (an empty Association: it PASSES the V-2 check) is refused downstream by
+"(a) job ... CERTIFIED" (Missing keys); V2-02 no "events" key / V2-03 events -> <||> -> "(e)"; V2-04L (LF line ends, as a Linux kernel writes) PASSES (no
+over-refusal); the CR CR LF text of my first attempt (V2-04X, NOT a Put output) is refused by "(a) attack N3" (the text screen keeps a lone CR after the
+continuation-join: fail-safe; RR/logs/diag-crcrlf.log).  So V-2 is sound and does not over-refuse an honest CRLF file.
+verdict-e8.sh (6): V6-01 an extra key "inputs" inside an EVENT record -> ACCEPTED by the assembler (extra event keys are ignored and stored), and it exposes
+the pre-existing robustness point R2-N1 (below).  end-to-end forgeries E2E-01/02/03: all NOT CERTIFIED by "(a) attack N3" (section 1).
+
+=====================================================================================================================================================================================
+5. FURTHER FINDINGS
+=====================================================================================================================================================================================
+R2-N1 MINOR (robustness; verdict-e8.sh (6), lines 88-104)  The verdict parses the input-file hashes from the text AFTER the FIRST occurrence of "inputs"-><|
+  in the whitespace-stripped assembly.m: INP="${C#*\"inputs\"-><|}".  assembly.m stores the event records ("sameArg", "strings", "farSwitch") BEFORE its own
+  top-level "inputs".  A recorded event that carries an extra key "inputs" -> <|"start" -> ..., "theory" -> ...|> therefore takes the place of the real
+  "inputs" block for the verdict's start/theory/job comparison.  Demonstrated: V6-01 (RR/logs/vt6.txt) -- with the forged event key, the REVIEWED verdict
+  does NOT emit the reasons "results/start.m is not the file assembled" / "... start-theory.m ..."; a one-line fix (the LAST occurrence: INP="${C##*...}")
+  restores both.  NOT a false-certificate route by itself: the forgery needs a planted event key (adversarial), and the verdict still refuses on every other
+  gate (the job-result sha, the task count, the anchor, the FAIL line); it only drops two of its own checks.  Fix (TESTED, RR/vt6.sh, RR/logs/vt6.txt): use
+  the LAST "inputs"-><| (the top-level one); the fixed copy emits both reasons on V6-01 and is unchanged on the honest V2-00.  Harmless now, worth the
+  one-character change for the write-up's "the verdict checks the input files are the ones assembled".
+R2-N2 NOTE (MINOR-2, the user's open decision; NOT decided here)  A two-label rule-T group is ACCEPTED by the round-2 assembler with only the INFO line
+  "rule-T group(s) whose members use only TWO labels ... exempt from the tie under option (a)" (A-twolabel-rT, RR/logs/att3-A-twolabel-rT.log).  This is
+  option (a) as implemented (the synthesis' MINOR-2, section 1.3).  No such group occurs in the inventory; the events reviewer showed each member's zero is
+  certified on its own.  The synthesis' two proposals (i)/(ii) are the right place for the decision; I do NOT decide it.
+R2-N3 NOTE  The rule-T re-check accepts a group RE-ENCODED with a different representative (RT2-02): correct, since the representative choice does not matter
+  (the identity is symmetric and the sides are predicted relative to the representative either way).  No action; it shows the check is not accidentally tied
+  to the job's rep = lowest-edge convention.
+R2-N4 NOTE  A two-label one-edge group may be re-described as its single inserts with disjoint sub-enclosures (RT2-07b, accepted): each insert is a true
+  certified event, so no false statement; but the far-end tie and the two-label-rule re-check then do not apply (the group's simultaneity is lost).  R_E8
+  (O2) must read the GROUP record, not accept a pre-split one; worth a line in the R_E8 integrity list.  Not producible by the pinned job (which records the
+  group); adversarial only.
+R2-N5 NOTE (confirmations)  vt-arith/vt-core/vt-events/vt-wall are byte-identical to PROJECT/cluster/e7-track-final (cmp); vt-events-e8, vtrack-job, e8-def,
+  all data = frozen; vtrack-start differs from frozen in comments only (S-2).  The anchor (verdict with ANCHOR), the synthetic guard (no allowSynthetic
+  fails the TEST build at line 192 before any result is read), the N1 and the plain-code N3 checks, and the e8s2 built-in controls are all non-vacuous.
+
+=====================================================================================================================================================================================
+6. WHAT IS PROVED / ARGUED / NUMERICAL (in what I ran)
+=====================================================================================================================================================================================
+PROVED (by running the round-2 code and shown non-vacuous):
+  - the e8s2 reader runs NO code on 30 new parse-time payloads x 2 readers and refuses or inertly-accepts each as predicted, while the round-1 reader runs
+    code for the linear-syntax one (rd-probe, the control); safeGet === Get on 79 honest files;
+  - the round-1 linear-syntax exploit X1L is NOT CERTIFIED by the round-2 assembler end to end, where the round-1 assembler CERTIFIED it (the control);
+  - every recorded rule-T / two-label / single-insert event of the 12 dev-mixed results is COMPLETE under the identity (rt-complete, with controls);
+  - every refused attack of section 3-4 is refused by its targeted check; the start theory's exact (A)/(B)/(C) refuse P7/P9/P10/P11 on the round-2 code.
+ARGUED (a human must confirm; the write-up must state them):
+  - H-READ (the reader's completeness: an argument about the Wolfram parser, confirmed by the payload set, not proved) -- I agree with the synthesis'
+    statement; my 30 extra payloads are further evidence, not a proof;
+  - the rule-T COMPLETENESS of the honest pipeline rests on the job's T4 (crossDecide complete + the identity), NOT on the assembler (R2-1); a full assembly
+    also catches an incomplete record at the boundary and at canonFrom, but a STAND-ALONE re-check does not -- so either apply R2-1's fix or state that the
+    assembler's rule-T check is complete-by-provenance and the desktop re-assembly must be a FULL assembly;
+  - the trust model (each result/start/theory file is the pinned code's output): R2-1 and R2-N1 live inside it, like N3.
+NUMERICAL ONLY: none newly introduced.
+
+=====================================================================================================================================================================================
+7. FILES (RR = E8REV/reattack-r2)
+=====================================================================================================================================================================================
+REPORT.txt (this file).  e8-track/ (the round-2 TEST tree, 32/32 OK, unchanged), dm/ (the dev-mixed twin, unchanged), honest/ (my round-2 start/theory/ev-00
+and the dev-mixed rule-T results).
+Scripts: start.sh, job.sh, asm.sh, lane.sh, run-att.sh (the re-run harness); mk-trees2.sh (the pinned-file attack trees from the round-2 code); laneP.sh
+(the pinned-file / doctored-run lanes A/B/C); vt6.sh (the verdict-(6) demonstration); patch-complete.pl (the TESTED R2-1 fix, applied to FIXC/FIXCM only).
+wls/: mk-rr2.wls, mk-rr2-23.wls (the attack re-run generators), mk-rt2.wls (att4/att5: rule T again, V-2, verdict (6), the end-to-end forgeries), rd-probe.wls
+(the reader probe, 30 payloads), rt-complete.wls (the completeness check), diag-crcrlf.wls.
+trees/: P1..P11, P3-jo87, P4-nst4, P9-exactpert, P10-weyl, P11-slopes45 (doctored, round-2 code); S1 (the round-2 tree with the round-1 assembler, the
+E2E control); FIXC, FIXCM (the R2-1 patched assembler).
+runs/: att, att2, att3 (the re-run attacks), att4, att5 (the new alterations), att6 (the R2-1 fix), jobs, p12/p56/p8 (the pinned-file assemblies).
+logs/: SUM-att-lane1/2.txt, SUM-att2/3/4/5/6.txt, SUM-P-A/B/C.txt (the one-line outcomes); att-*.log, att2-*.log, att3-*.log, att4-*.log, att5-*.log,
+att6-*.log, asm-*.log, job-*.log, start-*.log, theory-*.log; rd-probe-asm.log, rd-probe-theory.log, rd-probe-s1-control.log; rt-complete-M.log, rt-complete-T.log;
+diag-crcrlf.log; verdict-P3-jo87.txt, vt6.txt; DIFF-patch-complete.txt.

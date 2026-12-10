@@ -1,0 +1,61 @@
+[tc-launch] running a1-table.wls with args {@scratchpad/lr8/a1/data/a1-fibre-20_o1-2-3-4-5-6-7-8.m, @scratchpad/lr8/a1/data/a1-charts.m} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8/a1/scripts/a1-table.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8/a1/scripts/a1-table.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; arguments {"<user home>/tc-e8r2/scripts/e8-iritani/@scratchpad/lr8/a1/data/a1-fibre-20_o1-2-3-4-5-6-7-8.m", "<user home>/tc-e8r2/scripts/e8-iritani/@scratchpad/lr8/a1/data/a1-charts.m"}; run-list tag e8i-lr8-a1-table
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-corners-skeleton.m
+a1-table.wls  Wed 21 Oct 2026 13:55:37  NB file <user home>/tc-e8r2/scripts/e8-iritani/@scratchpad/lr8/a1/data/a1-fibre-20_o1-2-3-4-5-6-7-8.m  chart file <user home>/tc-e8r2/scripts/e8-iritani/@scratchpad/lr8/a1/data/a1-charts.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/eki/data/e8lg-fix.m
+  inputs: skeleton 5c2d079912208255, e8lg-fix.m e7a607f613e6d80d, group data 4a1066735fd39e54
+
+=== T1  corner data   [2.9 s]
+  e8lg-fix points: {{E2&E1, {2, 1}, {-2, 4}}, {p1, {1, 0}, {-4, 6}}, {E4&E5, {4, 5}, {-2, 4}}, {E5&E6, {5, 6}, {-4, 6}}, {E6&E7, {6, 7}, {-6, 8}}, {p7, {7, 0}, {-8, 10}}, {p8, {8, 0}, {-2, 4}}}
+PASS  T1: varpi_p (lr skeleton) = lamP/2 of e8lg-fix.m for the seven isolated points and lamC/2 = omega_3 for C-+
+PASS  T1: sum over the nine corners of varpi_p = 2 rho (root coordinates)
+PASS  CONTROL detected: T1: with varpi_p7 replaced by varpi_E6&E7 the sum is not 2 rho
+PASS  T1: levels (C-, C+, E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8) = (199, 199, 200, 204, 201, 203, 206, 210, 202), pairwise distinct except the node pair; <2 rho, d> = 1824
+PASS  T1: phases phi_p/pi = (-113/12, -113/12, -569/60, -191/20, -19/2, -289/30, -587/60, -119/12, -142/15)
+PASS  T1: the fixed point of each isolated corner has weights (-2m, 2m+2) with m its position on the arm = the model A_m
+PASS  CONTROL detected: T1: the A4 corner p7 does not carry the A3 weights (-6, 8)
+PASS  T1: K_m = sum of the (9 - m) largest levels = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0) = lr's Km
+
+=== T2  models and critical values   [2.9 s]
+PASS  T2: disc_v of the models vanishes at lambda*: v^2 - v - lam at -1/4, v^3 - v^2 + lam at 4/27, v^4 - v^3 - lam at -27/256, v^5 - v^4 + lam at 256/3125
+PASS  T2: disc_v(v^5 - v^4 + lam) = c lam^3 (3125 lam - 256) with c a nonzero constant; v^5 - v^4 + 256/3125 = (v - 4/5)^2 (v^3 + 3/5 v^2 + 8/25 v + 16/125)
+PASS  T2: lambda*(A_n) = (-1)^n n^n/(n+1)^(n+1) = -1/4, 4/27, -27/256, 256/3125
+PASS  CONTROL detected: T2: lambda = -256/3125 is not a critical value of v^5 - v^4 + lam
+PASS  T2: exp(log lambda*_can) = lambda*_p for the nine corners (A1: i pi - log 4; A2: log(4/27); A3: log(27/256) + i pi; A4: log(256/3125); C: 2 Log(1 -+ r))
+
+=== T3  reading: a_9 = -1/prod lambda*_p   [2.9 s]
+  prod_p lambda*_p (r = 0) = 1/337500
+[pkg] read in place <- G:/My Drive/Projects/TypeECRC/cluster/e8-run1/e8-coef/logs/crt.log
+  certified leading coefficient (crt.log, sha256 f4720a2826805838): PASS  (3) a_9 = -337500 exactly (k = 0 only, coordinates (-337500, 0, ..., 0))
+PASS  T3: prod_p lambda*_p (r = 0) = 1/337500, so -1/prod lambda*_p = -337500 = a_9 (the certified leading coefficient of D(Lambda; t), crt.log check (3) PASS)
+PASS  CONTROL detected: T3: the T3 test on altered input (lambda*_p7 = -256/3125, the wrong sign) fails: the product is -1/337500, so -1/prod = +337500 is not a_9
+PASS  T3: -337500 = -2^2 3^3 5^5 and the node pair contributes (1 - r)^2 (1 + r)^2 -> 1
+
+=== T4  reading: the large-t arguments   [3. s]
+  arg u_p / pi as t -> oo (mod 2): <|C- -> 7/12, C+ -> 7/12, E2&E1 -> -29/60, p1 -> 9/20, E4&E5 -> -1/2, E5&E6 -> 11/30, E6&E7 -> -47/60, p7 -> 1/12, p8 -> -7/15|>
+PASS  T4: the large-t arguments/pi are 7/12, 7/12, -29/60, 9/20, -1/2, 11/30, -47/60, 1/12, -7/15
+  pairs with equal large-t argument: {{C-, C+}};  smallest difference of the others (units of pi): 1/60
+PASS  T4: the node pair {C-, C+} is the only pair of corners with equal large-t argument (exact); the closest other pairs differ by pi/60
+PASS  CONTROL detected: T4: without the i pi of the negative lambda* (A1, A3) the arguments of E2&E1 and p1 would differ by more (the reading uses the signs)
+
+=== T5  reading: u_p = kappa_p lambda*_p (1 + c_p + O(delta^g_p)) from the exact series   [3. s]
+  series files (NN = 16): {e8-corner-series-Cminus_Cplus_E2nE1_p1_E4nE5.m -> 04634d3f29d1ee0c, e8-corner-series-E5nE6_E6nE7_p7_p8.m -> 73720e364abbcd36}
+PASS  T5: an order-16 exact series exists for each of the nine corners
+PASS  T5: each series of lambda/lambda* - 1 has no constant term (u_p/kappa_p -> lambda*_p) and is stable
+  c_p: {C- -> InputForm[-(r*Qv[2]) - r*Qv[4] - r*Qv[8]], C+ -> InputForm[r*Qv[2] + r*Qv[4] + r*Qv[8]], E2&E1 -> InputForm[-1/2*Qv[1] - 2*Qv[2]], p1 -> InputForm[(-3*Qv[1])/2], E4&E5 -> InputForm[-2*Qv[4] - Qv[5]/2], E5&E6 -> InputForm[(-3*Qv[5])/2 - (2*Qv[6])/3], E6&E7 -> InputForm[(-4*Qv[6])/3 - (3*Qv[7])/4], p7 -> InputForm[(-5*Qv[7])/4], p8 -> InputForm[-2*Qv[8]]}
+  g_p: {C- -> 5/2, C+ -> 5/2, E2&E1 -> 2, p1 -> 3, E4&E5 -> 2, E5&E6 -> 2, E6&E7 -> 2, p7 -> 2, p8 -> 4}
+
+=== T6  labels, N_b, chart regions   [3.1 s]
+[pkg] read in place <- G:/My Drive/Projects/TypeECRC/cluster/e8-run1/e8-track/logs/events.log
+  run-1 events.log (sha256 f67c65bc5d98546a):   matching by the order of |u| at t = 20: {6 -> {C-, 199}, 1 -> {C+, 199}, 4' -> {E2&E1, 200}, 5 -> {E4&E5, 201}, 3' -> {p8, 202}, 4 -> {E5&E6, 203}, 2' -> {p1, 204}, 3 -> {E6&E7, 206}, 2 -> {p7, 210}}
+PASS  T6: the label hypothesis is the run-1 track's matching by the order of |u| at t = 20 (events.log V4), and it is a bijection onto the nine labels
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/data/a1-fibre-20_o1-2-3-4-5-6-7-8.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/data/a1-charts.m
+  NB file <user home>/tc-e8r2/scripts/e8-iritani/@scratchpad/lr8/a1/data/a1-fibre-20_o1-2-3-4-5-6-7-8.m sha256 6685336dbf00c574: labels <|C- -> 6, C+ -> 1, E2&E1 -> 4', p1 -> 2', E4&E5 -> 5, E5&E6 -> 4, E6&E7 -> 3, p7 -> 2, p8 -> 3'|>, N_b <|1 -> 0, 2 -> 8, 2' -> 7, 3 -> 7, 3' -> 7, 4 -> 8, 4' -> 7, 5 -> 7, 6 -> 7|>
+PASS  T6: the numerical identification of a1-fibre.wls gives the same labels as the hypothesis
+[pkg] write -> <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/e8-corners.m
+  wrote e8-corners.m, sha256 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896
+
+=== SUMMARY   [3.2 s]
+  checks: 23 passed, 0 failed;  controls: 5 of 5 detected;  run time 3.2 s;  max memory 112.80000000000001 MB
+ALL CHECKS PASSED

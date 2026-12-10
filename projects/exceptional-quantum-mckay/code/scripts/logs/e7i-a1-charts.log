@@ -1,0 +1,72 @@
+[tc-launch] running e7lr-charts.wls with args {} under a hard limit of 600 s
+[pkg] e7-iritani package: script <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7/a1/e7lr-charts.wls; inputs <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/data; outputs <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani
+e7lr-charts.wls  Thu 8 Oct 2026 19:23:43
+
+=== K1  the local models: critical values, Puiseux orders   [1. s]
+  critical points: A1 {{v -> 1/2}};  A2 {{v -> 0}, {v -> 2/3}};  A3 {{v -> 0}, {v -> 0}, {v -> 3/4}}
+PASS  A1: the only critical point is v = 1/2, value -1/4
+PASS  A2: critical points v = 0 (value 0) and v = 2/3 (value 4/27)
+PASS  A3: critical points v = 0 (double, value 0) and v = 3/4 (value -27/256)
+PASS  A3 at lambda* = -27/256: u^4 - u^3 + 27/256 = (u - 3/4)^2 (u^2 + u/2 + 3/16); the double root 3/4 has the largest modulus (|other roots| = sqrt3/4)
+PASS  A2 at lambda* = 4/27: v^3 - v^2 + 4/27 = (v - 2/3)^2 (v + 1/3); A1 at -1/4: (v - 1/2)^2
+PASS  CONTROL detected: A3 with lambda* = +27/256 has no double root
+PASS  general pattern: the A_n model v^{n+1} - v^n + (-1)^n lam has the critical value (-1)^n n^n/(n+1)^{n+1} at v = n/(n+1) (n = 1, 2, 3)
+  A3 bottom small roots: v = (-lam)^{1/3} y with y^3 (1 - (-lam)^{1/3} y) = 1: y = 1 + (1/3)(-lam)^{1/3} + ...  (order 1/3)
+PASS  A1 (orders 1 at the bottom, 1/2 at the top): v = -lam + lam^2 + O(lam^3) and v = 1 + lam - lam^2 + O(lam^3) solve v^2 - v = lam; at the top v = 1/2 + T (1 + 1/(8 T^2)) + O(T^-3), lam = T^2
+PASS  A3 bottom: y(eps) = 1 + eps/3 + O(eps^2) solves y^3 (1 - eps y) = 1 to O(eps^2) (Puiseux order 1/3 in lam), and the big root v = 1 + lam + O(lam^2) (order 1)
+PASS  A3 top: v = lam^{1/4} (1 + (1/4) lam^{-1/4} + O(lam^{-1/2})) (order 1/4): with lam = T^4, (T + 1/4)^4 - (T + 1/4)^3 - T^4 = O(T^2)
+PASS  A2 (orders 1/2 at the bottom, 1/3 at the top) and A1 (1, 1/2): v = +-sqrt(lam)(1 +- sqrt(lam)/2) solves v^3 - v^2 + lam = O(lam^2); v = lam^{1/3} + 1/3 + O(lam^{-1/3}) at the top
+PASS  CONTROL detected: A3 top with the wrong shift 1/3 (the A2 value) leaves an O(T^3) remainder
+
+=== K2  arm {2,1}: (d1) at E2&E1 and (d2) at p1, with theta   [1. s]
+PASS  (d1): C(v) = (v - vB)(v^2 - (1 - vB) v + be/vB) when C(vB) = 0, and at y = (1 - vB) v the quadratic is (1 - vB)^2 (v^2 - v - lamEx), lamEx = -be/(vB (1 - vB)^2)
+PASS  (d1): lamEx = -e2 e3/(e2 + e3)^2 for e2 = a1 (1 - vB) v, e3 = a1 (1 - vB)(1 - v) with v^2 - v = lamEx; e2/e3 = v/(1 - v)
+PASS  (e) E2&E1: lamEx = -be vB^3/(al vB - be)^2 when C(vB) = 0, and lamEx/lambda = (-w3/lC) a1 vB a2^-2 (1 - be/(al vB))^-2 for al = Q1 a2/a1^2, be = Q1^2 Q2 w3/a1^3, lambda = Q2 lC
+PASS  (d2): C(s v + c) = s^3 (v^3 - v^2 + lamEx) with s^2 = 1 - 3 al, c = (1 - s)/3, lamEx = (c^3 - c^2 + al c - be)/s^3
+PASS  (d2): c^3 - c^2 + al c = c^2 (1 - 2c); e1/e2 = (s v1 + c)/(s v2 + c) = (v1/v2)(1 + c/(s v1))/(1 + c/(s v2))
+PASS  the double-root loci of C: 27 be^2 + (4 - 18 al) be - al^2 + 4 al^3 = 0 is disc(C) = 0, with roots be = b_-(al) = al^2/4 + O(al^3) and b_+(al) = -4/27 + ...
+PASS  (d2) at the double roots: be = b_+(al) gives lamEx = 4/27 (the p1 collision), be = b_-(al) gives lamEx = 0 (the collapse of E2&E1)
+PASS  (e) p1: lamEx/lambda = ((-w3/lC) + c^2 (1 - 2c) a1^3/lambda)/(a1 s)^3 for lambda = Q1^2 Q2 lC, be = Q1^2 Q2 w3/a1^3
+PASS  CONTROL detected: (d2) with c = (1 + s)/3 (the other root of 3c^2 - 2c + al = 0 is (1+s)/3, but then 1 - 3c = -s) does not give s^3 (v^3 - v^2 + .)
+
+=== K3  arm {4,5,6}: (d3) the A1 chart at E4&E5 (pair f3, f4), with theta   [1. s]
+PASS  P(v) = prod (v - v_i) for roots with v1 + v2 + v3 + v4 = 1 (the normalisation b1 = f1 + .. + f4)
+PASS  (d3): for roots v1, v2 of P (PP = v1 v2, SS = v1 + v2): v3 + v4 = 1 - SS, v3 v4 = bf/PP, so lamEx := -bf/(PP (1 - SS)^2) = -v3 v4/(v3 + v4)^2 = v^2 - v at v = v3/(v3 + v4)
+PASS  (d3): the alternative exact form lamEx = -bf PP^3/(al3 PP - SS bf)^2 (no cancellation; uses al3 = PP (1 - SS) + SS bf/PP)
+PASS  (e) E4&E5: lamEx/lambda = (-w3/lC)(b2/b3^2)(PP/al2)(1 - SS bf/(al3 PP))^-2 for lambda = Q4 lC (so theta = log(-w3/lC) + log b2 - 2 log b3 + log(PP/al2) - 2 log(1 - SS bf/(al3 PP)))
+PASS  CONTROL detected: (d3) with lambda = Q4 Q5 lC (a wrong scale) the theta form fails
+
+=== K4  arm {4,5,6}: (d4) the A2 chart at E5&E6 (triple f2, f3, f4), with theta   [1. s]
+PASS  (d4): P(v) = (v - vB)(v^3 - (1 - vB) v^2 + c1 v + c0) with c1 = (al3 - bf/vB)/vB = al2 - vB (1 - vB), c0 = -bf/vB, when P(vB) = 0
+PASS  (d4): at v = (1 - vB) y the cubic is (1 - vB)^3 (y^3 - y^2 + al' y - be'), al' = c1/(1 - vB)^2, be' = bf/(vB (1 - vB)^3); then (d2) applies to it
+PASS  (e) E5&E6: lamEx/lambda = K ((-w3/lC) + c'^2 (1 - 2c')/(K lambda))/s'^3 with K = Q6^3/(b1^4 vB (1 - vB)^3), lambda = Q4 Q5^2 lC, bf = Q6^3 Q5^2 Q4 w3/b1^4
+PASS  (e) E5&E6: with rho := (1 - vB)/al2, K = b1^2/(b2^3 vB rho^3) (so theta = log(-w3/lC + c'^2 (1 - 2c')/(K lambda)) + 2 log b1 - 3 log b2 - log vB - 3 log rho - 3 log s')
+
+=== K5  arm {4,5,6}: (d5) THE A3 CHART at p6 (binary-quartic invariants)   [1. s]
+  I = InputForm[al2^2 - 3*al3 + 12*bf];  J = InputForm[-2*al2^3 + 9*al2*al3 - 27*al3^2 - 27*bf + 72*al2*bf]
+PASS  27 disc(P) = 4 I^3 - J^2 identically in (al2, al3, bf)
+PASS  for the generic quartic a v^4 + b v^3 + c v^2 + d v + e: 27 disc = 4 I^3 - J^2
+PASS  GL2 covariance: under (x, y) -> (a x + b y, c x + d y), I -> (ad - bc)^4 I and J -> (ad - bc)^6 J (symbolic, generic quartic); hence I^3/J^2 is invariant under Moebius maps of the roots and under scaling of the polynomial
+PASS  the model m(u) = u^4 - u^3 - lam has I = -12 lam, J = 27 lam, so -(27/64) I^3/J^2 = lam exactly
+PASS  4 I^3 - J^2 = -(J^2/27)(256 lamEx + 27) with lamEx := -(27/64) I^3/J^2: so for J != 0, P has a multiple root iff lamEx = -27/256 = lambda*_A3
+PASS  at (al2, al3) = (0, 0): lamEx = -bf exactly (the chart is the identity on the model family)
+PASS  the monic polynomial with roots M(u_i) (u_i roots of the model at lam, M(u) = s (u + c1)/(1 + c2 u)) has -(27/64) I^3/J^2 = lam (Moebius invariance, exact)
+  Jacobian of (v^3, v^2, v, 1)-coefficients w.r.t. (s, c1, c2, lam) at the identity: det = InputForm[12*lam]
+PASS  the Jacobian at (s, c1, c2) = (1, 0, 0) is invertible for lam != 0 (IFT: for (al2, al3) small and bf near -lam0, lam0 != 0, there is a unique analytic Moebius chart near the identity)
+PASS  (e) p6: lamEx = -bf (1 + iota)^3/(1 - jota)^2 with iota = (al2^2 - 3 al3)/(12 bf), jota = (8/3) al2 + (9 al2 al3 - 27 al3^2 - 2 al2^3)/(27 bf)
+PASS  (e) p6: lamEx/lambda = (-w3/lC) b1^-4 (1 + iota)^3 (1 - jota)^-2 for lambda = Q4 Q5^2 Q6^3 lC (theta = log(-w3/lC) - 4 log b1 + 3 log(1 + iota) - 2 log(1 - jota))
+PASS  the E6-type affine reduction does not exist for the quartic: for (al2, al3) = (1/50, 1/700) the system 6c^2 - 3c + al2 = 0 = 4c^3 - 3c^2 + 2 al2 c - al3 has no solution c
+PASS  CONTROL detected: the discriminant identity with 255 in place of 256 fails
+  sample point: lamEx (invariant formula) = -0.11854741149270281481226722155546451097`12.128349551089753 - 0.03886244767742478296349277300480209451`11.643987625919971*I;  lam of the Moebius solution = -0.11854741149270281481226722155546451097`12.128349551089753 - 0.03886244767742478296349277300480209451`11.643987625919971*I;  (s, c1, c2) = {0.9814188827025811814`6.150496866154639 - 0.0089682004950154269`4.111347765389685*I, 0.0048399415059887697`6.123991868187568 + 0.0017445036069546407`5.680823626995047*I, 0.0005002851050393725`5.473626276863511 - 0.0023241881618292532`6.140679988805486*I};  max |root of P - M(model root)| = 0
+PASS  numerical confirmation: at a sample point the Moebius solution near the identity has lam = lamEx of the invariant formula, and maps the model roots onto the roots of P (to 1e-30)
+
+=== K6  arm {7}: the A1 chart at p7, and the node chart   [1.1 s]
+PASS  p7: v := g1/g satisfies v^2 - v = lamEx := -Q7 w3/g^2 = -g1 g2/(g1 + g2)^2 (g1 g2 = Q7 w3), and g1/g2 = v/(1 - v)
+PASS  (e) p7: lamEx/lambda = (-w3/lC) g^-2 for lambda = Q7 lC (theta = log(-w3/lC) - 2 log g)
+PASS  node chart: sigma3 - w3 - R3 = (1 - w3)(1 - Q3/w3) + Delta_C, Delta_C = (sigma3 - 1 - Q3) - (R3 - Q3/w3); the model's critical points w3 = +-r (r^2 = Q3) with values (1 -+ r)^2
+PASS  node chart in zeta = w3/r: (1 - w3)(1 - r^2/w3) = 1 + r^2 - r (zeta + 1/zeta)
+PASS  CONTROL detected: the node model with Q3 in place of r^2 at w3 = r does not give (1 - r)^2 unless Q3 = r^2
+
+=== SUMMARY   [1.1 s]
+  checks: 48 passed, 0 failed;  controls: 6 of 6 detected;  run time 1.1 s
+ALL CHECKS PASSED

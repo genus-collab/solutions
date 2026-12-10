@@ -1,0 +1,98 @@
+[tc-launch] running vf-asm.wls with args {} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8c1/v-final/scripts/vf-asm.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8c1/v-final/scripts/vf-asm.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8c1-vf-asm
+vf-asm.wls   Wed 21 Oct 2026 15:29:03   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)   v-final folder <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8c1/v-final/
+  sha256 of this script 08542930fa94b6e8406168737e2ba8ebc204a750a3e8369812c1251be2e94c0d
+
+=== V0  inputs and their sha256
+PASS  V0: the assembled exact and compact files (my local regeneration) have c1-asm's sha256 40a067c1..., 38f9b1b0...
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/e8-corners.m
+PASS  V0: the corner table 05571af1... and the group data 4a106673...
+PASS  V0: the nine frozen corner files have the pinned sha256
+
+=== V1  the assembled file = the nine corner files + the corner table
+PASS  V1: marks of the group data (2,4,6,5,4,3,2,3) = the table's; d = (2,1,1,2,1,1,1,3) = the table's
+PASS  V1: the file's labels, cornerOfLabel and the table's labels agree (9 distinct labels)
+PASS  V1: for every label, Epoly in the file is EXACTLY the corner file's Epoly (transmitted unchanged)
+PASS  V1: level, phaseOverPi, lamstar, logLamStarCan, c, g in the file = the table (exact)
+PASS  V1: the varpi_p of the table give L_p = varpi.d and phaseOverPi_p = -varpi.marks/60 (root coordinates; <alpha_k, X(t)> = d_k t - i pi marks_k/60)
+PASS  V1: the file's ell1 Function = L t + i pi phi + log lambda*_can + Log(1 + c(t)) built here from the table (my canonical form; exact, all nine)
+PASS  V1: the file's ell1 = the corner file's ell1 (both storage formats; exact, all nine)
+PASS  V1: the exponential of ell1 is kappa lambda* (1 + c): exp(log lambda*_can) = lambda* (exact), and Re(i pi phi) = 0
+PASS  V1: cAlongPathS in the file = c with Q_k = e^{i pi marks_k/60} s^(2 d_k), r = e^{i pi/20} s (exact)
+PASS  V1: every Epoly is a polynomial in s alone with non-negative rational coefficients and exponents >= 2 g_b (so E_b(t) <= E_b(t1) for t >= t1)
+PASS  V1: the file's t0 = 5, s0 = 41043/500000, s0Alt as stated; all nine corner files t0 = 5, s0 = 41043/500000
+PASS  V1: Et0 = Epoly(s0), Estar = Et0/s0^(2g), Et[t1] = Epoly(s0(t1)) exactly as stored
+PASS  V1: Epoly/s^(2g) has non-negative coefficients and exponents >= 0, so E_b(t) <= Estar_b e^{-g_b t} on t >= 5
+
+=== V2  s0(t) > e^{-t/2}, by e > sum_{k<=12} 1/k! and e^t > s0^{-2} in integer powers
+PASS  V2: e^{-5/2} < s0 = 41043/500000 (e^5 > s0^-2)
+PASS  V2: e^{-t1/2} < s0(t1) for t1 = 21/4, 11/2, 23/4, 6
+
+=== V3  Step 5 for the pairs on different levels (own bounds)
+PASS  V3: 0.69314 < log 2 < 0.69315, 1.09861 < log 3 < 1.09862, 1.60943 < log 5 < 1.60944 (certified intervals)
+PASS  V3: |lambda*_p(r = 0)| is 1 (C), 1/4, 4/27, 27/256, 256/3125, with primes only 2, 3, 5
+PASS  V3: the majorants of |c_p| along the path are polynomials in s with positive rational coefficients and positive exponents; |c_p(s0)| < 1/2
+PASS  V3: at C-+, the canonical log of lambda* is 2 Log(1 -+ r) (|r| = s), so Re ell1 = 199 t + 2 log|1 -+ r| + Re Log(1 + c); elsewhere it is log|lambda*| + i pi k
+PASS  V3: 36 = C(9,2) pairs; exactly one (C-, C+) on a common level (199), 35 on different levels
+PASS  V3: for all 35 pairs on different levels: (L_b - L_a) 5 - |log|lambda*_b/lambda*_a||_up - delta_a - delta_b - Ebar_a - Ebar_b > 0 (exact), so for every t >= 5 every point of D_b(t) has larger modulus than every point of D_a(t)
+  smallest own slack 3.42798 at {C-, E2&E1}; c1-asm's 3.42054, v-att's 3.42054, v-ver's 3.428188
+PASS  V3: the statement's 'slack >= 3.42054' holds with my bounds (min own slack >= 342054/100000)
+  gap-1 pairs (6): C-/E2&E1 3.42798;  C+/E2&E1 3.42798;  E2&E1/E4&E5 4.98286;  p1/E5&E6 4.98521;  E4&E5/p8 4.99651;  E5&E6/p8 4.46203
+
+=== V4  the C pair (label 1 = C+, label 6 = C-), own bound with pi < 22/7 and cos x >= 1 - x^2/2
+PASS  V4: C+ and C- have the same level 199 and phase; c_{C+} = r (Q2 + Q4 + Q8) = -c_{C-}
+PASS  V4: |r (Q2 + Q4 + Q8)| <= s^3 + s^5 + s^7 (the majorant of c_{C+-} computed above)
+PASS  V4: monotonicity: (E_1 + E_6)/s and cb/s are polynomials with non-negative coefficients; cb^3/(3 s (1 - cb^2)) = s^8 (1 + s^2 + s^4)^3/(3 (1 - cb^2)) is non-decreasing; 1 - s0^2 > 0, 1 - cb(s0)^2 > 0
+  own LB(s0) = 3.92778 (c1-asm 3.92788 with cos(pi/20) > 0.98768; here cos(pi/20) > 0.987653)
+PASS  V4: for every t >= 5, min log|D_1(t)| - max log|D_6(t)| >= s LB(s) >= s LB(s0) >= (98/25) s > 0 (exact)
+
+=== V5  order by modulus, all 36 pairs, all lifts
+PASS  V5: the order by modulus implied by V3 and V4 is 6 < 1 < 4' < 5 < 3' < 4 < 2' < 3 < 2 and equals the file's orderByModulus (exact and compact file)
+PASS  V5: consecutive sets in this order are separated (the 8 consecutive pairs are among the 36 decided above), so all 36 pairs are disjoint in Re log; hence all 2 pi i lifts of different labels are disjoint
+PASS  V5: E_b(5) < 3 < pi for every b (lifts of one label are 2 pi apart and the disc radius is < pi), and E_b(5) < 10^-4
+
+=== V6  the numbers of the root count, own positive roots from the Cartan matrix
+PASS  V6: the Cartan matrix is the symmetric E8 matrix with chain 1-..-7 and node 8 on 3 (det 1)
+PASS  V6: 120 positive roots (own generation by adding simple roots where (beta, alpha_i) = -1); 2 rho = (92,182,270,220,168,114,58,136) = 2 sum omega_i
+PASS  V6: (omega_i)_3 = (10,20,30,24,18,12,6,15), all >= 6 and (2 rho)_3 = 270 = 9 (omega_3)_3: only n = 9 e_3 reaches Lambda^9
+PASS  V6: beta . d >= 1 for all 120 positive roots (so D(0; t) = Delta(X(t)) != 0 for t > 0)
+PASS  V6: sum of the nine varpi_p = 2 rho, and prod lambda*_p(r = 0) = 1/337500, so the leading coefficient forced by (a) is -337500 = a_9 of the table
+
+=== V7  the constants printed in the statement (c1-asm REPORT section 7)
+PASS  V7: E*_b (printed, 6 digits) >= the exact Et0/s0^(2g), and rounded up by less than one unit of the 6th digit
+PASS  V7: E_b(5) printed >= the exact E_b(s0), tight to 6 digits
+PASS  V7: E_b(21/4) printed >= the exact E_b(s0(21/4)), tight to 6 digits
+PASS  V7: E_b(6) printed >= the exact E_b(s0(6)), tight to 6 digits
+PASS  V7: max_b E_b(5) < 6.08e-5 (the summary's 'E_b(5) <= 6.08e-5 for all nine labels')
+PASS  V7: the file's own rounded fields Et0Up6, EstarUp6, EtUp6 are >= the exact values
+PASS  V7: the file's step5 minSlack >= 3.42054 and its C-pair LBats0 >= 98/25, |LBats0 - 3.92788| < 10^-5
+PASS  V7: the statement status recorded in the file is CONDITIONAL on H1(i = 3) and the S3 record is PENDING (no levi-S3 result bound)
+
+=== V8  the compact file
+PASS  V8: every compact Epoly has the exact Epoly's exponents and coefficientwise >= coefficients (so it dominates for s > 0), and is valid (rational, >= 0, exponents >= 2 g)
+PASS  V8: each compact coefficient has at most 8 significant digits and exceeds the exact one by less than one unit of the 8th digit
+PASS  V8: Step 5 with the compact polynomials (own bounds): all 35 slacks > 0, and the C pair LB(s0) >= 98/25
+PASS  V8: compact ell1 = exact ell1 (exact), and Et0Up >= compact E_b(s0), EtUp[t1] >= compact E_b(s0(t1))
+
+=== V9  the mode=bundle outputs (relocated copy) against the mode=local outputs
+PASS  V9: the two exact files are identical except for the field assemblyMode (and the compact files likewise)
+
+=== VC  controls (each must be rejected)
+PASS  CONTROL rejected as it must: Step 5: Ebar of C- enlarged by the smallest slack + 1e-6 makes that pair's slack negative
+PASS  CONTROL rejected as it must: Step 5: E4&E5 moved to level 200 (that of E2&E1) gives a negative margin for that pair
+PASS  CONTROL rejected as it must: C pair: E_1 and E_6 each enlarged by 100 s^5 violate LB(s0) >= 98/25
+PASS  CONTROL rejected as it must: C pair: the claim cos(pi/20) >= 0.98770 is not supported by my bound (kLo < 0.98770)
+PASS  CONTROL rejected as it must: log bound: 0.69313 is not certified as an upper bound of log 2 (my lower bound exceeds it)
+PASS  CONTROL rejected as it must: s0: 82084/10^6 (below e^{-5/2}) is not certified
+PASS  CONTROL rejected as it must: s0(6): 49787/10^6 (below e^{-3}) is not certified
+PASS  CONTROL rejected as it must: ell1: a 2 pi i shift (E6&E7) is rejected by my canonical comparison
+PASS  CONTROL rejected as it must: ell1: Log(1 - c) in place of Log(1 + c) (p7) is rejected
+PASS  CONTROL rejected as it must: V7: a printed E_b(5) for p7 rounded DOWN (6.07937e-5) is rejected
+PASS  CONTROL rejected as it must: V8: a compact coefficient lowered 1e-9 below the exact one fails dominance (C-, s^5)
+PASS  CONTROL rejected as it must: V6: one simple root omitted from the generation gives fewer than 120 roots
+PASS  CONTROL rejected as it must: V6: with lambda*_{p7} = -256/3125 the product is not 1/337500
+PASS  CONTROL rejected as it must: V5: the C pair swapped is not the file's order
+PASS  CONTROL rejected as it must: V9: the local and bundle files differ in assemblyMode (so V9's comparison is not of a file with itself)
+
+=== SUMMARY  checks: 65 passed, 0 failed;  controls: 15 of 15 rejected as required;  3.6 s;  max memory 115.30000000000001 MB
+ALL CHECKS PASSED

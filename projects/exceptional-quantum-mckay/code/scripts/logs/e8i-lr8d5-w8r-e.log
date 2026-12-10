@@ -1,0 +1,62 @@
+[tc-launch] running w8r-e.wls with args {} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8d5/w5-rest/w8r-e.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8d5/w5-rest/w8r-e.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8d5-w8r-e
+w8r-e.wls   Wed 21 Oct 2026 14:38:48   (cross-checks against w5-rep and w5-band; exact)   lib 8cb9a1e91bd282b5c0bcf2a8757694e8c1262cc3edfcb45767218bc82576de79   self 5038584e8bd069b84e9c145cad10687be916ef62520446be9e2f32b9df7674b7
+
+=== E0  inputs   [5.2 s, 112 MB]
+  rep.m (w5-rep)                  5e4485c1bf45a3cdd4583ee044d79bb3814d32c98fef37d015221c7dbd6ebb40  ok
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8d5/w5-band/data/band.m
+  band.m (w5-band)                27c63c4ca9c636a57b5ec12a9dbd5b90290778c0a5030ea559d27e02ed146908  ok
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8d5/w5-band/data/band-coefficients.m
+  band-coefficients.m (w5-band)   90e2068517323f01a3f4f105bf4e364e41b6e56f1a6671ba8242ee66cbdf875d  ok
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/e8-corners.m
+  pin corners    05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896  ok   <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8/a1/e8-corners.m
+  pin group      4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550  ok   <user home>/tc-e8r2/scripts/e8-iritani/@project/scripts/data/e8/e8-group-data.m
+PASS  E0: the sibling records have their pinned sha256, and the corner table and the group data theirs (BRIEF-LR8D5 1.6)
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8d5/w5-rest/data/rest.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8d5/w5-rest/data/tails.m
+  data/rest.m 62f7f2376a64ecdd97d52e5a2df5d6dc7bea607f9dd5fa11f203687ec5afdc69;  data/tails.m 607d479864fe32b4ae41b94af129cd42a342f100ff0b87db560bbf912ef3785e
+PASS  E0: rest.m (w8r-b) and tails.m (w8r-a) have status CERTIFIED; rep.m and band.m declare status CERTIFIED
+
+=== E1  the band record of w5-band   [5.8 s, 129 MB]
+  band.m: levels {407/2, 409/2}, certified {3255/16, 3273/16}, tD 8;  Kroots (K(gamma) over the 240 roots) 2.851385216909338632`7., KFroots 1.2068227383685073608`7., C1 3.3252777745479442929`7., C2 3.3336479258236444564`7., C3 1.425692608454669316`7.
+PASS  E1: the band [203 + 1/2, 204 + 1/2], certified on [203 + 7/16, 204 + 9/16], tD = 8: identical in band.m (w5-band), rest.m (this agent) and rep.m (w5-rep; region 5 = B_p1)
+PASS  E1: band.m's rho(L, t) = e^{-(L - 203) t/3} + e^{-(206 - L) t/3} (identity), so rho <= 2 e^{-r(L) t} with r(L) = min((L - 203)/3, (206 - L)/3) = rest.m's band rate = rest.m's r_quintic at every point of the certified band (grid of step 1/64 containing the break 204 + 1/2; all three piecewise linear)
+PASS  E1: the other band rates are faster than the band rate: f1 (210 - L) and f2 (206 - L) of band.m, >= 1/2 >= r on the certified band
+PASS  CONTROL detected: E1: a band rate with the A3 bottom order 1/4 on the upper side, e^{-(206 - L) t/4}, is NOT band.m's rho
+
+=== E2  the admissible set W*: rest.m = rep.m   [5.8 s, 129 MB]
+  rest.m W*: InputForm[<|S0 -> {12757/64, 2395/12, closed}, S1 -> {200, 803/4, left-open}, S2 -> {201, 12907/64, left-open}, S3 -> {202, 811/4, left-open}, S4 -> {203, 6513/32, left-open}, S5 -> {3265/16, 3291/16, closed}, S6 -> {206, 3319/16, left-open}|>]
+  rep.m  W*: InputForm[<|S0 -> {12757/64, 2395/12}, S1 -> {200, 803/4}, S2 -> {201, 12907/64}, S3 -> {202, 811/4}, S4 -> {203, 6513/32}, S5 -> {3265/16, 3291/16}, S6 -> {206, 3319/16}|>]  open ends InputForm[<|S0 -> {False, False}, S1 -> {True, False}, S2 -> {True, False}, S3 -> {True, False}, S4 -> {True, False}, S5 -> {False, False}, S6 -> {True, False}|>]
+PASS  E2: rest.m's admissible set W* equals w5-rep's W* exactly (ends and open/closed flags): S0 [199 + 21/64, 199 + 7/12], S1 (200, 201 - 1/4], S2 (201, 201 + 43/64], S3 (202, 203 - 1/4], S4 (203, 203 + 17/32], S5 [204 + 1/16, 206 - 5/16], S6 (206, 207 + 7/16]
+PASS  E2: the Tier S windows recorded by both agents agree (rest.m windowsTierS = rep.m bounds windowsTierS, both read from d8asm-a.m)
+PASS  CONTROL detected: E2: with the earlier margin S5 <= 206 - 3/8 (Cauchy discs for Phi avoiding the A3 critical value) W* would differ from w5-rep's
+
+=== E3  the corners   [5.8 s, 129 MB]
+  rep.m regions: {C, E2&E1, E4&E5, p8, E5&E6, p1, E6&E7, p7};  rest.m order: InputForm[{C, E2&E1, E4&E5, p8, E5&E6, p1, E6&E7, p7}]
+PASS  E3: for the seven arm corners, rep.m's level, arm, slots (= I_p), W_p simple roots and Puiseux orders (bottom, top) equal e8-corners.m, w8r-b's corner data and tails.m; the node C at 199 with the orders (1, 1); the regions in the same order
+PASS  CONTROL detected: E3: a wrong A3 bottom order 1/4 at E6&E7 disagrees with rep.m
+
+=== E4  the rest slopes on all pieces of the representatives   [5.8 s, 129 MB]
+PASS  E4: s_p(gamma) is well defined: for all 240 roots and the 7 arm corners the slope of the W_p-invariant part is the same at L_p - 1/8 and L_p + 1/8 (only the roots of I_p change slope at L_p; no other corner level within 1/8)
+PASS  E4: on B_C the W_C-invariant part pi_C(gamma) = gamma - (<gamma, alpha_3>/2) alpha_3 has slope 0 for all 240 roots: 0 below 199 (all velocities 0) and 0 on (199, 200) (only w3 moves); and the split-form slope on (199, 200) is <gamma, alpha_3>
+  pieces 820 ({{0, 58}, {1, 115}, {2, 116}, {3, 117}, {4, 118}, {5, 119}, {6, 116}, {7, 61}} by region);  root-slope pairs 1210;  corner mismatches 0, slope mismatches 0
+  rest slopes by region (value: count): {0 -> {{0, 86}}, 1 -> {{-1, 14}, {-1/2, 35}, {0, 33}, {1/2, 47}, {1, 13}, {3/2, 4}}, 2 -> {{-1, 5}, {-1/2, 21}, {0, 53}, {1/2, 55}, {1, 13}}, 3 -> {{-1/2, 14}, {0, 75}, {1/2, 56}, {1, 1}}, 4 -> {{-1/2, 4}, {-1/3, 16}, {-1/6, 38}, {0, 26}, {1/6, 38}, {1/3, 34}, {1/2, 10}, {2/3, 7}}, 5 -> {{-1/3, 12}, {-1/6, 23}, {0, 62}, {1/6, 48}, {1/3, 30}, {1/2, 1}}, 6 -> {{-1/4, 6}, {-1/6, 5}, {-1/12, 20}, {0, 34}, {1/12, 70}, {1/6, 41}, {1/4, 24}, {1/3, 3}}, 7 -> {{0, 10}, {1/30, 35}, {1/15, 39}, {1/10, 25}, {2/15, 15}, {1/6, 3}, {1/5, 6}}}
+PASS  E4: on every one of the 820 pieces of w5-rep's representatives the corner is that of its region, and the rest slope of EVERY root carried (rep.m restSlopes, 1210 root-slope pairs) equals this agent's s_p(gamma) (0 on B_C)
+PASS  E4: the quintic-arm coefficients of every root carried on every piece (rep.m quinticCoef) equal coefQ (A4 fundamental-weight coefficients of (alpha_7, alpha_6, alpha_5, alpha_4); traceless), and the same roots as restSlopes
+  B_p1: roots carried on the pieces 77, rep.m rootsInBp1 77, distinct 77;  only on pieces {};  only in rootsInBp1 {}
+  band-slope identity failures: {}
+PASS  E4: the roots carried on the B_p1 pieces are exactly rep.m's 77 rootsInBp1; for each the band slope -(c1 + c2)/3 = (c3 + c4 + c5)/3 (w5-band (iv)) is the quintic part of s_p1 (quintic slopes (0, 0, 1/3, 1/3, 1/3) on (203, 206))
+PASS  E4: band-coefficients.m (w5-band): the table of 120 roots, every coefficient vector = coefQ and every band slope = -(c1 + c2)/3 = this agent's quintic slope on (203, 206); maxima c1Max, c2Max, NsMax = {1, 1, 2} = the maxima of |c1|, |c2|, |c3| + |c4| + |c5| over the 240 roots
+PASS  CONTROL detected: E4: with the E7 base coefficient gamma_3/12 the rest slopes disagree with rep.m on some piece
+PASS  CONTROL detected: E4: with I_p = {3, 4, 5} (that of E5&E6) at E6&E7 the slope of the would-be invariant part is NOT the same below and above 206 for some carried root (s_p ill defined: above 206 the roots 2..5 have equal slopes, so the error shows below), and below 206 it disagrees with rep.m on some B_E6&E7 piece
+
+=== E5  the crossings and the final slopes   [7.1 s, 145 MB]
+  crossings 811 (by line {{0, 114}, {1, 115}, {2, 116}, {3, 117}, {4, 118}, {5, 119}, {6, 112}});  mismatches 0
+PASS  E5: at every one of the 811 crossings: the two regions are adjacent across the line (upper = lower + 1 = line index + 1); the stored slope s_sigma = this agent's tropical slope of <root, dX'> in the annulus between the two corner levels; the stored Puiseux orders (top of the lower corner, bottom of the upper corner) = tails.m
+PASS  E5: the final slopes of rep.m (facts finalSlopes, nine strings) = gamma_3/30 of the final root = this agent's tropical slope above 210 = s_p7 of the final root
+PASS  CONTROL detected: E5: with the quintic slope rows of (203, 206) and (206, 210) swapped, some crossing slope disagrees with rep.m
+PASS  CONTROL detected: E5: with the A3 bottom order 1/4 at E6&E7 (in place of 1/3), some crossing's Puiseux order disagrees with rep.m
+
+=== SUMMARY   [7.3 s, 145 MB]
+  PASS lines: 23 (= 16 checks + 7 detected controls), FAIL lines: 0;  controls: 7 of 7 detected;  run time 7.300000000000001 s;  max memory 145 MB
+ALL CHECKS PASSED

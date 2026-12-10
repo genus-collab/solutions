@@ -1,0 +1,329 @@
+P1 -- THE TWISTED-PERIOD PROPERTY OF PART B'S NINE E8 RAYS  (agent p1, workflow lr8 = E8 large radius WF1, 15 Oct 2026)
+==================================================================================================================================
+Folder: LR8/p1 = <scratch>/scratchpad/lr8/p1
+(scripts/, logs/, data/).  P = G:/My Drive/Projects/TypeECRC was only read; nothing was written under P or tc-local; every kernel run went
+through P/work/e6i/run-wl-par.sh with limit 540 s, one kernel at a time.  Notation as in the brief and Section 15: nu = 1, h = 2/z, Re h < 0;
+w = e^{2 pi i/120}; x-coordinates X = xi + sum_a x_a alpha_a, D_a = d/dx_a, tau = M x, <alpha_k, xi> = -2 pi i n_k/120 (n = marks
+(2,4,6,5,4,3,2,3)); characters u_1..u_8 in the u-order of Section 15 (u_3 = 6 = Bourbaki omega_4, the trivalent node); y0 = u(xi) =
+(1,3,0,3,-3,3,-2,-2); Lambda = -lambda (curveE8-op.m uses the notebook shift u_3 -> u_3 + lambda).
+Kinds: HAND (proved by hand here or a verbatim transfer of a proved E6/E7 argument), EXACT (machine identity), BALL (certified balls),
+NUM (not used).  OPEN = not established.
+REVISION r2 (fix round of lr8, F1 of LR8/v-rev/REPORT.txt:191 ff, 15 Oct 2026; the original is r1/REPORT.txt, the changes are listed in
+LR8/fix/DIFF-p1-REPORT-r1-r2.txt).  r1 cited the certified sheet lemma for the Re-margin Re((-1)^m Lambda) > 1/4 and for the C_* ratio bound on
+the clean rays' closed upper half-disc; the certificate gives only its Rouche part (a) there.  r2 restricts Lemma P1(a) on the half-disc to (a),
+derives the bound the proof needs (Re((-1)^m Lambda) > 7/5) by hand from rho0 <= |Lambda_B|/5, as pl's notes do (PL-E8-notes.txt 3.5(c)), and
+cites the exact check of record scripts/p1-disc.wls (the inequalities v-rev ran as its N-2, ported here with controls on altered input).  The
+conclusion of Lemma P1 is unchanged.
+
+0. SHORT ANSWER
+---------------
+(1) LEMMA P1 FOR E8 holds (section 3): Part B's nine ray periods Pi_m, m in {0, 8, 10, 17, 18, 26, 35, 49, 51} (all on C_30), satisfy the
+    quantum differential equation eq:QDEtau of the E8 resolution (constants eq:E8cres, C^0 = 120 eta) in ALL EIGHT twisted directions on
+    a ball U_r around tau = 0, and continue uniquely to elements of V_W(h) (dim 9) on the wall-free convex tube W around X(t) = xi + t d,
+    d = (2,1,1,2,1,1,1,3); their 1-jets at 0 are Part B's rows.  The proof is E7 Lemma P1 (lr7/p1/REPORT.txt section 3) with the E8
+    substitutions: the certified E8 sheet lemma (e8-sheet.m 666a6ef0, D-12) in place of E7's; k = 30, gamma = 6; the marked node u_3 by the
+    height argument (ht(omega_3) = 135, the unique maximum); P monic of degree 240 in mu with constant term 1; the constant c = 2 fixed at
+    a CLEAN point of C_30 including its SIGN; and, new for E8, the Cauchy step that moves the two clean rays (17, 49; Part B integrates
+    them along the real axis) onto the r_c = 1/75 detour on which the sheet lemma is certified (on the tube; on the closed half-disc only its
+    Rouche part (a), from which the bound the Cauchy step needs follows by hand: r2, section 3 (a), (b)).
+    Kind: HAND (the argument) resting on BALL (the sheet lemma), EXACT (the E8 identities below) and the cited inputs of rmk:E8inputs
+    plus H-C3 (D-11, an INPUT).
+(2) Exact machine checks of the E8-specific identities (section 5): 7 final scripts, 163 PASS lines of which 38 are detected controls,
+    0 FAIL, 605 kernel-s (r1: 6 scripts, 151 PASS, 35 controls, 602 s; r2 adds p1-disc.wls, 12 PASS of which 3 controls, 2.3 s).  The new
+    ones, beyond E7's list:
+    - the exact 4-jets of all eight fundamental characters at xi (3 207 121 distinct weights, p1-mom.wls, 114 s), validated against
+      the project's orbit file (CNT, ACC), the group file (u(xi), Lx) and three W-invariance identities;
+    - THE EXACT FORM OF lem:E6exact AT tau = 0 ON THE E8 CURVE, second order, all 36 pairs, on every simple sheet (C_30 at three mu0,
+      C_6, C_5, Q_+, Q_- at two each), in Q(zeta_120), with four controls;
+    - THE SHIFT LEMMA IN THE E8 NORMALISATION (V = dX/du_3 twisted of weight -1/2, W = D_V V of weight -1; c^0 = -120 C), exactly at xi
+      (576 identities) and over F_p (p = 2^31 - 1) at three random torus points (3 x 576 identities), with node, sign, Theta and c^0
+      controls;
+    - the construction input H-C3 at xi to second order (P(mu0, 0; u(X)) = prod over the 240 roots, value, gradient and Hessian);
+    - the constant: c = +-2 from the [-1]-entry, c = -2 EXCLUDED (the read-off would be iota itself, no central character), c = 2 gives
+      w^(2)/w^(2') at all sixteen clean points; Part B's clean rays read w^(2') (ray 17) and w^(2) (ray 49);
+    - the sheet-lemma facts the proof uses, read exactly from e8-sheet.m (C_* r_* < 1/4 per ray, eps < dmin, reMin > 1/4, gamma = 6; these
+      are TUBE quantities);
+    - (r2) the clean rays' half-disc (p1-disc.wls): what the certificate gives there (r(half-disc) > 0 is a part of r_*, C_* = max(C(tube),
+      C_end), C(half-disc) <= C_*), and the hand bound Re((-1)^m Lambda) > 2 cos(2/5) - (2/5) cosh(2/5) > 7/5 from rho0 <= |Lambda_B|/5, by
+      rational Taylor bounds, with controls (radius 1/25, Rouche fraction 1, an altered C(half-disc)).
+(3) thm:E8tpp's constant.  Unlike E7 (whose draft fixed it "at mu = i", a collision point), the E8 draft already fixes c = 2 at a clean
+    point (cor:E8crit, main_E_backup.tex:7582; thm:E8tpp:7872 refers to it).  What its sentence lacks is the SIGN: the [-1]-read-off alone
+    gives c = +-2, and the text takes w^(2)_[-1] = -1 for granted.  Suggested wording in 6(c).  The conclusion of thm:E8tpp is unaffected.
+(4) Not established (section 6): an explicit radius r (none claimed, as for E6/E7); the exact form on the curve at GENERIC tau (E7's S7)
+    -- it needs the full curve at a generic u, i.e. the 911 MB dictionary, and is not needed by the proof; the numerical confirmation
+    along the rays (E7's p1-num, NOT USED there): not run (cost in 6(f)).
+
+1. WHAT THE PROJECT CONTAINS
+----------------------------
+- main_E_backup.tex Section 15: eq:E8cres 7379 (C^0 = 120 eta, Theta, q^beta = w^{m_beta}); lem:E8S 7396; eq:E8red 7425 (P_0 palindromic
+  of degree 240, r_0 = T_0 = 1); eq:E8P 7432 (P(mu, Lambda; u) := P_0(mu; u - Lambda e_3): Lambda enters only through the marked node, BY
+  CONSTRUCTION); eq:E8A9 7437 (printed with +mu^106; the data and the sheet run have -mu^106 in the Lambda convention, a known write-up
+  fix, e8-deps 3.4); lem:E8OP 7453; eq:E8iota 7492; lem:E8ins 7498; cor:E8crit 7570 (c = 2 at a clean point, 7582); thm:E8clean 7648 (the
+  sixteen clean contours, QDE on U, own constants F1-F3); thm:E8tpp 7863 (tacnode contours, "in the directions tangent to the cone" only);
+  rmk:E8inputs 8451.  None of these is about Part B's nine rays: seven are detoured at u = 0 (special points), two (17, 49) are clean
+  contours in the sense of thm:E8clean (mu_0 = w^34, w^98), but Part B's ray periods and the certified sheet lemma are not those of
+  thm:E8clean.  o2/README.txt:268, :314: "the E8 analogue of Lemma P1 (OPEN; needed only where Pi is used as a solution on a tube)".
+- The certified sheet lemma (P/cluster/e8-run1/e8-sheet; bundle README "WHAT IT COMPUTES"; asm.log): for |y - y0|_inf < r_*(ray), on the
+  tube N_m of radius eps_m around the path P_m, a unique simple holomorphic zero Lambda(u; y) near Lambda_B = mu^30 + mu^-30 =
+  (-1)^m 2 cosh(30 u) (a); |Lambda/Lambda_B - 1| <= C_* |y - y0| on N_m and <= C_end |y - y0| e^{-6 |Re u|} for |Re u| >= 2 (b);
+  Re((-1)^m Lambda) > 1/4 and |Lambda -+ 2| > D_m/2 (c).  Paths: special rays: (-oo, -1/25] + the upper half-circle |u| = 1/25 + [1/25, oo);
+  clean rays 17, 49: the same with r_c = 1/75, and (a) -- ONLY (a) -- also on the closed upper half-disc H_m = {|u| <= 1/75, Im u >= 0} (Part B
+  integrates them along the real axis; the 1/25 half-disc contains double-root points u = i pi/90, i pi/150, asm.log S4).  r_* = 1.768e-39
+  overall (ray 35).  [r2, F1: r1 wrote "(a), (c) also on the closed upper half-disc".]  WHAT THE CERTIFICATE GIVES ON H_m (code read from
+  P/scripts/e8-sheet.tar.gz 86ba339f, nothing unpacked; data checked in p1-disc.wls): per box, Rouche with rho0 = min(L/5, B_j/3, B_Q+-/3) and
+  L <= |Lambda_30| = |Lambda_B| (e8sheet-lib.wl:42-46), so for |y - y0| < r(box) there is exactly one zero with |Lambda - Lambda_B| < rho0 <=
+  |Lambda_B|/5, simple, holomorphic, with |Lambda - Lambda_B| <= rho1 |y - y0| (C_s = rho1/L, lib:43).  The block task aggregates the half-disc
+  boxes into r(half-disc) and C(half-disc) only; the Re-margin rRe, rD, reMin, D and C(tube) are aggregated over the TUBE boxes (e8sheet-block.wls
+  :75-80, the branch If[kind == 1, ...]); the assembly takes r_*(ray) = min(.., r(tube), r(half-disc), .., rRe, .., rD, ..) and C_*(ray) =
+  max(C(tube), C_end) (e8sheet-asm.wls:21, :166).  So on H_m the certificate gives (a) with rho0 <= |Lambda_B|/5 for |y - y0| < r_*, hence
+  |Lambda/Lambda_B - 1| < 1/5, and the per-box ratio bound |Lambda/Lambda_B - 1| <= C(half-disc) |y - y0| (C(half-disc) = "cDisc" <= C_*,
+  EXACT on the stored rationals, p1-disc D4); it does NOT give the Re-margin 1/4 or (c) there, and |Lambda -+ 2| > D/2 is false on H_m
+  (Lambda_B = (-1)^m 2 at u = 0).  The Re bound on H_m is derived by hand in section 3 (b).
+- E7 precedent: P/work/route2e7/lr7/p1 (REPORT.txt, p1-exact-a/b/c.wls).
+
+2. SETTING AND THE E8 CONSTANTS
+-------------------------------
+Curve at tau = 0 (curveE8-op.m): P(mu, Lambda; y0) = sum_e (-Lambda)^e Pe[[e+1]], degree 9 in Lambda, 240 in mu;
+  P = A_9 (L - L_30)(L - L_5)(L - L_6)(L - L_10)^2 (L - L_15)^2 (L^2 - mu^15 - 2 - mu^-15), A_9 = -mu^106 (1+mu)^2 (1+mu+mu^2)^3 (1+..+mu^4)^5,
+  L_j = s_j (mu^j + mu^-j), s = (5:-1, 6:1, 10:1, 15:-1, 30:1)  [EXACT, S1].
+Taylor data at y0 (e8-prep.m): d_{u_i} P, d_{u_i} d_{u_j} P, d^3 P for i, j != 3, polynomials in (mu, Lam); d/du_3 = -d/dLambda (eq:E8P).
+QDE: z d_g d_k Phi = C^0_gk Phi/z + sum_m C^m_gk(tau) d_m Phi, eight twisted sectors, C^0 = 120 eta.  In x-coordinates (HAND: d/dtau_g =
+  sum_i Minv_ig D_i, u_beta = <beta, x>, and sum_m (M b)_m d/dtau_m = sum_i b_i D_i) it is the equation with c^0_ij = -120 C_ij and
+  c^k_ij = sum_{beta>0} <a_i, beta><a_j, beta> b_k Theta(e^{-<beta, X>}), using M^T eta M = -C [EXACT].  The x-form is the form checked.
+  All twisted sectors have age 1 [EXACT], so general nu is z -> z/nu (rmk:E6Ihomog verbatim).
+Rays: mu = mu_* e^u, mu_* = e^{i pi m/30} = w^{2m}; Lambda_B = (-1)^m 2 cosh(30 u); branch Lambda^h := e^{i pi h m} exp(h Log((-1)^m Lambda))
+  (e8lg-rays.m note); Pi_m(tau) := int over P_m^B of Lambda(u; y(tau))^h du, P_m^B = Part B's path (special: 1/25 detour; clean: real axis).
+
+3. THE STATEMENT AND ITS PROOF
+------------------------------
+LEMMA P1 (E8; the analogue of lem:E6Irays(c) / E7 Lemma P1 for Part B's nine rays).  Let m be one of the nine rays, N_m, eps_m, r_*(m) the
+tube, its radius and the radius of the certified sheet lemma (set 1), and r > 0 such that |u(X(tau)) - y0|_inf < r_*(m)/2 on U_r :=
+{tau in C^8 : |tau| < r} (r exists since tau -> u(X(tau)) is entire with value y0 at 0; no explicit r is claimed).  Then for Re h < 0:
+ (a) [sheet; BALL] there is a unique Lambda(u; tau), holomorphic on N_m x U_r, P(mu_* e^u, Lambda; u(X(tau))) = 0, |Lambda - Lambda_B| <
+     rho0(u), a simple root, Re((-1)^m Lambda) > 1/4, Lambda(u; 0) = Lambda_B, |Lambda/Lambda_B - 1| <= C_* r_*/2 < 1/8 on N_m, and
+     <= C_end |y - y0| e^{-6 |Re u|} for |Re u| >= 2.  For the clean rays the same holds on the tube N_m around the 1/75-detoured path.  On
+     the closed upper half-disc H_m = {|u| <= 1/75, Im u >= 0} of a clean ray: there is a unique Lambda(u; tau), holomorphic on an open
+     neighbourhood of H_m times U_r, with P(mu_* e^u, Lambda; u(X(tau))) = 0, |Lambda - Lambda_B| < rho0(u) <= |Lambda_B|/5, a simple root,
+     Lambda(u; 0) = Lambda_B [BALL: the certificate's (a) on the half-disc boxes]; hence |Lambda/Lambda_B - 1| < 1/5 and
+     Re((-1)^m Lambda) > 7/5 on H_m [HAND from (a), EXACT check p1-disc.wls H1-H3].  (r2; r1 claimed the tube's Re-margin and C_* ratio bound on
+     H_m "by the certificate".  The tube constants reMin, D and the separation |Lambda -+ 2| > D/2 are not claimed on H_m.)
+ (b) [period] Pi_m converges absolutely, is holomorphic on U_r x {Re h < 0}, and may be differentiated in tau under the integral sign.
+ (c) [twisted-period property] Pi_m satisfies eq:QDEtau on U_r in all eight twisted directions, with the constants of section 2, z = 2/h.
+ (d) [continuation] Pi_m continues uniquely to an element of V_W(h), the 9-dimensional space of holomorphic solutions on the tube W of
+     section 4; its 1-jet at 0 is Part B's row (the closed forms of e8lg-rays.m "recipe").
+PROOF.
+(a) The sheet lemma (e8-sheet.m, BALL + EXACT, bound by sha256, D-12) composed with tau -> y(tau) = u(X(tau)).  The constant: C_* r_* < 1/4
+    for every ray (EXACT on the stored rationals, p1-sheet S2; largest 0.19992 on ray 0), so C_* r_*/2 < 1/8.  On the half-disc H_m of a clean
+    ray (r2): the certificate's (a) on the half-disc boxes (r(half-disc) is a part of r_*, so it applies for |y - y0| < r_*(m), p1-disc D2)
+    gives the unique simple holomorphic zero with |Lambda - Lambda_B| < rho0 <= |Lambda_B|/5; the covering balls |u - c| <= 71h/100 of the
+    disc and tube boxes cover an open neighbourhood of H_m (e8sheet-lib.wl, THE COVER), and the zeros of overlapping boxes agree (each lies
+    within rho1 |y - y0| < rho0 of Lambda_B, unique there).  THE BOUND ON H_m [HAND]: with w = 30 u, |w| <= 30/75 = 2/5 < pi/2 and
+    (-1)^m Lambda_B = 2 cosh w, Re cosh w = cosh(Re w) cos(Im w) >= cos(2/5) and |cosh w| <= cosh(2/5), so
+        Re((-1)^m Lambda) >= Re((-1)^m Lambda_B) - |Lambda - Lambda_B| > 2 cos(2/5) - (1/5) 2 cosh(2/5) >= 1.4096 > 7/5,
+    by cos(2/5) >= 1 - x^2/2 + x^4/24 - x^6/720 = 0.92106.. and cosh(2/5) <= 1 + x^2/2 + x^4/(24 (1 - x^2/30)) = 1.08107.. at x = 2/5 (EXACT,
+    p1-disc.wls H1-H2; controls: Part B's radius 1/25 makes the bound 0.0002 < 1/4, the Rouche fraction 1 makes it negative).  This is
+    pl's argument (PL-E8-notes.txt 3.5(c)), checked by v-rev as N-2 (v-rev/logs/v-pl-chk.log) and here as p1's check of record.
+(b) On the infinite parts of the path |Lambda^h| <= e^{pi |m| |h| + pi |h|/2} |Lambda|^{Re h} (|arg((-1)^m Lambda)| < pi/2 by (c)), and
+    |Lambda| >= (7/8) |Lambda_B| >= (7/8)(e^{30|x|} - e^{-30|x|}) on |Im u| < eps_m, x = Re u; so the integrand is dominated by
+    C(h) e^{30 Re(h) |x|}, integrable, uniformly in tau and locally uniformly in h.  The half-circle (and for clean rays the real segment)
+    is compact and the integrand continuous there.  Holomorphy by Morera, derivatives by Cauchy estimates on a smaller polydisc: Step 3 of
+    thm:E6analyticV verbatim.  [HAND]
+    THE CLEAN RAYS (new for E8).  Let Pi_m^det be the integral along the 1/75-detoured path.  On the closed upper half-disc K = {|u| <= 1/75,
+    Im u >= 0} Lambda(u; tau) is continuous and holomorphic in the interior (sheet lemma (a) on the half-disc boxes, and the implicit
+    function theorem at the simple root), and Lambda^h is defined there (Re((-1)^m Lambda) > 7/5 on H_m by the hand bound of (a) from
+    rho0 <= |Lambda_B|/5 [r2; r1 cited "Re((-1)^m Lambda) > 1/4 on every box, asm.log S5", but the certificate's Re-margin is aggregated over
+    the tube boxes only]).  Cauchy's
+    theorem for a function continuous on the closed half-disc and holomorphic inside (shrink K homothetically towards i/150 and pass to the
+    limit by uniform continuity) gives int over the boundary of K = 0, i.e. Pi_m(tau) = Pi_m^det(tau) for tau in U_r.  This is the "Cauchy
+    step inside |u| <= 1/75" of e8-deps 4.5; Part B's 1/25 is NOT available (double roots at u = i pi/90 and i pi/150, inside 1/25 but
+    outside 1/75: 1/75 < pi/150, p1-sheet S3).  So it suffices to prove (c) for Pi_m^det, whose path has the open tube N_m around it.  [HAND]
+(c) Step 1 (the sheet equation; lem:E6sheet for E8).  For tau off the walls and omega a weight, let X'(tau, Lambda) solve u(X') =
+    u(X(tau)) - Lambda e_3, X'(tau, 0) = X(tau) (a local inverse of the characters, which exists off the walls: the Jacobian determinant of
+    the characters is a nonzero multiple of the Weyl denominator).  Then theta = <omega, X'> satisfies
+        E_gk(theta) = d_g d_k theta - (Lambda/4) C^0_gk d_Lambda(Lambda d_Lambda theta) + (Lambda/2) sum_m C^m_gk d_m d_Lambda theta = 0.
+    The proof of lem:E6sheet applies verbatim; it needs (i) the flow of -d/du_3 is u -> u - Lambda e_3, which is the curve's Lambda by
+    eq:E8P (by construction); (ii) <omega, X> is twisted of weight 0; (iii) THE SHIFT LEMMA FOR E8: e_sharp = e^{-tau_0/2} d/du_3 lowers the
+    twisted weight by 1/2.  (iii) is the proof of lem:E6shift with E6 -> E8; it cites the Dubrovin-Zhang Frobenius manifold of E8 with the
+    trivalent node marked [MR1606165], its Dubrovin duality with the quantum cohomology of the E8 resolution [brini2025dubrovin, E8], and
+    the shift of twisted periods under almost duality [MR2070050] (rmk:E8inputs).  The E8-specific inputs:
+     - THE NODE.  Lambda enters through u_3 (eq:E8P), the trivalent node (Cart row 3 has three -1's), and d/du_3 = d/dYhat_3 (orbit sums).
+       Reason [HAND + EXACT S3]: ht(omega_j) = (46, 91, 135, 110, 84, 57, 29, 68), so ht(omega_3) = 135 is the unique maximum; u_3's
+       dominant weights other than omega_3 (multiplicity 1) and all dominant weights of the u_j, j != 3, have height < 135 (e8-orbits.m).
+       Writing an orbit sum Yhat_mu as a polynomial in the fundamental orbit sums, every monomial prod Yhat_j^{b_j} has top weight
+       sum b_j omega_j <= mu in dominance, hence height <= ht(mu); a monomial with b_3 >= 1 has height >= 135.  So u_3 = Yhat_3 +
+       (a polynomial in Yhat_j, j != 3) and no u_j, j != 3, involves Yhat_3: the Jacobian d u/d Yhat has third column e_3, hence so has
+       its inverse, and d/du_3 = d/dYhat_3.  (If, as ssec:E8disc says, the DZ coordinates on x_9 = 0 are the characters themselves, this
+       step is trivial.)
+     - THE NORMALISATION, checked exactly (not proved) in the E8 constants: V = dX/du_3 satisfies the weight -1/2 equation
+       D_i D_j V = (1/4) c^0_ij V - (1/2) sum_k c^k_ij D_k V and W = D_V V the weight -1 equation, exactly at xi (p1-shift) and over F_p at
+       three random torus points (p1-shiftp); the node (u_2, u_4), the sign of the weight, Theta and c^0 = -60 C all fail.
+     - THE CONSTANT c = 2 (E6's argument applied to the critical value at a clean point mu_0 of C_30, Lambda_0 = -2, holomorphic near 0 by
+       thm:E8clean): the read-off (c/Lambda_0) iota(mu_0) must be a central character.  iota_[-1](mu_0) = 1 at all sixteen clean points and
+       every central character has [-1]-entry +-1, so c = +-2; c = -2 makes the read-off equal to iota(mu_0), which is no central character
+       (at any of the sixteen points); c = 2 gives w^(2) at j in {2,22,38,58,62,82,98,118} and w^(2') at j in {14,26,34,46,74,86,94,106}, in
+       all eight sectors; on the line s w^(2) the ([-1],[-1]) and ([-1],[3]) equations s^2 - 1 = 0, 10 s^2 - 10 s = 0 force s = 1.  Part B's
+       clean rays: ray 17 at w^34 reads w^(2'), ray 49 at w^98 reads w^(2).  All EXACT (p1-exact-a S5; iota recomputed from e8-prep.m and
+       L_W and equal to e8lg-ins.m's Laurent polynomials at the sixteen points).
+    Step 2 (the exact form; lem:E6exact for E8).
+        [z d_g d_k - C^0_gk/z - sum_m C^m_gk d_m] Lambda^h = D(Lambda^h Psi_gk)   (h = 2/z),
+    as meromorphic functions on Z = {P(mu, Lambda; y(tau)) = 0} over U_r, D = mu d/dmu, l_g = d_g log Lambda at fixed mu,
+    R_gk = 4 l_g l_k - C^0_gk - 2 sum_m C^m_gk l_m, Psi_gk = R_gk/(2 D log Lambda).  Calculus [EXACT, S6, eight directions, generic branch]:
+    it is equivalent to D Psi_gk = 2 d_g d_k log Lambda, and D Psi_gk - 2 d_g d_k log Lambda = (2/(Lambda varpi)) E_gk(theta) on every branch
+    log mu = theta.  By Step 1 and the construction input H-C3 (P(mu, 0; u(X)) = prod over the 240 roots of (mu - e^{<beta, X>}), D-11:
+    INPUT) it holds on the graphs mu = e^{<beta, X'(tau, Lambda)>} of the 240 branches over small Lambda.  Identity theorem [HAND]: P is
+    monic of degree 240 in mu with constant term 1 for ALL (u, Lambda) (eq:E8red: r_0 = binom(7,7) T_0 = 1 and r_240 = r_0; EXACT at y0 and
+    for all first, second and third u-derivatives, S1), so Z is finite over U_r x C_Lambda; every irreducible component of Z surjects onto
+    this connected base, so it contains graph points; no component is vertical (a component mu = const would make P(c, 0; u(X)) =
+    prod (c - e^{<beta, X>}) vanish identically) and Lambda is non-constant on each component; the regular locus of a component is connected,
+    so the identity holds there.  Checks: S9 verifies it EXACTLY at tau = 0 to second order on every simple sheet (C_30, C_6, C_5, Q_+-),
+    with the e8-prep.m Taylor data and the exact character Hessians; S10 verifies H-C3 at xi to second order.
+    Step 3 (Psi_gk is holomorphic on N_m x U_r).  On N_m x U_r the sheet is a simple, nonvanishing root, so it lies in the regular locus;
+    l_g and D log Lambda = d_u log Lambda are holomorphic there, and D Psi_gk = 2 d_g d_k log Lambda is holomorphic.  For fixed tau,
+    S := 2 D log Lambda(., tau) is not identically 0 on the connected tube (it tends to +-60 at the ends; at tau = 0 it is 60 tanh(30 u),
+    whose zero u = 0 lies on the clean rays' real segment and is avoided by every detour), so Psi(., tau) is meromorphic in u, and it has no
+    pole: a pole of order p would give d_u Psi = D Psi a pole of order p + 1.  Joint holomorphy [HAND, a refinement of E7's text]: near a
+    zero (u0, tau0) of S, Weierstrass preparation in u writes S = unit x W(u; tau), W a Weierstrass polynomial of degree k; for each tau
+    near tau0 the roots of W(., tau) are zeros of S(., tau) at which R(., tau) vanishes to at least the same order (no pole of Psi(., tau)),
+    so the Weierstrass remainder of R by W vanishes for every tau, hence identically, and Psi = R/S is holomorphic.
+    Step 4 (the residual).  By (b) derivatives pass under the integral; d_g at fixed mu is d_g at fixed u; C(tau) does not depend on u.  So
+    the (g,k) residual of eq:QDEtau for Pi_m^det is int over the path of d_u(Lambda^h Psi_gk) du, the path is connected and piecewise C^1
+    inside N_m, and Lambda^h Psi_gk is holomorphic on N_m (the branch is holomorphic since Re((-1)^m Lambda) > 1/4).  The integral is
+    lim_{U -> oo} [Lambda^h Psi_gk](U) - [Lambda^h Psi_gk](-U).  THE DETOUR CONTRIBUTES NOTHING EXTRA: the special points at u = 0
+    (collisions of C_30 with other sheets), the zeros of A_9 (the vertical lines at mu = -1 and the primitive third and fifth roots of unity;
+    none of the nine mu_* = w^{2m} is one of them) and the zeros of Lambda_B are outside N_m: the sheet lemma's box cover certifies |A_9| > 0,
+    the eight separations |Lambda_30 - Lambda_j| > 0 and |Lambda_30| > 0 on every box, and eps_m < dmin_m (p1-sheet S2).
+    Step 5 (the ends).  For |Re u| >= 2 the tube contains the strip |Im u| < eps_m.  There T := Log(Lambda/Lambda_B) satisfies
+    |T| <= (8/7) C_end r_* e^{-6 |x|} for |y - y0| < r_*/2; Cauchy estimates in y (radius r_*/2) give d_{y_j} T = O(e^{-6 |x|}), hence
+    l_g = sum_j (d y_j/d tau_g) d_{y_j} T = O(e^{-6 |x|}) (Lambda_B does not depend on tau); Cauchy in u (radius eps_m/2) gives
+    D log Lambda = 30 tanh(30 u) + d_u T -> +-30.  So R_gk -> -C^0_gk, Psi_gk -> -C^0_gk/(+-60) stays bounded (C^m(tau) is bounded on U_r),
+    while |Lambda^h| = O(e^{30 Re(h) |x|}) -> 0.  The residual vanishes, which proves (c) for Pi_m^det, hence for Pi_m.  [HAND]
+(d) is section 4.  The 1-jet: at tau = 0 the root on the path is Lambda_B and d_c Lambda = iota_c(mu), the Laurent insertion of C_30
+    (lem:E8ins; -d_c P/d_Lambda P on the path, where the root is simple); Lambda_B^h and h Lambda_B^{h-1} iota_c are holomorphic on |Im u| <
+    pi/60 (Re((-1)^m Lambda_B) = 2 cosh(30 x) cos(30 y) > 0 there), which contains the closed half-discs of radius 1/25 and 1/75 (1/25 <
+    pi/60, EXACT), so the detours move back to the real axis and the 1-jet is Part B's closed form (e8lg-rays.m recipe).  [HAND]
+END OF PROOF.
+
+4. THE CONTINUATION TO THE TUBE AROUND THE PATH
+-----------------------------------------------
+Path X(t) = xi + t d, <alpha_j, d> = d_j = (2,1,1,2,1,1,1,3) (lr's d, decision D1).
+ (i) W := {X(t) + Y : t >= 0, |<beta, Y>| < 2 pi/120 for all beta in R+} is wall-free: Im <beta, X(t) + Y> lies strictly between
+     -2 pi (m_beta + 1)/120 and -2 pi (m_beta - 1)/120, inside (-2 pi, 0) since 1 <= m_beta <= 119 [EXACT S2]; W is convex (the Minkowski
+     sum of a half-line and a convex symmetric set); <beta, d> >= 1 for all beta > 0 [EXACT], so |Q_beta(X(t))| = e^{-t <beta, d>} -> 0.
+ (ii) The QDE is holomorphic on W (C^m has poles only on the walls) and flat: commutativity and potentiality (lem:E6dict(iii),
+     prop:E6hyp(i), every finite G; M^T eta M = -C EXACT for 2I) and associativity (cited, MR2411404, as for E6/E7; its exact E8 check over
+     the 1120 A2 planes is WF4's d12, not done here).  W is convex, so the flat sections form a 9-dimensional space V_W(h), each determined
+     by its value and first derivatives at one point (prop:E6Iexact(a) verbatim).
+ (iii) Pi_m is a solution on U_r (Lemma P1(c)); U_r and W are convex and their intersection contains a ball around xi.
+So each Pi_m continues uniquely to an element of V_W(h), holomorphic on W x {Re h < 0}.  [HAND]
+Consequences (as E7's section 4, CONDITIONAL where marked): the E8 lem:E6Icont(b) step (continued Pi agrees with R(q) T on (0, 6]) holds
+verbatim GIVEN that R is the ray matrix R_E8 (conditional on lem:E8Inorm and PL(b), o2/README.txt section 1); det R = -4 q^210 != 0, so
+then T = R^-1 Pi are QDE solutions on W_J intersected with W.  The J^Z basis (P3) and the definition A^-1 on W are not part of P1.
+
+5. MACHINE CHECKS (all in LR8/p1; a detected control counts as a PASS)
+---------------------------------------------------------------------
+ p1-mom.wls -> logs/p1-mom-1.log: 17 checks, 3/3 controls, ALL CHECKS PASSED, 113.6 s.  EXACT.  Orbits of the 24 distinct dominant weights (69 rep entries) by
+   lowering reflections (3 207 121 weights; u_3 100 s); per-phase moments of orders 0..4 (1+8+36+120+330 index tuples) with the
+   Freudenthal multiplicities; orbit sizes and dimensions; MOM_0 = CNT, MOM_1 = ACC (e8-orbits.m); u(xi) = cfpt, du/dx = Lx
+   (e8-group-data.m); W-invariance: sum mult a_a a_b = (dim V C_2(V)/248) C_ab, odd total moments 0, total 4th moment a multiple of
+   (x^T C x)^2.  Controls: one orbit dropped; the phases of -xi; a single phase class is not invariant.  Writes data/e8-xijets.m.
+ p1-exact-a.wls -> logs/p1-exact-a-1.log: 50 checks, 13/13 controls, ALL CHECKS PASSED, 24.0 s.  EXACT.
+   S0 six input hashes.  S1 degrees; eq:E8A9 with -mu^106; eq:E8P0 in sheet form (control L_12); palindromy; the mu^0, mu^240 coefficients
+   (1 for P, 0 for all 119 Taylor derivatives; non-vacuity control); the two data files agree on d_u P (control lambda = +Lambda).
+   S2 m_beta in [1,119] (control 120); |G| = 1 + sum n_k^2; <beta, d> >= 1 (control); the 2 pi/120 margin; ages.  S3 heights, the
+   dominant-weight heights (control node 4).  S5 class algebra, eikonal (lem:E8S), Theta, M^T eta M = -C, x-eikonal by M^T w^(alpha)
+   (controls Theta -> -Theta, c^0 = -60 C); the sixteen clean points and the constant (controls c = 1, 4; the tacnode w^10).  S6 the
+   calculus of lem:E6exact with eight directions (controls 1/4 -> 1/2, 4ll -> 2ll, h = 1/z).
+ p1-exact-c.wls -> logs/p1-exact-c-2.log: 29 checks, 7/7 controls, ALL CHECKS PASSED, 301.6 s.  EXACT in Q(zeta_120).
+   S4 jets: u(xi) = y0, J M^-1 = L_W (control -xi), Hessians nonzero.  S9 D Psi_ij = 2 D_i D_j log Lambda at tau = 0 for all 36 pairs (36/36
+   right-hand sides nonzero) on C_30 (mu0 = 2, 3/5, 7/4), C_6, C_5 (2, 3/5), Q_+-, (nu0 = 2, 3/5); controls Theta -> -Theta, 4ll -> 2ll,
+   Hessians 0, c^0 = -60 C.  S10 H-C3 at xi to second order at mu0 = 2, 3/5, 7/4 (controls Hessians 0; phases of -xi).
+   (logs/p1-exact-c-1.log: the same script without S10, 24 checks, 5/5, 44.2 s.)
+ p1-shift.wls -> logs/p1-shift-2.log: 13 checks, 6/6 controls, ALL CHECKS PASSED, 25.5 s.  EXACT in Q(zeta_120), at xi.  J^-1 = M^-1 L_W^-1
+   (det L_W = 1); 288 weight -1/2 identities (288/288 second derivatives nonzero), 288 weight -1 identities (288/288 nonzero).  Controls:
+   u_2, u_4 in place of u_3; weight +1/2; Theta -> -Theta (both weights); c^0 = -60 C (weight -1/2).
+ p1-shiftp.wls 3 -> logs/p1-shiftp-2.log: 21 checks, 5/5 controls, ALL CHECKS PASSED, 135.2 s.  EXACT over F_p, p = 2^31 - 1, at three
+   seeded random torus points (off the walls mod p, det J != 0): 3 x (288 + 288) identities, W(X0) != 0 in 8/8 components; controls u_2,
+   weight +1/2, Theta -> -Theta, c^0 = -60 C for BOTH weights.  Kind: consistency evidence (a random point mod p), not a proof.
+ p1-sheet.wls -> logs/p1-sheet-2.log: 21 checks, 1/1 control, ALL CHECKS PASSED, 2.5 s.  e8-sheet.m bound by sha256 (D-12): certified,
+   FULL, 35/0, 8/8, nothing missing; the nine rays = Part B's; clean = {17, 49} = not special; radii; per ray 0 < eps < dmin, C_* r_* < 1/4,
+   reMin > 1/4, D > 0, gamma = 6; overall r_* = 1.768e-39 at ray 35; 1/25 < pi/60, 1/75 < pi/150 < pi/90.  Control: 1/10 in place of 1/4.
+ p1-disc.wls -> logs/p1-disc-2.log: 12 checks, 3/3 controls, ALL CHECKS PASSED, 2.3 s.  (r2, fix round F1.)  EXACT on the stored rationals of
+   e8-sheet.m (bound by sha256 in S0) and HAND inequalities by rational Taylor bounds.  D1 the clean rays 17, 49 have r_c = 1/75 and 49, 214
+   half-disc boxes; D2 r(half-disc) > 0 is a part of r_*(ray) and r_* <= r(half-disc) (both constant sets); D3 C_* = max(C(tube), C_end);
+   D4 C(half-disc) <= C_* (control: C(half-disc) of ray 17 replaced by 2 C_*); H1 the Taylor bounds at x = 30 r_c = 2/5 (r_c read from the
+   data): cos(2/5) >= 0.92106 > 921/1000, cosh(2/5) <= 1.08107 < 1082/1000; H2 Re((-1)^m Lambda) > 1.40969 > 7/5 on H_m (controls, the same
+   function on altered input: Part B's radius 1/25 gives 0.000203 < 1/4; the Rouche fraction 1 gives -0.32); H3 |Lambda_B| <= 2.164 on H_m.
+TOTAL (final runs): 163 PASS, 38 of them detected controls, 0 FAIL; 604.7 kernel-s (r1: 151, 35, 602.4 s).  With the superseded and
+   diagnostic runs: ~765 s.
+RUN HISTORY (failures as they were):
+ - p1-shift run 1 (logs/p1-shift-1.log, SOME CHECKS FAILED): the control "weight -1 with c^0 = -60 C" was NOT detected.  Diagnosis
+   (p1-shift-diag.wls, logs/p1-shift-diag-1.log): W(xi) = D_V V = 0 exactly (V(xi) = i (1/60, 0, 1/20, 0, 1/30, 0, 1/60, 0)), so c^0
+   does not enter the weight -1 identity AT xi.  The control was replaced by Theta -> -Theta (which the identity does test) and W(xi) = 0
+   is now a printed, checked fact; the c^0 control of weight -1 is detected at the generic points (p1-shiftp).  No check was weakened.
+ - p1-shiftp run 1 (logs/p1-shiftp-1.log): a bookkeeping bug (a placeholder overwrote the diagonal second derivatives of V) gave Part
+   errors and three spurious FAILs; fixed (as p1-shift.wls builds them); run 2 passes.
+ - p1-sheet run 1 (logs/p1-sheet-1.log): syntax error, "r_*)" closed the header comment; renamed in the comment.
+ - p1-exact-c run 1 passed; run 2 added S10.
+ - (r2) p1-disc run 1 (logs/p1-disc-1.log d6f082cd..., ALL CHECKS PASSED, the same 12 checks and 3/3 controls): numbers printed with
+   precision marks; run 2 changes only the printing (sfE, machine-precision N), the log of record.
+SHA-256 (scripts, final logs, data):
+ p1-mom.wls      0e0f6c681947e57e2ec28db25434fb2b306bf82b356d7487c4a6f3921c5ef369   logs/p1-mom-1.log      9f5b16da6eb26d831502223592d37be73431e0531f43303b3220a4039cdee775
+ p1-exact-a.wls  1afa2b239c4ffb443c84ca3083243128618f5ec4b3b998c3cc81c67e4e916706   logs/p1-exact-a-1.log  4b4731013f00db8e96b2b8eea10ba53d0d40e7ef4728cc3f712a50cb654ac31c
+ p1-exact-c.wls  2095d054e78997479a55afdbb0964de4743e677570fa33a51c10ac75f6983678   logs/p1-exact-c-2.log  cc1e2b9614b348aabbdd04ee976fed45787dc7ff23093c07ecb1bf159e37a32c
+ p1-shift.wls    7948f2f27d118d8a152cb50c5caa82bc160511c6603e6263ed4bbf677ee2b98f   logs/p1-shift-2.log    1659dae143f0f312e4f8bcce80b70e95b6f284b6545bce433aa0ee2834e1edcf
+ p1-shiftp.wls   0bee3f1f828a55c911fa7ae1964f94ef8fb8c070a466b04196989bc13c1de19d   logs/p1-shiftp-2.log   bf9f5be07000f0cdaebef90f71f73d9f091f5ef60a575e949a183e07933c8480
+ p1-sheet.wls    cb8df15e819781eb8110288e824f036168fe858c549a7ba8dc4a02de61e5578d   logs/p1-sheet-2.log    f8d5f4d6ea5cb3efc16abb0f6155bf9b3b955430a6ec240627a4d1bc8542b5a6
+ p1-disc.wls     1a44e11b4fcd1ae65bf6158fe8dbc01f6497fb4d09993313bc4044c2a676970f   logs/p1-disc-2.log     1c9adaa4c8a7ee102971e0f1197ea03d2f9b59374984880e22d5d58a76d9fc75  (r2)
+ p1-shift-diag.wls 3b718a9bd1c358283bd6711a827b72aeaaf0cb78130b20f2f1c6a2f505f1f676 (diagnostic; logs/p1-shift-diag-1.log ac7cd3c58fe4485e5ed890b9da7c302cca84ed155f357faf94164a8628071362)
+ superseded logs: p1-shift-1 a5ce4f25..., p1-shiftp-1 35d3f30e..., p1-exact-c-1 20aced5c..., p1-sheet-1 c2feecf2...
+DATA FOR OTHER AGENTS: data/e8-xijets.m, sha256 939ae3acc37087cd9d617ed5b444a149a641a1b9d8cdb43df0963ce2d3b25cca (3.1 MB; "note" field):
+   the exact phase moments of orders 0..4 of the eight fundamental characters at xi, so that d^k u_i/dx_t (xi) = sum_p w^p mom[[i,k+1,j,p+1]]
+   (x-coordinates); 4-jets of u at the orbifold point, usable e.g. by p3 (instanton/convergence) or by M6's jet check.
+
+6. NOT ESTABLISHED, CAVEATS, POINTS FOR THE USER
+-----------------------------------------------
+(a) CITED, not proved here (rmk:E8inputs): DZ's Frobenius manifold for E8 with the trivalent node marked [MR1606165]; its Dubrovin duality
+    with the quantum cohomology of the E8 resolution [brini2025dubrovin]; the shift of twisted periods [MR2070050]; the associativity of
+    eq:cres [MR2411404].  I did not consult the papers.  S8/S8' (the shift lemma at xi exactly and at three points over F_p), S9 and S5 are
+    exact consistency checks of the E8 normalisation of the cited chain (node, c = 2, the coefficients 1/4 and 1/2, c^0 = -120 C, the sign of
+    Theta); they check identities at points, they are not proofs of identities of functions.
+(b) INPUT H-C3 (D-11): P(mu, 0; u(X)) = prod over the 240 roots by construction (eq:E8red).  Checked here exactly at xi to second order (S10);
+    previously by Schwartz-Zippel (LOG:1102).  Used in Step 2 (the branches).
+(c) WORDING (thm:E8tpp 7872 -> cor:E8crit 7582).  The draft fixes c = 2 "by the [-1]-read-off at a clean point, where iota_[-1] = 1,
+    Lambda_0 = -2 and w^(2)_[-1] = -1": the clean point is right (the E7 lesson, lr7/p1/REPORT.txt:322-326, does not recur), but the
+    [-1]-entry only gives c = +-2.  Suggested: "... at a clean point mu_0 of C_30 (for instance mu_0 = w^98, on Part B's ray 49), where
+    iota_[-1] = 1 and Lambda_0 = -2; since every central character has [-1]-entry +-1, c = +-2, and c = -2 is excluded because the read-off
+    would then be iota(mu_0) itself, which is no central character; with c = 2 the read-off is w^(2) in all eight sectors."  Put to the
+    user; the draft was not edited.
+(d) Also for the write-up: eq:E8A9 is printed with +mu^106; in the Lambda convention the data give -mu^106 (known, e8-deps 3.4).
+(e) The radius r of Lemma P1 is not explicit (r_* = 1.768e-39 in |y - y0|); the continuation goes through the QDE, so this does not matter.
+    Independence of the detour is not claimed beyond the clean rays' Cauchy step (half-disc 1/75).
+(f) NOT DONE (optional, NUM in E7 and NOT USED there): the QDE residual of the nine ray integrals at tau = 0 by quadrature (E7 p1-num) and
+    near tau = 0 (p1-num2).  Cost: the E8 Part B per-ray 1-jet numerics took 2939-3426 s per ray on the laptop (e8lg-rays4-1..9 logs); the
+    second-order integrand adds 36 implicit-differentiation entries of degree-240 polynomials per node, and the thin tubes (dmin 1.9e-3 on
+    rays 8, 10, 18, 26) need fine quadrature near the detour: ESTIMATED >= 1 h per ray (extrapolated, not measured), i.e. a Stanage array of
+    9 tasks (bundle B9, deferred by D-6).  Not needed by the proof.
+(g) NOT DONE: the exact form on the curve at GENERIC tau (E7's S7): it needs P(mu, Lambda; u) at a generic u, i.e. the T_k dictionary
+    (DictFileRed.bin / SolFileE8Red.bin, 911 MB, read-only inputs).  The proof does not use it (Step 2 is the identity theorem); S9 checks
+    the identity on the actual curve data at tau = 0 to second order.
+(h) Outside P1 (as E7): the J^Z basis and the resonance set (P3); the continuation of the thimble classes for t > 6 (stage C); associativity
+    of the E8 product as an exact check (WF4 d12); an explicit constant for W (r < (2 pi/120)/max|beta| in the norm used).
+
+7. INPUTS USED (read only; sha256 verified in the scripts)
+---------------------------------------------------------
+ P/cluster/e8-run1/e8-sheet/results/e8-sheet.m  666a6ef0cc4619fc11eeae2f4c056a8d6b9fa7b13875546b50cf4bb9bc691fb4 (also logs/asm.log; bundle
+   README read from P/scripts/e8-sheet.tar.gz 86ba339f... without unpacking into P; r2: also its members e8sheet-lib.wl (header lines 42-46),
+   e8sheet-block.wls (lines 75-80), e8sheet-asm.wls (lines 21, 166), read with tar to stdout)
+ P/work/eki/data/e8lg-rays.m      d7732b22b7a4d00181f129343b93798c59274ef15c965c15c4d3ecc7520238e8
+ P/work/eki/data/e8lg-frame.m     70b9019197ea7c2ef2a6e9350ed7f3d9381c7cefeabcdbc322e1d6e120388928 (hash verified; not needed by the checks)
+ P/scripts/data/e8/e8lg-ins.m     6ca0ff86a14d46743efb125bb191b7b6478d14fd4fb00a03cb2c147f7db061a1
+ P/scripts/data/e8/e8-prep.m      9cad2e38d74930de6fb8f613c01bdd96abeac48d9570ea429d3a04ec4bb76429
+ P/scripts/data/e8/curveE8-op.m   e2a7413da3863472a890e6ae7506c9294edd2da6f81347989f6943fd57f94f93 (no hash in the brief; recorded here)
+ P/scripts/data/e8/e8-group-data.m 4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+ P/scripts/data/e8/e8-orbits.m    f4eb6bb437bf7f28cd70171114f41edec105ac816b8ce8806771614e9588a285 (recorded here)
+ P/main_E_backup.tex Section 15 (lines as in section 1); P/work/route2e7/lr7/p1 (REPORT.txt, p1-exact-a/b/c.wls); the survey s3s/main
+   (plan.txt, critic-plan.txt, e8-lr.txt, e8-deps.txt); P/work/route2e8/o2/README.txt:265-268, 314; P/scripts/e8/verify-E8-group.wls (the
+   orbit-data conventions; not run).
+MEASURED COSTS: final runs 602 kernel-s (one kernel, desktop 13.0): mom 114, exact-a 24, exact-c 302 (the controls and S10 dominate),
+ shift 26, shiftp 135 (3 points; 64 s of orbit enumeration and the X0 = 0 control, ~22 s per point), sheet 3; r2: disc 2.3 (two runs).  The plan's estimate was
+ ~10 min (E7 110 s x 4.3 x 1.3, extrapolated): measured 10 min, with more checks than E7.  No Stanage task is needed for P1.

@@ -1,0 +1,59 @@
+[tc-launch] running s8-b.wls with args {A, 2, 3} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8c23/c3-one/s8-b.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8c23/c3-one/s8-b.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8c23-s8-b-A-p2of3
+s8-b.wls  Wed 21 Oct 2026 14:18:13  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)   grid A, part 2 of 3, maxDepth 12
+PASS  arguments: GRID in {A, B}, 1 <= PART <= NPARTS, MAXDEPTH a non-negative integer
+  T1 = 20;  grid points {5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20}
+PASS  T1 is an integer >= 6 (tail box [T1, infinity); t e^{-t/2} decreases for t >= 2); the grid starts at 5 and ends at T1
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8c23/c3-one/data/s8-conds.m
+  sha256: s8-conds.m 80fcf8d280ff0c5b665184c0b8d33097475d7ae7b751ea942edb6521bfa841b5, s8-lib.wl 6ac988214892a9d8a1ddaa083ed0fe4b8fd8bd4580afc47db3cca7cb9f396a7d, s8-b.wls b77f1cedc2386262d7572dc1dce3a5a3476c42b93b48cf1a6bb6741c5294b636
+
+=== B0  the conditions   [3.1 s]
+PASS  sha256 of <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8c1/post-s3/bind/asm/out/e8-enclosures-t5.m = 6afcd0bb6a1936ba...
+PASS  sha256 of <user home>/tc-e8r2/scripts/e8-iritani/@project/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/data/e8-defdata.m = cf25a98763f63b08...
+  1789 of 5368 conditions selected and compiled in 25.6 s
+PASS  a fresh enumeration reproduces data/s8-conds.m exactly (the same 5368 ids in the same order, kinds, classes, expected signs)
+PASS  every selected margin decomposes exactly (M00 + t A + B + Q) with an admissible weight
+PASS  the hypothesis N = (0, 8, 7, 7, 7, 8, 7, 7, 7) is the one of data/s8-conds.m
+  selected: {{{B1, same-level}, 398}, {{B1, regular}, 395}, {{B1, far-behind}, 311}, {{B1, last edge}, 128}, {{B1, far-beyond}, 358}, {{B1, plateau}, 42}, {{B2, turn ~t}, 74}, {{A, bounded}, 11}, {{A, same limiting argument}, 1}, {{B0, levels}, 11}, {{B0, C pair}, 1}, {{A, bounded (2pi side)}, 11}, {{A, same limiting argument (2pi side)}, 1}, {{S3, partner beyond B}, 19}, {{S3, partner behind A}, 19}, {{S4, non-vertical}, 9}}
+PASS  every schedule starts at t = 5, its segments are disjoint and ordered, and the last one extends to infinity
+
+=== B1  the window lemma: sup_{t >= 5} |psi_b + theta_b| < pi/2 for every label (certified)   [29.1 s]
+PASS  s0 >= e^{-5/2} and every |d_b| < pi/2 for all t >= 5, (2 + 1/60) pi > 2 max|d| (so obstacles outside the windows stay off the edges); dBar as in data/s8-conds.m
+
+=== B2  the cover of [5, T1] and the tail [T1, infinity)   [29.3 s]
+  grid boxes and the tail box built in 1.5 s
+  certification time 159.70000000000002 s (89.30000000000001 ms per condition);  distinct piece boxes: 11
+PASS  every segment of every selected condition is certified on every piece of its cover (19679 pieces in total; failed pieces: 0)
+PASS  for every segment the certified pieces tile [lo, min(hi, T1)] exactly
+PASS  every selected condition is certified on the tail box (all t >= T1) with the sign of its last segment
+PASS  the certified signs are the scheduled ones (each segment carries its own sign; every piece and the tail were evaluated with it)
+  per class: #conditions, max bisection depth, min certified lower bound of sgn F on [5, 6] / over the cover / on the tail:
+    A bounded                                  11  depth <= 0   [5,6]: 1.050e-1   cover: 1.047e-1 (arg 3',5 (m), t in [18.`6., 20.`6.])   tail: 1.047e-1
+    A bounded (2pi side)                       11  depth <= 0   [5,6]: 3.298e0   cover: 3.298e0 (arg 2',5 (2pi - |m|), t in [5.`6., 6.`6.])   tail: 3.299e0
+    A same limiting argument                    1  depth <= 0   [5,6]: 6.191e-1   cover: 6.191e-1 (arg 1,6 (m), t in [5.`6., 6.`6.])   tail: 6.257e-1
+    A same limiting argument (2pi side)         1  depth <= 0   [5,6]: 6.230e0   cover: 6.230e0 (arg 1,6 (2pi - |m|), t in [5.`6., 6.`6.])   tail: 6.283e0
+    B0 C pair                                   1  depth <= 0   [5,6]: 3.926e0   cover: 3.926e0 (Re 1 - 6, t in [5.`6., 6.`6.])   tail: 3.951e0
+    B0 levels                                  11  depth <= 0   [5,6]: 7.373e-1   cover: 7.373e-1 (Re 4' - 6, t in [5.`6., 6.`6.])   tail: 9.307e-1
+    B1 far-behind                             311  depth <= 0   [5,6]: 7.428e-1   cover: 7.428e-1 (T[4'] e1 (4',0)->(5,0) / (6,1), t in [5.`6., 6.`6.])   tail: 9.307e-1
+    B1 far-beyond                             358  depth <= 0   [5,6]: 1.009e0   cover: 1.001e0 (T[4'] e1 (4',0)->(5,0) / (3',-1), t in [18.`6., 20.`6.])   tail: 10.000e-1
+    B1 last edge                              128  depth <= 0   [5,6]: 7.127e1   cover: 7.127e1 (T[5] e29 (2,-6)->far / (3,-6), t in [5.`6., 6.`6.])   tail: 7.358e1
+    B1 plateau                                 42  depth <= 0   [5,6]: 2.440e0   cover: 2.440e0 (T[2'] e28 (1,1)->(3,-6) / (6,-6), t in [5.`6., 6.`6.])   tail: 3.129e0
+    B1 regular                                395  depth <= 0   [5,6]: 1.638e0   cover: 1.638e0 (T[4'] e12 (1,5)->(2',-2) / (4,-3), t in [5.`6., 6.`6.])   tail: 1.703e0
+    B1 same-level                             398  depth <= 0   [5,6]: 6.285e0   cover: 6.283e0 (T[4'] e1 (4',0)->(5,0) / (5,-1), t in [12.`6., 14.`6.])   tail: 6.283e0
+    B2 turn ~t                                 74  depth <= 0   [5,6]: 6.368e-1   cover: 6.306e-1 (T[4'] bend 1 at (5,0), t in [18.`6., 20.`6.])   tail: 6.283e-1
+    S3 partner behind A                        19  depth <= 0   [5,6]: 1.792e1   cover: 1.792e1 (T[2'] e16 (1,4)->(2',-3) / (6,-3) (behind), t in [5.`6., 6.`6.])   tail: 1.936e1
+    S3 partner beyond B                        19  depth <= 0   [5,6]: 2.579e1   cover: 2.579e1 (T[2'] e11 (3,-2)->(1,5) / (6,-2) (beyond), t in [5.`6., 6.`6.])   tail: 2.727e1
+    S4 non-vertical                             9  depth <= 0   [5,6]: 9.898e-1   cover: 9.898e-1 (T[4'] start (4',0)->(5,0) (non-vertical), t in [5.`6., 6.`6.])   tail: 9.974e-1
+  conditions that needed bisection: 0
+
+=== B3  margin against the enclosure error: R/(explicit part)   [191.5 s]
+  largest error-to-margin ratio over the cover: T[4'] bend 1 at (5,0) (B2 turn ~t), ratio 7.248e-4;  on the tails: 5.570e-17
+PASS  the enclosure errors are strictly smaller than the explicit margins everywhere (every ratio R/explicit < 1)
+
+=== B4  data   [191.5 s]
+[pkg] write -> <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8c23/c3-one/data/s8-cert-A-p2of3.m
+  wrote <user home>\tc-e8r2\scripts\e8-iritani\@project\work\route2e8\lr8c23\c3-one\data\s8-cert-A-p2of3.m sha256 2d48aab767fc08a5198507eb6281b6fc7097074bfcfe34fc55f776ef8f8473a6
+
+=== SUMMARY   [194.7 s]
+  checks: 14 passed, 0 failed;  controls: 0 of 0 detected;  run time 194.70000000000002 s;  memory 190 MB
+ALL CHECKS PASSED

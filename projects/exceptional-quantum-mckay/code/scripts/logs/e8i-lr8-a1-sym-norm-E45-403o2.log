@@ -1,0 +1,32 @@
+[tc-launch] running a1-sym.wls with args {E45:403/2, 10, 480, norm, a1} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8/a1/scripts/a1-sym.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8/a1/scripts/a1-sym.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8-a1-sym-norm-E45-403o2
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-corners-skeleton.m
+a1-sym.wls  Wed 21 Oct 2026 11:21:57  cases {{E4&E5, 403/2}}  n = 10 (and n + 4)  per-case limit 480 s  implementation norm  K = a1
+
+=== S0  the verbatim copy of a1's RE8   [1.8 s]
+PASS  a1-charts.wls sha256 32b0bdab94e8664fcc73cf082fbf45a6690ea9c82b09fc92a5955b510399b14f
+PASS  the definition of RE8 in a1-charts.wls (1379 characters) appears byte for byte in this script
+  a1's random coefficient draws (A, B, C, E): {4 + (5*I)/3, 5/3 + I/3, 3/4 + (3*I)/2, 3/4 + I/2}, {1/2 - (9*I)/4, 7/8 + I/2, 9/8 - (2*I)/9, 1 + (5*I)/8}
+PASS  the draws are a1's (a1-charts.log line 23): d1 = {4 + 5i/3, 5/3 + i/3, 3/4 + 3i/2, 3/4 + i/2}, d2 = {1/2 - 9i/4, 7/8 + i/2, 9/8 - 2i/9, 1 + 5i/8}
+
+=== case E4&E5 at L = 403/2   [4.8 s]
+  rate 1/2 (HAND 1/2), truncation 12, converged True, leading coefficient (2*aA*eE)/(bB*cC), a monomial: True   [74.9 s, max memory 189.9 MB]
+PASS  c1 E4&E5 L = 403/2: the symbolic computation finished within 480 s
+PASS  c2 E4&E5 L = 403/2: rate with symbolic A, B, C, E = the HAND rate 1/2 (the lower coefficients of R - 1 vanish identically), resolved below the truncation 12, converged (n vs n + 4)
+PASS  c3 E4&E5 L = 403/2: the leading coefficient of R - 1 equals the HAND prediction (2*aA*eE)/(bB*cC)
+  divisors: 3 distinct leading coefficients, e.g. Short[{bB, cC/bB, eE}, 2]
+PASS  c4 E4&E5 L = 403/2: every divisor's leading coefficient (3 distinct, all steps, n and n + 4) is a nonzero monomial in aA, bB, cC, eE (the computation specialises at every nonzero (A, B, C, E))
+  validation against a1's RE8 at the draws (equal, common truncation in delta): d1 {True, 12}, d2 {True, 12} (n);  d1 {True, 12}, d2 {True, 12} (n + 4)
+PASS  c5 E4&E5 L = 403/2: the symbolic R (n and n + 4) specialised at a1's draws d1, d2 equals a1's RE8 with those numbers up to the common truncation, which lies above the rate
+
+=== controls (the check code on altered input; on the first finished case)   [80.2 s]
+PASS  CONTROL detected: the rate code detects a lower order: R - 1 + s^(2 rate - 1) for E4&E5 at L = 403/2
+PASS  CONTROL detected: the validation detects a wrong specialisation: the symbolic R at d1 against a1's RE8 at d2 (E4&E5, L = 403/2)
+PASS  CONTROL detected: the leading-coefficient comparison detects a wrong prediction (the prediction times 1 + aA)
+PASS  CONTROL detected: the monomial test detects a non-monomial divisor (the first recorded divisor times aA + eE)
+[pkg] write -> <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/data/a1-sym-norm-E45-403o2.m
+  wrote data/a1-sym-norm-E45-403o2.m
+
+=== SUMMARY   [80.2 s]
+  checks: 12 passed, 0 failed;  controls: 4 of 4 detected;  run time 80.2 s;  max memory 189.9 MB
+ALL CHECKS PASSED

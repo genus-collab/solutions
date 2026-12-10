@@ -1,0 +1,402 @@
+E8 LARGE RADIUS (STAGE 3), STAGE C1 (workflow lr8c1) -- AGENT c1-pre: THE GLOBAL STEPS 1, 5, 6, THE POLYNOMIAL D, THE S_3 STANAGE TASK, THE
+NUMERICAL SANITY SCRIPT
+===========================================================================================================================================
+15 Oct 2026, desktop.  Folder: LR8C1/c1-pre (LR8C1 = SP/lr8c1, SP = <scratch-root>/
+982b2be2-b8c5-49bd-9ef9-8b07914ada2b/scratchpad).  Nothing under P or <user home>/tc-local was written or run, except the runner
+P/work/e6i/run-wl-par.sh (one kernel at a time, limits <= 540 s; the longest run 158 s; one development run hit its own 300 s limit, section 11).
+Kinds: HAND (proved by hand here or in a cited reviewed note), EXACT (machine identity / exact rational inequality, script and log named),
+NUM (numerical, not part of any proof), INFER (my inference), OPEN.  P = G:/My Drive/Projects/TypeECRC; LR8 = P/work/route2e8/lr8;
+F = P/cluster/e8-track-final/e8-track-survey.  The E7 role mirrored: P/work/route2e7/lr7c1/c1-pre (REPORT, scripts).
+
+VERDICT (DONE_WITH_GAPS: the gaps are the S_3 Stanage task, the C pair and the corner agents' own steps; nothing in my steps failed)
+ (i)   STEP 1 FOR E8 (the exact reduction) is stated in section 1 and proved: HAND arguments plus exact identities, machine-checked in
+       steps156-a.wls (78 checks, 16/16 controls, 33.8 s).  The Levi identities S_i = s_i + R_i for i = 1, 2, 4, 5, 6, 7, 8 are BOUND BY SHA256
+       to their full-expansion proof in LR8/a1 (a1-levi.wls b76da8b5, logs a1-levi.log ed5d9634 and a1-levi-B.log cb2e01a1, data dd7b1025 and
+       b70a4b0b; checked in steps156-a A2(b)), and were REPRODUCED by my Stanage task script on the desktop (all seven: ALL CHECKS PASSED).
+       S_3 = w3 + R_3 is OPEN: it is the Stanage task stanage/levi-S3 (section 7), so the VALUE formula Lambda = e^{<omega_3, X>} (sigma_3 -
+       w3 - R_3) used by every corner agent is CONDITIONAL on that task until it returns.  The E8 analogue of lem:E6Isamedisc (a) is in the
+       project: lem:E8Icover (a), LR8/pl/PL-E8-notes.txt Lemma 1.4 (a) (7448dfcc; a rank-generic HAND transfer, reviewed by LR8/v-rev section 5),
+       at X = X(t), which is off the walls (notes 1.2; my A6 check <beta, d> >= 1); written out for the line in section 2.
+ (ii)  THE POLYNOMIAL D (section 3).  As used by the certificate (F's e8-def.wl eb9175cb): D(Lambda; t) = -337500 prod_b (Lambda - u_b(t)),
+       a_m(t) = sum_{|k| <= K_m} B_{m,k} e^{k t}, K = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0), the balls 28904148 enclosing the
+       exact file 6d98e6c6.  By HAND (numbers EXACT in A6): deg_Lambda D <= 9 and the Lambda^9 coefficient is the coefficient c_9 of y_3^9 in
+       Disc, a constant independent of t and X (from (2 rho)_3 = 270, (omega_i)_3 = (10, 20, 30, 24, 18, 12, 6, 15)).  Its value a_9 = -337500
+       is row 9 of the exact file (EXACT, re-read; = crt.log:34, also checked); independently -337500 = -1/prod_p lambda*_p (EXACT), which C1
+       itself forces.  D(0; t) = Delta(X(t)) != 0 for t > 0 (HAND).
+ (iii) STEP 5 FOR LABELS ON DIFFERENT LEVELS (section 4) is PROVED for t0 = 5 (and for the fall-back times 21/4, 11/2, 23/4, 6) under the
+       hypothesis E_b(t0) <= 1/100 for every b, in exact rational arithmetic (steps156-b.wls, 45 checks, 5/5 controls).  It suffices that
+       Ebar_a + Ebar_b < m_ab for the 35 pairs; the smallest margin is m = 3.42060983 (C-+ against E2&E1, levels 199 -> 200, twice).  The five
+       gap-1 level pairs at t0 = 5: 199-200 (C-, C+ vs E2&E1) 3.42060983; 200-201 (E2&E1 vs E4&E5) 4.98284448; 201-202 (E4&E5 vs p8) 4.99652751;
+       202-203 (p8 vs E5&E6) 4.46193385; 203-204 (E5&E6 vs p1) 4.98511635 (exact rationals in data/e8-steps156.m, here rounded down).  The C pair
+       (same level 199) is NOT covered (c1-node).  Data file data/e8-steps156.m (sha256 4f80d456..., with sepCheck).
+ (iv)  STEP 6 (continuity and lifts) is written for E8 in section 5 (HAND); it needs only (a) and E_b(t0) < pi.
+ (v)   The numerical sanity script steps156-c.wls works (section 6; NOT part of the proof): on the mock files 603 checks, 260/260 controls; on
+       the SNAPSHOT of 17:37 (eight corners; E6&E7 had no file yet) 603 checks, 260/260 controls, ALL CHECKS PASSED: every truth value lies in its
+       enclosure at t = 5, 6, 8, 10, 12, 16, 20, every control falls outside, and the real bounds are sharp (|theta|/E up to 1.000 at t = 20 for
+       E4&E5, E5&E6, p8; 0.9965-0.9997 at t = 5 for p1, p8, E4&E5, E5&E6).  The exact assembly steps156-d.wls on the same snapshot: 27 of 35
+       pairs decided and passed (all pairs not involving E6&E7), "NOT YET COMPLETE" (E6&E7 pending).
+ THE S_3 STANAGE TASK (section 7, stanage/levi-S3/): levi-S3.wls (cbd952ba, frozen) with the two inputs and README-TASK.txt; PILOTED on S_3
+       itself (first 3000 monomials, checkpoint + resume) and VALIDATED on S_1, S_2, S_4 (with stop and resume), S_5..S_8 and a control on S_4.
+       Projection: 19-27 min of desktop-kernel time for the full S_3 (measured rate, linear assumption), memory 1-2 GB (INFER).
+ FINDING F1 (MINOR, record; affects a1's cost figures and the proposed Stanage form, no proof): a1-levi.wls's monomial list is WRONG for S_3:
+       MonomialList with W3 -> 1/wI returns the whole of S_3 as one element (s_3 = W3 becomes 1/wI), so (a) the form "a1-levi.wls 3 noL1 500"
+       would expand all of S_3 in ONE Expand call (59 million generated terms at about 4 KB each: it would not run in 8 GB), and (b) a1's swell
+       113,721,769 (LR8/a1 REPORT 2.1 and section 6; the brief, section 2) is that element's product of arm counts at the maximal exponents; the
+       true number is 59,082,082 (122 x, not 235 x, the final size), so the 34-41 min projection rested on a wrong count.  Reproduced in the
+       pilot log ("[record]" line).  The seven identities i != 3 and their counts are unaffected (reproduced).  Fixed in levi-S3.wls.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+0. NOTATION (as LR8/a1, e8-corners.m 05571af1; every entry of the brief's corner table checked against the file: steps156-a A7, all nine rows)
+ Project labelling of E8: chain 1-2-3-4-5-6-7, node 8 on 3, trivalent node 3; arms {2,1} (A2, cubic), {4,5,6,7} (A4, quintic), {8} (A1).
+ x_k = <alpha_k, X>, X(t) = xi + t d, <alpha_k, xi> = -2 pi i marks_k/120, marks = (2,4,6,5,4,3,2,3), d = dd = (2,1,1,2,1,1,1,3); s = e^{-t/2};
+ Q_k = e^{-x_k} = e^{pi i marks_k/60} s^(2 dd_k) (|Q_1| = |Q_4| = s^4, |Q_8| = s^6, the others s^2); r = e^{-x_3/2} = e^{i pi/20} s, r^2 = Q_3
+ (x_3 = t - i pi/10, A7).  Weights in root coordinates; u = (u_1..u_8) the fundamental characters (the tracker's recipe), Y_i the orbit sums of
+ omega_i, w_j = e^{<omega_j, X' - X>}, S_i(Q, w) = sum over omega in W(omega_i) of Q^(omega_i - omega) w^(Cart . omega), sigma_i := S_i(Q, 1).
+ Arm variables: e1 = w1, e2 = Q1 w2/w1, e3 = Q1 Q2 w3/w2; f1 = w7, f2 = Q7 w6/w7, f3 = Q7 Q6 w5/w6, f4 = Q7 Q6 Q5 w4/w5, f5 = Q7 Q6 Q5 Q4 w3/w4;
+ g1 = w8, g2 = Q8 w3/w8.  Levi symbols: a1 = e_1(e), a2 = e_2(e)/Q1, b1 = e_1(f), b2 = e_2(f)/Q7, b3 = e_3(f)/(Q7^2 Q6), b4 = e_4(f)/(Q7^3 Q6^2 Q5),
+ g = g1 + g2; s = (s_1..s_8) = (a1, a2, w3, b4, b3, b2, b1, g); R_i = S_i - s_i of agent lr (P/work/route2e8/s0/lr/data/e8-levi-i.m).
+ Corners (label, level): C- (6, 199), C+ (1, 199), E2&E1 (4', 200), p1 (2', 204), E4&E5 (5, 201), E5&E6 (4, 203), E6&E7 (3, 206), p7 (2, 210),
+ p8 (3', 202).  ell1_b(t) = L_p t + i pi phaseOverPi_p + logLambdaStarCanonical_p + Log(1 + c_p); kappa_p = e^{<varpi_p, X>}, <varpi_p, X(t)> =
+ L_p t + i pi phaseOverPi_p exactly (A7), exp(logLambdaStarCanonical_p) = lambda*_p exactly (A7).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+1. STEP 1 FOR E8: THE EXACT REDUCTION
+
+STATEMENT (Step 1, E8).  Let t > 0 and X = X(t).
+ (1) Let (a1, a2, b1, b2, b3, b4, g) in C^7 and w3 in C^* solve the BASE SYSTEM
+        (a1, a2, b4, b3, b2, b1, g) = (sigma_1, sigma_2, sigma_4, sigma_5, sigma_6, sigma_7, sigma_8) - (R_1, R_2, R_4, .., R_8)(a1, a2, b1, .., b4, g, w3).
+     Let (e1, e2, e3), (f1, .., f5), (g1, g2) be the roots, in any order, of the ARM POLYNOMIALS
+        mu^3 - a1 mu^2 + Q1 a2 mu - Q1^2 Q2 w3,
+        mu^5 - b1 mu^4 + Q7 b2 mu^3 - Q7^2 Q6 b3 mu^2 + Q7^3 Q6^2 Q5 b4 mu - Q7^4 Q6^3 Q5^2 Q4 w3,
+        mu^2 - g mu + Q8 w3
+     (all roots are nonzero, since w3 != 0).  Put w1 = e1, w2 = e1 e2/Q1, w4 = f1 f2 f3 f4/(Q7^3 Q6^2 Q5), w5 = f1 f2 f3/(Q7^2 Q6), w6 = f1 f2/Q7,
+     w7 = f1, w8 = g1, and let X' be the point of T = h/2 pi i Q^vee with e^{<omega_j, X' - X>} = w_j (unique: the omega_j are a Z-basis of the
+     character lattice P of T; E8 is unimodular).  Then X' lies in the fibre F_X(Lambda) := {X' : u_i(X') = u_i(X), i != 3, u_3(X) - u_3(X') = Lambda}
+     with Lambda = e^{<omega_3, X>} (sigma_3 - S_3(Q, w)), which equals
+        Lambda = e^{<omega_3, X>} (sigma_3 - w3 - R_3(a1, .., g, w3))      GIVEN THE LEVI IDENTITY S_3 = w3 + R_3 (OPEN: Stanage task levi-S3),
+     and D(Lambda; t) = Delta(X').
+ (2) e^{<alpha_j, X'>} = e1/e2, e2/e3, e3 f5 g2/(Q1 Q2 ... Q8 w3), f4/f5, f3/f4, f2/f3, f1/f2, g1/g2 for j = 1, ..., 8; the node monomial is also
+     w3^2/(Q3 w2 w4 w8).  The 14 positive roots of the Levi subsystem A2 + A4 + A1 (alpha_3-coordinate 0) correspond bijectively to the
+     3 + 10 + 1 pairs i < j of arm variables of one arm, with e^{<beta, X'>} = x_i/x_j.
+ (3) Hence: if an arm polynomial has a multiple root (x_i = x_j for some i < j in one arm), or the NODE CONDITION
+        e3 f5 g2 = Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 w3   (equivalently w3^2 = Q3 w2 w4 w8)
+     holds, then X' lies on a reflection wall, Delta(X') = 0, and Lambda is a root of D(.; t).  The seven arm corners' conditions are the walls
+     of their rootBeta (E2&E1: e2 = e3, alpha_2; p1: e1 = e2, alpha_1; E4&E5: f4 = f5, alpha_4; E5&E6: f3 = f4, alpha_5; E6&E7: f2 = f3,
+     alpha_6; p7: f1 = f2, alpha_7; p8: g1 = g2, alpha_8), the C corners' the wall of alpha_3 (A4, checked against the table's cornerArm/rootBeta).
+ (4) Conversely, every point X' of F_X(Lambda) arises in this way: with w_j := e^{<omega_j, X' - X>} and e, f, g defined from w as in section 0,
+     the arm variables are the roots of the arm polynomials and (a1, .., g, w3) solves the base system (this uses only S_i = s_i + R_i, i != 3).
+ A corner agent's wall map F_b has as fixed points exactly solutions of the base system together with the corner condition (a double root of
+ the corner arm, or the node condition at C-+); by (1)-(3) each fixed point gives a root of D(.; t), whose VALUE is given by the formula in (1).
+
+PROOF.  (a) Bookkeeping: for omega in W(omega_i), <omega, X'> = <omega_i, X> - <omega_i - omega, X> + <omega, X' - X>, and <omega, X' - X> =
+(Cart . omega) . (fw . (x' - x)) because Cart is symmetric and Cart . fw = 1; so e^{<omega, X'>} = e^{<omega_i, X>} Q^(omega_i - omega) w^(Cart . omega)
+and Y_i(X') = e^{<omega_i, X>} S_i(Q, w), with omega_i - omega in Z_{>=0}^8 [A1, EXACT: the symbolic identity; all 881760 weights].
+(b) Levi form: S_i(Q, w) = s_i + R_i(a1, .., g, w3) as Laurent polynomials in w, where a1, .., g are the normalised elementary symmetric functions of
+the arm variables written as Laurent monomials in w [EXACT for i != 3: LR8/a1 L2, bound in A2(b); OPEN for i = 3].
+(c) Vieta: prod (mu - e_i) etc. are the three arm polynomials with these coefficients [A3, identities in mu, w, Q]; for arbitrary nonzero roots
+with the product relations (constant terms), the w defined in (1) return exactly these roots as the arm monomials [A3].  So for the X' of (1),
+S_i(Q, w) = s_i + R_i evaluated at the solution = sigma_i for i != 3 by the base system; hence Y_i(X') = e^{<omega_i, X>} sigma_i = Y_i(X) for
+i != 3 (at X' = X all w_j = 1), and Y_3(X) - Y_3(X') = e^{<omega_3, X>} (sigma_3 - S_3(Q, w)), = e^{<omega_3, X>} (sigma_3 - w3 - R_3) given (b)
+for i = 3.
+(d) Lemma 0 (LR8/a1 F0, HAND, the E7 Lemma 0 transferred; its data EXACT in A5): Cart^-1 > 0 entrywise and ht(omega_i) = 46, 91, 135, 110, 84,
+57, 29, 68, so omega_3 has the largest height; a dominant weight with a nonzero omega_3-coefficient has height >= 135; with the unitriangularity
+of the tracker's u_i over the orbit sums (EXACT: USTRUCT (A2), cited in PL-E8-notes 1.3), u_i = Y_i + P_i(Y_j : j != 3) for every i (for i != 3
+all weights below omega_i have height < 135; for i = 3 the lower dominant weights have height < 135).  So the family {Y_i(X') = Y_i(X), i != 3}
+with Lambda = Y_3(X) - Y_3(X') equals the family {u_i(X') = u_i(X), i != 3} with Lambda = u_3(X) - u_3(X'), u(X') = u(X) - Lambda e_3, and
+D(Lambda; t) = Disc(u(X')) = Delta(X').
+(e) Frame monomials [A4]: alpha_j = sum_k Cart[j,k] omega_k gives e^{<alpha_j, X'>} = (1/Q_j) prod_k w_k^Cart[j,k]; with the w of (1) these are
+the stated ratios (identities in the roots, the product relations used).  If x_i = x_j in one arm, the Levi root beta with e^{<beta, X'>} =
+x_i/x_j has e^{<beta, X'>} = 1; under the node condition e^{<alpha_3, X'>} = 1.  Either way Delta(X') = prod_beta (1 - e^{<beta, X'>}) = 0.
+(f) Converse: (a)-(d) read backwards (definitions of e, f, g from w; Vieta; the Levi form for i != 3).  QED (conditional part: the value formula)
+
+Checks (steps156-a.wls be529ee8, log logs/steps156-a.log a7d07752: 78 passed, 0 failed, 16/16 controls, 33.8 s, 254 MB):
+ A0  Cart symmetric, Cart . fw = 1, fw > 0; the Dynkin diagram; each generated orbit contains omega_i, is closed under s_1..s_8, consists of
+     distinct weights of one norm, sizes 2160, 69120, 483840, 241920, 60480, 6720, 240, 17280 = |W| / |W_i| (stabilisers D7, A1xA6, A2xA4xA1,
+     A4xA3, D5xA2, E6xA1, E7, A7), so it IS W omega_i; 240 roots, 120 positive, marks = theta = omega_7.  Control: one moved weight breaks closure.
+ A1  the bookkeeping identity (symbolic c, y); omega_i - omega >= 0 for all 881760 weights.  Control: fw replaced by Transpose[Cart].
+ A2  (a) R_1..R_8: 61, 1312, 12133, 3854, 944, 158, 15, 311 monomials, polynomials in (a1, a2, b1..b4, g, 1/w3, Q) with nonzero integer
+     coefficients; Q3 in every monomial; 2 (Q3-exponent) + (w3-exponent) >= 1 (minimum 1 for each i: the C-corner condition); w3-exponent ranges;
+     grade-0 parts = s.  Control: R_5 + Q3^2 a1 g/w3^4 detected.  (b) the binding to LR8/a1 (sha256 of a1-levi.wls, a1-lib.wl, both logs, both
+     data files; the logs: ALL CHECKS PASSED, no FAIL line, the eight Levi sha256 prefixes, the L2 PASS line of their orbits; the data: identity
+     -> True, expanded = orbit terms = orbit size for i = 1, 2, 4, 5, 6, 7, 8; S_3 not among them).  Controls: one wrong recorded sha256; asking
+     the B log for orbit 3.
+ A3  the three arm polynomials (Vieta), the inverse construction.  Control: a wrong constant term of the quintic.
+ A4  the eight frame monomials, the node monomial in both forms, the 14-root Levi bijection, the corners' walls.  Controls: the inner-root node
+     form without Q8; the E4&E5 pair against alpha_5.
+ A5  heights of the omega_i, positivity of Cart^-1.
+ A6  section 3.  A7  the corner table against the brief (all nine rows), L_p = varpi . dd, phaseOverPi = -(varpi . marks)/60, varpi - omega_3 >= 0
+     and kappa_p/kappa_C, exp(logLambdaStarCanonical) = lambda*, the A1..A4 critical values (-1/4, 4/27, -27/256, 256/3125) as discriminant
+     zeros, the node model, x_3 = t - i pi/10 and r, labels and tracker order, the levels and the five gap-1 level pairs.  Controls: -256/3125
+     is not an A4 critical value; E4&E5 on level 200 breaks distinctness.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+2. THE E8 ANALOGUE OF lem:E6Isamedisc
+
+WHAT THE PROJECT HAS.  LR8/pl/PL-E8-notes.txt (7448dfcc, agent pl of lr8, reviewed "read in full" by LR8/v-rev section 5): 1.2 "The path is off
+the walls [HAND]"; 1.3 the invariant ring Z[P]^W = Z[u_1..u_8] [EXACT + HAND: USTRUCT (A2) unitriangular, (A4) exact identity; Bourbaki VI.3.4
+Thm 1]; LEMMA 1.4 (lem:E8Icover) (a) "every fibre {X' in F_X : Lambda(X') = Lambda} is one W-orbit, D(Lambda; X) = Delta(X') on it; Lambda in
+Crit(X) iff the fibre meets a wall; 0 is not in Crit(X)", [HAND, transfer: the proof of lem:E6Icover is rank-generic].  (Checked by text in A6.)
+STATEMENT (E8).  Let Delta(X') = prod over the 240 roots of (1 - e^{<beta, X'>}), Disc in Z[y_1..y_8] the unique polynomial with Disc(u(X')) =
+Delta(X') (it exists and is unique since Delta is W-invariant with integer coefficients and Z[P]^W = Z[u_1..u_8] is a polynomial ring), and
+D(Lambda; t) := Disc(u(X(t)) - Lambda e_3).
+ (a) [HAND: lem:E8Icover (a) at X = X(t)] For every t > 0, a number Lambda is a root of D(.; t) iff the fibre F_{X(t)}(Lambda), which is one W-orbit
+     in T, meets a reflection wall; and D(Lambda; t) = Delta(X') for every X' in it.  In particular the critical values u_b(t) are roots of D(.; t).
+ (b) [EXACT, the certificate of the coefficient bundle e8-coef run 1] D(Lambda; t) = sum_{m=0}^9 a_m(t) Lambda^m, a_m(t) = sum_{|k| <= K_m} b_{m,k}
+     e^{k t}, b_{m,k} in Z[zeta_120], b_{m,-k} = conj b_{m,k}, K as above; a_9 = -337500; D(Lambda; 0) = 337500 (2 - Lambda)^5 (2 + Lambda)^4 (the
+     exact file 6d98e6c6; crt.log f4720a28: 29 checks, 4/4 controls, lines 34 and 38).  (c) [EXACT, d1 tracker-REPORT section 2 (a)] the
+     tracker's ball file 28904148 (sourceHash 6d98e6c6) contains every b_{m,k} (e8-coefballs.wls, 14 PASS).
+ (d) [HAND] D(0; t) = Delta(X(t)) != 0 for t > 0.  Consequently D(.; t) has exactly nine roots counted with multiplicity, for every t.
+PROOF.  (a) is lem:E8Icover (a) at X = X(t): u : T -> C^8 is onto with the W-orbits as fibres (Nullstellensatz and averaging; orbits are separated
+by W-invariants), the fibre over Lambda is u^{-1}(u(X) - Lambda e_3), on which Disc(u(X) - Lambda e_3) = Disc(u(X')) = Delta(X'), and Delta(X') = 0
+iff e^{<beta, X'>} = 1 for some root beta.  X(t) is off the walls for t > 0: Re <beta, X(t)> = t <beta, d> with <beta, d> = beta . dd >= 1 for
+beta > 0 (A6), so |e^{<beta, X(t)>}| != 1.  (b), (c): the cited certificates (their status as recorded there: the exact file comes from the family
+route mod 12 primes and the CRT under a coordinate bound that, per d0 coef-REPORT:88, "rests on the user's T_k data as an input, like the curve
+itself"; F4).  (d): section 3.  The degree statement does not need (b): section 3.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+3. THE POLYNOMIAL D (task (ii))
+DEFINITION AS USED BY THE CERTIFICATE.  F/work/route2e8/cert8/tracker/e8-def.wl (eb9175cb; read as text, never run): "D(Lambda; t) = -337500
+prod_b (Lambda - u_b(t)), a_m(t) = sum_{|k| <= K_m} B_{m,k} e^{k t} (q = e^t: the coefficient file has step 1), K = (1824, 1625, 1426, 1226, 1025,
+823, 620, 416, 210, 0)", "D(Lambda; 0) = -337500 (Lambda - 2)^5 (Lambda + 2)^4", nine labels {1, 2, 2', 3, 3', 4, 4', 5, 6}; the tracker reads the
+balls tracker/data/e8-coef.m (28904148: deg 9, step 1, the same K, B_9 = {{-337500, 0}}, sourceHash 6d98e6c6) which enclose the exact
+coefficients cert8/data/e8-coef.m (6d98e6c6: b_{m,k} = sum_l coords[[m+1, k+K_m+1, l+1]] zeta120^l, l = 0..31) [A6].
+DEGREE AND LEADING COEFFICIENT (HAND; the numbers EXACT in A6).  Write Disc = sum_n c_n y^n.  Each u_i = e^{omega_i} + (terms e^mu, mu < omega_i), so
+u^n = e^{n.omega} + lower, n.omega := sum n_i omega_i, and n -> n.omega is injective.  If n* is maximal for dominance among the n with c_n != 0, the
+coefficient of e^{n*.omega} in Disc(u) = Delta is c_{n*} != 0 (a term e^{n*.omega} of u^n forces n.omega >= n*.omega, hence n = n*), so n*.omega
+is a weight of Delta.  Every weight of Delta = prod_{beta>0} (2 - e^beta - e^-beta) has the form sum_{beta>0} eps_beta beta = 2 rho - sum_{beta>0}
+(1 - eps_beta) beta <= 2 rho (eps in {-1, 0, 1}).  Every n with c_n != 0 lies below a maximal one; hence n.omega <= 2 rho for all of them.  In the
+alpha_3 root coordinate: sum_i n_i (omega_i)_3 <= (2 rho)_3 with (omega_i)_3 = (10, 20, 30, 24, 18, 12, 6, 15) and (2 rho)_3 = 270 [A6]; so 30 n_3
+<= 270, n_3 <= 9, and n_3 = 9 forces n = 9 e_3 (all (omega_i)_3 >= 6 > 0).  Since D(Lambda; X) = sum_n c_n prod_{i != 3} u_i(X)^{n_i} (u_3(X) -
+Lambda)^{n_3}: deg_Lambda D <= 9 and the coefficient of Lambda^9 is (-1)^9 c_{9 e_3}, an integer constant independent of t and of X.
+VALUE.  a_9 = -337500: row m = 9 of the exact file is the single coordinate vector -337500 e_1 at k = 0 [A6, re-read; crt.log line 34 "PASS (3)
+a_9 = -337500 exactly (k = 0 only, ...)" checked by text].  INDEPENDENTLY, once C1 (a), (b) hold for t >= t0 (Steps 3-5 use only deg <= 9 and
+D(0; t) != 0, not the value): Delta(X(t)) = D(0; t) = a_9 (-1)^9 prod_b u_b(t), Delta(X(t)) = e^{<2 rho, X(t)>} prod_{beta>0} (1 - e^{-<beta, X(t)>})^2
+(120 positive roots, (-1)^120 = 1), prod_p kappa_p = e^{<sum_p varpi_p, X>} = e^{<2 rho, X>} [A6: sum_p varpi_p = 2 rho = (92, 182, 270, 220, 168,
+114, 58, 136)], and u_b = kappa_p lambda*_p (1 + c_p) rho_b with c_p, Log rho_b -> 0 and lambda*_{C-+} -> 1; letting t -> infinity, a_9 =
+-1/prod_p lambda*_p(r = 0) = -1/((-1/4)^3 (4/27)^2 (-27/256) (256/3125)) = -337500 [A6 EXACT].  The two values agree.  Further exact consistencies
+[A6]: K_m = the sum of the 9 - m largest levels (210, 210 + 206, ..., 1824 = <2 rho, d>), as the Newton polygon of D requires; D(Lambda; xi) =
+337500 (2 - Lambda)^5 (2 + Lambda)^4 from the column sums of the exact file (control: exponents exchanged).
+D(0; t) = Disc(u(X(t))) = Delta(X(t)) != 0 for t > 0 (section 2).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+4. STEP 5: LABELS ON DIFFERENT LEVELS (task (iii))
+
+STATEMENT.  Let t0 = 5 and s0 = 41043/500000 (certified: sum_{k<=60} (5/2)^k/k! > 1/s0, so s0 > e^{-5/2}).  For each corner p let E_p(t) be a
+polynomial in s with non-negative coefficients, and Ebar_p := E_p at s0 (so E_p(t) <= Ebar_p for all t >= t0; also E_p(t) <= E_p(t0)).  If for every
+pair {a, b} of corners on different levels
+        Ebar_a + Ebar_b < m_ab          (m_ab: the table below; in particular if E_p(t0) <= 1/100, or Ebar_p <= 1/100, for every p),
+then for every t >= t0 the sets D_a(t) = exp(ell1_a(t) + closed disc(0, E_a(t))) and D_b(t) are disjoint: every point of the set of the higher
+level has strictly larger modulus.  The same holds for t0 = 21/4, 11/2, 23/4, 6 with s0 = 72441/1000000, 63929/1000000, 28209/500000,
+49789/1000000 and the margins t0Alt of data/e8-steps156.m (smallest 3.69650, 3.96860, 4.23752, 4.50379, all C-+ / E2&E1).
+PROOF.  Re ell1_p(t) = L_p t + l_p + v_p(t) + Re Log(1 + c_p(t)), with l_p := log|lambda*_p| at r = 0 (C: 0, A1: -log 4, A2: -log(27/4), A3:
+-log(256/27), A4: -log(3125/256); Re logLambdaStarCanonical = l_p exactly: check B0) and v_p := 2 log|1 -+ r| at C-+ (0 elsewhere).  For t >= t0,
+s = e^{-t/2} <= s0: |c_p(t)| <= cbar_p(s) (|Q_k| = s^(2 dd_k), |r| = s exactly; cbar_C = s^3 + s^5 + s^7, cbar_E2E1 = 2 s^2 + s^4/2, cbar_p1 =
+3 s^4/2, cbar_E4E5 = s^2/2 + 2 s^4, cbar_E5E6 = 13 s^2/6, cbar_E6E7 = 25 s^2/12, cbar_p7 = 5 s^2/4, cbar_p8 = 2 s^6: check B0); cbar_p(s0) < 1/2 and
+s0 < 1/2, so 1 + c_p and 1 -+ r stay in the disc |z - 1| < 1/2 where the principal Log is continuous, and |Log(1 + z)| <= sum_k |z|^k/k <= |z|/(1 - |z|)
+(series of the principal Log, |z| < 1).  Hence |v_p + Re Log(1 + c_p)| <= delta_p(s) := cbar_p(s)/(1 - cbar_p(s)) (+ 2 s/(1 - s) at C-+), increasing
+in s on (0, s0].  For L_a < L_b:
+   Re ell1_b(t) - Re ell1_a(t) >= (L_b - L_a) t - |l_b - l_a| - delta_a(s) - delta_b(s) >= m_ab := (L_b - L_a) t0 - U_ab - delta_a(s0) - delta_b(s0),
+with U_ab >= |l_b - l_a| = |log y_ab|, y_ab = |lambda*_b/lambda*_a| (r = 0), certified by sum_{k<=60} U^k/k! > max(y, 1/y) (positive terms).
+A point of D_p(t) has log-modulus Re ell1_p + Re z, |z| <= E_p(t), in [Re ell1_p - E_p(t), Re ell1_p + E_p(t)], so the log-moduli of D_b(t)
+exceed those of D_a(t) by at least m_ab - E_a(t) - E_b(t) >= m_ab - Ebar_a - Ebar_b > 0.  Under E_p(t0) <= 1/100 for all p the same holds with
+E_a(t) + E_b(t) <= E_a(t0) + E_b(t0) <= 2/100 < m_ab (E_p is non-increasing in t).  QED (every inequality decided in exact rationals; steps156-b.wls).
+
+delta_p(s0) at t0 = 5: C-+ 0.1794105 (of which 2 s0/(1 - s0) = 0.178853), E2&E1 0.0136836, p1 6.81e-5, E4&E5 0.0034719, E5&E6 0.0148155,
+E6&E7 0.0142376, p7 0.0084942, p8 6.12e-7.  Certified log bounds U: log 4 < 1.386296, log(27/16) < 0.52325, log(27/4) < 1.909544, log(1024/729)
+< 0.3398, log(64/27) < 0.863048, log(84375/65536) < 0.252673, log(256/27) < 2.249342, log(3125/1728) < 0.592471, log(3125/1024) < 1.115719,
+log(3125/256) < 2.502014.
+MARGINS m_ab AT t0 = 5 (exact rationals in data/e8-steps156.m; here rounded DOWN), all 35 pairs other than {C-, C+}, sorted (C-+: the same for
+C- and for C+):
+   C-+ (199) - E2&E1 (200)   3.420609   p8 (202) - E5&E6 (203)     4.461933   E2&E1 (200) - E4&E5 (201)   4.982844   E5&E6 (203) - p1 (204)   4.985116
+   E4&E5 (201) - p8 (202)    4.996527   C-+ - E4&E5                8.430821   E4&E5 - E5&E6               9.458462   p8 - p1                  9.476681
+   p1 (204) - E6&E7 (206)    9.645894   E2&E1 - p8                 9.986315   C-+ - p8                   13.434292   E2&E1 - E5&E6           14.44825
+   E4&E5 - p1               14.47321    E5&E6 - E6&E7             14.631146   C-+ - E5&E6                17.896229   p8 - E6&E7              19.122713
+   E2&E1 - p1               19.462998   E6&E7 (206) - p7 (210)    19.724595   C-+ - p1                   22.910977   E4&E5 - E6&E7           24.119242
+   E2&E1 - E6&E7            29.10903    p1 - p7                   29.398966   C-+ - E6&E7                32.557009   E5&E6 - p7              34.384219
+   p8 - p7                  38.875786   E4&E5 - p7                43.872314   E2&E1 - p7                 48.862103   C-+ - p7                52.310081
+ The five gap-1 LEVEL pairs (six corner pairs): 199-200 3.42060983 (= 5 - 1.386296 - 0.1794105 - 0.0136836, for C- and for C+), 200-201
+ 4.98284448, 201-202 4.99652751, 202-203 4.46193385 (= 5 - 0.52325 - 6.1e-7 - 0.0148155), 203-204 4.98511635.  The hypothesis E_p <= 1/100 is far
+ stronger than needed: Ebar_p < 1.71 for all p would do at t0 = 5.  Controls (all detected): an s0 below e^{-5/2}; a log bound below log(3125/256);
+ E4&E5 put on the level 200 of E2&E1 (that margin becomes negative); t0 = 1 (smallest margin -8.06); |Log(1 + z)| <= |z| is false at z = -3/10
+ (the factor 1/(1 - |z|) is needed).  At t0 = 3/2 the margins of C-+ / E2&E1, C-+ / E4&E5 are negative (printed, not a check).
+THE DATA FILE data/e8-steps156.m (4f80d456): "t0" -> 5, "s0", "pairs" (35 entries: a, b, labels, La, Lb, y, U, deltaA, deltaB, margin),
+"minMargin", "gap1Pairs", "cbar", "delta", "absLamStar", "level", "label", "condition", "hypothesis", "holdsUnderHypothesis" -> True, "sepCheck"
+(Function: sepCheck[ebar], ebar an Association corner -> rational upper bound of sup_{t >= 5} E_p(t), returns <|"ok" -> .., "failing" -> {..}|>),
+"t0Alt" (21/4, 11/2, 23/4, 6), "cPair" (not covered), "step1", "step5", "step6", "polynomialD" (the statements), "scripts", "note".  For any other
+t0 use marginsFor[t0, levTab, chk] of c1pre8-lib.wl.
+STEP 5 AS A WHOLE (HAND, for the final assembly).  If (1) each D_p(t) contains a root of D(.; t) (the corner agents' Steps 3-4 via Step 1, the
+value formula given S_3), (2) the nine sets are pairwise disjoint (this section for the 35 pairs, c1-node for {C-, C+}), (3) deg_Lambda D <= 9 and
+(4) D(0; t) = Delta(X(t)) != 0 (section 3), then D(.; t) is a nonzero polynomial of degree <= 9 with at least nine distinct roots, so it has
+degree exactly 9, each D_p(t) contains exactly one root, every root is simple, and D(Lambda; t) = a_9 prod_p (Lambda - u_p(t)).  This does not
+use the value of a_9 (which then follows, section 3).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+5. STEP 6: CONTINUITY AND LIFTS (task (iv); HAND; the E7 proof, with nine roots and a_9)
+Assume (a) of the claim for every t >= t0 and E_p(t0) < pi for every p (implied by E_p(t0) <= 1/100; pi > 3 by the inscribed hexagon).
+(1) CONTINUITY.  The coefficients a_m(t) are continuous (finite sums of exponentials) and a_9 != 0 is constant.  Fix t1 >= t0 and p.  The set
+D_p(t1) is disjoint from the compact sets D_c(t1), c != p, so delta := dist(u_p(t1), union_{c != p} D_c(t1)) > 0.  The sets D_c(t) depend
+continuously on t in the Hausdorff metric (t -> ell1_c(t), t -> E_c(t) are continuous; ell1_c is, because |c_c(t)| < 1/2 and, at C-+, |r| < 1/2 keep
+the principal Logs on their continuity discs).  Let 0 < eps < delta/2 be so small that u_p(t1) is the only root of D(.; t1) in the closed disc B of
+radius eps about it.  By Rouche (D(.; t) -> D(.; t1) uniformly on the circle dB, where |D(.; t1)| has a positive minimum), for |t - t1| small
+D(.; t) has exactly one root v(t) in B, and D_c(t) lies within eps of D_c(t1), hence misses B, for every c != p.  The roots of D(.; t) are the
+u_c(t), u_c(t) in D_c(t); so v(t) = u_p(t), and |u_p(t) - u_p(t1)| < eps.  Hence t -> u_p(t) is continuous on [t0, infinity).
+(2) LIFTS.  exp(ell1_p(t)) = kappa_p lambda*_p (1 + c_p(t)) exactly (<varpi_p, X(t)> = L_p t + i pi phaseOverPi_p and exp(logLambdaStarCanonical_p) =
+lambda*_p, A7).  As u_p(t) is in D_p(t), u_p = exp(ell1_p + zeta) with |zeta| <= E_p(t) <= E_p(t0) < pi; so rho_p := u_p/(kappa_p lambda*_p (1 + c_p))
+= e^zeta and Log rho_p = zeta (principal Log on |Im| < pi), |Log rho_p(t)| <= E_p(t).  rho_p is continuous and takes values in exp(closed disc(0,
+E_p(t0))), inside the slit plane, so Log rho_p is continuous.  For any continuous logarithm ell_p of u_p on [t0, infinity) (it exists: u_p is
+continuous and nonzero on an interval), n(t) := (ell_p(t) - ell1_p(t) - Log rho_p(t))/(2 pi i) is an integer for each t (its exponential is 1)
+and continuous, hence constant, = N_p.  So ell_p = ell1_p + 2 pi i N_p + theta_p with theta_p := Log rho_p, |theta_p(t)| <= E_p(t) <= E_p(t0).
+This is (b).  The values N_b for the continued logarithms are C2's (NUM so far: (0, 8, 7, 7, 7, 8, 7, 7, 7) in tracker order 1, 2, 2', 3, 3', 4,
+4', 5, 6, LR8/a1 F4; confirmed numerically at seven times below).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+6. THE NUMERICAL SANITY SCRIPT AND THE EXACT ASSEMBLY (task (v); steps156-c is NOT PART OF THE PROOF)
+steps156-c.wls [FOLDER ...] (10fd423d; FOLDER: c1-node, c1-cub, c1-quint, c1-a3, c1-a4 (default: all five), mock, mock2, or an absolute path)
+ C1  the truth u_b(t) at t = 5, 6, 8, 10, 12, 16, 20 (the brief's 6, 8, 10, 20 plus 5, 12, 16): roots of D(Lambda; t) built from the CERTIFIED exact
+     coefficient file (sha256 checked), Newton at fixed precision 300 and 400 digits from the run-1 track's checkpoint values (state-B.m 9a6a63d4,
+     "cps", 138-282 digits; tracker order).  Independent of the Levi reduction.  Agreement: 300 vs 400 digits <= 2e-308; the checkpoints <= 2e-126
+     (t = 5) .. 2e-207 (t = 20); the 40-digit samples <= 9e-51; LR8/a1's A1d corner values (Levi corner maps, full R_i) 4.0e-190 (t = 10),
+     3.9e-199 (t = 20); prod u_b = -a_0/a_9 and sum u_b = -a_8/a_9 to 3e-410 (so these are all nine roots); the minimal relative separation is
+     0.39 at t = 5 and 1.8e-4 at t = 20 (the C pair).  Writes data/steps156-c-truth.m (4759de43).
+ C1b for all nine corners (no bounds file): theta_b = Log[u_b/(kappa_p lambda*_p (1 + c_p))]; the lifts N_b of the corner table confirmed at all
+     seven times (continued logs from the samples' 20-digit arguments, |N - N_b| < 1e-8); theta_b agrees with LR8/a1's leading remainder to
+     relative 1e-2 at t = 16, 20 (actual: <= 6.7e-4 for C at 16, <= 2e-6 for the others at 16), which confirms c_p and g_p numerically.
+     Control: without c_b the deviation is > 1.
+ C2  every bounds file (several per corner allowed): Epoly structure, gb, cb, lamstar, ell1 (Function or expression), t0 <= 6, s0, status;
+     |theta_b| <= E_b(t); E_b(t) < |c_b(t)|/10.  C3 controls: c_b omitted; a wrong coefficient on the leading term of c_b; the critical value of
+     the wrong model (A1 -> 4/27, A2 -> -1/4, A3 -> 27/256, A4 -> -256/3125, C-+ -> the other); the lift N_b + 1; the C pair swapped.  A file with
+     status FAILED (a corner agent's record of a failed attempt) is reported and skipped.
+ OBSERVED SIZE OF theta_b (NUM; a valid E_b must have E_b(t)/s^(2 g_b) above these ratios at the sample times):
+   corner  |theta_b(5)|  max_t |theta_b|/s^(2g)        corner  |theta_b(5)|  max_t |theta_b|/s^(2g)        corner  |theta_b(5)|  max_t ratio
+   C-      7.27e-7       0.250 (s^5)                   E4&E5   2.04e-5       0.450 (s^4)                   p7      5.53e-5       1.218 (s^4)
+   C+      1.02e-6       0.273 (s^5)                   E5&E6   1.85e-5       0.408 (s^4)                   p8      4.15e-9       2.013 (s^8)
+   E2&E1   4.45e-5       1.011 (s^4)                   E6&E7   1.48e-5       0.341 (s^4)                   p1      4.61e-7       1.508 (s^6)
+ TESTS.  Mock files (make-mock.wls: Epoly = (4 x the majorant of the leading remainder + 2) s^(2 g_b), marked MOCK, NOT certified): logs/
+ steps156-c-mock.log 603 passed, 0 failed, 260/260 controls (|theta|/E 0.03-0.20); mock2 (mock + an E2&E1 variant with t0 = 6, a p7 file with
+ status FAILED, p7 PENDING-STANAGE): 650 passed, 284/284.
+ SNAPSHOT 17:37 (the corner agents were still working; c1-cub and c1-node had written REPORT.txt; E6&E7 had no file): logs/steps156-c-snapshot.log
+ 603 passed, 0 failed, 260/260 controls, ALL CHECKS PASSED.  Files (sha256 prefixes): c1-node enc-Cminus.m 95fa41bf, enc-Cplus.m 630d4470; c1-cub
+ enc-E2E1.m a6d4df1e, enc-p1.m c4b69da7, enc-p8.m 66daf3b8; c1-quint enc-E4E5.m 0d5cabd4, enc-E5E6.m 550779ca; c1-a4 enc-p7.m 01ea2293,
+ enc-p7-info-t19o4-n6.m ce5002ac (t0 = 19/4), enc-p7-info-t9o2-n6.m a470c95c (status FAILED, skipped).  |theta_b|/E_b at t = 5 and the maximum
+ over the seven times: C- 0.081, 0.133; C+ 0.113, 0.133; E2&E1 0.774, 0.986; p1 0.9965, 0.9999; p8 0.9997, 1.000; E4&E5 0.9988, 1.000; E5&E6
+ 0.9976, 1.000; p7 0.910, 0.932 (1.000 = equal to four digits; the check |theta_b| <= E_b is made on the 400-digit values): the real enclosures
+ are close to optimal, every truth value lies inside, every control outside.  Ebar at s0 (steps156-d): C-+ 9.025e-6, E2&E1 5.756e-5, p1 4.631e-7,
+ E4&E5 2.044e-5, E5&E6 1.855e-5, p7 6.079e-5, p8 4.151e-9: all <= 1/100.
+steps156-d.wls [t0=T] [FOLDER ...] (91810e42): the EXACT assembly of Step 5 and the Step 6 constant (exact rationals only): each file's Epoly (one
+ symbol, non-negative rational coefficients, exponents >= 2 g_b), gb, lamstar, cb against the table, t0 <= 6 with the s0 certificate, status;
+ for each corner the valid file with t0 <= T and the smallest Ebar at s0(T), preferring CERTIFIED-LOCAL (a corner covered only by PENDING-STANAGE
+ files is decided CONDITIONALLY and said so); the 35 inequalities Ebar_a + Ebar_b < m_ab, Ebar_p < 3 < pi, the design hypothesis Ebar_p <= 1/100;
+ "ESTABLISHED for all 35 pairs" only when all nine corners are covered and all pairs pass.  5 controls (a term below 2 g_b; a negative
+ coefficient; s0 below e^{-5/2}; an unknown status; Ebar = margin/2 on the smallest pair).  Tested: mock 100 passed, 5/5, "ESTABLISHED [MOCK
+ RUN]"; mock2 105 passed, 5/5, "ESTABLISHED ... CONDITIONALLY on the PENDING-STANAGE files of {p7} [MOCK RUN]" (and at t0 = 6, where the
+ E2&E1 file of t0 = 5 gives the smaller Ebar); snapshot 17:37: 91 passed, 5/5, 27 of 35 pairs decided and passed, "NOT YET COMPLETE" (E6&E7).
+ The final assembly on frozen files is c1-asm's.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+7. THE S_3 STANAGE TASK (task (i), second half; folder stanage/levi-S3/, README-TASK.txt f749bf63 = the task description for the bundle agent)
+ levi-S3.wls (cbd952ba, FROZEN; every validation and pilot run below used it): the Levi identity S_i(Q, w) = s_i + R_i by full expansion, a1-levi.wls
+ L2 re-implemented with (1) the monomials taken as the terms of the expanded Laurent polynomial (checked: free of Plus, summing to the form; F1),
+ (2) blocks of at most 500 monomials AND at most 200000 generated terms (the memory of one Expand is about 4 KB per generated term on 13.0: a
+ 500-monomial S_4 block with about 1.2 million generated terms took 4-5 GB in a first test), (3) the block results summed in groups of 10 before
+ they are added to the partial sum, (4) checkpoints every >= 2000 monomials (MX file + marker with a hash and the term count; resume verifies orbit,
+ block parameters, the Levi file's sha256, a hash of the monomial list, the partial sum's hash and term count), (5) a soft budget (checkpoint and
+ exit 3), test (stopAfter, exit 6) and pilot (limit, exit 5) modes and a control (control=skip).  Inputs data/e8-levi-3.m (f28d8e18) and
+ data/e8-group-data.m (4a106673), byte copies, sha256 checked by the script.
+ VALIDATION (desktop, frozen script, inputs from dev/levi-local/data = byte copies of lr's files, sha256 checked by the script):
+   S_1, S_2, S_5, S_6, S_7, S_8: PASS L2, ALL CHECKS PASSED (2.4-24.4 s); swell counts = a1's.
+   S_4: part 1 (ckpt=1000 stopAfter=2000: checkpoints after blocks 8 and 19, exit 6), part 2 (RESUMED at block 20): difference 0, PASS L2 (both),
+        ALL CHECKS PASSED, 73.4 s, 587 MB.
+   S_4 CONTROL (control=skip resume=no: block 2 = monomials 276..434 skipped): difference 31453 terms, both L2 checks FAIL, exit 1 (as required).
+ PILOT ON S_3 (the first 3000 monomials = 11,644,351 of the 59,082,082 generated terms, 19.7 %): part 1 to block 32 with checkpoints after blocks
+   12 and 32 and a test stop (127.6 s, about 1.9e-5 s per generated term, 317 MB); part 2 RESUMED at block 33 (checkpoint read and verified in
+   3.5 s): blocks 33-60 in 111.3 s = 2.07e-5 s per generated term (adds 11.3 s and merges 2.9 s included), 370 MB.  The resumed run reproduces
+   the partial sums of an uninterrupted development run (166075, 154509, 207681 terms).
+ PROJECTION: 59,082,082 x (1.9-2.1)e-5 s = 1120-1240 s of expansion, ASSUMING time linear in the generated terms at the rate of the first 19.7 %
+   of S_3, +25 % allowance for the growth of the partial sum (final 483840 terms against <= 213286 in the pilot): <= 1550 s; plus the orbit sum
+   and comparison (25-40 s), start-up and checkpoints: TOTAL 19-27 min of desktop-kernel time; the Stanage/desktop speed ratio was not measured
+   for this computation.  Memory 1-2 GB (INFER from S_4).  RECOMMENDED: one task, 1 cpu, --mem 8G (launcher guard 6.5 GB), --time 01:45:00,
+   tc-launch hard limit 5400 s, budget=4800 s (exit 3 = resubmit to resume).  Expected output and binding: README-TASK.txt sections 3-4.
+ Not run here in full: it exceeds the 10-minute rule for local final runs.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+8. FINDINGS (for the record and for c1-asm / c1-bundle)
+ F1 MINOR (LR8/a1 REPORT 2.1 and section 6; the brief section 2; fixed here): a1-levi.wls's monomial list for S_3 is the whole form (section 7
+    (1)); the S_3 swell 113,721,769 is wrong (true 59,082,082), the 34-41 min projection rested on it, and "a1-levi.wls 3 noL1 500" would put all
+    of S_3 into one Expand.  No proved statement of a1 is affected.  Correction for the record of a1: swell S_3 = 59,082,082 (122 x the final size).
+ F2 NOTE: on 13.0 one Expand call needs about 4 KB per generated term; the block size must be bounded by the swell, not only by the monomial count.
+ F3 NOTE (for c1-asm): c1-a4's data/ folder holds enc-p7-info-*.m files beside enc-p7.m, one with status FAILED (t0 = 9/2) and one CERTIFIED-LOCAL
+    variant (t0 = 19/4); an assembly reading data/enc-*.m must skip FAILED files and choose among the valid ones (steps156-d does).
+ F4 NOTE: the value a_9 = -337500 of the exact file rests on that file's certificate, whose CRT coordinate bound uses the user's T_k data as an
+    input (d0 coef-REPORT:88); it is not used by Step 5 (only deg <= 9 and D(0; t) != 0 are), and C1 forces it independently (section 3).
+ F5 NOTE: steps156-c compares bounds files at t >= the file's t0 only and uses the run-1 track's checkpoints at t = 5..20; the sanity of t in
+    [t0, 5) for variants with t0 < 5 (c1-a4's 19/4) is not sampled.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+9. FILES, CHECKS, LOGS, KERNEL SECONDS (all in LR8C1/c1-pre; SHA256SUMS.txt lists every file but this report)
+ c1pre8-lib.wl     28ebb81a  shared definitions: checks, input sha256 binding (needSha), group data, orbitRoot (verbatim a1-lib.wl), Levi forms,
+                             leviToW, corner table, majorants, s0 and log certificates, marginsFor
+ steps156-a.wls    be529ee8  Step 1 identities, D facts, corner conventions   logs/steps156-a.log a7d07752    78 passed, 16/16 controls, 33.8 s
+ steps156-b.wls    01880fa1  Step 5 margins (t0 = 5, 21/4, 11/2, 23/4, 6), writes data/e8-steps156.m
+                                                                              logs/steps156-b.log 7d30e9ba    45 passed, 5/5 controls, 3.1 s
+ steps156-c.wls    10fd423d  numerical sanity (not a proof)                   logs/steps156-c-mock.log        603 passed, 260/260, 16.4 s
+                                                                              logs/steps156-c-mock2.log       650 passed, 284/284, 16.3 s
+                                                                              logs/steps156-c-snapshot.log a5bb7115  603 passed, 260/260, 20.5 s
+ steps156-d.wls    91810e42  exact assembly of Step 5 / Step 6 constant       logs/steps156-d-mock.log        100 passed, 5/5
+                                                                              logs/steps156-d-mock2.log, -mock2-t6.log  105 passed, 5/5 each
+                                                                              logs/steps156-d-snapshot.log 25b6b4aa  91 passed, 5/5 (27/35 pairs)
+ make-mock.wls               mock bounds files (mock/data, mock2/data)        logs/make-mock.log, make-mock2.log
+ stanage/levi-S3/  levi-S3.wls cbd952ba, data/ (2 inputs), README-TASK.txt f749bf63, pilot/out/levi-S3-pilot-3000.m 7ec75c92, pilot/ckpt/ (the
+                   pilot's checkpoint, not for shipping); logs/levi-S*-local.log, levi-S4-part1/-part2-resume/-control-skip.log, levi-S3-pilot-part1/
+                   -part2-resume.log (sha256 in SHA256SUMS.txt)
+ dev/              inspect.wls, inspect2.wls, ckbench.wls (diagnostics without checks: logs/dev-*.log), patch-levi*.py, levi-mid.txt (file
+                   handling for the task script), levi-local/ (validation inputs, outputs, checkpoints)
+ data/e8-steps156.m 4f80d456 (Step 5 table and statements), data/steps156-c-truth.m 4759de43 (400-digit critical values; NUM).
+ KERNEL TIME (desktop, one kernel at a time): final runs about 40 + 3 + 3 x 18 + 4 x 2.5 s for the steps scripts; the levi-S3 validation and
+ pilot about 800 s; development about 1250 s (of which one run of 300 s hit its limit, section 11).  Total about 36 kernel-minutes.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+10. INPUTS (read only; sha256 checked by the scripts unless marked)
+ P/scripts/data/e8/e8-group-data.m 4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+ P/work/route2e8/lr8/a1/e8-corners.m 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896
+ P/work/route2e8/s0/lr/data/e8-levi-1..8.m (9afc349f.., 4cd6d009.., f28d8e18.., f87586e3.., 0c188f6c.., 3eb2101c.., e791ad6f.., 886e6e24..; full in
+   c1pre8-lib.wl and levi-S3.wls)
+ P/work/route2e8/lr8/a1: scripts/a1-levi.wls b76da8b5.., scripts/a1-lib.wl 0e36b587.., logs/a1-levi.log ed5d9634.., logs/a1-levi-B.log cb2e01a1..,
+   data/a1-levi-7-1-6-8.m dd7b1025.., data/a1-levi-5-2-4.m b70a4b0b.., data/a1-fibre-10/20_o1-2-3-4-5-6-7-8.m (read for the A1d values; 9e014b05..,
+   6685336d.. per a1's REPORT, not checked by my scripts); REPORT.txt (read)
+ F/work/route2e8/cert8/data/e8-coef.m 6d98e6c668c6761d21fb77a3dff5fe8a29e399de6c943934b5247480f4ea7dd1
+ F/work/route2e8/cert8/tracker/data/e8-coef.m 28904148a9ab99eb275b8da979e90cc535f95e17c3bbf702c2a4e0a3341d7738
+ F/work/route2e8/cert8/tracker/e8-def.wl eb9175cb021ecbcdec2d44895ec6dd72b3036c34f3fbfa56b2d88ebeab4c0938 (text only)
+ P/cluster/e8-run1/e8-coef/logs/crt.log f4720a28268058384973e913015bc639677e55885ecdb47a13ac0ddd5d18a5e0
+ P/cluster/e8-run1/e8-track/results/state-B.m 9a6a63d45fedee4a8649edbc9b934ab58800fa0b752f8c74888448cf7c21cc36
+ P/work/route2e8/lr8/pl/PL-E8-notes.txt 7448dfcc86b84e8f5e13830e540e68ed13509e04a6acb48bf037b109167645ea
+ Read (not used in code): LR8/README.txt, BRIEF-LR8.txt, v-rev/REPORT.txt (sections 3, 5); P/work/writeup/parts/sec16-09-combinatorics.tex
+ (lem:E6Isamedisc, lem:E6Iencl and proof); E7C1 (BRIEF.txt, c1-pre REPORT and scripts); F/README.txt; P/work/route2e8/d0/reports/coef-REPORT.txt,
+ s0/coef/REPORT.txt, d1/reports/tracker-REPORT.txt; SP/s3s/main/e8-deps.txt; P/scripts/tc-launch.wls, F/run-guarded.sh.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+11. RUN HISTORY (failed or superseded runs; no check was weakened)
+ - levi-S3 development: (1) the first S_4 test (block 500 by count only, MonomialList order; logs/dev-levi-r1/levi-S4-local-part1.log) reached
+   5.0 GB and 28-31 s per checkpoint (an SHA256 Hash of the whole expression took 32 s, logs/dev-ckbench.log): blocks capped by swell, the
+   checkpoint hash replaced by Hash[] (0.2 s) plus the term count.  (2) A first S_3 statistics run with a1's MonomialList put all of S_3 into one
+   block and hit its own 300 s limit (exit 124; its log was overwritten by the next run, logs/dev-levi-S3-stats.log, made after the fix): the
+   discovery of F1.  (3) The runs in logs/dev-levi-r1/ used the script before two print-only changes and the exit code 6 for test stops; every
+   result was rerun with the frozen script (logs/levi-*.log).  The partial sums of the development and frozen S_3 pilots agree.
+ - steps156-c/-d: the first snapshot runs (17:30, 17:35) counted c1-a4's FAILED-status info file as an invalid bounds file (one FAIL each); the
+   scripts now report and skip files with status FAILED (any other unknown status is still rejected; control in D4), documented in their headers;
+   all logs regenerated.  The folder name mock2 was added to folderPath.
+ - steps156-a: rerun after adding the crt.log and PL-notes bindings (A6); the earlier run had 74 checks, 16/16 controls (same results).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+12. OPEN (not mine to close here, or not closable on the desktop)
+ O1  S_3 = w3 + R_3 (the Stanage task levi-S3; NOT submitted): until it returns, Step 1's value formula, hence every corner's "D_b contains a root",
+     is conditional on it.  The other seven Levi identities are proved (a1, bound; reproduced).
+ O2  The C pair separation (c1-node) and the corner agents' Steps 2-4; E6&E7 (c1-a3) had no file at the snapshot.
+ O3  The final assembly on frozen files (c1-asm): steps156-d.wls is ready for it (t0=T argument; folders).
+ O4  The HAND transfers used (lem:E8Icover (a), Lemma 0) are as reviewed in LR8 (v-rev section 5, a1 F0); USTRUCT is cited, not rerun.
+
+13. HOW TO RE-RUN (from LR8C1/c1-pre, Git Bash; R = "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh")
+ bash "$R" 540 steps156-a.wls > logs/steps156-a.log 2>&1;  bash "$R" 540 steps156-b.wls > logs/steps156-b.log 2>&1
+ bash "$R" 540 steps156-d.wls t0=5 > logs/steps156-d-final.log 2>&1   (exact assembly; folders as arguments)
+ bash "$R" 540 steps156-c.wls > logs/steps156-c-final.log 2>&1        (numerical sanity; "mock", "mock2" or folders as arguments)
+ bash "$R" 540 stanage/levi-S3/levi-S3.wls orbit=4 datadir=<abs>/dev/levi-local/data outdir=<abs>/dev/levi-local/out ckptdir=<abs>/dev/levi-local/ck
+   (validation of the task script on S_4; for S_3 see README-TASK.txt).

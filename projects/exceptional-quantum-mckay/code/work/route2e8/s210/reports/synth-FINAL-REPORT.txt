@@ -1,0 +1,398 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10 -- SYNTHESIS (11 Oct 2026, desktop, Mathematica 13.0)
+=========================================================================================================================================
+Folder: E8REV/synth (S below; E8REV = SP/e8rev, SP = the session scratchpad).  Inputs: the five reviews (coef, start, events, core, assembly)
+and the attack (E8REV/<role>/REPORT.txt), the frozen tree E8REV/frozen.  Every Mathematica run went through PROJECT/work/e6i/run-wl-par.sh,
+at most four kernels at once, every limit <= 540 s, judged by its log; about 80 minutes of kernel time in all.  Nothing under PROJECT was
+written or run except the runner; project files were only read (the E7 reviewed tree, the E7 Stanage copy-back, the run-1 inputs of the
+defdata).  No root input was read or copied.  No run was silent (no licence wait); no kernel was killed; nothing was submitted.
+
+REVIEWED TREE   S/e8-track  (TEST BUILD: synthetic classes; 32 files in CODE-SHA256SUMS.txt)
+ITS ANCHOR      sha256(CODE-SHA256SUMS.txt) = cbb9dc11a455ab8a827334f06fd15a44f5cb562a83b6f59fdb26b4028abdf594   (frozen: 2c2c3975...)
+                (the anchor of THIS test build; the real build has its own, recorded by its review: section 6)
+DIFF            S/DIFF-vs-frozen.txt (bundle and dev sources);  HASHES  S/SHA256SUMS.txt (the tree, the changed sources, scripts, logs)
+
+=========================================================================================================================================
+0. VERDICT
+=========================================================================================================================================
+OVERALL: RIGOROUS_AFTER_FIXES.  No reviewer and no attack found a route to a false certificate from the outputs of the pinned code.  The
+fixes (all MINOR or NOTE, listed in section 1) are integrated into the one reviewed tree and each is tested with a control that fails for the
+targeted reason.  The statement this code can certify, once the real build exists and runs, is (C1)-(C3) of the brief, under the written
+arguments of section 5 and the trust model (each result file is the output of the pinned code on Stanage).  (C4) -- the large-radius link
+and R_E8 -- is NOT certified (open, section 7).  The tree is a TEST build: nothing here is a certificate of E8 yet.
+
+PER AREA
+ coefficients (exact file 6d98e6c6, balls 28904148)   RIGOROUS_AFTER_FIXES (fixes = packaging, done).  Rows m = 0 and m = 9 proved
+      outright; rows 1..8 by the modular reconstruction resting on H-C1..H-C6, with ONE input (H-C3: the user's T_l are the characters of
+      Lambda^l(248)), used only for the coordinate bound, which has a margin of 2^370 against 2^53.83 actual; checked by Schwartz-Zippel
+      (false pass <= 2^-157.8 per l), not deterministically -- the same status as E7's curve (user's decision for E7, 6 Oct).  The character
+      layer is now PROVED exactly (rev-ustruct, 25 PASS, 8/8 controls; archived); the ball containment certificate was re-run here on the
+      tree's files (22 PASS, every control refused; archived with its script 13f88ab3).
+ core (vt-arith 06132762, vt-core 244e714f, unchanged)  RIGOROUS.  Remainder bound re-derived for step 1, |k| <= 1824, n = 60; precision
+      not binding at 400 bits and lost precision is detected; all-roots lemma with nLab = deg = 9 guarded.  No code change (core F1 declined:
+      fail-safe, and the pinned ball file can never trigger it; F2 is a write-up item, vt-core.wl must stay byte-identical).
+ start regime (vtrack-start) and start theory        RIGOROUS_AFTER_FIXES.  The start was already right (start review); the fix is to
+      the theory's self-calibration (S-1, MINOR): it now exercises the code path the cluster points use (a Bourbaki-free orbit-stabiliser
+      census of all of T[2], two calibration points moved by reflections with the affine node in J, -1 in W(E8), the alcove points = -x0),
+      records the computed stabiliser orders (S-4) and reads START without evaluation (N3).  78 checks, 0 failed.  The start file's header
+      is corrected (S-2, comments only); the assembler checks t0 = 1/10000, R = 1/5000 (S-3).
+ events and rule T (vt-events.wl ee8fb94c, vt-events-e8.wl 8568340a, unchanged)  RIGOROUS.  Rule T implements T1-T5 exactly; the two-label
+      rule is valid for k = 10, 12; completeness of lifts and pairs.  MINOR-1 (a test defect) is FIXED: every rule-T control in the assembler
+      and in rt-unit now counts as refused only for its targeted reason; the defect is reproduced (5 of 18 old controls refused by the wrong
+      test) and gone.  MINOR-2 is the user's decision: both options written as tested proposals, neither applied (section 1.3).
+ assembly, verdict and bundle                        RIGOROUS_AFTER_FIXES.  P1-P6 of the assembly review and N1, N3 of the attack are
+      in, with E8s additions (strict controls, swapAt, t0, targeted rule-T reasons, verdict hardening, the FINAL mode with the anchor, F-11).
+      Re-tested: every honest baseline passes; 46/46 of the assembly review's controls, 23/23 of the rule-T stage's suite, the attack's
+      forgeries X1 and T25 (N3) and N1a (N1) are refused by the targeted check.
+
+WHERE I WEIGHED DISAGREEMENTS
+ - Events ("no gap that needs a code fix") vs assembly F-1 (rule-T fields stored unchecked): the assembly review is right that assembly.m
+   stored fields nobody checked; P1 now checks "ends" and "thull".  The s-valued fields "slo", "shi", "hullS", "memberS" stay unchecked
+   (they need the subinterval); R_E8 must not read them (section 7, O2).  Neither view is a soundness gap for (C1)-(C3).
+ - N3 severity: MINOR (attack) and not in the trust model of the reviews.  I agree with MINOR: it needs deliberately planted code; but the
+   fix matters because the planned desktop re-assembly from the copy-back would otherwise be fooled the same way.  Fixed, and checked that
+   the non-evaluating reader equals Get on 50 honest files, 27 of them written by Mathematica 13.2.1 on Stanage (E7's final run), so the
+   fix cannot refuse an honest Stanage result.
+ - Core F1 (length guard, "optional") vs no change: declined.  The only file the job may read in a certified run is the pinned ball file
+   (certCoef 28904148, re-certified here), on which the guard cannot fire, and a mismatched file aborts without result.m (fail-safe).
+   Changing vtrack-job.wls would invalidate the identity of every job result with the reviewed code for no gain in rigour.
+ - Assembly F-6 (the anchor) "procedural": made mechanical here (verdict-e8.sh prints and checks ANCHOR; submit.sh final requires it).
+
+=========================================================================================================================================
+1. FINDINGS AND WHAT WAS DONE (every finding of the six reports; "test" = the log in S/logs; every new check has a control that fails)
+=========================================================================================================================================
+1.1 FIXED IN THE REVIEWED TREE
+ asm-rev P1 (assembly F-1, attack M16)  vtrack-assemble.wls: a rule-T record's "ends" and "thull" must be the recomputed ones.  Controls
+      (built-in, targeted tags "ends", "thull") refused in every rule-T assembly; the assembly review's K2f/K2g altered copies refused
+      (run-ctl).
+ asm-rev P2 (F-2, E7 A13)  "partial" (START none or T0 =!= 6) in the last line and in assembly.m.  Test: the synthetic-as-real rebuild SAR
+      (flag edited, re-pinned, start + theory + ev-00 rerun) prints "CERTIFIED: (0, 1/1000] (partial assembly: True)" (logs/asm-SAR-S1-
+      partial.log; the frozen assembler printed False: assembly review K9e); the verdict requires "partial" -> False (verdict-tests V2, V2b).
+ asm-rev P3 (F-3)  the old assembly.m is deleted before the DEF loads.  Test: SAR with the defdata altered after a certified assembly: exit 3
+      at load and assembly.m gone (logs/asm-SAR-K13-stale.log; the frozen assembler left it: assembly review K13).
+ asm-rev P4 (F-4, attack N-P)  the string specification (string s = label s, jo = s, k0 = 0 over +2 / 1 over -2) checked exactly; controls
+      jo 8 -> 7 (E7's attack A1) and k0 0 -> 1 refused in every assembly.
+ asm-rev P5 (F-5, attack N-C)  the end lists at T0 = canon when T0 >= canonFrom, and a full assembly needs canonFrom < T0; control (a bend
+      added) refused; K7e refused (run-ctl).
+ asm-rev P6 (F-6, attack N-P)  verdict-e8.sh prints sha256(CODE-SHA256SUMS.txt) and refuses a mismatch with ANCHOR.  Tests: verdict-tests
+      V0 (CERTIFIED, "= ANCHOR"), V0b (no ANCHOR: CERTIFIED, "no ANCHOR given"), V1 (another ANCHOR: refused, targeted reason); SAR with its
+      own and the reviewed anchor (logs/verdict-SAR.txt).
+ attack N3  the assembler reads the start, theory, job results and ref= with safeParse/safeGet (no evaluation; data heads and atoms only)
+      and FAILs a job result that is not plain data; the theory reads START the same way.  Tests: X1 (23 forged code-bearing pieces) and T25
+      NOT CERTIFIED by "(a) attack N3" (run-base F2, F6); built-in control (a code-bearing text) refused; safeget-stanage: safeGet === Get on
+      50 honest files (27 from Stanage, 13.2.1) and three controls refused; theory check + control.
+ attack N1  every string event names one of the nine strings; N1a refused by this check alone (run-base F3); built-in control refused.
+ e8s (assembly F-7)  ctl[] counts a control as refused only when its value is exactly False.  All baselines: every control refused.
+ e8s (rule-T review MINOR-1, assembly F-8)  translateRuleWhy returns the failing condition; every rule-T built-in control is refused only by
+      its targeted condition (ctlWhy); the third-label control's obstacle is third:100 (never an end of its free, non-last edge).  rt-unit:
+      every control matches its reason text (98/98, logs/rt-unit.log); the (A) control misnamed "third label at an EDGE END" is renamed (index
+      4 is G1's own obstacle label).  minor1-check (92 PASS): on all 18 real rule-T groups the eight built-in variants give exactly their tags;
+      the OLD control was refused by "degenerate" in 5 of 18 groups (exactly those whose free edge ends at third:0, e.g. G2's [8:0, 4:0]) and
+      the NEW one by "relation" in 18 of 18 (the job's function: "not a 2 pi i-shifted copy").  ruleT REPORT 4.4's claim is corrected by this.
+ e8s (start S-1, MINOR)  e8-start-theory: the T[2] census (orbits 1, 120, 135 by brute force; the alcove code's |W_J| = |W|/|orbit| at all
+      256 points, 253 moved by reflections, 255 with node 0 in J), -omega_7^vee/2 -> 120 and -omega_1^vee/2 -> 135 (moved, node 0 in J),
+      -1 in W(E8) (8 orthogonal reflections multiply to -Id), alcove point of x0(+-2) = -x0(+-2) with J = {0,2,4,6,8} / {1,3,5,7}.  Controls
+      refused: orbit sizes + 1; the alcove code without s_0; 7 of the 8 reflections; alcove point = x0.  The old omega/100 calibration and its
+      controls are kept.  78 PASS 0 FAIL on the new start and on the frozen start (logs/theory-T.log, theory-pre-frozenstart.log).
+ e8s (start S-2)  vtrack-start.wls header: the certified quantity ||x|| = 0.4705 <= 15/16 (R = 1/2500 stops at 1.081); the E6/E7 text
+      marked as history.  Comments only; start content identical to the frozen run's but for the file's own hash (logs/start-T.log).
+ e8s (start S-3)  the assembler requires R = 1/5000 and tEnd = 1/10000; control tEnd = 1/20000 refused.
+ e8s (start S-4)  the theory records {stabInfo[x0(+2)] order, stabInfo[x0(-2)] order} = {32, 16} (computed; was a literal).
+ e8s (attack N-S)  the assembler requires params "swapAt" -> None (the CONTROL option unused); control refused.
+ e8s (core F2, assembly F-9)  the assembler header states the boundary lemma for nine roots; the build note says precisely what changes in
+      the real build (e8-def.wl and vtrack-assemble.wls, pin lines only).  vt-core.wl's E6/E7 comment is untouched (byte-identical file).
+ e8s (attack, verdict defence in depth)  verdict-e8.sh also requires no FAIL line in assemble.log (V3) and a RESULT CERTIFIED log for every
+      task of tasks.tsv (V4, V4b).  On the attack's X1 these alone would have refused it (a FAIL line printed before the reset; 0 task logs).
+ e8s (assembly F-6, E7 e7r-22: the final mode)  submit.sh final: REFUSES without ANCHOR, with another ANCHOR, with ALLOW_SYNTHETIC, on a
+      synthetic build, with any file in results/ or logs/; records results/final-anchor.txt; afterwards only todo/ids with the same ANCHOR
+      (pilot/all/final refused); ANCHOR reaches the assembly job (--export=ALL).  Stand-in tests (12 new assertions, positive case on a
+      stand-in real build) in logs/standin.log.
+ e8s (assembly F-11)  "submit.sh todo" leaves a task out only with RESULT CERTIFIED AND its result.m; stand-in test and control.
+ coef F1, F3 (packaging)  S/archive/coef-character-layer (rev-ustruct.wls + log + output, rev-data, rev-bound, rev-file with logs) and
+      S/archive/coefballs-cert (e8-coefballs-cert.wls 13f88ab3, the coef review's rerun log and a fresh run on this tree's files: 22 PASS).
+1.2 NOT CHANGED, WITH REASON
+ core F1 (length guard): declined, section 0.  core F3-F7: NOTEs (by design / cost); F7 (ev-01's first try refused near t = 0.002-0.004)
+      costs a few dozen refused subintervals, inside BUDGET.  assembly F-10 (sbatch times under repeated start-up failure): harmless, start.m
+      is a checkpoint.  assembly F-12, attack N-F, events NOTE-1: the trust model (forged but self-consistent data is undetectable).  events
+      NOTE-3 / NOTE-5: cosmetic (the INFO line prints "?" for a far-end member; vt-core.wl comments).  start S-5: outside (C1)-(C3) (O6).
+      coef F2: the user's input (H-C3).  attack N-T: the desktop re-check re-runs the theory (section 6).
+1.3 MINOR-2 (the user's decision; NEITHER option applied)  S/proposals/README-MINOR2.txt, MINOR2-option-i.diff, MINOR2-option-ii.diff.
+ Current code (option (a) as implemented): sound; the attack's forged two-label rule-T record passes the reviewed assembler with the INFO line
+ (logs/asm-M2-twolabel-rT-current.log).  (i) refuse two-label groups in T1 (vt-events-e8.wl + the assembler's mirror): tested at function
+ level (test-minor2-i: III.16 refused with the targeted reason, the forged record refused "twolabel", all 18 real groups still accepted);
+ needs the rule-T job reruns (~40 min) and bundle tests (~25 min) if chosen.  (ii) tie such groups to a far-end switch in the assembler:
+ tested (the forged record refused by the new check alone; positive twin tied; three controls refused; the honest J00, g1-s5, reg-058 pass);
+ assembler-only.  EVIDENCE: soundness does not decide; (i) matches BRIEF-T step 3 ("three labels, not modulus crossings") and fails early in
+ the job; (ii) is cheaper and keeps E7's consistency tie, which carries no rigour.  On balance the evidence slightly favours (i); (ii) if no
+ job file may change after this review.  The real classes decide whether it matters (the classifier must show no two-label rule-T group).
+
+=========================================================================================================================================
+2. THE REVIEWED TREE AND HOW THE REAL BUILD IS MADE FROM IT
+=========================================================================================================================================
+ S/e8-track = S/dev/out/e8-track-survey, byte for byte (S/sync-tree.sh: pin.sh on dev/ and dev/dev-mixed, pack-survey.sh, then the tree,
+ which started as a copy of frozen/e8-track, is synced file by file; diff -r empty).  Changed against frozen (DIFF-vs-frozen.txt):
+   vtrack-assemble.wls   8d0b6325 -> fc07ff6f   (P1-P5, N1, N3, F-7, MINOR-1, S-3, N-S, texts)
+   e8-start-theory.wls   7830d2a6 -> 19732f5e   (S-1, S-4, N3)
+   vtrack-start.wls      5163cc2e -> 15377ee1   (S-2: header comments only)
+   verdict-e8.sh         52841663 -> 3a303c20   (P6, P2 consumer, no FAIL line, every task log)
+   submit.sh             4d76d9a4 -> 1004d0c8   (final mode + ANCHOR, F-11)
+   README.txt            635a77d5 -> 1272e2e5   (not in the list)
+   CODE-SHA256SUMS.txt   2c2c3975 -> cbb9dc11   (THE ANCHOR of this TEST build)
+ UNCHANGED: vt-arith.wl 06132762, vt-core.wl 244e714f, vt-events.wl ee8fb94c, vt-wall.wl 1caa5219 -- byte-identical to
+ cluster/e7-track-final (checked); vt-events-e8.wl 8568340a; vtrack-job.wls e110bf21; e8-def.wl 6e9789b1; every data file (balls 28904148,
+ exact 6d98e6c6, defdata a0966cad, group data 4a106673, orbits f4eb6bb4, weights 516185a1, start files, tasks.tsv 987eba2e); run-guarded.sh
+ 64c6350f and tc-launch.wls f43b05e2 (= E7's), common.sh, start.sbatch, job.sbatch, asm.sbatch, status.sh.  NO DEFECT was shown in the
+ four E7 files; they are untouched.  PINS: pin.sh rewrites the same values (pins.txt unchanged in dev/ and dev-mixed/); no pinned file changed.
+ Generating side: the sources dev/dev/work/route2e8/cert8/tracker/{vtrack-assemble-src.wls, e8-start-theory-body.wls, vtrack-start-src.wls,
+ tests/rt-unit-body.wls} (copied to dev-mixed), dev/bundle-src/{verdict-e8.sh, submit.sh, README.txt}, dev/pack-survey.sh (build note);
+ tests: dev/tests/standin-tests.sh (final mode, F-11), dev/tests/verdict-tests.sh (new), dev/tests/job-tests.sh (K7 exact for a real
+ build: P5 also fails there), dev/tests/bin/sbatch (logs ANCHOR); every change marked e8s (or asm-rev / attack); literal patches in S/patches.
+ THE REAL BUILD (when the 17 class files of e8-thim-classes return), in a copy of S/dev (the folder holds dev/, dev-mixed/, bundle-src/, ref/,
+ tests/, the packer):
+   0. Copy back e8-thim-classes; check every class file's sha256 against the classes bundle's records and that none says "synthetic" -> True.
+   1. rm -f dev/work/route2e8/cert8/tracker/data/start-cls-*.m
+   2. bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 300 dev/work/route2e8/cert8/tracker/make-e8-defdata.wls \
+        "state=G:/My Drive/Projects/TypeECRC/cluster/e8-run1/e8-track/results/state-B.m" \
+        "events=G:/My Drive/Projects/TypeECRC/cluster/e8-run1/e8-track/results/e8-track-events.m" \
+        "slopes=<S/dev in C:/ form>/ref/e8-track/work/route2e8/track/data/e8op-slopes-d.m" "classes=<the copy-back folder>"   (NO synthetic=1)
+      It must end ALL CHECKS PASSED.  Then check the defdata: "synthetic" -> False; "inputs" = state 9a6a63d4, events 29f01043, slopes
+      0dd5db81 and the 17 class hashes of step 0; canonFrom (expected 3/2, last class event 1.35081); evolve boundaries (expected 1/1000,
+      1/10, 1/4, 1/2, 3/4, 1, 5/4); the level-shift check over the 17 classes; tasks.tsv: 26 tasks expected (ev-00..ev-07 on
+      [1/10000, 3/2], fx-00..fx-17 the quarters of [3/2, 6]), 0.588 inside ev-04 [1/2, 3/4], 0.9677 inside ev-05, 1.3349 inside ev-07 (the
+      mixed tree's pack, S/scratch-mixedpack, already has this layout).
+   3. The inventory classifier on the 17 real files (events review R3): K4 empty, NO two-label rule-T group, every two-label group at the far
+      switch 1 -> 2.  If a two-label rule-T group occurs, MINOR-2 becomes live: the user decides (i)/(ii) BEFORE packing.
+   4. bash pin.sh; bash pack-survey.sh.  Check: EXACT 6d98e6c6, COEFBALLS 28904148, GROUP 4a106673, ORBITS f4eb6bb4, WEIGHTS 516185a1
+      unchanged; e8-def.wl and vtrack-assemble.wls differ from S/e8-track ONLY in their pin lines (diff); CODE-SHA256SUMS.txt differs only in
+      the defdata, e8-def.wl, vtrack-assemble.wls, tasks.tsv and the start-cls files; every other hash as in section 2.
+   5. Local tests (desktop, one kernel at a time each): standin-tests.sh out/e8-track-survey (OLD_JOB_SBATCH=tests/job.sbatch.r2-51098851),
+      verdict-tests.sh out/e8-track-survey, job-tests.sh out/e8-track-survey <abs workdir> (K7 then expects the P5 FAIL line too),
+      unpack-tests.sh out/e8-track-survey.tar.gz -- about 25 minutes; and the GROUP REGRESSION on the real build: the first subintervals
+      of every evolve task from its real start file (8 short jobs), the all-strings subinterval [29/50, 59/100] (measured here: 470 s),
+      [483/500, 487/500] (G1, 377-520 s) and [333/250, 167/125] (G2) from multi-string start files made with tests/make-start-multi.wls
+      from the REAL class files, each assembled (partial, START none); about 45 minutes in all.
+   6. The short follow-up review of the real build (planned): the diff of step 4, the defdata inputs against the copy-backs, the logs of
+      step 5; it RECORDS sha256(out/e8-track-survey/CODE-SHA256SUMS.txt) as THE ANCHOR in its report.  Only then is the bundle "ready to
+      submit"; the tarball goes to PROJECT/scripts/ (the user's call; not built here).
+
+=========================================================================================================================================
+3. TESTS OF THE FIXES (each with a control that must fail) -- logs in S/logs
+=========================================================================================================================================
+ run-base (base-summary-part1/2.txt) 14/14 as expected: A1 start + ev-00 (TEST, (0, 1/1000], 40 checks, 24/24 controls), A2 j2 + j3 across
+   canonFrom = 5/4 (37, 17/17; P5 and its control), A3-A6 the new dev-mixed jobs g1-s5, g2-s5, reg-058, reg-062 (30 checks each, 23/23,
+   23/23, 16/16, 14/14), A7 all nine strings at 0.588 (30, 16/16: the far tie and the two-label rule for 8 groups); F1, F4, F5, F7, F8 the
+   attack's honest baselines (all pass); F2 X1 and F6 T25 (N3) and F3 N1a (N1): NOT CERTIFIED by the targeted check.
+ run-ctl (ctl/ctl-summary-part1/2.txt) 46/46 as expected: the assembly review's 45 altered copies + K7e on the reviewed assembler.
+ asm-tests.log 23/23: the rule-T stage's suite (P1-P6 honest, B1-B11 attacks, C0/C4 chain) on the reviewed assembler.
+ rt-unit.log 127 PASS, 98/98 controls refused, each for its targeted reason; minor1-check.log 92/0 (MINOR-1, section 1.1).
+ theory-T.log, theory-pre-frozenstart.log 78/0 (S-1, S-4, N3 with controls); start-T.log 74/0.
+ SAR (asm-SAR-*.log, verdict-SAR.txt): P2 line, P3 deletion, a job made with the TEST definitions refused by its manifest, anchor tests.
+ safeget-stanage.log 6/0; verdict-tests.log 12/0; standin.log 47/0 (incl. the FORCE control with the round-2 job.sbatch).
+ job-tests.log 11/0; unpack-tests.log (unpack 5/5, stand-in 47/0, job 11/0); job-tests-v2.log 11/0 (the final job-tests.sh on this TEST
+ build: K7 exactly the two FAIL lines (c), (d) switch, no P5) and job-tests-mixedpack.log 11/0 (the bundle packed from dev-mixed, with the
+ REAL class 5-L8's canonical list and the real-build task layout, 26 tasks: K7 exactly three FAIL lines, P5 included -- the branch the real
+ build will take; start 74/0 and theory 78/0 there too).
+ test-minor2-i.log, test-minor2-none.log 39/0 each; asm-M2ii-*.log (option (ii)); asm-M2-twolabel-rT-current.log (current behaviour).
+ archive/coefballs-cert/e8-coefballs-cert-e8s.log 22/0.
+
+=========================================================================================================================================
+4. REGRESSION ON THE REVIEWED TREE
+=========================================================================================================================================
+ start and theory (TEST tree S/runs/T): vtrack-start R = 1/5000: 74 PASS 0 FAIL, 188 s; start.m equal to the frozen bundle test's start.m
+   but for the recorded hash of vtrack-start.wls (the header) and the coef path.  e8-start-theory: 78/0, 21 s; x0, slopes, slope balls,
+   stabiliser {32, 16} equal to the frozen result (67 -> 78 checks).
+ jobs, code UNCHANGED (vtrack-job.wls, vt-*.wl), so compared with the earlier results up to the wall-clock fields (S/cmp-results.sh;
+   control: g1-s5 against g2-s5 differs):
+   [1/10000, 1/1000] straight (TEST)                 CERTIFIED, 6 subintervals, 121 s   = frozen jt-bundle-rT ev-00
+   [29/50, 59/100] far switch + ten-insert group      CERTIFIED, 3 subintervals, 128 s   = rule-T stage reg-058
+   [31/50, 16/25] hairpin formation (0.6288)          CERTIFIED, 5 subintervals, 115 s   = rule-T stage reg-062
+   [479/500, 489/500] G1 (string 5, 7 members)        CERTIFIED, 5 subintervals, 144 s   = rule-T stage g1-s5
+   [133/100, 134/100] G2 (string 5, 6 members)        CERTIFIED, 3 subintervals, 98 s    = rule-T stage g2-s5
+   fixed [5/4, 1001/800] (TEST) and evolve [623/500, 5/4]  CERTIFIED, 1 subinterval each = the assembly review's j3, j2
+ NEW (never run before): all nine strings on [29/50, 59/100] from the inventory's nine base classes (dev-mixed, start-multi-29_50.m):
+   CERTIFIED, 3 subintervals, 517 s; the far switch 1 -> 2 and eight two-label groups (10 or 12 inserts, strings 2, 2', 3, 3', 4, 4', 5, 6)
+   in the one enclosure [0.58800525626706803, 0.58800525626706985]; the group subinterval took 470 s (events NOTE-2: now measured).
+ assemblies: A1 (TEST, start + ev-00, allowSynthetic) "TEST ONLY: every check passed", assembly.m "partial" -> True; the others in section 3.
+ bundle: stand-in 47/0, verdict tests 12/0, job tests 11/0 (twice) and 11/0 on the mixed pack, unpack tests 5/5 + 47/0 + 11/0.
+
+=========================================================================================================================================
+5. ARGUMENTS THE WRITE-UP MUST STATE (a human must confirm them) -- E8 analogues of E7's H-items, rule T, and the reviewers' additions
+=========================================================================================================================================
+Large radius, R_E8, conventions:
+ H-LR (OPEN until an E8 large-radius analysis exists; E7's H-F4).  The large-radius discriminant is the tracker's D: group data 4a106673
+      (Cartan matrix, marks), X(t) = xi + t d, x_j(xi) = -2 pi i marks_j/120, d = (2,1,1,2,1,1,1,3), q = e^t (step 1), the Lambda slot
+      u_3 -> u_3 - Lambda, c9 = a_9 = -337500, a_0(t) = prod over the 240 roots (1 - e^{beta(X(t))}); labels and lifts N identified at a
+      link time t1 <= 6 that is a piece boundary, by a certified matcher.
+ H-R (rules for R_E8; E7's H-F6).  String events re-represent the SAME class (H-E5); same-argument events are not string events; the level-k
+      thimble is the level-k0 one shifted by (k - k0)/2 lifts; R[(k, m), b] = m_beta sign<beta, v> q^(m - kStart(b)), kStart(b) = sigma_jo +
+      2 nStart = k0 (checked: A10 and P4).  E8 specifics: eight two-label groups of 10/12 inserts at t* = 0.5880053 tied to the far switch
+      1 -> 2; the rule-T groups G1 (t* = 0.96766) and G2 (t* = 1.33490), each obstacle into its own edge, highest edge first; the hairpin
+      formations (0.6288, 0.6227) and string 1's last-edge insert (0.6182); the canonical lists from canonFrom (3/2 expected).  R_E8 must be a
+      CLASS invariant: the bend lists and the event list depend on the far-end constant 50 (E8 has last-edge events; recompute with 1000).
+ H-F7 (branch conventions).  The start certifies ell_b principal on (0, R/2], R/2 = 1/10000 = t0 of the run-1 track and of the classes
+      (now checked by the assembler, S-3); end balls strictly inside (-pi, pi) (smallest margin 0.00048, label 4), equal to the track's row at
+      1/10000; the classes' start vertices shifted by (level - k0)/2 periods are ell_b + 2 pi i nStart; one continuous branch on (0, 6] (H-A1).
+      Outside the tracker: that the straight ell-string at 0+ is the class of the small-t thimble path is checked only numerically (S-5, O6).
+Assembly, core and chain:
+ H-A1 Boundary lemma for NINE labels: overlapping end/start balls with radii summing to < 1, exp-disjoint across labels, the later piece's
+      nine roots certified distinct; D has degree 9 (a_9 = -337500), so these are all the roots; hence the same root and the same log.
+ H-A2 Distinct roots for every t in (0, 6]: each TM-Krawczyk branch is simple on its disc (kappa < 1); the coincidence set is open and
+      closed, empty once it misses s = -1/2; formal degree 9 = nLab (guarded) => all roots, deg D = 9; labels never swap inside a subinterval.
+ H-A3 The replay proves only that the records and the lists agree; completeness and the correctness of each event are the job's certificate.
+ H-C0 Core: |e^z - T_n(z)| <= |z|^(n+1)/(n+1)! e^|z| with z = k rho s, |k| <= K_m (K_0 = 1824, step 1), n = 60; the start's S_{m,i} =
+      (1/i!) sum_k B_k k^i and tail 2 sum_{k>=1} |B_k| (k r)^i0/i0! e^{k r}; the parameters rho, rhoRel, n, bits and halving affect only
+      success, never the meaning of a certified subinterval.
+ H-CHAIN (attack, assembly 3.10, events V2): (C3) rests on the CHAIN, not on the seeds or the fixed pieces: every list at every boundary is
+      the list transported by certified events from the straight strings at 0+, and the boundary at canonFrom equates it with the canonical
+      lists (a full assembly must contain that boundary: P5).  Wrong seeds or a wrong canon cannot survive the boundaries; the class files'
+      provenance matters only for R_E8's table.
+ H-TRUST (the trust model, part of the statement): every result file is the output of the pinned code run on Stanage; the assembler checks
+      consistency between and inside records, and (N3) that they are plain data; a consistently forged DATA file is undetectable; the
+      defence is provenance: the Stanage logs (every task's RESULT CERTIFIED line is now required), the whole-directory copy-back, the anchor.
+Start (start review 2.2-2.4):
+ H-S1 Local model at x0: T/W_x0 -> T/W a local isomorphism ((A3) + Steinberg, simply connected E8, u = the fundamental characters);
+      (zeta_l = z_l^2, w) coordinates; Delta = (-1)^k P0 prod zeta_l (unit); hence e_{j,i} = 0 for i + j < k (also proved exactly by (C)) and
+      Q(v; 0) = e_{k,0} prod_l (v - s_l) (also proved exactly: the edge polynomial); the root with slope s_l is the critical value of wall beta_l.
+ H-S2 (A3) by Bourbaki Lie V sec. 3 no. 3 for W_aff = W x| Q^vee on h_R (Q^vee = Z^8, Cart unimodular), Stab_W(x0 in T) ~ Stab_W_aff(q);
+      the short proof: -1 in W(E8), -x0 in the closed alcove, the walls {0,2,4,6,8} / {1,3,5,7} pairwise non-adjacent (now all checked in
+      the theory itself, with the Bourbaki-free T[2] census as calibration).
+ H-S3 The labels: the critical value whose gradient at xi is (L0/2) M^T w^(alpha) is the one the paper labels alpha (cor:E8crit / op F6);
+      the theory proves the identity exactly, not its meaning.
+ H-S4 Exclusions: same-argument (parity of c_n, Schwarz division by s); straight strings (non-collinearity; same-level obstacles only within
+      a cluster; |n - nStart| > 3 bound with 15 < 6 pi); |L0| = 2 in both clusters; tmLog1p's ||x|| <= 15/16 (0.4705 here).
+ H-S5 Level shift of the classes to the basis level (the obstacle set is invariant under 2 pi i).
+Events and rule T (events review 7-8, assembly 9):
+ H-E1 The basis convention (straight string level with the far end at 0+, k0 = 0 over +2, 1 over -2); confirm it is the basis the Iritani
+      form expects.
+ H-E2 Far-end independence of the classes (the half-plane Re > max Re ell is obstacle-free and convex; the thin triangle at 0+).
+ H-E3 The k-group insertion for k = 10, 12: c_i = 2 pi k_i Re(delta), new-bend turns T_i = 2 pi K_i Re(delta), one certified simple zero of
+      Re(delta), disjoint feet; E8: K_i = -1, +1 alternating, sign(K_i) dirX = side_i (exact); tied to the far switch (consistency, H-far).
+ H-HP The hairpin-forming rule (E7): the crossing function of P into [H, F] equals the turn at H identically; one event; result P, H, P, F.
+ H-rT Rule T: (1) the identity (c, f, q unchanged under a common 2 pi i m shift; c' = -c, f' = q - f, q' = q under reversal); (2) ONE
+      INSTANT: every member's zero set is the same, and crossDecide's completeness on the segment with one event per edge puts each member's
+      in-group event at the first event's zero (an exact zero on a piece end is never decided: fail-safe); (3) different edges are local and
+      independent; a reversed pair or an m = 0 copy on the same segment is pushed by one obstacle from one physical side (sides s, -s; s, s);
+      at a hairpin A, H, A the result is A, O, H, O, A; (4) T4 certifies the new list valid after t*, and H-E5 makes it the taut representative.
+ H-far (option (a)) A k-insert ONE-edge group (two labels) sits at a modulus crossing; E7's argument ties it to the certified far-end switch
+      with the same two labels.  Rule-T groups need no tie: their simultaneity is the exact identity.  (MINOR-2 concerns two-label rule-T
+      groups: the user decides.)
+ H-E4 (C3) as certified: straight at 0+, changed only at certified events, = canon at canonFrom by (d); the fixed pieces alone do not
+      identify the class (attack N-C) -- see H-CHAIN.
+ H-E5 Taut-string uniqueness: a polyline with bends only at obstacles, no obstacle on an edge, every non-hairpin turn of the sign of its side,
+      is the unique shortest path in its class.
+ H-ref The 67 reference events and the far-end reference are numerical (run 1); the certified list is complete by the job's certificate, and
+      its EXACT equality with the reference in (pair, inner, direction) is an additional comparison; the time comparison is consistency only.
+Coefficients (coef review):
+ H-C1 Z[P]^W = Z[u_1..u_8] (Bourbaki Lie VI.3.4 Thm 1; E8: P = Q) with u_i = chi(V(omega_i)): the recipe (E8TrFundFormulas on the power
+      sums of the 248, 3875, 147250) is PROVED equal to the Freudenthal characters (rev-ustruct, archived): integral, unitriangular,
+      positive; Disc in Z[u]; b_{m,k} in Z[zeta120]; step 1; |u_i| <= dim_i on the compact torus.
+ H-C2 Dominance: every monomial u^n of Disc has n.omega <= 2 rho; deg_Lambda D <= 9; |k| <= K_m, K = (1824, ..., 210, 0), |S| = 950077.
+ H-C3 INPUT: the user's T_l (l <= 120; DictFileRed.bin, SolFileE8Red.bin) are the characters of Lambda^l(248) in the u's, so Disc(u) =
+      sum_l (-1)^l (2 C(127-l, 8) + C(127-l, 7)) T_l(u).  Evidence: Schwartz-Zippel at 8 random torus points for every l (false pass <=
+      2^-157.8 per l); NOT deterministic.  Used ONLY for the coordinate bound (margin: any bound < 2^370; actual coordinates <= 2^53.83).
+ H-C4 The bound: |a_m| <= B_m on the compact torus; |a_0| <= 4^120; Fourier per embedding; ||V^-1||_inf <= 1.5964 (or 40/3, Gram);
+      CB = 2^314.72 < (product of any 11 of the 12 primes - 1)/2 = 2^340; every inequality exact.
+ H-C5 Family-route specialisation (a ring homomorphism Z[P] -> F_p[Lambda]/(Lambda^10) sending u to u(X) - Lambda e3; p > 120, det J != 0 at
+      every sample; inverse DFT exact; the Vandermonde over the 32 embeddings invertible).  H-C6 CRT uniqueness (12 primes).
+ H-C7 The balls: rigorous containment by exact rational enclosures (certificate 13f88ab3, re-run here: 22 PASS); b_{m,-k} = conj b_{m,k}
+      exactly (w_0 = -1), which the core's B_{-k} = conj B_k uses.
+ H-C8 Trust base: Mathematica's exact arithmetic (modular, rational, IsolatingInterval, PrimeQ + trial division, packed-overflow promotion)
+      and the run-1 logs (384 units, 12 primes, CRT, all PASS).
+Counts for the write-up (from the regression and the mixed tree; the real run gives the final ones): 67 same-argument reference events, all
+in (0.00204, 1.9704]; one far-end switch 1 -> 2 at t in [0.58800525626706803, 0.58800525626706985]; eight two-label groups there (strings
+2, 2', 4, 6: 12 inserts; 3, 3', 4', 5: 10 inserts); G1: eight rule-T groups (7 or 8 members) + string 1's single insert at 0.96766; G2:
+eight rule-T groups of 6 at 1.33490; deg 9, a_9 = -337500, 9 labels, 36 pairs.
+
+=========================================================================================================================================
+6. THE NEXT RUNS
+=========================================================================================================================================
+6.1 THE REAL BUILD (section 2 steps 0-6): about 20 minutes of local work plus 25 minutes of bundle tests and about 45 minutes of the group
+    regression on the real start files, one kernel at a time each (a few in parallel within four), then the short follow-up review that
+    records the anchor.
+6.2 THE STANAGE RUN (do not build the tarball here; the user is told when it is ready)
+  TASKS: the start job (vtrack-start R = 1/5000 n = 60, then e8-start-theory), the tasks of tasks.tsv (real build: expected 26 = ev-00..ev-07
+    on [1/10000, 3/2] split at 1/1000, 1/10, 1/4, 1/2, 3/4, 1, 5/4, and fx-00..fx-17 the quarters of [3/2, 6]; rho 1/500 below 1/20, 1/400
+    on [1/20, 1/2), 1/250 after; n = 60; 400 bits) as ONE array, then the assembly (T0 = 6) and the verdict.
+  RESOURCES (Stanage: default 8 h, max 96 h, default memory 4016 MB; jobs over their limits are killed; every job sets both):
+    start.sbatch  --time=02:00:00 --mem=4G  in-kernel 3000 s each (desktop: 188-224 s + 21-25 s)
+    job.sbatch    --time=06:00:00 --mem=4G  BUDGET 18000 s + 900 s guard (worst case 21438 s < 21600 s, checked by submit.sh); TIMEOUT ->
+                  checkpoint -> "ANCHOR=... bash submit.sh todo"
+    asm.sbatch    --time=01:00:00 --mem=4G  (assembly ~10 s + verdict ~1 min of sha256)
+    in-kernel memory guard 3 GB below --mem; a kernel uses ~0.1-0.2 GB.
+  KERNELS: the start job + 19 array tasks = 20 at once (THROTTLE 19; lower it if another bundle, e.g. e8-thim-classes, runs).
+  COST (estimate, ASSUMING every task certifies; desktop rates of this review, 13.0, under load): ordinary subinterval 20-36 s; the hardest
+    subintervals 470 s (all strings at 0.588, measured here), 377-520 s (G1 all strings), 31-37 s per string (G2).  ev-04 [1/2, 3/4] ~ 63
+    subintervals + 470 s ~ 35 min; the fixed quarters ~ 63 x 25 s ~ 26 min each; in all about 10-13 kernel-hours, wall about 1.5-2 h with a
+    free queue (2 waves).  The longest task is far inside BUDGET (5 h).
+  PINNED HASHES: the real build's CODE-SHA256SUMS.txt (32 files + the extra start files) and its sha256 = THE ANCHOR from the real-build
+    review.  Unchanged by the real build (must match): vt-arith 06132762, vt-core 244e714f, vt-events ee8fb94c, vt-wall 1caa5219,
+    vt-events-e8 8568340a, vtrack-job e110bf21, vtrack-start 15377ee1, e8-start-theory 19732f5e, verdict-e8.sh 3a303c20, submit.sh 1004d0c8,
+    common.sh 6d76e1e6, start.sbatch 7e8c90ce, job.sbatch 54729d58, asm.sbatch 889f389c, status.sh dea77dc3, run-guarded.sh 64c6350f,
+    tc-launch.wls f43b05e2, balls 28904148, exact 6d98e6c6, group data 4a106673 (both copies), orbits f4eb6bb4, weights 516185a1.
+    Changed by it: data/e8-defdata.m, e8-def.wl and vtrack-assemble.wls (pin lines only), tasks.tsv, data/start-cls-*.m.
+  ON STANAGE (the tarball kept in ~/TypeECRC/scripts; a FRESH unpack for the certified run):
+      cd ~/TypeECRC/scripts && mkdir -p e8-final && tar xzf e8-track-survey.tar.gz -C e8-final && cd e8-final/e8-track-survey
+      ANCHOR=<the anchor from the real-build review> bash submit.sh final        (SBATCH_EXTRA="--partition=... --account=..." if needed)
+      bash status.sh;   if a task ends TIMEOUT:  ANCHOR=<the same> bash submit.sh todo
+    THE CERTIFICATE is results/VERDICT.txt reading "VERDICT: CERTIFIED (0, 6] -- ... anchor: CODE-SHA256SUMS.txt sha256 <ANCHOR> = ANCHOR".
+  COPY-BACK (one command, after the verdict) and the unpack line on the desktop (Git Bash):
+      cd ~/TypeECRC/scripts/e8-final && tar czf ../e8-track-final-out.tar.gz e8-track-survey
+      mkdir -p "/g/My Drive/Projects/TypeECRC/cluster/e8-track-final" && tar xzf e8-track-final-out.tar.gz -C "/g/My Drive/Projects/TypeECRC/cluster/e8-track-final"
+  AFTER THE COPY-BACK (desktop): ANCHOR=<the same> bash verdict-e8.sh in the copy; re-assemble from the copy with its own
+    vtrack-assemble.wls through the runner (with N3 this is a real check of hand-edited or code-bearing files) and compare assembly.m;
+    re-run e8-start-theory.wls on the copied-back results/start.m (attack N-T: 25 s, exact) and compare with results/start-theory.m; compare
+    the group-regression pieces of 2.5 with the final results (identical up to the wall-clock fields expected).
+6.3 CAN THE FIRST RUN WITH THE REVIEWED TREE BE THE FINAL CERTIFIED RUN?  YES, under three conditions.  E7 needed a survey and a separate
+    final run because its survey ran UNREVIEWED code; here the code is reviewed (this review and its re-review), the real build changes only
+    data and pin lines (checked by its own short review), and the bundle has the final mode with the anchor.  Conditions: (1) the re-review
+    of this synthesis passes; (2) the real build passes its local tests INCLUDING the group regression of section 2 step 5 on the real start
+    files (a FAILED task in the final run that needs a data or code change forces a new build, a new anchor and a fresh final run: the local
+    regression is the cheap way to avoid that; a TIMEOUT is harmless: todo resumes it under the same anchor); (3) the follow-up review records
+    the anchor before submitting.  A pilot (pilot/all in ANOTHER unpack of the same tarball, never in the final folder) is optional: it only
+    measures the Stanage rate, and the BUDGET leaves an order of magnitude of margin over the measured desktop cost.
+
+=========================================================================================================================================
+7. OPEN ITEMS
+=========================================================================================================================================
+ O1 The large-radius link (C4): no E8 large-radius analysis exists; the assembler has no link block (link= refused).  Needed: the E8 analysis
+    with certified enclosures for t >= some t1 <= 6 that is a piece boundary, the link block restored with its controls, and H-LR.
+ O2 R_E8 exactly from the certified data (as E7's e7-R.wls and E6's f6-R.wls): integrity (assembly.m certified, range {0, 6}, version,
+    synthetic False, testOnly False, partial False, VERDICT with the anchor, the inputs' hashes, the 17 class hashes = the files the exact table
+    is built from), an INDEPENDENT class replay from the straight strings at 1/10000 that reads ONLY checked fields (type, string, edge,
+    edges, bend, obstacle, side, shift, reversed, bendsBefore, tlo, thi, ends, thull -- NEVER slo, shi, hullS, memberS, feet, zeroX), safeGet
+    for every file, the canonical lists at canonFrom, R[(k, m), b] with det R and the comparison with op's R, controls, computed as a class
+    invariant (check with the far-end constant 1000).  If R_E8 uses "the straight string at 0+ is the class of the small-t thimble path",
+    certify it (start S-5: the sliver argument with the start's TMs; all nine E8 slopes are purely imaginary).
+ O3 H-C3 (the T_l data = the exterior-power characters of the 248) is checked probabilistically only; the user decides, as for E7's curve.
+ O4 The real build, its short review (the anchor), the final run, the copy-back checks (section 6).
+ O5 MINOR-2 (the user's decision, section 1.3).  If the real classes show a two-label rule-T group, it must be decided before packing.
+ O6 Start S-5 (thimble class at 0+), for R_E8 only (in O2).
+ O7 Packaging (rule 11): the reviewed tree, the coefficient certificates (S/archive), the regression and control harness of this synthesis
+    (S/*.sh, S/wls, S/patches, dev/tests) into scripts/ (a new case e8-iritani) at the end, with a packer adapted from work/e8/pack-e8.sh.
+ O8 Notes left as they are: vt-wall.wl loaded and hashed but unused; dead code (Kmax, Ep; VTDefLead/Km/Degree unused); vt-core.wl's E6/E7
+    comments; the INFO line's "?" for a far-end member; sbatch times under repeated start-up failures (F-10); ev-01's halvings near 0.002-0.004
+    (core F7); the 1e-11 time comparison with the run-1 track is consistency, not rigour.
+
+=========================================================================================================================================
+8. FILES (S = E8REV/synth)
+=========================================================================================================================================
+ FINAL-REPORT.txt (this file), DIFF-vs-frozen.txt, SHA256SUMS.txt
+ e8-track/                 THE REVIEWED TREE (TEST build), = dev/out/e8-track-survey; anchor cbb9dc11...
+ dev/                      the generating tree: dev/ (sources, built, pinned), dev-mixed/ (the same code, the real class 5-L8; + the fixture
+                           data/start-multi-29_50.m made here), bundle-src/, ref/ (e8op-slopes-d.m for the real build), synth/ (class
+                           fixtures), tests/ (standin, job, unpack, verdict tests; bin/, kbin/; job.sbatch.r2-51098851; the test working
+                           copies jt-bundle-e8s*, unpacked, jt-unpacked), T/ (the rule-T stage's scripts; runs/jobs-frozen, runs/att), out/
+                           (the pack and its tarball), pack-survey.sh, pin.sh, build.sh, locblock.txt, port-assemble.pl
+ sync-tree.sh, runjob.sh, asm.sh, run-base.sh, run-ctl.sh, asm-tests.sh, run-bundle-tests.sh, mk-sar.sh, cmp-results.sh
+ patches/                  the literal patches applied (patch-asm.pl, patch-n1n3.pl, patch-verdict.pl of the reviewers; e8s-p1..p11.pl),
+                           brackets.pl
+ wls/                      minor1-check.wls, safeget-stanage.wls
+ proposals/                README-MINOR2.txt, MINOR2-option-i.diff, MINOR2-option-ii.diff, minor2-option-*.pl, test-minor2.wls, test-i/,
+                           test-ii/ (scratch trees)
+ archive/                  coef-character-layer/ (rev-ustruct.wls, -out.m, logs; rev-data, rev-bound, rev-file), coefballs-cert/
+                           (e8-coefballs-cert.wls 13f88ab3 and two clean logs), SHA256SUMS-archive.txt
+ runs/                     T/ (TEST tree copy with the start, theory, ev-00), jobs/ (the dev-mixed regression jobs, all-058), canon/,
+                           SAR/, SAR-ctl/ (the rebuild and its controls), ctl-asm/, att-fix/ (copies of the reviewers' control folders),
+                           asmt/, minor2/, minor2-ii/
+ scratch-mixedpack/        the bundle packed from dev-mixed (the real class 5-L8's canonical list; 26 tasks as the real build) for the
+                           job tests' real-build branch
+ logs/                     every log named above

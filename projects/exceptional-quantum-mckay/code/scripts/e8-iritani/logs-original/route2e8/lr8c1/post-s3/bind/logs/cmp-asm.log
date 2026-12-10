@@ -1,0 +1,63 @@
+[tc-launch] running cmp-asm.wls with args {} under a hard limit of 300 s
+cmp-asm.wls   Thu 15 Oct 2026 22:04:09   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+  sha256 of this script: 1966361568b233bf7f765a086c39ac936728773c35f2ae13d771248bd700f234
+  bind = <scratch>/scratchpad/lr8c1/post-s3/bind/;  LR8C1 = <scratch>/scratchpad/lr8c1/
+
+=== X0  the files and the run of record
+PASS  X0: LOC (c1-asm/data) has the pinned sha256 40a067c1 (exact) and 38f9b1b0 (compact)
+PASS  X0: SIM (c1-asm/dev/bundle-sim) has the sha256 9da14699 (exact) and 49b8b5cb (compact) recorded by c1-asm and v-final
+PASS  X0: the run of record (logs/asm8-a-bundle-S3.log): script sha256 90703e53..., mode = bundle, 271 passed 0 failed, 29 of 29 controls, status UNCONDITIONAL, no FAIL line, last line ALL CHECKS PASSED
+PASS  X0: the run of record printed the sha256 of the two NEW files it wrote, and they are the files compared here
+  NEW exact   6afcd0bb6a1936ba3a907bb094117388057c874da121ed03a1429066fa0dca1d
+  NEW compact 120d2e875323eeb9035d3cbdc3c3d5ba03edf321b32a76b819327764b1e82d62
+PASS  X0: all six files are Associations
+
+=== X1  NEW against LOC (the local-mode files of record)
+  exact file: the top-level fields that differ: {assemblyMode, hypotheses, note, S3, statement, statementStatus}
+  compact file: the top-level fields that differ: {assemblyMode, note, S3status, statementStatus}
+PASS  X1: exact file: the same top-level keys in the same order
+PASS  X1: exact file: the fields that differ are EXACTLY statementStatus, S3, assemblyMode and the texts note, statement, hypotheses
+PASS  X1: exact file: every other top-level field is identical (===): bounds, conventions, cornerOfLabel, inputs, labels, orderByModulus, rootCount, s0, s0Alt, s0AltCertificate, s0Certificate, scripts, step5, t0, trackerOrder
+PASS  X1: exact file: the nine labels 6, 1, 4', 2', 5, 4, 3, 2, 3': every field of every bound is identical (Epoly, Et0, Estar, Et, Et0Up6, EstarUp6, EtUp6, ell1, polydisc, c, lamstar, g, ...)
+PASS  X1: exact file: t0 = 5 and s0 = 41043/500000 in both; step5 (35 level pairs, minSlack, the C pair 98/25) identical; rootCount (a9 = -337500) identical
+PASS  X1: exact file: the status: LOC 'CONDITIONAL...', NEW 'UNCONDITIONAL...' (the asm8-a strings)
+PASS  X1: exact file: the texts note and statement of NEW are those of LOC with the status string replaced, and nothing else
+PASS  X1: exact file: hypotheses differ only in the H1 line, PENDING -> BOUND
+PASS  X1: exact file: S3: LOC PENDING (status, task); NEW BOUND with the same task, the result sha256 cd790280... and the log sha256 66eea9aa... (= VERDICT.txt), machine node140, 13.2.1
+PASS  X1: exact file: assemblyMode LOC 'local (...)', NEW 'bundle (...)'
+PASS  X1: compact file: the same top-level keys in the same order
+PASS  X1: compact file: the fields that differ are EXACTLY statementStatus, S3status, assemblyMode and note
+PASS  X1: compact file: every other field is identical (===): c, cAlongPathS, cornerOfLabel, cPairConstant, ell1, Epoly, EstarUp, Et0Up, EtUp, g, labels, level, logLamStarCan, orderByModulus, phaseOverPi, remainderLead, roundedTo, s0, s0Alt, source, t0, trackerOrder
+PASS  X1: compact file: S3status PENDING -> BOUND, statementStatus as in the exact file, assemblyMode local -> bundle, note = LOC's with the status replaced
+
+=== X2  NEW against SIM (bundle mode without the S_3 result): only the H1 status differs
+  exact: {hypotheses, note, S3, statement, statementStatus};  compact: {note, S3status, statementStatus}
+PASS  X2: exact file: NEW and SIM differ EXACTLY in statementStatus, S3, note, statement, hypotheses (assemblyMode is the same: bundle)
+PASS  X2: compact file: NEW and SIM differ EXACTLY in statementStatus, S3status, note
+PASS  X2: (c1-asm's claim) LOC and SIM differ only in assemblyMode (exact file) and assemblyMode (compact file)
+
+=== X3  the constants (unchanged; from NEW, exact rationals rounded up to 6 digits by asm8-a)
+  label  corner   E_b(5) up6      Estar up6     E_b(21/4) up6   E_b(6) up6    g
+  6      C-       9.02459e-6      2.42149       4.68861e-6      6.70757e-7    5/2
+  1      C+       9.02459e-6      2.42149       4.68861e-6      6.70757e-7    5/2
+  4'     E2&E1    5.75592e-5      1.26777       3.34167e-5      6.84252e-6    2
+  2'     p1       4.63067e-7      1.51367       2.18260e-7      2.29210e-8    3
+  5      E4&E5    2.04370e-5      0.450132      1.23173e-5      2.71692e-6    2
+  4      E5&E6    1.85496e-5      0.408562      1.12038e-5      2.48374e-6    2
+  3      E6&E7    2.33323e-5      0.513902      1.24751e-5      2.33635e-6    2
+  2      p7       6.07938e-5      1.33901       3.66370e-5      8.07726e-6    2
+  3'     p8       4.15119e-9      2.01382       1.52484e-9      7.57151e-11   4
+PASS  X3: every E_b(5) < 6.08 10^-5 < 10^-4 (exact), max at p7; minSlack >= 3.42054 (exact)
+
+=== X4  controls (altered in-memory copies of NEW must be detected by the X1 tests)
+PASS  CONTROL detected: X4: an Epoly coefficient of label 4' raised by 10^-12 is detected (the bounds field differs)
+PASS  CONTROL detected: X4: t0 = 6 is detected
+PASS  CONTROL detected: X4: ell1 of label 3 shifted by 2 pi i is detected
+PASS  CONTROL detected: X4: compact EtUp[6] of label 2 raised by 10^-12 is detected
+PASS  CONTROL detected: X4: step5 minSlack lowered by 10^-9 is detected
+PASS  CONTROL detected: X4: NEW with the S3 status set back to PENDING fails the S3 check
+PASS  CONTROL detected: X4: a statement text changed beyond the status string is detected
+
+=== SUMMARY
+  checks: 30 passed, 0 failed;  controls: 7 of 7 detected;  run time 2.3000000000000003 s
+ALL CHECKS PASSED

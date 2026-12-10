@@ -1,0 +1,33 @@
+@@@ OLD rays-pin-e8: the nine rays of the certified list are pinned in their greedy order (decision D5 of the user, Section 18 rmk:E8Irays; E7's option A')
+chosen = Module[{sel = {}, rest = Range[0, 59], best}, Do[best = First[MaximalBy[rest, Module[{sv = SingularValueList[normRow /@ Table[rowN[r], {r, Append[sel, #]}]]}, If[Length[sv] < Length[sel] + 1, 0, Min[sv]]] &]];
+    AppendTo[sel, best]; rest = DeleteCases[rest, best], {9}]; Sort[sel]];
+@@@ NEW
+(* [pkg] pair rays-pin-e8 (decision D5, E7's option A'): the greedy choice of the original line meets EXACT ties at all nine steps
+   (work/route2e8/s0/bk/logs/e8ties.log: tie classes at relative 1e-30 of the 40-digit scores), which machine rounding breaks (on this
+   desktop the original rule picks {0, 1, 14, 18, 28, 35, 43, 50, 51}, not the certified set).  The nine rays of the certified list
+   {0, 8, 10, 17, 18, 26, 35, 49, 51} are pinned in the greedy order {0, 35, 18, 17, 49, 10, 8, 51, 26} (the primary admissible ordering
+   of e8ties.log T2), taken from Range[0, 59] through MaximalBy and sorted as before, so that chosen is the same expression; a check at
+   the end of the script (pair rays-pin-e8-check) verifies from the 40-digit rows that they are a greedy choice up to exact ties.  The
+   original line chose greedily, at each of the 9 steps, First[MaximalBy[remaining rays, smallest singular value of the normalised
+   machine-precision rows]], and returned Sort of the nine. *)
+pinRays = {0, 35, 18, 17, 49, 10, 8, 51, 26};
+chosen = Module[{sel = {}, rest = Range[0, 59], best}, Do[best = First[MaximalBy[rest, If[# === pinRays[[i]], 1, 0] &]];
+    AppendTo[sel, best]; rest = DeleteCases[rest, best], {i, 9}]; Sort[sel]];
+@@@ END
+@@@ OLD rays-pin-e8-check: the admissibility check of the pinned rays, placed after every output is written (40-digit evaluations earlier in the run could change trailing digits of the stored rows; E7's lesson)
+section["SUMMARY"];
+@@@ NEW
+(* [pkg] pair rays-pin-e8-check (decision D5): the pinned rays are a greedy choice up to exact ties (placed here, after every output is
+   written, because evaluating the 40-digit rows of all candidates earlier could change the trailing digits of the stored rows) *)
+row40 = Association[Table[m -> Brow[m, hV, zV], {m, 0, 59}]];
+score40[sel_, r_] := Module[{sv = SingularValueList[normRow /@ Table[row40[x], {x, Append[sel, r]}]]}, If[Length[sv] < Length[sel] + 1, 0, Min[sv]]];
+adm40 = Table[Module[{sel = Take[pinRays, i - 1]}, {score40[sel, pinRays[[i]]], Max[score40[sel, #] & /@ Complement[Range[0, 59], sel]]}], {i, 9}];
+chk["[pkg] the pinned rays are a greedy choice up to exact ties: at each of the 9 steps the score of the pinned ray equals the best score of the remaining rays to a relative 10^-30 (40-digit rows)",
+  AllTrue[Range[9], adm40[[#, 1]] >= (1 - 10^-30) adm40[[#, 2]] &]];
+ctrl["[pkg] the ray 1 in place of the ninth pinned ray is not a greedy choice (its score falls short of the best by more than a relative 10^-30)",
+  score40[Take[pinRays, 8], 1] < (1 - 10^-30) adm40[[9, 2]]];
+ctrl["[pkg] the ray 4, the best ray outside the tie class at the ninth step (relative margin 0.018, e8ties.log T4), in place of the ninth pinned ray is not a greedy choice at the relative tolerance 10^-30",
+  score40[Take[pinRays, 8], 4] < (1 - 10^-30) adm40[[9, 2]]];
+chk["[pkg] chosen is the sorted pinned list, the certified set {0, 8, 10, 17, 18, 26, 35, 49, 51}", chosen === Sort[pinRays] && chosen === {0, 8, 10, 17, 18, 26, 35, 49, 51}];
+section["SUMMARY"];
+@@@ END

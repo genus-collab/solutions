@@ -1,0 +1,118 @@
+\section{Concavity: computing $H^\bullet(BG,E)$}\label{sec:concavity}
+
+We have an equivalence of categories
+\beq
+\mathrm{Coh}(BG) \simeq \Rep(G).
+\eeq
+Under this equivalence $\cO_{BG} \mapsto \rho_0$, the trivial representation: to see this, note that on
+both sides we have the identity for the tensor product operation. Then for $E \in \mathrm{Coh}(BG)$,
+\beq\label{eq:H0asHom}
+H^0(BG,E) = \Hom_{\mathrm{Coh}(BG)}(\cO_{BG}, E) = \Hom_{\Rep(G)}(\rho_0, \rho_E).
+\eeq
+
+Look at our example, where $G$ is a finite group of ADE type acting on $\bbC^2$ in the natural way and
+$\rho_E$ is this representation.
+
+\begin{example}[the type $A$ case]
+Start with $G = \bbZ/n$ abelian. The irreducible representations are the characters
+$\rho_0, \rho_1, \dots, \rho_{n-1}$, where $\rho_k \colon \bbZ/n \to \bbC^\times$ sends
+$1 \mapsto \re^{2\pi \ri k/n}$. Now we have $E = \rho_1 \oplus \rho_{n-1}$, and it is easy to show that
+$\Hom_{\Rep(G)}(\rho_0, \rho_k) = 0$ for $k \neq 0$. Thus $\Hom_{\Rep(G)}(\rho_0, E) = 0$, so
+$H^0(BG,E) = 0$.
+\end{example}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:H0BG}
+For $G = 2D_4$ we have $H^0(BG,E) = 0$.
+\end{lem}
+
+\begin{proof}
+We have the representation $\rho_E$ coming from $G \leq \GL_2(\bbC)$, and we know that $\rho_E$ is
+irreducible. If we had a nonzero map $\rho_0 \to \rho_E$, its image would be a subrepresentation.
+Hence $\Hom_{\Rep(G)}(\rho_0, \rho_E) = 0$, and by \eqref{eq:H0asHom} we get $H^0(BG,E) = 0$.
+\end{proof}
+
+Now we have an orbifold stable map $f \colon C \to BG$, which gives a map
+\beq
+H^0(BG,E) \longrightarrow H^0(C, f^*E).
+\eeq
+Assume for simplicity that $C$ is irreducible.
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:concavity}
+With $f \colon C \to BG$ as above, and assuming at least one nontrivial twisted sector insertion, we
+have $H^0(C, f^*E) = 0$.
+\end{prop}
+
+\begin{proof}
+Choose an open cover of $C$ such that each open set is of the form $U = [\bbC/H]$, where $H = \mu_r$ is
+a cyclic group acting on $\bbC$ via the standard representation $\rho_1$. Note that $H$ may be trivial,
+but there will be at least one open set where it is not, since we are assuming there is a nontrivial
+twisted sector insertion --- this is what ensures that
+$\Mbar_\Gamma(BG) \to \Mbar_\Gamma([\bbC^2/G])$ is an isomorphism, cf.\ \eqref{eq:modiso}.
+
+Consider $f^*E|_U = (f|_U)^* E$. Since $\mathrm{Pic}(U) = \Rep^{1\mathrm{D}}(H)$, we see that
+$(f|_U)^* E$ corresponds to the representation
+\beq
+H \overset{\theta}{\hookrightarrow} G \overset{\rho_E}{\longrightarrow} \GL_2(\bbC),
+\eeq
+where $\theta$ is injective because the stable map is representable. Now, since
+$G \curvearrowright \bbC^2$ is such that every non-identity matrix does not have $1$ as an eigenvalue,
+we conclude that $H = \mu_r \curvearrowright \bbC^2$ has no trivial factor as long as $r \neq 1$. So
+\beq\label{eq:H0local}
+H^0(U, f^*E) =
+\begin{cases}
+0 & \text{for } H \neq \{e\}, \\
+\bbC^{\oplus 2} & \text{for } H = \{e\}.
+\end{cases}
+\eeq
+
+Now, if we write the cover as $\{U_i\}_{i \in I}$, then we obtain $H^0(C, f^*E)$ as the inverse limit of
+the diagram
+\beq
+\bigoplus_{i \in I} H^0(U_i, f^*E) \rightrightarrows \bigoplus_{i,j \in I} H^0(U_{ij}, f^*E),
+\eeq
+in which the maps are always injective. By our assumption about $f \colon C \to BG$, at least one of
+the $H^0(U_i, f^*E)$ is zero. To glue a section we therefore require that the section on any $U_j$
+such that $U_{ij} = U_i \cap U_j \neq \emptyset$ is also zero. Proceeding in this way, we see that the
+section must be $0$ everywhere, so $H^0(C, f^*E) = 0$ as required.
+\end{proof}
+
+We can now compute $h^1(C, f^*E)$ via Riemann--Roch for orbifold curves, which is
+\cite[Thm.~7.2.1]{MR2450211}:
+\beq\label{eq:orbRR}
+\chi(C,V) = \rk(V) \cdot (1-g) + \deg V - \sum_{i=1}^{n} \frac{k_i^1 + k_i^2}{r_i}.
+\eeq
+Here the sum is over the marked points $p_i$, the integer $r_i$ is their twisting index, and the
+integers $k_i^j$ are obtained by decomposing the representation $\mu_{r_i} \curvearrowright \bbC^2$ into
+the irreducible representations $\rho_{k_i^1}$ and $\rho_{k_i^2}$.
+
+Everything above is explicitly computable. In fact $\deg V = 0$ for us, and in genus zero
+$\rk(f^*E) \cdot (1-g) = 2$, so we obtain
+\beq\label{eq:chi}
+\chi(C, f^*E) = 2 - \sum_{i=1}^{n} \l(\frac{k_i^1 + k_i^2}{r_i}\r).
+\eeq
+
+Now, each marking $p_i$ maps into a twisted sector of $BG$, and this determines $k_i^1$ and $k_i^2$ by
+looking at how an element of the conjugacy class acts:
+\begin{itemize}
+\item[$\gamma_0$:] no contribution to the sum (untwisted);
+\item[$\gamma_1$:] $r_i = 2$, $k_i^1 = k_i^2 = 1$, so the contribution is $1$;
+\item[$\gamma_2$:] $r_i = 4$, $k_i^1 = 1$, $k_i^2 = 3$, so the contribution is $1$;
+\item[$\gamma_3$:] $r_i = 4$, $k_i^1 = 1$, $k_i^2 = 3$, so the contribution is $1$;
+\item[$\gamma_4$:] $r_i = 4$, $k_i^1 = 1$, $k_i^2 = 3$, so the contribution is $1$.
+\end{itemize}
+Combining this with \eqref{eq:chi} and \Cref{prop:concavity} gives the following.
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:h1}
+We have
+\beq\label{eq:h1}
+h^1(C, f^*E) = \#\{\textup{twisted markings}\} - 2.
+\eeq
+\end{prop}
+
+\begin{rmk}
+Here we are assuming that there is at least one twisted marking, but notice that \eqref{eq:h1} implies
+that there must be at least two. This also follows from the fact that every ramified cover of $\bbP^1$
+must have at least $2$ branch points, by Riemann--Hurwitz.
+\end{rmk}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

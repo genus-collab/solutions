@@ -1,0 +1,305 @@
+REPORT a2 -- E7 LARGE RADIUS, STAGE A PART 2: THE CORNER INTEGRALS, EXACTLY IN h          (agent a2, 6 Oct 2026)
+==========================================================================================================================
+Folder: E7LR/a2 (= <scratch>/scratchpad/e7lr/a2).
+Throughout: nu = 1, h = 2/z, q = e^{i pi h}, Re h < 0 unless stated; G1 = Gamma(h)Gamma(-2h)/Gamma(-h), G2 = Gamma(2h)Gamma(-3h)/Gamma(-h),
+G3 = Gamma(3h)Gamma(-4h)/Gamma(-h); B(x,y) = Gamma(x)Gamma(y)/Gamma(x+y).  "FP" = finite part of lem:E6IFP (top: continued from Re h < 0,
+bottom: from Re h > 0).  The integrals below are exact identities of meromorphic functions of h; the numerical checks confirm them.
+
+
+0. VERDICT AND SUMMARY
+----------------------
+DONE.  Everything asked for is established, with by-hand proofs (sections 3, 4, 7) and machine checks (section 8: 10 final runs, all
+ALL CHECKS PASSED; each script has negative controls, 41 in all, which must fail and do fail).
+
+ (i)  A1, A2 (E6's lem:E6IFP, lem:E6Icorner) are the local integrals of the E7 corners E2&E1, E4&E5, p7 (A1) and p1, E5&E6 (A2): the models
+      are the same; all nine closed forms, the relations (d) and the relabelling (c) re-verified at six h (two real), and the passage of
+      every positive root of E7 at these five corners (eq:E6Ipassval with the E7 roots) checked for n = 0..5.
+ (ii) NEW, the A3 corner p6 (tangent weights (-6,8), arm {4,5,6}):
+      * local model in lambda = Lambda/kappa_p6:   v^4 - v^3 - lambda = 0   (lambda = v^3 (v - 1)),   critical value  lambda* = -27/256  at
+        the double root v = 3/4.  The SIGN is derived (the constant term of the arm quartic is +f1 f2 f3 f4, and lambda_C = -w3 + O(1)):
+        the 29 Sep prediction "w(1-w)^3, 27/256" is the same curve written for -lambda (w = 1 - v).  The numerical track7 (track7-events.log
+        V4, t = 20) gives u_{1'}/(u_3 e^{<varpi_p6 - omega_3, X>}) = -0.10546874981, consistent with -27/256 (observation only).
+      * the predicted Gamma ratio Gamma(3h)Gamma(-4h)/Gamma(-h) is CONFIRMED by derivation (not assumed): every A3 integral is an integer
+        Laurent polynomial in q times G3, and G3/z is the p6 column factor of A^{-1}_pred (e7lg-k2.m).  Wrong ratios fail (section 8).
+      * K_A3 = (q^4 - q^-2) G3,   K_A3^in = (q^4 + q^2 + 1 + q^-2) G3,
+        P_0[v1] = -(q^2 + 1 + q^-2) G3,  P_0[v2] = q^2 G3,  P_0[v3] = G3,  P_0[v4] = q^-2 G3,
+        P_n[v1] = q^{2n} P_0[v1],  P_n[v_{j+2}] = q^{2n} P_0[v_{Mod[j+n,3]+2}] = q^{2n+2-2 Mod[j+n,3]} G3   (j = 0, 1, 2),
+        passage of a root gamma in the gap n:  -q^{2n} G3 (m1 q^{2-2 Mod[n,3]} + m2 q^{2-2 Mod[n+1,3]} + m3 q^{2-2 Mod[n+2,3]}),
+        (m1, m2, m3) = (a, a+b, a+b+c), (a, b, c) = (<gamma,alpha6>, <gamma,alpha5>, <gamma,alpha4>);  relabelling with period 12 in n,
+        relations and hairpins as in section 4.
+ (iii) The node plateau lem:E6Iplateau holds for E7 verbatim with the E7 node data (x3 = t - i pi/6, r = e^{i pi/12} e^{-t/2},
+      s3: w3 -> Q3 w2 w4 w7/w3), t >= 5; verified by quadrature at 4 h x 3 t.  The J-basis statement (d) needs P3's E7 J^Z leading terms.
+      By-product (exact consequence of A^{-1}_pred and R(q)): K_C- enters only T_4 (coefficient q^10), K_C+ enters T_1 with coefficient 1.
+
+Deliverable for the bookkeeping agent: E7LR/a2/e7-corner-integrals.m (closed forms as expressions in hh, q; a "note"; cross-checked
+against the verified library by a2-out.wls).
+
+
+1. REVIEW: WAS THIS ALREADY IN THE PROJECT?  (the user's point 2)
+-----------------------------------------------------------------
+* The genus-0 CRC for E7 in the Bryan-Gholampour form (main_E_backup.tex Section 14, lines ~6000-7400) works at the orbifold point; it has
+  no large-radius corner integrals (searched for corner/27/256/Gamma(3h): the only hits are unrelated constants).
+* The corner integrals exist in the project only for E6: Section 16, work/writeup/parts/sec16-06-corners.tex (lem:E6IFP, lem:E6Icorner for
+  A1, A2; lem:E6Iplateau and rmk:E6Iplateauother for the node), scripts work/route2/lr/corner (corner-a.wls: A1/A2 quadrature; corner-b.wls:
+  plateau).  They transfer to E7 (same models A1, A2, C; E7 data enter only through the node data and the roots), and are re-verified here.
+* The A3 corner (-6,8) was ABSENT: context/HANDOVER.md (E7 item 3) and the plan (6 Oct) record only "predicted model w(1-w)^3, critical
+  value 27/256 and Gamma ratio Gamma(3h)Gamma(-4h)/Gamma(-h) (a prediction to derive, not a result [chat 29 Sep 11:41])".  Derived here.
+
+
+2. CONVENTIONS (as E6, sec16-06 and work/route2/lr/trop/conventions.md)
+--------------------------------------------------------------------
+* Path X = xi + t d, <alpha_j, xi> = -2 pi i marks_j/48, marks = (2,3,4,3,2,1,2), <alpha_j, d> = (1,1,1,2,3,4,5); Q_k = e^{-<alpha_k, X>},
+  |Q_k| = delta^{d_k}, delta = e^{-t}; w_j = e^{<omega_j, X' - X>}; Lambda = Y_3(X) - Y_3(X'); lambda_C = Lambda/kappa_C, kappa_C = e^{<omega3,X>}.
+* Corner p: scale weight varpi_p = lambda_p/2 (lamP of e7lg-fix.m), kappa_p = e^{<varpi_p, X>}, lambda = Lambda/kappa_p.  The only branch
+  rule: Lambda^h = kappa_p^h e^{h ell_p}, ell_p = ell - <varpi_p, X>.  Obstacles o_k = log lambda*_can + 2 pi i k carry q^{2k}.
+* A3 gaps (lambda* < 0, as A1): gap n = strip between o_{n-1} and o_n, centre line Im ell_p = 2 pi n (lambda > 0, lambda^h = q^{2n}|lambda|^h).
+* A3 labels.  Bottom (|lambda| < 27/256): v1 = 1 + lambda + O(lambda^2) (a function of lambda); v_{j+2} = y(mu_j), mu_j = e^{(ell_p + i pi(2j+1))/3},
+  j = 0,1,2, where y(mu) = mu (1 - y)^{-1/3} = mu + mu^2/3 + ... (convergent for |mu| < (27/256)^{1/3}; functions of ell_p).  On the gap-0 line
+  (ell_p real): v2 in the upper half-plane, v3 < 0, v4 in the lower half-plane, v1 > 1.  Top (|lambda| > 27/256): v^(k) = 1/4 + nu_k(1 +
+  (3/32) nu_k^-2 + ...), nu_k = e^{(ell_p + 2 pi i k)/4}, k in Z/4.  Puiseux orders (bottom, top) = (1/3, 1/4) (v1: order 1 at the bottom).
+* End slopes (for lem:E6IFP): dlog v_i has slope 1/4 at the top; at the bottom 0 (v1) and 1/3 (v2, v3, v4); dlog(va/vb) has slope 0 at the top.
+
+
+3. THE CORNER p6: THE LOCAL EQUATION (derived; script a2-sym.wls, section S1)
+---------------------------------------------------------------------------
+Statement A3.1.  Let f1 = w6, f2 = Q6 w5/w6, f3 = Q6 Q5 w4/w5, f4 = Q6 Q5 Q4 w3/w4 (arm {4,5,6}, E7 labelling: chain 1-2-3-4-5-6, node 7 on 3).
+ (a) e^{<alpha6,X'>} = f1/f2, e^{<alpha5,X'>} = f2/f3, e^{<alpha4,X'>} = f3/f4 and f1 f2 f3 f4 = Q6^3 Q5^2 Q4 w3 (likewise e1/e2, e2/e3 on {2,1},
+     g1/g2 on {7}, e^{<alpha3,X'>} = w3^2/(Q3 w2 w4 w7)).                                                                   [S1b, S1c: exact]
+ (b) The W(A3) = <s4,s5,s6>-orbits of omega6, omega5, omega4 (sizes 4, 6, 4; alpha3-grade 0) have monomial sums e1(f), e2(f)/Q6, e3(f)/(Q6^2 Q5);
+     hence f1..f4 are the roots of the ARM QUARTIC  mu^4 - b1 mu^3 + Q6 b2 mu^2 - Q6^2 Q5 b3 mu + Q6^3 Q5^2 Q4 w3,  with (b1, b2, b3) the
+     normalised symmetric functions (the grade-0 Levi coordinates of S6, S5, S4; their base-system values are a1's).          [S1d, S1e: exact]
+ (c) varpi_p6 = lamP(p6)/2 = 4 omega6 = omega3 + alpha4 + 2 alpha5 + 3 alpha6, so kappa_p6 = kappa_C/(Q4 Q5^2 Q6^3) and lambda = Q4 Q5^2 Q6^3 lambda_C;
+     level <varpi_p6, d> = 122, phase Im<varpi_p6, xi> = -6 pi (kappa_p6 > 0 along the path).                               [S1f, S1g]
+ (d) Exact affine chart.  alpha := Q6 b2/b1^2, beta := Q6^2 Q5 b3/b1^3, gamma := Q6^3 Q5^2 Q4 w3/b1^4; c := (3 - sqrt(9 - 24 alpha))/12 (the root of
+     6c^2 - 3c + alpha = 0 near 0), s := 1 - 4c.  Then mu = b1 (s v + c) turns the arm quartic into
+         b1^4 s^4 (v^4 - v^3 + eps v + lambda^ex),  eps = (4c^3 - 3c^2 + 2 alpha c - beta)/s^3,  lambda^ex = (c^4 - c^3 + alpha c^2 - beta c + gamma)/s^4,
+     and eps = alpha^2/3 - beta + O(alpha^3 + |alpha beta|), i.e. O(delta^8) along the path (|alpha| ~ delta^4, |beta| ~ delta^11).  [S1h, S1i]
+     Unlike E6's A2 chart (lem:E6Ilevi (d2)) this chart is NOT exact: an affine change kills only one of the two lower coefficients.
+ (e) lambda^ex = -lambda e^{theta_p6},  e^{theta_p6} = (-w3/lambda_C - (c^3(2 - 5c) - beta c) b1^4/lambda)/(b1 s)^4  (exact; cf. eq:E6Itheta). [S1j, S1j2]
+ (f) THE MODEL (drop eps v and theta):  v^4 - v^3 - lambda = 0, lambda = v^3 (v - 1).  Its discriminant in v is -lambda^2 (256 lambda + 27): the
+     critical values are 0 (the triple root v = 0 at the bottom, where the next corner E5&E6 enters through eps v) and lambda* = -27/256 at
+     the double root v = 3/4:  v^4 - v^3 + 27/256 = (v - 3/4)^2 (v^2 + v/2 + 3/16),  lambda - lambda* = (9/8)(v - 3/4)^2 + O((v - 3/4)^3).
+     The double root has modulus 3/4 > sqrt3/4 (the other two roots), so at lambda* the two arm roots of largest modulus collide; on the
+     canonical sheet they are f1, f2 and X' is on the wall of alpha6 = beta_p6 (by (a)).  For real lambda: no real root if lambda < -27/256,
+     two in (0, 3/4) and (3/4, 1) if -27/256 < lambda < 0, two in (-inf, 0) and (1, inf) if lambda > 0 (min of v^4 - v^3 is -27/256).  [S1k-S1m]
+Proof.  (a)-(c) are the computations of lem:E6Ilevi (b), (c) with the E7 Cartan matrix (row 6: f1/f2 = w6^2/(Q6 w5), etc.); (d), (e) are
+polynomial identities (coefficients of the substituted quartic: v^3: s^3(4c - 1) = -s^4; v^2: s^2(6c^2 - 3c + alpha) = 0); lambda = Q4 Q5^2 Q6^3
+lambda_C and gamma b1^4 = Q6^3 Q5^2 Q4 w3 give gamma b1^4 = -lambda (w3/(-lambda_C)).  Since lambda_C = sigma3 - w3 - R3 and |lambda_C| ~ delta^{-20}
+at the level 122, w3/(-lambda_C) -> 1, b1 -> 1, c -> 0, so theta -> 0 and lambda^ex -> -lambda: the model in lambda is v^4 - v^3 - lambda = 0.  (f) is
+elementary.  The sign: the arm polynomial of A_n has constant term (-1)^{n+1} prod(roots), so lambda = (-1)^n v^n (1 - v) for A1, A2, A3
+(lambda* = -1/4, 4/27, -27/256), in agreement with tab:E6Icorners for A1, A2.                                                   QED
+By-product (NOT established; for a1): with log b1 = Q6 + ..., log s = -(4/3) Q6 + ..., and -w3/lambda_C - 1 = O(delta^20), the first correction
+would be c_p6 = -(4/3) Q6 + ..., the pattern -((n+1)/n) Q_end of E6's c_p6 = -2 Q6 (A1) and c_p1 = -(3/2) Q1 (A2); the eps v term shifts the
+critical value by O(delta^8).
+
+
+4. THE A3 CORNER INTEGRALS (new; proofs by hand, checks in section 8)
+---------------------------------------------------------------------
+Definitions.
+  K_A3    := int_{s=1}^{inf} lambda^h dlog(va/vb),  lambda = -27 s/256,  log lambda = log(27 s/256) + i pi  (lift 0),
+             va = the root continued from 3/4 with Im va > 0, vb = conj(va).  (Selection rule: Im va > 0 and Re va > 1/4; no non-real root
+             of v^4 - v^3 = lambda, lambda real, has Re v = 1/4, since for w = v - 1/4 = i y the equation has imaginary part -y/8.)
+  K_A3^in := FP int_{s=1}^{0} lambda^h dlog(va/vb), the same lambda and branch, va in (3/4, 1) (-> v1), vb in (0, 3/4) (-> v4, the small
+             label that is real positive on Im ell_p = pi).  K^in is reached from the canonical (outward) half by rotating lambda - lambda*
+             clockwise through pi (v - 3/4 ~ ((8/9)(lambda - lambda*))^{1/2} turns from +i to +1), as in E6.
+  P_n[x]  := FP int lambda^h dlog x along the centre line of the gap n, from the bottom to the top, on the sheet with bottom label x in {v1..v4}.
+Lemma A3.2.  As meromorphic functions of h:
+ (a) K_A3 = q (q^-1 - q) B(-4h, 1+h) = (q^4 - q^-2) G3 (convergent for Re h < 1/4);   K_A3^in = q B(3h, 1+h) = (q^4 + q^2 + 1 + q^-2) G3.
+ (b) P_0[v1] = B(-4h, 1+h) = -(q^2 + 1 + q^-2) G3;  P_0[v2] = q^2 B(3h,-4h) = q^2 G3;  P_0[v3] = B(3h,-4h) = G3;  P_0[v4] = q^-2 G3.
+ (c) Gap n:  P_n[v1] = q^{2n} P_0[v1];  the bottom label v_{j+2} of the gap n lies on the gap-0 sheet v_{Mod[j+n,3]+2}, so
+     P_n[v_{j+2}] = q^{2n} P_0[v_{Mod[j+n,3]+2}] = q^{2n + 2 - 2 Mod[j+n,3]} G3.  Per n mod 3, P_n[(v1, v2, v3, v4)]/(q^{2n} G3) =
+        n = 0: (-(q^2+1+q^-2), q^2, 1, q^-2);   n = 1: (-(q^2+1+q^-2), 1, q^-2, q^2);   n = 2: (-(q^2+1+q^-2), q^-2, q^2, 1).
+     Relabelling along the passage (generalising eq:E6Irelabel):  v1 -> v^(Mod[-n,4]),  v_{j+2} -> v^(Mod[Mod[j+n,3] + 1 - n, 4]), period 12:
+        n:  0          1          2          3          4          5          6          7          8          9          10         11
+        k: (0,1,2,3)  (3,1,2,0)  (2,1,3,0)  (1,2,3,0)  (0,2,3,1)  (3,2,0,1)  (2,3,0,1)  (1,3,0,2)  (0,3,1,2)  (3,0,1,2)  (2,0,1,3)  (1,0,2,3)
+     (k = the top label reached by (v1, v2, v3, v4)).
+ (d) Relations (generalising lem:E6Icorner (d)):
+        P_0[v1] + P_0[v2] + P_0[v3] + P_0[v4] = 0;
+        P_0[v1] - P_0[v4] = K_A3 - K_A3^in                (slide the gap-0 line up to o_0; A1 analogue P_0[vL] = K - K^in);
+        P_0[v1] - P_0[v2] = -q^-2 (K_A3 + K_A3^in)        (slide it down to o_{-1}; A2 analogue P_0[v1] - P_0[v2] = -(K + K^in));
+        hairpins around o_k:  (P_{k+1} - P_k)[v1] = -q^{2k} K_A3,  (P_{k+1} - P_k)[v_{j+2}] = +q^{2k} K_A3 for j = Mod[2-k,3], 0 for the
+        other two small labels (in particular (q^2 - 1) P_0[v1] = -K_A3).
+ (e) Passage of a root (generalising eq:E6Ipassval).  The model one-form of gamma at p6 is sum_i c_i dlog v_i with v_i <-> f_i and
+        c(gamma) = ((3a+2b+c)/4, (-a+2b+c)/4, (-a-2b+c)/4, -(a+2b+3c)/4),  (a, b, c) = (<gamma,alpha6>, <gamma,alpha5>, <gamma,alpha4>)
+     (c1-c2 = a, c2-c3 = b, c3-c4 = c, sum 0; for gamma = alpha6 it is dlog(v1/v2)).  On the sheet whose bottom labels (v1, v2, v3, v4) carry
+     (c1, c2, c3, c4), the passage in the gap n is, with m = (a, a+b, a+b+c) = (c1-c2, c1-c3, c1-c4),
+        n = 0 mod 3:  q^{2n} (-a q^2 - (a+b) - (a+b+c) q^-2) G3,
+        n = 1 mod 3:  q^{2n} (-a - (a+b) q^-2 - (a+b+c) q^2) G3,
+        n = 2 mod 3:  q^{2n} (-a q^-2 - (a+b) q^2 - (a+b+c)) G3;
+     from the top to the bottom on the sheet that arrives at these bottom labels: minus this.  For another assignment of (f2, f3, f4) to the
+     small labels use (c) directly: sum_i c_i P_n[v_{sigma(i)}].
+Proof.  (a) On the outward ray put v = va (resp. vb).  Since lambda = v^3 (v - 1) = e^{i pi} v^3 (1 - v) and at v = 3/4 the branch log lambda =
+log(27/256) + i pi equals 3 Log v + Log(1 - v) + i pi, and va (vb) stays in the open upper (lower) half-plane for s > 1 (no real root when
+lambda < -27/256), we have lambda^h = q v^{3h} (1 - v)^h with principal powers along both roots.  Hence K_A3 = q int v^{3h-1} (1-v)^h dv along the
+path from infinity e^{-i pi/4} to 3/4 (vb reversed) and on to infinity e^{i pi/4} (va; v ~ |lambda|^{1/4} e^{+-i pi/4}).  For -1 < Re h < 0 deform
+it onto the two banks of the cut [1, inf) of (1-v)^h (the arcs vanish: integrand O(|v|^{4 Re h - 1}), no singularity in the sectors swept);
+arg(1 - v) = +pi on the lower bank, -pi on the upper, so K_A3 = q (e^{-i pi h} - e^{i pi h}) int_1^inf x^{3h-1}(x-1)^h dx = q (q^-1 - q) B(-4h, 1+h)
+(x = 1/u).  K_A3 is holomorphic for Re h < 1/4 (dlog(va/vb) = O(|lambda|^{-1/4}) dell at the top), and so is the right-hand side off its poles;
+they agree on -1 < Re h < 0.  With Gamma(1+h) Gamma(-h) = -pi/sin(pi h), Gamma(1-3h) Gamma(3h) = pi/sin(3 pi h) and sin 3x/sin x = q^2 + 1 + q^-2:
+B(-4h,1+h) = -(q^2 + 1 + q^-2) G3, and (1 - q^2)(-(q^2 + 1 + q^-2)) = q^4 - q^-2.  On the inward ray va runs over (3/4, 1) and vb over (3/4, 0) with
+lambda^h = q (v^3 (1 - v))^h (positive powers), so K^in = q int_0^1 v^{3h-1}(1-v)^h dv = q B(3h, 1+h) for Re h > 0 (the finite part at the bottom
+otherwise, lem:E6IFP); 1/Gamma(1+4h) = -Gamma(-4h) sin(4 pi h)/pi gives B(3h,1+h) = G3 sin(4 pi h)/sin(pi h) = (q^3 + q + q^-1 + q^-3) G3.
+(b) On the gap-0 line lambda = sigma > 0, log real.  v1 runs over (1, inf) (lambda = v^3(v-1) increases there), so P_0[v1] = int_1^inf v^{3h-1}(v-1)^h dv
+= B(-4h, 1+h) for -1 < Re h < 0.  v3 runs over (0, -inf): with v = -x, sigma = x^3 (1+x), dlog v = dx/x, P_0[v3] = FP int_0^inf x^{3h-1}(1+x)^h dx
+= B(3h, -4h) = G3 (the continuations of int_0^1 in 3h and of int_1^inf in 4h add up to the continuation of int_0^inf x^{a-1}(1+x)^c dx = B(a,-a-c),
+as in E6's proof).  v2 runs in the upper half-plane from 0 (direction e^{i pi/3}) to infinity (direction i); on it log sigma = 3 Log v + Log(v-1)
+- 2 pi i (the continuous branch, = 2 pi i - 2 pi i at the start); the integrand is holomorphic in the upper half-plane, so (splitting at
+|v| = 1, rotating the inner part for Re h > 0 and the outer part for Re h < 0, the arcs of the unit circle cancelling) the path moves to the
+negative axis v = -x + i0, where log sigma = log(x^3(1+x)) + 2 pi i: P_0[v2] = q^2 B(3h, -4h).  v4 is the conjugate path: q^-2 B(3h,-4h).
+(c) The centre line of the gap n is the gap-0 line translated by 2 pi i n in ell_p: the same lambda-path (lambda = sigma > 0), with lambda^h
+multiplied by q^{2n}.  v1 is a function of lambda.  v_{j+2} = y(mu_j) with mu_j = sigma^{1/3} e^{i pi (2j+1+2n)/3} = the gap-0 value of mu_{j+n}, so
+the label v_{j+2} of the gap n is the sheet of v_{Mod[j+n,3]+2} of the gap 0.  For the top labels: on the gap-n line nu_k = sigma^{1/4} i^{n+k}; for
+sigma > 0 there are exactly two real roots, one in (1, inf) and one in (-inf, 0), so the four gap-0 sheets keep their classes (v1 > 1, v2 upper,
+v3 < 0, v4 lower) and tend to sigma^{1/4} times 1, i, -1, -i respectively; matching i^{n+k} gives the relabelling.
+(d) v1 v2 v3 v4 = -lambda, so the four forms add up to dell, whose FP over a full line vanishes (lem:E6IFP).  The other relations follow from
+(a)-(c) (they are identities in q, checked in S4a/S4b), and are also the Picard-Lefschetz pictures: sliding the gap-0 line to just below o_0,
+the sheet v1 (= va on the inward ray through o_0, where vb = v4) passes o_0 with lambda - lambda* turning through the upper half-plane, so va
+continues to the outward root with Im > 0 (K's va); sliding to just above o_{-1} (lift -1, factor q^-2) the small label on the real positive axis
+is v2 and va continues to the lower outward root.  Hairpin = P_{k+1} - P_k by (c).
+(e) The anti-invariant part of <gamma, dX'> under W_p = <s6, s5, s4>, which permutes f1..f4 (cf. eq:E6Ici), is a varpi6 + b varpi5 + c varpi4
+(A3 fundamental weights) paired with dX', i.e. sum c_i dlog f_i with c as stated (checked for all 63 positive roots from the root monomials, S2a).
+The passage is sum_i c_i P_n[v_i].  By (b), P_0[v1] = -(P_0[v2] + P_0[v3] + P_0[v4]), so by (c)
+sum_i c_i P_n[v_i] = q^{2n} G3 sum_{j=0}^{2} (c_{j+2} - c1) q^{2 - 2 Mod[j+n,3]} = -q^{2n} G3 sum_{j=0}^{2} m_{j+1} q^{2 - 2 Mod[j+n,3]},
+which is the three cases.                                                                                                                 QED
+Remark (uniformity; a check, not used).  For the model lambda = (-1)^n v^n (1 - v) with the canonical lift i pi (n mod 2), the same
+computation gives K = q^{eps}(q^-1 - q) B(-(n+1)h, 1+h), K^in = q^{eps} B(nh, 1+h), P_0[v1] = q^{1-eps} B(-(n+1)h, 1+h), eps = n mod 2; for n = 1, 2
+these are E6's K_A1, K_A1^in, K_A2, K_A2^in, P_0^{A2}[v1], for n = 3 the forms above (S3b).
+
+
+5. THE MODEL ONE-FORMS AT THE EIGHT E7 CORNERS (a2-sym S2: all 63 positive roots, from the root monomials)
+----------------------------------------------------------------------------------------------------------
+  corner  model  arm      pair/roots                    one-form of gamma                                   varpi - omega3          level  lambda*
+  C-      C      node 3   w3 = +r                       (1/2)<g,a3> dlog(w^2/Q3)                            0                       102    (1-r)^2
+  C+      C      node 3   w3 = -r                       (1/2)<g,a3> dlog(w^2/Q3)                            0                       102    (1+r)^2
+  E2&E1   A1     {2,1}    (e2,e3), beta = a2            (1/2)<g,a2> dlog(v/(1-v))                           a2                      103    -1/4
+  E4&E5   A1     {4,5,6}  (f3,f4), beta = a4            (1/2)<g,a4> dlog(v/(1-v))                           a4                      104    -1/4
+  p1      A2     {2,1}    (e1,e2,e3), (a,b) = (a1,a2)   sum c_i dlog v_i, c = ((2a+b)/3,(b-a)/3,-(a+2b)/3)  2a1 + a2                105    4/27
+  p7      A1     {7}      (g1,g2), beta = a7            (1/2)<g,a7> dlog(v/(1-v))                           a7                      107    -1/4
+  E5&E6   A2     {4,5,6}  (f2,f3,f4), (a,b) = (a5,a4)   sum c_i dlog v_i (as p1)                            a4 + 2a5                110    4/27
+  p6      A3     {4,5,6}  (f1..f4), (a,b,c) = (a6,a5,a4) sum c_i dlog v_i, c of Lemma A3.2 (e)             a4 + 2a5 + 3a6          122    -27/256
+  (e1 = w1, e2 = Q1 w2/w1, e3 = Q1 Q2 w3/w2; g1 = w7, g2 = Q7 w3/w7; (a,b) means (<gamma, first>, <gamma, second>).)
+  Labels observed at the corners by the NUMERICAL track7 (track7-events.log V4; an observation for a1/b, not certified):
+  C- 4, C+ 1, E2&E1 3, E4&E5 3', p1 2, p7 2'', E5&E6 2', p6 1'.
+
+
+6. A1 AND A2 FOR E7 (E6's lem:E6Icorner, re-verified)
+-----------------------------------------------------
+The models of the five corners E2&E1, E4&E5, p7 (A1: v^2 - v = lambda, lambda* = -1/4) and p1, E5&E6 (A2: v^3 - v^2 + lambda = 0, lambda* = 4/27)
+are E6's (the leading-order derivation is that of lem:E6Ilevi with the E7 arms; the exact charts are a1's).  Hence, unchanged:
+  K_A1 = (q^2 - 1) G1, K_A1^in = (q^2 + 1) G1, P_0[vL] = -2 G1, P_0[vs] = 2 G1 (form dlog(v/(1-v)));  K_A2 = (q^2 - q^-2) G2,
+  K_A2^in = (q^2 + 1 + q^-2) G2, P_0[v1] = -(1 + q^2) G2, P_0[v2] = q^2 G2, P_0[v3] = G2;  (c) and (d) of lem:E6Icorner; passages of a root:
+  -<gamma,beta_p> q^{2n} G1 (A1);  q^{2n}(-(a+b) - a q^2) G2 (n even), q^{2n}(-a - (a+b) q^2) G2 (n odd) (A2), with the E7 roots of section 5.
+
+
+7. THE NODE PLATEAU FOR E7 (lem:E6Iplateau with the E7 node data)
+-----------------------------------------------------------------
+E7 node data: C = E3, neighbours 2, 4, 7; x3 = <alpha3, X> = t - i pi/6 (Im x3 = -pi/6, so -log Q3 = x3 with the principal log); Q3 = e^{i pi/6} e^{-t};
+r = e^{-x3/2} = e^{i pi/12} e^{-t/2}; s3 acts by w3 -> Q3 w2 w4 w7/w3; kappa_C = e^{<omega3, X>} (level 102, phase -67 pi/12).  Model
+lambda = (1 - w)(1 - Q3/w) (from the E7 Levi form, a1's; only the model integrals are treated here).  K_C+-, F = 2F1(-h,-h;1;Q3) as in eq:E6IKC.
+Lemma E7-plateau.  Let X = X(t), t >= 5, Re h < 0.
+ (a) K_C+ = int_0^inf y^{-h-1}(1+y)^h(y+Q3)^h dy = sum_{k>=0} ((-h)_k/k!)^2 Q3^k [x3 + 2 psi(k+1) - 2 psi(k-h)] = x3 - 2 H_{-1-h} + rho_+,
+     rho_+ = O(|Q3|(1 + |x3|)) locally uniformly in h off the poles.
+ (b) K_C- = K_C+ + 2 pi i F = x3 + 2 pi i - 2 H_{-1-h} + rho_-.
+ (c) C-turn at lambda*_+ at the lift k on the upper root, carrying omega^C_gamma: value -<gamma, alpha3> q^{2k} K_C+; afterwards the point is on the
+     lower root and carries omega^C_{s3 gamma}.
+ (d) With J_1C = z kappa_C^h and J_omegaC = -x3 kappa_C^h (the E7 analogue of eq:E6Iscale; INPUT P3): kappa_C^h K_C+ = -J_omegaC - (2H_{-1-h}/z) J_1C
+     + kappa_C^h rho_+, kappa_C^h K_C- = -J_omegaC + ((2 pi i - 2H_{-1-h})/z) J_1C + kappa_C^h rho_-.
+ Also (rmk:E6Iplateauother): the loop around both critical values at lift k = 4 pi i q^{2k} F = 2q^{2k}(K_C- - K_C+); the passage through the C
+ level in the gap k = 2 q^{2k+1} Gamma(-h) Gamma(1+h) F (not a Laurent polynomial times F).
+Proof.  E6's proof verbatim with the E7 data: (a) uses only Re r > 0, |r| < 1/10, Q3 = r^2 not on (-inf, 0] and |Im x3| < pi; (b) uses the
+geometry: for |r| <= e^{-5/2} and arg r = pi/12, Sigma_+ leaves lambda*_+ at an angle in (0, 0.2) (< pi/12, the direction of the segment I),
+Sigma_- leaves lambda*_- at an angle in (-0.2, 0), so Sigma_- meets I only at lambda*_-, Sigma_+ only at lambda*_+, Sigma_- and Sigma_+ are disjoint,
+and 0 lies on the counterclockwise side of the line through I (explicitly: 2 arg(1 + r) in (0, 2|r| sin(pi/12)] etc.; checked on 200 radii, P3a);
+the residue computation is unchanged; (c) the exchange of the node roots is w3 -> Q3 w2 w4 w7/w3 = the action of s3 (E7 neighbours 2, 4, 7;
+e^{<alpha3,X'>} = w3^2/(Q3 w2 w4 w7), S1b), the model drops w2 w4 w7 - 1; (d) is (a), (b) times kappa_C^h.                           QED
+By-product (exact; a2-plateau P5): A^{-1}_pred's columns (omega_C, 1_C) per ray are c_- K_C- + c_+ K_C+ (J-basis) with c_- = LR/(2i) =
+(0, q^12, 0, 0, 0, 0, q^10, 0), c_+ = -LW - c_-; per label (T = R(q)^{-1} Pi, R from work/route2e7/rE7/data/e7-R.m, det 16 q^22):
+c_-(T_b) = q^10 for b = 4 and 0 otherwise; c_+(T_b) = 1, q^6, q^2 + q^8, q^6 + q^8, q^4 + q^8, q^2 + q^6 + q^8, q^4 + q^6 + q^8, q^4 + q^6 + q^8
+for b = 1, 1', 2, 2', 2'', 3, 3', 4.  So the bookkeeping must produce K_C- only at the start of T_4 (C-, label 4, q^10 = eps q^{2N}) and K_C+
+with coefficient 1 in T_1 (start at C+); the other c_+ come from C-turns (and starts).  (Compare E6: c_-(T_3) = q^6, c_+(T_1) = 1.)
+
+
+8. VERIFICATION (Mathematica 13.0 through work/e6i/run-wl-par.sh, limit <= 540 s, one kernel at a time; logs in E7LR/a2/logs)
+-------------------------------------------------------------------------------------------------------------------------------
+Each script prints PASS/FAIL per check and per control (controls count among the passed checks), and ends with ALL CHECKS PASSED.
+Final runs (all ALL CHECKS PASSED):
+  a2-sym.wls          38 passed (31 checks + 7 controls), 1.9 s.  Exact/symbolic: S1 the local equation (a)-(f) above; S2 one-forms (63 roots
+                      x 8 corners); S3 FullSimplify proves all 15 identities Beta form = Laurent x G (A1, A2, A3), 12 random complex h agree to
+                      < 1e-45, uniform A_n derivation (n = 1, 2, 3), Laurent integrality, the predicted ratio = z x column factor of A^{-1}_pred
+                      at p6; S4 relations, hairpins (k = 0..11), passage of a root (n = 0..11, symbolic a,b,c), relabelling bijective with period 12.
+                      Controls: Beta(K_A3)/G is not 2-periodic in h for G = G2, Gamma(3h)Gamma(-4h)/Gamma(-2h), and Beta(K^in)/Gamma(2h)Gamma(-4h)/
+                      Gamma(-h) (a Laurent polynomial in q is 2-periodic); no relabelling and an E6-like parity relabelling break the hairpins;
+                      the A1-type coefficients miss the passage of alpha6; the model with +lambda has critical value +27/256.
+  a2-quad-a3.wls 1    13 passed (7 + 6), 122 s;  a2-quad-a3.wls 2  13 passed (7 + 6), 134 s.  Quadrature of the DEFINITIONS (60-digit NIntegrate;
+                      roots by NSolve at 80 digits with the selection rules above; FP ends by the exact Puiseux series of the model roots,
+                      80 terms, term by term) of K_A3, K_A3^in, P_0[v1..v4] at h = -1/50 - i, -3/10 + i/5, -3/20 (real), -2/5 + 7i/10,
+                      -1/8 - 3i/2, -9/20 (real): all agree with the closed forms to < 1.1e-47 (tolerance 1e-30, tracked precision >= 50);
+                      the five contour relations hold to < 6e-49.  Controls (miss by > 1e-20 at every h): K_A3 vs (q^4 - q^-2) G2;
+                      P_0[v3] vs Gamma(3h)Gamma(-4h)/Gamma(-2h); K_A3 with the lift log lambda = log(27s/256) - i pi; the inward prefactor for K_A3;
+                      P_0[v2] with q^0; P_0[v4] vs q^2 G3 (swapped labels).
+  a2-quad-a3.wls 3    4 passed (3 + 1), 17 s.  K_A3 at h = -13/10 + 2i/5 and h = 1/10 + i/3 (outside (-1, 0), where the definition still converges):
+                      agreement 7e-56, 8e-53; K^in at h = 1/5 + i/2 both with the FP engine (4e-58) and as a plain convergent integral (4e-61);
+                      the derivation steps (bank integral = q(q^-1 - q)B(-4h,1+h); FP int_0^inf x^{3h-1}(1+x)^h = B(3h,-4h)) to < 1e-60.
+  a2-quad-a12.wls 1/2 15 + 15 passed (10 + 5 each), 76 s / 78 s.  E6's nine A1/A2 integrals (definitions of eq:E6IKdef, eq:E6IPdef) at the same six h
+                      (+ outward thimbles at -13/10 + 2i/5): all < 1e-30 (A1 ~1e-58, K_A2 ~1e-41 as in E6); relations of lem:E6Icorner (d);
+                      controls: wrong exponent pair (G2 for K_A1, G3 for K_A2), wrong lift, outward prefactor for K^in, wrong power of q.
+  a2-gapn.wls         16 passed (11 + 5), 12 s.  Root tracking along the gap-n centre lines (1800 log steps, sigma from 1e-9 to 1e9, max step/separation
+                      4.8e-3): the A3 relabelling and sheet map for n = 0..11 as in Lemma A3.2 (c); E6's A1 rule and eq:E6Irelabel, and the A2 sheet
+                      map of lem:E6Icorner (c), for n = 0..5.  From the quadrature values: P_n[v_i] (n = 0..11) = closed form to 5.6e-48; hairpins
+                      (k = 0..10) to 6.9e-53; P_0[v1] - P_0[v2] = -q^-2(K + K^in) to 6.4e-52; the passage of every positive root of E7 at p6
+                      (n = 0..11) to 1.1e-51 (relative to q^{2n} G3), and at the five A1/A2 corners (n = 0..5) to 4.7e-52.  Controls: identity
+                      relabelling; E6-like parity rule; A2 without the swap; unshifted P_n; the n = 1 and n = 2 formulas exchanged.
+  a2-plateau.wls      20 passed (15 + 5), 30 s.  E7 node data: the Euler integral and DLMF 15.6.5 form = log series; quadrature of K_C-, K_C+, the
+                      loop and the C-level passage at h = -1/50 - i, -3/10 + i/5, -3/20, -2/5 + 7i/10 and t = 20, 8, 5 (|Q3| = 2e-9, 3e-4, 7e-3):
+                      < 6e-64; K_C- - K_C+ = loop/2; also at t = 6/5 (|Q3| = 0.30, outside t >= 5, informational) < 4e-55; geometry (P3a);
+                      leading terms at t = 20 to < 3e-9; the C-turn exchanges the roots (one loop around lambda*_+) and the folded outgoing leg on
+                      the lower root is -K_C+ (1e-73); P5 above.  Controls: dropping the loop; H_h for H_{-1-h}; the other half gives -K_C-; the
+                      other lift; E6's node data (x3 = t - i pi/4) in place of E7's.
+  a2-out.wls          9 passed (8 + 1), 2 s.  Writes e7-corner-integrals.m and checks every entry against the verified library.
+Non-vacuity: each closed form has a control (wrong Gamma ratio, wrong lift, wrong prefactor, wrong power of q, swapped labels, wrong
+relabelling) that misses by many orders; the Puiseux truncations are far below the tolerance (A3: ratio to the radius of convergence <= 0.25
+at the top and <= 0.22 at the bottom, 80 terms; A1/A2: E6's settings, 60 terms), and the observed agreements (1e-41 for K_A2, otherwise
+1e-47 .. 1e-73) are at least 11 orders below the tolerance 1e-30.
+Incidents (reported as they were):
+  * a2-plateau run 1 (logs/a2-plateau-run1.log): 1 FAIL, the informational t = 6/5 check: the C-level passage agreed only to 3.3e-28 > 1e-30.
+    Diagnosis: the bottom Puiseux series of the C model converges for |lambda| < |lambda*_-| = 0.241 at t = 6/5; the junction s1 = 1/10 gave the
+    ratio 0.41 and a truncation error ~1e-28 with 60 terms.  Fix of the method (not of the check): junction s1 = min(1/10, |lambda*_-|/10);
+    in the final run the passage agrees to < 1e-63 at every t (1.7e-65 at t = 6/5), same tolerance 1e-30.
+  * a2-quad-a12 SET 1, one rerun (logs/a2-quad-a12-set1-memabort.log, 20:03): the launcher reported "MEMORY LIMIT reached" at the start of the
+    first quadrature; the identical script and inputs passed before (19:39) and after (20:07) with identical values.  Not reproducible; cause not
+    diagnosed (concurrent kernels of other agents were running; not verified).
+
+
+9. NOT ESTABLISHED HERE / OPEN / HAND-OFFS
+------------------------------------------
+ 1. The comparison of the true E7 integrand with the models (rates, tails, the regions of validity) is stage C/D.  For p6 in particular the
+    affine chart leaves a residual eps v = O(delta^8) (section 3 (d)), which shifts the critical value by O(delta^8) and produces the corner
+    E5&E6 at the bottom; theta_p6, c_p6 (by-product guess -(4/3) Q6), g_p6, own rate and the lift offset N_b of p6 are a1's.
+ 2. The label <-> corner dictionary with signs and lifts (eps_b, N_b, first-edge directions; E6's conventions.md section 5) is not established
+    for E7; section 5 lists only the track7 observation.  This and the strings' combinatorics are inputs of the bookkeeping (b) and stage C.
+ 3. The J-basis statement (d) of the plateau lemma assumes the E7 leading terms J_1C = z kappa_C^h, J_omegaC = -x3 kappa_C^h (P3).
+ 4. The E7 node model lambda_C = (1 - w3)(1 - Q3/w3) + Delta_C depends on the E7 Levi form (a1); only the model integrals are treated here.
+ 5. Which of these integrals the eight strings use (e.g. hairpins or passages at the A3 corner, a passage through the C level) is for b.  The
+    passage through the C level is not a Laurent polynomial times F (rmk:E6Iplateauother (ii)); if a string needed it, it would have to cancel.
+
+
+10. INPUTS USED (read only)
+---------------------------
+BRIEF.txt; PROJECT/work/writeup/parts/sec16-05-local.tex, sec16-06-corners.tex, sec16-11-verification.tex (rmk:E6Icornernum);
+PROJECT/work/route2/lr/corner/corner-lib.wl, corner-a.wls, corner-b.wls (logic copied into a2-lib.wl and the scripts; not run);
+PROJECT/work/route2/lr/trop/conventions.md; PROJECT/scripts/data/e7/e7-group-data.m (Cart, marks, posRoots);
+PROJECT/work/eki/data/e7lg-fix.m (pts, lamP, lamC, Cinv), e7lg-k2.m (LP, LW, LR, AinvClosed); PROJECT/work/route2e7/rE7/notes/R-E7-proof.txt and
+data/e7-R.m (R(q)); PROJECT/work/route2e7/track7/track7-events.log (numerical observations only); context/HANDOVER.md, the plan (6 Oct entries);
+main_E_backup.tex Section 14 (searched).  Runner: PROJECT/work/e6i/run-wl-par.sh (the only project script run).
+
+
+11. FILES (E7LR/a2)
+-------------------
+  e7-corner-integrals.m   the deliverable (Association: note, symbols, Gamma, corners (8 rows: model, arm, weights, varpi, kappa/kappa_C, level,
+                          phase, beta_p, pair, roots, lambda*, log lambda*_can, label observed), A1, A2, A3 (K, Kin, Beta forms, P0, PnExpr,
+                          relabelTopExpr, gapSheet, hairpin, relations, passRootMod3, coeffs, definitions), C (KCpTerm, F, leading, turn, loop,
+                          passage, Jbasis, closedFormPerRay, closedFormPerLabel), verification).  Symbols: hh = h, q = e^{i pi hh}, zz = 2/hh,
+                          aa, bb, cc = <gamma, .>, n = gap, i = label index, Q3, x3, rr = r, Qsym[k] = Q_k.
+  a2-lib.wl               closed forms (cfL, cfB, PA3gapn, passA3, cA3, cA2, topLabelA3, plateau series) and the quadrature engine.
+  a2-sym.wls, a2-quad-a3.wls (SET 1, 2, 3), a2-quad-a12.wls (SET 1, 2), a2-gapn.wls, a2-plateau.wls, a2-out.wls;  data/*.m (quadrature values);
+  logs/*.log (final runs; plus a2-plateau-run1.log and a2-quad-a12-set1-memabort.log, see section 8).

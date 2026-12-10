@@ -1,0 +1,280 @@
+V-REV6 REPORT -- ADVERSARIAL RIGOUR REVIEW OF WORKFLOW 6 (E7 = [C^2/2O], IRITANI FORM: THE MAIN THEOREM U_K = M_K AND SYMPLECTICITY)
+agent v-rev6, 8 Oct 2026
+==========================================================================================================================================
+Folder: E7M6/v-rev6 = <scratch>/scratchpad/e7lr6/v-rev6
+Reviewed: E7M6/m6-B, E7M6/m6-K, E7M6/m6-asm (reports, scripts, logs, data).  PROJECT = G:/My Drive/Projects/TypeECRC was only read; nothing was
+written, moved or deleted there; the only program run under it is the runner work/e6i/run-wl-par.sh (limits 300 and 540 s, one kernel at a
+time; the longest run took 162 s, one run hit its limit, see 2.4).  Notation as the reviewed reports: nu the equivariant parameter,
+hbar = h = 2 nu/z, q = e^{i pi h}, F = pi^2/(z Gamma(-h)), D = diag(1,...,1, pi/z), Omega = {Re h < 0} minus P_J, P_J = (Z/2 u Z/3) minus 0,
+S_X = -((1/4)Z_{>0} u (1/3)Z_{>0}), Omega' = Omega minus {-(2n+1)/4} = {Re h < 0} minus S_X.
+
+==========================================================================================================================================
+0. VERDICT
+==========================================================================================================================================
+NO CRITICAL AND NO MAJOR FINDING.  The E7 main theorem as assembled by m6-asm (Lemma E7-CONN, Theorem E7-MAIN (i) U_K = M_K with
+U_K in GL_8(Z[q,1/q]), det -q^43, Corollary E7-SYMPL (ii), rmk:E7Ilabelling) is proved from the inputs it lists; every step I attacked
+holds.  Eight MINOR findings (section 6): wording of (ii) (U(-z) is the continuation), a notation clash (three different "Xi"), the inputs
+remark (K0 / i^*phi_k not listed, and the exact identities do not test it; review statuses; (U3)), the strength of the log audit, a loose
+"alternative" sentence in m6-B, control criteria that count a failed reduction as a refutation, a documentation inconsistency inherited
+from d12 about where (U1) enters, and the unarchived scratchpad folders.
+What I did:
+ (1) re-ran all six final scripts of workflow 6 from byte-identical copies (copies/): every check line identical to the reported final logs,
+     and the regenerated data/B.m and data/K.m are byte-identical (same sha256) to the reported ones (section 1);
+ (2) an INDEPENDENT exact re-check written from scratch (rev6-a.wls, 85 PASS = 67 checks + 18 controls, 0 FAIL): from the raw inputs
+     (character table, Part B insertions, R of the certified run, the Laurent table of M, the fixed-point weights, the exact M_K) and my
+     own hand reductions in q (written out in section 3), in my own presentation of the field Q(sqrt2, i)(q) (two symbols s2, ii, reduction
+     modulo s2^2 - 2 and ii^2 + 1): the identity (R M) Gamma_Z ch_Z M_K = B Gamma_X ch_X in 64/64 entries; U_K = M_K (P M_K = Q with det P
+     a nonzero constant over a product of cyclotomic factors, and V = LinearSolve(P, Q) = M_K); symplecticity directly as
+     M_K(1/q)^T S_Z M_K(q) = S_X; det B, det ch_Z, det A^{-1}_K, the exceptional sets; plus numerical sanity of the whole statement with
+     U = (R M)^{-1} B from the closed forms, at three points including two next to odd quarters (section 2);
+ (3) probes of the inputs the assembly takes from data files (rev6-b.wls, 16 PASS = 12 checks + 4 controls): the group 2O built from 48
+     unit quaternions (classes, orders, traces, centralisers, self-inverse classes, g -> g^5), the GKM consistency of the equivariant
+     restrictions i^*phi_k used in ch_Z, and W(omega_6) = -W(omega_6) (section 4);
+ (4) a line-by-line review of the mathematics: Lemma B2 and Prop. B, K-RED, K-FR, K-MCKAY, Lemma E7-CONN, Steps 1-6, the corollary, the
+     labelling remark, the inputs remark, and the interface with Theorem E7-IDENT of w5-ident (section 5).
+
+==========================================================================================================================================
+1. RE-RUNS OF THE FINAL SCRIPTS FROM UNCHANGED COPIES (copies/, sha256 of each copy = the reported sha256)
+==========================================================================================================================================
+ script (copy)                 sha256 (= reported)  log of the re-run                           result                         vs the reported final log
+ m6-B/m6B-exact.wls            7ff8a0bb             copies/m6-B/logs/m6B-exact-rerun.log        61 passed, 16/16, ALL PASSED   check lines identical (m6B-exact-2.log)
+ m6-B/m6B-num.wls              efcf348f             copies/m6-B/logs/m6B-num-rerun.log          54 passed,  5/5,  ALL PASSED   identical (m6B-num-2.log)
+ m6-B/m6B-jet.wls              c6f6f76d             copies/m6-B/logs/m6B-jet-rerun.log          50 passed, 13/13, ALL PASSED   identical (m6B-jet-2.log)
+ m6-K/k-main.wls (+k-lib.wl)   4bc6964d (96deec48)  copies/m6-K/logs/k-main-rerun.log           84 passed, 20/20, ALL PASSED   identical (k-main.log)
+ m6-asm/asm-a.wls (+asm-lib)   5ee2624a (652df55a)  copies/m6-asm/logs/asm-a-rerun.log          97 passed, 26/26, ALL PASSED   identical (asm-a.log)
+ m6-asm/asm-b.wls              640deecf             copies/m6-asm/logs/asm-b-rerun.log          22 passed,  4/4,  ALL PASSED   identical (asm-b.log)
+ No path needed adapting: the scripts read their inputs by absolute path and write only into their own folder (the copies wrote
+ copies/m6-B/data/B.m and copies/m6-K/data/K.m; both have the reported sha256 d317517b... and 4706fe88...).  asm-a/asm-b read m6-B/data/B.m
+ and m6-K/data/K.m from the original folders (hard-coded), which are byte-identical to the regenerated ones.  The reported sha256 of every
+ final log, script and data file of the three folders were also verified (m6-asm/SHA256SUMS.txt: all OK; m6-B and m6-K: the hashes in
+ their REPORTs).  The development failures were inspected.  asm-a run 1 vs run 2: the check lines are identical apart from FAIL -> PASS on
+ the one line (S8, det B); the fix changes only which sines are paired in the product-to-sum identity (a backtracking search instead of a
+ greedy one), the criterion is unchanged.  k-main run 1 vs final (diff of k-main-run1.wls.txt and k-main.wls): no exact check changed; a
+ structural comparison now sets e^{i pi 0} = 1; the numerical parts of two controls and the numerical (unused) checks became row-relative;
+ the numerical (unused) U_K check went from an absolute 1e-35 to 1e-35 relative to max |M_K|, which is justified since |M_K| ~ 1e20 at
+ Im h = -1 (a relaxation of a numerical sanity check only, reported as such by m6-K); two exact checks were added.  m6B-jet run 1 vs 2:
+ the Newton stopping rule of the quadrature was fixed and one ill-posed control (explained correctly by the power map g -> g^5, which I
+ confirmed from the quaternions, rev6-b B1) was replaced by three detected controls; the D_4 threshold was set before any run.  No exact
+ check was weakened anywhere.
+
+==========================================================================================================================================
+2. INDEPENDENT EXACT RE-CHECK: rev6-a.wls (final log logs/rev6-a.log: 85 PASS = 67 checks + 18 controls, 0 FAIL, ALL CHECKS PASSED, 6 s)
+==========================================================================================================================================
+2.1 Independence.  rev6-a reads none of asm-lib.wl, k-lib.wl, B.m, K.m (only S11 compares with B.m and K.m at the end).  Inputs, read
+ by absolute path with sha256 checked (all equal to the files the chain used): scripts/data/e7/e7-group-data.m (a9d82bee), work/eki/data/
+ e7lg-rays.m (f4a72d23: iotaB only), work/route2e7/rE7/data/e7-R.m (ebd6f9a6: R of the certified run), work/route2e7/lr7d4/d12/data/d12.m
+ (cbfc89bc: M and its Laurent table Cpoints, W, R), work/eki/data/e7lg-fix.m (bd8aaac6: weights, lamP, lamC, phiC), work/route2e7/lr7/p2/
+ data/e7k1x-result.m (d81a5dbb: exact M_K, fibre characters), work/eki/data/e7lg-frame.m (81c03ae3: only COMPARED with, never used to
+ build).  B is built from the insertions (Lemma B2), R M from R and the Laurent table of M, ch_Z from lamP/lamC/phiC, ch_X from the
+ characters; A^{-1}_K (e7lg-k2.m) is not used at all.  Field: Q(sqrt2, i)(q) with symbols s2, ii; a zero test reduces the numerator modulo
+ s2^2 - 2 and ii^2 + 1 and requires the denominator nonzero; an element of Q(q) is put in canonical form by multiplying by the three
+ conjugates of its denominator (s2 -> -s2, ii -> -ii, both).  Controls need a CERTIFIED nonzero (a successful reduction with a nonzero
+ reduced numerator) or a numerical deviation > 1e-3; a failed reduction never counts as a refutation.
+2.2 Sections and results.
+ S0  input hashes (7); the field: (q^2 - s2 q + 1)(q^2 + s2 q + 1) = q^4 + 1, eighth roots of unity; control: two certified nonzeros.
+ S1  the character table converted exactly from zeta_48 to Z[sqrt2]; row orthogonality (sum |cl| chi_a chi_b = 48 delta) and column
+     orthogonality (sum_rho chi_rho(c) chi_rho(d) = |C(g_c)| delta) EXACT; chi_2(g_c) = 2 cos 2 pi f1(c) for all eight classes, f1 + f2 = 1
+     on the twisted ones; the McKay graph computed from V (x) rho: the nodes E1..E7 (nodeChar = 2, 3, 4, 3', 2', 1', 2'') carry exactly the E7
+     Dynkin diagram and 1 is joined only to the rep of E1 (affine E7); Dynkin automorphisms: 1 of 5040; McKay-graph automorphisms: 2, only
+     the identity fixes 1; every class self-inverse.  Control: the A6 chain has its flip.
+ S2  w^[k,m]_c = (-1)^m iota^(k)_c(e^{i pi m/k}) computed from iotaB (real, equal to m6-B's table); |n|/k = 1 - 2 f1(c) for every monomial;
+     det Xi = -49152 sqrt2, det(D_k Xi) = -sqrt2/1152, sum of the m = 25; Part B's recipe = the closed form B = Gamma(-h)^{-1} D_q D_k Xi G in
+     64/64 entries (Gamma symbols, Gamma(1-h) = -h Gamma(-h)), also numerically at h1 (< 1e-60); det B = -sqrt2 q^25 Gamma(-h/2)^2
+     prod_c Gamma(f1 - h/2) Gamma(f2 - h/2)/(1152 z Gamma(-h)^8) EXACTLY (8 x 8 symbolic determinant); controls: rows (4,0)/(4,4) exchanged,
+     w^[4,3] replaced by its Galois conjugate w^[4,1] (both refuted numerically, deviation > 1e-3).
+ S3  OP := (B Gamma_X)/F by my hand formula (3.1): agrees with the Gamma-function matrices at h1 = -31/100 + 27i/100, h2 = -7/10 - i/5,
+     h3 = -3/2 + 3i/10 to < 1e-75 (80 digits); control: chi_V -> -chi_V in the denominators fails (> 1e-3).
+ S4  R (e7-R.m) = R (d12.m), det R = 16 q^22; d12's M equals the form C_bp G_p/z, (2 W_b H_{-1-h} + pi R_b)/z, W_b of its Laurent table
+     (64 entries, exact), G_p = Gamma(j h) Gamma(-(j+1) h)/Gamma(-h), j = (1, 2, 1, 2, 3, 1); C, W in Z[q], R = (0,...,0, 2i q^10);
+     LR := R . (M Gamma_Z D)/F by my hand formula (3.2): agrees with R M Gamma_Z D at the three h to < 1e-75; my Gamma_Z = the stored one.
+ S5  my ch_Z = D chZq (from lamP, lamC, phiC) = the stored ch_Z (exact); ch_X = the stored ch_X; M_K has the stated columns; LOCALISATION
+     CONSISTENCY of M_K with LR7/p2's cluster data: (ch_Z M_K) at the six points = the fibre characters chAt of the R_rho, at 1_C = chRankC,
+     at omega_C/(2i) = chDegC (control: 3 <-> 3' contradicts them).
+ S6  THE ASSEMBLED IDENTITY LR chZq M_K = OP ch_X, i.e. (R M) Gamma_Z ch_Z M_K = B Gamma_X ch_X: 64/64 entries; all 64 entries certified
+     nonzero; both sides in Q(q) entrywise; example entry (ray {4,0}, rho = 1) = -8 q^5/((q^2-1)(q^8-1)) = 2/(sin pi h sin 4 pi h).
+     Controls (all refuted by certified nonzeros): M_K with 2 <-> 2'; ch_X with 3 <-> 3'; R(1) for R(q); one Laurent coefficient of M
+     changed; the omega_C entry 2i of chZq replaced by 2; the lift of the ray (6,9) replaced by m = -3 (same direction, q^9 -> q^-3); the
+     rows (4,0)/(4,4) of the orbifold side exchanged; the Galois conjugate s2 -> -s2 on the orbifold side alone.
+ S7  P := LR chZq, Q := OP ch_X lie in Q(q); det P = -1048576/((q-1)^2 q^10 (q+1)^2 (q^2+1)^2 (q^2-q+1)(q^2+q+1)(q^4+1)) != 0; P M_K = Q
+     (64/64), so the unique V with P V = Q is M_K: U_K = M_K; V in GL_8(Z[q,1/q]), det -q^43, inverse integral; classical limit (GSV).
+     Control: R[{4,3}, 3] = q^2 -> q^4 gives P' invertible with P' M_K != Q.  S12: V = LinearSolve(P, Q) = M_K explicitly (64/64).
+ S8  SYMPLECTICITY, directly: with S_Z := (Gamma_Z ch_Z)(-z)^T eta_Z (Gamma_Z ch_Z)(z)/c(z) and S_X likewise, c(z) = -4 pi^2/(z^2 q), my
+     hand formulas (3.3) give S_Z = the stored chi_Z and S_X = the stored chi_X (64 + 64, exact), the framing pairings equal c(z) S_Z and
+     c(z) S_X numerically at h1 (< 1e-75), and M_K(1/q)^T S_Z M_K(q) = S_X in 64/64 entries; with U = Gamma_Z ch_Z M_K (Gamma_X ch_X)^{-1}
+     this IS U(-z)^T eta_Z U(z) = eta_X.  Controls: M_K(q)^T for M_K(1/q)^T; the C-term without its degree part (omega_C row of ch_Z
+     dropped); M_K with 2 <-> 2'.
+ S9  numerical sanity (NOT used), U := (R M)^{-1} B from the closed forms only (M_K not used to build U), nu = 1, 90 digits: at h1,
+     h = -1/4 + 10^-6 i and h = -3/4 + 10^-6 i (next to odd quarters, where the framings have entries of size ~1e6): U_K = M_K to < 1e-76
+     relative and U(-z)^T eta_Z U(z) = eta_X to < 1e-73, U(-z) being the closed forms continued to -h (Re > 0); at h = -1/4 exactly U is
+     finite (max |U_ij| < 10).
+ S10 det chZq/(2i) = PZ = q^-116 Phi1^6 Phi2^6 Phi4^2 Phi3 Phi6; PA := 16 q^22 det[C | R/(2i) | W] = -16 q^78 Phi1^6 Phi2^6 Phi4^2 Phi3 Phi6
+     (computed from R and the Laurent table of M, not from e7lg-k2.m); det ch_X = 9216 sqrt2; det M_K = -q^43; on [-6, 0) (step 1/24) the
+     poles of Gamma_X and of Gamma_Z are both exactly S_X, S_X minus P_J = the odd quarters, max S_X = -1/4, max P_J = -1/3; at the 24 odd
+     quarters -(2n+1)/4, n < 24, PA(q) != 0 (q a primitive 8th root of unity) and the Gamma factors of det A^{-1}_K are finite.
+ S11 cross-checks: m6-B's Xi = mine; m6-K's OPside = my OP and m6-K's LRside (computed there from A^{-1}_K) = my LR (from R M) in 64 + 64
+     entries (this re-proves R M = A^{-1}_K after the reduction); m6-K's M_K = LR7/p2's.
+2.3 What rev6-a does NOT re-derive: R (CERT), the Laurent table of M (LR7/b), the insertions (Part B; m6-B derived them exactly from the
+ curve, re-run in 1), M_K and the fibre characters (LR7/p2 clusters).  It takes them as inputs and re-checks everything built on them.
+2.4 Run history (all logs kept in logs/; no criterion changed between runs).  Run 1 (logs/rev6-a-run1.log): one FAIL in S2 ("w equals the hand
+ table"): my fRed was applied to a whole matrix (PolynomialRemainder::poly; the message shows the difference was the zero matrix): a script
+ bug; and the run hit the 540 s limit in S7, where I had used Inverse[P].Q over Q(q).  Fix: entrywise reduction; S7 characterises V by
+ P M_K = Q with det P != 0 and computes V by LinearSolve in S12 (6 s in total).  Run 2 (rev6-a-run2.log): one FAIL in S11, the same script
+ bug (m6-B's Xi compared with fRed on a matrix; again the zero matrix).  Run 3 (rev6-a-run3.log; script kept as rev6-a-run3.wls.txt):
+ ALL CHECKS PASSED.  Run 4 (logs/rev6-a.log, final): only the controls were tightened (certified nonzero or numerical deviation > 1e-3,
+ because a failed reduction must not count as a refutation; the two S2 controls became numerical, with one added numerical check of the
+ S2 identity); all check lines of run 3 reappear unchanged.
+
+==========================================================================================================================================
+3. THE HAND REDUCTIONS USED IN rev6-a (each a two-line consequence of Gamma(x)Gamma(1-x) = pi/sin(pi x), psi(1-x) - psi(x) = pi cot(pi x),
+   psi(1+x) = psi(x) + 1/x; checked numerically in S3, S4, S8; they agree with m6-K's K-RED, K-FR)
+==========================================================================================================================================
+3.1 ORBIFOLD SIDE.  For the ray r = (k, m) and a twisted sector c (f1 + f2 = 1): B_{r,c} Gamma_X[c] = -q^m w_c Gamma(f1 - h/2)Gamma(f2 - h/2)
+ Gamma(f1 + h/2)Gamma(f2 + h/2)/(2k z Gamma(-h)); the pairs (f1 - h/2, f2 + h/2) and (f2 - h/2, f1 + h/2) are reflection pairs, so this is
+ -F q^m w_c/(2k sin pi(f1 - h/2) sin pi(f1 + h/2)), and sin pi(f + h/2) sin pi(f - h/2) = (cos pi h - cos 2 pi f)/2 = (q^2 - chi_V(g_c) q + 1)/(4q):
+     (B Gamma_X)_{r,c}/F = -2 q^{m+1} w_c/(k (q^2 - chi_V(g_c) q + 1));   for c = 0: (B Gamma_X)_{r,0}/F = -2 q^{m+1}/(k (q - 1)^2)
+ (Gamma(-h/2)Gamma(1 + h/2) = -pi/sin(pi h/2), sin^2(pi h/2) = -(q-1)^2/(4q), chi_V(1) = 2).
+3.2 LARGE-RADIUS SIDE (row b of M; point p with weights (-2j, 2j+2), Gamma_p = Gamma(1 - j h)Gamma(1 + (j+1) h)):
+     (M Gamma_Z D)_{b,p}/F = C_bp/(Gamma(-h) F z) Gamma(jh)Gamma(1-jh) Gamma(-(j+1)h)Gamma(1+(j+1)h) = 4 q^{2j+1} C_bp/((q^{2j} - 1)(q^{2j+2} - 1)),
+     (M Gamma_Z D)_{b,1C}/F = Gamma(1+h)(2 W_b (H_{-1-h} - H_h) + pi R_b)/(z F) = -(2 W_b cot pi h + R_b)/sin pi h = 4q(q^2+1) W_b/(q^2-1)^2 - 2iq R_b/(q^2-1),
+     (M Gamma_Z D)_{b,omega}/F = (pi/z) W_b Gamma(1+h)/F = -W_b/sin pi h = -2iq W_b/(q^2-1),
+ using H_{-1-h} - H_h = psi(-h) - psi(1+h) = pi cot pi h, Gamma(1+h) = -pi/(sin(pi h) Gamma(-h)), sin pi b h = (q^b - q^-b)/(2i),
+ cot pi h = i(q^2+1)/(q^2-1).  LR = R . (these).
+3.3 THE FRAMING PAIRINGS (divided by c(z) = -4 pi^2/(z^2 q)).  Points: Gamma_p(-z) eta_p Gamma_p(z) = -(pi^2/z^2)/(sin pi jh sin pi (j+1)h), so
+ the point term of S_Z(V, W) is q^{lam_p(V) - lam_p(W)} (-q^{2j+2})/((q^{2j} - 1)(q^{2j+2} - 1)) = q^{...}/((1 - q^{-a1})(1 - q^{-a2})).  On C
+ (eta_C = [[1/(2nu^2), 1/(2nu)], [1/(2nu), 0]], the column V of F_Z(z) = Gamma(1+h) q^{e_V}(1, (2/z)(pi i d_V - H_h)), e_V = -lam_C(V)):
+ the C-term is (2 pi^2/z^2) q^{e_W - e_V}(cot pi h + i(d_W - d_V))/sin pi h, i.e. q^{e_W - e_V + 2}((q^2+1) + (d_W - d_V)(q^2-1))/(q^2-1)^2
+ after division by c(z) (H_h - H_{-h} = 1/h - pi cot pi h).  X: diag(1/(48 (1 - 1/q)^2), 1/(|C(g_c)| (1 - chi_V(g_c)/q + 1/q^2))) conjugated by
+ ch_X.  These are the localisation sum chi_Z and the class sum chi_X (S8 checks equality with the stored chi_Z, chi_X).
+
+==========================================================================================================================================
+4. PROBES OF THE INPUTS: rev6-b.wls (final log logs/rev6-b.log: 16 PASS = 12 checks + 4 controls, 0 FAIL, 3 s)
+==========================================================================================================================================
+ B1  2O built as the 48 unit quaternions (+-1, +-i, +-j, +-k; (+-1 +-i +-j +-k)/2; (+-e_a +- e_b)/sqrt2): closed under product and inverse;
+     8 classes with (size, order, trace) = (1,1,2), (1,2,-2), (8,3,-1), (6,4,0), (12,4,0), (8,6,1), (6,8,sqrt2), (6,8,-sqrt2) = the group
+     data (as multisets with centraliser orders); every class closed under inversion; g -> g^5 exchanges the two classes of order 8 and
+     fixes the others (m6-B's explanation of its ill-posed control holds); trace = 2 cos 2 pi f1 for the data's ages.  Control: 2T has a
+     class not closed under inversion.
+ B2  THE EQUIVARIANT RESTRICTIONS i^*phi_k (lamP, lamC of e7lg-fix.m; they define ch_Z and the leading terms of J^Z): GKM along every
+     exceptional curve -- E1 (E2&E1 -- p1), E2 (E2&E1 -- C), E4 (E4&E5 -- C), E5 (E4&E5 -- E5&E6), E6 (E5&E6 -- p6), E7 (p7 -- C): the
+     weights of O(phi_k) at the two ends differ only for k = j, by the tangent weight of E_j (degree delta_jk); on C = E_3 the degrees are
+     delta_k3 and the weights -2 nu (C^{-1})_{3k} (the linearisation phi_k = -sum_j [E_j](C^{-1})_{jk}); tangent weights add up to 2 at every
+     point and are opposite at the two ends of every curve.  Control: lamP with the rows of E4&E5, E5&E6 exchanged violates GKM.
+ B3  W(omega_6) (e7-orbits.m): 56 elements, closed under negation, the only orbit of size 56.  Controls: a doubled weight breaks closure;
+     the false claim "the orbit of omega_1 has 56 elements" is refuted.
+
+==========================================================================================================================================
+5. REVIEW OF THE MATHEMATICS, ITEM BY ITEM (what I attacked, and the outcome)
+==========================================================================================================================================
+5.1 B: closed forms and factorisation (m6-B Lemma B2, Prop. B(ii)).  Re-derived by hand: at tau = 0 the sheet is Lambda_B (P1(a)), the branch
+ is q^m (2 cosh ku)^h with the principal power because Re 2cosh(ku) > 0 on |Im u| < pi/(2k), which contains the detour (k r_k = 6/5 < pi/2);
+ the path moves to R; x = e^{2 sigma} gives Euler's Beta integral G(s', b) = Gamma((s'+b)/2)Gamma((s'-b)/2)/(2Gamma(s')), valid as
+ Re(-h) > 0 and Re(1 - h) > 1 >= |n|/k; |n|/k = 1 - 2 f1 turns the arguments into f1 - h/2, f2 - h/2; h/Gamma(1-h) = -1/Gamma(-h).  The
+ signs, the factor (-1)^m and the factor q^m agree with the closed form; m6-B's table of w and Xi agree with mine (rev6-a S2).  HOLDS.
+5.2 det B and its zero set (Prop. B(iii)).  det B = Gamma(-h)^{-8} q^25 det(D_k Xi) det G is multilinearity; det Xi = -49152 sqrt2 (block
+ triangular: det Xi_6 = 384 by hand, det Xi_4 = 128 sqrt2), checked exactly; on Re h < 0 every factor is finite and nonzero (1/z = h/(2nu)
+ != 0, Gamma has no zeros, Gamma(-h) finite).  The zero set in {Re h < 0} is EMPTY.  HOLDS.  (m6-K's "det Xi = -2 sqrt2/9" is the same fact
+ in another normalisation; finding m2.)
+5.3 Pi = B J^X (Prop. B(i)): the 1-jets eq:E7IJX (checked on the project's J^OP data by m6B-jet) and Lemma B2 give Phi := Pi_r - sum_c B_rc J^X_c
+ a solution with zero 1-jet; the QDE with the string equation is a first-order linear system for (Phi, d_1 Phi, ..., d_7 Phi) with
+ holomorphic coefficients on the ball, so Phi = 0; continuation to W by flatness and P1(d).  The convergence of J^X near tau = 0 (formal
+ solution determined by its 1-jet = Taylor series of the analytic solution) is correct.  HOLDS.  (The parenthetical alternative in 3.3 (1)
+ of m6-B is loosely worded: finding m5.)
+5.4 The Gamma-reflection reductions (K-RED).  Re-derived by hand (section 3), checked numerically (S3, S4) and used in an independent exact
+ identity (S6) that agrees with m6-K's OPside/LRside entry by entry (S11).  Fields: OP in Q(sqrt2)(q), LR in Q(i)(q), both sides in Q(q):
+ confirmed.  HOLDS.
+5.5 The exact identity with the exact M_K, 64/64: confirmed by my own code in a fourth presentation of the field (S6), with R M instead of
+ A^{-1}_K and with eight controls.  U_K = M_K: P M_K = Q with det P != 0 (det P has a constant numerator: P is invertible wherever it is
+ defined), and V = LinearSolve(P, Q) = M_K.  HOLDS.
+5.6 Invertibilities.  det ch_Z = (2 pi i/z) PZ, zeros exactly at (1/2)Z u (1/3)Z (P_J u {0}); det A^{-1}_K = (2 pi i/z) PA prod Gamma(jh)
+ Gamma(-(j+1)h)/(z^6 Gamma(-h)^6), PA with the same cyclotomic factors, so A^{-1}_K is holomorphic and invertible on all of Omega (by hand
+ at every odd quarter: PA has no factor Phi_8, and j h, -(j+1) h are never nonpositive integers there; machine-checked at the first 24, S10);
+ poles of both framings in Re h < 0 = S_X; inside Omega the framings fail only at the odd quarters, from the
+ sectors [8], [8'] and from p6 (each alone, by hand: Gamma(1/8 + h/2), ..., Gamma(5/8 + h/2) and Gamma(1 + 4h)).  HOLDS.
+5.7 Framing and McKay isometries (K-FR, K-MCKAY).  Re-derived the localisation form of both framing pairings (3.3) and checked them exactly
+ against the stored chi_Z, chi_X and numerically against the Gamma matrices; McKay isometry exact (S8).  Observation: the three exact
+ identities (K-ID, K-MCKAY, symplecticity) involve M_K only through ch_Z M_K, i.e. through the localised fibre characters of the R_rho
+ (rev6-a S5): an error in i^*phi_k compensated in M_K would not be detected by them.  i^*phi_k is validated independently by GKM (rev6-b B2)
+ and was checked in K0; this input should be listed (finding m3).  HOLDS.
+5.8 Lemma E7-CONN.  (1) J^X a basis of V_W(h) for every h in C^x: the 1-jet vectors at xi are the standard basis up to the invertible linear
+ change tau = M y; (2) J^Z a basis for h in Omega (D2(b)); (3) Pi = B J^X and the uniqueness of A^{-1} give A^{-1} = B U'^{-1}; (4) det B != 0
+ on Re h < 0 gives invertibility and A B = U'; (5) holomorphy from D2(d) and Cor. B3(a).  No gap.  HOLDS.
+5.9 Steps 1-6 and the interface with the large-radius chain.  Step 2's equivalences are valid at every h in Omega' (framings finite and
+ invertible there, A^{-1} invertible by E7-CONN).  Steps 3-5 are Theorem E7-IDENT (w5-ident section 4): A^{-1} = R(q) N with N = M on
+ Omega, and R M = A^{-1}_K (exact; re-proved here in reduced form, S11).  NO CIRCULARITY: the identification N = M (peeling + located
+ bound) uses only the J^Z asymptotics, the thimble bounds and the classes, never the K-theoretic side; K-ID enters only after A^{-1} = R M
+ is established (if M had been "fitted" to A^{-1}_pred, the analytic proof of N = M would still establish it).  Every hypothesis of Lemma
+ IDENT-E7 (b) is discharged: E = {-1/70 < Re h < 0} has accumulation points in {-1/20 < Re h < 0}, is inside Omega' (max S_X = -1/4,
+ max P_J^- = -1/3), and w5-loc's located bound has c_S(a) = 1/4 + 5a/2 > 20a iff a < 1/70 with m = 1; D2(b)-(e) give N, M holomorphic on
+ the connected Omega.  The chain's final logs (82) were re-audited by the re-run of asm-a S10; workflow 5's own review (v-rev5) found no
+ critical or major issue.  Step 6: U_K = (F P)^{-1} (F Q) = P^{-1} Q = M_K on Omega', hence on Omega as meromorphic functions; this is a
+ direct form of Step 2 and it is what S5 of asm-a and S7/S12 of rev6-a compute.  HOLDS.
+5.10 Symplecticity.  Purely algebraic once (i) is known: it follows from the three matrix identities whatever chi_Z, chi_X "mean"; checked
+ directly (S8) and numerically with U from the closed forms (S9).  HOLDS, with the wording point m1 (U(-z) is the continuation).
+5.11 The labelling remark.  2O: all classes self-inverse (rev6-b B1, from the quaternions), so rho^* = rho and labellings A and B coincide;
+ E7 Dynkin diagram without automorphism; the McKay graph's only nontrivial automorphism is (x) 1', which moves 1; nodeChar is the unique
+ graph isomorphism (rev6-a S1); W(omega_6) = -W(omega_6) (rev6-b B3).  The identification of E_k with the Ito-Nakamura curve of chi_k is
+ forced (given the cited McKay/Ito-Nakamura correspondence).  HOLDS.
+5.12 The list of inputs (rmk:E7Iinputs).  Honest: (U1) is stated as a user input, the CERT caveat is stated, numerical confirmations are
+ marked unused.  Incomplete in small points (finding m3).
+
+==========================================================================================================================================
+6. FINDINGS (severity; what would fix it)
+==========================================================================================================================================
+ None CRITICAL.  None MAJOR.
+ m1 MINOR (statement of Theorem E7-MAIN (ii) / Corollary E7-SYMPL; inherited from cor:E6Isympl).  "U(-z)^T eta_Z U(z) = eta_X identically in z
+    in C^x": for z with Re hbar(z) < 0 the point -z has Re hbar > 0, where U = A B is not defined (the ray periods diverge); the statement
+    is about the meromorphic continuation U = Gamma_Z ch_Z M_K (Gamma_X ch_X)^{-1} given by part (i), which is what the proof uses.  FIX: add
+    "where U denotes the meromorphic continuation of part (i)".  (rev6-a S9 confirms numerically that the continuation of the closed forms
+    (R M)^{-1} B satisfies it.)
+ m2 MINOR (notation).  Three different matrices are called Xi: m6-B's Xi = rows (1, -w) (det -49152 sqrt2, with D_k = diag(1/(2k))), m6-K's
+    Xi = rows (1/k, -w/k) (det -2 sqrt2/9) and m6-K's Xi' = rows (1, w) (det 49152 sqrt2); asm-a uses both B.m's Xi (REPORT 1.6) and K.m's
+    XiPrime (S4).  FIX: one convention in the write-up (m6-B's, as in REPORT 1.6), and K-RED (a) written with -Xi_{r,c} (c twisted).
+ m3 MINOR (rmk:E7Iinputs completeness).  (a) K0 (work/eki/eklg-frame.wls with data/e7lg-fix.m, e7lg-frame.m: the restrictions i^*phi_k,
+    the intersection form, the volume) is not listed among the machine inputs, although ch_Z, the K-basis O(phi_k) and the leading terms
+    of J^Z rest on it.  (b) The exact identities do not test i^*phi_k (they see M_K only through ch_Z M_K, the localised classes); the
+    integrality of U_K in the basis O(phi_k) relies on it.  It is consistent: GKM along all seven curves and the linearisation
+    phi_k = -sum_j [E_j](C^{-1})_{jk} hold (rev6-b B2).  (c) Not recorded: the status of the independent review of R_E7 (rE7/check,
+    CONFIRMED_WITH_GAPS, gaps addressed in the notes, as w5-ident 5.4 records) and v-rev5's verdict (no critical/major; m1-m8 minor, none
+    affecting the conclusion).  (d) w5-ident lists a convention (U3) (identification of E_k with the Ito-Nakamura curves; W(omega_6));
+    rmk:E7Iinputs drops it with the right reason, but should say explicitly that (U3) is vacuous for E7.  FIX: four sentences.
+ m4 MINOR (audit strength).  asm-a S10 accepts a log iff its last line is ALL CHECKS PASSED and no line starts with FAIL; it does not tie a
+    log to the current script and data.  I verified the hashes of the three m6 folders (all as reported) and re-ran every final m6 script
+    with identical check lines; for the packaging, an audit against per-folder SHA256SUMS lists would make S10 a stronger statement.
+ m5 MINOR (wording, m6-B REPORT 3.3 (1)).  "Alternatively, without (H4): the formal identity Pi = B J^X proved in (3) below" -- step (3) is
+    an analytic (ODE) argument; the alternative needs its formal analogue (all Taylor coefficients of a formal solution are determined
+    recursively by the 1-jet), applied to the Taylor series of Pi_r.  The main argument does not need the alternative.  FIX: rephrase.
+ m6 MINOR (control criteria in asm-lib.wl and k-lib.wl).  Several controls are "detected" when "! matZeroQ[...]" or a reduction fails
+    ("failedCount > 0 || ..."), so a reduction that fails for an unrelated reason would count as a refutation; a few controls (asm-a S4:
+    Gamma_X with [8], [8'] exchanged, Gamma_Z without its harmonic entry) are refusals of the reducer only, i.e. controls of the reducer
+    rather than refutations of a false identity.  In the present runs the false claims are genuinely false: my analogues (M_K with
+    2 <-> 2', R(1), the omega_C entry of ch_Z, M_K(q)^T, the C-term without its degree part, the Galois conjugation on one side) are
+    refuted by CERTIFIED nonzeros in rev6-a (S6, S8), and m6-K backs its two reducer-refusal controls of K-ID with numerical violations
+    (row-relative 7.7e11 and 0.21).  FIX (for packaging): require a certified nonzero or a numerical violation, as rev6-a run 4 does.
+ m7 MINOR (documentation consistency, inherited).  d12 REPORT 0 (1) says the construction input (U1) "enters D2 only through Pi = R T",
+    but D2(c) uses LR7/p1 Lemma P1 (c), whose Step 1 uses (U1) (the flow of -d/du_3 is the curve's Lambda).  m6-asm's rmk:E7Iinputs (a)
+    states it correctly (P1, hence Prop. B(i) and D2(c), and Pi = R T).  FIX: follow m6-asm in the write-up.
+ m8 MINOR (operational).  The workflow-6 folders live in the session scratchpad (not backed up) and asm-lib.wl, k-main.wls, the m6-B
+    scripts and rev6-a/b hard-code the scratchpad or project paths.  FIX: copy E7M6 (m6-B, m6-K, m6-asm, v-rev6) into the project (e.g.
+    work/route2e7/lr7m6) and convert to the location block before re-running there (m6-asm says the same).
+
+==========================================================================================================================================
+7. WHAT I DID NOT ESTABLISH
+==========================================================================================================================================
+ - Steps 3-5 (Theorem E7-IDENT and its chain: R_E7, CERT, LR7C1, LR7C23, LR7D4, workflow 5) were audited by their final logs (re-run of
+   asm-a S10) and by the exact identity R M = A^{-1}_K in reduced form; I did not re-run or re-derive that chain (reviewed by v-rev3, v-rev4,
+   v-rev5).  R, the Laurent table of M, the insertions, M_K and the fibre characters are inputs of rev6-a, not re-derived.
+ - The cited theorems (thm:E7main and its inputs, Tseng, Dubrovin-Zhang / brini2025dubrovin / MR2070050, BG, BKR, Ito-Nakamura, localisation)
+   and the user input (U1) were not examined.  The correctness of the validated tracker code behind CERT is the standing caveat.
+ - My hand reductions are checked numerically (80-90 digits) and agree exactly with m6-K's mechanical and hand reductions (S11); the
+   Gamma/psi identities themselves are the classical ones.
+
+==========================================================================================================================================
+8. FILES (E7M6/v-rev6; sha256 in SHA256SUMS.txt)
+==========================================================================================================================================
+ REPORT.txt (this file); rev6-a.wls (independent exact re-check, final), rev6-a-run3.wls.txt (run-3 version), rev6-b.wls (input probes);
+ brk.pl (byte copy of m6-asm/brk.pl, bracket checker); logs/rev6-a.log (final: 85/0, 18/18), logs/rev6-a-run1.log, -run2.log, -run3.log
+ (section 2.4), logs/rev6-b.log (final: 16/0, 4/4), logs/rev6-b-run1.log (15/0, 3/3, before the B3 controls were replaced);
+ copies/m6-B, copies/m6-K, copies/m6-asm: byte copies of the six final scripts (and k-lib.wl, asm-lib.wl), their re-run logs (*-rerun.log)
+ and the regenerated data/B.m, data/K.m (sha256 = the reported ones).
+ RE-RUNNING (Git Bash, from this folder): bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 rev6-a.wls > logs/rev6-a.log 2>&1;
+ likewise rev6-b.wls.  Both write nothing.

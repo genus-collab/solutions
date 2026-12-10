@@ -1,0 +1,852 @@
+\section{The validated tracker for type \texorpdfstring{$E_8$}{E8}, and the certificate on
+\texorpdfstring{$(0,6]$}{(0,6]}}\label{app:e8cert}
+
+This appendix describes the computer-assisted proof of \Cref{thm:E8Icert}. The tracker is the port
+\texttt{tracker-v3-e8} of the reviewed type-$E_7$ tracker \texttt{tracker-v3-e7r} of \Cref{app:e7cert} to the nine
+critical values of type $E_8$, with one new rule, \emph{rule T}, for exactly simultaneous inserts on
+$2\pi\ri$-translated edges (\Cref{app:e8decide}), and with the fixes of its own reviews (\Cref{app:e8review}; the
+changes are marked in the code \texttt{e8}, \texttt{e8r1}, \texttt{rT}, \texttt{e8s}, \texttt{asm-rev}~P1--P6,
+\texttt{attack}~N1 and N3, \texttt{e8s2}, \texttt{e8s3} and \texttt{e8s3b}). Nothing of \Cref{app:tracker,app:e7cert}
+is restated: the lemmas there (\Cref{lem:E6Iballs,lem:E6IKrawczyk,lem:E6Iboundary,lem:E6Idecide,%
+lem:E6Istart,lem:E6Itwolabel,lem:E7Istart}), the criteria (\Cref{app:samearg,app:strings}), the assembly
+(\Cref{app:assembly,app:e7assembly}) and the review method (\Cref{app:review,app:e7review}) are cited with the
+substitutions named, and this appendix gives only what differs for $E_8$, the $E_8$ inputs, the final run and the
+reviews. The notation is that of \Cref{ssec:E8Icomb}, with the three exceptions of \Cref{app:e7cert}: here $s$ denotes
+the variable of the Taylor models on a subinterval (and, in the start regime, $t/R$), not $\re^{-t/2}$; in
+\Cref{app:e8arith}, $r$ is the radius of the start regime's tail bound; and in \Cref{app:e8tstar}, $\delta$ is the
+difference of logarithms of \Cref{lem:E6Itwolabel}, not $\re^{-t}$. The labels are in the tracker order
+$(1,2,2',3,3',4,4',5,6)$; the result files number them $1$--$9$ in this order, and an obstacle is written
+$(\text{label},n)$, the lift $\ell_{\text{label}}+2\pi\ri n$, as in \Cref{tab:E8Istringev}. As in
+\Cref{app:tracker,app:e7cert}, statements called lemmas are proved by hand; the proof of \Cref{thm:E8Icert} consists of
+these lemmas, of the reviewed code that implements the decisions they license, pinned by the hashes of
+\Cref{tab:E8Ihashes}, and of the output of the final run, bound to that code and to its data by the same hashes and by
+the \emph{anchor}, the hash of the list of hashes. The certificate is stated under the trust model of
+\Cref{app:e8review}: every result file is the output of the pinned code run on the cluster. \Cref{app:e8status} lists
+what is proved by hand, what is machine-certified, what is numerical, and what enters the certificate as an input.
+
+\subsection{Overview}\label{app:e8overview}
+
+\emph{What is computed.} The nine critical values are the roots of $D(\Lambda;t) = \sum_{m=0}^9a_m(t)\Lambda^m$
+(\Cref{lem:E8Isamedisc}); the tracker follows their logarithms $\ell_b(t)$ along $t\in(0,T_0]$, $T_0 = 6$, and certifies
+the events of \Cref{rmk:E8Iconditions} for the nine labels and the $36$ pairs. Subintervals, Taylor models in $s =
+(t-t_m)/\rho$, the decisions on $[-\tfrac12,\tfrac12]$, $\rho\le t/2$ near $t = 0$ and the halving rule are those of
+\Cref{app:overview}. What differs from \Cref{app:e7cert}: (i) nine labels, $D$ of formal degree $9$ with ten coefficient
+lists and $a_9 = -337500$ exactly ($K_9 = 0$); (ii) the exponents are integers (step $1$): $a_m(t) = \sum_{|k|\le
+K_m}B_{m,k}\re^{kt}$, $B_{m,-k} = \overline{B_{m,k}}$, with the exact coefficients and the bounds $K = (1824,1625,1426,
+1226,1025,823,620,416,210,0)$ of \Cref{lem:E8Isamedisc}(b) (the half-integer step of $E_7$ does not occur: the inverse
+Cartan matrix of $E_8$ is integral); (iii) the Taylor models have degree $n = 60$ in the jobs and in the start, at $400$
+bits, with the default step $\rho = 1/250$ ($E_7$: $1/100$), and $\rho = 1/500$ on $[1/10000,1/10]$ and $1/400$ on
+$[1/10,1/2]$ (by the radius test of the port on the actual coefficient balls: $\rho = 1/100$ and $1/200$ fail at $t =
+1/2$, $1/250$ and $1/300$ pass at every sample of $[1/2,6]$); the job halves a failed subinterval up to $6$ times and
+lets the step grow back by doubling; (iv) the start regime certifies $(0,R/2]$ with $R = 1/5000$, as for $E_7$; $R =
+1/2500$ fails (there $\|\mathsf V_1\| = 5406$, so the argument $Rs\mathsf V_1/\Lambda_0$ of the logarithm series has
+norm $1.081>15/16$), while at $R = 1/5000$ it is $R\|\mathsf V_1\|/|\Lambda_0| = 0.47052$; (v) the type-specific
+definitions are the data file \texttt{e8-defdata.m}, loaded by \texttt{e8-def.wl}, which refuses any other data file
+than the pinned one; the data file was made from the stage-1 run of the critical values and from the $17$ class files of
+the classes construction, whose hashes it records, and it is not synthetic; the string of label $b$ starts from the root
+of $b$ ($j_o = b$) at the basis level $k_0 = 0$ over $+2$ and $1$ over $-2$; the evolve range ends at
+$\mathrm{canonFrom} = 3/2$, the first quarter $\ge5/4$ after the last event of the classes construction ($1.35081$) plus
+$1/100$; (vi) the start theory is exact in $\bbQ(\zeta_{120})$, including the labels and the edge polynomial
+(\Cref{app:e8start}); (vii) the assembler replays the string events, checks the far-end switch, recomputes the two-label
+rule and rule T exactly (including the completeness of every rule-T group), reads every result file as data, binds the
+theory's inputs, the code is pinned by a list of $33$ hashes, the submit script has a \emph{final mode}, and the verdict
+script \texttt{verdict-e8.sh} prints the verdict from files only and checks the anchor (\Cref{app:e8assembly}); (viii)
+there is no link block (the record \texttt{link} is \texttt{None}): the link to the large-radius analysis is
+\Cref{lem:E8Iencl}(c), certified outside the tracker on the balls the tracker delivers at $t_1 = 5$
+(\Cref{thm:E8Icert}(d)); (ix) the evolve pieces after the first start from seed bend lists (the files
+\texttt{start-cls-1\_10.m}, \texttt{-1\_4.m}, \texttt{-1\_2.m}, \texttt{-1.m}, \texttt{-5\_4.m}: the bend lists of the
+classes construction at the piece boundary, shifted to the basis level), non-rigorous guesses that the job validates and
+the assembly requires to equal the end lists of the previous piece; (x) rule T (\Cref{lem:E8IruleT}).
+
+\begin{sloppypar}
+\emph{Programs and data.} \texttt{vt-arith.wl}, \texttt{vt-core.wl}, \texttt{vt-events.wl} and \texttt{vt-wall.wl} are
+byte-identical to the reviewed files of \Cref{app:e7cert} (\Cref{tab:E7Ihashes}); \texttt{vt-events-e8.wl} implements
+rule T; \texttt{e8-def.wl} with \texttt{data/e8-defdata.m}; \texttt{vtrack-start.wls} and \texttt{e8-start-theory.wls}
+(the regime $t\to0^+$); \texttt{vtrack-job.wls}; \texttt{vtrack-assemble.wls}. The data are the balls \texttt{e8-coef.m}
+of the exact coefficients, the exact file of the same name with its certificate (\Cref{app:e8coef}), the group data
+\texttt{e8-group-data.m} (the character table of $2I$ and the root data of $E_8$; two identical copies, one for the
+tracker and one for the weight module), the orbit list \texttt{e8-orbits.m} and the weight module \texttt{e8weights.wl}
+of the start theory (which regenerates the weight systems of the $248$, the $3875$ and the $147250$ from the orbit
+list), the five seed files, and the task list \texttt{tasks.tsv}. \texttt{vt-wall.wl} is loaded and hashed but enters no
+certified statement. The modes are those of \Cref{app:overview}: evolve on $[1/10000,3/2]$, fixed (from the canonical
+lists, no string event allowed) on $[3/2,6]$. No input of the project root (the curve data of \Cref{ssec:E8curve}) is
+read or shipped.
+\end{sloppypar}
+
+\subsection{Arithmetic}\label{app:e8arith}
+
+\begin{sloppypar}
+\Cref{lem:E6Iballs} applies unchanged (\texttt{vt-arith.wl}, hash \texttt{06132762}\dots). The step is $1$: on a
+subinterval the coefficient model is $a_m(t_m+\rho s) = \sum_kw_k\re^{x_ks}$, with $w_k = B_{m,k}\re^{kt_m}$ and $x_k =
+k\rho$, truncated at degree $n$ with the remainder
+\[
+\sum_k|w_k|\,\frac{(|k|\rho)^{n+1}}{(n+1)!}\,\re^{K_m\rho},
+\]
+by $|\re^z-\sum_{j\le n}z^j/j!|\le|z|^{n+1}\re^{|z|}/(n+1)!$ and $|z|\le|k|\rho\le K_m\rho$ on $|s|\le1$; and the start
+regime's Taylor sums are $S_{m,i} = \frac1{i!}\sum_kB_{m,k}k^i$, with the tail bound $\sum_{i\ge i_0}|S_{m,i}|r^i\le
+2\sum_{k\ge1}|B_{m,k}|(kr)^{i_0}\re^{kr}/i_0!$ for a radius $r>0$ (the review re-derived both and matched them to the
+code line by line). Unlike $E_7$, every $k$ carries a nonzero coefficient, so the step is not redundant. The precision
+of $400$ bits is not the binding parameter: the review estimated that about $170$ bits would start to bind, at $t =
+0.15$, where the cancellation $\sum_k|B_{m,k}|\re^{kt}/|a_m(t)|$ is largest ($7.3\cdot10^{19}$); a loss of precision
+widens a radius or fails a test, never silently. The division by $s$ of \Cref{lem:E6Iballs} is used only in the start
+regime.
+\end{sloppypar}
+
+\subsection{The coefficients}\label{app:e8coef}
+
+In this subsection and in \Cref{app:e8start}, as in \Cref{sec:E8} and \Cref{app:e7cert}, $u_1,\dots,u_8$ are the
+fundamental characters, written $Y$ in \Cref{sec:E8I}. The tracker reads the $9205$ balls of \Cref{lem:E8Isamedisc}(c),
+one for each $B_{m,k}$ with $0\le k\le K_m$ (radii at most $8.48\cdot10^{-103}$; the file records the hash
+\texttt{6d98e6c6}\dots\ of the exact file it was made from), and
+forms the balls of $B_{m,-k} = \overline{B_{m,k}}$ by conjugation. The exact coefficients $B_{m,k}\in\bbZ[\zeta_{120}]$,
+each given by its $32$ integer coordinates in the power basis, and their certificate are described in the proof of
+\Cref{lem:E8Isamedisc}: the family route modulo $12$ primes $p\equiv1\pmod{3720}$ below $2^{31}$ (from $2147180281$ to
+$2147477881$), $32$ embeddings of $\zeta_{120}$ and $3720\ge2K_0+1 = 3649$ samples per prime and embedding
+(\texttt{e8coef-lib.wl}, \texttt{e8coef-task.wls}, \texttt{e8coef-prime.wls}, \texttt{e8coef-crt.wls}; $384$ task logs
+with $33$ checks and $4$ controls each, $12$ prime logs, and the combination log with $29$ checks and $4$ controls, all
+passed), the Chinese remainder theorem with symmetric residues, and the exact coordinate bound $\mathrm{CB} =
+2^{314.7232}$, below $(\prod p-1)/2$ for the product of any $11$ of the $12$ primes ($2^{340.9985}$; of all $12$,
+$2^{371.9985}$); the largest actual coordinate is $2^{53.8282}$. The bound has its own route, with every inequality
+exact: (i) the expansion $\mathrm{Disc}(u) = \sum_{l\le120}(-1)^l\big(2\binom{127-l}8+\binom{127-l}7\big) T_l(u)$, $T_l$
+the character of $\Lambda^l(248)$ in the fundamental characters (the input (H3) below); (ii) $|u_i|\le \dim V(\omega_i)$
+on the compact torus, by the positivity of the multiplicities (proved exactly), hence $|a_m|\le \mathsf B_m$, with
+$|a_0|\le4^{120}$ and $\mathsf B_9 = 337500$ needing no data; (iii) Fourier inversion on $t\in\ri\bbR$ for every
+embedding; (iv) $\|V^{-1}\|_\infty\le1.59639\ldots$ for the Vandermonde matrix of the embeddings, enclosed exactly from
+certified $120$th roots of unity and a Neumann series (an independent exact bound $40/3$, from the Gram matrix of
+Ramanujan sums, gives $2^{318.79}$, still enough). The enclosure of every $B_{m,k}$ and of its conjugate in its ball is
+proved by \texttt{e8-coefballs-cert.wls} (hash \texttt{13f88ab3}\dots), independently of \texttt{vt-arith.wl}: exact
+rational enclosures of $\cos$ and $\sin$ of $2\pi l/120$ from isolating intervals, widened outward to the denominator
+$2^{620}$; all $9205$ balls contain $B_{m,k}$ and all $9195$ conjugate balls contain $B_{m,-k}$; the controls are
+refused.
+
+\emph{What the certificate rests on} (verdict of the review: rigorous after fixes, the fixes being packaging only). (H1)
+$\bbZ[P]^W = \bbZ[u_1,\dots,u_8]$ \cite[Ch.~VI, \S3, no.~4, Thm.~1]{B02}, with $u_i$ the character of $V(\omega_i)$; the
+pipeline's recipe for the $u_i$ (formulas in the Adams operations of the characters of the $248$, the $3875$ and the
+$147250$) was proved \emph{exactly} equal to the characters given by Freudenthal's multiplicity formula
+\cite{MR0067123}, which are integral, unitriangular with respect to dominance and have positive multiplicities; so
+$\mathrm{Disc}\in\bbZ[u]$ and $B_{m,k}\in\bbZ[\zeta_{120}]$ with integer exponents; (H2) the monomials $u^{\mathbf n}$
+of $\mathrm{Disc}$ satisfy $\mathbf n\cdot\omega\le2\rho$ (a set of $950077$ exponent vectors), whence $\deg_\Lambda
+D\le9$ and $|k|\le K_m$; (H3) the \emph{input} (\Cref{rmk:E8Isamedisccaveat}): the characters $T_l$, $l\le120$, of the
+curve data of \Cref{ssec:E8curve} are those of $\Lambda^l(248)$ in the $u_i$, i.e.\ the curve at $\Lambda = 0$ is the
+characteristic polynomial of the adjoint representation by construction; it enters the coordinate bound only (any bound
+below $2^{370}$ would do), and it is checked at $8$ random points of the torus over $\bbF_q$, $q = 2146882681$, for
+every $l = 1,\dots,120$ (a false identity would pass with probability at most $2^{-157.8}$ for each $l$), which is
+consistency evidence, not a proof; (H4) the bound; (H5) the specialisation argument of the family route: at every
+sample the map $\bbZ[P]\to\bbF_p[\Lambda]/(\Lambda^{10})$ sending $u$ to $u(X)-\Lambda e_3$ is a ring homomorphism (the
+truncated exponential is multiplicative for $p>9$), so, using (H1) and (H2) ($\mathrm{Disc}\in\bbZ[u]$ and
+$\deg_\Lambda D\le9$), it sends $\mathrm{Disc}$ to the image of $D(\Lambda;X)$, which needs $p>120$ and $\det J\ne0$
+(checked at every sample); the inverse discrete Fourier transform is exact since there are at least $2K_0+1$ samples,
+and the Vandermonde
+matrix of the $32$ embeddings is invertible; (H6) the uniqueness of the CRT solution: the exact file is congruent to
+the residues at all $12$ primes (re-verified independently) and its coordinates are at most $\mathrm{CB}<(\prod
+p-1)/2$; (H7) the ball enclosure, and $B_{m,-k} = \overline{B_{m,k}}$ from $w_0 = -1$; (H8) the trust base,
+Mathematica's exact modular and rational arithmetic, its isolating intervals and primality tests, and the logs. The rows
+$m = 0$ and $m = 9$ are proved outright ($a_0$ equals an independent exact product over the $240$ roots; $a_9 =
+-337500$); the rows $1$--$8$ by the reconstruction. The code is version~1 of the coefficient bundle, that of the cluster
+run; versions~2 and~3 only add and strengthen a floating-point consistency check of the combination step ($17$ files,
+among them every file of the residue jobs, are byte-identical in the three), and the combination step of version~3,
+re-run on the $12$ coordinate files of the cluster run, passes ($84$ checks, $8$ of $8$ controls) and reproduces the
+exact file. The number of primes, $12$, is the user's decision of $10$ October $2026$. Consistency evidence, not used: a
+three-way check at a fresh prime (the exact file, the current library and the curve data), an independent Newton
+computation from the characters (ratios equal to $1$ to $10^{-121}$ and better), discrete Fourier transforms at compact
+points, and the floating-point check of versions~2 and~3.
+
+\subsection{Root enclosures}\label{app:e8roots}
+
+\Cref{lem:E6IKrawczyk,lem:E6Iboundary} carry over with seven replaced by nine and ``degree $7$ with $a_7 = 2916$''
+replaced by ``formal degree $9$ with $a_9 = -337500$ exactly'': nine certified simple branches, pairwise distinct at one
+point, are pairwise distinct on the disc and are all the roots. Their precondition, that the number of labels equals the
+formal degree of the coefficient file, is checked by the job and by the start before any computation (a file of formal
+degree $10$ and one with $K_9 = 1$ are refused). At $n = 60$ the review measured the remainders $r_m/|a_m(t_m)|$ of the
+coefficient models at sample subintervals: $2.6\cdot10^{-19}$ at $t = 1/2$ (the start of the step $\rho = 1/250$, the
+tightest place, where it measured $\kappa\le2.6\cdot10^{-8}$ and $\varepsilon\le 3.8\cdot10^{-16}$), $1.4\cdot10^{-22}$
+at $t = 0.15$, $4.3\cdot10^{-23}$ at $t = 0.1$, $1.8\cdot10^{-28}$ at $t = 6$; the certificate uses on each subinterval
+the remainder computed there. In the final run only the task \texttt{ev-00} halved its step, four times, each time for
+the root model of the label $1$ (slope $\approx-4086.7\ri$), at $t = 0.0011390625$, $0.001423828125$, $0.002278125$ and
+$0.00398671875$ (where $\kappa$ was $23.4$, $0.82$, $3531$ and $2.6\cdot10^7$), and the task certified its whole range;
+no other task halved. These halvings are the cost of the first try $\rho = \min(1/500,t/2)$ for the label $1$ on
+about $[0.001,0.004]$. The review had foreseen the refusals on about $[0.002,0.004]$, and had found that $\rho = t/2$
+passes at $t = 1/1000$ and $3/2000$; the first two halvings, at $t\approx0.00114$ and $0.00142$, lie below that zone.
+A halving has no consequence for soundness.
+
+\subsection{Event functions, same-argument events, taut strings, and rule T}\label{app:e8decide}
+
+The file that contains the decision procedure, \texttt{vt-core.wl}, is the reviewed file of \Cref{app:e7cert}, byte for
+byte (hash \texttt{244e714f}\dots), which reads the exponent step from the coefficient file; the review found that no
+code uses the exponents, the bounds $K_m$ or the degree in a way that bypasses the step or assumes the $E_6$ or $E_7$
+sizes. So \Cref{lem:E6Idecide} applies unchanged. \texttt{vt-events.wl} is byte-identical to the reviewed file (hash
+\texttt{ee8fb94c}\dots), so the criteria of \Cref{app:samearg,app:strings} apply verbatim; the enumerations are generic
+in the number of labels (all lifts of all nine values, the $36$ pairs). The far end is \eqref{eq:E8Ifarend}, with the
+height index $k_0$ of the string ($0$ for a start over $+2$, $1$ over $-2$). The constant $50$ fixes the valid strings
+of the run (each a taut representative of its class; no uniqueness is claimed), not the classes, which are the same for
+every far-end constant $K\ge50$ (\Cref{lem:E8Ifarconst}). Unlike $E_7$, the representatives and the list of string
+events do depend on it, since some $E_8$ events occur on the last edge of a string (the insert of $(2,-7)$ into the
+string $1$ at $t\approx0.6182$, and the inserts of $(2,-6)$ that form the hairpins at $t\approx0.6227$ and $0.6288$);
+the matrix $R$ of \Cref{lem:E8IRcert} is a class invariant. The start of a string is an obstacle for its edges after the
+first; no certified $E_8$ event has a string's own start as obstacle. The conditions checked are those of
+\Cref{rmk:E8Iconditions}: (A) for the $36$ pairs and all lifts; (B0) through the far-end specification
+(\Cref{app:e8tstar}); (B1) for every (edge, obstacle) pair, all labels and lifts; (B2) at every non-hairpin bend; in
+fixed mode on $[3/2,6]$ the lists are the canonical ones of \Cref{tab:E8Icanon}.
+
+\emph{Rule T.} In the classes construction of $E_8$ two groups of string events occur at one instant that neither
+\Cref{lem:E6Itwolabel} nor the single-insert rule of \Cref{app:strings} covers: in eight of the nine strings, near
+$t\approx0.9677$ and near $t\approx1.3349$, lifts of one critical value cross several edges of the string at once, the
+edges being $2\pi\ri$-translates of one another or of the reversal of one of them. These crossings are exactly
+simultaneous by an identity, which is what rule T uses. For an obstacle $O$ and an edge $[A,B]$ write $u := O-A$, $w :=
+B-A$, and
+\[
+c := \operatorname{Im}(u\,\bar w),\qquad f := \operatorname{Re}(u\,\bar w),\qquad \mathsf l := |w|^2,
+\]
+the crossing function, the foot and the squared length of \Cref{app:strings}.
+
+\begin{lem}[rule T: exactly simultaneous inserts on translated edges]\genusstatus{AI-verified, awaiting human check}\label{lem:E8IruleT}
+\ben
+\item[(a)] If $A$, $B$, $O$ are replaced by $A+2\pi\ri m$, $B+2\pi\ri m$, $O+2\pi\ri m$, $m\in\bbZ$, then $c$, $f$ and
+$\mathsf l$ are unchanged, identically in $t$. If the edge $[A,B]$ is replaced by the reversed edge $[B,A]$, with the
+same $O$, then $c' = -c$, $f' = \mathsf l-f$ and $\mathsf l' = \mathsf l$, identically in $t$; in particular
+$0<f'<\mathsf l'$ if and only if $0<f<\mathsf l$. The turn of a new bend $O$ inserted in the edge $[A,B]$ is $-c$,
+identically in $t$.
+\item[(b)] Let the list of a string be checked on a segment of a subinterval, every pair of an edge of the list and an
+obstacle being decided there by \Cref{lem:E6Idecide}, and let $e_1$ be the first certified event of the string on the
+segment (the one whose enclosure has the least lower end) and $s^*$ its certified zero. The \emph{group} is the set of
+the certified events of the string on the segment whose enclosures meet that of $e_1$. Suppose that the group consists
+of $k\ge2$ inserts, with obstacles $O_i$ on \emph{pairwise different} edges $[A_i,B_i]$, $1\le i\le k$, ordered by the
+edges; that every edge end and every obstacle is a lift (no edge ends at the far end), no obstacle is an end of its own
+edge and no edge is degenerate; and that, by the integer identifiers, each triple $(A_i,B_i,O_i)$ is the triple
+$(A_1,B_1,O_1)$ of the member on the lowest edge, or its reversal $(B_1,A_1,O_1)$, translated by $2\pi\ri m_i$,
+$m_i\in\bbZ$. (These are certified properties of the code: the step \texttt{T1} of \texttt{vt-events-e8.wl}, header
+lines 15--24, decides them exactly from the identifiers, and the job refuses every group of inserts on more than one
+edge that fails them, in particular one with two inserts on one edge besides members on other edges; a group whose
+inserts all lie on one edge goes to the two-label rule, \texttt{vtrack-job.wls} lines 245--246.) Let $\varsigma$ be the
+side of the member $1$, the sign of $c_1$ before its zero. Then $s^*$ lies
+in the enclosure of every member, the side of the member $i$ is $\varsigma$ for a translated copy and $-\varsigma$ for a
+translated reversal, and all members cross at the one instant $t^* = t(s^*)$, which lies in the intersection of their
+enclosures.
+\item[(c)] Insert each $O_i$ into its own edge with the side of (b). If the new list, re-checked on the rest of the
+segment from the lower end of the union of the member enclosures, has exactly the $k$ expected zeros of the turns of the
+new bends, each found once, no other event meets that union, and the list satisfies every other condition of
+\Cref{rmk:E8Iconditions} there, then it is valid after $t^*$ on the rest of the segment. At a hairpin $A,H,A$ whose two
+strands $[A,H]$ and $[H,A]$ are both members (a reversed pair with $m = 0$) the new list is $A,O,H,O,A$, the hairpin
+vertex $H$ keeping its side.
+\een
+\end{lem}
+
+\begin{proof}
+(a) A common translation leaves $u$ and $w$ unchanged. For the reversed edge, $u' = O-B = u-w$ and $w' = -w$, so $u'\bar
+w' = |w|^2-u\bar w$, whose imaginary and real parts are $-c$ and $\mathsf l-f$. The turn of $O$ in $A,O,B$ is
+$\operatorname{Im}\big((B-O)\overline{(O-A)}\big) = \operatorname{Im}\big((w-u)\bar u\big) = -\operatorname{Im}(u\bar
+w)$. (b) Translation and reversal compose, and reversal is an involution, so the relation of the triples is an
+equivalence; by (a), as functions of $t$, $(c_i,f_i,\mathsf l_i)$ is $(c_j,f_j,\mathsf l_j)$ or $(-c_j,\mathsf
+l_j-f_j,\mathsf l_j)$ for any two members $i$, $j$, with $c_i = c_1$ for a translated copy of the member $1$ and $c_i =
+-c_1$ for a translated reversal. The event $e_1$ is a member; so $s^*$ is a zero of every $c_i$, with $0<f_i<\mathsf
+l_i$ there. The decision procedure is complete on its segment: a pair is dropped by the box filter only if the
+certified box of its obstacle misses the bounding box of its edge (\Cref{app:strings}), which cannot happen to the pair
+$(O_i,[A_i,B_i])$, since $O_i$ lies on $[A_i,B_i]$ at $s^*$; a pair is excluded only on a piece where $c\ne0$, or
+$f<0$, or $f>\mathsf l$ throughout, which the piece containing $s^*$ is not; and a piece that is neither excluded nor
+decided fails the subinterval (\Cref{lem:E6Idecide}; an exact zero at the end of a dyadic piece is never decided, which
+is fail-safe). Hence that piece carries a certified insert of the pair $(O_i,[A_i,B_i])$ whose enclosure contains $s^*$.
+This enclosure meets that of $e_1$, which contains $s^*$; so the insert belongs to the group, and, the edges of the
+group being pairwise different, it is the group's only event on $[A_i,B_i]$, the member $i$. So $s^*$ lies in every
+member enclosure, and the side of the member $i$, the sign of $c_i = \pm c_1$ before $s^*$, is $\pm\varsigma$. (c) By
+(a) the turn of the new bend $O_i$ is $-c_i$. On the piece of $s^*$, $c_i$ is strictly monotone and changes sign at
+$s^*$, from the side $\varsigma_i$ of the member to $-\varsigma_i$; so $-c_i$ has the sign $-\varsigma_i$ before $s^*$
+and $\varsigma_i$ after it: the expected zero is a tauten zero of the new bend, and (B2) holds at the new bend just
+after $s^*$. The re-check ignores exactly these $k$ zeros and certifies every other condition on the rest of the
+segment, so the list is valid there after $s^*$. At a hairpin $A,H,A$ with $O$ crossing both strands, inserting $O$ into
+$[A,H]$ and into $[H,A]$ gives $A,O,H,O,A$, and $H$ is not touched.
+\end{proof}
+
+\Cref{lem:E8IruleT} is the exact rule of the tracker: it says which events the job certifies at such a group and that
+the new list is valid after $t^*$. That the new list represents the continued class of the string --- the class step of
+these groups, which is not a case of \Cref{lem:E8Itaut}(b), since at $t^*$ the obstacles lie on several edges --- is
+case (d) of \Cref{lem:E8Itaut}, a hand lemma whose hypotheses at these groups are (a)--(c) and the completeness stated
+next. Let $O$ be an obstacle on a closed edge $E$ of the string at $t^*$, other than its end points; then $c = 0$ and
+$0<f<\mathsf l$ there ($c = 0$ with $f = 0$ or $f = \mathsf l$ would make $O$ an end point of $E$). Every pair of an
+edge of the string and an obstacle is decided on the segment, and the box filter drops no pair whose obstacle meets its
+edge on the segment (\Cref{app:strings}); so, as in the proof of (b), the pair $(O,E)$ carries a certified insert whose
+enclosure contains $s^*$; this insert meets the enclosure of $e_1$, so it belongs to the group, whose events lie on
+pairwise different edges, and it is the member on $E$. Since, moreover, every other event meeting the union of the
+member enclosures is refused, the members are all the pairs of a closed edge of the string and an obstacle on it, other
+than its end points, at $t^*$: this, with the sides of (b) and the validity of (c), is what case (d) of
+\Cref{lem:E8Itaut} takes from the certificate. In the code (the job \texttt{vtrack-job.wls}, which forms the group, and
+\texttt{vt-events-e8.wl}, steps \texttt{T1}--\texttt{T5}), the inserts are certified one by one as for every insert and
+the job forms the group from them as in (b) (\texttt{vtrack-job.wls} lines 232--233); \texttt{T1} then decides the
+conditions of (b) on this certified group from the identifiers, exactly; \texttt{T2} adds the checks that (b) implies
+(the predicted sides, every member enclosure meeting the representative's, the group enclosure equal to their
+intersection); \texttt{T3} inserts the obstacles from the highest edge down; \texttt{T4} is the re-check of (c);
+\texttt{T5} records one string event of type \texttt{translateGroup}; \texttt{T3}--\texttt{T5} are applied by the job.
+A group with a member on the last edge, with a release, with two inserts on one edge besides members on other edges (a
+group with all its inserts on one edge goes to the two-label rule of \Cref{app:e8tstar}), or with a member that is not
+a translated copy, is refused, and the job then stops, since halving cannot pass an exact coincidence. By the user's
+decision of $11$ October $2026$, a group whose triples use only two
+labels (it would sit at a crossing of the moduli of two critical values) is refused as well. The assembler, with its own
+code, which does not load \texttt{vt-events-e8.wl}, recomputes the conditions of (b) from the identifiers and the bend
+list before the group, the predicted sides and the exact intersection, checks that every group is \emph{complete} (every
+edge of the list before the group that is a translated copy or reversal of the representative's edge, with its obstacle
+not an end of it, is a member), refuses a two-label group (with a positive twin: the same record with obstacles of a
+third label is accepted), and replays the inserts from the highest edge down. Rule-T groups are not tied to a far-end
+switch: their simultaneity is the identity of (a). In the final run rule T was used for the $16$ groups of
+\Cref{app:e8tstar}, whose labels are $\{1,2,3\}$ and $\{1,2,2'\}$. The inventory of the $17$ class files of the classes
+construction (numerical, not part of the certificate) found $129$ steps with events, $45$ of them with several events:
+$15$ of the two-label kind of \Cref{lem:E6Itwolabel}, all at the far-end switch, $30$ of rule T, and none of any other
+kind.
+
+\subsection{The start regime}\label{app:e8start}
+
+At $t = 0$, $D(\Lambda;0) = -337500(\Lambda-2)^5(\Lambda+2)^4$: a cluster of $k = 5$ at $\Lambda_0 = 2$ (labels
+$1,3,3',4',5$) and of $k = 4$ at $\Lambda_0 = -2$ (labels $2,2',4,6$); $\mathsf v$, $e_{j,i}$ and $\mathsf Q$ are
+defined as in \Cref{app:start}. Let $x_0$ be the point of the torus with $(\bra\alpha_k,x_0\ket)_k =
+2\pi\ri(-\tfrac1{30},0,-\tfrac1{10},0,-\tfrac1{15},0,-\tfrac1{30},0)$ for $\Lambda_0 = 2$ and
+$2\pi\ri(0,-\tfrac1{15},0,-\tfrac1{12},0,-\tfrac1{20},0,-\tfrac1{20})$ for $\Lambda_0 = -2$, i.e.\ $\bra\alpha_k,x_0\ket
+= 2\pi\ri(\pm\bra\alpha_k,\mathbf v\ket-n_k)/120$ with $(\bra\alpha_k,\mathbf v\ket)_k = (-2,4,-6,5,-4,3,-2,3)$ and the
+marks $n_k$ (the points $x_0(2) = X'_2$ and $x_0(-2) = X'_1$ of the orbifold-point data of \Cref{ssec:E8Ilambda}), and
+let $\Phi(x_0)$ be the set of roots $\beta$ with $\re^{\bra\beta,x_0\ket} = 1$.
+
+\begin{lem}[the start regime]\genusstatus{AI-verified, awaiting human check}\label{lem:E8Istart}
+For each cluster, $e_{j,i} = 0$ whenever $i+j<k$. Hence $\mathsf Q(\mathsf v;t) = t^{-k}D(\Lambda_0+t\mathsf v;t)$ is a
+polynomial in $\mathsf v$ with coefficients holomorphic in $t$ near $0$, and $\mathsf Q(\mathsf v;0) = \sum_{i+j =
+k}e_{j,i}\mathsf v^j$ is the edge polynomial. Moreover $\mathsf Q(\mathsf v;0) = (-1)^kP_0\prod_{l = 1}^k(a_l\mathsf
+v+b_l)$ with $P_0 = \prod_{\beta\notin\Phi(x_0)}(1-\re^{\bra\beta,x_0\ket})\ne0$ and $a_l,b_l$ as in
+\Cref{lem:E6Istart}, so that $-b_l/a_l$ is the first-order slope of the critical value on the wall of the $l$-th root of
+$\Phi(x_0)$. Here $\Phi(x_0) = \pm\{\tilde\alpha,\alpha_6,\alpha_8,\alpha_2,\alpha_4\}$ (type $5A_1$; the walls of the
+labels $1,3,3',4',5$ in this order, with $\bra\beta,x_0\ket = 2\pi\ri m$, $m = (-1,0,0,0,0)$, $\tilde\alpha$ the highest
+root) for $\Lambda_0 = 2$ and $\Phi(x_0) = \pm\{\alpha_7,\alpha_1,\alpha_5,\alpha_3\}$ (type $4A_1$; the walls of
+$2,2',4,6$ in this order, $m = 0$) for $\Lambda_0 = -2$. The leading coefficient $e_{k,0} =
+-337500(\Lambda_0-\Lambda'_0)^{9-k}$, $\Lambda'_0 = -\Lambda_0$ the other cluster point, is $-337500\cdot4^4 =
+-86400000$ at $\Lambda_0 = 2$ and $-337500\cdot(-4)^5 = 345600000$ at $\Lambda_0 = -2$. The slopes are, exactly,
+\[
+-b_l/a_l \;=\; \mathsf s_b \;:=\; \frac{\Lambda_0}2\,w^{(b)}\cdot\big(M\,C^{-1}d\big)
+\]
+for the label $b$ of the $l$-th wall, with $M$ and $C^{-1}d$ as in \Cref{lem:E8Icancoord}(c) (the first-order term of
+\Cref{cor:E8crit} along the path); they are purely imaginary and pairwise distinct in each cluster, and $\mathsf
+Q(\mathsf v;0) = e_{k,0}\prod_b(\mathsf v-\mathsf s_b)$ in $\bbQ(\zeta_{120})[\mathsf v]$.
+\end{lem}
+
+\begin{proof}
+First proof (by hand, with exact hypotheses). The proof of \Cref{lem:E7Istart} (itself that of \Cref{lem:E6Istart})
+carries over with $\bbQ(\zeta_{96})$ replaced by $\bbQ(\zeta_{120})$, $|W(E_7)| = 2903040$ by $|W(E_8)| = 696729600$,
+the clusters $5A_1$, $3A_1$ by $5A_1$, $4A_1$, \Cref{ssec:E7Ilambda} and \Cref{lem:E7Isamedisc} by \Cref{ssec:E8Ilambda}
+and \Cref{lem:E8Isamedisc}, the power sums over the $56$, the roots and the $576$ by the Adams operations of the
+characters of the $248$, the $3875$ and the $147250$ (so $u = F(S)$ with $S$ a vector of $W$-invariant exponential sums
+and $F$ a polynomial), and $-27648(\Lambda_0-\Lambda'_0)^{8-k}$ by $-337500(\Lambda_0-\Lambda'_0)^{9-k}$; the chain-rule
+step carries over unchanged (the Hessian term drops because $\rd S[\beta_l^\vee](x_0) = 0$, checked exactly for every
+wall of both clusters, with a non-wall root as control), and the chart Jacobian $J$ is invertible
+(\Cref{lem:E8Icover}(c), its orthogonality hypothesis being (A2); the script checks it exactly over
+$\bbQ(\zeta_{120})$). Its hypotheses are checked exactly by \texttt{e8-start-theory.wls}: (A1) $u(\xi) =
+(1,3,0,3,-3,3,-2,-2)$, $u_i(x_0) = u_i(\xi)$ for $i\ne3$ and $u_3(\xi)-u_3(x_0) = \Lambda_0$, identities in
+$\bbQ(\zeta_{120})$ (controls: $x_0(2)$ with $\Lambda_0 = -2$, and $x_0(2)$ perturbed); (A2) $\Phi(x_0)$ equal, as a
+set, to the walls of the cluster's labels, mutually orthogonal, with the stated $m$. One step is argued differently.
+(A3) For $E_7$ the orbit $W\cdot x_0$ was enumerated; for $E_8$ it has $21772800$ or $43545600$ points, and the
+stabiliser is obtained from the affine Weyl group instead. Write $q := (\bra\alpha_k,x_0\ket/2\pi\ri)_k\in\bbR^8$ (the
+$q$-coordinates of the script, the numbers displayed above); $W_{x_0}$ is isomorphic to the stabiliser of $q$ in
+$W_{\mathrm{aff}} = W\ltimes Q^\vee$, and $Q^\vee = \bbZ^8$ in the $q$-coordinates, since the Cartan matrix is
+unimodular. The point of the closed fundamental alcove in the orbit of $q$ is $-q$ (and $-1\in W(E_8)$), and the walls
+of the alcove through it are the nodes $J = \{0,2,4,6,8\}$ for $\Lambda_0 = 2$ and $J = \{1,3,5,7\}$ for $\Lambda_0 =
+-2$ of the extended diagram ($0$ the affine node), pairwise non-adjacent; so the stabiliser is generated by the
+reflections in these walls \cite[Ch.~V, \S3, no.~3; Ch.~VI, \S2]{B02}, which commute, and
+$W_{x_0}\cong(\bbZ/2)^k$, $|W_{x_0}| = 32$ and $16$, the $k$ reflections in the walls of $\Phi(x_0)$. The script checks
+the alcove points, the walls and $-1\in W(E_8)$ exactly, and calibrates the method: at $2\pi\ri\,\omega_j^\vee/100$ it
+gives $|W|/|W_J| = 240$, $2160$, $6720$, $17280$ for $j = 7,1,6,8$, the sizes of the orbits generated by the weight
+module, and on the $256$ points of order $2$ of the torus it reproduces the orbit sizes $1$, $120$, $135$ found by brute
+force, without the cited result, including the code path of the cluster points.
+
+Second proof of the vanishing (machine-certified, part (C) of \texttt{e8-start-theory.wls}; it rests on the exact
+coefficient file of \Cref{lem:E8Isamedisc}(b), and so on the input of \Cref{rmk:E8Isamedisccaveat}). The $e_{j,i}$ with
+$i+j<k$ ($15$ at $\Lambda_0 = 2$, $10$ at $\Lambda_0 = -2$), computed exactly from that file, are all $0$, and $e_{5,0}
+= -86400000$, $e_{4,0} = 345600000$ exactly (control: the edge coefficients do not all vanish); with $a_9 = -337500$
+this gives $D(\Lambda;0) = -337500(\Lambda-2)^5(\Lambda+2)^4$.
+
+The slopes and the edge polynomial (machine-certified, exact, part (B) of the script; for $E_7$ this part was a
+comparison of balls). The derivative $\rd u/\rd x$ at $\xi$ computed from the weights equals that of the group data; at
+each cluster point the gradient of the critical value on the wall of the label $b$ equals
+$\frac{\Lambda_0}2M^Tw^{(\alpha)}$ for exactly one $\alpha$, and $\alpha = b$ (controls: a gradient changed by $1$, a
+label of the other cluster); its slope along the path is $\mathsf s_b$; the $\mathsf s_b$ are pairwise distinct in each
+cluster; and $\sum_je_{j,k-j}\mathsf v^j = e_{k,0}\prod_b(\mathsf v-\mathsf s_b)$ exactly, with the exact coefficients
+of part (C) on the left (control: one slope replaced by a slope of the other cluster). That the $\mathsf s_b$ are purely
+imaginary is checked exactly, in $\bbQ(\zeta_{120})$, by \texttt{e8-s213.wls} of the records of \Cref{lem:E8IRcert}.
+\end{proof}
+
+\emph{The labels.} The start theory also tests that the certified ball $\mathsf V_b(0)$ of every label meets the ball of
+its exact slope $\mathsf s_b$ and misses the exact slopes of the other labels of its cluster (controls: the slopes of
+$3$ and $3'$ exchanged, and of $2$ and $2'$, refused); its log line says ``contains'', but the test is an overlap. The
+true containment $\mathsf s_b\in\mathsf V_b(0)$, with the exact slopes of the other labels of the cluster outside
+$\mathsf V_b(0)$, is certified by \texttt{e8-s213.wls} (the enclosure of $\mathsf s_b$ uses at most a fraction
+$1.8\cdot10^{-6}$ of the radius of $\mathsf V_b(0)$; controls refused), so $\mathsf V_b(0) = \mathsf s_b$
+(\Cref{lem:E8Icancoord}(c)). That the label $b$ so fixed is the representation $b$, i.e.\ that the critical value
+whose gradient at $\xi$ is $\frac{\Lambda_0}2M^Tw^{(b)}$ carries the branch $L_b$ of the representation $b$ (the item
+H3 of the review of the start regime, written S-H3 here: the items H1--H9 of that review are written S-H1--S-H9, to
+keep them apart from the items (H1)--(H8) of \Cref{app:e8coef}), is proved by hand in \Cref{lem:E8Icancoord}(b), from
+the exact gradient identity
+of part (B) and the distinctness of the vectors $w^{(\alpha)}$; it agrees with the first-order terms of
+\Cref{cor:E8crit}. Unlike for $E_7$, it is not an input.
+
+\emph{What \texttt{vtrack-start.wls} and \texttt{e8-start-theory.wls} certify} on $(0,R/2]$, $R = 1/5000$, $n = 60$,
+with Taylor models in $s = t/R$ on $|s|\le1$ (the variable written $\varsigma$ in \Cref{lem:E8Iclass}), is (1)--(6) of
+\Cref{app:start} with the $E_8$ data, in the following form; every sign condition of (3)--(5) is certified by a range
+enclosure of a Taylor model on the \emph{closed} interval $s\in[0,\frac12]$, and every norm bound on the disc
+$|s|\le1$, which contains it. (1) The coefficients dropped from $\mathsf Q$ are exactly those proved zero by part (C)
+(the script also checks the necessary condition that their balls contain $0$: their moduli are below
+$4.98\cdot10^{-91}$ over $-2$ and $5.18\cdot10^{-89}$ over $+2$, the log printing the maxima to three digits,
+$4.97\cdot10^{-91}$ and $5.17\cdot10^{-89}$). (2) The label identification by the exact slopes, as above. (3) The
+principal branch: $\|Rs\mathsf V_b/\Lambda_0\|\le0.47052<15/16$ on $|s|\le1$ (label $1$, $\|\mathsf V_1\| =
+4705.17\ldots$), and the sign of $\operatorname{Im}\mathsf V_b$ is constant on $[0,\frac12]$ for the cluster at $-2$; so
+$\ell_b = \log2+\pi\ri\sigma_b+F_b$ with $F_b := \operatorname{Log}(1+Rs\mathsf V_b/\Lambda_0)$, and $\tilde F_b :=
+F_b/s$ is analytic ($F_b(0) = 0$); the end balls at $t = 1/10000$ lie strictly inside
+$-\pi<\operatorname{Im}\ell_b<\pi$,
+a property of these balls (smallest margin $0.00048$, label $4$, as measured by the review of the start regime). (4) No
+same-argument event: for each of the
+$20$ pairs $\{a,b\}$ of labels from different clusters, $|\operatorname{Im}(F_a-F_b)|<\pi-\frac1{10}$ on $[0,\frac12]$
+(the largest bound $0.21247$, for $(1,2')$); for each of the $16$ pairs of one cluster,
+$|\operatorname{Im}(F_a-F_b)|<2\pi-\frac1{10}$ on $[0,\frac12]$, and $\operatorname{Im}(\tilde F_a-\tilde F_b)$ has a
+range enclosure on $[0,\frac12]$ of one strict sign, i.e.\ its certified range over $[0,\frac12]$ does not contain $0$
+(the log prints the $16$ ranges; the least modulus is $0.0033284$, for $(4',5)$); the lifts are then excluded by the
+parity argument of \Cref{app:start}(4) (\texttt{start.log} lines $59$--$94$; \texttt{vtrack-start.wls} lines
+$169$--$180$, the check that the script numbers (3)). (5) The straight strings are valid: for every string $b$ the far
+end has the height index of the start's lift ($k_0-\sigma_b-2n_{\rm st} = 0$, with $\sigma = (0,1,-1,0,0,1,0,0,-1)$,
+$k_0 = (0,1,1,0,0,1,0,0,1)$, $n_{\rm st} = 1$ for the strings $2'$ and $6$ and $0$ otherwise); and, with $A$ the start
+of the string (written $V_0$ in \Cref{lem:E8Iclass}) and $B_{50}$ its far end formed with any of the nine labels $j$ at
+which $\max_c\operatorname{Re}\ell_c$ may be attained ($B_{50}-A = \log50+\operatorname{Re}F_j-F_b$), for every obstacle
+$O = (c,n)\ne A$ with $|n-n_{\rm st}|\le3$ the crossing function
+$\operatorname{Im}\big[(O-A)\overline{(B_{50}-A)}\big]$, divided by $s$ when $O$ is a cluster mate of $b$ at the height
+index $k_0$, i.e.\ $c\ne b$ is in the cluster of $b$ and $\sigma_c+2n = k_0$ (that is, $\operatorname{Im}\big[(\tilde
+F_c-\tilde F_b)\overline{(B_{50}-A)}\big]$), has a range enclosure on $[0,\frac12]$ of one strict sign: $62$ obstacles
+for each of the $9$ far-end candidates, $558$ decisions per string (the log calls them ``$558$ obstacle-edge pairs x $9$
+far-end candidates''), the least modulus of these enclosures being between $0.013$ (strings $4'$, $5$) and $1.53$
+(string $1$); the obstacles with $|n-n_{\rm st}|>3$, for which $|\sigma_c-\sigma_b+2(n-n_{\rm st})|\ge5$, are excluded
+by the certified norm bound $15\min\operatorname{Re}(B_{50}-A)> \max\|F_c-F_b\|\,\max\|B_{50}-A\|$, since the crossing
+function is $\pi(\sigma_c-\sigma_b+2(n-n_{\rm
+st}))\operatorname{Re}(B_{50}-A)+\operatorname{Im}\big[(F_c-F_b)\overline{(B_{50}-A)}\big]$ and $\pi>3$
+(\texttt{start.log} lines $95$--$120$; \texttt{vtrack-start.wls} lines $181$--$200$, the script's check (4)). (6) The
+balls at $t = R/2 = 1/10000$. The files are those of the final run (the bundle folder of \Cref{rmk:E8Iverification},
+\texttt{logs/start.log} and \texttt{work/route2e8/cert8/tracker/vtrack-start.wls}). The two pre-checks of
+\Cref{app:e7start} (the counting condition, nine labels for formal degree $9$, and $|\Lambda_0| = 2$ in both clusters)
+pass. In the final run the start made $74$ checks ($178$ s) and the theory $81$ ($26$ of them controls; $15$ s), with no
+failure, bound to the start output, to the pinned code and exact coefficients, to the definitions data, to the orbit
+list, to the weight module and to both copies of the group data by their hashes. Since $R/2 = 1/10000$ is exactly the
+$t_0$ of the stage-1 run and of the classes construction (checked by the assembler), and the start's end balls agree
+with the stage-1 values there to better than $10^{-19}$, the defect found in the $E_6$ start regime cannot recur
+(\Cref{app:review}). That the straight string is the class of the thimble path of the start on the whole start interval
+is \Cref{lem:E8Iclass}, which uses (4) and (5) in this closed form, with \Cref{lem:E8Inorm}; the independence of the
+classes of the far-end constant, \Cref{lem:E8Ifarconst}, uses (4). The arguments behind the start regime that the review
+lists for a human reader to confirm are, with their place here: the local model and (A3) (S-H1, S-H2: the first proof
+of \Cref{lem:E8Istart}); the meaning of the labels (S-H3, \Cref{lem:E8Icancoord}(b)); the counting (S-H4,
+\Cref{app:e8roots}); the branch (S-H5: (3) above, with the start vertices $\ell_b+2\pi\ri n_{\rm st}$); the exclusions
+(S-H6: the parity of $c_n$ and the division by $s$ in (4), the non-collinearity and the bound for $|n-n_{\rm st}|>3$ in
+(5), $|\Lambda_0| = 2$ in both clusters); the Taylor tail (S-H7, \Cref{app:e8arith}); the exact consequences of (C)
+(S-H8, the second proof of \Cref{lem:E8Istart}); and the level shift (S-H9: the class files, at a level $V$, are
+translated by $(V-k_0)/2$ periods to
+the basis level $k_0$, the obstacle set being invariant under translation by $2\pi\ri$). They are stated here and in
+\Cref{app:start}; the reviews' fuller wording is in their records, and they are listed in \Cref{app:e8status}.
+
+\subsection{The rule at \texorpdfstring{$t_*$}{t*}, the groups at
+\texorpdfstring{$0.9677$}{0.9677} and \texorpdfstring{$1.3349$}{1.3349}, and the releases}\label{app:e8tstar}
+
+\emph{The two-label groups and the far-end switch.} At
+\[
+t_*\in[0.58800525626706803,\,0.58800525626707168]
+\]
+the real parts of $\ell_1$ and $\ell_2$ cross: the far-end label switches from $1$ to $2$, and at the same instant the
+strings $2,2',4,6$ insert the twelve obstacles $(1,7)$, $(2,-1)$, $(1,6)$, $(2,-2)$, $(1,5)$, $(2,-3)$, $(1,4)$,
+$(2,-4)$, $(1,3)$, $(2,-5)$, $(1,2)$, $(2,-6)$, and the strings $3,3',4',5$ the last ten of them, with the sides
+alternating $+,-$, in eight group records with $88$ obstacles. (Every enclosure in this appendix is copied from the logs
+of the run, rounded outward at the last printed digit.) \Cref{lem:E6Itwolabel} holds for any number of obstacles, and
+the group rule of \Cref{app:tstar} is applied with $k = 12$ and $k = 10$ (the code is vectorised over the group and has
+no bound on $k$). In the notation of \Cref{lem:E6Itwolabel}, $a = 2$ and $b = 1$, so $\delta = \ell_1-\ell_2$ and $x =
+\operatorname{Re}(\ell_1-\ell_2)$; the edge is $[(2,0),(1,1)]$ for the twelve inserts (the first edge of the string $2$,
+the second of $2'$, $4$, $6$) and $[(2,-1),(1,1)]$ for the ten; $x>0$ before $t_*$ (the far-end label is $1$), and the
+certified zero $s^*$ of $x$ has the direction $\mathrm{dir}_x = -1$. The integers of \Cref{lem:E6Itwolabel}, computed
+exactly from the identifiers, are $k_i = (6,-1,5,-2,4,-3,3,-4,2,-5,1,-6)$ and $(5,-1,4,-2,3,-3,2,-4,1,-5)$, so the sides
+$\operatorname{sign}(k_i)\operatorname{sign}(x)$, $x$ taken before $s^*$, are those stated; the feet are pairwise
+disjoint. The turn of each new bend is $T_i = 2\pi K_ix$ with $K_i = -1$ at the bends of side $+$ and $K_i = +1$ at
+those of side $-$, i.e.\ $\operatorname{sign}(K_i)\,\mathrm{dir}_x = \mathrm{side}_i$; hence $\mathrm{side}_i\,T_i>0$
+after $s^*$, and the expected tauten zeros of the new bends are exactly at $s^*$. The assembler recomputes $k_i$ and the
+sides from the identifiers and ties each group to the switch, which is the only one on $(0,6]$. Unlike the rule-T
+groups, the two-label groups get no stand-alone completeness check in the assembler; they are complete by the job's
+re-check (any other event meeting the group's enclosure is refused) and by the chain of pieces, and \Cref{lem:E8IRcert}
+uses them only through the full certified chain. The far end is handled as in \Cref{app:tstar}.
+
+\emph{The two rule-T groups.} At
+\[
+t\in[0.96765812408807323,\,0.96765812408807688]
+\]
+eight rule-T groups (\Cref{lem:E8IruleT}) occur: in the strings $3,3',4',5$ the seven obstacles $(3,-1),\dots,(3,-6)$,
+$(3,-6)$, with the shifts $0,-1,\dots,-5,-5$ against the representative, and in the strings $2,2',4,6$ the eight
+obstacles $(3,0),\dots,(3,-6)$, $(3,-6)$, with the shifts $0,-1,\dots,-6,-6$; all sides are $-$ except that of the last
+member, which is $+$: the last member is the reversal of the one before it, with the same shift, so that one obstacle
+crosses both strands of the hairpin $(2,-6),(1,1),(2,-6)$ at once, and the list becomes
+$(2,-6),(3,-6),(1,1),(3,-6),(2,-6)$ there (the hairpin case of \Cref{lem:E8IruleT}(c)). At the same instant the string
+$1$ inserts $(3,-7)$ with side $+$, a single insert. At
+\[
+t\in[1.33490383601836583,\,1.33490383601836948]
+\]
+eight rule-T groups of six members occur, one in each of the strings $2,2',3,3',4,4',5,6$: the obstacles
+$(2',0),\dots,(2',-5)$, with the shifts $0,\dots,-5$, all sides $-$, none reversed. Together, $16$ groups with $108$
+members. For each of them the job certified the hypotheses and the conclusions of \Cref{lem:E8IruleT}(b) and the
+re-check of \Cref{lem:E8IruleT}(c), so the new list is valid after the instant of the group, and the assembler
+recomputed the group exactly, with its completeness (\Cref{app:e8decide}).
+
+\emph{The hairpins and the last-edge inserts.} The obstacle $(2,-6)$ is inserted with side $+$ into the last edge
+$[(1,1),F]$ of the strings $2,2',4,6$ and then of the strings $3,3',4',5$, forming the hairpin at $(1,1)$ of
+\Cref{app:strings} (eight events), and the string $1$ inserts $(2,-7)$, side $+$, into its last edge:
+\[
+\begin{array}{ll}
+\text{strings }2,2',4,6: & t\in[0.62268172056995899,\,0.62268172056996264],\\
+\text{strings }3,3',4',5: & t\in[0.62881304296187954,\,0.62881304296188319],\\
+\text{string }1: & t\in[0.61815170852962910,\,0.61815170852963275].
+\end{array}
+\]
+
+\emph{The releases.} The $E_8$ history has five releases (the $E_7$ history had one); each is a certified zero of the
+turn $T$ with $\cos>0$ at which $T$ had the sign of the side before the zero (\Cref{app:strings}), case (c) of
+\Cref{lem:E8Itaut}, and the replay of the assembly checks that the released bend is the event's (obstacle, side):
+\[
+\begin{array}{lll}
+\text{string }2'\text{, }(2,0),\ \text{side }-: & \text{insert} & t\in[0.0076562757824147,\,0.0076562757824166],\\
+& \text{release} & t\in[0.11765920750876148,\,0.11765920750876376],\\
+& \text{insert again} & t\in[0.27992292344704992,\,0.27992292344705220];\\
+\text{string }6\text{, }(4,0),\ \text{side }-: & \text{insert} & t\in[0.07578199205735727,\,0.07578199205735910],\\
+& \text{release} & t\in[0.33868035821775720,\,0.33868035821775948];\\
+\text{strings }3,\,4',\,5\text{, }(2',0),\ \text{side }-: & \text{insert}
+& t\in[0.12694134318136093,\,0.12694134318136321],\\
+& \text{release} & t\in[0.39210593720010365,\,0.39210593720010593];
+\end{array}
+\]
+the last two lines are three events each, one per string, with one enclosure.
+
+\subsection{Jobs, assembly, and the hash binding}\label{app:e8assembly}
+
+A job is as in \Cref{app:assembly,app:e7assembly}, with its manifest recording the hashes of the definitions data and of
+\texttt{vt-events-e8.wl}, with the counting pre-check before any computation, and with the stop rule for a group of
+simultaneous events without a rule (\Cref{app:e8decide}). The assembly reads the start regime, the theory result and the
+$24$ job results and certifies $(0,6]$ exactly when the checks (a)--(h) of \Cref{app:assembly,app:e7assembly} pass in
+the following form: (a) every piece recorded the hashes of the reviewed code, of the ball file \texttt{28904148}\dots,
+of \texttt{e8-def.wl} \texttt{eb9175cb}\dots\ (which refuses any definitions data but \texttt{cf25a987}\dots) and of the
+definitions data; the definitions data are not synthetic; the balls name the exact file \texttt{6d98e6c6}\dots\ as their
+source and the exact file next to the assembler has that hash; the group data are the pinned ones; $n = 60$ and $400$
+bits, and no job was run with a control option; every result file is plain data (below); (b), (c) unchanged; (d) at the
+$24$ boundaries the labels and branches continue and the later piece starts from the lists the earlier one ended with,
+the switch to fixed mode is exactly at $\mathrm{canonFrom} = 3/2$, and the end lists at $T_0 = 6$ are the canonical
+ones; (e) the $67$ same-argument events are certified, pairwise disjoint and equal, as an ordered list of (pair, inner
+value, direction), to the stage-1 list; the string events of each string are pairwise disjoint, none lies in a fixed
+piece, every one names one of the nine strings and is of a known type (\texttt{sameArg} $67$, \texttt{insert} $46$,
+\texttt{release} $5$, \texttt{farSwitch} $1$, \texttt{translateGroup} $16$) and lies inside its piece; the far-end
+switches equal the reference (one, $1\to2$) and every two-label group insert is tied to it; the two-label rule ($8$
+groups) and rule T ($16$ groups, with completeness and the two-label refusal of \Cref{app:e8decide}) are recomputed
+exactly; and the replay of the string events reproduces the recorded lists before each event and the end lists of every
+piece (the replay proves only that the records and the lists agree, the correctness of each event being the job's
+certificate); (f) the start is present, ends at $1/10000$ exactly and starts the strings straight; the theory result
+($81$ checks, no failure) is bound to this start, to the pinned code, exact coefficients, definitions data, orbit list,
+weight module and both copies of the group data; the strings of the definitions data are the specified ones (string $b$
+from the root of $b$, at the level $k_0$); and $\sigma_{j_o}+2n_{\rm st} = k_0$ for every string; (g) absent (no link
+block); (h) $54$ built-in controls, each of which must be refused: on the reader $5$, the string events $2$ (one naming
+no string, one of unknown type), the boundary $1/10000$ $4$, the inner boundary $3/2$ $3$, the first job, the
+same-argument lists and the theory's start $7$, the replay $2$, the two-label rule $2$, rule-T records $11$ (a shift,
+the edge order, a side, a reversal flag, an obstacle lift, a two-label key, the recorded edge ends, the recorded hull, a
+removed last member, an extra member of a third label, a constructed two-label record), their replay $2$, another
+\texttt{vt-events-e8.wl} $1$, the far-end switch $2$, the theory's inputs $5$, the definitions data $3$, the start time
+and a control option $2$, the string specification $2$, the canonical end lists $1$. The certificate is
+\texttt{assembly.m}, which records the far switch and the hash of every input; the comparison with the classes
+construction is a report. The bundle pins $33$ files in
+\texttt{CODE-SHA256SUMS.txt}, whose hash is the anchor; the submit script checks them before submitting, and in its
+final mode refuses to run without the anchor, with another anchor, with files in the result or log folders, or for a
+synthetic build; at most $20$ kernels run for this bundle; and the verdict script prints the verdict from the files
+alone, checking seven conditions, the anchor, the absence of a failure line in the assembly log and a log \texttt{RESULT
+CERTIFIED} for every task. The boundary lemma for nine labels and the distinctness of the roots for every $t\in(0,6]$
+are \Cref{lem:E6Iboundary,lem:E6IKrawczyk} as cited in \Cref{app:e8roots}. The hash binding is as in
+\Cref{app:assembly}: each piece certifies statements about the roots of the polynomial defined by the ball file it
+loaded, and (a) ties that file to the exact file of \Cref{lem:E8Isamedisc} and the definitions to the reviewed data; the
+synthetic flag is a flag, and what binds the run to the reviewed build is the anchor.
+
+\emph{The reader.} The assembler and the start theory read every result file as data: the file is read as bytes and
+refused unless every character is printable ASCII (with tab and line ends) and every backslash, after the line
+continuations are joined, is an escaped backslash or one of the two named characters the writers use; it is then parsed
+without evaluation and refused unless every symbol is, by its full name, a data head or atom of the system context. A
+text screen of this kind is needed because the parser of the Wolfram language evaluates linear box syntax while it
+parses. The pinned files themselves (the balls, the definitions data, the group data, the weight module, the exact file)
+are code by status and are read with \texttt{Get}: only the anchor shows that they are the reviewed ones. An honest
+failed job whose message contains a line break would be refused by the reader, and its failure line then reads like
+tampering; it is diagnosed from its own log.
+
+\emph{Two robustness points} of the final review were handled without a code change. (i) The assembler accepts a piece
+of length zero, and the verdict script does not count a job folder whose name is outside its pattern. The pinned job
+never writes such a piece (it refuses a piece whose end is not after its start), so it can only be planted, which
+(H-TRUST) of \Cref{app:e8review} excludes. The review argues, for a human reader to confirm, that such a piece cannot
+change the certified event history: it must carry equal start and end bend lists (by the replay, since events at one
+instant on a string would break the per-string disjointness or the chain), cannot carry a same-argument event or a
+far-end switch (both are tied to the reference) and, at $T_0 = 6$, must end with the canonical lists; so it could
+relabel balls only: the bend lists, the events, the reference list and $\mathrm{canonFrom}$ stay bound, so that the
+certified event history, (C2) and (C3) of \Cref{app:e8status}, cannot change. A relabelling of the balls, on which (C1)
+and the input of \Cref{lem:E8Iencl}(c) at $t_1 = 5$ rest, is not excluded by this argument (on a test pair of pieces the
+review planted such a piece, with the labels $1$ and $2$ exchanged, and the assembler certified the pair); it is
+excluded only by (H-TRUST) and by the check below. What the point weakens is the verdict's property of one result per
+task and no other, the requirement of a cluster log for every result file (the provenance on which (H-TRUST) rests),
+and the re-assembly of a copy-back as a check (a planted piece could hide one edited ball list); in their place it was
+checked after the copy-back that the folder of job results holds exactly the $24$ task folders and
+\texttt{assembly.m}. (ii) The two-label groups have no stand-alone completeness check; they are complete by the job's
+re-check and by the chain of pieces (\Cref{app:e8tstar}), which the review argues in the same way, for a human reader
+to confirm. An identifier-level characterisation of the complete obstacle set of a two-label group, which would allow
+such a stand-alone check, is not established: the review records it as open. It concerns a check of the records, not a
+step of a proof in \Cref{sec:E8I}, which uses the two-label groups only through the full certified chain, their
+completeness resting on the job's re-check and the chain as just argued.
+
+\subsection{The rigour review}\label{app:e8review}
+
+\emph{How the review was made.} The port was reviewed while it was built ($10$--$11$ October $2026$: three rounds of an
+adversarial review of the tracker, whose majors were the stop rule for a group without a rule, the margins of the evolve
+boundaries, and the absence of a rule for the groups at $0.9677$ and $1.3349$, which led to rule T; rule T was built and
+reviewed on $11$ October, with minor findings only after its fixes). Then came two stages of the kind described in
+\Cref{app:review} (instances of a large language model, each an independent agent, none the one that wrote the code):
+S2.10 ($11$ October, $12$ agents) on a \emph{test build} of the tree made from synthetic classes (five component
+reviews, of the coefficients, the start regime, the events with rule T, the core and the assembly; an attack that tried
+to make the code certify something false; a synthesis that integrated every fix with a control that must fail; and two
+rounds of re-review, re-attack and fixes), and S2.11 ($11$--$12$ October), which applied the user's decisions on S2.10,
+built the real tree from the $17$ class files and reviewed it in two rounds (a review and an attack each, with a fix
+round between them). As for $E_6$ and $E_7$, this is not a formal verification, and no review by an independent human
+expert is claimed.
+
+\emph{What was found.} In S2.10 the component reviews found no critical or major finding (the coefficients and the
+assembly rigorous after fixes, the others rigorous); the attack found no route to a false certificate from the output
+of the pinned code and refused the six routes of the $E_7$ attack, but found two gaps: a result file that is code,
+which the assembler evaluated (on the test build it printed a certificate of $(0,6]$ from $23$ fabricated pieces, no
+pinned file touched), and a string event naming no string, which escaped the replay; both were fixed. The first round of
+re-review and re-attack found that the fixed reader still evaluated linear box syntax (again a forged certificate from
+$23$ fabricated pieces); the second round replaced it by the reader of \Cref{app:e8assembly}, and both of its reviewers
+confirmed the route closed (the forgeries and $30$ further payloads refused with no code run, and all $1467$ \texttt{.m}
+files that Mathematica $13.2.1$ wrote on the cluster for this project accepted). Its re-attack found that the assembler
+did not check rule-T groups for completeness (a group with a member removed passed a stand-alone assembly of its piece;
+a full assembly refused it at the next boundary) and a minor point of the verdict script; by the user's decision of
+$11$ October both were fixed in S2.11 and two-label rule-T groups refused, each new check with a control that fails on
+the code before it, and the regression of these fixes on the test tree ($17$ re-runs of rule-T jobs, the assembler and
+verdict suites, the reader tests) passed. The real build had $24$ tasks, not the $26$ predicted from the test build, and
+an adapted local job test, which the user accepted on $12$ October. Its first review found the task list written with
+Windows line ends, on which $21$ of the $24$ tasks would have stopped with an argument error (fail-closed); the list was
+regenerated with Unix line ends, with a guard in the packing script, and the second round found the build rigorous, with
+the two robustness points of \Cref{app:e8assembly}. The group regression on the real build (the first subinterval of
+every evolve task and of the first fixed task, and the groups at $0.588$, $0.9677$ and $1.3349$, run locally) was
+certified; it is not part of the certificate. No reviewer of either stage found a route to a false certificate of
+$(0,6]$ from the output of the pinned code.
+
+\emph{The trust model and the reader.} The review states two items that are arguments, not proofs. (H-TRUST) Every
+result file (the start, the theory, the job results) is the output of the pinned code run on the cluster. The assembler
+checks the records against one another, but no assembler can detect a consistently forged data file; the defence is
+provenance: the cluster logs (a \texttt{RESULT CERTIFIED} line for every task is required), the copy-back of the whole
+bundle folder, the anchor, and the final mode (empty result and log folders at submission). The job reads its own
+checkpoint and its start file with \texttt{Get}; a checkpoint planted on the cluster during the run would run code in
+the job, which is again a matter of provenance (the start files are pinned, the result folder is empty at submission).
+(H-READ) On a text that is printable ASCII and has no backslash except escaped backslashes and the two named characters,
+parsing without evaluation evaluates nothing: the parse-time evaluation routes of the language known to the reviewers
+are linear box syntax and its private-use character form, and every other escape could only produce them; all need a
+backslash that is not escaped, or a non-ASCII character. This is an argument about the parser, supported by the tests
+(the payloads and forged files refused with no code run, with the round-1 reader as a control that runs code for
+exactly the linear-syntax payloads). The reader is part of the re-check of a copy-back; the soundness of the
+certificate itself rests on (H-TRUST).
+
+\emph{Remaining citations.} Four results enter from outside the tracker: \Cref{lem:E8Isamedisc} with the input of
+\Cref{rmk:E8Isamedisccaveat}; \Cref{lem:E8Iencl}, certified outside the tracker on its balls; the class step of the
+rule-T groups, case (d) of \Cref{lem:E8Itaut}; and the hand lemmas of \Cref{app:tracker,app:e7cert} and
+\Cref{lem:E8IruleT,lem:E8Istart} as cited above.
+
+\subsection{The final run}\label{app:e8runs}
+
+No survey of the $E_8$ port ran on the cluster: the earlier bundles were test builds from synthetic classes, run locally
+only and superseded, and since the reviewed code changed only in data and pins in the real build, the first cluster run
+of the reviewed real build was the final run. (The bundle keeps the name \texttt{e8-track-survey} and the text of its
+README that describes a survey; that text is history.) \emph{The final run} used the reviewed real build
+(\texttt{tracker-v3-e8}, anchor \texttt{0e43a0cc}\dots), in a fresh unpack of the bundle, submitted in the final mode
+with the anchor, on the cluster with Mathematica $13.2.1$ on $12$ October $2026$ (submitted at 10:22, assembled at
+11:12, about $50$ minutes of wall time; every task started at its first attempt and every error file is empty): the
+start task (\texttt{vtrack-start} with $R = 1/5000$, $n = 60$, then \texttt{e8-start-theory}), the $24$ tasks of
+\texttt{tasks.tsv} (six evolve tasks on $[1/10000,3/2]$, the first from straight strings and the others from the seed
+files; eighteen fixed tasks of length $1/4$ on $[3/2,6]$; $\rho$ as in \Cref{app:e8overview}, $n = 60$, $400$ bits; at
+most $20$ kernels for this bundle), then the assembly with $T_0 = 6$ and the verdict. \Cref{tab:E8Ifinalrun} lists the
+tasks.
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{l|c|r|r|r@{\qquad}l|c|r|r|r}
+piece & interval & subint. & events & time (s) & piece & interval & subint. & events & time (s)\\
+\hline
+start & $(0,1/10000]$ & -- & $0$ & $178+15$ & fx-06 & $[3,13/4]$ & $63$ & $0$ & $1193$\\
+ev-00 & $[1/10000,1/10]$ & $60$ & $54$ & $1233$ & fx-07 & $[13/4,7/2]$ & $63$ & $0$ & $1227$\\
+ev-01 & $[1/10,1/4]$ & $60$ & $19$ & $1152$ & fx-08 & $[7/2,15/4]$ & $63$ & $0$ & $1238$\\
+ev-02 & $[1/4,1/2]$ & $100$ & $19$ & $1780$ & fx-09 & $[15/4,4]$ & $63$ & $0$ & $1240$\\
+ev-03 & $[1/2,1]$ & $125$ & $33$ & $2886$ & fx-10 & $[4,17/4]$ & $63$ & $0$ & $1218$\\
+ev-04 & $[1,5/4]$ & $63$ & $0$ & $1203$ & fx-11 & $[17/4,9/2]$ & $63$ & $0$ & $1222$\\
+ev-05 & $[5/4,3/2]$ & $63$ & $9$ & $1428$ & fx-12 & $[9/2,19/4]$ & $63$ & $0$ & $1224$\\
+fx-00 & $[3/2,7/4]$ & $63$ & $0$ & $1220$ & fx-13 & $[19/4,5]$ & $63$ & $0$ & $1245$\\
+fx-01 & $[7/4,2]$ & $63$ & $1$ & $1188$ & fx-14 & $[5,21/4]$ & $63$ & $0$ & $1230$\\
+fx-02 & $[2,9/4]$ & $63$ & $0$ & $1188$ & fx-15 & $[21/4,11/2]$ & $63$ & $0$ & $1243$\\
+fx-03 & $[9/4,5/2]$ & $63$ & $0$ & $1188$ & fx-16 & $[11/2,23/4]$ & $63$ & $0$ & $1223$\\
+fx-04 & $[5/2,11/4]$ & $63$ & $0$ & $1188$ & fx-17 & $[23/4,6]$ & $63$ & $0$ & $1172$\\
+fx-05 & $[11/4,3]$ & $63$ & $0$ & $1186$ & & & & &
+\end{tabular}
+\caption{The final run: the start regime ($74$ checks) and the theory ($81$ checks), and the $24$ tasks, all certified
+($1605$ subintervals). The $135$ events counted by the tasks are the $67$ same-argument events, the $67$ string-event
+records ($46$ inserts, eight of them the two-label group records, $5$ releases and $16$ rule-T group records, each
+group counted once) and the far-end switch (in ev-03); the event of fx-01 is the same-argument event of the pair
+$(4',5)$ at $t\approx1.9704$, which a fixed piece allows.}
+\label{tab:E8Ifinalrun}
+\end{table}
+
+\emph{The result.} Every task is certified; the assembly made $180$ checks with $0$ failures, refused $54$ of $54$
+built-in controls ($6$ s), and ended with \texttt{CERTIFIED: (0, 6] (partial assembly: False)}. The verdict script
+reported
+\begin{center}\small
+\texttt{VERDICT: CERTIFIED (0, 6]}
+\end{center}
+with the conditions it checks listed on the same line: \texttt{assembly.m} certified with range $(0,6]$ and \texttt{link
+None} (the line calls the large-radius link open: here it is \Cref{lem:E8Iencl}(c)), the full (not partial) assembly,
+the $33$ pinned files matching, the $14$ hashes recorded in the assembly's manifest equal to the pinned ones, the start
+theory bound to the pinned exact coefficients, definitions data and orbits, the assembled inputs equal to the files
+present, the anchor equal to the one given at submission, the $24$ task logs ending in \texttt{RESULT CERTIFIED}, and no
+failure line in the assembly log. (As for $E_6$ and $E_7$, the scripts of the bundle that install the code, schedule the
+jobs and print this verdict are not part of the mathematical chain, which consists of the checks of the assembly.) The
+certified events are those of \Cref{tab:E8Isamearg,tab:E8Istringev}; the balls at $t_1 = 5$ (and at $21/4$, $11/2$,
+$23/4$, $6$) are the input of \Cref{lem:E8Iencl}(c) (\Cref{thm:E8Icert}(d)). \emph{The re-checks of the copy-back.} (i)
+The same day, on the desktop: the hash of the list of hashes equals the anchor, all $33$ pinned files match, the list is
+identical to that of the reviewed unpack, and the copy-back differs from it only by the folders of lists, logs and
+results; the folder of job results holds exactly the $24$ task folders and \texttt{assembly.m}; no shell script and no
+task list contains a carriage return; the verdict script, re-run on a copy, prints \texttt{CERTIFIED}, and \texttt{NOT
+CERTIFIED} with a wrong anchor and with the result line of one task log removed. (ii) On $14$ October (Mathematica
+$13.0$), with the records of \Cref{lem:E8IRcert}: the anchored \texttt{e8-start-theory.wls} and
+\texttt{vtrack-assemble.wls}, re-run unchanged on a copy, reproduce the theory ($81$ checks) and the assembly ($180$
+checks, $54$ of $54$ controls, $(0,6]$ certified) key by key (the assembly's text byte-identical, the theory's except
+the documented path of the start file), and the pinned start construction reproduces all $18$ balls of
+\texttt{start.m}: the versions $13.0$ and $13.2.1$ agree bit for bit. One altered byte in a copied job result is refused
+by the reader (a non-ASCII byte) or by the chain (a digit of the reached time); an altered digit of a ball, about
+$10^{-110}$ in relative terms, is certified by the assembler (it is a valid ball) and flagged by the comparison of the
+recorded hashes. (iii) The report against the classes construction (not a check) matches $238$ of the $239$ events with
+the groups expanded; the unmatched one, the insert of $(3,0)$ with side $-$ into the string $3'$, certified at
+$t\in[0.741746917409695,\,0.741746917409699]$, is a difference of labelling of the report, which compares it at the
+stage-1 sample $t = 0.75791$ while the class file records it at its own sample $3/4$. The locations of the files, the
+logs and the run bundle are given in \Cref{rmk:E8Iverification}; the hashes that bind the certificate are in
+\Cref{tab:E8Ihashes}.
+
+\begin{table}[ht]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{l|l}
+file & SHA-256\\
+\hline
+\texttt{CODE-SHA256SUMS.txt} (the list) & \texttt{0e43a0cc9d0b36a7469fb20c6d1e14a5a8f02d64b91b33226ed6e266bd290557}\\
+\texttt{vt-arith.wl} & \texttt{061327625220c84c644ce355010f6c279d99e86114a5c38be5503a0b92859086}\\
+\texttt{vt-core.wl} & \texttt{244e714fe8ea8af1e4c4462d5794e6bdd704f39b4d06c17cd1f4a0ec33911d1e}\\
+\texttt{vt-events.wl} & \texttt{ee8fb94cb2431af4d3855a7fbc606367e07681993e0576359d671d9eeab404a3}\\
+\texttt{vt-events-e8.wl} (rule T) & \texttt{c8b90a13a00a5f60b70e8377f9be9ad3ab01508d5dece1b68b39763f9332b607}\\
+\texttt{vt-wall.wl} (loaded, unused) & \texttt{1caa52197ce60f995820c9a2a89690a9d4c8c36893df3a2ae4f9b10074275e0e}\\
+\texttt{vtrack-job.wls} & \texttt{e110bf2129d5d044eefd26a3d6106c168bcc2c5c8d3bc9df74c99f704e998eb3}\\
+\texttt{vtrack-start.wls} & \texttt{15377ee11ed563b0ed7b96713ca3b573f130c7dba59865bc36dae3a0b70d6ef4}\\
+\texttt{e8-start-theory.wls} & \texttt{854a5d3c298fd699bbbd5839923a1b966b6fbc071a2f01341ad2f59232e935c9}\\
+\texttt{vtrack-assemble.wls} & \texttt{9f008af48e7ef3dae54fba7d6412fec50737f582256d285b9d27d16c701cb24f}\\
+\texttt{e8-def.wl} & \texttt{eb9175cb021ecbcdec2d44895ec6dd72b3036c34f3fbfa56b2d88ebeab4c0938}\\
+\texttt{e8-defdata.m} & \texttt{cf25a98763f63b085c9d7a9df43bdf903db0d0f27ab0b5aa4384d8722a8518a0}\\
+\texttt{e8-coef.m} (the balls) & \texttt{28904148a9ab99eb275b8da979e90cc535f95e17c3bbf702c2a4e0a3341d7738}\\
+\texttt{e8-coef.m} (the exact coefficients)
+& \texttt{6d98e6c668c6761d21fb77a3dff5fe8a29e399de6c943934b5247480f4ea7dd1}\\
+\texttt{e8-group-data.m} (two copies) & \texttt{4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550}\\
+\texttt{e8-orbits.m} & \texttt{f4eb6bb437bf7f28cd70171114f41edec105ac816b8ce8806771614e9588a285}\\
+\texttt{e8weights.wl} & \texttt{516185a129a604e93259d0ad013dd7aabe3b5d9c60c08103bd42765d3b817fe1}\\
+\texttt{start-cls-1\_10.m} & \texttt{9fc10ad37ee093cc278d332a90beef431ca9d8a38bcae8d30b2b969cff6377b4}\\
+\texttt{start-cls-1\_4.m} & \texttt{d6077eb592e6266ec2a6bfa233d5bcc02546ce7cad2e2ac791fbf11cd5e9b8b0}\\
+\texttt{start-cls-1\_2.m} & \texttt{e9d3f9e157323f7e22ce31fe28f949a3df9b1367e3d7329ba0343f09ed77dc6d}\\
+\texttt{start-cls-1.m} & \texttt{1bf8c45e9c02b6111868e7b7763c9103a7ae92cf85794a00d60843e30b7ecca5}\\
+\texttt{start-cls-5\_4.m} & \texttt{b3677db6aafb58a3b2160d189a6772e6abcbf5bffcded3a6d068c45dc6707b86}\\
+\texttt{TCWORK-ROOT.txt} & \texttt{de73633b1f5bcc4228eafb2a0a5f60dd2fdd8f15eea072dfea8c2898704c591f}\\
+\texttt{tc-launch.wls} & \texttt{f43b05e222fee33fa20e5f54c0cc884d10fc1c41f68e66535c2baee598046ac1}\\
+\texttt{common.sh} & \texttt{6d76e1e66581a9653f1204c941b5901ef1fdf050fa127f65c43c0ca3c5b799c7}\\
+\texttt{start.sbatch} & \texttt{7e8c90ceedae33b5a372ff15c93d395d6df931963ecab075b1e544dc97652d16}\\
+\texttt{job.sbatch} & \texttt{54729d58da3171539b519daf258d2c1b0a4451a1784a63b75422e0b162cb18ce}\\
+\texttt{asm.sbatch} & \texttt{889f389cac2c7cd62d0be6b82f4785eb9db60c66fa3e1c6ad4d63ee230ed33bf}\\
+\texttt{submit.sh} & \texttt{1004d0c8a686ebdda20de388a3a5a4601bbb92f9039f2c931d61e85b1ad2438b}\\
+\texttt{status.sh} & \texttt{dea77dc3ac6a5930104d2215ccb8b684fb29b212e51e38c77213c0b3ea0e516b}\\
+\texttt{run-guarded.sh} & \texttt{64c6350f259377d0edf68da1b84364f74e560090090b0bf1e90480bf03cef9da}\\
+\texttt{verdict-e8.sh} & \texttt{dccdf44b39eafe22fe5c0e8c9e514881567562802e64a919c047d99d018aabbb}\\
+\texttt{tasks.tsv} & \texttt{7c102de1162c9dadde57a4a1e547f7eb0ad9e1d1bc76cfeff4118558c3d31c9d}\\
+\hline
+\texttt{assembly.m} (the certificate) & \texttt{8451084f11d5fe5465a0cfdcb054682b2a445e426de3ae7b5bf324ea5fdae316}\\
+\texttt{start.m} & \texttt{e334269711725fedf07a0ce904d647b5d1e069972840e644cb952d016c8d9240}\\
+\texttt{start-theory.m} & \texttt{1324c1e8581570dbcd1a74837748c1117cfd1f9b9c502a7889648edfb8f2428b}\\
+\texttt{VERDICT.txt} & \texttt{cbe5ce7ecb49eb1a1a93626a7fbaea111e0aaee2307e081d1c781c8cc9f85c55}\\
+run bundle (tarball) & \texttt{afcf2cc3ea8be481eb1377ebf72ed152b992c27d7df94105d363f2f72db2952e}\\
+copy-back (tarball) & \texttt{9d8e5a876fae9d0bd6d0d6ae5c7ea34a864c3875c2c2fcc5d830681e975a29dd}
+\end{tabular}
+\caption{The hashes that bind the certificate of \Cref{thm:E8Icert} to its code and data: above the rule, the list of
+pinned hashes, whose own hash is the anchor, and the $33$ files it pins (\texttt{e8-group-data.m} in two places);
+\texttt{vt-arith.wl}, \texttt{vt-core.wl}, \texttt{vt-events.wl}, \texttt{vt-wall.wl}, \texttt{TCWORK-ROOT.txt},
+\texttt{tc-launch.wls} and \texttt{run-guarded.sh} are byte-identical to those of \Cref{tab:E7Ihashes}. Below the rule,
+the four result files of the final run, the run
+bundle and the copy-back of the whole bundle folder.}
+\label{tab:E8Ihashes}
+\end{table}
+
+\subsection{What is proved by hand, what is machine-certified, what is numerical, what is input}\label{app:e8status}
+
+\emph{Proved by hand}: the lemmas of \Cref{app:tracker} cited above for nine labels and formal degree $9$
+(\Cref{lem:E6Iballs,lem:E6IKrawczyk,lem:E6Iboundary,lem:E6Idecide}, the criteria of \Cref{app:samearg,app:strings},
+including the hairpin-forming insert); the theory of the start regime with the $E_8$ local model under its exact
+hypotheses, checked by \texttt{e8-start-theory.wls} in the final run (\Cref{lem:E8Istart}, including the chain-rule step
+and the argument (A3) by the affine Weyl group); the two-label identity, the switch argument and the group insert for $k
+= 10$ and $12$ (\Cref{lem:E6Itwolabel}, \Cref{app:e8tstar}); the identity, the one instant and the validity of the new
+list of rule T (\Cref{lem:E8IruleT}); and, in \Cref{ssec:E8Ilambda}, the cases (b)--(d) of \Cref{lem:E8Itaut} (the
+group inserts and the hairpin-forming insert, the releases, the class step of the rule-T groups) with the hypotheses
+certified at each event (case (d) does not use the uniqueness of taut representatives, the item H-E5 of the review
+records, which is therefore neither proved nor needed here; \Cref{rmk:E8Ilambdastatus}(e)), the class of the straight
+strings on the start interval with the normalisation, and the independence of the classes of the far-end constant
+(\Cref{lem:E8Iclass,lem:E8Inorm,lem:E8Ifarconst}, from the inequalities (4), (5) of \Cref{app:e8start}; the check of
+\Cref{lem:E8Inorm} at $t = 1/10000$ is supplementary), and the meaning of the labels (\Cref{lem:E8Icancoord}(b), from
+the exact identity of part (B) of the start theory); the reductions in the proofs of \Cref{lem:E8Iencl} and
+\Cref{thm:E8Istab}; and \Cref{lem:E8Isamedisc}(a).
+
+\emph{Hand arguments stated here, which the reviews list for a human reader to confirm} (each is stated where it is
+cited; the reviews' wording is in their records). They are written out and were checked by the reviewers, but they are
+not counted under ``Proved by hand'': each is an argument that a human reader must confirm. They are: the arguments
+(H1), (H2), (H4)--(H7) of the coefficient certificate (\Cref{app:e8coef}), among them (H5), the specialisation argument
+of the family route, and (H6), the uniqueness of the CRT solution; the items of the review of the start regime that are
+not part of the proofs above, the branch S-H5, the exclusions S-H6 and the level shift of the class files S-H9
+(\Cref{app:e8start}); the chain argument (H-CHAIN): (C3)
+below rests on the chain of pieces, not on the seeds or on the fixed pieces, since every list at every boundary is the
+list transported by certified events from the straight strings at $0^+$, and the boundary at $\mathrm{canonFrom}$
+equates it with the canonical lists, so that wrong seeds or wrong canonical lists cannot pass the boundaries; and the
+arguments of the final review that the robustness point (i) of \Cref{app:e8assembly} cannot change the certified event
+history, (C2) and (C3) (the ball labels of (C1) resting on (H-TRUST) and the copy-back check), and that the two-label
+groups of its point (ii) are complete (both ``argued, a human must confirm'' in the review; these two are arguments
+about the checking software, not mathematics). Not proved by hand: (H3) is an input,
+checked only probabilistically (see the inputs below); (H8) is the trust base of the coefficient computation; (H-READ)
+is an argument about the parser, supported by tests; and (H-TRUST), with the job's reading of its own checkpoint, is a
+statement of provenance, not of mathematics.
+
+\emph{Machine-certified}: \Cref{lem:E8Isamedisc}(b), (c), by the exact multi-modular computation and the exact ball
+enclosure of \Cref{app:e8coef}, with the input of \Cref{rmk:E8Isamedisccaveat}; the exact parts (A1)--(A3), (B) and (C)
+of the start theory, identities in $\bbQ(\zeta_{120})$, and the true containment of the exact slopes in the certified
+slope balls; \Cref{thm:E8Icert}, by the final run of the reviewed tracker, with the inequalities (3)--(5) of
+\Cref{app:e8start} on the closed interval; outside the tracker, the identities and inequalities in the proof of
+\Cref{lem:E8Iencl}, the $5368$ and $5497$ conditions of \Cref{thm:E8Istab} (two independent implementations), and the
+exact and ball computations in \Cref{lem:E8IRcert} and \Cref{lem:E8Inorm}. Each depends on the correctness of its code
+as an implementation of the algorithm described (for the coefficients, on the trust base (H8)); the code of
+\Cref{thm:E8Icert} was reviewed as described in \Cref{app:e8review}, which found, before the fixes, routes to forged
+certificates through planted result files and gaps in the re-checks (a string event naming no string, the completeness
+of the rule-T groups), none of them in the output of the pinned code.
+
+\emph{Numerical only} (never used in a proof): the stage-1 event times and far-end bracket (compared with the enclosures
+to within $\pm\max(10^{-11},\mathrm{d}t)$); the classes construction, its inventory and the report of the assembly
+against it ($238$ of $239$ events matched); the seeds of the evolve tasks (refuted if wrong); the test builds and the
+local regression runs; the thimble computations of \Cref{rmk:E8Iverification} (the comparison of the stage-1 thimble
+numerics with an independent library was waived by the user on $13$ October $2026$); the consistency evidence of
+\Cref{app:e8coef}; and every comparison with tolerances in the logs.
+
+\emph{What is certified and what is input.} The certificate proves: (C1) for every $t\in(0,6]$ the roots of
+$D(\cdot\,;t)$ are nine distinct nonzero numbers, enclosed with their continued logarithms, the labels identified as
+$t\to0^+$ by the exact wall slopes of \Cref{lem:E8Istart} and carried across every boundary; (C2) the same-argument
+events are exactly the $67$ of \Cref{tab:E8Isamearg}; (C3) the strings are straight as $t\to0^+$, change only at the
+$67$ certified records ($239$ events with the groups expanded: $38$ single inserts, $88$ obstacles of the two-label
+groups, $5$ releases and $108$ members of rule-T groups), the two-label groups tied to the one far switch, and equal the
+canonical lists on $[3/2,6]$, by the chain of pieces and the assembly's check (d) at $3/2$ together with the eighteen
+fixed pieces (the fixed pieces alone do not identify the class). Not certified by the tracker: (C4) the link to the
+large-radius analysis, which is \Cref{lem:E8Iencl}(c) on the tracker's balls. The inputs: the curve, through
+\Cref{lem:E8Isamedisc} and the identity (H3) of \Cref{app:e8coef}; the group data, the orbit list and the weight module
+(whose tables are checked by their hashes against the weight tables of the project root); the path $X(t) = \xi+td$; the
+far-end convention \eqref{eq:E8Ifarend} with the basis levels $k_0$ (the classes are the same for every far-end
+constant $K\ge50$; the recorded bend lists and event times are those of the valid strings of the run, formed with $50$);
+and the trust model (H-TRUST), with (H-READ) for the re-checks of a copy-back. Unlike for $E_7$, the meaning of the
+labels is not an input: it is \Cref{lem:E8Icancoord}(b).

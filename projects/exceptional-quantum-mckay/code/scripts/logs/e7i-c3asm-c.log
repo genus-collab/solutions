@@ -1,0 +1,97 @@
+[tc-launch] running asm-c.wls with args {} under a hard limit of 600 s
+[pkg] e7-iritani package: script <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7c23/c3-asm/asm-c.wls; inputs <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/data; outputs <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani
+asm-c.wls  Thu 8 Oct 2026 19:08:36
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7c1/c1-asm/data/e7-enclosures-t5.m
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7/b/data/b-geom.m
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7/b/data/b-skeleton.txt
+PASS  M0 1746 common conditions (as in asm-a)
+PASS  M0 every common condition of c3-one has a single segment in both certificate files (so its minima are over all of [5, infinity))
+PASS  M0 c3-two's certifiedMinMargin is the better of its two covers, and every certified minimum of both implementations is positive
+PASS  M1 the 13 unified classes partition the 1746 common conditions with the numbers 25, 3, 28, 27, 1, 670, 492, 267, 111, 30, 29, 1, 62
+
+=== M1  THE MARGIN TABLE (certified lower bounds of sign*M/w, rounded down to 4 digits; c3-one / c3-two)
+  (A) y_a - y_b not in 2Z                                          n =  25                   [5,6] 0.1309 / 0.1309   t>=5 0.1308 / 0.1308   t>=20 0.1308 / 0.1308   lead: dist(pi(y_a - y_b), 2 pi Z) >= pi/24
+  (A) y_a - y_b in 2Z                                              n =   3                   [5,6] 0.3804 / 0.3813   t>=5 0.3804 / 0.3813   t>=20 0.3882 / 0.3882   lead: first corrections, see M3 (a)
+  (A) the side 2 pi - |m_ab|                                       n =  28                   [5,6] 3.356 / 3.356   t>=5 3.356 / 3.356   t>=20 3.403 / 3.403   lead: 2 pi - |m_ab| > pi
+  (B0) different levels                                            n =  27                   [5,6] 0.6884 / 0.6886   t>=5 0.6884 / 0.6886   t>=20 0.9306 / 0.9306   lead: (L_a - L_b) t + l_a - l_b
+  (B0) the pair C+-                                                n =   1                   [5,6] 3.837 / 3.855   t>=5 3.837 / 3.855   t>=20 3.863 / 3.863   lead: Re(ell_1 - ell_4) = 4 cos(pi/12) s + O(s^3)
+  (B1) regular crossings                                           n = 670 (own start 9)  [5,6] 2.698 / 2.701   t>=5 2.698 / 2.701   t>=20 2.748 / 2.748   lead: pi (C1 t + C0), C1 != 0, |C1| >= 7/8
+  (B1) same-level pairs                                            n = 492 (own start 7)  [5,6] 4.174 / 4.192   t>=5 4.174 / 4.192   t>=20 5.847 / 5.847   lead: pi C1 t (2 pi dn log 50 on the last edges)
+  (B1) foot behind the edge                                        n = 267 (own start 6)  [5,6] 0.004659 / 0.007815   t>=5 0.004659 / 0.007815   t>=20 0.8875 / 0.8875   lead: f < 0, f/t^2 -> (L_O - L_A)(L_B - L_A) (f/t on the last edges)
+  (B1) foot beyond the edge                                        n = 111 (own start 6)  [5,6] 1.621 / 1.622   t>=5 1.621 / 1.622   t>=20 1.956 / 1.956   lead: f - l > 0, (f - l)/t^2 -> (L_O - L_B)(L_B - L_A)
+  (B1) C partner behind the vertex (outgoing legs, start of 1)     n =  30                   [5,6] 18.56 / 18.66   t>=5 18.56 / 18.66   t>=20 19.19 / 19.19   lead: -f = 4 cos(pi/12) |dL| t s + ...
+  (B1) C partner beyond the vertex (incoming legs)                 n =  29                   [5,6] 3.171 / 3.2   t>=5 3.171 / 3.2   t>=20 3.738 / 3.738   lead: f - l = 4 cos(pi/12) |dL| t s + ...
+  (B1) C partner of the start of 4                                 n =   1                   [5,6] 3.302 / 3.35   t>=5 3.105 / 3.105   t>=20 3.105 / 3.105   lead: c = 12 sin(pi/12) t s + ...
+  (B2) turns                                                       n =  62                   [5,6] 3.397 / 3.418   t>=5 3.397 / 3.418   t>=20 3.699 / 3.699   lead: pi (T1 t + T0), T1 != 0, |T1| >= 29/24
+  own-start pairs (28, included above): min over t >= 5 5.205 / 5.214
+PASS  M1 the own-start pairs: 28 = 9 crossings + 7 same-level + 6 foot behind + 6 foot beyond
+  (information, c3-one only) plateau c-sides: 58 of constant side, certified min over t >= 5 2.558; the 2 scheduled sides of T[3] e1 and T[3'] e1 against (4,0) are not needed for (B1) (M3 (e))
+
+=== M2  the class minima agree with the implementations' own tables
+  c3-one classes {class, agrees}: {{{A, bounded}, True}, {{A, bounded (2pi side)}, True}, {{A, same limiting argument}, True}, {{A, same limiting argument (2pi side)}, True}, {{B0, C pair}, True}, {{B0, levels}, True}, {{B1, far-behind}, True}, {{B1, far-beyond}, True}, {{B1, plateau}, True}, {{B1, regular}, True}, {{B1, same-level}, True}, {{B2, turn ~t}, True}, {{S3, partner behind A}, True}, {{S3, partner beyond B}, True}}
+PASS  M2 c3-one: for each of its 14 classes the recorded number and minimum on [5,6] (classMinima) equal those recomputed from its certificate file (T1 = 20)
+  c3-two classes {class, agrees}: {{{A, bounded}, True}, {{A, bounded (2pi side)}, True}, {{A, exp-small}, True}, {{A, exp-small (2pi side)}, True}, {{B0, C pair}, True}, {{B0, levels}, True}, {{B1, crossing}, True}, {{B1, far-behind}, True}, {{B1, far-beyond}, True}, {{B1, plateau@A}, True}, {{B1, plateau@B}, True}, {{B1, same-level@A}, True}, {{B1, same-level@B}, True}, {{B2, turn}, True}, {{B1, crossing, own start}, True}, {{B1, far-behind, own start}, True}, {{B1, far-beyond, own start}, True}, {{B1, same-level@A, own start}, True}, {{B1, same-level@B, own start}, True}}
+PASS  M2 c3-two: for each of its 19 classes (own-start pairs listed separately) the recorded number and minimum on [5,6] equal those recomputed from its per-condition data
+
+=== M3  the conditions that are degenerate at leading order
+PASS  M3 D_b(0) := lim psi_b/s^(o_b) (exact, C1 file): D_2 = -(3/2) e^(i pi/12), D_4 = -2 e^(i pi/12), D_1 = 2 e^(i pi/12), D_3 = -(1/2) e^(i pi/12) - 2 e^(i pi/8)
+PASS  M3 (a) the three same-argument pairs: c3-two's exact leading forms equal -(3/2) sin(pi/12) (2,2'), -4 sin(pi/12) (4,1), (1/2) sin(pi/12) + 2 sin(pi/8) (3',3); weights e^{-t}, e^{-t/2}, e^{-t}
+     e^t m_{2,2'} -> -0.3882285676537811091`6.;  certified for all t >= 5: c3-one <= -0.38042, c3-two <= -0.38134;  on [5,6]: 0.38042 / 0.38134
+     e^(t/2) m_{4,1} -> -1.0352761804100830494`6.;  certified for all t >= 5: c3-one <= -1.0244, c3-two <= -1.033;  on [5,6]: 1.0244 / 1.0336
+     e^t m_{3',3} -> 0.8947763872814399128`6.;  certified for all t >= 5: c3-one >= 0.88863, c3-two >= 0.89203;  on [5,6]: 0.88863 / 0.89203
+PASS  M3 (d) the C pair in (B0): leading form of e^{t/2} Re(ell_4 - ell_1) is -4 cos(pi/12) (exact), expected sign -1
+     e^{t/2} Re(ell_1 - ell_4) -> 4 cos(pi/12) = 3.863703305156273147`6.; certified >= 3.8371 (c3-one), 3.8555 (c3-two) for all t >= 5
+PASS  M3 (e) the 59 C-turn partner conditions: exact leading form 4 cos(pi/12) |dL| (normalised by t s, signed as required), dL the level difference of the leg
+PASS  M3 (e) the partner (1,5) of the start of 4: exact leading form of c/(t s) is 12 sin(pi/12)
+PASS  M3 every common condition whose normalisation carries a power of s (leading t-form zero) is one of: the 3 same-argument pairs, the C pair, the 59 C-turn partner pairs, the partner of the start of 4 (64 in all)
+PASS  M3 in c3-one the same list plus its 59 plateau c-sides (123 = 64 + 59)
+PASS  M3 (b) no crossing of order 1/t, none degenerate to all orders: every crossing has C1 != 0 (min |C1| = 7/8, asm-a S5); (c) no bounded turn: |T1| >= 29/24 (asm-a S5); every crossing and turn is normalised by t
+
+=== M4  the binding margins
+     {{B1, 3, 1, {3', -1}}, f}                                    (B1) foot behind the edge:  t >= 5 0.004659 / 0.007815,  [5,6] 0.004659 / 0.007815
+     {{A, {2'', 3}, m}, m}                                        (A) y_a - y_b not in 2Z:  t >= 5 0.1308 / 0.1308,  [5,6] 0.133 / 0.1331
+     {{A, {2'', 3'}, m}, m}                                       (A) y_a - y_b not in 2Z:  t >= 5 0.1308 / 0.1308,  [5,6] 0.1309 / 0.1309
+     {{A, {2, 2'}, m}, m}                                         (A) y_a - y_b in 2Z:  t >= 5 0.3804 / 0.3813,  [5,6] 0.3804 / 0.3813
+     {{B0, {1, 3}}, Re}                                           (B0) different levels:  t >= 5 0.6884 / 0.6886,  [5,6] 0.6884 / 0.6886
+     {{B1, 3, 1, {3', 0}}, f}                                     (B1) foot behind the edge:  t >= 5 0.6907 / 0.6914,  [5,6] 0.6907 / 0.6914
+     {{B0, {4, 3}}, Re}                                           (B0) different levels:  t >= 5 0.7364 / 0.7427,  [5,6] 0.7364 / 0.7427
+     {{A, {4, 2'}, m}, m}                                         (A) y_a - y_b not in 2Z:  t >= 5 0.8697 / 0.8698,  [5,6] 0.8697 / 0.8698
+     {{A, {2, 4}, m}, m}                                          (A) y_a - y_b not in 2Z:  t >= 5 0.8707 / 0.8713,  [5,6] 0.8707 / 0.8713
+     {{A, {3', 3}, m}, m}                                         (A) y_a - y_b in 2Z:  t >= 5 0.8886 / 0.892,  [5,6] 0.8886 / 0.892
+     {{B0, {2, 3'}}, Re}                                          (B0) different levels:  t >= 5 0.8933 / 0.8933,  [5,6] 0.8933 / 0.8933
+     {{B1, 3, 1, {2, -1}}, f}                                     (B1) foot behind the edge:  t >= 5 0.9029 / 0.906,  [5,6] 0.9029 / 0.906
+PASS  M4 the smallest certified margin (both implementations) is the foot behind the edge of T[3] e1 (3,0)->(1,4) against (3',-1)
+PASS  M4 its leading form f = -t^2 + t log 4 + 7 pi^2/4 (O - A = t - 2 pi i, B - A = -t + log 4 - 7 pi i/8) vanishes at t = (log 4 + sqrt(log^2 4 + 7 pi^2))/2 = 4.906 < 5; the sign of c is certified too (c3-two, +1)
+     f/t^2 certified <= -0.004659 (c3-one, [5,6] unit piece) / -0.007815 (c3-two, [5,11/2]); true value -0.0124 at t = 5 (c3-two report)
+
+=== M5  constants of the theorem
+  tracker order {2, 4, 2', 1, 1', 2'', 3', 3}, corners {p1, C-, E5&E6, C+, p6, p7, E4&E5, E2&E1}
+  L = {105, 102, 110, 102, 122, 107, 104, 103};  l = {-Log[27/4], 0, -Log[27/4], 0, -Log[256/27], -Log[4], -Log[4], -Log[4]}
+  y = {33/8, 29/12, 17/8, -67/12, 3, 10/3, 79/24, 79/24};  N = {5, 4, 4, 0, 4, 4, 4, 4};  o = {2, 1, 6, 1, 8, 10, 4, 2}
+  psi_b = logLamStarCan_b(r) - logLamStarCan_b(0) + Log(1 + c_b):
+     2 (p1): InputForm[Log[1 - (3*E^(I/12*Pi)*sS^2)/2]]
+     4 (C-): InputForm[2*Log[1 - E^(I/12*Pi)*sS] + Log[1 - E^((5*I)/24*Pi)*sS^3 - E^((5*I)/24*Pi)*sS^5 - E^(I/6*Pi)*sS^11]]
+     2' (E5&E6): InputForm[Log[1 - (3*E^(I/12*Pi)*sS^6)/2 - (2*E^(I/24*Pi)*sS^8)/3]]
+     1 (C+): InputForm[2*Log[1 + E^(I/12*Pi)*sS] + Log[1 + E^((5*I)/24*Pi)*sS^3 + E^((5*I)/24*Pi)*sS^5 + E^(I/6*Pi)*sS^11]]
+     1' (p6): InputForm[Log[1 - (4*E^(I/24*Pi)*sS^8)/3]]
+     2'' (p7): InputForm[Log[1 - 2*E^(I/12*Pi)*sS^10]]
+     3' (E4&E5): InputForm[Log[1 - 2*E^(I/8*Pi)*sS^4 - (E^(I/12*Pi)*sS^6)/2]]
+     3 (E2&E1): InputForm[Log[1 - (E^(I/12*Pi)*sS^2)/2 - 2*E^(I/8*Pi)*sS^2]]
+  D_b(0) = {2 -> (-3*(-1)^(1/12))/2, 4 -> -2*(-1)^(1/12), 2' -> (-3*(-1)^(1/12))/2, 1 -> 2*(-1)^(1/12), 1' -> (-4*(-1)^(1/24))/3, 2'' -> -2*(-1)^(1/12), 3' -> -2*(-1)^(1/8), 3 -> -1/2*(-1)^(1/12) - 2*(-1)^(1/8)}
+  C1: E_b(5) <= {2 -> 0.0000618586, 4 -> 0.0000141655, 2' -> 2.41176*^-11, 1 -> 0.0000141655, 1' -> 9.92491*^-16, 2'' -> 1.88492*^-13, 3' -> 6.27105*^-7, 3 -> 0.0000409344};  g_b = {2 -> 2, 4 -> 5/2, 2' -> 5, 1 -> 5/2, 1' -> 7, 2'' -> 6, 3' -> 3, 3 -> 2}
+      Estar_b = {2 -> 1.36246, 4 -> 3.8009, 2' -> 1.73637, 1 -> 3.8009, 1' -> 1.57383, 2'' -> 2.01402, 3' -> 2.04986, 3 -> 0.901596} (E_b(t) <= Estar_b e^{-g_b t}, t >= 5)
+  window: obstacles with leading height outside [y_lo - 2, y_hi + 2] pi lie >= 49/24 pi outside; sup|d_b| (c3-two) {0.0102358385914470151`4., 0.1720747718344392855`4., 4.6024549956464554293744488588924`4.*^-7, 0.165163906598417942`4., 2.74820594707878305331713760848`4.*^-9, 2.800702588375759127711854298`4.*^-11, 0.0000917757362660548`4., 0.0170256304381026182`4.}
+[pkg] write -> <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7c23/c3-asm//data/asm.m
+PASS  M5 data/asm.m written and read back identical
+
+=== CONTROLS (each must be detected)
+CONTROL detected   KC1 a class assignment with one crossing moved to the same-level class breaks the stated partition
+CONTROL detected   KC2 the same-argument limits with E6's branch (r = e^{i pi/8} s at C+-) disagree with c3-two's leading form of (4,1)
+CONTROL detected   KC3 the C-partner leading forms with the first correction of the C labels omitted (D_C(0) = 0) are refused
+CONTROL detected   KC4 a per-condition minimum of c3-two lowered below the recorded class minimum changes the class row (the minima are really recomputed)
+CONTROL detected   KC5 a crossing given a weight with a power of s would enter the list of degenerate conditions (the list check is not vacuous)
+CONTROL detected   KC6 c3-one's recorded class minimum altered by 1e-6 is detected by the class comparison
+
+=== SUMMARY   [6.2 s]
+  checks: 18 passed, 0 failed;  controls: 6 of 6 detected
+ALL CHECKS PASSED

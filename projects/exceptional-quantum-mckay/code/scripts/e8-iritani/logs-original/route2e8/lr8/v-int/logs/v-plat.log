@@ -1,0 +1,39 @@
+[tc-launch] running v-plat.wls with args {} under a hard limit of 540 s
+v-plat.wls  Thu 15 Oct 2026 11:16:13
+
+=== S0 inputs and the E8 node data   [1. s]
+PASS  a2's deliverable has sha256 50b75013...
+PASS  E8 group data has sha256 4a106673...
+PASS  x3 = <alpha_3, X(t)> = t - i pi/10 from marks_3 = 6 and d_3 = 1 (exact), so r = e^{i pi/20} e^{-t/2} and arg r = pi/20
+PASS  the node model: (1 - w)(1 - Q3/w) has critical points w = +-r with values (1 -+ r)^2, and F(w) has the double root -r at lambda = (1 + r)^2 (exact)
+PASS  the plateau geometry (HAND bounds of a2's proof, E8 data theta = pi/20, rho <= e^{-5/2}): 2 arg(1 + r) <= 2 rho sin theta <= 0.0257 < pi/20, -2 arg(1 - r) <= 2 rho sin theta/(1 - rho) <= 0.0280, Im((0 - lambdaStar_-) e^{-i theta}) = (1 - rho^2) sin theta > 0
+  h values {-0.3`4.070664576398235 + 0.2`3.8945733173425534*I, -0.15`4., -0.4`3.8461183108385253 + 0.7`4.08915635952482*I, -0.125`3.0698309967145034 - 1.5`4.149012242762128*I};  t values {5, 8, 20}
+
+=== S1 K_C+ and K_C- from their definitions at t = 5, 8, 20 against a2's closed forms   [2.7 s]
+  w_up stays the upper root (|w| > |r|) and ends on -lambda (1 + O(1/lambda)): {{5, {True, True}, {True, True}}, {8, {True, True}, {True, True}}, {20, {True, True}, {True, True}}}   [6.9 s]
+PASS  on Sigma_+ and Sigma_- the continued root is the upper root at the junction and tends to -lambda at the top (t = 5, 8, 20)
+  K_C+ against sum_{k <= 90} KCpTerm: max relative deviation per t {1.00e-60, 1.00e-60, 1.00e-60}; last term at t = 5: 1.64e-197
+PASS  K_C+ = sum_k ((-h)_k/k!)^2 Q3^k [x3 + 2 psi(k+1) - 2 psi(k-h)] (a2's KCpTerm, E8 node data) at 4 h x t = 5, 8, 20 (to 1e-30)
+  K_C- against K_C+ + 2 pi i F: {1.00e-60, 1.00e-60, 1.00e-60}
+PASS  K_C- = K_C+ + 2 pi i 2F1(-h,-h;1;Q3) (a2's file) at 4 h x t = 5, 8, 20 (to 1e-30)
+  K_C+ against a2's Euler form (Gamma(-h)^2/Gamma(-2h)) 2F1(-h,-h;-2h;1-Q3): {1.00e-60, 1.00e-60, 1.00e-60}
+PASS  K_C+ = (Gamma(-h)^2/Gamma(-2h)) 2F1(-h,-h;-2h;1-Q3) (a2's KCpIntegral) at 4 h x t = 5, 8, 20 (to 1e-30)
+  {t, |Q3|, max |K_C+ - (x3 - 2 H_{-1-h})|/(|Q3|(1 + |x3|)), same for K_C- with + 2 pi i}: {{5.`4., 0.006737946999085467, 2.088710122717567445`4., 2.2908309948056914326`4.}, {8.`4., 0.00033546262790251185, 2.0942180762443705325`4., 2.1870700191951082232`4.}, {20.`4., 2.061153622438558*^-9, 2.1651321307223233567`4., 2.1819548986558421095`4.}}
+PASS  leading terms: |K_C+- - (x3 - 2 H_{-1-h} [+ 2 pi i])| <= 10 |Q3| (1 + |x3|) at t = 5, 8, 20 (rho_+- = O(|Q3|(1+|x3|)), the bound with constant 10 fixed in advance)
+
+=== S2 the passage through the C level and one C-turn   [8.7 s]
+  passage through the C level (gaps k = 0, 1; t = 5, 8) against 2 q^{2k+1} Gamma(-h) Gamma(1+h) F: 1.00e-60; top match 2.49e-3   [10.5 s]
+PASS  the passage through the C level in the gap k (form 2 dlog w, sheet w ~ 1 - lambda) is 2 q^{2k+1} Gamma(-h) Gamma(1+h) F (a2's file) at 4 h, k = 0, 1, t = 5, 8 (to 1e-30)
+  one counterclockwise turn around lambdaStar_+ (radius |r|/2, t = 5): |w_end - Q3/w_start|/|r| = 2.26e-75, |w_end - w_start|/|r| = 1.50e0
+PASS  one turn around lambdaStar_+ exchanges the upper root and the lower root Q3/w_up (t = 5)
+
+=== S3 controls (each altered closed form must be flagged)   [10.5 s]
+PASS  CONTROL detected: K_C+ against the closed form with E7's node data x3 = t - i pi/6 is flagged
+PASS  CONTROL detected: K_C- against K_C+ (the loop term 2 pi i F dropped) is flagged
+PASS  CONTROL detected: the leading term with H_h in place of H_{-1-h} misses by more than 10 |Q3|(1+|x3|) at t = 20
+PASS  CONTROL detected: K_C+ with the lift 2 Log(1+r) + 2 pi i (q^2 times the value) is flagged
+PASS  CONTROL detected: the passage formula without the factor q (2 q^{2k} Gamma(-h) Gamma(1+h) F) is flagged
+
+=== SUMMARY   [11.3 s]
+  checks: 17 passed, 0 failed;  controls: 5 of 5 detected;  run time 11.3 s
+ALL CHECKS PASSED

@@ -1,0 +1,203 @@
+sheet REPORT -- E8 Iritani form, day 0, role "sheet": THE BUNDLE e8-sheet (plan B2, rows S2.16-S2.18), the E8 sheet lemma
+Agent sheet (continuation), 9-10 Oct 2026.  Folder E8D0/sheet = <scratch-root>/
+982b2be2-b8c5-49bd-9ef9-8b07914ada2b/scratchpad/e8d0/sheet.  Nothing was written under the project folder; no root input was read or copied.
+Desktop, Mathematica 13.0.0 (Windows), one kernel at a time, every run limited to 540 s in the kernel; 21 kernel runs in all (section 3).
+
+FIX ROUND 1 (10 Oct 2026, the fix-sheet agent; details in E8D0/fix-sheet-r1/REPORT.txt).  The delivery is now out/e8-sheet.tar.gz of
+1782372 bytes, sha256 86ba339f87a3c6481eb8765ae2ddd59edd018766045f0856f130edee02e2e61f, 30 entries (the round-0 tar is kept as
+out/e8-sheet.tar.gz.r1, every changed file as r1-orig/e8-sheet/<path>.r1, this report as REPORT.txt.r1).  The certificate itself
+(e8sheet-lib.wl, e8sheet-block.wls, vt-arith.wl, the data, tasks.tsv) is unchanged; r_c = 1/75 still awaits the user (finding M1).
+Changed: README.txt (an r_c section at the top with the procedure for another r_c, tested at 1/60; the timings at 110-130 ms per box;
+--time; the local steps with commands; tests), job.sbatch and asm.sbatch (--time 02:00:00 and 01:30:00 so that the in-kernel limit stays
+below --time in the worst case of the start-up guard), submit.sh (the header says what todo resubmits; --time), status.sh (a block with only
+start-up logs counts as failed; the result status read across Put's line breaks), e8sheet-mktasks.wls (four negative controls; the
+read-back compares every line), e8sheet-asm.wls (prints r_c from the library), CODE-SHA256SUMS.txt; the empty directories
+work/route2e8/sheet/data/blocks and work/route2e8/sheet/tools removed; tools/pack.sh refuses stray files and empty directories.
+CORRECTION to F1 and F5 below: the clean rays' D quoted from the test samples (0.148 for ray 17, 0.091 for ray 49) is not the full run's.
+Evaluated with the bundle's own box bounds on every tube box near u = 0, D = 0.0466 (ray 17) and 0.0864 (ray 49) at r_c = 1/75, and 0.0981
+and 0.191 at 1/60 (fix-sheet-r1/logs/clean-D-1.log); (c) then reads |Lambda -+ 2| > D/2.
+
+==========================================================================================================================================
+0. SUMMARY
+==========================================================================================================================================
+- DELIVERED: out/e8-sheet.tar.gz (1778978 bytes, sha256 2514d4781e31ff8ea16cd12912c55488a66c8a89dd184026f416d3d64ce68bab, 33 entries),
+  unpacked copy in bundle/e8-sheet/.  113 block tasks (544426 boxes, 3930-4909 per block) + the assembly; submit.sh pilot = the middle
+  block of each of the nine rays.  Every bundle test of brief section 1 passed, from the bundle and again from a fresh unpack of the tar
+  (section 4).  The bundle is READY TO SUBMIT once the user has confirmed finding F1 (the clean-ray radius).
+- F1 (DESIGN, for the user): the half-disc of decision D3(a) cannot be certified at Part B's radius 1/25.  The closed upper half-disc
+  |u| <= 1/25 of the clean ray 17 contains u = i pi/90 = 0.0349 i, where the sheet C_30 meets Q- (mu = e^{2 pi i 13/45}, a primitive 45th
+  root of unity; Lambda_30 = Q- = -1), and that of ray 49 contains the same point (mu = e^{2 pi i 37/45}) and u = i pi/150 = 0.0209 i, where
+  C_30 meets C_5 (mu = e^{2 pi i 41/50}, mu^25 = -1).  At these points Lambda_30 is a DOUBLE root of P(mu, .; y0): exact proof in
+  e8sheet-asm.wls S4 (dP/dLambda at Lambda = mu^30 + mu^-30 vanishes modulo the cyclotomic polynomials 45 and 50; negative control: it does
+  not vanish modulo the cyclotomic polynomial 60, i.e. the clean base points e^{2 pi i 17/60}, e^{2 pi i 49/60} are simple), and a box of
+  the 1/25 half-disc cover at u = i pi/90 gets r = 0 (control).  So (a) fails inside that half-disc for y near y0 and the Cauchy step from
+  the real axis to the 1/25 detour is not available.  (bk's Stage-0 benchmark had this very box as its second control, without noticing
+  that it lies inside the half-disc it proposed to certify: e8sheet-bench.wls, control 2.)  The bundle therefore uses, for the clean rays
+  ONLY, the proof-device detour radius r_c = 1/75 (= 0.0133): the closed half-disc and the reach of its boxes avoid every obstruction
+  (esDiscClear, checked exactly in every block task and in the assembly).  The seven special rays keep Part B's 1/25.  Part B's numerics
+  and closed forms are untouched (the clean rays are integrated along the real axis; r_c only enters the lemma and its Cauchy step).
+  Choice of r_c (logs/e8sheet-rclean-1.log, exact geometry; {ray: eps, boxes}): 1/50 {17: 0.003333, 14643; 49: 0.000235, 249684 -- the C_5
+  point at pi/150 lies 0.00094 outside the 1/50 circle}; 1/60 {17: 0.003333, 14576; 49: 0.001069, 46433}; 1/70 {49: 0.001664, 29319};
+  1/75 {17: 0.003333, 14520; 49: 0.001902, 25561}; 1/80 {17: 0.003125, 15482; 49: 0.00211, 22984}; 1/100 {both 0.0025, 19322}.  1/75 keeps
+  both eps large and D (the least |Lambda_B -+ 2| on the tube; it shrinks with r_c) at 0.148 (17) and 0.091 (49) on the test samples.
+  TO CONFIRM BY THE USER before submission; with another r_c only esRClean in e8sheet-lib.wl changes, then tasks.tsv is rewritten by
+  e8sheet-mktasks.wls 5000 and the bundle repacked (tools/pack.sh).
+- F2 (D3(b), both constant sets in the same box pass).  The inequality (stated in e8sheet-lib.wl and printed by the assembly): for
+  |y - y0|_inf <= vmax <= 1 and every mu, |A_e(mu; y) - A_e(mu; y0)| <= |y - y0|_inf S_e(vmax) max(|mu|^nu_e, |mu|^nu'_e), e = 0..8,
+  S_e(vmax) = S_e^(1) + S_e^(2) vmax + S_e^(3) vmax^2 + S_e^(>=4) vmax^3.  Valid because e8lg-asv0.m's windows give |Delta A_e^(m)| <=
+  S_e^(m) |v|^m max(R^nu, R^nu') for |v|_inf <= 1 (m = 1, 2, 3 exact l^1 norms, m = 4 the order >= 4 remainder as a row bound with the
+  factor |v|^4: e8lg-asv0.wls header and its "note"), every window of order >= 2 lies inside the order-1 window (checked, E3), and
+  |v|^m <= |v| vmax^(m-1).  Set 1 (vmax = 1): S_e = 9.050e30, 3.311e29, 5.640e27, 5.222e25, 2.563e23, 5.825e20, 5.324e17, 1.084e14, 6.555e9.
+  Set 2 (vmax = v0 = 1e-12): S_e = 1.560e11, 1.098e11, 2.105e11, 8.229e10, 9.948e10, 2.058e10, 2.031e10, 1.953e9, 1.463e9 (rounded up).
+  Under set 2 the lemma holds for |y - y0| < min(v0, r_*).  Both r_* are computed per box, per block, per ray and overall.
+- F3 (the sizes).  Exact covers (rational arithmetic) reproduce bk's machine-number box counts of the seven special rays exactly (15723,
+  4 x 103080, 2 x 38151; logs/e8sheet-measure-1.log); the clean rays at r_c = 1/75: 14520 (49 half-disc boxes) and 25561 (214); total
+  544426 (bk 592141 with the 1/25 half-discs).
+- F4 (rates).  110, 109, 99, 102 ms per box on the lightly loaded desktop (test blocks 4, 98, 101, 102), 148-210 ms per box later while
+  three other agents' kernels held the 6-core desktop at 100% CPU (the nine pilot test blocks, the 300-box full-mode run); bk 116 / 122 ms.
+  A first variant that rounded every partial product to 64 bits was SLOWER (131-191 ms against 105-122 ms exact, logs/e8sheet-measure-1.log),
+  so the products of the linear factors stay exact as in bk's benchmark and only the derived quantities are rounded (in the safe direction;
+  the test-mode rounding control shows a relative loss of 1e-19).  Memory 116 MB in every block (MaxMemoryUsed).
+- F5 (test samples, NOT a certificate: 100-200 boxes of the middle block of each ray, logs/test-run1-e8-sheet-table-TEST.txt).  Least r over
+  the samples: set 1 from 8.3e-39 (ray 35) to 1.3e-27 (ray 0); set 2 from 5.6e-21 (ray 35) to 1.0e-12 (ray 0, capped at v0).  bk's
+  estimates (r_* ~ 1e-34 with set 1, ~ 1e-15 with set 2) were optimistic: the full run should be expected to give r_* below 1e-39 (set 1)
+  and below 1e-21 (set 2), still > 0 (only r_* > 0 is needed).  The end bounds are not binding (r_end 4.3e-10 set 1, 1.9e-9 set 2);
+  gamma = 6 on every ray (the end-bound decay gap 404 - 398); min Re((-1)^m Lambda_B) >= 0.40; D 1.18-1.23 on the special rays, 0.148 and
+  0.091 on the clean rays.
+
+==========================================================================================================================================
+1. WHAT I READ
+==========================================================================================================================================
+E8D0/BRIEF-D0.txt (all); E8S0/plan/PARALLEL-PLAN.txt sections 0-9 (the table rows S2.16-S2.18, B2, L10, D3, D12, R5, X3, X4, X15, the rates);
+E8S0/bk/REPORT.txt (sections 0, 1, 2.2 F7-F14, 3 M2, 4 bk-3a/3b/3c, 5 O2/O3/O6/O7), E8S0/bk/e8sheet-bench.wls (whole) and
+bk/logs/e8sheet-bench.log; PROJECT/work/route2e7/rE7/e7-sheet.wls (whole); PROJECT/work/writeup/parts/sec17-02-partB.tex lines 120-215
+(lem:E7Isheet, tab:E7Isheet, the start of the proof); PROJECT/scripts/e8/e8lg-asv0.wls lines 1-120 (the windows and the order >= 4 row
+bound); PROJECT/work/eki/e8lg-rays.wls (the detour: rDet = 1/25, the upper half-circle, the clean rays on the real axis; grep);
+PROJECT/work/eki/data/e8lg-rays.m (keys); the E7 bundle models PROJECT/work/route2e7/cert7/cluster/e7-coef (job.sbatch, crt.sbatch,
+submit.sh, status.sh, README.md), .../cert7/cluster/e7-track-final (common.sh, job.sbatch, asm.sbatch, submit.sh, status.sh, tasks.tsv),
+.../thim7/cluster/e7-thim7-trk (job.sbatch, submit.sh, status.sh, collect.sbatch, README.md); the bundles' tc-launch.wls and run-guarded.sh;
+the vt-arith.wl ball library (header, API, the elementary functions); PROJECT/work/e6i/run-wl-par.sh and PROJECT/scripts/run-wl-tc.sh.
+
+THE INHERITED FILES (the earlier agent stopped at 19:48 with no script and no run; logs/ was empty): all five KEPT unchanged after checking
+them byte for byte against their sources (sha256): tc-launch.wls = the E7 bundles' cluster variant (f43b05e2...), run-guarded.sh = the E7
+bundles' (64c6350f...), work/route2e8/sheet/vt-arith.wl = PROJECT/cluster/e7-track-final/.../tracker/vt-arith.wl (06132762...),
+work/eki/data/e8lg-rays.m = PROJECT/work/eki/data/e8lg-rays.m (d7732b22...), scripts/data/e8/curveE8-op.m = PROJECT/scripts/data/e8/
+curveE8-op.m (e2a74136...).  ADDED: work/TCWORK-ROOT.txt (copy, de73633b...), scripts/data/e8/e8lg-asv0.m (copy, 7.2 MB, a4973db2...;
+the whole file rather than a 2 KB extract, so that the windows are read from the source itself), and every script.
+
+==========================================================================================================================================
+2. THE BUNDLE e8-sheet (bundle/e8-sheet = the content of out/e8-sheet.tar.gz)
+==========================================================================================================================================
+work/route2e8/sheet/e8sheet-lib.wl   the lemma (setting, path, tube, cover, per-box bounds, Rouche, the two constant sets, the end bounds) in
+        its header; esGeom (special angles, the E7 tube rule), esCover (exact cover, x-major order, tube / half-disc boxes), esGridCovers,
+        esDiscClear, esWindows (both constant sets), esBoxBound (per box: A, B_5, B_6, B_10, B_15, B_Q+, B_Q-, L, Lup, F_1, F_2, rho0,
+        rho1, r, C, re, dP, dM, rRe, rD; exact products, derived quantities rounded to 64 bits in the safe direction; an exact mode for the
+        control), esEnd (the exact end constants rEnd, cEnd, reEnd, dEnd, gamma), esSig (safe printing).
+work/route2e8/sheet/e8sheet-block.wls ID [test] [out=FILE]   one block: S1 the task line against the library (r, eps by the E7 rule, the
+        cover regenerated exactly and its count against tasks.tsv, the grid reach, the half-disc clearance); S2 CONTROL: a box at the
+        obstruction nearest to u = 0 gets a zero bound and r = 0; S3 every box: (a) A, B, L > 0 and r > 0 in both sets, (c) on tube boxes
+        Re > 1/4 and |Lambda_B -+ 2| > 0; the block minima per kind; S4 (test mode) the two controls of e8sheet-bench and the rounding
+        control (rounded bounds on the safe side of the exact ones, and different); the result results/blk-<ID>.m written atomically
+        (mode FULL/TEST, status PASSED/FAILED); RESULT line; test mode = about 100 boxes spread over the block plus every half-disc box.
+work/route2e8/sheet/e8sheet-asm.wls [test]   S1 (E1) eq:E8A9, eq:E8P0 in the sheet form P(y0) = A_9 prod_j (Lambda - Lambda_j) and in
+        the draft's C_k form, the factorisation identities of the box bounds, control C_12^2; (E2) palindromy; S2 (E3)/(E4) the windows,
+        the two sets, the gap; S3 the cover of every ray against tasks.tsv, the rays against e8lg-rays.m (chosen, clean, and "special" iff
+        u = 0 is an obstruction), the grid reach, the half-disc clearance; S4 eight controls (two bench boxes, the double-root proof of F1
+        with its negative control, the 1/25 half-disc box with r = 0, three bookkeeping controls: a missing block, a TEST block, an
+        overlapping range are rejected); S5 every block present, FULL, PASSED, consistent (a missing block FAILS); S6 per ray and set:
+        r_*(ray) = min(vmax, r tube, r half-disc, r_end, rRe, re_end, rD, d_end), C_*(ray), C_end, gamma, D, min Re; r_* overall;
+        writes results/e8-sheet.m and results/e8-sheet-table.txt (safe rounding); last line LEMMA CERTIFIED / NOT CERTIFIED.
+work/route2e8/sheet/e8sheet-mktasks.wls 5000   wrote tasks.tsv (log logs/e8sheet-mktasks.log).
+tasks.tsv (113 lines: id, name, m, kind, r, eps, block, nblocks, first, last, nboxes); job.sbatch (one block; #SBATCH --time=01:00:00
+        --mem=4G; in-kernel 2400 s, TC_MEM_BYTES 3 GB; skip if the result exists, FORCE=1; stagger 20 s x index below THROTTLE; module load
+        and command -v wolframscript; SHEET_TEST=1 test mode); asm.sbatch (--time=00:30:00 --mem=4G; in-kernel 1500 s, 3 GB); submit.sh
+        {pilot|all|todo|asm|ids} (refuses: code changed against CODE-SHA256SUMS.txt exit 6, queue busy or squeue failing exit 3, no
+        wolframscript exit 4; SBATCH_EXTRA, THROTTLE (20), FORCE, NOASM; --array=0-N%THROTTLE; the assembly chained with afterok; pilot
+        without assembly); status.sh (done / failed / started / missing, per ray, the assembly's verdict); run-guarded.sh, tc-launch.wls
+        (kept); CODE-SHA256SUMS.txt (16 files); README.txt (what it computes, F1 flagged for confirmation, the tasks, the timings with
+        their assumptions, what to adjust, submit / resume / check, what must come back with the ONE tar command and the unpack line into
+        PROJECT/cluster/e8-sheet, the local steps that follow, the files).
+Data shipped: vt-arith.wl 28 KB, curveE8-op.m 221 KB, e8lg-asv0.m 7.2 MB, e8lg-rays.m 31 KB, TCWORK-ROOT.txt.  No root input.
+
+==========================================================================================================================================
+3. WHAT I RAN (all through PROJECT/work/e6i/run-wl-par.sh 540 or through the bundle's job.sbatch/asm.sbatch -> run-guarded.sh ->
+   the bundle's tc-launch.wls with an in-kernel limit of 540 s (TEST_LIMIT / BLOCK_LIMIT=540); one kernel at a time; logs in logs/)
+==========================================================================================================================================
+ 1 dev/e8sheet-measure.wls        logs/e8sheet-measure-1.log      40.3 s  11/0 checks, 2/2 controls  covers (F3), rates (F4), the 1/25 control.
+                                  (Written against the first library variant with per-factor rounding; superseded, it no longer runs
+                                  with the final library: kept as the record of that measurement.)
+ 2 dev/e8sheet-rclean.wls         logs/e8sheet-rclean-1.log        8.1 s   4/0  the clean-ray radius table of F1; both half-discs of
+                                  radius 1/25 contain an obstruction.
+ 3 e8sheet-mktasks.wls 5000       logs/e8sheet-mktasks.log        12.4 s  11/0  tasks.tsv (113 tasks, 544426 boxes).
+ 4-7 e8sheet-block.wls 4 / 101 / 102 / 98 test   logs/e8sheet-block-{4,101,102,98}-test-1.log   17.7 / 24.7 / 24.7 / 15.5 s, 14/0, 3/3
+                                  each (110 / 99 / 102 / 109 ms per box; 101 and 102 include the 214 half-disc boxes of ray 49).
+ 8 e8sheet-asm.wls test (no results)   logs/e8sheet-asm-dev1.log  17.8 s  30 passed, 5 failed (the expected ones: 113 blocks missing),
+                                  8/8 controls; NOT CERTIFIED.
+ 9-17 job.sbatch, test mode, the nine pilot blocks (ids 2 14 35 47 59 80 95 102 109), copy tests/run1   logs/test-run1-test-blk-*.log
+                                  19-48 s each, 14/0, 3/3 each, 148-210 ms per box (loaded desktop); logs/test-T3-*.out, test-T4-*.out.
+18 asm.sbatch, test mode, 9 test blocks   logs/test-run1-test-asm.log   34.0 s  30 passed, 5 failed (104 blocks missing, as it must),
+                                  8/8 controls; every per-ray constant computed from the samples (F5); NOT CERTIFIED (test mode).
+19 job.sbatch, test mode, block 102, fresh unpack   logs/test-fresh-test-blk-102.log   44.3 s, 14/0, 3/3; the same minima to every digit
+                                  as run 7 and the run-1 copy (deterministic).
+20 asm.sbatch, test mode, fresh unpack   logs/test-fresh-test-asm.log   31.3 s  30 passed, 5 failed (112 missing), 8/8; NOT CERTIFIED.
+21 job.sbatch, FULL mode, a 300-box range (copy tests/full300 with tasks.tsv line 0 shortened to boxes 1..300)   logs/test-full300-blk-0.log
+                                  67.7 s, 10/0, 1/1; mode FULL, status PASSED, counted done by status.sh (the full-mode path; a real
+                                  block of 3930-4909 boxes does not fit the 540 s local limit at the loaded rate).
+No run outlived its limit; none waited for the licence.
+
+==========================================================================================================================================
+4. THE BUNDLE TESTS (brief section 1), each with its log
+==========================================================================================================================================
+T1  bash -n on job.sbatch, asm.sbatch, submit.sh, status.sh, run-guarded.sh (and the test tools): OK (logs/test-standin-*.log, first check).
+T2  submit.sh and job.sbatch/asm.sbatch with STAND-IN sbatch / squeue / module (tests/bin; tests/run-standin.sh, 27 checks):
+    logs/test-standin-run1.log (copy of the bundle) 27 passed, 0 failed; logs/test-standin-fresh.log (fresh unpack of the tar) 27 passed,
+    0 failed.  Covered: the module line and the wolframscript check in every launching script; --time/--mem and the in-kernel guards;
+    pilot = ids 2 14 35 47 59 80 95 102 109 (the middle block of each ray, against an independently written list), one array
+    --array=0-8%20 --time=01:00:00 --mem=4G, no assembly; all = 113 blocks in id order, %20, the assembly chained with
+    --dependency=afterok:<array id> --time=00:30:00; ids 0-3,7 with THROTTLE=5 and SBATCH_EXTRA (%5, partition and account in both jobs);
+    the refusals: queue busy (exit 3, nothing submitted), squeue failing (exit 3), FORCE_QUEUE=1 overrides, wolframscript missing (exit 4),
+    a file changed against CODE-SHA256SUMS.txt (exit 6), an unknown selection and an unknown id (exit 2); todo skips existing results
+    (111 of 113), an all-existing selection submits nothing, FORCE=1 resubmits; asm alone without dependency; NOASM=1; job.sbatch without
+    SLURM_SUBMIT_DIR (exit 126), without wolframscript (exit 2), index beyond the list (exit 2); asm.sbatch without wolframscript (exit 2);
+    status.sh on the fresh bundle (113 missing, the blocks per ray) and with inconsistent results (failed 2).
+T3  job.sbatch run locally on ONE truncated task (test mode) with the real wolframscript (one kernel; the bundle's run-guarded.sh and
+    tc-launch.wls): copy tests/run1, task 2 (logs/test-T3-job-run1.out, logs/test-run1-test-blk-2.log): guarded start (the marker
+    logs/test-blk-2.log.started written by tc-launch.wls), the result results/test/blk-2.m (mode TEST, status PASSED), exit 0; the rerun
+    skips without a kernel ("result exists ... skipped", logs/test-T3-job-run2-skip.out); status.sh (test mode) done 1, missing 112
+    (logs/test-T3-status-test.out), status.sh (full mode) untouched: missing 113 (logs/test-T3-status-full.out).  Then the other eight pilot
+    blocks the same way and asm.sbatch in test mode (run 18).
+T4  the tar unpacks into a fresh folder (tests/fresh), CODE-SHA256SUMS.txt checks 16 of 16 files, and T1, T2 (27/27), T3 (task 102 with
+    its 104 half-disc boxes: logs/test-T5-job-run1.out, the skip logs/test-T5-job-run2-skip.out, status logs/test-T5-status.out) and the
+    test-mode assembly (logs/test-T5-asm.out) pass from there.
+T5  (extra) the FULL mode through job.sbatch on a 300-box range (run 21).
+Non-vacuity: every block task runs a control box at an obstruction of its own ray (r = 0 detected); the test mode adds the two controls of
+e8sheet-bench (ray 0 at u = 0, ray 17 at u = i pi/90) and the rounding control (rounded and exact bounds differ, safe side); the assembly
+runs eight controls (above).  Exactness: the cover is exact and regenerated by every task and by the assembly; the special-ray counts equal
+bk's independently computed (machine-number) counts.
+
+==========================================================================================================================================
+5. TIMINGS ASSUMED (and their source)
+==========================================================================================================================================
+- Per box 110 ms (lightly loaded desktop, runs 4-7; bk 116/122 ms, e8sheet-bench.log), up to 210 ms under load (runs 9-21).  Stanage
+  ASSUMED equal to the unloaded desktop for ball arithmetic (plan X15: unknown); the pilot's RESULT lines measure it.
+- Block 3930-4909 boxes: 7-9 min (14-17 min at 210 ms) + ~30 s start-up; in-kernel limit 40 min, --time 1 h.
+- All 113 blocks: 16.6 kernel-h of boxes, ~17.5 kernel-h with start-ups (32 at 210 ms); 6 waves at 20 kernels: ~1.1 h wall (~2 h at
+  210 ms), including the first-wave stagger (<= 6.3 min).  Pilot: 9 blocks, ~1.4 kernel-h, ~13 min wall.  Assembly 20-35 s (runs 8, 18, 20).
+- Memory 116 MB per block measured; requested 4G with the 3 GB guard (plan B2).
+- Scheduling (plan D12): B2 beside B1 on day 0 shares the 20-kernel cap: run with THROTTLE lowered accordingly (README).
+
+==========================================================================================================================================
+6. OPEN
+==========================================================================================================================================
+O1  F1: the user's confirmation of the clean-ray proof-device radius r_c = 1/75 (D3(a) as decided names "the detoured path" and the closed
+    upper half-disc; the radius 1/25 came from bk's proposal and is impossible).  The write-up of lem:E8Isheet needs the Cauchy step stated
+    with r_c, and the two clean rays' table rows show r = 1/75.
+O2  The certificate itself is not run (Stanage: submit.sh pilot, then all).  The Stanage rate is unknown (assumed equal to the desktop).
+O3  F5: r_* will be small (test samples: set 1 down to 8e-39, set 2 down to 6e-21, against bk's 1e-34 / 1e-15); admissible (only r_* > 0
+    is needed), but the "about 19 orders gained" of set 2 is about 18 on the samples and its absolute value is ~1e-21, not 1e-15.
+O4  Part (c)'s margin uses, per box, |Lambda -+ 2| > min(dP, dM)/2 >= D/2 (a block-local form; E7 used (min(dP, dM) - D/2)/rho1 with the
+    ray's D, which needs D before the boxes): at most a factor 2 more conservative in rD, never weaker.  The half-disc boxes of the clean
+    rays carry (a) only (and their C, reported as cDisc); (c) is certified on the tube.
+O5  The plan's "~120 blocks of ~5000 boxes" is 113 blocks of 3930-4909 boxes here (the clean rays need 40081 boxes at r_c = 1/75 instead
+    of 87796 at 1/25).
+O6  dev/e8sheet-measure.wls belongs to the superseded first library variant (section 3, run 1).

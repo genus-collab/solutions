@@ -1,0 +1,57 @@
+[tc-launch] running hg-curve2.wls with args {} under a hard limit of 1200 s
+[hg] root G:/My Drive/Projects/TypeECRC   out G:/My Drive/Projects/TypeECRC/scripts/out/hg
+hg-curve2.wls   Fri 23 Oct 2026 21:33:13
+  order: hbar^-5  (w = 1/hbar = z/(2 nu))
+
+=== T  the thimble expansions as the columns of a formal solution; R^thim in the orthonormal frame   [t = 1. s]
+  Laplace expansions to order hbar^-5 ...
+  done [t = 124.4 s];  c_0 = 2 + s^(-1) + s, -((-1 + s)^2/s);  c_1 = ((1 + s)^2*(1 - 4*s + s^2))/(16*s^2), ((-1 + s)^2*(1 + 4*s + s^2))/(16*s^2)
+PASS  T1 c_0 = (1 + s)^2/s and -(1 - s)^2/s; alpha = -phi'' = -2(1 + s)^2/s at u = 1/(1 + s) and +2(1 - s)^2/s at u = 1/(1 - s) (hg-curve S2d, S3a)
+PASS  T2 both scalar expansions solve the curve-block equation through order hbar^-5 (hg-curve S3b, S3c at this order)
+PASS  T3a P_+- are the idempotents of omega_C *: Mw.P = lambda P, P*P = P (eigenvalues 2 nu s/(1 + s), -2 nu s/(1 - s)); eta(P_+,P_+) = (1 + s)^2/(8 nu^2 s), eta(P_-,P_-) = -(1 - s)^2/(8 nu^2 s)
+PASS  T3b the chosen square roots square to eta(P,P)
+PASS  T3c eta(e~_i, e~_j) = delta_ij, Psi^T eta^-1 Psi = 1 (orthonormal covector frame), and Mcov Psi = Psi diag(lambda_+, lambda_-)
+PASS  T3d the chosen alpha^-1/2 square to 1/alpha at both saddles
+PASS  T3e the covector columns (f/z, d_t f) of both saddles solve z d_t v = M v through order w^4
+PASS  CONTROL: a Laplace coefficient perturbed (c_2 of the saddle + by 1/100): the covector equation fails
+  rho_0 = {{-I, 0}, {0, I}}
+PASS  T4 the leading matrix rho_0 is diagonal and independent of s (the thimble columns are the normalised idempotents up to constants)
+PASS  CONTROL: with the metric eta(1_C,1_C) = 0 instead of 1/(2 nu^2) the leading matrix depends on s (the frame is wrong)
+  rho^_1 = {{-1/16*(1 + s^2)/s, (I/8*(-1 + s^2))/s}, {(I/8*(-1 + s^2))/s, (1 + s^2)/(16*s)}}
+  rho^_2 = {{-1/512*(3 - 10*s^2 + 3*s^4)/s^2, ((-3*I)/128*(-1 + s^4))/s^2}, {((3*I)/128*(-1 + s^4))/s^2, -1/512*(3 - 10*s^2 + 3*s^4)/s^2}}
+PASS  T5a rho^ = 1 + O(w) (its order-0 part is the identity)
+  rho^(-w)^T rho^(w) = {{1, 0}, {0, 1}}
+PASS  T5b unitarity up to a constant diagonal: rho^(-w)^T rho^(w) is diagonal and independent of s through order w^5 (R_C(-z)^T R_C(z) = 1 and rho^ = R_C C(w) with C constant)
+PASS  T5c the off-diagonal entries of rho^ at order w are nonzero and rational in s (they are forced: no constant-diagonal freedom acts on them)
+  rho^ written to G:\My Drive\Projects\TypeECRC\scripts\out\hg\hg-curve2-rho.m
+
+=== P  the calibration R_P1 of non-equivariant P^1 (H*H = q), recursion with the homogeneity gauge, Bessel control   [t = 125.5 s]
+PASS  P1a the P^1 idempotents: eta(P_+-, P_+-) = +-1/(2 r), the chosen roots square to them
+PASS  P1b Psi_P1 is orthonormal and M1 Psi_P1 = Psi_P1 diag(r, -r) (u_+- = +-2 r)
+PASS  P1c Psi_P1^-1 d_t Psi_P1 is antisymmetric with zero diagonal
+  R_P1 (orders z^0..z^2): {{1 - z/(16*r) - (3*z^2)/(512*r^2), ((-1/128*I)*(16*r - 3*z)*z)/r^2}, {((-1/128*I)*z*(16*r + 3*z))/r^2, 1 + z/(16*r) - (3*z^2)/(512*r^2)}}
+PASS  P2a R_P1 solves [dU, R] = z (Psi^-1 d_t Psi R + d_t R) through order z^5 and starts with the identity
+PASS  P2b R_P1(-z)^T R_P1(z) = 1 through order z^5 (symplectic)
+PASS  P2c homogeneity: the coefficient of z^k is a numerical matrix times r^-k
+  Bessel leading matrix: {{Sqrt[2], 0}, {0, Sqrt[2]}}
+PASS  P3a the Bessel columns give a diagonal, r-independent leading matrix
+PASS  P3b the Bessel asymptotics of I_0, K_0, normalised to start with the identity, EQUAL R_P1 of the recursion through order z^5: the homogeneity gauge is the Bessel one, with no further constant
+PASS  CONTROL: a Bessel coefficient perturbed (b_2 + 1/100): the comparison with R_P1 fails
+PASS  CONTROL: the recursion with a nonzero integration constant at every order (diagonal + 1/100) is unitary-violating or differs from Bessel
+
+=== L  the literal candidate R_P1(q) D_(2 nu - 2 omega_C) at the mirror point sqrt q = 2 nu artanh s   [t = 125.80000000000001 s]
+PASS  L0 u_+ - u_- = 8 nu artanh(s) exactly (hg-lrc L2), so the P^1 point is sqrt q = 2 nu artanh(s), transcendental in s
+PASS  L1a the Stirling content of D: its scalar part is exp(-S(hbar)) and its nilpotent part is -(2 omega_C/z) sum_j B_2j hbar^-2j/(2j) (hg-tails T3 identity)
+  order-w off-diagonal entries:  rho^_1[1,2] = (I/8*(-1 + s^2))/s;  (D R_P1)_1[1,2] = (I/24*(-3 + 2*s*ArcTanh[s]))/ArcTanh[s];  (R_P1 D)_1[1,2] = (I/24*(-3 + 2*s*ArcTanh[s]))/ArcTanh[s]
+                                 rho^_1[2,1] = (I/8*(-1 + s^2))/s;  (D R_P1)_1[2,1] = (I/24*(-3 + 2*s*ArcTanh[s]))/ArcTanh[s];  (R_P1 D)_1[2,1] = (I/24*(-3 + 2*s*ArcTanh[s]))/ArcTanh[s]
+PASS  L1b the forced off-diagonal entries at order w of the two literal candidates differ from those of rho^ (both orderings): the literal reading is excluded
+PASS  L1c the differences contain artanh(s) (the transcendental dependence of R_P1 on the mirror point), while rho^ is algebraic in s
+  with sqrt q = 2 nu s instead: (D R_P1)_1[1,2] = (I/24*(-3 + 2*s^2))/s;  (R_P1 D)_1[1,2] = (I/24*(-3 + 2*s^2))/s
+PASS  L2 with the algebraic stand-in sqrt q = 2 nu s the order-w off-diagonal entries still differ from rho^'s (both orderings)
+  the canonical R_C of the twisted theory must come from the Coates-Givental operator by Birkhoff factorisation (next step);
+  rho^ (the thimble side, R_C up to a constant diagonal) is in hg-curve2-rho.m for that comparison.
+
+=== SUMMARY   [t = 126. s]
+  checks: 28 passed, 0 failed;  controls: 4 of 4 detected;  run time 126. s
+  messages: 0 {}
+ALL CHECKS PASSED

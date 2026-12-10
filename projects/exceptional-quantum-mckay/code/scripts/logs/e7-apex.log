@@ -1,0 +1,91 @@
+[tc-launch] running e7lg-apex.wls with args {7, 6} under a hard limit of 1800 s
+=== e7lg-apex.wls   WMAX = 7  (NV = 14, KO = 7),  a <= 6  so b <= 3
+
+===== PART A: Pi_0 in closed form =====
+    Pi_0 = Lambda_0^h (1/kappa) Int_R cosh(u)^h du,   Int_R cosh(u)^h du = Sqrt[Pi] Gamma[-h/2]/Gamma[(1-h)/2]
+                                                                       = 2^-h Gamma[-h/2]^2/(2 Gamma[-h])
+PASS  PART A: the two Beta/Gamma forms agree (Legendre duplication)
+    symbolic Integrate returns: InputForm[(Sqrt[Pi]*Gamma[-1/2*hh])/Gamma[1/2 - hh/2]]
+PASS  PART A: symbolic Integrate agrees with Sqrt[Pi] Gamma[-h/2]/Gamma[(1-h)/2]
+PASS  PART A: the Beta integral is right, numerically at h = -37/2, -5, -3/2 (35 digits)
+PASS  PART A CONTROL: the same formula with h replaced by h/2 does NOT reproduce the integral, so the check is not vacuous
+    R(z) = Pi_0/(leading) = InputForm[1 - zc/8 + zc^2/128 + (5*zc^3)/1024 - (21*zc^4)/32768 - (399*zc^5)/262144] + O(z^6)
+    first four z-coefficients: InputForm[{1, -1/8, 1/128, 5/1024}]
+PASS  PART A: R(0) = 1 (the leading Laplace term IS the leading term of Pi_0)
+
+[2.1 s] reading cache e7lg-pinch-w7.mx
+PASS  PART B CONTROL: the pinch expansion agrees with e7lg-inner-trans.m on all 34 common (n,q)
+PASS  PART B CONTROL is not vacuous: a corrupted coefficient IS detected
+
+PASS  C12: the pinch curvature is k = sigma kappa^2 and Lambda_0 = 2 sigma, so k/Lambda_0 = kappa^2/2 exactly -- this is what makes the leading Laplace term sheet-independent after normalisation
+    C12:  Lambda_0 = 2, kappa = 12, k = 144;   Pi_0 = Lambda_0^h (1/12) Sqrt[Pi] Gamma[-h/2]/Gamma[(1-h)/2]
+PASS  C12: Pi_0 / (its leading Laplace term Lambda_0^h Sqrt[Pi Lambda_0/(-h k)]) is the UNIVERSAL Sqrt[zeta] Gamma[zeta]/Gamma[zeta+1/2], zeta = -h/2: the same function on all three sheets, kappa and the branch factor Lambda_0^h both cancelling
+PASS  C12 CONTROL: flipping the sign of Lambda_0 in the leading Laplace term does NOT give R (it turns the square root imaginary)
+PASS  C12: A_0(0) = 1 -- the prefactor identity of e7lg-assemble.wls, Sqrt[s] Sqrt[Pi/(-p k)] = Sqrt[Pi Lambda_0/(-h k)] with p = h s/Lambda_0, so the pinch's leading term IS Pi_0's leading term
+PASS  C4: the pinch curvature is k = sigma kappa^2 and Lambda_0 = 2 sigma, so k/Lambda_0 = kappa^2/2 exactly -- this is what makes the leading Laplace term sheet-independent after normalisation
+    C4:  Lambda_0 = 2, kappa = 4, k = 16;   Pi_0 = Lambda_0^h (1/4) Sqrt[Pi] Gamma[-h/2]/Gamma[(1-h)/2]
+PASS  C4: Pi_0 / (its leading Laplace term Lambda_0^h Sqrt[Pi Lambda_0/(-h k)]) is the UNIVERSAL Sqrt[zeta] Gamma[zeta]/Gamma[zeta+1/2], zeta = -h/2: the same function on all three sheets, kappa and the branch factor Lambda_0^h both cancelling
+PASS  C4 CONTROL: flipping the sign of Lambda_0 in the leading Laplace term does NOT give R (it turns the square root imaginary)
+PASS  C4: A_0(0) = 1 -- the prefactor identity of e7lg-assemble.wls, Sqrt[s] Sqrt[Pi/(-p k)] = Sqrt[Pi Lambda_0/(-h k)] with p = h s/Lambda_0, so the pinch's leading term IS Pi_0's leading term
+PASS  C6: the pinch curvature is k = sigma kappa^2 and Lambda_0 = 2 sigma, so k/Lambda_0 = kappa^2/2 exactly -- this is what makes the leading Laplace term sheet-independent after normalisation
+    C6:  Lambda_0 = -2, kappa = 6, k = -36;   Pi_0 = Lambda_0^h (1/6) Sqrt[Pi] Gamma[-h/2]/Gamma[(1-h)/2]
+PASS  C6: Pi_0 / (its leading Laplace term Lambda_0^h Sqrt[Pi Lambda_0/(-h k)]) is the UNIVERSAL Sqrt[zeta] Gamma[zeta]/Gamma[zeta+1/2], zeta = -h/2: the same function on all three sheets, kappa and the branch factor Lambda_0^h both cancelling
+PASS  C6 CONTROL: flipping the sign of Lambda_0 in the leading Laplace term does NOT give R (it turns the square root imaginary)
+PASS  C6: A_0(0) = 1 -- the prefactor identity of e7lg-assemble.wls, Sqrt[s] Sqrt[Pi/(-p k)] = Sqrt[Pi Lambda_0/(-h k)] with p = h s/Lambda_0, so the pinch's leading term IS Pi_0's leading term
+[2.3000000000000003 s] PART A/B done
+
+===== PART C: the marginal coefficients m_b =====
+PASS  C12: every layer used, to weight 7, is complete in the expansion
+PASS  C12: the solved sheet annihilates the pinch equation through order eps^6
+--- C12   (a <= 6, b <= 3)
+    [V^(a+2)] Phi_a         = InputForm[{0, -3456, 0, 663552/5, 0, -203046912/35}]
+    Lambda_0 [v^(a+2)] log cosh(kappa v) = InputForm[{0, -3456, 0, 663552/5, 0, -203046912/35}]
+PASS  C12: the top coefficient of Phi_a is exactly Lambda_0 [v^(a+2)] log cosh(kappa v), i.e. p Phi|_top = h log(Lambda_0(v)/Lambda_0): the marginal data is the tau = 0 phase and nothing else
+PASS  C12: that check is not vacuous (some top coefficient is nonzero)
+    m_b (b = 0..3) = InputForm[{1, -1/8, 1/128, 5/1024}]
+    [z^b] R(z)            = InputForm[{1, -1/8, 1/128, 5/1024}]
+PASS  C12: THE APEX CANCELLATION -- m_b = [z^b] R(z) EXACTLY (symbolically, in a, b, c) for b = 0..3: the marginal series is precisely Pi_0's own expansion, so A_0(0) = 1 and A_k(0) = 0 for k >= 1
+PASS  C12: m_0 = 1, i.e. A_0(0) = 1 with the prefactor of e7lg-assemble.wls
+PASS  C12: the m_b are pure NUMBERS -- all dependence on the direction (a,b,c) cancels, as it must since R(z) is direction-independent
+PASS  C12: m_b is unchanged when every Phi_a is replaced by its TOP monomial alone -- the marginal line sees only the large-V (outer) data, which is why it must reproduce Pi_0
+PASS  C12: CONTROL 1 -- perturbing ONE marginal coefficient ([V^4] of Phi_2, by 1) breaks the agreement
+PASS  C12: CONTROL 2 -- the WRONG sign of Lambda_0 (which flips both p's sign and (Lambda_0/2)^b) breaks the agreement
+    CONTROL 3: the NON-marginal (a,b) = (2b, b-1) coefficients = InputForm[{(3*(7*a + 15*b + 24*c))/32, (-9*(21*a + 5*b + 32*c))/4096, (-15*(175*a + 903*b + 1152*c))/262144}]
+PASS  C12: CONTROL 3 -- substituting the NON-marginal (2b, b-1) coefficient for the marginal one does NOT reproduce R(z)
+PASS  C4: every layer used, to weight 7, is complete in the expansion
+PASS  C4: the solved sheet annihilates the pinch equation through order eps^6
+--- C4   (a <= 6, b <= 3)
+    [V^(a+2)] Phi_a         = InputForm[{0, -128/3, 0, 8192/45, 0, -278528/315}]
+    Lambda_0 [v^(a+2)] log cosh(kappa v) = InputForm[{0, -128/3, 0, 8192/45, 0, -278528/315}]
+PASS  C4: the top coefficient of Phi_a is exactly Lambda_0 [v^(a+2)] log cosh(kappa v), i.e. p Phi|_top = h log(Lambda_0(v)/Lambda_0): the marginal data is the tau = 0 phase and nothing else
+PASS  C4: that check is not vacuous (some top coefficient is nonzero)
+    m_b (b = 0..3) = InputForm[{1, -1/8, 1/128, 5/1024}]
+    [z^b] R(z)            = InputForm[{1, -1/8, 1/128, 5/1024}]
+PASS  C4: THE APEX CANCELLATION -- m_b = [z^b] R(z) EXACTLY (symbolically, in a, b, c) for b = 0..3: the marginal series is precisely Pi_0's own expansion, so A_0(0) = 1 and A_k(0) = 0 for k >= 1
+PASS  C4: m_0 = 1, i.e. A_0(0) = 1 with the prefactor of e7lg-assemble.wls
+PASS  C4: the m_b are pure NUMBERS -- all dependence on the direction (a,b,c) cancels, as it must since R(z) is direction-independent
+PASS  C4: m_b is unchanged when every Phi_a is replaced by its TOP monomial alone -- the marginal line sees only the large-V (outer) data, which is why it must reproduce Pi_0
+PASS  C4: CONTROL 1 -- perturbing ONE marginal coefficient ([V^4] of Phi_2, by 1) breaks the agreement
+PASS  C4: CONTROL 2 -- the WRONG sign of Lambda_0 (which flips both p's sign and (Lambda_0/2)^b) breaks the agreement
+    CONTROL 3: the NON-marginal (a,b) = (2b, b-1) coefficients = InputForm[{(7*a + 15*b - 24*c)/32, (-3*(21*a + 5*b - 32*c))/4096, (-5*(175*a + 903*b - 1152*c))/262144}]
+PASS  C4: CONTROL 3 -- substituting the NON-marginal (2b, b-1) coefficient for the marginal one does NOT reproduce R(z)
+PASS  C6: every layer used, to weight 6, is complete in the expansion
+PASS  C6: the solved sheet annihilates the pinch equation through order eps^6
+--- C6   (a <= 6, b <= 3)
+    [V^(a+2)] Phi_a         = InputForm[{0, 216, 0, -10368/5, 0, 793152/35}]
+    Lambda_0 [v^(a+2)] log cosh(kappa v) = InputForm[{0, 216, 0, -10368/5, 0, 793152/35}]
+PASS  C6: the top coefficient of Phi_a is exactly Lambda_0 [v^(a+2)] log cosh(kappa v), i.e. p Phi|_top = h log(Lambda_0(v)/Lambda_0): the marginal data is the tau = 0 phase and nothing else
+PASS  C6: that check is not vacuous (some top coefficient is nonzero)
+    m_b (b = 0..3) = InputForm[{1, -1/8, 1/128, 5/1024}]
+    [z^b] R(z)            = InputForm[{1, -1/8, 1/128, 5/1024}]
+PASS  C6: THE APEX CANCELLATION -- m_b = [z^b] R(z) EXACTLY (symbolically, in a, b, c) for b = 0..3: the marginal series is precisely Pi_0's own expansion, so A_0(0) = 1 and A_k(0) = 0 for k >= 1
+PASS  C6: m_0 = 1, i.e. A_0(0) = 1 with the prefactor of e7lg-assemble.wls
+PASS  C6: the m_b are pure NUMBERS -- all dependence on the direction (a,b,c) cancels, as it must since R(z) is direction-independent
+PASS  C6: m_b is unchanged when every Phi_a is replaced by its TOP monomial alone -- the marginal line sees only the large-V (outer) data, which is why it must reproduce Pi_0
+PASS  C6: CONTROL 1 -- perturbing ONE marginal coefficient ([V^4] of Phi_2, by 1) breaks the agreement
+PASS  C6: CONTROL 2 -- the WRONG sign of Lambda_0 (which flips both p's sign and (Lambda_0/2)^b) breaks the agreement
+    CONTROL 3: the NON-marginal (a,b) = (2b, b-1) coefficients = InputForm[{(-3*(7*a - 15*b))/(32*Sqrt[2]), (9*(21*a - 5*b))/(4096*Sqrt[2]), (105*(25*a - 129*b))/(262144*Sqrt[2])}]
+PASS  C6: CONTROL 3 -- substituting the NON-marginal (2b, b-1) coefficient for the marginal one does NOT reproduce R(z)
+
+done in 898.6 s.   52 checks passed, 0 failed.
+ALL CHECKS PASSED

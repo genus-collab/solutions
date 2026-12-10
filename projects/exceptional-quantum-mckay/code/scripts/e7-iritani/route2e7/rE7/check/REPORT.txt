@@ -1,0 +1,178 @@
+INDEPENDENT REVIEW OF THE EXACT R_E7 PROOF CHAIN (Pi = R(q) T on (0, 6], type E7, Iritani form)
+=================================================================================================
+Reviewer folder F = <scratch>/scratchpad/e7rev-R
+(all my scripts, logs and outputs are there; nothing was written into the project; every kernel run went through work/e6i/run-wl-par.sh,
+limit <= 540 s, at most two of my kernels at once).
+Reviewed: work/route2e7/rE7/notes/R-E7-proof.txt (version of 6 Oct 17:25, with the per-ray constants), e7-orb-body.wls, e7-sheet-body.wls,
+e7-basis-body.wls, e7-R-body.wls and their logs (e7-orb.log, e7-sheet.log, e7-sheet-2.log, e7-sheet-3.log, e7-basis.log, e7-R.log); the E6 model
+(sec16-04-lambda.tex: lem:E6Icover ... prop:E6Idecomp; sec16-02-partB.tex: def:E6Irays, lem:E6Irays; main_E_backup.tex thm:E6analyticV);
+the final tracker run cluster/e7-track-final (start.m, start-theory.m, 25 job results, assembly.m, VERDICT.txt, e7-start-theory.wls,
+vtrack-start.wls header, vt-arith.wl, e7-defdata.m); Part B (work/eki/e7lg-rays.wls header and log, data/e7lg-rays.m); op7's route2e7-op.m.
+
+VERDICT: CONFIRMED_WITH_GAPS
+  No CRITICAL and no MAJOR finding.  The claim Pi = R(q) T on (0, 6] with the stated 8x8 R(q), det R = 16 q^22, is reproduced by an independent
+  second implementation (B1: labels by W-transport, a different method from the author's slope balls; R equal to op7's R in all 64 entries),
+  the class replay is reproduced by independent code (B2), and a determined attempt to break the certified sheet-lemma inequalities (C) found no
+  violated bound (about 3,000 box-bound tests at tube points, 1,360 zero-location tests and 290 end tests over the eight rays).  The gaps are MINOR statement/documentation gaps in the notes (listed below);
+  none affects the truth of the claim.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+(A) ADVERSARIAL REVIEW OF THE NOTES, LEMMA BY LEMMA
+-------------------------------------------------------------------------------------------------------------------------------------------
+1. Covering (lem:E6Icover).  Rank-generic as claimed (Bourbaki VI.3.4, Chevalley, Steinberg via the affine Weyl group; the Coxeter-number
+   argument in (d)).  xi is off the walls (0 < beta.marks < 48 for positive beta; checked in B1).  HOLDS.
+2. Curve.  The product formula is an [INPUT] (curve = charpoly of the 56 by construction, user).  Exact facts (E1), (E2) re-run by the author
+   (e7-sheet-3.log) and numerically by me (e7rev-C-1.log: (E2) at a random y to 41 digits).  My B1 adds a 60-digit numerical consistency
+   check: prod over the 56 of (e^{<omega, X'_j - u v>} - mu) = p_3 prod_c (Lambda - Lambda_c) at Lambda = (-1)^j 2 cosh 12u (12 random (j, u, mu),
+   error 0 to 57 digits; wrong-sign control detected).  HOLDS (as an input).
+   NOTE N1 (notes line 32): "W(omega_7)" is Bourbaki's labelling; in the project's labelling (Cart of e7-group-data.m) the 56 is the orbit of
+   omega_6 (mark 1); orbit sizes of omega_1..omega_7: {126, 2016, 10080, 4032, 756, 56, 576} (e7rev-B1.log).
+3. Critical values.  Labels at the cluster points are certified by the start theory (A1)-(A3), (B); I re-checked the ball overlaps myself from
+   start-theory.m and start.m: each wall-slope ball meets exactly ONE of the eight V_b(0), the one of its own label, least gap 10.24 (B1).  HOLDS.
+4. Thimbles, strings, taut strings.  Rank-generic; the E7 event types (p = 2 and p = 4 group inserts, 8 inserts creating hairpins, one
+   release) are covered by lem:E6Itaut (b), (c): an insert whose obstacle is also an earlier bend (creating a hairpin) satisfies (b)'s
+   hypotheses (the obstacle is an END point of the other edge, not an interior point).  The geometric event conditions are [CERT] and were
+   not re-derived by me; their bookkeeping is (B2).  HOLDS.
+   NOTE N2 (notes line 45): the release interval is [0.0518908736402236, 0.0518908736402282] (ev-01/result.m, tlo = 57054618942881/1099511627776000),
+   i.e. t = 0.051891 to six digits, not "0.051892".  Far-end switch t* = 0.28628 and the group inserts at t* confirmed; group sizes {2,4,4,2,2,2,2}.
+5. Data at the orbifold point.  Re-derived independently in B1 (below), including the labels by a different method.  HOLDS.
+6. Sheet lemma.  The Rouche argument is correct as written in e7-sheet-body.wls: main term >= (4/9) A B_j B_j' rho on |Lambda - Lambda_B| = rho
+   <= rho0 = min(L/5, B_j/3, B_j'/3); perturbation <= |y - y0| F with F = (36/25)E_2 L^2 + (6/5)E_1 L + E_0 (|Lambda| <= 6L/5), E_n from the
+   Taylor-coefficient sums K_{n,i} valid for |y - y0|_max <= 1 (r_* <= 1 is enforced); the "<= rho1" conclusion follows by letting rho decrease
+   to rho1.  The factorisation Lambda_k - Lambda_j = (mu^k - mu^j)(1 - mu^-(k+j)) gives |.| = |mu^|k-j| - 1| |mu^(k+j) - 1| / |mu|^max(k,j)
+   (checked by hand).  End bounds: A >= alpha R^34, B_j >= beta_j R^max(k,j), L in [lm, lp] R^k, F <= Phi R^G, gap = 34 + k + sum max - G =
+   1 (k = 4), 2 (k = 6); reEnd and dEnd derivations checked by hand.  Palindromy: P(mu) - P0(mu) and P0(mu) both scale by |mu|^56 under mu -> 1/mu
+   and Lambda_B(mu) = Lambda_B(1/mu), so the Rouche inequality at Re u <= -2 is equivalent to the one at 1/mu.  Box cover: boxes of side h = eps/2
+   tile [-2-h, >= 2+h] x [-eps-h, >= r_k+eps]; a tube point's box centre is within h/sqrt2 of it, so its distance to the path is < eps + h/sqrt2
+   < eps + h (selection threshold); the machine-number margin is (1 - 1/sqrt2) h ~ 5e-4.  The cover is complete.  The special points (E5) are
+   complete (C, part 1).  The detour radius r_k = 6/(5k) brings Part B's half-circle within 0.0142 ({4,2}) and 0.0255 ({6,9}) of component
+   crossings, hence the thin tubes and r_* = 8.76e-9; this is a feature of Part B's path, not a defect.  HOLDS (all inequalities survived C).
+   NOTE N3: e7-sheet-2.log ends "SOME CHECKS FAILED" (the obsolete threshold Re > 1/2 at line 140 of the then-current e7-sheet.wls; the box
+   cover reaches beyond the tube, min Re ~ 0.40); the body was corrected to the threshold the lemma uses (1/4) and e7-sheet-3.log (same
+   constants) ends "ALL CHECKS PASSED" (13 checks, 4/4 controls).  The notes should cite e7-sheet-3.log as the certificate.
+   NOTE N4: e7-sheet-body.wls:41, e7-orb-body.wls:80, e7-basis-body.wls:20 set "$VTBits = 300" on the same input line as Get[vt-arith.wl];
+   the symbol is parsed as Global`$VTBits before the package loads (the $VTBits::shdw message in every log), so the setting is INEFFECTIVE and
+   the ball arithmetic runs at the package default of 400 bits.  Harmless (more precision; all enclosures remain valid); cosmetic.
+   MINOR M1 (notes lines 66-74): D_k is used ("|Lambda -+ 2| > D_k/2") but not defined in section 6 (it is the script's dMin, the least
+   |Lambda_B -+ 2| over the box cover); and the completeness argument of the box cover (above) is not written in the notes.  State both.
+7. Forced-coefficient PL lemma.  Steps 1-5 transfer: Step 1 (identically vanishing factor; omega^- unique; vertical-line weights give
+   mu_* - mu_* e^u, not identically 0; wall avoidance via Lemma 1(a) at X = xi and D_k > 0, which is equivalent to E6's direction since a
+   fibre meets a wall iff all its points do); Step 2 (s_{k,m} on the left end, g s_{k,m} on the right end, g X'_j = X'_j mod the lattice, g v = -v);
+   Step 3 (tail coefficient <beta, v>/12); Step 4 (U = {Re((-1)^m Lambda) > 1/4} is convex, contains the cluster (roots within d_c ~ 0.48 of
+   (-1)^m 2), the path's projection [BALL], b_*, rho_beta; excludes 0 and the other cluster; the letter computation uses only orthogonality and
+   the freeness of W on the fibre over b_*); Step 5 (g omega^- - omega^- = sum m_beta beta).  HOLDS.
+   MINOR M2 (notes line 94): the statement lists |u(X) - y0| < r_* and the roots within d_c of +-2, but omits the hypothesis X in V_0 (within
+   each cluster the roots simple with pairwise distinct imaginary parts) under which the rays rho_beta are disjoint and miss the other roots,
+   i.e. under which T^{(k,m)}_beta is defined (lem:E6IPL is stated for X in V_0), and the "after shrinking V_1" conditions of Steps 2-3.  Add them.
+8. Normalisation.  The structural band argument is correct: obstacles of the cluster at height index k0 have heights differing from the start
+   by Theta(t) (distinct certified slopes), both graphs stay within O(t^2) (in fact O(t^3)) of the start height over the abscissae O(t^2)
+   (or O(t)) of those obstacles, other obstacles are ~pi away; the vertical interpolation is a homotopy avoiding obstacles; the far ends lie
+   in H(X).  Height index: m - k0(b) even; sigma_b + 2 nStart(b) = k0(b) certified (e7-R (1)); the start piece certifies the principal branch
+   and the validity of the straight strings on (0, 1/10000] (vtrack-start.wls header items (2), (4)).  The certified check at t = 1/10000
+   (e7-basis.wls) is logically sound (side tests for P_b via Im((-1)^k0 u_c) vs Im w at |u_c| > |u_b|, for S_b via the cross product; band
+   bound |arg w| <= |Im w|/Re w); it is a supplementary check, the proof is the structural argument at t < t_PL.  HOLDS.
+   NOTE N5 (notes line 121): "the slopes are imaginary" is asserted without proof.  It is true and provable: since w0 = -1 in W(E7), xi is
+   imaginary and d real, u(X(t))* = u(X(-t)), so the slope multiset is invariant under s -> -conj(s); the certified balls are tiny, near the
+   imaginary axis and >= 10 apart, so each slope is fixed: Re s_b = 0.  (Only distinct imaginary parts are needed, and the certified balls show
+   that directly.)
+9. Continuation.  The thimbles are holomorphic on a connected neighbourhood W_J of {X(t) : 0 < t <= 6} (simple nonzero roots [CERT]).
+   MINOR M3 (notes line 128, "[HAND; transfers verbatim]"): lem:E6Icont(b) uses that Pi_k is holomorphic on the tube W (ssec:E6Iframe, i.e.
+   Part B (c) for E6: twisted periods continued in V_W).  For E7 the notes do not cite the analogue.  The identity Pi = R T on (0, 6] is still
+   true if Pi_{k,m} is read as the analytic continuation of Part B's ray period along the path (R T supplies it, W_J being connected and
+   containing X(t) for small t where Pi is the integral) -- say so explicitly, or cite the E7 framework statement that Part B's E7 ray
+   periods are twisted periods continued on the tube (needed anyway for the later large-radius step R M = A^-1_pred, which is OPEN).
+10. Proposition.  R recomputed (B1) equals the notes' matrix and op7's R; det R = 16 q^22.
+   NOTE N6 (notes lines 143-144): the displayed matrix has a stray "..." and the tag "[rows 7, 8 in e7-orb.log]" between rows 6 and 7; no row
+   is missing (the eight rows shown are complete and correct).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+(B1) SECOND IMPLEMENTATION OF STEP 1, LABELS BY W-TRANSPORT     script F/e7rev-B1.wls, log F/logs/e7rev-B1.log, output F/e7rev-B1-out.m
+-------------------------------------------------------------------------------------------------------------------------------------------
+Own code from the definitions: the 126 roots generated as the W-orbit of alpha_1 (= the file's posRoots), the 56 as the W-orbit of omega_6
+(= e7-orbits.m's 6th orbit; self-dual, sums to 0); v = -(alpha_1 + 2 alpha_3 + alpha_5), x-coordinates (-2,3,-4,3,-2,1,2); line points
+q_j = -marks/48 + (2j+1) v_x/48.  Per chosen ray {k, m} and EACH of the 12 line points of the right parity (96 points): Phi_*^+ (5 or 3
+orthogonal roots, <beta, v> != 0), g = prod s_beta (g v = -v, g fixes X'_j mod the lattice, g omega^- = omega^+), the unique omega^- (and
+omega^+), m_beta = -<omega^-, beta> in {-1, 0, 1}, sum m_beta <beta, v> = 24/k, |<beta, v>| = dim b(beta).
+LABELS: certified wall labels at x0(+2) = (-marks + v_x)/48 and x0(-2) = (-marks - v_x)/48 (start theory + my own ball-overlap re-check), then
+W-TRANSPORT: every point reduced to the fundamental alcove of the affine Weyl group (s_1..s_7 and the affine reflection in theta.q = 1),
+tracking the linear part M; q_j and x0 have the same alcove point, and w = M_j^-1 M_0 maps the walls of x0 onto Phi_*(q_j) (checked), so the
+label of beta at q_j is the label of w^-1 beta at x0.  Alcove points: x0(+2) -> (1/12,0,1/6,0,1/12,0,0) = -x0(+2), x0(-2) -> (0,1/8,0,1/8,0,1/24,1/12)
+= -x0(-2) (consistent with w0 = -1).
+RESULTS: 36 checks passed, 0 failed; 11 of 11 controls detected.  Choice independence at all 12 line points per ray.
+  R (rows {4,0},{4,3},{6,0},{6,6},{6,9},{4,4},{4,1},{4,2}; columns 1, 1', 2, 2', 2'', 3, 3', 4):
+    {0,1,0,0,1,0,1,0}, {0,0,q^2,0,0,0,0,q^2}, {0,-1,0,0,1,0,1,0}, {-q^6,0,0,0,q^6,q^6,0,0}, {0,0,q^8,q^8,0,0,0,0}, {q^4,0,0,0,q^4,q^4,0,0},
+    {0,0,0,1,0,0,0,1}, {0,0,0,0,0,q^2,q^2,0};   det R = 16 q^22.
+  EQUAL to op7's R in all 64 entries (op7's rows checked to be Part B's chosen rays in order via k and mu_* = zeta48^(24m/k); op7's per-ray
+  m_beta and labels equal mine); equal to e7-orb.m's R; the transported labels equal e7-orb's slope-ball labels at all 96 line points
+  (two independent label methods agree).
+  Controls (all detected): omega^+ for omega^-; m_beta sign flipped; labels 3<->3', 2<->2', 1'<->2'' exchanged at the cluster points; wrong-parity
+  line point not in the orbit; k0 = 0 for all labels; a slope ball moved by 10^3 i meets no V ball; cluster points in different orbits and a
+  perturbed point in neither; (i) with the wrong sign of Lambda; op7 row test with two rays exchanged.
+  (During development two of MY comparison checks failed for bookkeeping reasons -- association key order, and op7 storing mu_* as a zeta48
+  exponent and m_beta under "m" -- and were corrected; see e7rev-B1.log for the final run.)
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+(B2) SECOND IMPLEMENTATION OF STEP 6'S REPLAY     script F/e7rev-B2.wls, log F/logs/e7rev-B2.log, output F/e7rev-B2-out.m
+-------------------------------------------------------------------------------------------------------------------------------------------
+Integrity: assembly certified on (0, 6]; the 25 job files and start.m have the sha256 the assembly recorded; VERDICT CERTIFIED (0, 6]; defdata
+pinned.  Every task CERTIFIED and reached T2; tasks tile [1/10000, 6]; the start ends with eight straight strings.  Own replay: inserts at
+"edge"; GROUP inserts ordered by their certified FEET (not the recorded order; feet pairwise disjoint, inside (0, 1); the order equals the
+recorded one in all 7 groups); releases checked against the bend at "bend"; every insert that announces "hairpinAt" checked to produce that
+hairpin (8 of 8); per string the event intervals are nondecreasing (no ordering ambiguity).
+RESULTS: 17 checks passed, 0 failed; 5 of 5 controls detected.  Every recorded bendsBefore, every task's start and end lists agree; counts 61
+records = 60 inserts (7 group inserts, sizes {2,4,4,2,2,2,2}) + 1 release, 72 expanded; the lists at t = 5/4 and t = 6 are the canonical lists;
+the 19 fixed tasks carry no string event; exactly one far-end switch 1 -> 1'.  Agrees with the author's logs/e7-R.log ({61, 72, 7, 1}).
+  Controls (detected): a side flipped; an insert removed; group inserts in reversed foot order; the release at the neighbouring bend; two
+  canonical lists exchanged.
+  Scope: bookkeeping only; the geometric conditions of each event (crossing signs, feet, two-label rule, the release's turn) are [CERT]
+  (tracker and assembler), not re-derived here.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+(C) ATTEMPT TO BREAK THE SHEET-LEMMA INEQUALITIES     script F/e7rev-C.wls, logs F/logs/e7rev-C-1.log ... e7rev-C-8.log, outputs F/e7rev-C-out-*.m
+-------------------------------------------------------------------------------------------------------------------------------------------
+Method: the per-box bound formulas of e7-sheet-body.wls (lines 97-113) replicated with the pinned vt-arith.wl (sha256 06132762..., a copy in
+F), the grid and selection rule replicated; TRUE values computed independently at 50-130 digits.  Author's constants from a snapshot of
+data/e7-sheet.m (run 2; run 3 reproduces them).  Per ray: 54-84 targeted points (the tube points nearest to EVERY special point, corners, top,
+|Re u| = 2 edges) + 300 (400 for {4,2}) random tube points.
+  (1) special points found numerically (NSolve on the squarefree product of p_3, Lambda_k - Lambda_j, Lambda_k, Lambda_k^2 - 4): all on |mu| = 1,
+      least distance to the path = the script's dmin exactly (0.0927, 0.0618, 0.0255, 0.0142) > 4 eps.  PASS all rays.
+  (2) COVER: every targeted and random tube point lies in a SELECTED box.  PASS all rays (control: a grid point 2.5 eps from the path is
+      unselected -- detected).
+  (3) BOUNDS: at every sample the box bounds hold for the true |p_3|, |Lambda_k - Lambda_j|, |Lambda_k| (both sides), |mu|, F, Re((-1)^m Lambda_B),
+      |(-1)^m Lambda_B -+ 2|, r(u), C(u).  PASS all rays.  The bounds are TIGHT (so the test has teeth): min true/bound A 1.010-1.075,
+      B 1.005-1.040, L 1.003-1.027, r 1.07-1.61; max true/bound F 0.94-0.996, C 0.62-0.93 (control: bounds computed with the wrong phase
+      e^{i pi (m+1)/k} are violated -- detected).
+  (4) certified constants vs sampled true extremes: rMid <= min r_true (e.g. {4,2}: 8.76e-9 <= 2.41e-8; {6,9}: 1.21e-8 <= 2.60e-8), cMid >= max C,
+      reMin <= min Re, dMin <= min |.-+2|, reMin > 1/4.  PASS all rays.
+  (5) THE ZERO: at |y - y0|_max = r_*/2 in random complex directions (74-104 points per ray) and at the box-local radius 0.9 r_box(u)
+      (|y - y0| up to 0.82): exactly one root of the cubic within rho0 of Lambda_B, at distance <= rho1 (max dist/rho1 0.09-0.22), |Lambda/Lambda_B
+      - 1| <= C |y - y0|, Re((-1)^m Lambda) > 1/4, |Lambda -+ 2| > dMin/2.  PASS all rays (control: the same direction scaled so that the predicted
+      displacement is 3 rho1 does move the root beyond rho1 -- detected).
+  (6) ENDS at |Re u| = 2, 3, 5, both signs, |Im u| in {0, eps/2, 0.99 eps}: true A, B_j, L, F against alpha R^34, beta_j R^max, [lm, lp] R^k,
+      Phi R^G, and r_true >= rEnd (min r_true/rEnd 2.2-2.4); the zero at |y - y0| = rEnd/2 (0.088 or 0.23) computed DIRECTLY at mu (Re u < 0 without
+      palindromy): |Lambda/Lambda_B - 1| <= cEnd |y - y0| e^{-gap|Re u|} (max ratio to the bound 0.09-0.15), uniqueness within gam R^k, Re > 1/4.
+      PASS all rays.
+  (7) (ray 1) (E4): |c_{n,i}(y) - c_{n,i}(y0)| <= K_{n,i} |y - y0| at random complex y with |y - y0| in {1e-3, 1/2, 1} (equality is attained by
+      coefficients linear in one u_j); (E2) numerically; (E3) exact; K and J replicated equal the author's.  PASS.
+  Totals: ray 1: 21 checks, 3/3 controls; rays 2-8: 18 checks, 3/3 controls each; ALL CHECKS PASSED in all eight logs.
+  RESULT: no certified bound is violated by a true value; no CRITICAL finding.
+  (During development two of MY controls were mis-designed -- a test point outside the grid, and a sensitivity control at a randomly small
+  displacement -- and one of my comments closed early; they were fixed; see the final logs.)
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+NOT RE-DERIVED BY ME (taken as stated): the curve = charpoly of the 56 [INPUT]; D(Lambda; xi) = c8 (Lambda-2)^5 (Lambda+2)^3 and the exact
+coefficients; the validated-tracker certificate (C1, C3, start piece) beyond the integrity checks and the replay; the exactness of 5(i) (only
+my 60-digit consistency check); e7-basis.wls was reviewed (logic sound) but not re-implemented.
+
+FINDINGS SUMMARY
+  CRITICAL: none.   MAJOR: none.
+  MINOR  M1 notes 6 (lines 66-74): define D_k; write the box-cover completeness argument.
+  MINOR  M2 notes 7 (line 94): add the hypothesis X in V_0 (and the "after shrinking" conditions) to the PL lemma's statement.
+  MINOR  M3 notes 9 (line 128): lem:E6Icont(b) used Pi holomorphic on the tube W; for E7 either cite the E7 analogue or state that Pi is
+                                the analytic continuation of Part B's period along the path (which R T supplies).
+  NOTE   N1 notes line 32: W(omega_7) is Bourbaki's label; in the project's Cartan labelling the 56 is W(omega_6).
+  NOTE   N2 notes line 45: release time 0.051891 (interval [0.0518908736402236, 0.0518908736402282]), not 0.051892.
+  NOTE   N3 e7-sheet-2.log fails the obsolete "> 1/2" check; cite e7-sheet-3.log (ALL CHECKS PASSED).
+  NOTE   N4 $VTBits = 300 is ineffective (shadowed); the arithmetic runs at 400 bits; harmless.
+  NOTE   N5 notes line 121: justify "the slopes are imaginary" (w0 = -1 symmetry + certified balls), or use only distinct imaginary parts.
+  NOTE   N6 notes lines 143-144: stray "..." in the displayed R (no row missing).

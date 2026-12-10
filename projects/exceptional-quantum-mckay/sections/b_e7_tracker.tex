@@ -1,0 +1,521 @@
+\section{The validated tracker for type \texorpdfstring{$E_7$}{E7}, and the certificate on
+\texorpdfstring{$(0,6]$}{(0,6]}}\label{app:e7cert}
+
+This appendix describes the computer-assisted proof of \Cref{thm:E7Icert}. The tracker is the port
+\texttt{tracker-v3-e7r} of the reviewed tracker of \Cref{app:tracker} (version $3$) to the eight critical values of type
+$E_7$, with the fixes of its own rigour review (\Cref{app:e7review}; every change is marked \texttt{e7r}). Nothing
+of \Cref{app:tracker} is restated: the lemmas there (\Cref{lem:E6Iballs,lem:E6IKrawczyk,lem:E6Iboundary,lem:E6Idecide,%
+lem:E6Istart,lem:E6Itwolabel}), the criteria (\Cref{app:samearg,app:strings}), the assembly (\Cref{app:assembly}) and
+the review method (\Cref{app:review}) are cited with the substitutions named, and this appendix gives only what differs
+for $E_7$, the $E_7$ inputs, the final run and the review. The notation is that of \Cref{ssec:E7Icomb}, with three
+exceptions: here, as in \Cref{app:tracker}, $s$ denotes the variable of the Taylor models on a subinterval (and, in the
+start regime, $t/R$), not $\re^{-t/2}$; in \Cref{app:e7arith}, $r$ is the radius of the start regime's tail bound, not
+$\re^{-\mathsf x_3(t)/2}$; and in \Cref{app:e7tstar}, $\delta$ is the difference of logarithms of
+\Cref{lem:E6Itwolabel}, not $\re^{-t}$. The labels are in the tracker order $(2,4,2',1,1',2'',3',3)$. As in
+\Cref{app:tracker}, statements called lemmas are proved by hand; the proof of \Cref{thm:E7Icert} consists of these
+lemmas, of the reviewed code that implements the decisions they license, pinned by the hashes of \Cref{tab:E7Ihashes},
+and of the output of the final run, bound to that code and to its data by the same hashes. \Cref{app:e7status} lists
+what is proved by hand, what is machine-certified, what is numerical, and what enters the certificate as an input.
+
+\subsection{Overview}\label{app:e7overview}
+
+\emph{What is computed.} The eight critical values are the roots of $D(\Lambda;t) = \sum_{m=0}^8a_m(t)\Lambda^m$
+(\Cref{lem:E7Isamedisc}); the tracker follows their logarithms $\ell_b(t)$ along $t\in(0,T_0]$, $T_0 = 6$, and certifies
+the events of \Cref{rmk:E7Iconditions} (\Cref{rmk:E6Iconditions} for the $E_7$ data) for the eight labels and the $28$
+pairs. Subintervals, Taylor models in $s = (t-t_m)/\rho$, the decisions on $[-\tfrac12,\tfrac12]$, the default step
+$\rho = 1/100$, $\rho\le t/2$ near $t = 0$ and the halving rule are those of \Cref{app:overview}. What differs: (i)
+eight labels, $D$ of degree $8$ with nine coefficient lists and $a_8 = -27648$ exactly ($K_8 = 0$); (ii) the exponents
+are read in steps of $\tfrac12$: the coefficient file gives $a_m(t) = \sum_{|k|\le2K_m}\hat B_{m,k}\re^{kt/2}$, where
+$\hat B_{m,k} := B_{m,k/2}$ for $k$ even and $\hat B_{m,k} := 0$ for $k$ odd, $\hat B_{m,-k} = \overline{\hat B_{m,k}}$,
+with the exact coefficients $B_{m,M}$ and the bounds $K = (855,753,651,548,444,339,232,122,0)$ of
+\Cref{lem:E7Isamedisc}(b) (so $2K_m = 1710,\dots,244,0$ steps); (iii) the Taylor models have degree $n = 60$ in the jobs
+and in the start ($E_6$: $40$ for the jobs, $30$ for the start), at $400$ bits; (iv) the start regime certifies
+$(0,R/2]$ with $R = 1/5000$ ($E_6$'s $R = 1/500$ fails: there $\|\mathsf V_1\| = 2080$, so the argument $Rs\mathsf
+V_1/\Lambda_0$ of the logarithm series has norm $2.08$, above the bound $15/16$ the start requires); (v) the
+type-specific definitions (labels, walls, clusters, slopes, the start data of the strings, i.e.\ the label $j_o$, as a
+tracker index, of the root at which a string starts ($j_o = b$ for the string of label $b$), $n_{\rm st}$ and $k_0$, the
+canonical lists, the reference events) are a data file \texttt{e7-defdata.m}, loaded by \texttt{e7-def.wl}, which
+refuses to load unless the data file has its pinned hash (\texttt{e7r-1}); (vi) the start theory proves the vanishing of
+the low coefficients exactly (part (C), \Cref{lem:E7Istart}); (vii) the assembler replays the string events, checks the
+far-end switch and binds the theory's inputs, the code is pinned by a list of hashes and the verdict is printed from
+files only (\Cref{app:e7assembly}); (viii) there is no link block (the record \texttt{link} is \texttt{None}): the link
+to the large-radius analysis is \Cref{lem:E7Iencl}(c), certified outside the tracker on the balls the tracker delivers
+at $t_1 = 5$ (\Cref{thm:E7Icert}(d)); (ix) the evolve pieces after the first start from seed bend lists (the files
+\texttt{start-thim7-*.m}, non-rigorous guesses taken from the classes construction, refuted if wrong: the job validates
+its seed, and the assembly requires it to equal the end lists of the previous piece).
+
+\begin{sloppypar}
+\emph{Programs and data.} \texttt{vt-arith.wl} and \texttt{vt-events.wl} are byte-identical to the $E_6$ files;
+\texttt{vt-core.wl} (coefficient models, root enclosures, the decision procedure) reads the exponent step from the
+coefficient file; \texttt{e7-def.wl} with \texttt{data/e7-defdata.m}; \texttt{vtrack-start.wls} and
+\texttt{e7-start-theory.wls} (the regime $t\to0^+$); \texttt{vtrack-job.wls}; \texttt{vtrack-assemble.wls}. The data are
+the balls \texttt{e7-coef.m} of the exact coefficients, the exact file of the same name with its certificate
+(\Cref{app:e7coef}), the group data \texttt{e7-group-data.m} (the character table of $2O$ and the root data of $E_7$:
+Cartan matrix, marks, positive roots) and the orbit list \texttt{e7-orbits.m} of the start theory, the five seed files,
+and the task list \texttt{tasks.tsv}. \texttt{vt-wall.wl} is loaded and hashed but enters no certified statement. The
+modes are those of \Cref{app:overview}: evolve on $[1/10000,5/4]$, fixed (from the canonical lists, no event allowed) on
+$[5/4,6]$.
+\end{sloppypar}
+
+\subsection{Arithmetic}\label{app:e7arith}
+
+\begin{sloppypar}
+\Cref{lem:E6Iballs} applies unchanged (\texttt{vt-arith.wl} is the reviewed $E_6$ file, hash \texttt{06132762}\dots).
+The half-integer step enters exactly where the exponents enter. On a subinterval the coefficient model is $a_m(t_m+\rho
+s) = \sum_kw_k\re^{x_ks}$, with $w_k = \hat B_{m,k}\re^{kt_m/2}$ and $x_k = k\rho/2$, truncated at degree $n$ with the
+remainder
+\[
+\sum_k|w_k|\,\frac{(|k|\rho/2)^{n+1}}{(n+1)!}\,\re^{K_m\rho},
+\]
+by $|\re^z-\sum_{j\le n}z^j/j!|\le|z|^{n+1}\re^{|z|}/(n+1)!$ and $|z|\le|k|\rho/2\le K_m\rho$ on $|s|\le1$; and the
+start regime's Taylor sums are $S_{m,i} = \frac1{i!}\sum_k\hat B_{m,k}(k/2)^i$, with the tail bound $\sum_{i\ge
+i_0}|S_{m,i}|r^i\le2\sum_{k\ge1}|\hat B_{m,k}|(kr/2)^{i_0}\re^{kr/2}/i_0!$ for a radius $r>0$ (the start takes $r = R$;
+the review re-derived both and matched them to the code line by line). Every odd $k$ carries an exactly zero ball ($a_m$
+is a Laurent polynomial in $\re^t$), so the half-integer representation is redundant but correct. The division by $s$ of
+\Cref{lem:E6Iballs} is used, as for $E_6$, only in the start regime.
+\end{sloppypar}
+\subsection{The coefficients}\label{app:e7coef}
+
+The tracker reads the $7897$ balls of \Cref{lem:E7Isamedisc}(c), one for each $\hat B_{m,k}$ with $0\le k\le2K_m$ (radii
+at most $2^{-359.28}$; the file records the hash \texttt{359e0408}\dots\ of the exact file it was made from), and forms
+the balls of $\hat B_{m,-k} = \overline{\hat B_{m,k}}$ by conjugation. The exact coefficients
+$B_{m,M}\in\bbZ[\zeta_{96}]$ and their certificate are described in the proof of \Cref{lem:E7Isamedisc}: the family
+route modulo $22$ primes $p\equiv1\pmod{3456}$ below $2^{26}$ (product $2^{571.90}$), $32$ embeddings of $\zeta_{96}$
+and $3456$ samples per prime (\texttt{e7coef-lib.wl}, \texttt{e7coef-task.wls}, \texttt{e7coef-prime.wls},
+\texttt{e7coef-crt.wls}; $704$ task logs and $22$ combination logs, all passed), the Chinese remainder theorem with
+symmetric residues, and the exact coordinate bound $2^{478.42}<(\prod p-1)/2 = 2^{570.9}$, obtained from Rouch\'e's
+theorem at $|\Lambda| = 3/10$, $|\mu| = 9$, the estimate $|a_m|\le164^{63}(10/3)^m$ by Cauchy's inequality, Fourier
+inversion on $|\re^{t/2}| = 1$ for every embedding and $\|V^{-1}\|_\infty\le2$ from the Gram matrix of Ramanujan sums
+(the review replaced the floating-point steps of the original bound \texttt{e7-bound.wls} by this exact derivation); the
+largest actual coordinate is $69082728058 = 2^{36.008}$. The enclosure of every $B_{m,M}$ and of its conjugate in its
+ball was proved independently of \texttt{vt-arith.wl} (exact rational enclosures of $\cos$ and $\sin$ of $2\pi l/96$
+from isolating intervals; two controls refused).
+
+\emph{What the certificate rests on} (verdict of the review: rigorous after fixes). The arguments and inputs identified
+by the review: (H1) $\bbZ[P]^W = \bbZ[u_1,\dots,u_7]$ \cite[Ch.~VI, \S3, no.~4, Thm.~1]{B02} for the characters $u_i$ of
+the pipeline, which are unitriangular with respect to dominance with positive integer coefficients summing to $\dim =
+133$, $8645$, $365750$, $27664$, $1539$, $56$, $912$ (checked exactly), so that $\mathrm{Disc}\in\bbZ[u]$ and
+$B_{m,M}\in\bbZ[\zeta_{96}]$; (H2) the monomials $u^{\mathbf n}$ of $\mathrm{Disc}$ satisfy $\mathbf
+n\cdot\omega\le2\rho$, whence $\deg_\Lambda D\le8$ and $|M|\le K_m$; (H3) the \emph{input}
+(\Cref{rmk:E7Isamedisccaveat}): with the characters $u$ of the pipeline, $P(\mu,0;u(X)) =
+\prod_\omega(\mu-\re^{\bra\omega,X\ket})$ over the $56$ weights, i.e.\ the curve \eqref{eq:E7P} at $\Lambda = 0$ is the
+characteristic polynomial of the $56$ by construction (its $\Lambda$-dependence is \Cref{lem:E7shift}); it enters the
+coordinate bound only, and it is checked at four random points of the torus over $\bbF_p$, $p = 4612463428099422239$ (a
+false identity would pass with probability at most $2^{-201.75}$), which is consistency evidence, not a proof; (H4) the
+bound; (H5) the specialisation argument of the family route; (H6) the uniqueness of the CRT solution; (H7) the ball
+enclosure and $B_{m,-M} = \overline{B_{m,M}}$ from $w_0 = -1$; (H8) the trust base, Mathematica's exact modular
+arithmetic and the logs. The fixes: the unitriangularity (H1) checked exactly; the exact bound; the balls bound to the
+exact file inside the certificate (\texttt{e7r-15}); the ball file regenerated in a clean run, byte-identical (the log
+of its first generation had been corrupted by a concurrent run). Consistency evidence, not used: the independent Newton
+computation and the fresh prime of \Cref{rmk:E7Isamedisccaveat}; full-length inverse transforms for one prime and one
+embedding, which show no exponent outside $|M|\le K_m$; and the CRT script, re-run, which regenerates the exact file
+byte for byte.
+
+\subsection{Root enclosures}\label{app:e7roots}
+
+\Cref{lem:E6IKrawczyk,lem:E6Iboundary} carry over with seven replaced by eight and ``degree $7$ with $a_7 = 2916$''
+replaced by ``formal degree $8$ with $a_8 = -27648$ exactly'': eight certified simple branches, distinct at one point,
+are distinct on the disc and are all the roots. Their precondition, that the number of labels equals the formal degree
+of the coefficient file, is checked by the job and by the start before any computation (\texttt{e7r-3}, \texttt{e7r-4}).
+At $n = 60$ and $\rho = 1/100$ the review measured the remainders $r_m/\|A_m\|$ of the coefficient models at sample
+subintervals: from $5.6\cdot10^{-21}$ ($m = 0$) to $4\cdot10^{-79}$ ($m = 7$) at $t = 0.285$, from $1.6\cdot10^{-25}$ to
+$3.7\cdot10^{-79}$ at $t = 1.005$, from $1.4\cdot10^{-27}$ to $3.7\cdot10^{-79}$ at $t = 5.905$ and $5.995$ (the core
+tests at $n = 40$ gave $5\cdot10^{-12}$ to $1.7\cdot10^{-7}$ and root failures); the certificate uses on each
+subinterval the remainder computed there. In the final run the task on $[1/1000,1/4]$ halved its step eight times, each
+failed subinterval recovered after one halving: the root model of the label $1$ (slope $-1337\ri$) at $t = 0.0034$,
+$0.0059$, $0.0103$, $0.0181$, $0.0226$ (steps $\rho\le t/2$), those of the labels $2$ and $1'$ at $t = 0.0462$,
+$0.0512$, $0.0562$ ($\rho = 1/100$); no other task halved. The review's inventory of the survey run, whose eight
+halvings are the same, gives the worst $\kappa = 0.187$ (at $t = 0.0042$, right after the first halving) and the worst
+tube radius $\varepsilon = 2.1\cdot10^{-12}$.
+
+\subsection{Event functions, same-argument events, taut strings}\label{app:e7decide}
+
+The decision procedure (\texttt{VTCDecide}) is in \texttt{vt-core.wl}, which differs from the reviewed $E_6$ file (hash
+\texttt{12476a96}\dots, \Cref{tab:E6Ihashes}) only in the coefficient models, where the exponent step enters
+(\Cref{app:e7arith}), and in comments; the review found that no unchanged code uses the exponents, the bounds $K_m$ or
+the degree in a way that bypasses the step or assumes the $E_6$ sizes. So \Cref{lem:E6Idecide} applies unchanged.
+\texttt{vt-events.wl} is byte-identical to the reviewed $E_6$ file (hash \texttt{ee8fb94c}\dots), so the criteria of
+\Cref{app:samearg,app:strings} apply verbatim; the enumerations are generic in the number of labels (all lifts of all
+eight values, the $28$ pairs), and no $E_6$ size is coded. The far end is \eqref{eq:E7Ifarend}, with the height index
+$k_0$ of the string ($0$ for a start over $+2$, $1$ over $-2$). The constant $50$ fixes the taut representatives, not
+the classes, by the two-part argument of the paragraph after \eqref{eq:E7Ifarend}: for each fixed $t$ the half-plane
+right of every obstacle is convex and obstacle-free, so the classes for two constants are identified by the horizontal
+segment joining the two far ends inside it; and, since the start does not lie in that half-plane, the identification is
+anchored as $t\to0^+$ by the thin triangle with vertices the start and the two far ends, which contains no obstacle (the
+cluster obstacles sit at $O(t)$ in non-horizontal directions), so that the continued classes agree for all $t$. The
+start of a string is an obstacle for its edges after the first; no certified $E_7$ event has a string's own start as
+obstacle. The conditions checked are those of \Cref{rmk:E7Iconditions} (that is, of \Cref{rmk:E6Iconditions} for the
+$E_7$ data): (A) for the $28$ pairs and all lifts; (B0) through the far-end specification (\Cref{app:e7tstar}); (B1) for
+every (edge, obstacle) pair, all labels and lifts; (B2) at every non-hairpin bend; in fixed mode on $[5/4,6]$ the lists
+are the canonical ones of \Cref{tab:E7Icanon}.
+
+\subsection{The start regime}\label{app:e7start}
+
+At $t = 0$, $D(\Lambda;0) = -27648(\Lambda-2)^5(\Lambda+2)^3$: a cluster of $k = 5$ at $\Lambda_0 = 2$ (labels
+$1,1',2'',3',3$) and of $k = 3$ at $\Lambda_0 = -2$ (labels $2,4,2'$); $\mathsf v$, $e_{j,i}$ and $\mathsf Q$ are
+defined as in \Cref{app:start}. Let $x_0$ be the point of the torus with $(\bra\alpha_k,x_0\ket)_k =
+2\pi\ri(-\tfrac1{12},0,-\tfrac16,0,-\tfrac1{12},0,0)$ for $\Lambda_0 = 2$ and
+$2\pi\ri(0,-\tfrac18,0,-\tfrac18,0,-\tfrac1{24},-\tfrac1{12})$ for $\Lambda_0 = -2$, i.e.\ $\bra\alpha_k,x_0\ket =
+2\pi\ri(\pm\bra\alpha_k,\mathbf v\ket-\mathrm{marks}_k)/48$ with $(\bra\alpha_k,\mathbf v\ket)_k = (-2,3,-4,3,-2,1,2)$
+(the points $x_0(2) = X'_0$ and $x_0(-2) = X'_{-1}$ of the orbifold-point data of \Cref{ssec:E7Ilambda}), and let
+$\Phi(x_0)$ be the set of roots $\beta$ with $\re^{\bra\beta,x_0\ket} = 1$.
+
+\begin{lem}[the start regime]\genusstatus{AI-verified, awaiting human check}\label{lem:E7Istart}
+For each cluster, $e_{j,i} = 0$ whenever $i+j<k$. Hence $\mathsf Q(\mathsf v;t) = t^{-k}D(\Lambda_0+t\mathsf v;t)$ is a
+polynomial in $\mathsf v$ with coefficients holomorphic in $t$ near $0$, and $\mathsf Q(\mathsf v;0) = \sum_{i+j =
+k}e_{j,i}\mathsf v^j$ is the edge polynomial. Moreover $\mathsf Q(\mathsf v;0) = (-1)^kP_0\prod_{l = 1}^k(a_l\mathsf
+v+b_l)$ with $P_0 = \prod_{\beta\notin\Phi(x_0)} (1-\re^{\bra\beta,x_0\ket})\ne0$ and $a_l,b_l$ as in
+\Cref{lem:E6Istart}, so that $-b_l/a_l$ is the first-order slope of the critical value on the wall of the $l$-th root of
+$\Phi(x_0)$. Here $\Phi(x_0) = \pm\{\tilde\alpha,\alpha_6,\alpha_7,\alpha_4,\alpha_2\}$ (type $5A_1$; the walls of the
+labels $1,1',2'',3',3$ in this order, with $\bra\beta,x_0\ket = 2\pi\ri m$, $m = (-1,0,0,0,0)$) for $\Lambda_0 = 2$ and
+$\Phi(x_0) = \pm\{\alpha_1,\alpha_3,\alpha_5\}$ (type $3A_1$; the walls of $2,4,2'$ in this order, $m = 0$) for
+$\Lambda_0 = -2$. The leading coefficient $e_{k,0} = -27648(\Lambda_0-\Lambda'_0)^{8-k}$, $\Lambda'_0 = -\Lambda_0$ the
+other cluster point, is $-27648\cdot4^3 = -1769472$ at $\Lambda_0 = 2$ and $-27648\cdot(-4)^5 = 28311552$ at $\Lambda_0
+= -2$.
+\end{lem}
+
+\begin{proof}
+First proof (by hand, with exact hypotheses). The proof of \Cref{lem:E6Istart} carries over with $\bbQ(\zeta_{72})$
+replaced by $\bbQ(\zeta_{96})$, $|W(E_6)| = 51840$ by $|W(E_7)| = 2903040$, the clusters $4A_1$, $3A_1$ by $5A_1$,
+$3A_1$, $Y$, $\bbC^6$, \Cref{ssec:E6Ilambda} and \Cref{lem:E6Isamedisc} (in $D = \mathrm{Disc}\circ y$) by $u$,
+$\bbC^7$, \Cref{ssec:E7Ilambda} and \Cref{lem:E7Isamedisc}, and $2916(\Lambda_0-\Lambda'_0)^{7-k}$ by
+$-27648(\Lambda_0-\Lambda'_0)^{8-k}$, its hypotheses being checked exactly by \texttt{e7-start-theory.wls}: (A1) $u(\xi)
+= (-2,3,-3,0,1,0,0)$, $u_i(x_0) = u_i(\xi)$ for $i\ne3$ and $u_3(\xi)-u_3(x_0) = \Lambda_0$, identities in
+$\bbQ(\zeta_{96})$; (A2) $\Phi(x_0)$ equal, as a set, to the walls of the cluster's labels, mutually orthogonal, with
+the stated $m$ ((A2) does not decide which certified root of the start carries which wall of the cluster; that is the
+wall-slope test (2) below, part (B) of the script); (A3) $|W\cdot x_0| = 2903040/2^5 = 90720$ and $2903040/2^3 =
+362880$, so the stabiliser is $(\bbZ/2)^k$, generated by the $k$ reflections (the orbit enumeration is calibrated on the
+orbits of $\omega_j^\vee/100$, of sizes $126$, $2016$, $10080$, $4032$, $756$, $56$, $576$, against the independent
+orbit list; \texttt{e7r-6}). One step is new. For $E_6$ the coordinates $Y_i$ were orbit sums, linear in the
+exponentials; here the characters are $u = F(S)$ with $S$ a vector of $W$-invariant exponential sums (power sums over
+the $56$ and over the roots, the orbit sum of the $576$) and $F$ a polynomial (Newton's identities). In the chart $x =
+x_0+\sum_lz_le_l+\sum_mw_mf_m$, $e_l = \beta_l^\vee/2$, $\bra\beta_l,f_m\ket = 0$, the invariants of the stabiliser are
+$\zeta_l = z_l^2$ and $w$, and $u = G(\zeta,w)$ with
+\[
+\partial G/\partial\zeta_l \;=\; \tfrac18\,\nabla F(S(x_0))\cdot\rd^2S[\beta_l^\vee] ,
+\]
+by the first-order chain rule: $\rd^2u[V] = \nabla F\cdot\rd^2S[V]+\rd^2F(\rd S[V],\rd S[V])$, and the Hessian term
+drops because $\rd S[\beta_l^\vee](x_0) = 0$ ($S$ is even in $z_l$; checked exactly for every wall of both clusters,
+with a non-wall root as control, \texttt{e7r-7}). The Jacobian $J = \rd G(0)$ is invertible, because $(\zeta,w)$ and $u$
+are both holomorphic coordinates on $\bbT/W$ near the image of $x_0$ (\Cref{lem:E7Icover}(c), its orthogonality
+hypothesis being (A2)); the nonzero pivots of the ball $LU$ confirm it. Then $(a_l,b_l) = (-J^{-1}e_3,\,J^{-1}u'(0))_l$
+with $u'(0) = \nabla F\cdot\rd S(\xi)[d]$, and the rest of the argument ($\Delta = (-1)^kP_0\prod_l\zeta_l$ times a
+unit, $D(\Lambda_0+t\mathsf v;t) = O(t^k)$, the factorisation, the identification of the root with slope $-b_l/a_l$ with
+the critical value of the wall $\beta_l$) is that of \Cref{lem:E6Istart}.
+
+Second proof of the vanishing (machine-certified, part (C) of \texttt{e7-start-theory.wls}; it rests on the exact
+coefficient file of \Cref{lem:E7Isamedisc}(b), and so on the input of \Cref{rmk:E7Isamedisccaveat}). The $e_{j,i}$ with
+$i+j<k$ ($15$ at $\Lambda_0 = 2$, $6$ at $\Lambda_0 = -2$), computed exactly in $\bbQ(\zeta_{96})$ from that file, are
+all $0$, and $e_{5,0} = -1769472$, $e_{3,0} = 28311552$ exactly (control: the edge coefficients do not all vanish); with
+$a_8 = -27648$ this gives $D(\Lambda;0) = -27648(\Lambda-2)^5(\Lambda+2)^3$.
+\end{proof}
+
+A quantitative confirmation of the factorisation, not part of either proof: part (B) of the script compares the exact
+edge polynomial, coefficient by coefficient, with the balls of the coefficients of the product
+$(-1)^kP_0\prod_l(a_l\mathsf v+b_l)$ (ratio of radius to coefficient at most $6.8\cdot10^{-76}$ and $10^{-74}$) and
+finds the exact edge polynomial zero on every wall-slope ball; the controls (the sign $(-1)^{k+1}$, $P_0$ replaced by
+$1$, the slopes shifted by $10^{-30}$) are refused (\texttt{e7r-8}). The rigorous use of part (B) is the label test (2)
+below.
+
+\emph{What \texttt{vtrack-start.wls} and \texttt{e7-start-theory.wls} certify} on $(0,R/2]$, $R = 1/5000$, $n = 60$, is
+(1)--(6) of \Cref{app:start} with the $E_7$ data: the coefficients dropped from $\mathsf Q$ are exactly those proved
+zero by part (C) (the script also checks the necessary condition that their balls contain $0$); the label identification
+(2) by the wall slopes of \Cref{lem:E7Istart} (controls: the walls of $3'$ and $3$ exchanged, of $2$ and $2'$ exchanged,
+refused), with the leading coefficients $-1769472$ and $28311552$ in balls of radius $2.6\cdot10^{-70}$ and
+$2.3\cdot10^{-68}$; the principal branch (3) with $\|Rs\mathsf V_b/\Lambda_0\|\le0.14<15/16$ (label $1$, $\|\mathsf
+V_1\| = 1399$) and the sign of $\operatorname{Im}\mathsf V_b$ constant on the cluster at $-2$, the margins to the cut at
+$t = 1/10000$ being $0.0091$, $0.00165$, $0.0061$ for $2$, $4$, $2'$ and about $3.1$ for the other cluster; (4) with
+$|\operatorname{Im}(F_a-F_b)|<0.073$ across the clusters; (5) with $k_0-\sigma_b-2n_{\rm st} = 0$, $\sigma =
+(1,-1,-1,0,0,0,0,0)$, $n_{\rm st} = (0,1,1,0,0,0,0,0)$, and $440$ obstacle-edge pairs times $8$ far-end candidates per
+string, the minimal $|c|$ between $0.0163$ and $0.514$; (6) the balls at $t = R/2 = 1/10000$ (radii at most
+$1.9\cdot10^{-53}$). Two pre-checks were added by the review (\texttt{e7r-4}): the counting condition of
+\Cref{app:e7roots}, and $|\Lambda_0| = 2$ in both clusters, which the straight-string formulas assume. In the final run
+the start made $62$ checks ($113$ s) and the theory $51$ ($18$ of them controls; $350$ s), bound to the start output, to
+the pinned exact coefficients, to the definitions data and to the orbit list by their hashes (\texttt{e7r-9}). Since
+$R/2 = 1/10000$ is exactly the $t_0$ of the stage-1 run and of the classes construction, and the start's end balls equal
+the stage-1 reference row there, the defect found in the $E_6$ start regime cannot recur: there the start's certified
+range had ended below the time at which the classes construction takes the logarithms principal (for $R = 1/1000$, $R/2
+= 1/2000<1/1000$; \Cref{app:review}). See also \Cref{lem:E7Ibranch}.
+
+\subsection{The rule at \texorpdfstring{$t_*$}{t*}, and the release}\label{app:e7tstar}
+
+At $t_*\in[0.2862813591091162,\,0.2862813591091254]$ the real parts of $\ell_1$ and $\ell_{1'}$ cross: the far-end label
+switches from $1$ to $1'$, and in seven strings obstacles that are lifts of $1$ and $1'$ cross an edge whose end points
+are lifts of $1$ and $1'$ simultaneously: the pair $(1,2)$, $(1',-2)$ (sides $+$, $-$) in the strings $2,2'',3',3,1'$
+and the four obstacles $(1,3)$, $(1',-1)$, $(1,2)$, $(1',-2)$ (sides $+,-,+,-$) in the strings $4$ and $2'$ (obstacles
+written $(\text{label},n)$ as in \Cref{tab:E7Istringev}; the result files number the labels $1$--$8$ in the tracker
+order). \Cref{lem:E6Itwolabel} holds for any number of obstacles, and the group rule of \Cref{app:tstar} is applied with
+$k = 2$ and $k = 4$ (the code has no $k = 2$ assumption). In the notation of \Cref{lem:E6Itwolabel}, $a = 1'$ and $b =
+1$, so $\delta = \ell_1-\ell_{1'}$ and $x = \operatorname{Re}(\ell_1-\ell_{1'})$; the edges are $[(1',-1),(1,1)]$ for
+the pairs and $[(1',0),(1,1)]$ for the quadruples; $x>0$ before $t_*$ (the far-end label is $1$), and the certified zero
+$s^*$ of $x$ has the direction $\mathrm{dir}_x = -1$ (the sign of $x$ after $s^*$; \texttt{dirX} in the records). The
+integers of \Cref{lem:E6Itwolabel}, computed exactly from the identifiers, are $k_i = (1,-1)$ for the pairs and
+$(2,-1,1,-2)$ for the quadruples, so the sides $\operatorname{sign}(k_i)\operatorname{sign}(x)$, $x$ taken before $s^*$,
+are those stated; the feet are pairwise disjoint. The turn of each new bend is $T_i = 2\pi K_ix$ with an integer $K_i$,
+namely $K_i = -1$ at the bends of side $+$ and $K_i = +1$ at those of side $-$,
+i.e.\ $\operatorname{sign}(K_i)\,\mathrm{dir}_x = \mathrm{side}_i$; hence $\mathrm{side}_i\,T_i>0$ after $s^*$, and the
+expected tauten zeros of the new bends are exactly at $s^*$. The assembler recomputes $k_i$ and the sides from the
+identifiers and ties each group to the switch (\texttt{e7r-11}, \texttt{e7r-14}). The far end is handled as in
+\Cref{app:tstar}; the switch is the only one on $(0,6]$.
+
+\emph{The release.} The $E_7$ history has one release, a case that did not occur for $E_6$. In the task \texttt{ev-01}
+the string $4$ inserts the obstacle $(2,0)$ with side $-1$, releases it, and inserts it again with side $-1$:
+\[
+\begin{array}{ll}
+\text{insert:} & t\in[0.0181869280243621,\,0.0181869280243663],\\
+\text{release:} & t\in[0.0518908736402236,\,0.0518908736402282],\\
+\text{insert again:} & t\in[0.1351835672408342,\,0.1351835672780872];
+\end{array}
+\]
+the release has the same enclosure as the insert of $(2,0)$, side $+1$, into the string $1'$. A release is a certified
+zero of the turn $T$ with $\cos>0$ at which $T$ had the sign of the side before the zero (\Cref{app:strings}); it is
+case (c) of \Cref{lem:E7Itaut}, and the replay of the assembly checks that the released bend is the event's (obstacle,
+side) (\texttt{e7r-10}).
+
+\subsection{Jobs, assembly, and the hash binding}\label{app:e7assembly}
+
+A job is as in \Cref{app:assembly}, with its manifest recording the hash of the definitions data (\texttt{e7r-2}), and
+with the counting pre-check before any computation (\texttt{e7r-3}). The assembly reads the start regime, the theory
+result and the $25$ job results and certifies $(0,6]$ exactly when the checks (a)--(h) of \Cref{app:assembly} pass in
+the following form: (a) every piece recorded the hashes of the reviewed code, of the ball file \texttt{2e660f55}\dots,
+of \texttt{e7-def.wl} \texttt{1e299a85}\dots\ and of \texttt{e7-defdata.m} \texttt{371b13bb}\dots; the balls name the
+exact file \texttt{359e0408}\dots\ as their source and the exact file next to the assembler has that hash; the group
+data are the pinned ones (\texttt{e7r-15}); $n = 60$ and $400$ bits; (b), (c) unchanged; (d) unchanged, with the switch
+to fixed mode exactly at $5/4$; (e) as before, and in addition every recorded event is of a known type
+(\texttt{sameArg}, \texttt{insert}, \texttt{release}, \texttt{farSwitch}) and lies inside its piece (\texttt{e7r-12},
+\texttt{e7r-13}); the far-end switches equal the reference on the covered range (one, $1\to1'$) and every group insert
+is tied to a switch (\texttt{e7r-11}); every group insert obeys the two-label rule recomputed from its identifiers
+(\texttt{e7r-14}); and the \emph{replay}: in every piece and every string the recorded list before each event equals the
+running list, the inserts, group inserts and releases applied in certified order end in the piece's end lists
+(\texttt{e7r-10}; the replay proves only that the records and the lists agree, the correctness of each event being the
+job's certificate); (f) as before, and the theory result records the pinned exact file, definitions data and orbit list
+(\texttt{e7r-9}), the start ends with empty lists, and $\sigma_{j_o}+2n_{\rm st} = k_0$ for every string
+(\texttt{e7r-16}); (g) absent (no link block); (h) $26$ built-in controls: the ten of \Cref{app:assembly} that do not
+concern the link, and sixteen added by the review (\texttt{e7r-17}): at the inner boundary $5/4$ two labels swapped, a
+lift moved by $-2\pi\ri$, and equal non-canonical lists on both sides; the replay with a side flipped and with an
+obstacle lift changed; the group rule with a $k_i$ changed by $1$ and with a third-label obstacle appended; the switch
+list emptied and the switch's labels exchanged; an event of unknown type; a theory result that records the ball file in
+place of the exact coefficient file, one that read other definitions data and one that read other orbits; a job with
+other definitions data and one without the key; the start with other definitions data. The certificate is
+\texttt{assembly.m}, which also records the far switch and the hash of every input (\texttt{e7r-18}); the comparison
+with the classes construction (\texttt{e7r-19}) is a report. The bundle pins the $31$ code and data files in
+\texttt{CODE-SHA256SUMS.txt}; its submit script checks them before submitting and refuses to start on non-empty result
+or log folders, at most $20$ kernels run at once, and the verdict is printed from the files alone (seven conditions;
+\texttt{e7r-21} to \texttt{e7r-24}). The boundary lemma for eight labels and the distinctness of the roots for every
+$t\in(0,6]$ are \Cref{lem:E6Iboundary,lem:E6IKrawczyk} as cited in \Cref{app:e7roots}. The hash binding is as in
+\Cref{app:assembly}: each piece certifies statements about the roots of the polynomial defined by the ball file it
+loaded, and (a) ties that file to the exact file of \Cref{lem:E7Isamedisc} and the definitions to the reviewed data.
+
+\subsection{The rigour review}\label{app:e7review}
+
+\emph{How the review was made.} The port was first frozen and run as a survey (\Cref{app:e7runs}); the frozen code was
+then examined, on $6$ October $2026$, by six automated review passes of the kind described in \Cref{app:review}
+(instances of a large language model, each an independent agent, none the one that wrote the code), one component each
+(the coefficients, the core, the start regime, the events, the assembly) and one with the task of making the code
+certify something false; a synthesis pass integrated every fix into one reviewed tree, each with a control that must
+fail, and ran a regression against the survey. As for $E_6$, this is not a formal verification, and no review by an
+independent human expert is claimed.
+
+\emph{What was found.} The frozen port was not rigorous: the attack produced false certificates by six routes, of four
+kinds. (1) The definitions data were not bound to any job: a job run with the string $3$ started from the root of $3'$,
+or with the start lift of the string $4$ changed, certified with a result identical to the honest one in all fifteen
+material fields, the manifest included (only the timings differed), and the assembler accepted it. (2) The theory
+result's own records of its inputs (the exact file, the definitions data, the orbits) were not compared, so a theory
+computed on other data was accepted. (3) The string-event records were never replayed against the bend lists: a record
+with its side flipped, its obstacle changed or deleted, or a third-label obstacle appended to a group at $t_*$, with the
+lists unchanged, was certified. (4) The far-end switch could be deleted and an event of unknown type appended without
+refusal. None of the routes is triggered by the production inputs (the survey's files carried the pinned data, shown by
+evidence outside the certificate). Every route is refused by the reviewed tree: (1) at load time by the pinned
+definitions and by the manifest key, (2)--(4) by the assembler (\Cref{app:e7assembly}). The guards that worked on the
+frozen code were confirmed non-vacuous: a ball of the coefficient file moved by $10^{-80}$ (refused by the manifest),
+the exponent step set to $1$ (the job fails), the canonical lists exchanged or non-canonical at $5/4$, a flipped seed,
+swaps and lifts at inner boundaries, altered same-argument events, hand-edited results, swapped walls in the theory, and
+a third label injected into a group at computation time. Component by component: \emph{core} rigorous (the step,
+\Cref{app:e7arith}; the counting precondition made a code check; as numerical evidence, not as proof, the true $D$ and
+its roots, evaluated from the exact file at $330$ digits, lie in the models at eight subintervals and $17$ points each,
+with three controls); \emph{coefficients}, \emph{start}, \emph{events} and \emph{assembly} rigorous after fixes
+(\Cref{app:e7coef,app:e7start,app:e7tstar,app:e7assembly}; for the start, the mathematics was sound and $R = 1/500$ is
+refused; for the events, the two-label rule for $k = 2$ and $4$, the independence of the classes from the constant $50$,
+and the $38$ and $61$ certified events matched one to one with the raw stage-1 and classes files, a numerical
+comparison). Since the survey results carry the port's manifests, the reviewed assembler was run on them in a variant
+that differs from it in four places only (the port's pin of \texttt{e7-def.wl}, the manifest keys without the
+definitions data, and the one control that drops that key): $62$ runs, the two honest ones certified ($178$ checks, $0$
+failures), and the $37$ control copies of the assembly reviewer and the $23$ alterations of the attack refused for the
+intended reason, except two partial assemblies, which state true partial results and are refused by the verdict, and the
+three jobs run with doctored definitions data, which this variant accepts by construction and the reviewed tree refuses
+at load time (one alteration, a symbolic $2\pi\ri$ in a ball, stops the arithmetic and certifies nothing); the verdict
+script was tested on $12$ bundle-shaped copies and the submit script on $9$ cases. The regression on the reviewed tree
+reproduces the survey wherever the computation is unchanged (the start, the theory, the first piece and three further
+pieces, $45$ comparisons).
+
+\emph{Remaining citations.} Three results enter from outside the tracker: \Cref{lem:E7Isamedisc} with the input of
+\Cref{rmk:E7Isamedisccaveat}; \Cref{lem:E7Iencl}, certified outside the tracker on its balls; and the hand lemmas of
+\Cref{app:tracker} as cited above.
+
+\subsection{The survey and the final run}\label{app:e7runs}
+
+The survey (the frozen port, on the cluster on $5$ October $2026$) is superseded by the review and is not part of any
+proof; it located the events and calibrated the final run. \emph{The final run} used the reviewed tree
+(\texttt{tracker-v3-e7r}), installed in a bundle whose submit script refuses to run unless all $31$ pinned files match
+\Cref{tab:E7Ihashes} and the result and log folders are empty, on the cluster with Mathematica $13.2.1$ on $6$ October
+$2026$: the start task (\texttt{vtrack-start} with $R = 1/5000$, $n = 60$, then \texttt{e7-start-theory}), the $25$
+tasks of \texttt{tasks.tsv} (six evolve tasks on $[1/10000,5/4]$, the first from straight strings and the others from
+the seed files; nineteen fixed tasks of length $1/4$ on $[5/4,6]$; $\rho = 1/100$, $n = 60$, $400$ bits; at most $20$
+kernels at once), then the assembly with $T_0 = 6$ and the verdict. \Cref{tab:E7Ifinalrun} lists the tasks.
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{l|c|r|r|r@{\qquad}l|c|r|r|r}
+piece & interval & subint. & events & time (s) & piece & interval & subint. & events & time (s)\\
+\hline
+start & $(0,1/10000]$ & -- & $0$ & $113+350$ & fx-06 & $[11/4,3]$ & $25$ & $0$ & $378$\\
+ev-00 & $[1/10000,1/1000]$ & $6$ & $0$ & $72$ & fx-07 & $[3,13/4]$ & $25$ & $0$ & $381$\\
+ev-01 & $[1/1000,1/4]$ & $35$ & $48$ & $648$ & fx-08 & $[13/4,7/2]$ & $25$ & $0$ & $379$\\
+ev-02 & $[1/4,1/2]$ & $25$ & $32$ & $513$ & fx-09 & $[7/2,15/4]$ & $25$ & $0$ & $378$\\
+ev-03 & $[1/2,3/4]$ & $25$ & $11$ & $392$ & fx-10 & $[15/4,4]$ & $25$ & $0$ & $376$\\
+ev-04 & $[3/4,1]$ & $25$ & $2$ & $347$ & fx-11 & $[4,17/4]$ & $25$ & $0$ & $408$\\
+ev-05 & $[1,5/4]$ & $25$ & $7$ & $405$ & fx-12 & $[17/4,9/2]$ & $25$ & $0$ & $410$\\
+fx-00 & $[5/4,3/2]$ & $25$ & $0$ & $371$ & fx-13 & $[9/2,19/4]$ & $25$ & $0$ & $372$\\
+fx-01 & $[3/2,7/4]$ & $25$ & $0$ & $373$ & fx-14 & $[19/4,5]$ & $25$ & $0$ & $385$\\
+fx-02 & $[7/4,2]$ & $25$ & $0$ & $383$ & fx-15 & $[5,21/4]$ & $25$ & $0$ & $386$\\
+fx-03 & $[2,9/4]$ & $25$ & $0$ & $377$ & fx-16 & $[21/4,11/2]$ & $25$ & $0$ & $386$\\
+fx-04 & $[9/4,5/2]$ & $25$ & $0$ & $370$ & fx-17 & $[11/2,23/4]$ & $25$ & $0$ & $383$\\
+fx-05 & $[5/2,11/4]$ & $25$ & $0$ & $367$ & fx-18 & $[23/4,6]$ & $25$ & $0$ & $383$
+\end{tabular}
+\caption{The final run: the start regime ($62$ checks) and the theory ($51$ checks), and the $25$ tasks, all certified
+($616$ subintervals). The $100$ events counted by the tasks are the $38$ same-argument events, the $61$ string-event
+records (the seven group inserts counted once each) and the far-end switch (in ev-02).}
+\label{tab:E7Ifinalrun}
+\end{table}
+
+\emph{The result.} Every task is certified; the assembly made $178$ checks with $0$ failures, refused $26$ of $26$
+built-in controls ($4$ s), and ended with \texttt{CERTIFIED: (0, 6] (partial assembly: False)}. The verdict script
+reported
+\begin{center}\small
+\texttt{VERDICT: CERTIFIED (0, 6]}
+\end{center}
+with the conditions it checks listed on the same line: \texttt{assembly.m} certified with range $(0,6]$ and \texttt{link
+None} (the line calls the large-radius link open: here it is \Cref{lem:E7Iencl}(c)), the full (not partial) assembly,
+the $31$ pinned files matching, the $13$ hashes recorded in the assembly's manifest equal to the pinned ones, the start
+theory bound to the pinned exact coefficients, definitions data and orbits, the assembled inputs equal to the files
+present, and the $25$ task logs ending in \texttt{RESULT CERTIFIED}. (As for $E_6$, the scripts of the bundle that
+install the code, schedule the jobs and print this verdict are not part of the mathematical chain, which consists of the
+checks of the assembly; they were tested as described in \Cref{app:e7review}.) The certified events are those of
+\Cref{tab:E7Isamearg,tab:E7Istringev}; the balls at $t_1 = 5$ (and at $21/4$, $11/2$, $23/4$, $6$) are the input of
+\Cref{lem:E7Iencl}(c) (\Cref{thm:E7Icert}(d)). \emph{The desktop re-check} of the copy-back (the same day, Mathematica
+$13.0$): all $31$ pinned files match, the list of hashes has the hash \texttt{c8601f3f}\dots; the verdict script,
+re-run, prints the same line apart from the date; \texttt{vtrack-assemble.wls}, re-run on a copy of the copy-back,
+certifies $(0,6]$ with $178$ checks, $0$ failures and $26$ of $26$ controls, every PASS line equal to the cluster's
+after path normalisation; and a comparison script ($31$ checks, $8$ of them controls) finds the cluster's and the
+desktop's \texttt{assembly.m} identical in every key, the start, the theory and the first task identical to the review's
+regression runs except timings and paths, and the regression pieces $[1/4,3/10]$, $[1,21/20]$, $[3/2,38/25]$ equal to
+the first subintervals, events and bend lists of the tasks ev-02, ev-05, fx-01. The locations of the files, the logs and
+the run bundle are given in \Cref{rmk:E7Iverification}(g); the hashes that bind the certificate are in
+\Cref{tab:E7Ihashes}.
+
+\begin{table}[ht]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{l|l}
+file & SHA-256\\
+\hline
+\texttt{CODE-SHA256SUMS.txt} (the list) &\texttt{c8601f3fb1bc3ebe20e315ec07c1c6fdc8ce50376b847969e99cc0f902d68622}\\
+\texttt{vt-arith.wl} & \texttt{061327625220c84c644ce355010f6c279d99e86114a5c38be5503a0b92859086}\\
+\texttt{vt-core.wl} & \texttt{244e714fe8ea8af1e4c4462d5794e6bdd704f39b4d06c17cd1f4a0ec33911d1e}\\
+\texttt{vt-events.wl} & \texttt{ee8fb94cb2431af4d3855a7fbc606367e07681993e0576359d671d9eeab404a3}\\
+\texttt{vt-wall.wl} (loaded, unused) & \texttt{1caa52197ce60f995820c9a2a89690a9d4c8c36893df3a2ae4f9b10074275e0e}\\
+\texttt{vtrack-job.wls} & \texttt{7efd27b287de58367fae869acf689a42e787ddd1e03cfb1a396041659f155002}\\
+\texttt{vtrack-start.wls} & \texttt{591a100d95240bd3d52caa10169c5ae82881add73bb673b134ab824816a1d7b5}\\
+\texttt{e7-start-theory.wls} & \texttt{5ef9adc9ef0dfd007cdbdce71636de906d96d2322fdad1836282093bf1583a94}\\
+\texttt{vtrack-assemble.wls} & \texttt{892a94c05aac7cb4ae56f20a2aa4778d29ab20243dfe824560944d57aeda1665}\\
+\texttt{e7-def.wl} & \texttt{1e299a8582969399eb80dfc846536767fbf046405d2bb6f8b4f624869ee86c8e}\\
+\texttt{e7-defdata.m} & \texttt{371b13bba8e72a6203bb413d71cd13dd907ed57434aef8f1b88810c5417d65f0}\\
+\texttt{e7-coef.m} (the balls) & \texttt{2e660f55a14f923347a37dd30f859b9fc7489b2b223e60638181ea8da4944734}\\
+\texttt{e7-coef.m} (the exact coefficients)
+& \texttt{359e04088bb6456ac0109c6397d6cb5222474eeb4d13b8dac06a65deeb5eb406}\\
+\texttt{e7-group-data.m} (two copies) & \texttt{a9d82bee17787f5bbb5f283b81f245c75bc7ff55d84d9a67e71855c730003380}\\
+\texttt{e7-orbits.m} & \texttt{80b1a3ad7deb7966df386975b6bccee3eabb8f1b3ea4113a146ccf78e4b2003d}\\
+\texttt{start-thim7-1\_1000.m} & \texttt{9af0979d2d5a55f830a18df9e81102ca567bd17d2c54c36cc60ed772d2a4b040}\\
+\texttt{start-thim7-1\_4.m} & \texttt{045696c94bc57bf9aacf4c8f8d880287ac6a3fbe90ca3d3aaae4532a790821ba}\\
+\texttt{start-thim7-1\_2.m} & \texttt{1bad917106d3c5fc0a8b63be98454274ca33b1c9729f080e1790940c523012f7}\\
+\texttt{start-thim7-3\_4.m} & \texttt{a3dd420ae5a75e7d40d3c32fb53cef566addb96bd0ae3b4d926956eb9bd4d9b4}\\
+\texttt{start-thim7-1.m} & \texttt{7f8f5181b126261736992342378fc1bd643364493983b597d012124462141044}\\
+\texttt{TCWORK-ROOT.txt} & \texttt{de73633b1f5bcc4228eafb2a0a5f60dd2fdd8f15eea072dfea8c2898704c591f}\\
+\texttt{tc-launch.wls} & \texttt{f43b05e222fee33fa20e5f54c0cc884d10fc1c41f68e66535c2baee598046ac1}\\
+\texttt{common.sh} & \texttt{a8de0f9241d619f50e2d20bba9c7207c59d3a605b898148b5f99cc18f66b5a56}\\
+\texttt{start.sbatch} & \texttt{f12be30c7ae0205be85a69c916a27e2f693ff8a3bf0d4a19558eb6829995f425}\\
+\texttt{job.sbatch} & \texttt{0de7ccff811b530e633568d9de035c79abf7b663c3618235dbfb9b772e9bcdf8}\\
+\texttt{asm.sbatch} & \texttt{395190925bd0db8769706624a4adb7b76157476b9a641f632490adce4ec54664}\\
+\texttt{submit.sh} & \texttt{6f25f4fd99a243d9b8cbbea21f3214ea64b422fc6fc00c927aaefde2997c17b6}\\
+\texttt{status.sh} & \texttt{85f3066dabe729a23cd23ad67af4475f7d7da99f28c4eb172cb3822fa7aa139d}\\
+\texttt{run-guarded.sh} & \texttt{64c6350f259377d0edf68da1b84364f74e560090090b0bf1e90480bf03cef9da}\\
+\texttt{verdict-e7.sh} & \texttt{3a212152770dd29d6e26b88c9117225c2a95d49832e7f8641ead4ebbe03f5aaf}\\
+\texttt{tasks.tsv} & \texttt{e1bd969423e4e656c004da776bb3ed41a4306735f6fbef81667afdd08d43bd2f}\\
+\hline
+\texttt{assembly.m} (the certificate) & \texttt{4fe82fa117d3ee1502d49e7a16e36ecc6fd968f417d92e535275c9175512b871}\\
+\texttt{start.m} & \texttt{a3bca899f06b06a6cfdd1300ef0a51601fab5ebe25cac00227cd8b237e1960d9}\\
+\texttt{start-theory.m} & \texttt{359b60d1a3608c730d75f4e1d026d0849c2c43f9a8536a01f4fdaf1ae72e222b}\\
+\texttt{VERDICT.txt} & \texttt{1b8f6039a0d37f33258b2fedde1a5eefcc3e3f5b75d82bf1f5868ec79da993ce}\\
+run bundle (tarball) & \texttt{b9488bca3be6ceed5321ecbf42e5669465e559ac85fc0cff046a5a32f30dc1be}
+\end{tabular}
+\caption{The hashes that bind the certificate of \Cref{thm:E7Icert} to its code and data: above the rule, the list of
+pinned hashes and the $31$ files it pins (\texttt{e7-group-data.m} in two places); below it, the four result files of
+the final run and the run bundle.}
+\label{tab:E7Ihashes}
+\end{table}
+
+\subsection{What is proved by hand, what is machine-certified, what is numerical, what is input}\label{app:e7status}
+
+\emph{Proved by hand}: the lemmas of \Cref{app:tracker} cited above for eight labels and formal degree $8$
+(\Cref{lem:E6Iballs,lem:E6IKrawczyk,lem:E6Iboundary,lem:E6Idecide}, the criteria of \Cref{app:samearg,app:strings}); the
+theory of the start regime with the $E_7$ local model under its exact hypotheses, checked by
+\texttt{e7-start-theory.wls} in the final run (\Cref{lem:E7Istart}, including its new chain-rule step); the two-label
+identity, the switch argument and the group insert for $k = 2$ and $4$ (\Cref{lem:E6Itwolabel}, \Cref{app:e7tstar}); the
+release case (\Cref{lem:E7Itaut}(c)); the reductions in the proofs of \Cref{lem:E7Iencl} and \Cref{thm:E7Istab};
+\Cref{lem:E7Isamedisc}(a); and the written arguments (H1), (H2), (H4)--(H7) of the coefficient certificate
+(\Cref{app:e7coef}). Not proved by hand: (H3) is an input, checked only probabilistically (see the inputs below), and
+(H8) is the trust base of the coefficient computation (exact modular arithmetic and the logs).
+
+\emph{Machine-certified}: \Cref{lem:E7Isamedisc}(b), (c), by the exact multi-modular computation and the exact ball
+enclosure of \Cref{app:e7coef}, with the input of \Cref{rmk:E7Isamedisccaveat}; the identities and inequalities in the
+proof of \Cref{lem:E7Iencl}; the $1746$ conditions of \Cref{thm:E7Istab}, twice by independent code and a third time by
+their reviewer; \Cref{thm:E7Icert}, by the final run of the reviewed tracker; the exact recomputations in
+\Cref{lem:E7IRcert} and \Cref{lem:E7Ibranch}. Each depends on the correctness of its code as an implementation of the
+algorithm described (for the coefficients, on the trust base (H8)); the code of \Cref{thm:E7Icert} was reviewed as
+described in \Cref{app:e7review}, and the review found the frozen port not rigorous before the fixes.
+
+\emph{Numerical only} (never used in a proof): the stage-1 event times (compared with the enclosures to $\pm10^{-11}$);
+the classes construction's lists of string events (the report of the assembly matches all $72$ expanded events, at the
+first sample at or after each enclosure); the survey; the seeds of the evolve tasks (refuted if wrong); the thimble runs
+of \Cref{rmk:E7Iverification}(h); and every comparison with tolerances in the logs.
+
+\emph{What is certified and what is input.} The certificate proves: (C1) for every $t\in(0,6]$ the roots of
+$D(\cdot\,;t)$ are eight distinct nonzero numbers, enclosed with their continued logarithms, the labels identified as
+$t\to0^+$ by the wall slopes of \Cref{lem:E7Istart} and carried across every boundary; (C2) the same-argument events are
+exactly the $38$ of \Cref{tab:E7Isamearg}; (C3) the strings are straight as $t\to0^+$, change only at the $61$ certified
+records ($72$ events with the groups expanded), tied to the one far switch, and equal the canonical lists on $[5/4,6]$,
+by the chain of pieces and the assembly's check (d) at $5/4$ together with the nineteen fixed pieces (the fixed pieces
+alone do not identify the class). Not certified by the tracker: (C4) the link to the large-radius analysis, which is
+\Cref{lem:E7Iencl}(c) on the tracker's balls. The inputs: the curve, through \Cref{lem:E7Isamedisc} and the identity
+(H3) of \Cref{app:e7coef}; the group data and the orbit list; the path $X(t) = \xi+td$; the far-end convention
+\eqref{eq:E7Ifarend} with the basis levels $k_0$ (the classes do not depend on the constant $50$; the recorded bend
+lists and event times are those of the taut representatives for $50$); and the meaning of the labels, which is their
+walls.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Appendix C: the validated tracker for type E8 (the port of Appendix B, with rule T), its reviews, and the certificate
+% on (0, 6].
+% Drafting agent draft:dCm (round C2 of the E8 write-up, 19 Oct 2026), from E8WU/outline/OUTLINE.txt (APPENDIX C) and
+% E8WU/outline/agents/appC.txt; model parts/app-e7cert.tex.
+% Labels defined here: app:e8cert, app:e8overview, app:e8arith, app:e8coef, app:e8roots, app:e8decide, lem:E8IruleT,
+% app:e8start, lem:E8Istart, app:e8tstar, app:e8assembly, app:e8review, app:e8runs, tab:E8Ifinalrun, tab:E8Ihashes,
+% app:e8status.
+% Nothing of Appendices A and B is restated: their lemmas are cited with the substitutions, and only what differs for E8
+% is given (the inputs, rule T, the start theory, the run, the reviews). The records cited are the archived ones
+% (PROJECT/cluster/e8-track-final/e8-track-survey, PROJECT/work/route2e8/{d1,ruleT,s210,s211,o2,lr8c23}); the re-pointing
+% pass of 21 Oct 2026 found no path of them in the text: the locations are those of rmk:E8Iverification (the package
+% scripts/e8-iritani; the certified run is its data/project/cluster/e8-track-final/e8-track-survey).
+% Fix round r1 (fix:dCm, 19 Oct 2026): the findings of E8WU/review/dCm-r1/REPORT.txt (M1-M4, m1-m22) and the
+% cross-item requirement of Part 4 (app:e8start (4), (5) in closed-interval form); see E8WU/fix/dCm-r1/REPORT.txt.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

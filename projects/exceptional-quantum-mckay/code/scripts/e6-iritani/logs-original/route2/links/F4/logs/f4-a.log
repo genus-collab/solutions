@@ -1,0 +1,97 @@
+[tc-launch] running f4-a.wls with args {} under a hard limit of 900 s
+f4-a.wls   Thu 1 Oct 2026 14:09:20
+
+=== A0  provenance   [1.5 s]
+PASS  hash of inputs/e6-coef-tracker.m = 894ab358...
+PASS  hash of inputs/e6-coef-exact.m = 2c62a7e9...
+PASS  hash of inputs/e6-disc-exact.m = 7518f301...
+PASS  hash of inputs/e6-def-tracker.wl = dc2c1b61...
+PASS  hash of inputs/asym-bounds-t5.m = e2788011...
+PASS  hash of inputs/e6-group-data-tracker.m = 7dcd1b6d...
+PASS  hash of inputs/data/e6-group-data.m = 7dcd1b6d...
+PASS  hash of inputs/e6-group-data-G.m = 7db9d390...
+PASS  hash of inputs/e6lie-coefcert.wl = 642833c5...
+PASS  hash of item 4 file route2/lr/trop/trop-lib.wl = 469939a6...
+PASS  hash of item 4 file route2/lr/trop/data/trop-levi.m = b29c546f...
+PASS  hash of item 4 file route2/lr4/asym/asym-lib.wl = e61cbadf...
+PASS  hash of item 4 file route2/lr4/asym/asym-match.wl = fe8ccea3...
+
+=== A1  group data   [4.5 s]
+PASS  A1: the group-data files of item 4 (G:/.../scripts/data/e6), the tracker (tracker-v3/data) and coefcert (rigour/coef/data) are the same expression
+PASS  A1: Cartan matrix, marks, positive roots: item 4 (as loaded by trop-lib) = tracker file = coefcert (as loaded by e6lie)   {{1, 2, 3, 2, 1, 2}}
+
+=== A2  orbits and roots   [8.5 s]
+PASS  A2: item 4's fundamental weights fw = Inverse[Cart] = coefcert's Cinv (rows = root coordinates of omega_i)
+PASS  A2: item 4's orbit sizes (27, 216, 720, 216, 27, 72)
+PASS  A2: W omega_i as sets of root-coordinate vectors: item 4 (orbitOf on fw[[i]]) = coefcert (orbitDL of the unit Dynkin label, toRoot), i = 1..6
+PASS  A2: the 72 roots: item 4's roots72 = coefcert's (orbits of the simple roots) = +- posRoots of the group data, no duplicates
+PASS  A2: node 3 is the unique trivalent node (three -1 in its Cartan row), omega_3 = (2,4,6,4,2,3), |W omega_3| = 720; the tracker's nu = 3 and coefcert's slot n_3 are this node
+PASS  A2: -W omega_i = W omega_sigma(i), sigma = (1 5)(2 4) (so Y_i(-X) = Y_sigma(i)(X))
+
+=== A3  the line X(t) = xi + t d   [8.6 s]
+PASS  A3: item 4 (trop-lib): xiX = -2 pi i marks/24, ddLR = (1,1,1,2,3,4)
+PASS  A3: tracker e6-def.wl (dc2c1b61): 2 pi i qxi = xiX, dd = ddLR, nu = 3, same Cartan matrix
+PASS  A3: item 4's bounds file asym-bounds-t5.m: Q_k along d = e^{-x_k(t)}, x(t) = xiX + t ddLR (k = 1..6, exact)
+PASS  A3: bounds file: r^2 = Q_3 along d (r = e^{i pi/8} e^{-t/2})
+PASS  A3: asym-match.wl (fe8ccea3) evaluates Q_k = bCis2Pi[marks_k/24] bExpR[-dd_k t] = e^{2 pi i marks_k/24} e^{-dd_k t}, the same as above
+PASS  A3: the assembler (tracker-v3) sets marks = -24 qxi and ddA = dd from e6-def.wl before calling asymMatch
+
+=== A4  item 4's variables E, Q, z   [10.3 s]
+PASS  A4: every weight c of every orbit (1278): E_i x termQz = e^{<c, X'>} with E_i = e^{<omega_i, X>}, Q_k = e^{-x_k}, z_j = e^{<omega_j, X'-X>}, x' = x + Cart . log z (exponents equal exactly)   {0 of 1278 differ}
+PASS  A4: z = 1 is X' = X: item 4's sigma_i = S_i(Q, 1), so Y_i(X) = E_i sigma_i(Q)
+
+=== A5  the Lambda slot   [10.9 s]
+PASS  A5: item 4's fibre equation S_3(Q, z) = sigma_3 - lambda_C gives Y_3(X') = E_3 S_3 = Y_3(X) - E_3 lambda_C: Lambda := E_3 lambda_C = Y_3(X) - Y_3(X'), the tracker's Lambda (D = Disc(Y(X) - Lambda e_3))
+PASS  A5: the bounds file's corner data are item 4's (kv, corner labels)
+PASS  A5: u_b = kappa_b lambda_p with lambda_p = scaleQ_b lambda_C (item 4's A5 identities) equals E_3 lambda_C = Lambda: kv_b - (Q-exponents of scaleQ_b) = omega_3 for all 7 corners
+PASS  A5: the bounds file's level and phase of kappa_b are <kv_b, d> and Im <kv_b, xi> on item 4's line
+
+=== A6  a_0(t) = prod over the 72 roots of (1 - e^{<beta, X(t)>}) along item 4's line   [10.9 s]
+PASS  A6: zz^8 - zz^4 + 1 is Phi_24 (coordinates of e6-coef-exact.m are in zeta24^0..7, zeta24 = e^{i pi/12})
+PASS  A6: tracker a_0(t) (all 569 w-coefficients, w = e^t) = prod over item 4's roots72 of (1 - e^{<beta, xiX + t ddLR>}), exact in Z[zeta24][w, 1/w]   {4511 nonzero integer coordinates, w-exponents {-284, 284}}
+PASS  CONTROL detected: A6: d permuted (dd5 <-> dd6) changes a_0
+PASS  CONTROL detected: A6: xi conjugated (xiX -> -xiX) changes a_0
+PASS  CONTROL detected: A6: t -> 3t (d -> 3d) changes a_0
+
+=== A7  normalisation: a_7 and t = 0   [23.2 s]
+PASS  A7: Disc (e6-disc-exact.m): max n_3 = 7, the only monomial with n_3 = 7 is Y_3^7 with coefficient -2916, so a_7 = (-1)^7 (-2916) = 2916 is constant
+PASS  A7: tracker data: K_7 = 0, exact B_{7,0} = 2916, the tracker's ball for a_7 is {2916, 0}, deg = 7
+PASS  A7: tracker polynomial at t = 0: sum_M B_{m,M} are the coefficients of 2916 (Lambda - 2)^4 (Lambda + 2)^3
+PASS  A7: Z[zeta72] arithmetic: zeta^36 = -1, zeta^30 zeta^50 = zeta^8, every zeta^k has coordinates in {-1,0,1}, conj(zeta^5) = zeta^67
+  item 4's Y_i(xi) in Z[zeta72] coordinates (nonzero entries): {{}, {}, {{0, -6}}, {}, {}, {{0, -8}}}
+PASS  A7: item 4's side at t = 0: Disc(Y(xi) - Lambda e_3) = 2916 (Lambda - 2)^4 (Lambda + 2)^3 at Lambda = 0..7 (exact; degree <= 7 in Lambda, so as polynomials)
+PASS  CONTROL detected: A7: Lambda -> -Lambda: Disc(Y(xi) + Lambda e_3) is not 2916 (Lambda-2)^4 (Lambda+2)^3
+PASS  CONTROL detected: A7: Lambda in the slot of node 6: Disc(Y(xi) - Lambda e_6) is not 2916 (Lambda-2)^4 (Lambda+2)^3
+
+=== A8  the whole polynomial at t = 3 log 2 (q = e^{t/3} = 2), exact in Q(zeta72)   [24.8 s]
+PASS  A8: at t = 3 log 2: Disc(Y(X(t)) - Lambda e_3) with item 4's Y = the tracker's formula (B_{m,M}, M >= 0, and conj for M < 0), Lambda = 0..7, exact   {max |coordinate| of the values: 2^852.0}
+PASS  CONTROL detected: A8: Lambda -> -Lambda breaks it
+PASS  CONTROL detected: A8: Lambda in the slot of node 6 breaks it
+PASS  CONTROL detected: A8: d permuted (dd5 <-> dd6) breaks it
+PASS  CONTROL detected: A8: xi conjugated breaks it
+PASS  CONTROL detected: A8: the tracker's t read as 3t (e^{Mt} -> q^M instead of q^{3M}) breaks it
+PASS  CONTROL detected: A8: B_{3,50} with its first coordinate + 1 breaks it
+
+=== A9  conjugation symmetry of the exact coefficients   [49.5 s]
+PASS  A9: B_{m,-M} = conj(B_{m,M}) for all m and 0 <= M <= K_m (exact, Z[zeta72] coordinates)
+PASS  A9: conj72 is complex conjugation under zeta72 = e^{2 pi i/72}: conj72(zeta^e) = zeta^(-e), e = 0..71
+
+=== A10  the tracker's balls contain the exact coefficients (rational interval arithmetic)   [49.9 s]
+PASS  A10: sqrt enclosures: a^2 <= n 4^1200 < (a+1)^2 for n = 2, 3, 6 (exact integers)
+PASS  A10: cos(pi l/12), sin(pi l/12), l = 0..7, equal the radical formulas (exact symbolic)
+PASS  A10: tracker ball file: K = exact K_m, M = 0..K_m, exact rational centres and radii
+PASS  A10: every one of the 1178 balls of e6-coef.m contains the exact B_{m,M} (|B - centre|^2 <= radius^2 in exact interval arithmetic)   {failures {}; max |B - centre|/radius <=          -20
+3.44 ž 10}
+PASS  CONTROL detected: A10: B_{m,M} with its first coordinate + 1 is excluded from its ball, for all 1178 balls   {0 not excluded}
+
+=== A11  Disc(Y(X')) = prod_beta (1 - e^{<beta, X'>}) at exact rational torus points (item 4's orbits and roots)   [50.4 s]
+PASS  A11: at V = {2, 3, 5/2, 1/3, 7/2, 2/7}: Disc(Y(X')) = Delta(X') exactly (Delta != 0, all Y_i != 0)   {Delta has 72-digit numerator}
+PASS  CONTROL detected: A11: at this point Disc with the coefficient of Y^(2,..,2) changed by 1 differs from Delta
+PASS  A11: at V = {3/2, -2, 5, 4/3, -1/2, 3}: Disc(Y(X')) = Delta(X') exactly (Delta != 0, all Y_i != 0)   {Delta has 48-digit numerator}
+PASS  CONTROL detected: A11: at this point Disc with the coefficient of Y^(2,..,2) changed by 1 differs from Delta
+PASS  A11: at V = {-3, 1/5, 2/3, 7, 5/4, -2}: Disc(Y(X')) = Delta(X') exactly (Delta != 0, all Y_i != 0)   {Delta has 77-digit numerator}
+PASS  CONTROL detected: A11: at this point Disc with the coefficient of Y^(2,..,2) changed by 1 differs from Delta
+
+=== SUMMARY   [51. s]
+  checks: 65 passed, 0 failed;  controls: 15 of 15 detected;  run time 51. s
+ALL CHECKS PASSED

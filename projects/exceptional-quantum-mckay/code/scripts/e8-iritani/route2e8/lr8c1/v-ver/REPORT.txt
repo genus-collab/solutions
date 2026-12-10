@@ -1,0 +1,296 @@
+E8 LARGE RADIUS (STAGE 3), STAGE C1 (WORKFLOW lr8c1) -- AGENT v-ver: VERIFIER OF THE CORNERS AND THE GLOBAL STEPS, ROUND 1
+=====================================================================================================================================
+Folder: LR8C1/v-ver, LR8C1 = <scratch>/scratchpad/lr8c1
+15 Oct 2026, desktop.  Nothing was written under P = G:/My Drive/Projects/TypeECRC or under <user home>/tc-local; no script under P was run
+except the runner P/work/e6i/run-wl-par.sh (one kernel of mine at a time, limits <= 540 s; my first stress-test run reached its 540 s limit, section 2b; its final run 351 s; all others <= 155 s).  Reviewed: c1-node, c1-cub,
+c1-quint, c1-a3, c1-a4 (corners) and c1-pre (Steps 1, 5, 6, the polynomial D, the S_3 Stanage task): reports, scripts, logs, data.
+Project untouched: "find P -newer LR8C1/BRIEF-LR8C1.txt" lists only context/plans/zippy-conjuring-pnueli.md (the main session's plan log).
+The E7 role mirrored: P/work/route2e7/lr7c1/v-rev (REPORT.txt).  Kinds: EXACT (machine identity / exact rational inequality), HAND, NUM
+(numerical, never a proof step), OPEN.
+
+VERDICT: RIGOROUS (no CRITICAL, no MAJOR finding) for the C1 claim of the brief AS CONDITIONED BY ALL AGENTS on the hypothesis H1(i = 3), the
+Levi identity S_3 = w3 + R_3, whose full expansion is the (prepared, not yet run) Stanage task levi-S3 of c1-pre.  Until that task returns
+ALL CHECKS PASSED, the statement "D_b(t) contains a root of D(.; t)" is CONDITIONAL for all nine labels (it enters through the value
+Lambda = kappa_C (sigma_3 - w3 - R_3)); everything else in C1 is proved (EXACT + HAND, with the cited inputs listed in section 5).
+ - I re-ran EVERY final certified local run from byte copies (sha256 equal to the frozen hashes) in v-ver/rep/: 16 runs, all ALL CHECKS PASSED
+   with PASS/FAIL line sets identical to the agents' logs of record; all eleven data files they write (the nine enc-*.m, enc-E6E7-fullmajorant.m,
+   c1-pre's e8-steps156.m) are BYTE-IDENTICAL to the agents' files.
+ - I re-ran c1-pre's exact Step 5 assembly steps156-d on the FINAL files (c1-pre had only a 17:37 snapshot without E6&E7 and with superseded
+   c1-quint files): STEP 5 (different levels) ESTABLISHED for all 35 pairs for t >= 5.  Its numerical sanity steps156-c on the final files:
+   every truth value (roots of D from the certified exact coefficient file, independent of the Levi reduction) lies in its enclosure at
+   t = 5, 6, 8, 10, 12, 16, 20 for all NINE labels, including E6&E7 (603 checks, 260/260 controls).
+ - Two tests of my own: vv-asm.wls (EXACT, independent code): the nine files against the corner table, ell1 EXACTLY (not only mod 2 pi i),
+   Step 5 for all 36 pairs with different (sharper) bounds, the C pair with an independent pi bound; 66 PASS, 8/8 controls.
+   vv-sample.wls (NUM stress test of the node and E6&E7 wall maps, re-implemented): every sampled image inside the certified polydisc
+   (largest ratios 0.90908 against 1/1.1 at the node, 0.49979 against 1/2 at E6&E7), every sample in D6'; 8 PASS, 3/3 controls.
+ - Findings (section 4): 0 CRITICAL, 0 MAJOR, 6 MINOR (F1-F6), 6 NOTE (F7-F12).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+1. RE-RUNS FROM BYTE COPIES (v-ver/rep/<agent>/scripts; outputs only there; the scripts locate themselves, so no path was edited)
+-------------------------------------------------------------------------------------------------------------------------------------
+ The copied scripts have the frozen sha256 of the agents' records: c8n-lib b3ddaa0a, c8n-a 051a442e, c8n-b bd03e405; cub-lib 669e8647,
+ cub-corner 5f4ba12b, cub-a baa7fcc0, cub-b de1fcdb1; c1qi-lib 05277ec4, c1qi-a deca6bbb, c1qi-b aa5ffc90; a3-lib 141283f7, a3-a 2778e503,
+ a3-b d0fda562, a3-d 83857be9; c1a4-lib 65c4d25f, c1a4-a 6f67a641, c1a4-b a91114c7, c1a4-c 90aee6b8 (copied only because c1a4-b records its
+ hash); c1pre8-lib 28ebb81a, steps156-a be529ee8, steps156-b 01880fa1, steps156-c 10fd423d, steps156-d 91810e42.
+   script (args)              PASS lines (incl. controls)  controls   kernel s   data written (sha256 prefix) = the agent's file
+   c8n-a                           55                     15/15      119.4
+   c8n-b 5 11/10 out               47                     17/17       30.9     enc-Cminus.m 95fa41bf, enc-Cplus.m 630d4470
+   cub-a                           64                      8/8       154.7
+   cub-b 5                         60                     18/18       78.9     enc-E2E1.m a6d4df1e, enc-p1.m c4b69da7, enc-p8.m 66daf3b8
+   c1qi-a                          65                     14/14       36.7
+   c1qi-b 5                        57                     31/31       62.2     enc-E4E5.m a9630c0b, enc-E5E6.m 67e5e9d3
+   a3-a                            62                      7/7       151.3
+   a3-b 5                          65                     15/15       35.5     enc-E6E7.m 71a3cd7a, enc-E6E7-fullmajorant.m 06bd1b1c
+   a3-d                             8                      1/1         4.4     (exact cross-check against LR8/a1's series, orders 4 and 6)
+   c1a4-a                          43                      9/9        31.6
+   c1a4-b 5 6                      55                     13/13       96.0     enc-p7.m 01ea2293
+   steps156-a                      78                     16/16       34.6
+   steps156-b                      45                      5/5         2.8     e8-steps156.m 4f80d456
+   steps156-d t0=5 (rep folders)  100                      5/5         2.3     "STEP 5 (different levels) ESTABLISHED for all 35 pairs for t >= 5"
+   steps156-d t0=5 (agents')      105                      5/5         2.3     the same; p7 uses enc-p7.m; enc-p7-info-t9o2-n6.m (FAILED) skipped
+   steps156-c (NUM, final files)  603                    260/260      16.8     all nine labels inside their enclosures at seven times
+ Every run ALL CHECKS PASSED.  The PASS/FAIL lines equal those of the agents' logs of record (for cub-a, c1qi-a, a3-a after stripping the
+ timings printed inside some check texts).  So the logs and data of the corners are the genuine, deterministic outputs of the frozen scripts.
+ One process detail: my first c1a4-b re-run (without a copy of the sanity script c1a4-c.wls in the folder) wrote a file differing from enc-p7.m
+ only in the recorded field "c1a4-c.wls" -> "missing" (45fa1dde; kept in rep/c1-a4/superseded/); with the copy present the file is
+ byte-identical (01ea2293).  Logs: v-ver/rep/<agent>/logs/ (sha256 in section 7).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+2. MY OWN TESTS
+-------------------------------------------------------------------------------------------------------------------------------------
+2a. vv-asm.wls (6089325c; logs/vv-asm.log 60f86ae0: 66 PASS, 0 FAIL, 8/8 controls, 4.5 s).  EXACT, code written from scratch.
+   V0 s0 = 41043/500000 > e^{-5/2} by another route (e > sum_{k<=17} 1/k!, then e^5 > (1/s0)^2); control s0 - 2e-6.
+   V1 all nine files: corner, label, t0 = 5, s0, status, gb, cb, lamstar equal to the corner table 05571af1; Epoly polynomial in s with
+      non-negative rational coefficients and all exponents >= 2 g_b; ell1(t) EXACTLY equal to L t + i pi phaseOverPi + logLamStarCan +
+      Log(1 + c(t)) (canonical forms: logs of rationals into prime logs, Log arguments expanded; so also the 2 pi i branch is the table's, which
+      matters for N_b in C2), and exp(ell1) = e^{L t + i pi phi} lambda*_p (1 + c_p) along the path.  Controls: ell1 + 2 pi i rejected; an
+      Epoly term of order 2 g_b - 1 rejected.  The agents' files are the bytes my re-runs regenerated (sha256 checked inside the script).
+   V2 Step 5 for the 35 pairs on different levels, with my own bounds: |log y| by the artanh series 2 sum z^(2k+1)/(2k+1) + explicit tail
+      (z = (y-1)/(y+1), 300 terms), |Re Log(1 + c)| <= -log(1 - cbar) and |2 log|1 -+ r|| <= -2 log(1 - s) by the log series with an explicit
+      tail (sharper than c1-pre's |z|/(1 - |z|)), cbar from the files' cb.  All 35 slacks positive; smallest slack 3.428188 (C-+ vs E2&E1;
+      margin 3.428255 against c1-pre's 3.420610; Ebar sum 6.66e-5).  Gap-1 slacks: 199-200 3.428188 (twice), 200-201 4.982865, 201-202 4.996513,
+      202-203 4.462026, 203-204 4.985206.  Pair count: 36 = 35 + exactly one same-level pair (the C pair).  Controls: E4&E5 on level 200;
+      Ebar = margin/2 on the smallest pair; a log bound below the certified lower partial sum.
+   V3 the C pair: pi < 22/7 by Dalzell's integral (exact Integrate = 22/7 - pi, positive integrand), cos(pi/20) >= 1 - x^2/2 + x^4/24 -
+      x^6/720 at x = 22/140 (cosLo = 0.98767845), and (Re(ell1_C+ - ell1_C-) - E_C+ - E_C-)/s >= 4 cosLo - (4/3) s^2/(1 - s^2) -
+      2 (-log(1 - cb))/s - (E_C+ + E_C-)/s, every subtracted term non-decreasing (cb/s = s^2 + s^4 + s^6, Epoly exponents >= 5): B(s0) =
+      3.927877 >= 98/25 (c1-node: 3.92788), so the C pair is separated by B s > 0 for every t >= 5, all lifts at once.  Controls: E = 2 s0;
+      a pi bound 3.2 too weak for the needed digits.
+   V4 Ebar_p < 3 < pi and Ebar_p <= 1/100 for all nine; nine distinct labels.
+   Development run (logs/dev/vv-asm-run1-K40.log, 65 PASS, 1 FAIL): my tightness test "U_ab - (lower partial sum) <= 1e-30" failed for
+   y = 3125/256 with 40 artanh terms (tail 1e-6); U was a valid upper bound all along.  I raised the number of terms to 300 (the test text is
+   unchanged and now passes); no margin changed beyond 1e-6.
+2b. vv-sample.wls (c6890b5a; logs/vv-sample.log fd9cf098: 8 PASS incl. 3/3 controls, ALL CHECKS PASSED, 350.5 s).  NUMERICAL STRESS TEST,
+   NOT A PROOF.  The node wall map (C-, C+) and the E6&E7 wall map are RE-IMPLEMENTED from the formulas of the REPORTs (independent code;
+   the orbits by a plain closure BFS under the simple reflections, not orbitRoot; R_i evaluated from lr's files), at 40 digits, and evaluated
+   at 25 random points of the distinguished boundary |x_k - c_k| = r_k (where the sup of |F_i - c_i| over the polydisc is attained, F
+   holomorphic) and 25 interior points, at s = s0, s0/2, s0/8, with the radii of the data files; the base deviations are computed directly as
+   |R_j(x)| (no subtraction of sigma, so no loss of digits for the radii s^n down to s^26).  Largest sampled ratios |F_i - c_i|/r_i:
+     C-: base 0.90893 (v_a1), w2 0.7815, w4 0.7825, w8 0.7789, om 0.4550;  C+: base 0.90908 (v_a1), w2 0.9059, w4 0.9069, w8 0.9068,
+         om 0.4549 -- all below the certified slack 1/1.1 = 0.909091 (the base majorants are sharp to 1e-5: one dominant monomial);
+     E6&E7: base 0.49979 (a1), z 0.0335, nu 0.0790 -- below the certified 1/2 (the z and nu majorants are 15x and 6x the sampled sup);
+     D6' at the sampled points: |al2| <= 6.69e-3, |A2| <= 6.74e-3, |A3| <= 3.04e-7, |Btz - 27/256| <= 2.73e-3 (certified: 6.877e-3, 6.924e-3,
+     3.165e-7, 6.545e-3; region 1/100, 1/100, 1/100, 1/20).
+   Controls (detected): node radii/4 (some ratio > 1); the wrong branch om -> -sg sqrt(w2 w4 w8) (om ratio > 1); E6&E7 radii/4.
+   Development run 1 (logs/dev/vv-sample-run1-n40-timelimit.log 20e34e53, script logs/dev/vv-sample-run1-script-5acb00c4.wls.txt): 40 samples,
+   HARD TIME LIMIT 540 s in its last control; same ratios (node 0.90906/0.90908, E6&E7 0.4992); its second control, the E7-type om map
+   sqrt(w2 w4) (w8 dropped), was NOT detected -- correctly so: |w8 - 1| <= 4e-7 is far below the om radius, so that map is still a self-map;
+   it is a wrong WALL, which c8n-a A2 rejects exactly.  My control was ill-designed; run 2 uses the branch control instead and 25 samples, and
+   computes the base deviations as |R_j| directly (run 1 subtracted sigma at 40 digits, which loses the base deviations at s0/8 for E6&E7).
+
+2c. steps156-c (c1-pre's numerical sanity) on the FINAL files (rep/c1-pre/logs/steps156-c-final.log 4a46e63f): the nine critical values from
+   the certified exact coefficient file (6d98e6c6; Newton at 300 and 400 digits from the run-1 checkpoints) lie in their enclosures at
+   t = 5, 6, 8, 10, 12, 16, 20; max |theta|/E_b: C-+ 0.1326, E2&E1 0.9863, E4&E5 1.000, E5&E6 1.000, E6&E7 0.9529, p1 0.9999, p7 0.9315,
+   p8 1.000 (four digits; strict inequality on 400-digit values); every control (c_b dropped, wrong c coefficient, wrong model value, N_b + 1,
+   C pair swapped) falls outside; the lifts N_b of the corner table are reproduced (E6&E7: N = 7).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+3. THE REVIEW ITEMS (line-by-line reading of the proof scripts c8n-lib/-a/-b, cub-lib/-corner/-a/-b, c1qi-lib/-a/-b, a3-lib/-a/-b, c1a4-lib/
+   -a/-b, c1pre8-lib, steps156-a/-b/-d, levi-S3.wls; the formulas below re-derived by hand)
+-------------------------------------------------------------------------------------------------------------------------------------
+(1) EXACT RATIONAL ARITHMETIC.  Every decision is an exact rational comparison or an exact symbolic identity.  Floats only PROPOSE a rational
+    that is then certified (s0, radii, zU, mq/dy in D6', decimal exponents of the outward rounding, which always uses Ceiling/Floor), or print,
+    or appear in checks labelled NUM.  Transcendentals: e^{t0/2} by partial sums of positive terms; pi by Machin with alternating arctan
+    partial sums (cub, quint, a3); cos(pi d/60) by alternating Taylor sums at piLo d/60, piHi d/60 with cos decreasing on [0, pi] and the term
+    ratio y^2/((2k+1)(2k+2)) < 1 for k >= 1 (y <= pi < sqrt 12; quint: y <= 3, ratio <= 9/12); cos(pi/20) by the squaring certificate
+    cos^2(pi/20) = (1 + cos(pi/10))/2, cos^2(pi/10) = (5 + sqrt 5)/8 (node, re-derived: k < cos(pi/20) <=> u = 2k^2 - 1 < cos(pi/10) <=>
+    v = 8u^2 - 5 < sqrt 5); log bounds by exponential partial sums (Step 5).  PASS.
+(2) EVERY BOUND FOR ALL s IN (0, s0].  Every majorant is an s-poly with non-negative rational coefficients; "M(s) <= (M(s0)/s0^m) s^m" is used
+    only after the exponent check epMin >= m (c8n-b okIn, cub selfMap, c1qi selfOK/spBound, a3 verifyE, c1a4 ratios -> Infinity otherwise).
+    Every constant from a non-polynomial factor (1/(1 - x), 1/|b|^k, 1/|z|^k, 1/Xmin^2, hLo, bpLo, Ka, Kw, KU, den0, denNu, ...) is a monotone
+    function of bounds that are largest at s0, evaluated there.  Capping/tidying (epCap, spTidy, epCompress, rounding up) only enlarges a
+    majorant on (0, s0].  PASS.
+(3) SELF-MAP IN EVERY COMPONENT; CONTINUITY; BRANCHES.  I checked every component majorant against its map:
+     - node (11 components): base -R_i(u, 1/w3) with |1/w3| <= s^-1/(1 - rw0); w2 (orders 2, 3, 10), w4 (the quintic recursion: 4, 5, 12, 21,
+       32), w8 (6, 7), om: |sqrt(P) - 1| = |P - 1|/|1 + sqrt P| <= |P - 1| (principal root, Re sqrt P > 0); |P - 1| < 1/10 keeps the principal
+       root analytic; w2, w4, w8, om, w3 = r om nonzero;
+     - cubic corners (7 components): the walls 1/w3 = 4 Q2 a1/(a2^2 h(al)), Q1^2 Q2/(a1^3 b_+(al)), 4 Q8/g^2 re-derived from
+       mu^3 - a1 mu^2 + Q1 a2 mu - Q1^2 Q2 w3 = a1^3 (v^3 - v^2 + al v - be), b_+ + b_- = 2al/3 - 4/27, and the h tail
+       |sum_{k>m} hCoef[k] al^(k-2)| <= hCoef[m+1] |al|^(m-1)/(1 - 3|al|) (|binom(3/2,k)| decreasing for k >= 2); |al| < 1/3, h, b_+ != 0;
+     - E4&E5 (10 components): |Fx2 - 1|, |Fx3 - 1|, |Fy1 - 1| term by term (orders 4/10, 2/6, 2), nu = 4 B3/(B4^2 x3 y1^2), kBounds of al2, k6, k5;
+     - E5&E6 (10 components): |Fp - 1| (2, 8), |Fq - 1| (2, 4, 6 over 1 - p0), |Fap| (2), nu = B2^2/(B3^3 p q^3 b_+), |b_+| in
+       [4/27 - (2/3)a0 - a0^2 hAbs/4, ...]; |ap| < 1/9 (the h series needs 3|ap| < 1, the root ordering 3|ap| < 1/3: the agent's N1 is right);
+     - E6&E7 (9 components): |Fz - 3/4| <= (5|al2||z|^4 + 2|A2||z| + |A3|)/(4|z|^2); Btz - 27/256 = -(9/8) d^2 - 2 d^3 - d^4 + al2 z^5 - A2 z^2
+       + A3 z (re-derived); Fnu - 256/27 = [(b1^3 - 1) - (b2^4 - 1) - (256/27) b2^4 (Btz - 27/256)]/(b2^4 Btz) (re-derived); |1/w3| <= KU s^14;
+     - p7 (9 components): base rows directly; v and nu rows by the mean value inequality on the convex polydisc around the explicit centre
+       c = (sigma; v2; nuc) with the defects deltaV = |g(v2) - v2| <= ell |v2 - v1| and deltaNu <= 5 vD^3 (1 + 2 ell)|v2 - v1|^2/(|s7|^5 bfvMin^2)
+       (both re-derived: on [v1, v2] |v - g(v)| <= (1 + 2 ell)|v2 - v1|), and the sharp sup |X'(v)| = sup |B1|^5 5|v|^3 |v - F_v(x)| <=
+       (1 + u)^5 5 vmax^3 (r_v + deltaV + DvR); v1 = 4/5 - (3/4) al2s + (5/8) al3s - (25/64) al4s re-derived.
+    The contraction rows of a3-b (B2b) and c1a4-b (B5) were checked derivative by derivative (dFz/db1 = ..., Y = b2^4 Btz, ...); they are not
+    needed for C1 (continuity comes from Step 6), but they are correct.  Brouwer applies (products of closed discs, F continuous).  PASS.
+(4) EXACT IDENTITIES; TAYLOR MODELS; CANCELLATION BELOW 2 g_b.
+    a. Identities (all Together/Expand = 0, re-run): the node N = lambda_C - lambda*(1 + c) = sigma3 - sg r (2 + y + F) - R3rest - lambda*(1 + c)
+       with F = T1 + (1 + y) T2 - x y/2 (re-derived: w3 + Q3 P0/w3 = sg r (sq + P0/sq)); the cubic-corner value identities (re-derived from
+       rho (1 + c) = M_p lambda_C/lambda* and the walls); E4&E5/E5&E6 factorisations P - C (v - p1/2)^2 and P - quad cub as stated and the
+       A2 double root (y - (1+s')/3)^2 (y - (1-2s')/3); E6&E7: 4 z^2 (Fz - z) = -Pz'(z), Fnu - nu = -nu Pz/fz, the stationary form
+       fz(3/4 + d) = phi_0 + g(d) + d fz', numE with the stationarity term; p7: P' = 5 v^3 (v - F_v), P = bfv - bf, X' = B1^5 P', the exact
+       degree-5 Taylor identity of X, (1 + c)(rho - 1) = num + X'(v)(w - v)/lambda*.
+    b. GTMs: gtmMul adds r1 m2 + m1 r2 + r1 r2 (all five libraries); gtmSplit sends every monomial of order > nmax to the remainder; the
+       inverses 1/(1 + x) carry the tail M^(N+1)/(1 - M(s0)) with (N + 1) m > nmax (gtmInv1, gtmRecip); |T1| <= (1/8)|x|^2/(1 - |x|),
+       |T2| <= (3/8)|x|^2/(1 - |x|) (|binom(1/2,k)| <= 1/8, |binom(-1/2,k)| <= 3/8 for k >= 2); the h tail as above; the sigma_i split exactly
+       into the exact low part and the histogram of the rest (coefficients 1, |Q^m| = s^(2 m.d)).  Symbols standing for related quantities
+       (node: x, y, T1, T2 beside the exact y; E6&E7: e beside dz) are bounded independently: conservative.  So the remainders majorise every
+       omitted term.
+    c. Cancellation below 2 g_b is decided on the FULL bound (exact part plus remainder): epMin >= 2 g_b.  Every corner has controls with a
+       wrong c_b (node: sign, Q2 coefficient, c = 0; plus the r Q4 term on the exact order-5 identity), a wrong lambda* and the wrong branch
+       where one exists (node, p1, E5&E6), and the order-2g_b part equals LR8/a1's remainderLead (an independent series), with a control at
+       order 2g_b itself (E2&E1 c = -2 Q2; E4&E5 c = -Q4 - Q5/2; E6&E7 c + Q6 Q7; p7 c + Q6 Q7).  E6&E7's new -(3/4) Q7 term is certified (the
+       E7 value -(4/3) Q6 is rejected); a3-d (re-run) matches LR8/a1's series also at order 6.  PASS.
+    d. As in E7: the validity of E_b does not depend on c_b being "right" at order 2 g_b (the node's r Q4, r Q8): any value only changes the
+       leading coefficient, which is computed from the same c_b.
+(5) THE FIXED POINT IS THE INTENDED COLLISION.
+     - p7: region lemma D_A4 re-derived: (R1) 5P - vP' at a multiple root gives |vs| > r0; (R2) |vs - 4/5| <= (3A/r0 + 2B/r0^2 + Cc/r0^3)/5;
+       (R3) P''(4/5) = 64/25; (R4) the cofactor cubic near m(v) = v^3 + (3/5)v^2 + (8/25)v + 16/125 (roots of modulus < 0.52), Rouche on
+       |v| = 7/10 with the sampled minimum of |m| corrected by sup|m'| times the arc R1/n (the parametrisation (1 - u^2 + 2iu)/(1 + u^2)
+       covers each half circle with angle steps <= 2/n).  The fixed point lies in D1 (|al2| <= 6.877e-3, margin 1.454): TOP pair f1 = f2.
+     - E6&E7: region lemma D6' re-derived step by step ((S) big-root separation on |v| = 1/2; (Z1) four zeros of Pz in |z| < 6/5, equal to the
+       small zeros of P since a0 R < 1/2; (Z2); (M) iterated |zs - 3/4| <= rho; (D) 12 z^2 - 6z - 9/4 = 12 d + 12 d^2; (K) cofactor; (Ka) the
+       exact quadratic-in-cos formula for |K0|^2 on |z| = m (re-derived); (Kb) p, q deviations and |p^2/4 - q + 1/8| <= pd(1 + pd)/4 + qd,
+       Rouche on |z - y+-| = r; (Kc)).  A second multiple root would be a multiple zero of K near 3/4 > m: excluded.  The fixed point lies in
+       D6' (margin 1.45): f2 = f3 and no other coincidence (not f1 = f2, f3 = f4, f4 = f5).
+     - E4&E5, E5&E6: Rouche on |v| = s, s^3, s^5 (re-derived: divided by s^2, s^5, s^6, resp. s, s^2) plus the explicit double root:
+       f4 = f5 (two smallest) and f3 = f4 (3rd and 4th; |y_d| >= (2 - e)/3 > (1 + 2e)/3 >= |y_3|).
+     - C-+: the alpha_3 wall by construction (om^2 = w2 w4 w8).  p8: one pair.  E2&E1, p1: see F1 (only illustrated; not needed for C1).
+     In every case C1 itself needs only "some wall": any multiple root gives Delta(X') = 0.  PASS.
+(6) STEP 1 GIVES A ROOT OF THE D.  The chain (c1-pre section 1; identities re-run in steps156-a): fixed point => base solution with the corner
+    condition => X' (unimodular E8: w_j determine X') with Y_i(X') = Y_i(X) for i != 3 (S_i = s_i + R_i, i != 3: PROVED, bound by sha256 to
+    LR8/a1) and Y_3(X) - Y_3(X') = kappa_C (sigma_3 - S_3(Q, w)) = kappa_C (sigma_3 - w3 - R_3) (S_3: PENDING) => by Lemma 0 (LR8/a1 F0; the
+    height argument re-checked: a dominant weight below omega_i with a nonzero omega_3 coefficient would have height >= 135) u(X') = u(X) -
+    Lambda e_3 => D(Lambda; t) = Disc(u(X')) = Delta(X') = 0.  The degree bound (re-derived): n.omega <= 2 rho for every monomial of Disc,
+    (2 rho)_3 = 270, (omega_3)_3 = 30, (omega_i)_3 >= 6: deg_Lambda D <= 9 with a constant Lambda^9 coefficient; D(0; t) = Delta(X(t)) != 0
+    (beta.d >= 1).  The identification of this D with "the polynomial whose roots the certificate tracks" is the coefficient certificate (an
+    input; F4).  PASS (conditional on S_3).
+(7) STEP 5 COVERS ALL PAIRS.  36 pairs = 35 on different levels (steps156-b/-d; my vv-asm with independent bounds) + the C pair (c8n-b B3;
+    my vv-asm V3).  Real parts, so all 2 pi i lifts at once.  With deg D <= 9 and D(0; t) != 0: exactly one simple root per set.  Step 6
+    (Rouche with the Hausdorff-continuous sets; lifts by continuity of an integer) re-read: correct, needs only E_b(t0) < pi.  PASS.
+(8) THE STANAGE TASK.  Only one: c1-pre/stanage/levi-S3 (the other roles need none: their final runs take 31-97 s, measured, re-measured by me).
+    Complete: levi-S3.wls cbd952ba (read in full: monomials = the terms of the expanded Laurent form, blocks capped by count AND swell,
+    checkpoint with orbit/block/Levi sha256/monomial hash/partial-sum hash and term count, resume, soft budget exit 3, the final comparison
+    with the orbit sum computed independently from the orbit, two L2 checks), the inputs e8-levi-3.m f28d8e18 and e8-group-data.m 4a106673
+    (byte copies, sha256 checked by the script), README-TASK.txt f749bf63 (command, exit codes, expected output and binding, resources).
+    Pilot MEASURED on S_3 itself (first 3000 monomials = 19.7 % of the 59,082,082 generated terms, with a checkpoint and a resume): 1.9-2.07e-5
+    s per generated term, <= 370 MB; the projection (19-27 desktop-kernel min) states its assumption (linear in the generated terms; Stanage
+    ratio not measured; memory 1-2 GB inferred).  The script was validated on S_4 (stop + resume, ALL CHECKS PASSED) with a control that must
+    fail (control=skip: 31453 terms of difference, both L2 checks FAIL, exit 1) and on S_1, S_2, S_5-S_8.  The bundle agent must still lower
+    tc-launch's 12 GB memory guard below the request (README section 3 says so).  PASS.
+(9) t0.  All nine files have t0 = 5 and s0 = 41043/500000 (certified two ways).  t0 = 5 <= 6.  PASS.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+4. FINDINGS (severity; role; what would fix it)
+-------------------------------------------------------------------------------------------------------------------------------------
+ F1 [MINOR; c1-cub; statement]  The colliding pair at E2&E1 (e2 = e3) and p1 (e1 = e2) is stated in the PROPOSITION (iii) of c1-cub's REPORT
+    but only ILLUSTRATED at al = 1/1000 (cub-a A2), not certified for all s <= s0 (E7's v-rev F1, again).  No effect on C1 (any wall gives a
+    root of D; labels are C2's).  Fix (if a later stage uses the collision type): at a fixed point the double root of v^3 - v^2 + al v - be is
+    v_d = (1 -+ s')/3, s' = sqrt(1 - 3 al) (principal), the simple root 1 - 2 v_d; with |al| <= a0 = 4.6e-5 and |s' - 1| <= 3|al|:
+    b_-: |v_d| <= |al| < 1 - 2|al| <= |v_s| (e2 = e3); b_+: |v_d| >= (2 - 3 a0)/3 > (1 + 6 a0)/3 >= |v_s| (e1 = e2): two exact inequalities;
+    or weaken the wording to "a double root of the cubic arm".
+ F2 [MINOR; process; c1-asm (and c1-quint, c1-a3, c1-cub, c1-a4)]  The "status" field of the data files does not by itself certify the run:
+    c1-quint (B8) and c1-a3 (data step, before its B7 controls) write "CERTIFIED-LOCAL" unconditionally; c1-cub writes when the three corner
+    results are ok (not on nFail = 0); c1-a4 sets the status before its B9 controls; only c1-node writes after all checks and controls passed.
+    steps156-d trusts the status field.  No effect now: every run of record ended ALL CHECKS PASSED and I regenerated every file byte for byte
+    with ALL CHECKS PASSED (section 1).  Fix: c1-asm binds the nine files by sha256 (95fa41bf, 630d4470, a6d4df1e, c4b69da7, 66daf3b8,
+    a9630c0b, 67e5e9d3, 71a3cd7a, 01ea2293) to their passing logs of record (or to the re-runs of section 1), not to the status field.
+ F3 [MINOR; process; c1-a4 data, c1-asm]  c1-a4/data holds, beside enc-p7.m, the information files enc-p7-info-t19o4-n6.m (status
+    CERTIFIED-LOCAL, t0 = 19/4, from the passing information run) and enc-p7-info-t9o2-n6.m (status FAILED); steps156-d skips the FAILED one
+    and picks the smallest Ebar among the CERTIFIED-LOCAL ones (now enc-p7.m: my run on the agents' folders, steps156-d-agents.log).  Fix
+    before packaging: move the information files out of data/ (as c1-node did with data/superseded), or select the nine files explicitly
+    (c1-pre's F3; E7's v-rev F3).
+ F4 [MINOR; statement; c1-pre, c1-asm]  C1 is proved for D(Lambda; t) := Disc(u(X(t)) - Lambda e_3).  That this is "the polynomial whose roots
+    the certificate tracks" is the coefficient certificate (exact file 6d98e6c6 via CRT under a bound that rests on the user's T_k data, d0
+    coef-REPORT:88; balls 28904148), an INPUT, used by C1 only for the value a_9 = -337500, which the enclosures also force; the C2 link needs
+    it.  c1-pre states this (section 2 (b), F4); the corner reports say only "a root of D(.; t)".  Fix: the assembled C1 statement defines D as
+    Disc(u(X(t)) - Lambda e_3) and cites the coefficient certificate for the identification (E7's v-rev F2).
+ F5 [MINOR; controls; c1-node, c1-a3, c1-a4, c1-cub]  Some certified side conditions have no control of their own in the final runs: c8n-b's
+    continuity margins (< 1/10) and the helper offC < 1/5; den0 > 0 (node, cub, a3, a4); a3-b B2c and c1a4-b B6 (region membership) and their
+    domain checks (|z - 3/4| < 1/4, Xmin > 0, nu != 0, ...); cub-b B6 cmax < 1/50.  All are non-vacuous: the membership checks and the node
+    margins FAIL in the agents' information runs (t0 = 9/2: |al2| <= 1.149e-2 > 1/100; node t0 = 3: om-radius 0.102 > 1/10; t0 = 4: offC
+    0.316), the others are plain positivity.  Fix: none needed (record), or one control each when packaging.
+ F6 [MINOR; process; main session (CLAUDE.md rule 11)]  All of stage C1 (scripts, the exact data files, the logs, the S_3 task folder) lives
+    in the session scratchpad LR8C1, which is temporary and not backed up (as E7's v-rev F4).  The scripts locate themselves from
+    First[$ScriptCommandLine] and read P by the absolute path projDir; my re-runs from copies needed no edit.  Fix: copy LR8C1 byte for byte
+    into the project with SHA256SUMS (as LR8 was), and use the work/README.md location block when packaging.
+ F7 [NOTE; c1-pre]  c1-pre's assembly and sanity runs were made on a 17:37 snapshot: E6&E7 had no file and the c1-quint files were superseded
+    (0d5cabd4, 550779ca; the final ones are a9630c0b, 67e5e9d3, same numbers, different script-hash fields).  My re-runs on the final files
+    (section 1) close both: Step 5 ESTABLISHED for 35 pairs; NUM containment for all nine labels.
+ F8 [NOTE; c1-node]  The node E_b is 7.5-12 times the true |theta| (|theta|/E_b <= 0.133); all other bounds are sharp to a few percent or
+    better.  No effect (E_b(5) = 9.0e-6 against the C-pair gap 3.93 s0 = 0.32).  Optional sharpening as c1-node describes.
+ F9 [NOTE; downstream]  Several bounds are sharp to four digits (E4&E5, E5&E6, p8: |theta|/E_b = 1.000 at t = 20; p1 0.9999).  Valid (certified
+    exactly), but any later use (C2, C3) must use the exact Epoly or round UP.
+ F10 [NOTE; c1-pre F1 confirmed]  a1-levi.wls's monomial list for S_3 is the whole form (the "[record]" line of the pilot logs reproduces it:
+    one element), so the brief's S_3 figures (1.137e8 generated terms, 34-41 min) are superseded by 59,082,082 and 19-27 desktop-kernel min.
+    No proved statement is affected (the seven identities i != 3 and their counts are reproduced by levi-S3.wls).
+ F11 [NOTE; c1-a4 wording]  "every self-map ratio <= 1/2 exactly" (REPORT section 1 (i)) is read from the exact data by peek-ratios.py; the
+    certified check is "ratio < 1", which is all that Brouwer and the strict self-map need.
+ F12 [NOTE; all corners; the pending input]  The S_3 Levi identity is supported only by the sha256 binding of lr's file, the mod-p identity
+    at random points (2^61 - 1 in cub-a, c8n-a, a3-a; 2147483629 in c1qi-a: a probabilistic identity test, evidence) and the numerical agreements (c1a4-c C4;
+    steps156-c truth roots inside every enclosure).  C1 must be reported as CONDITIONAL on levi-S3 until the Stanage result (identity -> True,
+    scriptSha cbd952ba, leviSha f28d8e18, log "PASS  L2 ..." and "ALL CHECKS PASSED") is bound.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+5. PER-CORNER STATUS (my reading + byte-identical re-runs + the independent checks of section 2)
+-------------------------------------------------------------------------------------------------------------------------------------
+   corner (label)   status (t0 = 5)             E_b(5)        collision certified        notes
+   C- (6), C+ (1)   CERTIFIED-LOCAL, sound      9.0246e-6     alpha_3 by construction    C-pair B = 3.9279 >= 98/25 (two independent bounds); F8
+   E2&E1 (4')       CERTIFIED-LOCAL, sound      5.7560e-5     not certified (F1)          sharp 0.99
+   p1 (2')          CERTIFIED-LOCAL, sound      4.6307e-7     not certified (F1)          sharp 0.9999
+   p8 (3')          CERTIFIED-LOCAL, sound      4.1512e-9     one pair                    sharp 1.000 (F9)
+   E4&E5 (5)        CERTIFIED-LOCAL, sound      2.0437e-5     f4 = f5, Rouche (EXACT)     sharp 1.000 (F9)
+   E5&E6 (4)        CERTIFIED-LOCAL, sound      1.8550e-5     f3 = f4, Rouche (EXACT)     sharp 1.000 (F9)
+   E6&E7 (3)        CERTIFIED-LOCAL, sound      2.3332e-5     f2 = f3 only, D6' (EXACT)   c = -(4/3) Q6 - (3/4) Q7 certified; unique fixed point
+   p7 (2)           CERTIFIED-LOCAL, sound      6.0790e-5     f1 = f2 (top), D_A4 (EXACT) centre = second iterate (D-3); unique fixed point
+   All nine: conditional on H1(i = 3) (S_3; F12), and on the cited inputs: Lemma 0 (LR8/a1 F0), lem:E8Icover (a) (LR8/pl PL-E8-notes 1.4,
+   reviewed in LR8), Disc(u(X')) = Delta(X') (Bourbaki VI.3.4), the coefficient certificate for the identification of D (F4).
+   Global: Step 1 (c1-pre; re-run), the degree count, Step 5 (35 pairs: steps156-d on the final files and my vv-asm; the C pair: c8n-b and
+   vv-asm), Step 6 (HAND, re-read): sound.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+6. OPEN ITEMS (none is a defect of the reviewed work)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - S_3 = w3 + R_3 by full expansion: the Stanage task levi-S3 (bundle e8-lr-c1, not submitted); until it passes, C1 is CONDITIONAL (F12).
+ - c1-asm: the final assembly on the nine frozen files bound by sha256 (F2, F3), the statement with D defined as Disc(u(X(t)) - Lambda e_3)
+   (F4), and the record of the C pair (c8n-b B3).
+ - C2 (labels, N_b; the link at t1 in [5, 6]): numerical here (steps156-c reproduces the table's N_b at seven times; F9 for the sharp bounds).
+ - Optional: F1's two inequalities if a later stage uses the collision types at E2&E1 and p1.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+7. FILES (LR8C1/v-ver)
+-------------------------------------------------------------------------------------------------------------------------------------
+ REPORT.txt                    this report
+ scripts/vv-asm.wls            6089325ccf11927e33464f10db4e123bf98522d5505777b6b627362a39e27e49   (EXACT; section 2a)
+ scripts/vv-sample.wls         c6890b5a700c9ef12696e257f21d83dde3f583f67a67a9f311aab038339081f8   (NUM; section 2b)
+ logs/vv-asm.log               60f86ae07a686d8502e3f2d7824e8b521ecc330d3123834ae6e78d3c19dc9e6d   66 PASS, 8/8 controls, ALL CHECKS PASSED
+ logs/vv-sample.log            fd9cf098851451af6670f785d6d770f86bde759d94109a82bf60ca2125897913   8 PASS, 3/3 controls, ALL CHECKS PASSED (350.5 s)
+ logs/dev/vv-asm-run1-K40.log  d04a88e9c4a21030d7b94cb3d65ffdeceedc04ebf106bfc86573b0232c0e49fe   (development run, 1 FAIL of my tightness test)
+ logs/dev/vv-sample-run1-n40-timelimit.log  20e34e533b43dbb26ac3a3fdc08152593d75359cb59c582119d3bfa39054b2e7   (development run 1, 540 s limit)
+ logs/dev/vv-sample-run1-script-5acb00c4.wls.txt  the script of that run (5acb00c4...)
+ reviewed-sha256.txt           the sha256 of the 134 reviewed files of the six agents (REPORTs, scripts, data, logs) at the time of this review
+ rep/<agent>/scripts, data, logs: the byte copies, their re-run logs and regenerated data (section 1).  Re-run logs (sha256):
+   c1-node/logs/c8n-a.log ab4f6930, c8n-b.log d7447d4b; c1-cub/logs/cub-a.log f52619c5, cub-b-t5.log 4c7e6cb4; c1-quint/logs/c1qi-a.log 4311ac83,
+   c1qi-b-t5.log fdc27e98; c1-a3/logs/a3-a.log 6c48c55f, a3-b-t5.log e2e3c73a, a3-d.log 1a1b5752; c1-a4/logs/c1a4-a.log 4e7460c5,
+   c1a4-b.log cfa5642d; c1-pre/logs/steps156-a.log d11fe353, steps156-b.log e8ffc993, steps156-d-rep.log 39cedcf2, steps156-d-agents.log
+   1b87551f, steps156-c-final.log 4a46e63f.  rep/c1-a4/superseded: the first c1a4-b re-run (no c1a4-c.wls copy) and its file 45fa1dde.
+ Re-run (from LR8C1/v-ver):  bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 300 scripts/vv-asm.wls > logs/vv-asm.log 2>&1
+                             bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 scripts/vv-sample.wls 25 > logs/vv-sample.log 2>&1
+ Inputs read (read only): P/work/route2e8/lr8/a1/e8-corners.m 05571af1; P/work/route2e8/s0/lr/data/e8-levi-1..8.m (9afc349f, 4cd6d009,
+ f28d8e18, f87586e3, 0c188f6c, 3eb2101c, e791ad6f, 886e6e24); P/scripts/data/e8/e8-group-data.m 4a106673; the agents' files of LR8C1; through
+ the re-runs also the inputs the agents' scripts read (sha256-checked by them).

@@ -1,0 +1,40 @@
+[tc-launch] running d3a3-c.wls with args {} under a hard limit of 600 s
+[pkg] e7-iritani package: script <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7d4/d3-a3/d3a3-c.wls; inputs <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/data; outputs <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7/a1/data/e7-levi.m
+d3a3-c.wls   Thu 8 Oct 2026 19:19:40
+
+=== C1  the top, |lambda| > 1   [1.4 s]
+PASS  C1: |lambda| = |v|^3 |v - 1| <= R^3 (R + 1) <= (R + 1/4)^4 with R = |v| ((R + 1/4)^4 - R^3 (R + 1) = (3/8) R^2 + R/16 + 1/256 >= 0), so |v| >= |lambda|^(1/4) - 1/4
+PASS  C1: w - 1/4 = -1/(4 (4v - 3)) and |4v - 3| >= 4|v| - 3 >= 4 |lambda|^(1/4) - 4 > 0 for |lambda| > 1, so |w - 1/4| <= 1/(16 (|lambda|^(1/4) - 1))
+PASS  C1: y^(1/4) Dtop(y) = (1/16)/(1 - y^(-1/4)) is non-increasing in y > 1 (derivative in Y = y^(1/4) is -(1/16)/(Y - 1)^2 < 0)
+PASS  CONTROL detected: C1: with the A2 limit 1/3 in place of 1/4 the top deviation does not vanish: w - 1/3 = -v/(3 (4v - 3)) -> -1/12 as v -> oo
+
+=== C2  the bottom, |lambda| <= lam0   [1.5 s]
+PASS  C2: mu0^3 = lam0
+PASS  C2: big root: for |lambda| <= 1/64, T(v) = 1 + lambda/v^3 maps |v - 1| <= (11/10)|lambda| into itself ((1 - rho1 lam0)^3 >= 1/rho1; the condition is monotone in |lambda|) and |T'| = 3|lambda|/|v|^4 <= 3 lam0/(1 - rho1 lam0)^4 < 1
+PASS  C2: small roots: for |lambda| <= 1/64 and each cube root z of -lambda, T(v) = z (1 - v)^(-1/3) maps |v| <= (6/5)|lambda|^(1/3) into itself (rho3^3 (1 - rho3 mu0) >= 1) and |T'| <= (mu0/3)(1 - rho3 mu0)^(-4/3) < 1
+PASS  C2: the four roots are distinct: |v| <= rho3 mu0 = 3/10 < 1/2 gives Re(1 - v) > 0, so |arg (1 - v)^(-1/3)| < pi/6 and the three small roots lie in disjoint sectors of opening pi/3 about the arguments of the cube roots of -lambda; the big root lies in |v - 1| <= rho1 lam0 < 1/4, disjoint from |v| <= 3/10
+PASS  C2: |w1| = |v1 - 1|/|4 v1 - 3| <= rho1 |lambda|/(1 - 4 rho1 |lambda|) <= C1 |lambda| with C1 = 176
+---
+149 (~1.1812)
+PASS  C2: |w_k - 1/3| = |v_k|/(3 |4 v_k - 3|) <= rho3 |lambda|^(1/3)/(3 (3 - 4 rho3 |lambda|^(1/3))) <= C3 |lambda|^(1/3) with C3 = 2
+-
+9
+PASS  CONTROL detected: C2: rho3 = 11/10 is too small (the small-root self-map fails)
+PASS  CONTROL detected: C2: lam0 = 1/8 is too large for rho3 = 6/5 (the small-root self-map fails at mu0 = 1/2)
+
+=== C3  the consequence along horizontal rays   [1.5 s]
+PASS  C3: integral of e^{(a - r) x} over x in [0, oo) is 1/(r - a) for a < r (top), and of e^{(a + r) x} over (-oo, 0] is 1/(r + a) for a > -r (bottom)
+PASS  C3: slopes of the corner form sum_i kappa_i dlog u_i (sum_i kappa_i = 0 for a456 dlog(u1/u2) + b456 dlog(u2/u3) + c456 dlog(u3/u4)): 0 at the top, -kappa_big/3 at the bottom
+
+=== C5  the root bounds used for the Phi terms (d3a3-b B6)   [2.3 s]
+PASS  C5: (1 + Y)^3 Y - Y^4 = Y + 3 Y^2 + 3 Y^3 has non-negative coefficients, so |u| > 1 + |lam|^(1/4) is impossible: max |u_i| <= 1 + |lam|^(1/4)
+PASS  C5 (sanity, NOT part of the proof): both root bounds hold at 80 sample points
+
+=== C4  numerical sanity (NOT part of the proof)   [2.5 s]
+  max ratio of the observed deviation to the bound: top 0.9838398833844647562`4., bottom big root 0.9522503563354792004`4., bottom small roots 0.8873793510247587247`4.
+PASS  C4 (sanity): the observed densities satisfy the bounds at 112 sample points
+
+=== SUMMARY   [2.7 s]
+  checks: 17 passed, 0 failed;  controls: 3 of 3 detected;  run time 2.7 s
+ALL CHECKS PASSED

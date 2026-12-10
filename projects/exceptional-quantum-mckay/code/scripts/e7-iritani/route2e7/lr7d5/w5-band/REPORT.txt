@@ -1,0 +1,314 @@
+REPORT w5-band -- E7 LARGE RADIUS, WORKFLOW 5 (STAGE D PART 2): THE CORNER-FREE BAND OF THE QUARTIC ARM AT LEVELS [113, 116]
+(closure (A1) of the E5&E6 -> p6 gap, the user's decision of 7 Oct 2026)                                     agent w5-band, 7 Oct 2026
+==========================================================================================================================================
+Folder: E7D5/w5-band (E7D5 = <scratch>/scratchpad/e7lr5).
+Nothing was written outside this folder.  The only project file executed was the runner work/e6i/run-wl-par.sh (limits 300-540 s, one kernel at
+a time).  brackets.pl is a copy of work/e8/brackets.pl run from this folder.
+
+FILES (sha256 prefixes)
+  d3q-lib.wl, d3q-maj.wl  BYTE COPIES of LR7D4/d3-quart (ce5badd8, c3fc38bd = the hashes of d3-quart's report): the monotone majorant language,
+                          the box evaluator supB, the base/node majorants baseExprs, the E5&E6 chart majorants e56Exprs.
+  band-maj.wl   (c3d03685) the band majorants (a DAG of named nodes), the validity conditions, the matching nodes.
+  band-a.wls    (57f91306) exact algebra (identities of rational functions, exact integer data)   logs/band-a.log: 50 passed, 0 failed, 12/12 controls
+  band-b.wls    (7b213eb7) THE CERTIFICATE (exact rationals), writes data/band.m              logs/band-b.log: 35 passed, 0 failed, 15/15 controls
+  band-c.wls    (866ff7e6) numerical sanity, NOT part of the proof (120-700 digits)           logs/band-c.log: 14 passed, 0 failed, 5/5 controls
+  band-explore.wls (b37680c8) exploration, no checks                                          logs/band-explore-run1.log
+  data/band.m   (175e41c7) the band, the rate function, the constants, the validity conditions, the matching data, the majorant DAG (keys: section 10)
+  data/band-coefficients.m (f788f558) the quartic-arm coefficients c(gamma) of the 63 positive roots (written by band-a)
+  Final logs: band-a.log 163513fb, band-b.log 3601dd00, band-c.log 7c3e08cb.  Run times: a 2.7 s, b 82 s, c 105 s.
+
+==========================================================================================================================================
+VERDICT: DONE.  The band [113, 116] is certified for ALL t >= tD = 8 and all phases of lambda, with the requested rates and explicit constants:
+   (i)   the deflation of the big root extends over the band (|mu - 1| <= 1.86e-7, |1 - vB| <= 1.27e-14);
+   (ii)  cube-root localisation of the three small roots with relative error |r_k| <= 0.40353 rho, rho := e^{-(L-110)t/3} + e^{-(122-L)t/3};
+   (iii) |dlog f_1/dlog lambda| <= C1 e^{-(122-L)t},  C1 = 3.29745 (exact rational in data/band.m);
+         |dlog f_k/dlog lambda - 1/3| <= C3 rho for the three small roots,  C3 = 0.953574;
+   (iv)  for every root gamma: quartic-arm part of <gamma, dX'> = -(c_1(gamma)/3) dell + eps dell, |eps| <= K(gamma) rho, K <= 1.90715 over
+         the 126 roots; the primitive is bounded by 0.80718 rho (for integration by parts), with Cauchy bounds of radius 1/2 for all derivatives;
+   (v)   the labels match: f1 = B1 vB is f1 of E5&E6 and v1 of p6; the small root of sector k (near Q6 e^{(ell_E56 + i pi (2k+1))/3}) is t_k of E5&E6 on
+         levels [113 - 1/16, 113 + 17/32] and v_{k+2} of p6 on levels [114 + 1/16, 116 + 1/16]; canonical chart: f3 = sector 0, f4 = sector 1,
+         f2 = sector 2.  This makes LR7/b's identification (I3) rigorous.
+   The method certifies a larger band: [112.0625, 117.3125] (usable), limited above by the deflation, below by the normalisation of the big-root
+   bound (section 4).  Controls: band ends moved past the maximal certified ones, terms dropped (rate function and majorants), wrong root labels,
+   all detected.  Inputs and the one hypothesis carried over (the branch, MAJOR-1): section 0.
+
+==========================================================================================================================================
+0. NOTATION, HYPOTHESES AND INPUTS
+==========================================================================================================================================
+t >= 8, delta = e^{-t}; X = X(t) = xi + t d, Q_k = e^{-x_k}, x_k = <alpha_k, X> = t dd_k - 2 pi i marks_k/48, |Q_k| = delta^{dd_k}, dd = (1,1,1,2,3,4,5).
+NORMALISATION (that of the E5&E6 chart):  lambda := Lambda/kappa_{E5&E6} = Q4 Q5^2 lambda_C,  ell_E56 := log lambda = ell - <varpi_E56, X>,
+  y := |lambda| = e^{(L - 110) t}, offset s := L - 110 (band: s in [3, 6]; widened band [47/16, 97/16] = levels [113 - 1/16, 116 + 1/16]);
+  |lambda_C| = y delta^{-8}; lambda_p6 = Q6^3 lambda, ell_p6 = ell_E56 - 3 x6 (band-a A0, A5).
+Base (A1, A2, B3, B2, B1, G) and node w3 (LR7/a1 (b)); U := 1/w3; q' := -w3/lambda_C - 1.  Quartic arm: f_i = B1 v_i, v_i the roots of
+  P(v) = v^4 - v^3 + al2 v^2 - al3 v + bf,  al2 = Q6 B2/B1^2, k5 = Q5 B3 B1/B2^2, al3 = k5 al2^2, bh = Q5^2 Q4 w3 B1^2/B2^3 = -lambda (1 + q') B1^2/B2^3,
+  bf = bh al2^3.  Split form (LR7/a1 (c)): quartic-arm part of <gamma, dX'> = a456 dlog(f1/f2) + b456 dlog(f2/f3) + c456 dlog(f3/f4) =
+  sum_i c_i(gamma) dlog f_i,  c(gamma) = (a456, b456 - a456, c456 - b456, -c456) (= LR7/a2 Lemma A3.2 (e), checked for all 126 roots, band-a A4).
+RATE FUNCTION:  rho(L, t) := e^{-(L-110)t/3} + e^{-(122-L)t/3} = y^{-1/3} + delta^4 y^{1/3};  rho <= 2 e^{-r(L) t}, r(L) = min((L-110)/3, (122-L)/3)
+  (exact rationals, break point 116; r >= 1 on [113, 116]); big root: e^{-(122-L)t} = delta^12 y.
+HYPOTHESES (inputs, not re-proved here):
+ (H1) LR7/a1 (a), (b): the Levi form S_i = s_i + R_i (data/e7-levi.m, exact) and the fibre = solutions of the base system with the roots of the arm
+      polynomials; the split form (c).  [as d3-quart (H1)-(H3)]
+ (H2) THE BRANCH (d3-quart (H6), d3-asm 2.2, v-rev4 MAJOR-1): the canonical chart point at the band levels is the upper-sheet point, i.e. its base
+      and node data lie in D = {|B_j - 1| <= 1/100} x {|w3 + lambda_C| <= 1001/1000}.  In the band |lambda_C| = e^{(L - 102) t} >= e^{11 t - 1/2}, so by
+      d3-node N2(b) the node root in D is THE upper root; that the representatives' lifts stay on the canonical sheet is MAJOR-1 (workflow 5).
+ (H3) For the matching (v) only: the E5&E6 chart (d4)+(d2) of d3-quart (its majorants, re-evaluated here from the byte copies) and the p6 chart
+      (d5) of d3-a3 with its certified t-independent constants (data/local-p6.m, sha256 4591d587, checked by band-b): |theta_p6| <= 0.272728,
+      |S - 1| <= 0.0909091, X1 >= |c1/u| (<= 1.163e-5), X2 >= |c2 u| (<= 0.0909091), |b1 - 1| <= 1.27e-14 on o = L - 122 >= -8; d3a3-c's localisation of
+      the A3 model at the bottom (|lam| <= 1/64: |u_1 - 1| <= (11/10)|lam|, the small roots u = m (1 - u)^{-1/3}, m^3 = -lam, |u| <= (6/5)|lam|^{1/3}).
+ (H4) The label conventions: A2 top labels t_k = v^(k) ~ e^{(log lam + i pi (2k+1))/3} (lem:E6Icorner; LR7/a2 6), A3 bottom labels v1 = 1 + lam + ..,
+      v_{j+2} = y(mu_j), mu_j = e^{(log lam + i pi (2j+1))/3} (LR7/a2 Lemma A3.2), read on the exact chart at log lam = (local log) + theta; LR7/b's
+      canonical chart for 110 < L < 122: (f1, f2, f3, f4) = (v1, v4, v2, v3) of p6 = (f1, t2, t0, t1) of E5&E6.
+Not used: R_E7, the bookkeeping beyond the label conventions, the node chart.
+
+==========================================================================================================================================
+1. THE STATEMENT ESTABLISHED (Lemma BAND; machine-certified, band-b; exact identities band-a)
+==========================================================================================================================================
+Let t >= 8, X = X(t), Lambda a point with level L = Re(ell)/t in the widened band [113 - 1/16, 116 + 1/16] (any phase), and assume (H1), (H2).
+ (a) (base, node) The map (B, w3) -> (sigma_base - R_base(B, 1/w3), sigma_3 - lambda_C - R_3(B, 1/w3)) is a self-map and contraction of D; its fixed
+     point is analytic in ell; |B_j - 1| <= e_j (max over j: 3.36e-4; |B1 - 1| <= 1.27e-14), |q'| <= q = (1001/1000) delta^8/y <= 1.0e-38.
+     The base B^0 of U = 0 (fixed point of B -> sigma - R(B, 0)) exists in the same polydisc, and |B - B^0|_max <= delta^8 y^{-1} DBn.
+ (b) (i, DEFLATION) The mu-map F1(mu) = (vB^2 - k5 al2 vB + al2^2 bh)/vB^3, vB = 1 - al2 mu, is a self-map and contraction of {|mu - 1| <= 1/100}
+     (|F1 - 1| <= 1.86e-7, |F1'| <= 1.27e-14); vB is a root of P (band-a A1), f1 := B1 vB; |1 - vB| <= 1.27e-14.  At v = al2 mu y,
+     P(v) = (v - vB)(al2 mu)^3 (y^3 - y^2 + al' y - be'), al' = (k5 - al2 bh/vB)/(vB mu^2), be' = bh/(vB mu^3).  Also vB^0 (bh = 0, B = B^0) exists.
+ (c) (ii, CUBE-ROOT LOCALISATION) For k = 0, 1, 2 put
+        c_k := e^{(ell_E56 + i pi (2k+1))/3} (B1/(B2 mu)) ((1 + q')/(B1 vB))^{1/3}   (principal cube root of a number within 1e-13 of 1),
+     so that c_k^3 = be' (band-a A3).  The map T(r) = (1 + g (1 + r)^2 - h (1 + r))^{1/3} - 1, g = 1/c_k, h = al'/c_k^2, is a self-map and contraction of
+     {|r| <= 1/10}; its fixed point r_k gives the root y_k = c_k (1 + r_k) (band-a A2), and
+        |r_k| <= R0 rho,  R0 = 0.403527 (sup over the widened band),  rho <= 3.963e-4 there.
+     The three small roots f_k = B1 al2 mu c_k (1 + r_k) = Q6 e^{(ell_E56 + i pi (2k+1))/3} ((1 + q')/(B1 vB))^{1/3} (1 + r_k) are distinct (each within
+     angle 1/200 of its sector centre), and |small root of P| <= 1.47e-7 < |vB|/2: f1 is the big root, simple.
+ (d) (PRIMITIVES) With the constant c0 := Log B1^0 + Log vB^0 and P1 := Log B1 + Log vB (= log f1),
+        log f_k = const_k + ell/3 + E_k,   E_k = (1/3) Log(1 + q') - (1/3)(P1 - c0) + Log(1 + r_k),
+        |P1 - c0| <= W1p e^{-(122 - L) t},   W1p = 1.0000000002267..,       |E_k| <= KE rho,   KE = 0.4035914.
+     All of P1, E_k are holomorphic in ell on the widened band (strip).
+ (e) (iii, DENSITIES; Cauchy, radius 1/2 in ell = log Lambda, on the band [113, 116])
+        |dlog f_1/dlog lambda| <= C1 e^{-(122 - L) t},                         C1 = 2 e^{1/2} W1p = 3.2974425 (16487212710739074051663002299/5e27),
+        |dlog f_k/dlog lambda - 1/3| <= C3 (e^{-(L-110)t/3} + e^{-(122-L)t/3}),  C3 = 2 e^{1/6} KE = 0.95357375 (19071475013663929590905140627/2e28).
+     (dlog lambda = dell.)  Higher derivatives: |d^m P1/dell^m| <= m! 2^m e^{1/2} W1p e^{-(122-L)t}, |d^m E_k/dell^m| <= m! 2^m e^{1/6} KE rho (m >= 1).
+ (f) (iv, THE FORMS) For every gamma in the root lattice, on the band,
+        sum_i c_i(gamma) dlog f_i = -(c_1(gamma)/3) dell + eps dell,   |eps| <= K(gamma) rho,   K(gamma) = 2 e^{1/6} (|c_1| W1r + N_s KE),
+     N_s := |c_2| + |c_3| + |c_4|, W1r = sup delta^8 y^{2/3} W1p = 1.77e-14; over the 126 roots max|c_1| = 1, max N_s = 2 (band-a A4), so K <= 1.9071475.
+     -(c_1/3) is the tropical slope of the quartic-arm part for 110 < L < 122 (slopes (0, 1/3, 1/3, 1/3) of log f_i; band-a A4).  The primitive
+     F_q := c_1 (P1 - c0) + sum_{i>=2} c_i E_{(i)} = sum_i c_i log f_i + (c_1/3) ell - const is holomorphic on the widened band with
+        |F_q| <= (|c_1| W1r + N_s KE) rho  (<= 0.807183 rho over the roots),   |d^m F_q/dell^m| <= m! 2^m e^{1/6} (|c_1| W1r + N_s KE) rho on the band.
+ (g) (v, LABELS) (lower) At every point with level in [113 - 1/16, 113 + 17/32] (inside E5&E6's widened Tier-S range), the root that the E5&E6 chart
+     labels t_k (A2 top label) is the band root of sector k, and its f1 is B1 vB (the same mu-map fixed point).  (upper) At every point with level in
+     [114 + 1/16, 116 + 1/16] (inside p6's Cauchy range), the root that the p6 chart labels v_{k+2} (A3 bottom label) is the band root of sector k,
+     and the p6 big root v1 is B1 vB.  Hence in the band, with LR7/b's canonical chart: f1 = B1 vB, f2 = sector 2, f3 = sector 0, f4 = sector 1, and
+     (I3) "t_k of E5&E6 = v_{k+2} of p6" holds (the sector roots are analytic in ell across the band).  Wrong pairings are refuted (controls).
+The band contains no collision of the quartic arm (the four roots are distinct at every point of the widened band).
+
+==========================================================================================================================================
+2. PROOFS
+==========================================================================================================================================
+2.1 Exact algebra (band-a.wls; logs/band-a.log, 50 checks, 12/12 controls).
+ A0 corner data from LR7/a1 e7-corners.m: kappa_{E5&E6} = kappa_C/(Q4 Q5^2), kappa_{p6} = kappa_C/(Q4 Q5^2 Q6^3), levels 110, 122, lambda* = 4/27, -27/256;
+    lambda_p6 = Q6^3 lambda_E56 (control: Q6^-2 fails); 102 = <omega_3, d>, 8 = dd_4 + 2 dd_5.
+ A1 deflation: P(vB) = al2 vB^3 (F1(mu) - mu) (control: al2 bh for al2^2 bh); at a fixed point P = (v - vB)(v^3 - (1 - vB) v^2 + (al2 - vB(1 - vB)) v - bf/vB)
+    (control: wrong sign); the cubic at v = al2 mu y is (al2 mu)^3 (y^3 - y^2 + al' y - be') (control: be' with mu^2); the definitions give al3, bf of LR7/a1;
+    Q5^2 Q4 w3 = -lambda (1 + q') for lambda = Q4 Q5^2 lambda_C (control: Q4 Q5); the bh = 0 version (vB^0); dF1/dal2 and dF1/dk5 at bh = 0 (majorants Fa, Fk);
+    dF1/dmu (majorant Lmu; control: coefficient 2 for 3).
+ A2 the cube-root map: c^3 [(1 + r)^3 - 1 - g(1 + r)^2 + h(1 + r)] = y^3 - y^2 + al' y - be' for y = c(1 + r), g = 1/c, h = al'/c^2, be' = c^3 (control:
+    h = al'/c); w'(r) = 2 g (1 + r) - h; |1 - omega|^2 = 3.
+ A3 c_k^3 = be' (control: (B2 mu)^2); f_k = B1 al2 mu c_k (1 + r_k) = Q6 E W (1 + r_k), E^3 = -lambda, W^3 = (1 + q')/(B1 vB); f_k^3 = -Q6^3 lambda (1 + q')
+    (1 + r_k)^3/(B1 vB); f1 f2 f3 f4 = -Q6^3 lambda (1 + q'); prod_k (1 + r_k) = 1; the logarithmic form of E_k.
+ A4 the 63 positive roots (n.Cart.n = 2, highest root = marks); c(gamma) of LR7/a1 (c) = LR7/a2 (e) for all 126 roots, sum 0; alpha6, alpha5, alpha4,
+    alpha3 rows; the band slope -c_1/3; max |c_1| = 1, max N_s = 2 (distribution of N_s: 0 (14 roots), 3/4 (16), 1 (6), 5/4 (48), 3/2 (36), 2 (6)).
+ A5 (s' ct)^3 = be' - c'^2(1 - 2c') for ct^3 = -lamEx; the cube of e^{theta/3}(B2 mu/B1)/W (control); the model maps u -> ct (1 - 1/u)^{-1/3} (A2 top) and
+    u -> m (1 - u)^{-1/3} (A3 bottom); M(u) = S u (1 + c1/u)/(1 + c2 u); e^{(ell_p6 + i pi(2j+1))/3} = Q6 e^{(ell_E56 + i pi(2j+1))/3}.
+ A6 elementary inequalities: (-1)^{k-1} binom(1/3, k) >= 0 and binom(-1/3, k)(-1)^k > 0 (so |(1 + w)^{1/3} - 1| <= 1 - (1 - |w|)^{1/3},
+    |(1 - z)^{-1/3} - 1| <= (1 - |z|)^{-1/3} - 1); 1 - (1 - x)^{1/3} <= x/(3(1 - x)) and (1 - x)^{-1/3} - 1 <= x/(3(1 - x)) (derivative identities, value 0 at 0);
+    1 - (1 - x)^{1/3} - x/3 <= x^2/(9(1 - x)^2) (second derivative); arcsin x <= x/(1 - x).  Controls: x/3 without 1/(1 - x); signs not all positive.
+
+2.2 The majorants (band-maj.wl implements them literally).  On D (d3-quart): e_j >= |B_j - 1| at the fixed point, q = nuBar delta^8/y >= |q'|
+ (nuBar = 1001/1000), Ue = (delta^8/y)/(1 - q) >= |U|.
+ Arm coefficients: |k5| <= delta^3 K5n, K5n = (1 + e3)(1 + e5)/(1 - e4)^2;  |al2| <= delta^4 Ka2n, Ka2n = (1 + e4)/(1 - e5)^2;
+   |bh| <= (y + nuBar delta^8) Kbhn, Kbhn = (1 + e5)^2/(1 - e4)^3;  |al2^2 bh| <= Kaab = (delta^8 y + nuBar delta^16) Ka2n^2 Kbhn  (ONE monomial group:
+   d3-quart's factorisation |al2| |al2 bh| has a factor delta^4 y that is unbounded above level 114).
+ (i) mu-map on {|mu - 1| <= rmu}, rmu = 1/100: |1 - vB| <= dv = delta^4 Ka2n (1 + rmu);  F1 - 1 = (1/vB - 1) - k5 al2/vB^2 + al2^2 bh/vB^3:
+   Pmu = dv/(1 - dv) + delta^7 K5n Ka2n/(1 - dv)^2 + Kaab/(1 - dv)^3 >= |F1 - 1|;  Lmu = delta^4 Ka2n/(1 - dv)^2 + 2 delta^11 K5n Ka2n^2/(1 - dv)^3 +
+   3 delta^4 Ka2n Kaab/(1 - dv)^4 >= |F1'| (A1).  At the fixed point mu1 = Pmu >= |mu - 1|, dvF = delta^4 Ka2n (1 + mu1) >= |1 - vB|.
+ (ii) |be'| = |bh|/(|vB| |mu|^3) and |bh| >= y (1 - q)(1 - e5)^2/(1 + e4)^3 (|w3| >= |lambda_C| - nuBar):
+   |g| = |be'|^{-1/3} <= y^{-1/3} G0,  G0 = (Ibh (1 + dvF)(1 + mu1)^3)^{1/3},  Ibh = (1 + e4)^3/((1 - q)(1 - e5)^2);
+   |h| = |al'| |be'|^{-2/3} = (|k5| + |al2||bh|/|vB|) |vB|^{-1/3} |bh|^{-2/3} <= y^{-1/3} Hs + delta^4 y^{1/3} H1,
+     H1 = Ka2n Kbhn^{1/3} (1 - dvF)^{-4/3},  Hs = delta^3 y^{-1/3} K5n (1 - dvF)^{-1/3} Ibh^{2/3} + delta^{20/3} y^{1/3} nuBar^{1/3} Ka2n Kbhn^{1/3} (1 - dvF)^{-4/3}
+     ((a + b)^{1/3} <= a^{1/3} + b^{1/3}).
+   Since a y^{-1/3} + b delta^4 y^{1/3} <= max(a, b) rho:  on {|r| <= rr}, rr = 1/10, |w| = |g (1 + r)^2 - h (1 + r)| <= zB := rho Z0,
+     Z0 = max(G0 (1 + rr)^2 + Hs (1 + rr), H1 (1 + rr));  |T(r)| <= 1 - (1 - zB)^{1/3} <= zB/(3 (1 - zB)) = rho R0, R0 = Z0/(3 (1 - zB)) (A6);
+     Lip(T) <= (1/3)(1 - zB)^{-1} rho max(2 G0 (1 + rr) + Hs, H1) (A2; (1 - zB)^{-2/3} <= (1 - zB)^{-1}).
+   Distinctness: |c_j - c_k| = sqrt(3)|c| and |r_j|, |r_k| <= rr < sqrt(3)/2.  Root scales: |v_k| = |al2||mu||c_k||1 + r_k| <= vsmall =
+     (delta^4 y^{1/3} + delta^{20/3} nuBar^{1/3}) Ka2n (1 + mu1)(1 + rr) (Kbhn/((1 - dvF)(1 - mu1)^3))^{1/3}; |vB| >= 1 - dvF.
+ (iii) THE COMPARISON CONSTANTS (U = 0, bh = 0).  kap = max_j LB_j (B-Lipschitz of B -> sigma - R(B, U), max norm), LUm = max_j LU_j (majorant of
+   |dR_j/dU| on D, |U| <= Ue): B(U) - B^0 = G(B(U), U) - G(B^0, 0) gives |B - B^0| <= LUm |U|/(1 - kap) <= delta^8 y^{-1} DBn, DBn = LUm/((1 - q)(1 - kap)).
+   B^0 exists with |B^0_j - 1| <= e_j because the majorants M_j, LB_j are polynomials in Ue with positive coefficients (checked, B1).
+   |al2 - al2^0| <= delta^4 DBv A2f (A2f = (1 - e5)^{-2} + 2 (1 + e4)(1 - e5)^{-3}, the partials of B2/B1^2 on the polydisc);
+   |k5 - k5^0| <= delta^3 DBv K5f (K5f = (2 + e3 + e5)(1 - e4)^{-2} + 2 (1 + e3)(1 + e5)(1 - e4)^{-3});
+   mu - mu0 = [F1(mu; p) - F1(mu0; p)] + [F1(mu0; p) - F1(mu0; p0)] (p = (al2, k5, bh), p0 = (al2^0, k5^0, 0)):  |mu - mu0| <= dF/(1 - Lmu),
+     dF = Kaab/(1 - dv)^3 + Fa |al2 - al2^0| + Fk |k5 - k5^0|, Fa = (1 + rmu + delta^3 K5n)/(1 - dv)^2 + 2 delta^7 K5n Ka2n (1 + rmu)/(1 - dv)^3, Fk = delta^4 Ka2n/(1 - dv)^2
+     (A1; Pmu, Lmu at p0 are smaller, B1: vB^0 exists in {|1 - v| <= dvF});
+   |vB - vB^0| <= |al2 - al2^0| (1 + mu1) + delta^4 Ka2n |mu - mu0|;  |P1 - c0| <= |B1 - B1^0|/(1 - e5) + |vB - vB^0|/(1 - dvF) =: delta^12 y W1p
+     (|Log a - Log b| <= |a - b|/min|z| on the segment), where, dividing every term by delta^12 y,
+     W1p = delta^-4 y^-2 DBn/(1 - e5) + [y^-2 DBn A2f (1 + mu1) + (1 - Lmu)^{-1} ((1 + nuBar delta^8/y) Ka2n^3 Kbhn (1 - dv)^{-3} + delta^4 y^-2 Ka2n Fa DBn A2f
+           + delta^7 y^-2 Ka2n^2 (1 - dv)^-2 DBn K5f)] (1 - dvF)^{-1}.
+   The dominant term is Ka2n^3 Kbhn ~ 1 (|vB - vB^0| ~ |al2|^3 |bh| = |bf| ~ delta^12 y): W1p = 1.0000000002 is sharp.
+ (iv) E_k (A3): |E_k| <= (1/3) q/(1 - q) + (1/3)|P1 - c0| + |r_k|/(1 - |r_k|) <= rho KE,
+     KE = (1/3) nuBar delta^8 y^{-2/3}/(1 - q) + (1/3) W1r + R0/(1 - rho R0),   W1r := delta^8 y^{2/3} W1p  (delta^12 y = delta^4 y^{1/3} delta^8 y^{2/3} <= rho W1r).
+
+2.3 The certification method (d3-quart's, unchanged).  Every majorant is an expression of the monotone language (non-negative rationals, +, x,
+ positive integer powers, monomials delta^al y^be, non-decreasing heads), so it is a non-decreasing function of each monomial.  On a piece
+ {t >= 8, s in [a, b]} each monomial is e^{-(al - be s) t}; the evaluator checks al - be s >= 0 at s = a and s = b (non-increasing in t at every s of
+ the piece) and bounds it by its value at t = 8 at the worse end; otherwise it refuses (the condition fails).  Operations are evaluated upward in
+ exact rationals with outward rounding; a head reaching its singularity makes the condition fail.  The widened band is covered by 53 pieces (1/64
+ within 1/4 of the ends, 1/8 inside); a bound is the maximum over the pieces.  The normalised majorants W1p, KE contain monomials with negative
+ delta-exponents (delta^-4 y^-2: exponent 2s - 4 >= 0 iff s >= 2): the same rule applies; this is what limits the band below (section 4).
+ CAUCHY: for t >= 8 a disc of radius 1/2 in ell about a point of the band lies in the widened band (level change <= 1/(2t) <= 1/16); on it |lambda|
+ changes by e^{+-1/2}, so y^{-1/3}, delta^4 y^{1/3} (hence rho) change by at most e^{1/6} and delta^12 y by e^{1/2}.  P1 - c0, E_k, F_q are holomorphic on the
+ disc (fixed points of holomorphic contractions; c_k involves e^{ell/3} and principal cube roots of numbers near 1).  Hence |f'(ell0)| <= 2 sup|f| on
+ the circle, |f^(m)(ell0)| <= m! 2^m sup|f|: C1 = 2 e^{1/2} sup W1p, C3 = 2 e^{1/6} sup KE (e^{1/6} <= 1.18136, e^{1/2} <= 1.64873, enclosures).
+ And dlog f_k/dell - 1/3 = dE_k/dell, dlog f_1/dell = dP1/dell (A3), eps = dF_q/dell (A4).
+
+2.4 The matching (labels) at the band ends.
+ LOWER (E5&E6).  In the E5&E6 chart the triple is v = (1 - vB)(s' u + c'), u the roots of u^3 - u^2 + lamEx, lamEx = lambda e^theta, |theta| <= Theta_E56,
+   s' = sqrt(1 - 3al') (3|al'| <= Kal3), |c'/(s' u)| <= xk; the label t_k is the model root near ct_k := e^{(ell_E56 + theta + i pi (2k+1))/3}.
+   Model localisation: with eta := y^{-1/3} e^{Theta/3}/(1 - epsU) >= 1/((1 - epsU)|ct|), epsU = 1/10, the map u -> ct (1 - 1/u)^{-1/3} (A5) maps
+   {|u/ct - 1| <= epsU} into itself (|u/ct - 1| <= eta/(3(1 - eta)) = eu <= epsU, A6) and contracts it (Lip <= eta/(3 (1 - epsU)(1 - eta)^2)): the root there is
+   unique, analytic in log lam, and for Re log lam -> oo it is the Puiseux branch t_k; so t_k = ct_k (1 + ru), |ru| <= eu.
+   Exactly, s' ct_k/c_k = s' e^{theta/3} (B2 mu/B1) e^{-(1/3) Log((1 + q')/(B1 vB))} (A5: the cubes agree), so for the E5&E6 root f(t_k) and the
+   band root f_{B,k} = B1 (1 - vB) c_k (1 + r_k):  |Arg(f(t_k)/f_{B,k})| <= Alo := (1/2) arcsin(Kal3) + Theta/3 + arcsin e4 + arcsin mu1 + arcsin e5
+   + (1/3)(arcsin q + arcsin e5 + arcsin dvF) + arcsin eu + arcsin xk + arcsin(rho R0)  (arcsin x <= x/(1 - x)).  f(t_k) is one of the three small roots
+   (d3-quart root scales); if it were f_{B,j}, j != k, its angle to f_{B,k} would be >= 2 pi/3 - 2 arcsin(rho R0).  Certified: Alo <= 0.0746 and
+   2 arcsin(rho R0) <= 3.2e-4, so f(t_k) = f_{B,k}.  The E5&E6 chart's mu is the band's (unique fixed point in {|mu - 1| <= 1/100}): f1 agrees.
+ UPPER (p6).  f = b1 M(u), M(u) = S (u + c1)/(1 + c2 u) (b1 = B1), u the roots of u^4 - u^3 - lam, lam = lamEx_p6 = lambda_p6 e^{theta_p6}; label v_{j+2} = the small
+   model root near mu_j = e^{(ell_p6 + theta_p6 + i pi (2j+1))/3} = Q6 e^{(ell_E56 + i pi (2j+1))/3} e^{theta_p6/3} (A0, A5).  |lam| <= delta^12 y e^{0.272728} <= 3.1e-21
+   (<= 1/64), so (d3a3-c, A5) u_{j+2} = mu_j (1 + ru'), |ru'| <= (2/5)|lam|^{1/3}/(1 - (6/5)|lam|^{1/3}) <= 5.9e-8.  The ratio to the band root of sector j is
+   b1 S e^{theta_p6/3} (1 + ru')(1 + c1/u)/(1 + c2 u) e^{-(1/3) Log((1 + q')/(B1 vB))}/(1 + r_j), |Arg| <= Ahi := arcsin|b1 - 1| + arcsin|S - 1| + thB/3 +
+   arcsin ru' + arcsin X1 + arcsin X2 + (1/3)(arcsin q + arcsin e5 + arcsin dvF) + arcsin(rho R0) <= 0.2910 < 2 pi/3 - 2 arcsin(rho R0).
+   Big root: |u_1 - 1| <= (11/10)|lam| gives |M(u_1)| >= (1 - |S - 1|)(1 - (11/10)|lam|)(1 - X1)/(1 + X2) >= 0.83332 > 1/2 > 1.47e-7 >= every small band root.
+ CONSEQUENCE.  The sector-k root is analytic in ell on the whole band strip, so the identifications at the two overlaps join: t_k (E5&E6) = sector k =
+   v_{k+2} (p6), i.e. LR7/b's (I3), and with the canonical chart (H4): f1 = B1 vB, f2 = sector 2 (t2, v4), f3 = sector 0 (t0, v2), f4 = sector 1 (t1, v3).
+
+==========================================================================================================================================
+3. CERTIFIED RESULTS (band-b.wls, logs/band-b.log; all t >= 8, every piece of the widened band, all phases)
+==========================================================================================================================================
+ Validity (maxima over the 53 pieces | threshold):  base e_j 3.36e-4 | 1/100;  base/node contraction 1.42e-41 | 1/2;  node nu 1.0003 | 1.001;
+   q 9.99e-39 | 1/8;  kap 1.42e-41 | 1/2;  (i) |F1 - 1| 1.86e-7 | 1/100, |F1'| 1.27e-14 | 1/2;  (ii) zB 4.80e-4 | 1/2, rho R0 1.60e-4 | rr = 1/10,
+   Lip(T) 2.91e-4 | 1/2;  root scales 1.46e-7 | 1/2;  W1p 1.0000000002, KE 0.40359 (finite).
+ Constants: R0 0.403527 (G0 <= 1.0000, H1 <= 1.0000, Hs <= 1.5e-14, Z0 <= 1.21 = (1 + rr)^2), KE 0.4035914, W1p 1.0000000002, W1r 1.77e-14,
+   C1 = 3.2974425, C3 = 0.9535738, K(roots) = 1.9071475; primitive constant over the roots (|c_1| W1r + 2 KE) = 0.807183.
+ Profile (data/band.m "profile"): KE decreases from 0.40359 (s = 47/16) to 0.40333 (s = 6); W1p = 1.0000 throughout; rho from 3.96e-4 to 2.3e-7;
+   Pmu from 1.3e-14 to 1.86e-7 (at the top); zB from 4.8e-4 to 2.8e-7.
+ Matching: lower overlap (33 pieces, offsets [47/16, 113/32]): E5&E6 Tier-S conditions hold (Theta_E56 <= 0.1098, 3|al'| <= 0.0706, xPhi <= 1.3e-6);
+   eta <= 4.4e-4, eu <= 1.47e-4, contraction <= 1.63e-4, xk <= 1.21e-6, Alo <= 0.0746.  Upper overlap (44 pieces, offsets [65/16, 97/16]):
+   |lam| <= 3.09e-21, ru' <= 5.82e-8, Ahi <= 0.2910, |M(u_1)| >= 0.83332.
+ The rate: on [113, 116] rho <= 2 e^{-(L-110)t/3} (as (L-110)/3 <= (122-L)/3 for L <= 116): rate (L - 110)/3 from 1 (at 113) to 2 (at 116); the big root
+   has rate 122 - L >= 6.
+
+==========================================================================================================================================
+4. THE MAXIMAL BAND OF THE METHOD, AND WHY (band-b B5; information beyond the requested band)
+==========================================================================================================================================
+ With the same parameters (rmu = 1/100, rr = 1/10) and steps of 1/16, the full condition set holds on the widened offsets [2, 59/8], i.e. pointwise
+ on levels [112, 117.375] and with the Cauchy bounds on [112.0625, 117.3125], for all t >= 8.
+ ABOVE: the deflation, |F1 - 1| <= 1/100 fails next (Kaab ~ e^{(L - 118) t}: at t = 8 it reaches 1/100 near level 117.4); intrinsic limit L < 118
+   (al2^2 bh = O(1) at 118, where the big root stops being separated at the level of the mu-map).  A larger rmu moves it a little closer to 118.
+ BELOW: the normalisation of the big-root bound by e^{-(122-L)t} fails below level 112: the base variation |B - B^0| ~ delta^2 e^{-(L - 102) t} is
+   not O(e^{-(122-L)t}) there (delta^-4 y^-2 is increasing in t for s < 2).  The deflation and the localisation alone hold down to level 110.625
+   (then the cube-root self-map fails: rho ~ e^{-(L-110)t/3} is no longer small at t = 8).
+ Usable windows for the band ends in workflow 5 (orientation): lower split in [112.0625, 113.53125] (band method and E5&E6 Tier S), upper split in
+   [114.0625, 117.3125] (p6 Cauchy range and band method).  The constants above are for [113, 116]; for other ends change bandLevels in band-maj.wl
+   and re-run band-b (80 s).  [113, 116] is the balanced choice: 114 - S = (S - 110)/3 at S = 113 (rate 1) and S - 114 = (122 - S)/3 at S = 116 (rate 2).
+
+==========================================================================================================================================
+5. CHECKS AND CONTROLS
+==========================================================================================================================================
+ band-a.wls  50 passed (38 checks + 12 controls), 0 failed (section 2.1).
+ band-b.wls  35 passed (20 checks + 15 controls), 0 failed:
+   B0 helpers (enclosures, Cauchy margin, the evaluator, e^{1/6}, e^{1/2});  B1 the band (all conditions on all 53 pieces) and the structural facts for
+   B^0, vB^0;  B2 constants;  B3 lower matching;  B4 upper matching (p6 file hash, constants, ranges);  B5 maximal band;  B6 controls.
+   CONTROLS (each must fail and does):
+   - BAND END MOVED PAST: the piece above the maximal widened upper end 59/8 (level 117.375) fails (mu self-map); the piece below the maximal widened
+     lower end 2 (level 112) fails (W1p, KE not uniform in t).
+   - RATE FUNCTION WITH A TERM DROPPED: with e^{-(L-110)t/3} alone, the al'-part delta^4 y^{2/3} H1 is not bounded uniformly in t on [6, 97/16]; with
+     e^{-(122-L)t/3} alone, the g-part delta^-4 y^{-2/3} G0 is not bounded on the band.  (On [113, 116] itself the first term dominates; the second term is
+     needed above 116, already on the widened band.)
+   - MAJORANT TERM DROPPED, refuted by certified LOWER bounds at a point (exact rationals at (t0, s0)):
+       the al' term of |w| (at t = 64, level 116 + 1/16): |r_k| >= 2.654e-56 > 2.735e-57 = (1/3)|g|(1+rr)^2/(1 - |g|(1+rr)^2);
+       the g term (at t = 8, level 113 - 1/16): |r_k| >= 1.070e-4 > 1.17e-11 = (1/3)|h|(1+rr)/(1 - |h|(1+rr));
+       the bh term of the big root (at t = 8, level 116 + 1/16): |P1 - c0| >= 2.350e-21 > 1.61e-56 = DP1 with Kaab = 0.
+     (Lower bounds: |r| >= |w|/3 - zB^2/(9(1 - zB)^2) (A6); |w| >= |h|(1 - rr) - |g|(1 + rr)^2 resp. |g|(1 - rr)^2 - |h|(1 + rr); |al'| >= (|al2||bh|/|vB| - |k5|)/
+     (|vB||mu|^2); |mu - mu0| >= (|al2^2 bh|/(1 + dv)^3 - Fa Dal2 - Fk Dk5)/(1 + Lmu); |Log a - Log b| >= |a - b|/max|z|.)
+   - WRONG ROOT LABELS: t_{k+1} <-> sector k (angle >= 2.0191 > 1 >= Alo); v_{j+3} <-> sector j (angle >= 1.8028 > 1 >= Ahi); f1 <-> a small root
+     (|vB| >= 1 - 1.3e-14 > 1.5e-7).
+   - the evaluator rejects a monomial increasing in t; 1830/10^5 >= e^{-4} refuted; the bound of |al2^2 bh| without delta^8 rejected; the positivity
+     test of B1 rejects a negative Ue-coefficient (and M_1 does depend on Ue).
+ band-c.wls  14 passed (9 checks + 5 controls), 0 failed (section 6).
+
+==========================================================================================================================================
+6. NUMERICAL SANITY (band-c.wls; NOT part of the proof)
+==========================================================================================================================================
+ S1/S2 at t = 8, 12, 16, nine offsets of the widened band, three phases (81 points; 200 digits; roots of P by NSolve, independent of the chart):
+   vB is a root (residual 0), the sector roots are distinct; true/majorant ratios: |r_k|/(rho R0) <= 0.826, |P1 - c0|/(delta^12 y W1p) <= 1.0000 (sharp),
+   |E_k|/(rho KE) <= 0.826, max|small|/vsmall <= 0.909, |mu - 1|/Pmu <= 1.0000 (sharp).  Densities by central differences (step 1e-60):
+   |w1|/(C1 delta^12 y) <= 0.303, max|w_k - 1/3|/(C3 rho) <= 0.117; observed |w1| = 1.0000 delta^12 y (the leading term |bf|) and
+   max|w_k - 1/3| = 0.1111 rho = rho/9 (the leading term |g + h|/9, since r_k ~ (g - h)/3, g ~ lambda^{-1/3}, h ~ lambda^{1/3}); product relation
+   sum_i dlog f_i/dell = 1 + dLog(1 + q')/dell to 1e-38.  So the Cauchy constant C3 is about 8.6 times the true one; C1 about 3.3 times.
+ S3 labels: lower overlap (24 points): the E5&E6 root with label t_k equals the band's sector-k root (difference 0 at working precision), distance to
+   the other two sectors >= 1.73 |v|.  Upper overlap (30 points): the Moebius map fitted on (v1 <-> f1, v2 <-> sector 0, v3 <-> sector 1) maps v4
+   onto sector 2 (residual 0 at working precision); its parameters obey d3-a3's bounds (|theta_p6| 0.156, |S - 1| 0.053, |c2| 0.053 at level 114.06).
+ S4 controls: the shifted pairing fails the Moebius test (residual 1.1e-13 >> 1e-50) and its fitted map has |S - 1| >= 1.69 (a near-rotation by
+   e^{2 pi i/3}, not the p6 chart); at t = 64, level 116 + 1/16: |r_k| = 3.4e-56 > 2.7e-57 (bound without al') and max|w_k - 1/3| = 1.16e-56 >
+   C3 e^{-(L-110)t/3} = 6.5e-57 while <= C3 rho = 9.95e-56; at t = 8, level 113 - 1/16: |r_k| = 1.3e-4 > 1.2e-11 (bound without g).
+
+==========================================================================================================================================
+7. FOR WORKFLOW 5 (how the band enters; orientation, beyond (iv) not certified here)
+==========================================================================================================================================
+ - Regions: ... B_E5&E6 = [S_4, 113], B_band = [113, 116] (no corner), B_p6 = [116, oo).  In B_band the whole quartic arm is "rest": its part of
+   <gamma, dX'> is the slope -(c_1/3) dell plus eps dell, |eps| <= K(gamma) rho (1.9071 rho for the roots), rate (L - 110)/3 in [1, 2] on the band.
+   For E_P of a band piece, integration by parts with the primitive: |F_q| <= 0.807183 rho (roots), or directly |eps|.  No model integral in the band;
+   the band's model form is the slope alone, so the crossings at 113 and 116 involve only the A2 top tail of E5&E6 (rate (S - 110)/3 = 1 at 113) and
+   the A3 bottom tail of p6 (rates (122 - S)/3 = 2 and 122 - S = 6 at 116; d3-a3 section 8), and the slopes agree there (-c_1/3, band-a A4).
+ - Rates at the split lines from the quartic arm: at 113, E5&E6's term delta^4 y (rate 114 - L = 1) and the band's (L - 110)/3 = 1; at 116, p6's term
+   delta^8/y (rate L - 114 = 2) and the band's 2.  So rho_S >= 1 near 114 (the gap no longer limits a*, d3-asm section 6).  The other arms and the base
+   in the band have larger tail rates (base L - 102 >= 11, cubic (L - 105)/3 >= 8/3, quadratic (L - 107)/2 >= 3; to be certified in the rest lemma).
+ - The band contains no critical value of the quartic arm (its four roots are distinct on the whole widened band): the band is crossed by the
+   representatives without events of this arm; vertical segments on the split line 116 belong to the band (lower region) and are covered (all phases).
+ - The sector labels rotate with Im ell (c_k -> c_{k+1} when Im ell increases by 2 pi): they are functions of ell, as the canonical labels.
+
+==========================================================================================================================================
+8. NOT ESTABLISHED / OPEN
+==========================================================================================================================================
+ - (H2) the branch: that the representatives' lifts are on the canonical (upper) sheet with base data in D (MAJOR-1).  Assumed, as for every D3 chart.
+   In the band itself |w3| ~ |lambda_C| >= e^{11 t - 1/2}; the open point is the continuation from X' = X.
+ - The constants are certified for the band [113, 116] only; other ends need a re-run (section 4).  The Cauchy constant C3 is about 8.6 times the true
+   deviation (section 6); not optimised (a smaller rr, e.g. 1/1000, would give C3 about 0.79 but shrink the maximal band below).
+ - The rest lemma, the splitting, the located bound and the identification (lem:E6Irest, lem:E6Isplit, lem:E6Ilocated, lem:E6Iident for E7) and the
+   other arms' tails in the band are other agents' tasks; section 7 is orientation only.
+ - The label conventions (H4) are LR7/b's (convention for the top charts); the band proves the identification (I3), not the conventions.
+
+==========================================================================================================================================
+9. RUN HISTORY (failed runs kept; no check weakened)
+==========================================================================================================================================
+ - logs/band-explore-run1.log: exploration (no checks): the band conditions on the widened band, the maximal band, numerical r_k.
+ - logs/band-a.log: the only run of band-a (passed 50/12).
+ - logs/band-b-run1.log: passed (34 checks, 14/14).  Then: the finiteness conditions of W1p, KE had an arbitrary threshold 10, replaced by Infinity
+   (the condition is that the sup exists uniformly in t); a band end printed in 2D form.  logs/band-b-run2.log: passed (34/14), same data file.
+   Final logs/band-b.log adds the control of the B1 structural check (35/15); data/band.m byte-identical to run 2 (175e41c7).
+ - logs/band-c-run1.log: HARD TIME LIMIT (540 s): the sanity script recomputed the U = 0 base at every point (6 phases, 3 evaluations each).  Not a
+   mathematical failure; restructured (comparison data cached per t, light evaluation for the finite differences, 3 phases).
+ - logs/band-c-run2-illposed-control.log: 12 passed, 1 FAILED control: "the shifted pairing admits no Moebius map (residual > 1e-3)".  ILL-POSED: the
+   three small roots form a near-equilateral triangle, so the cyclic shift is realised up to O(rho) ~ 1e-13 by a near-rotation; the correct pairing has
+   residual 0.  Replaced by two well-posed controls (residual > 1e-30 against < 1e-50; the shifted map violates d3-a3's |S - 1| <= 0.0909).  The
+   certified label control (angles, band-b B4) was not affected.  logs/band-c.log: passed 14/5 (read the final data file, hash 175e41c7).
+
+==========================================================================================================================================
+10. RE-RUNNING AND THE DATA FILE
+==========================================================================================================================================
+ From this folder:  bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 300 band-a.wls > logs/band-a.log 2>&1   (writes data/band-coefficients.m)
+                    bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 band-b.wls > logs/band-b.log 2>&1   (argument "nowrite" suppresses data/band.m)
+                    bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 band-c.wls > logs/band-c.log 2>&1   (reads data/band.m)
+ The scripts locate this folder from First[$ScriptCommandLine]; d3q-lib.wl reads the project by the absolute path G:/My Drive/Projects/TypeECRC
+ (Levi data, group data, LR7/a1 corners), band-b reads LR7D4/d3-a3/data/local-p6.m.  For packaging use the location block (work/README.md).
+ data/band.m (Association, exact rationals):  "band" (levels {113, 116}, offsets, widened, normalisation), "rate" (rho, rhoYDelta, bigRoot, bigRootYDelta
+ as Functions; rateExponent), "constants" (C1, C3, KE, W1p, W1r, R0, e16, e12, Kroots, c1Max, NsMax, Kformula), "statements" (i)-(v), "validity"
+ ({name, max, threshold} of every condition), "profile" (per piece: sLo, sHi, KE, W1p, R0, rho, Pmu, zB), "matching" (lower: overlap, AloMax, validity,
+ E5&E6 Tier-S values; upper: overlap, AhiMax, MbigLower, p6 constants, validity), "labels", "maximalBand", "majorants" (the DAG: top nodes, names,
+ node definitions in the language of d3q-lib.wl, with dl = delta, yy = y), "parameters" (rmu, rr, polydisc 1/100, nuBar, epsU), "inputs", "scripts", "note".

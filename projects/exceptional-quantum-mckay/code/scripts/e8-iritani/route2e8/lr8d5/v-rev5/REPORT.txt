@@ -1,0 +1,286 @@
+REPORT v-rev5 -- E8 LARGE RADIUS (STAGE 3), WORKFLOW 5 = lr8d5 (STAGE D PART 2): ADVERSARIAL RIGOUR REVIEW OF THE BAND, THE REPRESENTATIVES,
+THE TAILS AND THE REST, THE SPLITTING, THE LOCATED BOUND AND THE IDENTIFICATION                                     agent v-rev5, 18 Oct 2026
+==========================================================================================================================================
+Folder: LR8D5/v-rev5, LR8D5 = <scratch>/
+scratchpad/lr8d5.  Nothing was written, moved or deleted under P = G:/My Drive/Projects/TypeECRC, under <user home>/tc-local or in the six
+agent folders of LR8D5.  The only program run under P is the runner P/work/e6i/run-wl-par.sh (limits 300-540 s, ONE kernel at a time, foreground;
+no background or chained jobs; no kernel killed; the longest run took 83 s); P/work/e8/brackets.pl was copied (brk.pl), not run in place.
+No plan mode, no Monitor, no SendMessage.
+Read in full: BRIEF-LR8D5.txt; the six REPORTs (w5-band, w5-rep, w5-rest, w5-split, w5-loc, w5-ident); the final scripts and libraries
+(band-a/b/c, band-maj.wl, band-lang.wl, the evaluator part of d3qi-lib.wl and the region helpers of d3qi-maj.wl; rep-lib.wl (canonical-sheet
+and slope parts), rep-b; the WIDE-tail part of w8r-a, the structure of w8r-b; split-a (the check list) and split-lib's input table; loc-lib.wl,
+loc-a, loc-d; ident-lib.wl, ident-a, ident-b (B0-B5), ident-c); the logs of record; the data files through the scripts; the E7 role
+P/work/route2e7/lr7d5/v-rev5 (REPORT, vr5-rate.wls, rerun-compare.txt, normlog.pl) and its README; E7T sec17-08-bounds.tex lines 700-870 and
+1370-1915 (lem:E7Iband, def:E7Irep, eq:E7Irate .. rmk:E7Isharp); LR8D4/d3-asm/d8asm-b.wls and v-ver/scripts/v8lib.wl.
+Kinds as in the brief: EXACT, CERT (exact rationals, outward rounding, proved monotonicity), HAND, NUM (never a proof step), OPEN.
+
+==========================================================================================================================================
+0. VERDICT: RIGOROUS.  NO CRITICAL AND NO MAJOR FINDING; ONE MINOR FINDING AND FIVE NOTES (section 5), NONE OF WHICH AFFECTS A RATE, a* = 17/621,
+   A STRIP, OR THE CONCLUSION A^{-1} = R(q) M = A^{-1}_pred ON Omega.
+==========================================================================================================================================
+ (a) RE-RUN.  All 22 final scripts of workflow 5 were re-run from byte copies in v-rev5/rerun/<agent>/ (sha256 of every copy = the original), in the
+     dependency order, WITHOUT any edit: the scripts locate their folder from First[$ScriptCommandLine] and the sibling records through the parent
+     folder, so the whole chain was regenerated from scratch inside v-rev5/rerun (each script reading the data its predecessors wrote there).  Every
+     run: ALL CHECKS PASSED with the same check and control counts; every log equals the log of record after normalising dates, run times and memory
+     figures (ident-a: one table line differs only by the 150-character cut of a quoted summary line); all 14 data files are BYTE-IDENTICAL to the
+     records (band-coefficients.m, band.m, rep-paths.m, rep.m, rep-table.txt, tails.m, major2.m, rest.m, split.m, loc-b.m, loc.m, ident-b.m,
+     ident-c.m, ident.m).  No Mathematica message ("::") occurs in any rerun log.  Table: rerun-compare.txt (section 1).  E7's packaging finding m8
+     (absolute paths in split.m) is fixed: split.m is byte-identical although regenerated in another folder.
+ (b) INDEPENDENT RE-COMPUTATION of rho_S, a*, c_S, the optimality claim and the box B* (vr5-rate8.wls, my own code from the STATEMENTS of the
+     reports; 18 PASS = 15 checks + 3 controls, ALL CHECKS PASSED, 6.5 s): a*(S_opt) = 17/621 attained only at S4 = 203 + 17/32, min rho_S = 17/96 only
+     at S4, by two minimisations ((M1) all pairwise intersections of 33 elementary lines; (M2) a grid of step 1/6720, 100801 points); the line and
+     level values; the 16-piece profile; c_S(a) = min(17/96 + 145a/32, 1/3 + 5a/3, 1/2 + a/2) at 12 values of a; c_S(a) > 11a iff a < 17/621;
+     optimality over the Tier S windows (Reduce); a* = 17/621 at the 64 corners of B* and at 40 random points of B*, < 17/621 at 8 points just
+     outside its non-W* faces; halfway splits 1/39.  CONTROL (asked for): WITHOUT THE BAND (E5&E6's chart error 204 - L meeting E6&E7's L - 204 at
+     204 in B_p1, the situation of LR8D4 before the band) rho_S(204) = 0 and a* = 0.  All values equal w5-loc's loc.m (pinned 747e7376).
+ (c) NUMERICAL SANITY (vr5-num8.wls, NOT a proof; 14 PASS = 12 checks + 2 controls, 82.5 s, 453 MB): with the frozen v8lib.wl of LR8D4/v-ver
+     (b2cacf00; its own orbits and Levi iteration on the upper sheet, roots by NSolve, densities by central differences at 100 digits), at
+     t = 9, 14, 20 and the phases 0.7, 2.9, -2.2 (all different from band-c's and w8r-d's samples):
+       the band, 63 points of [203.5, 204.5]: the certified bounds of Lemma BAND (f) hold with true/bound <= 0.3008 (f1), 0.3000 (f2), 0.0832 (the
+       triple), the forms (g) for all 120 positive roots with band.m's K(gamma) (<= 0.0832), the sector description (d) (<= 0.0803 against 0.17233);
+       the tail law max_k |dlog f_k/dlog lambda - 1/3|/(rho/9) lies in [0.950, 1.068]; control: rates raised by 1/3 violate the triple bound;
+       the rest, 11 levels in the eight regions of S_opt (incl. B_p1 below, inside and above the band): D(t) = max_gamma |eps_rest|/N e^{r_rest t},
+       with eps_rest built from the TRUE root densities and the Cartan-orthogonal projection (no chart formula), is stationary at the rest rates
+       of w5-rest 3.1 (D(20)/D(14) in [1/2, 2] at all 33 (level, phase) pairs; between 0.96 and 1.00 for the per-level maxima); control: a rate
+       error of 1/4 is detected.
+ (d) THE ADVERSARIAL READING (section 4): every item (1)-(8) of the task was checked against the scripts and the data; the derivations I re-did by
+     hand are listed there.  The final theorem's list of inputs (w5-ident section 5) is complete and honest up to the naming NOTE N3.
+
+==========================================================================================================================================
+1. RE-RUN OF THE FINAL SCRIPTS (v-rev5/rerun; full table in rerun-compare.txt)
+==========================================================================================================================================
+ Copies (byte-identical): w5-band (band-a, band-b, band-c, band-lang.wl, band-maj.wl, d3qi-lib.wl, d3qi-maj.wl, brackets.pl), w5-rep (rep-lib.wl,
+ rep-a, rep-b, rep-c, rep-table), w5-rest (w8r-lib.wl, w8r-num.wl, w8r-a..e, brk.pl), w5-split (split-lib.wl, split-a, split-b), w5-loc (loc-lib.wl,
+ loc-a..d, brk.pl), w5-ident (ident-lib.wl, ident-a..d, d3qi-lib.wl, d3qi-maj.wl, brk.pl), and the six superseded development logs that ident-a uses
+ as must-fail controls (band-a-run1, rep-a-run1, w8r-e-run1, split-a-run1, loc-b-run1, ident-d-run1).  No path edit was needed.
+   script      rerun (PASS lines = checks + controls)   kernel s   vs the record
+   band-a      86 = 62 + 24                             6.1        identical (normalised); band-coefficients.m 90e20685 byte-identical
+   band-b      61 = 37 + 24                             42.3       identical; band.m 27c63c4c byte-identical
+   band-c      21 = 19 + 2 (NUM)                        74.7       identical
+   rep-a       62 = 45 + 17                             9.3        identical; rep-paths.m 55f28659 byte-identical
+   rep-b       49 = 39 + 10                             3.7        identical; rep.m 5e4485c1 byte-identical
+   rep-table   3 = 2 + 1                                2.7        identical; rep-table.txt 2c380ecb byte-identical
+   rep-c       7 = 5 + 2 (NUM)                          28.4       identical
+   w8r-a       72 = 58 + 14                             6.0        identical; tails.m 607d4798 byte-identical
+   w8r-c       32 = 27 + 5                              6.3        identical; major2.m da0e47f8 byte-identical
+   w8r-b       85 = 68 + 17                             62.7       identical; rest.m 62f7f237 byte-identical
+   w8r-e       23 = 16 + 7                              3.4        identical
+   w8r-d       9 = 7 + 2 (NUM)                          9.5        identical
+   split-a     155 = 108 + 47                           38.5       identical; split.m a0b71323 byte-identical
+   split-b     13 = 9 + 4                               18.9       identical
+   loc-b       47 = 35 + 12                             3.5        identical; loc-b.m ec5ef136 byte-identical
+   loc-a       85 = 52 + 33                             6.0        identical; loc.m 747e7376 byte-identical
+   loc-c       6 = 4 + 2 (NUM)                          3.7        identical
+   loc-d       7 = 5 + 2                                9.5        identical
+   ident-b     81 = 58 + 23                             24.6       identical; ident-b.m 0c700c68 byte-identical
+   ident-c     55 = 43 + 12                             2.6        identical; ident-c.m 725da49c byte-identical
+   ident-d     24 = 19 + 5 (NUM)                        44.8       identical
+   ident-a     91 = 61 + 30 (audit of 205 + 103 logs)   25.4       identical up to one cut summary line; ident.m de9f53e5 byte-identical
+ ident-a's audit ran on the REGENERATED workflow-5 logs (its 21 workflow-5 entries point to the parent folder, here v-rev5/rerun) and on the
+ originals of LR8, O2, LR8C1, Stanage, LR8C23, LR8D4 under P; all 205 + 103 pass, the 12 + 1 must-fail logs are refused.
+ Total kernel time of the reruns 432.6 s; peak memory 583 MB (band-c).  Normaliser: normlog.pl.
+
+==========================================================================================================================================
+2. INDEPENDENT RE-COMPUTATION OF rho_S, a*, c_S AND B* (vr5-rate8.wls, logs/vr5-rate8.log: 18 PASS = 15 checks + 3 controls, ALL CHECKS PASSED)
+==========================================================================================================================================
+ Inputs typed from the STATEMENTS (not from loc-a's term lists or rest.m): tail rates (w5-rest 3.2); own rates; the rates of the stored majorants
+ (w5-loc section 2 table: E2&E1 min(1, L-199, 202-L); E4&E5 min(2, L-199, 202-L); p8 min(3, L-199); E5&E6 min(1, L-201, 204-L) and PhiBar
+ (L-201)/2 | (409-2L)/3; p1 min(2, L-200), PhiBar min(2, (L-200)/2); E6&E7 min(1, L-204, 208-L), PhiBar min((L-203)/3, L-204, (210-L)/4, 208-L);
+ p7 1, PhiBar min(1, (L-206)/4); C: 1, LBar 200-L, DeltaBar 3/2 and the arm tails); the extra terms of w5-rest 3.6 with their chart intervals
+ (handovers hC = 200 + 7/64, hQ = 201 + 5/32; E5&E6 below S_a, the band on [S_a, S_b] with f1 210-L and f2 206-L, E6&E7 above S_b); the base
+ data L - 199 + 1/2; on a line the terms of both regions, the four tail rates and the two crossing tails (orders (1,1), (1/2,1), (1/2,1), (1/2,1/2),
+ (1/3,1/2), (1/3,1/3), (1/4,1/4) at S0..S6).  Results (exact):
+   rho_{S_opt} at S0..S6 = (1/2, 1/3, 1/3, 1/4, 17/96, 1/3, 23/64); at 199, 200, 201, 202, 203, 204, 206, 210: (1, 1, 1/2, 1/2, 1/2, 1/3, 2/3, 1);
+   the 16-piece profile of w5-loc REPORT 3.3 at 25 points of every piece; a*(S_opt) = 17/621 only at 6513/32, min rho = 17/96 only there, by
+   (M1) 88 candidates and by (M2) the 1/6720 grid; at S4 the E5&E6 A2 top tail, the quintic tail rate, the B_p1 rest and the band rate are 17/96,
+   the p1 A2 bottom tail and the B_E5&E6 side 15/64 (so the quintic arm binds, as w5-loc states);
+   c_S(a) at a = 0, 1/1000, 1/200, 1/100, 1/50, 17/621, 1/30, 3/55, 1/10, 1/7, 1/5, 1/4 = w5-loc's formula; c_S(17/621) = 187/621 = 11 a*;
+   c_S(a) > 11a at 17/621 - 10^-6, < 11a at 17/621 + 10^-6;
+   Reduce: (x - 203)/3 > (17/621)(210 - x) has no solution with 203 < x <= 6513/32 (Proposition OPT (a));
+   a* = 17/621 at the 64 corners of B* and 40 random rational points of B*; a* in [0.027270, 0.027320] < 17/621 at the 8 points 1/1000 outside
+   the faces of B* that are not ends of W*; a*(halfway) = 1/39; at the lower S6 end of B* rho_S(S6) = 68/689 < 17/96 while a* = 17/621.
+ Controls: c_S(a*) > 11a* refuted; WITHOUT THE BAND a* = 0 (rho_S(204) = 0); S4 = 203 + 1/2 gives a* < 17/621.
+
+==========================================================================================================================================
+3. NUMERICAL SANITY ON THE TRUE FIBRE (vr5-num8.wls, logs/vr5-num8.log: 14 PASS = 12 checks + 2 controls; NOT part of any proof)
+==========================================================================================================================================
+ Machinery: the frozen v8lib.wl (byte copy in num/, sha256 b2cacf00 checked before loading; the 11 data files it loads are byte copies in
+ num/copies, pins checked by v8inputsOK); Levi terms kept at 100 digits {8, 23, 49, 37, 28, 14, 4, 13} (t = 9), dropped mass <= 1.4e-112; every
+ fibre point converged to < 1e-90 on the upper sheet.  Densities: central differences of the TRUE roots in ell (h = 10^-30), roots matched by
+ proximity; forms from the root coordinates (w1 = e1, w2 = e1 e2/Q1, w3, w4..w7 products of the f's, w8 = g1) and the Cartan matrix; the
+ per-root quintic coefficients derived from the root coordinates (equal to LR8/a2's formula for all 120 positive roots, checked).
+ (B) 63 band points (t = 9, 14, 20; L = 203.5, 203 + 17/32, 203.75, 204, 204.25, 204.45, 204.5; three phases): max true/certified = 0.30076 (f1;
+     |dlog f1/dlog lambda| = 1.0001 delta^7 y at most, against C1 = 3.32528), 0.30005 (f2), 0.08325 (triple, C3 rho), 0.08325 (forms, K(gamma) rho,
+     all 120 roots);
+     sector description 0.0803 <= 0.17233; tail law in [0.950, 1.068] (band-c: [0.952, 1.091]); control detected.
+ (R) D(9), D(14), D(20) at the rest rates: B_E2&E1 199.8 (0.338, 0.334, 0.333), 200.4 (0.405, 0.400, 0.400); B_E4&E5 201.2 (0.111, 0.100, 0.100);
+     B_p8 202.2 (0.116, 0.106, 0.102); B_E5&E6 203.2 (0.100, 0.100, 0.100); B_p1 203.8 (0.0426, 0.0419, 0.0417) [band], 204.25 (0.0460, 0.0421,
+     0.0418) [band], 204.75 (0.0459, 0.0420, 0.0418) [E6&E7 chart]; B_E6&E7 206.5 (0.0481, 0.0481, 0.0481); B_p7 208.5, 212 (0.0505 each).  D(t)
+     converges to a positive constant at every level: the rates of Lemma REST, including the band in B_p1 and the E6&E7 rest chart above S_b, are
+     not only upper bounds but sharp on the true fibre.
+
+==========================================================================================================================================
+4. THE REVIEW, ITEM BY ITEM (what I tried to break)
+==========================================================================================================================================
+4.1 THE BAND (w5-band; task item 1).
+ - Majorants, re-derived by hand against band-maj.wl: the mu-map (P(vB) = al2 vB^4 (F1 - mu); Pmu, Lmu term by term: dv/(1 - dv), dl^2 Kan K6n,
+   dl^5 Kan^2 KK5n, dl^6 y Kan^3 KBtn); the parameter bounds Kan, K6n, iK6, KK5n, KBtn (|Q4 Q5^2 Q6^3| = delta^7, |w3| <= y delta^-4 (1 + q)); the
+   deflation (P = (v - vB)(...), A2 = (1 - vB mu)/(al2 mu^2) = X2/(vB mu^2) + Y at the fixed point, cancellation-free; RA from 1 - vB mu^2 =
+   (1 - vB) mu^2 + (1 - mu)(1 + mu)); the m-map (Pn(yB) = A2 yB^3 (F2 - m); Pm, Lm; s3, s4); the cubic (al' = (1 - m yB)/(A2 m^2) = (s3 - s4/yB)/
+   (A2 yB m^2), be' = s4/(A2^2 yB m^3)); the cube-root map (|T| <= om3(|w|) from the alternating binomial signs; Lip from T' = (1/3)(1 + w)^(-2/3) w';
+   G0 = Ibe^(1/3), Hs and H1 from |al'| |be'|^(-2/3)); the iteration rk1, rk2, rB <= rho R0; the root scales; the comparison fibre (|B_j - B_j^0| <=
+   LB_j |B - B^0|_max + LU_j Ue = delta^{4 + ordB_j} y^-1 inv1m[q] DBx_j; Dal2, Dk6, DK5 from the partials, the mean value along convex parameter
+   discs; Fa = |dF1/dal2| term by term; Dmu = DF1/(1 - Lmu); DvB, DP1, DA2, DA3, Ds3, Ds4, F2a, Dm, DyB, DP2, DV).  All agree.  Every bound is on
+   |lambda| only, hence for all phases.
+ - Monotonicity: monoSup bounds dl^al yy^be = e^{-(al - be s) t} on {t >= 8, s in [lo, hi]} by its value at t = 8 at the worse end after checking
+   al - be s >= 0 at both ends (linear in s), otherwise refuses; products bound the monomial part and the other factors separately (conservative);
+   the four new heads om3, om3m, phi3, nlr are non-decreasing (band-a A6: derivative identities; phi3 via om3 convex, om3(0) = 0) and rounded up
+   (band-b B0).  Sound.  72 pieces of width 1/64 cover the certified band [7/16, 25/16].
+ - Coverage: the band [203.5, 204.5] contains the uncovered interval (203 + 17/32, 204 + 1/16); the certified [203 + 7/16, 204 + 9/16] gives the
+   Cauchy radius 1/2 in ell at every point of [S_a, S_b] for t >= 8 (1/(2t) <= 1/16); on the margins only pointwise bounds are used (lower matching
+   [203 + 7/16, 203 + 17/32], upper [204 + 1/16, 204 + 9/16]).  t_band = t_D = 8.  The density statements (f), (g) are used only on
+   [max(S4, S_a), min(S5, S_b)] inside [S_a, S_b] (w5-rest 3.3, w5-loc 3.1).
+ - Labels: lower matching: the monic cubic factor of the three smallest roots is unique, so E5&E6's t1 = E1 A2 m and (al', be') coincide exactly;
+   zeta = s' ct_k/c_k has zeta^3 = 1 - eps' and |Arg zeta| <= Aj < pi/3, so y(t_k)/c_k = (1 - eps')^(1/3)(1 + ru) + c'/c_k (re-derived), and
+   dq + rB <= 0.375 < sqrt 3.  Upper matching: M(u_{j+2})/(A2 m c_j) = S e^{theta/3} (B2 mu/B1) V^(-1/3)(1 + ru')(1 + c1/u)/(1 + c2 u) (re-derived
+   from u_{j+2} = m_j (1 + ru') and A2 m Gam = Q6 B1 V^(1/3)/(B2 mu)), dhi + rB <= 0.489 < sqrt 3; v1 = f2.  (I3) follows because the sector-k root
+   is one holomorphic function of ell on the band strip.  The canonical chart (f3, f4, f5) = sectors (2, 0, 1) = (t2, t0, t1) = (v4, v2, v3) is b1's.
+ Nothing found.
+
+4.2 THE REPRESENTATIVES, STEP 1, THE CANONICAL SHEET (w5-rep; item 2).
+ - Distances (spot checks at t = 8): E5&E6 against S3 = 203 - 1/4: 2 - log(27/4) - 7.275e-4 = 0.0897; E4&E5 against S1 = 201 - 1/4:
+   2 - log 4 - 1.681e-4 = 0.6135; E6&E7 against S5 = 206 - 5/16: 2.5 - log(256/27) - 7.0e-4 = 0.2500; thresholds 200.826692, 202.761216, 205.718744
+   reproduced.  Linear in (S, t) with positive t-slope.
+ - Step 1: the region-by-region homotopy (crossing, pass, U-turn incl. the 51 joined at +oo in H(X), C-turn with the partner behind the vertex,
+   start wedge incl. T[6] below (1,8), far end) is E7's argument and holds with the E8 inputs; the closed curve of each region meets the obstacle
+   line only in the gap(s) of the event.  The class is the canonical one for t >= 3/2 (LR8C23), the type for t >= 5 (cited).
+ - Canonical sheet: the conditions condOuter, condRho12, condRho2x, condFar, condDisc, condRoucheB, condRoucheDeriv, condCauchyDisc, condModelInside,
+   condLoop of rep-lib maj1 re-derived (e.g. condRoucheDeriv: |m'| >= s rB (2 - rB)/(1 + rB)^2 on |zeta - sigma| = rB against |Delta'| <= (5/2) D
+   by Cauchy on discs of radius 2/5); the sharper arg bound |Im lambda*|/Re lambda* (E7's (2 pi/3) a0 fails for arg r = pi/20: control) is right.
+   w5-rest's MAJOR-2 (|zeta| >= 3/4) is consistent with |w3| >= (7/10) e^{-t/2}.
+ Nothing found.
+
+4.3 THE TAILS AND THE REST (w5-rest; item 3).
+ - Lemma TAILS: the WIDE top bounds re-derived from lambda + 27/256 = (v - 3/4)^2 (v^2 + v/2 + 3/16) (A3), 256/3125 - lambda = (v - 4/5)^2 (v^3 +
+   (3/5) v^2 + (8/25) v + 16/125) (A4), lambda - 4/27 = -(v - 2/3)^2 (v + 1/3) (A2) and |v| < 1 + |lambda|^(1/k); the A2 WIDE2 bottom constant is
+   plausible against the explicit roots at lambda = 7/50 (|w_1| = 0.90 against 7.37705 x 0.14 = 1.03).  The ray-integral consequence and the strip
+   -1/4 < Re h < 1/5 (A4 at p7) are right.  The crossing-tail ranges hold on W* (tight: A2 WIDE2 at S3, e^{-2} = 0.1353 <= 0.14; A3 WIDE at S5,
+   e^{-5/2} = 0.0821 <= 1/12) -- note N4.
+ - Lemma REST: the rates are the Puiseux order times the distance (my vr5-rate8 and the NUM test both use them); in B_p1 the quintic arm is read in
+   E5&E6's chart on [S4, max(S4, S_a)], in the band on [max(S4, S_a), min(S5, S_b)] and in E6&E7's chart (implicit route, m5 |lambda^ex| <= 0.0825
+   <= 1/12) on [min(S5, S_b), S5]; the three tile B_p1; the E6&E7 chart error L - 204 equals r_quint at 204 + 1/2 (so S_b >= 204 + 1/2 is
+   forced, F3).  The exterior domains in B_p7 (p1, p8 top sides: the Laurent argument at lambda = oo, or the per-root implicit identities) give
+   rates L - 204 - s_min >= r_cubic and L - 202 - s_min >= r_quad for all L >= 206.  B_C: the starts carry alpha_3 and all 56 C-turns are paired
+   (both event files).  Lemma DENS is a hand derivation on certified premises (identities EXACT, premises and rates CERT), as in E6/E7; my NUM (R)
+   confirms its rates sharply.
+ - MAJOR-2 (the true C pieces): read; consistent with w5-rep; the lengths are used by w5-loc with both legs of a C-turn (E7's m2 is fixed).
+ Nothing found.
+
+4.4 THE SPLITTING (w5-split; item 4).
+ - Every term: E_P (corner error, rest, slope parts; the start pieces at the exact model critical value; C pieces with the shift), tau_sigma (two
+   half-rays from the line point lambda = Lambda/kappa_p, |lambda| = e^{(S - L_p) t} exactly), r^J_b; the telescoping and sign conventions by exact
+   integration (split-b) and the identity symbolically for all 9 rows (split-a E4, with controls: missing crossing, wrong eps, wrong slope, wrong
+   value, wrong A4 relabelling).  The slopes at all 811 crossings (four-way identity), the event values incl. A3 (period 12) and A4 (period exactly
+   20, K^in_A4 at the inward start of T[2]) by an engine independent of rep.m, the U-turn Picard-Lefschetz form on all 54.  The band adds no term:
+   no crossing lies on S_a or S_b, B_p1 is inside (203, 206) on W*, s_p1 = gamma_3/30 + (c3 + c4 + c5)/3 is constant there (the quadratic part
+   c1/2 - c1/2 = 0, the cubic arm is the corner arm).  The strip -1/4 < Re h < 0: orders 1/4 at S6 only; Gamma(4h) has its first pole at -1/4.
+ Nothing found.
+
+4.5 THE RATE FUNCTION AND a* (w5-loc; item 5).
+ - The structural rate engine (loc-lib): monomials exact, sums min, products sum, Max -> min, minF -> max, Ups/phiF/nlog1m the rate of the argument,
+   bounded heads and denominators rate 0 provided their arguments have rate >= 0 (their boundedness certified by the source agents' box
+   evaluation), zz^n -> n (199 - L) / n/2; negative coefficients abort (control).  Sound.  Only Tier S majorants enter (E4&E5 ThetaS, E6&E7
+   ThetaS/PhiBarS, the d3-cub Theta Functions of the Tier S ranges, E5&E6's one Theta DAG on its Tier S range).
+ - The minima: between consecutive candidates rho_S is the minimum of linear functions, so rho_S/(210 - L) and rho_S + a(L - 199) are minimised at
+   candidates even when two terms cross between candidates (each linear piece over (210 - L) is monotone) -- loc-a's candidate method is complete.
+ - Independent recomputation: section 2 (every number confirmed; the control without the band gives a* = 0).  Optimality over the Tier S windows:
+   exact (the S4 crossing term alone bounds a*(S)); B*: exact intervals, corners, faces, random interior points.
+ Nothing found.
+
+4.6 THE LOCATED BOUND (w5-loc Lemma LOC; item 6).
+ - Coverage of the terms of the splitting: (T1) the 811 crossings with the tail constants of loc-b B3 (re-derived: A2 top K = 2^{1/3}/(9(2^{1/3} - 1))
+   <= 5/9 for y >= 2; A3 top 1/8 for y >= 16; A1 top 2^{-3/2}; A4 bottom (1408/1170)/16 + 15/92 and A3 WIDE bottom 3/5 + 1.31837, both conservative);
+   (T2) the rest on all pieces incl. the 60 infinite ones (increasing rates, factor <= 6, uniform in a); (T3) theta-term (|theta'| <= 2 Theta_p by
+   Cauchy, theta' = 0 at p7), condition (D') (re-derived: a point of a split line has Re log lamEx = (S - L_p) t + Re theta; margin 0.287 at E6&E7
+   against S5 = 19536/95 at t = 8), connectors, Phi by parts, and beyond L1 = 210 + 1/2 the A4 top decay and PhiTop (no 1/a); (T4) the C pieces
+   with |zeta| >= 3/4, both legs, |(1 + x)^h - 1| <= |h| X e^{|h| X} (E7's m3 fixed); (T5) no band piece; (T6) r^J at level 199, rate 1.
+ - K_b(h): finite, t-independent, locally bounded on -1/4 < Re h < 0 (1/(r_bot + Re h) <= 1/(1/4 - a); C_rho, C_F locally bounded); Lemma LOC (a) is
+   stated on the whole splitting strip (E7's m1 fixed); only c_S(a) > 11a needs a < 17/621.
+ Nothing found.
+
+4.7 THE LABEL IDENTIFICATIONS, THE IDENTIFICATION, THE INPUTS (w5-ident; item 7).
+ - (I1): e2/U = kappa (e^{theta/2} k + e^{-ell/2}/2) with 1 - vB = Q1 kappa, rho2/U = sA e^{theta'/2} (1 - v2)^{-1/2} + c e^{-ell_p1/2} with the A2
+   bottom fixed point v = m (1 - v)^{-1/2}, m^2 = lamEx: re-derived; rA + rB = 0.0198 < 2; e1 excluded.  (I2): the same with kappa'' = t1 Q5/P45;
+   rA + rB = 0.1873.  (I4): F_k/U_k = (b2/b1^2) mu S e^{theta/4}(t_k/nu_k)(1 + c1/t_k)/(1 + c2 t_k), G_j/U_k = i^{j-k} (y(mu_j)/mu_j) e^{theta_p7/4}
+   e^{phi} (re-derived from nu_k = e^{(ell_E67 + theta)/4} i^k, mu_j = e^{(ell_p7 + theta_p7)/4} i^j, e^{ell_p7/4} = Q7 e^{ell_E67/4}); rA + rB =
+   0.5387 < sqrt 2 with the Tier S maxima; the p7 big root excluded (>= 382).  The extension to the overlap strips by the closed-open argument (both
+   label functions holomorphic, no collision, the line inside) is correct; the canonical chart's switch levels lie in the strips for every S in W*.
+   The controls (shifted labels, dropped scale factors Q1, Q5, Q7, charts beyond their ranges, dropped majorant terms refuted by certified lower
+   bounds) are meaningful.  (I3): w5-band's end matching, checked by ident-c C5.  All four switches of the canonical chart (cubic E2&E1 -> p1;
+   quintic E4&E5 -> E5&E6 -> band -> E6&E7 -> p7; the quadratic arm has one chart) are covered.
+ - Peeling: the levels 199 (x2), 200, 201, 202, 203, 204, 206, 210 (distinct point levels, gap 11 only at p7), J_p7/kappa_C^h = z e^{h(11 t - i pi/2)},
+   J_omega/kappa_C^h = -(t - i pi/10); the cases L* = 199 and L* > 199 are correct.  Identification: (N - M) J = Rem - N (J^Z - J), P3.2 (c) with
+   K = {h}, min(c, 1) > 11a on E; E in Omega (P_J n {Re h < 0} has maximum -1/4); Omega connected (a discrete subset of the negative real axis
+   removed from a half-plane); identity theorem; meromorphic continuation; the fixed-X statement off a closed discrete set.  Correct.
+ - The input list (w5-ident section 5): complete and honest (cited theorems, H-C3, D-12, the band/Tier S/t_D decision, the human items of CERT, the
+   hand proofs incl. workflow 5's, the unevaluated constants, the tracker's code); naming NOTE N3.
+ Nothing else found.
+
+4.8 TIER S ONLY (item 8).  No Tier X range, no threshold form ("thr" regions) and no Tier X validity table is used in any proof step: the band
+ (E5E6S, E6E7S ranges of d8asm-a.m, local-E6E7.m's validityS/thetaBoundS), the representatives and the coverage (the S ranges of d8asm-a.m), the
+ rest (Tier S theta bounds, Tier S validity rows), the rates (Tier S majorants), the labels ((I1), (I2) Tier S charts; (I4) Tier S maxima).  The only
+ Tier X object is the OPTIONAL pointwise (I4) radius of ident-c (NOTE N2), not used by the proof.
+
+==========================================================================================================================================
+5. FINDINGS (severity; role; what would fix it)
+==========================================================================================================================================
+ M1 MINOR (w5-split, w5-rep, w5-loc; status texts; E7's m7 again).  w5-split REPORT (H1), 7 O1 and its open items, w5-rep REPORT 7 O1 and w5-loc
+    REPORT 1 (H-split) and 7 still describe (I1), (I2), (I4) as OPEN ("at the time of this report").  They are discharged by w5-ident's Lemma ID-E8
+    (ident-b, ident-c; re-run here byte-identically), as w5-ident F1 says.  FIX: update the status texts (or the README of the project copy
+    work/route2e8/lr8d5) when packaging.
+ N1 NOTE (all agents; E7 v-rev5 lessons).  E7's m1 (Lemma LOC on the whole splitting strip), m2 (both legs of the C-turn pieces), m3 (|(1 + x)^h - 1|
+    for large |h|), m5 (checks and controls counted separately) and m8 (no hard-coded scratchpad paths; split.m now regenerates byte-identically)
+    are fixed in E8; m4's general point remains as in E6/E7 (Lemma DENS: rates and premises certified, derivative constants not evaluated; stated
+    as open in w5-rest section 8).
+ N2 NOTE (w5-ident, ident-c C1/C3 "pointwise variant" and its finding F2).  The sharper (I4) radius rA = 0.0471 is computed from local-E6E7.m's TIER X
+    majorant Functions ("chart" Sminus1, c1, c2, "aux" muMinus1, valid on the Tier X region) evaluated at the offset 1, a point of the Tier S range;
+    the proof uses only rA = 0.4819 from the Tier S maxima (rA + rB = 0.5387 < sqrt 2, margin 0.8755).  F2 recommends quoting the pointwise value
+    in the text.  FIX: quote the Tier S value in the E8 text, or say that the sharper value uses the Tier X majorant functions at a Tier S point (the
+    user's decision of 18 Oct: Tier S only).
+ N3 NOTE (w5-ident REPORT 5.4, the input list).  lem:E8Ithimble (a) (the thimble depends only on the class; the rank-generic Puiseux bound) and
+    lem:E8Itaut are inputs of w5-rep's Step 1 (rep REPORT 3.3, 7 O2) and of LR8C23; they are covered by "pl ... the E8 PL lemmas" (PL-E8-notes.txt,
+    where they are transferred) but not named in 5.4.  FIX: name them in the list.
+ N4 NOTE (tight certified margins at t_D = 8; no action needed).  m5 |lambda^ex_E6E7| <= 0.0825 against 1/12 = 0.0833 at S5 = 206 - 5/16; the A3
+    WIDE bottom ray at S5 (e^{-5/2} = 0.0821 against 1/12); the A2 WIDE2 bottom at S3 (e^{-2} = 0.1353 against 0.14); the band's cube-root self-map at
+    its lower end (0.1812 against 1/5); (D') 0.287 on B*.  All are certified exactly with outward rounding and increase in t; any widening of W*,
+    the band or B* would need re-certification (the E8 text should state W*, B* and t_D = 8 exactly).
+ N5 NOTE (wording).  "Admissible split set" means the Tier S windows in w5-band (statement (i), closure (A2): S5 in [204 + 1/16, 206)) and W* in
+    w5-rest, w5-split, w5-loc (S5 <= 206 - 5/16).  Harmless (W* is inside the windows and is what every lemma downstream uses); the E8 text should
+    use one name.
+
+==========================================================================================================================================
+6. NOT ESTABLISHED HERE / CAVEATS
+==========================================================================================================================================
+ - I did not re-run the scripts of LR8, O2, LR8C1, LR8C23, LR8D4 or CERT (inputs of the chain, reviewed by v-rev .. v-rev4); ident-a's audit of
+   their final logs (205 + 103 logs, sha256 of the 103 bound in d8asm-a.m) was re-run and passes.
+ - No thimble integral was computed (no E8 thimble numerics exist; LR8/p3 O1, D-6): the NUM part tests the band bound and the rest rates on the true
+   fibre, as the task specifies.  The located bound itself is not tested numerically.
+ - The hand proofs of the chain (Step 1, Lemma DENS, the assembly of Lemma LOC, the closed-open arguments of Lemma ID-E8, Lemma IDENT-E8, and the
+   cited ones listed by w5-ident) were read and checked line by line, not formalised; the unevaluated constants (K_b(h), K0, C_mod, C_start, C') were
+   checked for finiteness, t-independence and local boundedness only (as for E6, E7).
+ - Scope (not gaps of this workflow): the E8 analogue of thm:E6Imain (U_K = M_K, symplecticity; workflow 6), the TeX text, and the archiving of
+   the scratchpad folders into P/work/route2e8/lr8d5 (the folders are temporary).
+
+==========================================================================================================================================
+7. FILES (LR8D5/v-rev5; sha256)
+==========================================================================================================================================
+ REPORT.txt (this file); rerun-compare.txt 277abdcc (the rerun table); normlog.pl 66953c11 (log normaliser); brk.pl d5c68799 (copy of
+ P/work/e8/brackets.pl);
+ vr5-rate8.wls d0beaa9e + logs/vr5-rate8.log ff5162e7 (independent rate-function computation: 18 PASS = 15 checks + 3 controls, 6.5 s, 144 MB);
+ vr5-num8.wls cd2148cc + logs/vr5-num8.log e88c8506 (numerical sanity on the true fibre: 14 PASS = 12 checks + 2 controls, 82.5 s, 453 MB);
+ num/v8lib.wl b2cacf00 (byte copy of LR8D4/v-ver/scripts/v8lib.wl) and num/copies/ (byte copies of the 11 LR8D4 chart data files v8lib loads);
+ logs/dev/vr5-rate8-run1-syntax.log (my first run: a syntax stop, a comment closed early by "a*)"; fixed in the comment only, no check changed),
+ logs/dev/vr5-num8-pilot-t9.log (pilot at t = 9 only: 43.6 s; its count checks and the t = 14/20 comparison fail by design, and K(gamma) = 0 roots
+ gave 0/0, fixed before the record by testing eps = 0 for them);
+ rerun/<agent>/ (the byte copies, their regenerated data/ and logs/).
+ Kernel time of this role: reruns 432.6 s, vr5-rate8 6.5 s, vr5-num8 82.5 s + pilot 43.6 s: about 9.4 min; one kernel at a time; nothing needs Stanage.

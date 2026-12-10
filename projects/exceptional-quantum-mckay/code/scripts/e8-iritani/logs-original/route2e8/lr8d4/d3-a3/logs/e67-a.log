@@ -1,0 +1,93 @@
+[tc-launch] running e67-a.wls with args {} under a hard limit of 540 s
+e67-a.wls   Fri 16 Oct 2026 05:11:33   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+
+=== A0  inputs and the corner row E6&E7   [2.8 s, 140 MB]
+PASS  A0: the inputs have the recorded sha256 (group data, Levi forms 1..8, corner table 05571af1, C1 file enc-E6E7.m 71a3cd7a)
+  row: level 206, model A3, kappaOverKappaC 1/(Qv[4]*Qv[5]^2*Qv[6]^3), lambdaStar -27/256, c (-4*Qv[6])/3 - (3*Qv[7])/4, g 2, ownRate 1, cornerArm f2 = f3, chartRegion 204 < L < 208, armRateOfLevel min(1, L - 204, 208 - L)
+PASS  A0: corner E6&E7: level 206, model A3, arm {4,5,6,7}, collision f2 = f3, kappa_p = kappa_C/M_q with M_q = Q4 Q5^2 Q6^3, lambda* = -27/256, c = -(4/3) Q6 - (3/4) Q7, g = 2, own rate 1
+PASS  A0: |M_q| = s^14 along the path (2 (d4 + 2 d5 + 3 d6) = 14); |Q7| = |Q6| = |Q5| = s^2, |Q4| = s^4
+PASS  A0: the grade-0 part of lr's S_i is s_i = (a1, a2, w3, b4, b3, b2, b1, g)_i; every R_i is a polynomial in (base, 1/w3, Q) with integer coefficients (monomial counts 61, 1312, 12133, 3854, 944, 158, 15, 311), every monomial contains Q3
+
+=== A1  the quintic arm and its z-normalisation   [4.5 s, 161 MB]
+PASS  A1 (H2): prod (mu - f_j) = mu^5 - b1 mu^4 + Q7 b2 mu^3 - Q7^2 Q6 b3 mu^2 + Q7^3 Q6^2 Q5 b4 mu - Q4 Q5^2 Q6^3 Q7^4 w3 (arm variables of LR8/a1: f1 = w7, .., f5 = Q7 Q6 Q5 Q4 w3/w4)
+PASS  A1 (H3): f1/f2, f2/f3, f3/f4, f4/f5 = e^{<alpha_7, X'>}, e^{<alpha_6, X'>}, e^{<alpha_5, X'>}, e^{<alpha_4, X'>} (w^{Cart_k}/Q_k): f2 = f3 is the alpha_6 wall
+PASS  A1: the arm polynomial in mu equals b1^5 P(mu/b1), P(v) = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - bf
+PASS  A1: al3 = al2^2 k6, al4 = al2^3 k5, bf = al2^4 Bt with k6 = Q6 b3 b1/b2^2, k5 = Q6^2 Q5 b4 b1^2/b2^3, Bt = M_q w3 b1^3/b2^4
+PASS  A1: with T3 := M_q (sigma3 - R3) and w3 := (T3 - lambda)/M_q the node equation lambda/M_q = sigma3 - w3 - R3 holds, and Bt = -lambda (1 + x) b1^3/b2^4 with x = -T3/lambda
+
+=== A2  the deflation of the big root, cancellation-free   [4.5 s, 161 MB]
+PASS  A2: if P(vB) = 0 then P(v) = (v - vB)(v^4 - E1 v^3 + E2 v^2 - E3 v + E4) with the cancellation-free E1..E4 (and E1 = 1 - vB)
+PASS  CONTROL detected: A2: a wrong deflation coefficient (E2 without the term bf/vB^2) breaks the factorisation
+PASS  A2: P(v) = v^4 (v - G(v)), G(v) = 1 - al2/v + al3/v^2 - al4/v^3 + bf/v^4 = 1 - al2/v + al2^2 k6/v^2 - al2^3 k5/v^3 + al2^4 Bt/v^4: the big root is a fixed point of G
+PASS  A2: z-units: E1 = al2 mu, E2 = al2^2 e2z, E3 = al2^3 e1z, E4 = al2^4 d0 (mu, e2z, e1z, d0 as in the header)
+PASS  A2: the deflated quartic in y = v/E1: v^4 - E1 v^3 + E2 v^2 - E3 v + E4 = E1^4 Pn(y), Pn(y) = y^4 - y^3 + A2 y^2 - A3 y + A4, A2 = e2z/mu^2, A3 = e1z/mu^3, A4 = d0/mu^4
+
+=== A3  the invariants of Pn (E7 d3a3-a A1 verbatim, pa = A2, pb = A3, pf = A4)   [4.6 s, 161 MB]
+PASS  A3: I(Pn) = 12 A4 (1 + iota'), J(Pn) = -27 A4 (1 - jota') (iota', jota' of LR8/a1 2.2.1)
+PASS  A3: lamEx := -(27/64) I^3/J^2 = -A4 (1 + iota')^3/(1 - jota')^2
+PASS  A3: 27 disc Pn = 4 I^3 - J^2 = -(J^2/27)(256 lamEx + 27): for J != 0, Pn has a multiple root iff lamEx = -27/256
+PASS  A3: GL2 covariance: a linear substitution multiplies I by det^4 and J by det^6 (generic binary quartic): lamEx is a Moebius invariant of the four roots
+PASS  A3: I, J homogeneous of degrees 2, 3; the model form X^4 - X^3 Y - lam Y^4 has I = -12 lam, J = 27 lam (so lamEx(model) = lam)
+PASS  CONTROL detected: A3: with 255 in place of 256 the discriminant identity fails
+
+=== A4  the decompositions of A2, A3, iota', jota' used by the majorants   [4.6 s, 161 MB]
+PASS  A4: A2 = a2 + Y, A3 = a3 - eta, A4 = Bt/(vB mu^4) (mu a free symbol: the identities do not use the value of mu)
+PASS  A4: eta/A4 = al2 mu/vB, Y/A4 = al2^2 mu^2/vB^2, eta^2/A4 = Y, a3/A4 = k5 mu/Bt, a2^2/A4 = X2^2/(vB Bt) (no 1/Bt except in the lower-end terms)
+PASS  A4: iota' = X2^2/(12 vB Bt) + (1/6) a2 al2^2 mu^2/vB^2 + (1/12) Y al2^2 mu^2/vB^2 - k5 mu/(4 Bt) + al2 mu/(4 vB)
+PASS  A4: jota' = (8/3) a2 + (5/3) Y + J1, J1 = (1/3)[a2 k5 mu/Bt - a2 al2 mu/vB + al2^2 k5/(vB^3 mu) - Y al2 mu/vB] - k5^2/(vB mu^2 Bt) + 2 k5 al2/(vB^2 mu^2) - (2/27)[a2 X2^2/(vB Bt) + (3 a2^2 + 3 a2 Y + Y^2) al2^2 mu^2/vB^2]
+PASS  CONTROL detected: A4: with the Y-coefficient 8/3 (no cancellation against -eta^2/A4) the jota' identity fails
+PASS  A4: Y = al2^2 Bt/(vB^3 mu^2) = -Q7^2 lambda (1 + x)/(b1 b2^2 vB^3 mu^2) (so |Y| = delta^2 |lambda| (1 + O(delta)) = yu (1 + O(delta)))
+
+=== A5  the Moebius chart from a Hessian root (E7 d3a3-a A2 verbatim, applied to Pn)   [4.6 s, 161 MB]
+PASS  A5: Pn(V + A) = V^4 + p3 V^3 + p2 V^2 + p1 V + p0 with p0 = A^4 - A^3 + pa A^2 - pb A + pf, p1 = 4A^3 - 3A^2 + 2 pa A - pb, p2 = 6A^2 - 3A + pa, p3 = 4A - 1
+PASS  A5: h(A) := 8 p0 p2 - 3 p1^2 = 48 H(A, 1), H the Hessian covariant of Pn (degree 4 in A)
+PASS  A5: T(A) := pa/3 + 2A^2 - p1^2/(8 p0) has T(A) - A = h(A)/(24 p0), and T'(A) = 4A - p1 p2/(2 p0) + p1^3/(8 p0^2)
+PASS  A5: THE CHART IDENTITY: with q2 = 3 q1^2/(8 q0) (A a Hessian root), gam = -q1/(4 q0), S' = -Q'(gam)/Q(gam), c2 = gam S', S = S' + A c2, lam = -q0/(S'^4 Q(gam)): sum_k q_k (v - A)^k = Q(gam) [(v - A)^4 - (v - A)^3 (S - c2 v) - lam (S - c2 v)^4]
+PASS  A5: det g = S - A c2 = S'; Q(gam) = 1 + q3 gam + q2 gam^2 + (3/4) q1 gam^3, Q'(gam) = q3 + 2 q2 gam + 2 q1 gam^2
+PASS  A5: lam = lamEx: -(27/64) I^3/J^2 of V^4 + q3 V^3 + q2 V^2 + q1 V + q0 equals -q0/(S'^4 Q(gam)) identically (I, J translation invariant)
+PASS  CONTROL detected: A5: a wrong Hessian condition (q2 = q1^2/(8 q0)) breaks the chart identity
+PASS  CONTROL detected: A5: a wrong gamma (-q1/(3 q0)) breaks the chart identity
+PASS  A5: p1 = 4 pf iota' + E1, E1 = 2 pa dl + 3 dl^2 + 4 A^3 - 6 dl A (dl = A - pa/3); p1 = 4A^3 + 3A^2 - 6 dl A - pb; p2 = 6 A^2 - 3 dl; p0 = pf + E0, E0 = A^4 - A^3 + pa A^2 - pb A
+PASS  A5: gam = -p1/(4 p0) = -(iota' + E1/(4 pf))/(1 + E0/pf); T(A) - pa/3 = 2 A^2 - p1^2/(8 p0)
+PASS  A5b: with pb = a3 - eta: p1 = eta - a3 + E', E' = 3A^2 + 4A^3 - 6 dl A (dl = A - pa/3)
+PASS  A5b: with pf = eta^2/Y and p0 = pf + E0: p1^2/(8 p0) - Y/8 = [2 eta (E' - a3) + (E' - a3)^2]/(8 p0) - Y E0/(8 p0)
+PASS  A5b: T(A) - A0 = 2 (A^2 - (pa/3)^2) - (p1^2/(8 p0) - Y/8) with A0 = pa/3 + 2 (pa/3)^2 - Y/8 (so on |A - A0| <= rA: |A - pa/3| <= 2 |pa/3|^2 + |Y|/8 + rA)
+PASS  CONTROL detected: A5b: the centre without the shift -Y/8 (A0 = pa/3 + 2 (pa/3)^2) leaves the first-order term -Y/8 in T(A) - A0
+PASS  A5: Q(gam) - 1 + gam = 4A gam + p2 gam^2 + (3/4) p1 gam^3; Q'(gam) + 1 = 4A + 2 p2 gam + 2 p1 gam^2; -Q'(gam) - Q(gam) = gam - 4A - 4A gam - 2 p2 gam - p2 gam^2 - 2 p1 gam^2 - (3/4) p1 gam^3
+
+=== A6  the Phi identity and the E8 corner part on the quintic arm   [4.6 s, 161 MB]
+PASS  A6: M(u) = (S u + A)/(1 + c2 u) = S (u + c1)/(1 + c2 u), c1 = A/S; M(u_i)/M(u_j) = (u_i/u_j) (1 + c1/u_i)/(1 + c1/u_j) (1 + c2 u_j)/(1 + c2 u_i)
+PASS  A6: arm part (Lf_k = dlog f_k) = a7 dlog(f1/(f2 f3 f4 f5)^(1/4)) + (a6 - 3a7/4) dlog(f2/f3) + (a5 - a7/2) dlog(f3/f4) + (a4 - a7/4) dlog(f4/f5)
+PASS  A6: the first part is invariant under W_p = S_4 permuting f2..f5 (the rest); the second has coefficient sum 0 on f2..f5 (the corner part, in the span of the roots of W_p)
+PASS  CONTROL detected: A6: with the coefficient a6 - a7/2 in place of a6 - 3a7/4 the decomposition fails
+
+=== A7  theta and the base map in nh   [4.6 s, 161 MB]
+PASS  A7: with Bt = -lambda (1 + x) b1^3/b2^4: lamEx/lambda = (1 + x) b1^3 b2^-4 vB^-1 mu^-4 (1 + iota')^3 (1 - jota')^-2, so theta := log(1 + x) + 3 log b1 - 4 log b2 - log vB - 4 log mu + 3 log(1 + iota') - 2 log(1 - jota') satisfies lamEx = lambda e^theta
+PASS  A7: -M_q w3/lambda = 1 + x; nh := lambda/(T3 - lambda) = -1/(1 + x); 1/w3 = M_q nh/lambda; F_nh + 1 = x/(1 + x)
+
+=== A8  the A3 model v^4 - v^3 = lambda (E7 A5 verbatim)   [4.6 s, 161 MB]
+PASS  A8: dlog v/dlog lambda = (v - 1)/(4v - 3); w - 1/4 = -1/(4 (4v - 3)), w - 1/3 = -v/(3 (4v - 3))
+PASS  A8: critical points 0 and 3/4, value -27/256; u^4 - u^3 + 27/256 = (u - 3/4)^2 (u^2 + u/2 + 3/16): the double root 3/4 has the largest modulus (others sqrt3/4)
+PASS  CONTROL detected: A8: the A2 critical value 4/27 is not a critical value of the A3 model
+
+=== A9  the first correction and the two end defects (grading Q_k -> et^{d_k} Q_k; lambda fixed)   [4.6 s, 161 MB]
+  sigma_7, sigma_6, sigma_5, sigma_4 to s-order 2 (4 for sigma_4): {1 + Qv[7], 1 + Qv[6], 1 + Qv[5], 1 + Qv[4]}
+PASS  A9: the linear parts: sigma_7 = 1 + Q7, sigma_6 = 1 + Q6, sigma_5 = 1 + Q5 to s-order 2; sigma_4 = 1 + Q4 to s-order 4
+PASS  A9: the series of vB is stable (one more iteration changes nothing to et^3) and vB = 1 - Q7 et + O(et^2)
+  theta = 0 + et ((4*Qv[6])/3 + (3*Qv[7])/4) + et^2 (Short[3*be[1] - 4*be[2] + (16*Qv[5]*Qv[6])/3 - (14*Qv[6]^2)/9 - Qv[6]^2/(4*lmb) + (13*Qv[6]*Qv[7])/12 - (3*Qv[7]^2)/32 - (10*lmb*Qv[7]^2)/3, 4]) + O(et^3)
+PASS  A9: theta has no grade-0 term and its grade-1 part is (4/3) Q6 + (3/4) Q7 = -c (the corner table's c), independent of lambda: the first correction
+PASS  A9: the grade-2 part is const - Q6^2/(4 lambda) - (10/3) Q7^2 lambda (no other powers of lambda): the two end defects (lower: 3 iota' ~ -Q6^2/(4 lambda), level 204; upper: -2 log(1 - jota') ~ (10/3) Y ~ -(10/3) Q7^2 lambda, level 208)
+PASS  CONTROL detected: A9: the wrong first correction c = -(4/3) Q6 (E7's p6 value, without the big root's term) does not match
+PASS  CONTROL detected: A9: without the cancellation (Y-coefficient 8/3) the upper defect would be -(16/3) Q7^2 lambda, which is not the coefficient
+
+=== A10  identities of the sharp form   [11.6 s, 243 MB]
+PASS  A10: vB = G(vB) gives vB - 1 + al2 = al2 (1 - 1/vB) + al2^2 k6/vB^2 - al2^3 k5/vB^3 + al2^4 Bt/vB^4 (G(vB) - 1 + al2 is this expression)
+PASS  A10: mu - 1 - Q7 = (1 - vB - Q7) + (1 - vB)(1/vB - 1) - al2 k6/vB^2 + al2^2 k5/vB^3 - al2^3 Bt/vB^4
+PASS  A10: al2 mu = 1 - G(vB) identically, so at a fixed point vB = G(vB): mu = (1 - vB)/al2 (= E1/al2)
+PASS  A10: iota' - Q7/4 = X2^2/(12 vB Bt) + (1/6) a2 al2^2 mu^2/vB^2 + (1/12) Y al2^2 mu^2/vB^2 - k5 mu/(4 Bt) + [(al2 - Q7) + al2 (mu - vB)/vB]/4
+PASS  A10: a2 - Q6 = (k6 - Q6)/(vB mu^2) - al2 k5/(vB^2 mu^2) + Q6 (1/(vB mu^2) - 1); 1 - vB mu^2 = (1 - vB) + vB (1 - mu^2)
+PASS  A10: Levi forms of the first-order deviations: al2 - Q7 = Q7 (b2 - b1^2)/b1^2, k6 - Q6 = Q6 (b3 b1 - b2^2)/b2^2
+
+=== SUMMARY   [11.6 s, 243 MB]
+  checks: 62 passed, 0 failed;  controls: 10 of 10 detected;  run time 11.6 s;  max memory 243 MB
+ALL CHECKS PASSED

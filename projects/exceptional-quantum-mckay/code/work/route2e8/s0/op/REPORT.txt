@@ -1,0 +1,327 @@
+E8 IRITANI FORM, STAGE 0, ITEM op: THE ORBIFOLD-POINT PICTURE AND THE PICARD-LEFSCHETZ HYPOTHESES         (agent op, 9 Oct 2026)
+==========================================================================================================================
+Folder: E8S0/op/  (e8op-lib.wl, e8op-line.wls, e8op-labels.wls, e8op-unique.wls; data/*.m; logs/*.log).  Nothing was written under PROJECT;
+the E8 root inputs were read (roots/Weights*.dat) and never copied.  Notation as in Section 17.4 of the draft: x = root coordinates of
+X - xi (the paper's x = sum_k x_k alpha_k, eq:E6Q), x-coordinates of a direction V are <alpha_l, V>, q-coordinates of a torus point are
+<alpha_l, X>/(2 pi i); roots in root coordinates; zeta = zeta_120; marks n = (2,4,6,5,4,3,2,3); the irreps in the order 1, 2, 2', 3, 3', 4, 4', 5, 6.
+
+0. SUMMARY
+  * The family line through xi exists, is explicit and unique: v = -(alpha_1 + 3 alpha_3 + 2 alpha_5 + alpha_7) = -(1/2) sum over the bipartite
+    class {u_1, u_3, u_5, u_7} (the class of the node adjacent to the affine node) of n_k alpha_k; x-coordinates <alpha_l, v> = eps_l n_l =
+    (-2, 4, -6, 5, -4, 3, -2, 3) (the marks with the bipartite signs), <v, v> = 30 = h(E8).  Exactly: u_i(xi + s v) = u_i(xi) for i != 3 and
+    Lambda(s) = u_3(xi) - u_3(xi + s v) = -i e^{30 s} + i e^{-30 s} = 2 cosh 30(s - i pi/60).  (E7: v = -(alpha_1 + 2 alpha_3 + alpha_5), 12; the
+    same construction.)  Unique up to sign: structurally (xi is off the walls, F_xi is smooth at xi with tangent (du/dx)^-1 e_3 = -(i/60) v
+    EXACTLY, v primitive) and by enumeration of all 3721680 root-lattice vectors of norm <= 30.
+  * D(Lambda; xi) = prod_beta (1 - e^{<beta, xi + s v>}) = -337500 (Lambda - 2)^5 (Lambda + 2)^4 EXACTLY (degree 270 in e^s): a = 5, b = 4,
+    c = A_9(1) = -2^2 3^3 5^5.  (The displayed eq:E8A9 lacks the minus sign that the proof of thm:E8clean uses, A_9 = -mu^106 V; the
+    factorisation eq:E8P0 at mu = 1 gives (2 - Lambda)^5 (2 + Lambda)^4, so the sign is settled: A_9(1) = -337500.)
+  * Sixty line points X'_k = xi + 2 pi i t_k v, t_k = (2k - 3)/120, over Lambda_0 = (-1)^k 2 (30 per cluster); the cluster points are
+    X'_2 = xi + (2 pi i/120) v over +2 and X'_1 = xi - (2 pi i/120) v over -2.  At EVERY line point Phi_*^+ is ORTHOGONAL: five A_1 over +2
+    (at X'_2: alpha_8, alpha_6, alpha_4, alpha_2 and the highest root theta), four A_1 over -2 (at X'_1: alpha_7, alpha_5, alpha_3, alpha_1),
+    <beta, v> != 0, g v = -v, sum <beta, v>^2/2 = 30.  The places named on 1 Oct 2026 (tacnode conics on C_10, doubled tangencies on C_15) do
+    NOT make the root systems at the line points non-orthogonal; see Finding F5 for what they are in the torus picture.
+  * The wall labels are EXACT: at every wall of every line point the gradient of the critical value equals (Lambda_0/2) M^T w^(alpha) for
+    exactly one irrep alpha, in the cluster of Lambda_0 ({1, 3, 3', 4', 5} over +2, {2, 2', 4, 6} over -2, as cor:E8crit), with |<beta, v>| =
+    dim(alpha).  E7 had only certified balls and a numerical identification of the labels with the representations; for E8 the
+    identification is an exact identity in Q(zeta120) (an upgrade of lem:E7Icancoord(b)/lem:E7Iorb(iv), and an exact check of cor:E8crit).
+  * Part B's nine rays: unique beta^-+ with <beta, v> = -+1 and e^{<beta, X'_k>} = mu_* = zeta^(2m) at every line point of the parity of m,
+    beta^+ = g beta^-, m_beta = -<beta^-, beta>, the sum rules, choice independence over all 30 line points, and
+    R(q) (9 x 9, rows m = 0, 8, 10, 17, 18, 26, 35, 49, 51; columns 1, 2, 2', 3, 3', 4, 4', 5, 6; entry m_beta sign<beta,v> q^(m - k0(b))):
+        m = 0 : ( 2,     0,     0,      0,      0,      0,      0,     0,     0    )
+        m = 8 : ( 0,     0,     0,      0,     -q^8,    0,      0,     q^8,   0    )
+        m = 10: ( 0,     0,     0,      q^10,   q^10,   0,     -q^10,  0,     0    )
+        m = 17: ( 0,     0,     q^16,   0,      0,      0,      0,     0,     0    )
+        m = 18: ( 0,     0,     0,      q^18,   0,      0,      q^18, -q^18,  0    )
+        m = 26: (-q^26,  0,     0,      0,      q^26,   0,      0,     0,     0    )
+        m = 35: ( 0,     0,     0,      0,      0,     -q^34,   0,     0,     q^34 )
+        m = 49: ( 0,     q^48,  0,      0,      0,      0,      0,     0,     0    )
+        m = 51: ( 0,     0,    -q^50,   0,      0,      q^50,   0,     0,     0    )
+    det R = -4 q^210 (E7: 16 q^22).  New feature: the ray m = 0 sits at (1, 2) and its root beta^- is itself the wall of label 1, so
+    m_beta = -<beta^-, beta^-> = -2 and Pi_0 = 2 T_1 (the lemma's algebra is unchanged; the write-up must allow |m_beta| = 2).
+  * Hypotheses of the forced-coefficient PL lemma (lem:E7IPL): all those that depend on the orbifold point HOLD (exact); what remains OPEN is
+    what E7 also took from later stages: the sheet lemma on the detoured tubes (bk), the certificate's start piece (simple roots, straight
+    strings, height indices; stage 2), and the choice of d (lr; the V_0 condition is checked exactly for the provisional d).
+
+1. SOURCES READ
+  BRIEF-S0.txt (sections 0-4).
+  PROJECT/work/writeup/pristine/main_E_backup.tex, Section 15: lines 7257-7700 (ssec:E8defs with eq:E8w; ssec:E8curve: eq:E8red, eq:E8P,
+    eq:E8A9, eq:E8cfpt, lem:E8OP/eq:E8P0, lem:E8ins; ssec:E8disc: lem:E8disc, cor:E8crit, rmk:E8census; ssec:E8split: lem:E8split;
+    ssec:E8clean: thm:E8clean (F1)-(F3)); 7701-7822 (ssec:E8tac: lem:E8tacmodel (a)-(d), eq:E8unif, eq:E8bessel, eq:E8hairpin, def:E8tac
+    (the cone), lem:E8taclift); 7976-8010 (prop:E8tacab, lem:E8tacapex); 8178-8470 (prop:E8tacleading, cor:E8tac; ssec:E8dt: lem:E8dt,
+    thm:E8dtsplit Steps 1-5, cor:E8dt; thm:E8main, rmk:E8inputs, rmk:E8status, rmk:E8verification); lines 1823-1900 (eq:Mdict,
+    lem:mckaydict), 4827-4850 (eq:E6Q: x = sum x_k alpha_k, x = M^-1 tau).
+  PROJECT/work/writeup/parts/sec17-04-lambda.tex, whole (lem:E7Icover (a)-(d), lem:E7Icurve, lem:E7Icancoord, tab:E7Icanslopes,
+    def/lem:E7Ithimble, def:E7Istring, tab:E7Icanon, lem:E7Itaut, the orbifold points and lem:E7Iorb with tab:E7Iorb, eq:E7IPL and
+    lem:E7IPL with its five steps, lem:E7Inorm, lem:E7Icont, prop:E7Idecomp, rmk:E7Iradial, rmk:E7Ilambdastatus).
+  PROJECT/work/route2e7/rE7: e7-orb.wls (and -body), notes/R-E7-proof.txt (items 0-10 and the updates of 7-8 Oct), logs/e7-orb.log,
+    e7-basis.wls (header) and logs/e7-basis.log; locblock.txt.
+  PROJECT/work/route2e7/op7: route2e7-op.wls (header, S1-S4 structure, the enumeration of norm <= 12, the convention test), op-s1.log,
+    op-s3.log, op-s4c.log (S4 timings and the critical points near the special points), t0-laurent.log.
+  PROJECT/work/route2e7/thim7/logs/run-basis-p1_1000.log, run-basis-p1_10000.log, run-basis-m1_10000.log (headers and SUMMARY lines).
+  PROJECT/scripts/data/e8/e8-group-data.m (Cart, marks, posRoots, irrNames, dims, chi, sQ, nodeChar, wch, Mmat, Minv, LW, Lx, cfpt,
+    classNames, ages), e8-orbits.m (note, fw, dominant = Freudenthal data, nWeights, Lx, LW, cfpt), e8lg-ins.m, curveE8-op.m, e8lg-op.m,
+    e8-torus-points.m (keys only); PROJECT/scripts/data/e7/ (listing); PROJECT/scripts/logs/SUMMARY.tsv (rows e7i-re7-*),
+    PROJECT/scripts/e7-iritani/tools/runs-e7i.txt.
+  PROJECT/work/eki/e8lg-rays.wls (header, S1-S2: the rays R_m, the branch e^{i pi h m}((-1)^m Lambda)^h, the detour radius 1/25),
+    PROJECT/work/eki/data/e8lg-rays.m (chosen, clean, special).
+  PROJECT/work/roots/chars/e8torus.wl (header: the data layout; E8TrFundFormulas; E8Init: the weight systems from Weights*.dat; coreEval),
+    chk1-decode.log (PASS lines: the formulas equal E8Char.nb's, the evaluator reproduces the user's U at 51 samples);
+    PROJECT/work/steinberg/nb/steinberg-curve.wl (header); PROJECT/roots/Weights248.dat, Weights3875.dat, Weights147250.dat (read:
+    rows = Dynkin labels in the project node order + multiplicity; 241, 2401, 26401 rows); PROJECT/work/e6i/run-wl-par.sh.
+
+2. FINDINGS (with evidence)
+
+F1. What Section 15 already settles (framework, before any computation).
+  (a) The curve and its top coefficient (eq:E8red, eq:E8P, eq:E8A9): P(mu, Lambda; u) = P_0(mu; u - Lambda e_3), degree 9 in Lambda, 240 in mu,
+      palindromic, A_9 independent of u; on the torus P_0(mu; u(X)) = prod over the 240 roots of (mu - e^{<beta, X>}).  So the "weights"
+      of the E8 family are the roots (the adjoint), where E7 had the 56 and E6 the 27.  [Input by construction, as for E7.]
+  (b) The factorisation at xi (lem:E8OP, eq:E8P0) and the census of the 75 special points: 16 clean, 12 tacnodes, 24 doubled tangencies,
+      23 points of (d).  Vertical lines (1+mu)^2 (1+mu+mu^2)^3 Phi_5^5.
+  (c) lem:E8disc: the nine roots of D(Lambda; X) = P(1, Lambda; u(X)) are the canonical coordinates; every critical point of Lambda on the
+      smooth curve has a canonical critical value.  cor:E8crit: D(Lambda; u(xi)) = A_9(1) (Lambda - 2)^5 (Lambda + 2)^4, the nine roots are
+      ANALYTIC in tau with u_alpha(tau) = Lambda_0 + tau . (Lambda_0/2) w^(alpha) + O(tau^2), Lambda_0 = 2 for alpha in {1, 3, 3', 4', 5},
+      -2 for {2, 2', 4, 6}; the nine w^(alpha) are pairwise distinct (lem:E8S).  This is the Frobenius-manifold argument (lem:canonical with
+      semisimplicity): it gives the analyticity and the first-order terms of the critical values WITHOUT the local chart of
+      lem:E7Icover(c), i.e. independently of the orthogonality at the line points.  For E7 the analyticity near xi was derived from the
+      orthogonality at the cluster points plus the implicit function theorem (proof of lem:E7Icancoord(b)); for E8 both routes are
+      available and, by F6 below, they agree exactly.
+  (d) The local structure at the collisions, on the curve side: lem:E8split (the doubled sheets C_10^2, C_15^2 split at first order into
+      conjugate pairs with read-offs w^(3), w^(3') and w^(2), w^(2')); lem:E8tacmodel (a tacnode is the conic (M - a_1 x^2)(M - a_2 x^2) =
+      kappa s x^2, the node persists, four critical points carrying the harmonic combinations l_+ = w^(6) resp. w^(5) and l_- = w^(4) resp.
+      w^(3)/w^(3') in all sectors); lem:E8dt (a doubled tangency C_15^2 cap C_30 is a line, carrying the pinned 4' point on the split sheet
+      C_15', times a (15, 30)-tacnode conic carrying 1 and 3 or 3'; the nodes persist); thm:E8dtsplit (the split-sheet contour).
+      These are statements about the curve P = 0 in the (mu, Lambda)-plane along tau = s d; they say nothing directly about the walls
+      Phi_* on the torus, which is where the PL lemma lives.  Finding F5 gives the dictionary between the two.
+  (e) Not settled by Section 15 (Part A's own work, as for E7): the family F_X and the family line, the line points, Phi_* and its
+      orthogonality, the wall labels, the sheet lemma on the rays' tubes, the thimble decomposition Pi = R T, the normalisation and the
+      height indices, the continuation along the path.
+
+F2. The family line (exact, e8op-line.wls, logs/e8op-line.log: 28 checks, 6/6 controls).
+  v = -(alpha_1 + 3 alpha_3 + 2 alpha_5 + alpha_7), root coordinates (-1, 0, -3, 0, -2, 0, -1, 0), x-coordinates (-2, 4, -6, 5, -4, 3, -2, 3) =
+  (eps_l n_l) with eps = (-, +, -, +, -, +, -, +) the bipartite colouring of the Dynkin diagram (u_7, the node adjacent to the affine
+  node, in the "-" class); <v, v> = 30.  The same recipe gives E7's v (eps n = (-2, 3, -4, 3, -2, 1, 2) with u_1 adjacent to the affine
+  node): v = -(1/2) sum_{k in the class of the affine neighbour} n_k alpha_k, because C(eps n) = 4 eps n - eps_adj e_adj and theta = omega_adj.
+  Exact identities over Z[zeta120][e^s, e^-s]: u_i(xi + s v) = u_i(xi) for i = 1, 2, 4, 5, 6, 7, 8; u(xi) = (1, 3, 0, 3, -3, 3, -2, -2) =
+  eq:E8cfpt = the group data's cfpt; Lambda(s) = u_3(xi) - u_3(xi + s v) = c e^{30 s} + c' e^{-30 s} with c = -i = zeta^90, c' = i, c c' = 1:
+  Lambda = 2 cosh 30(s - i pi/60), K = 30 (E7: 12, E6: 6; K = <v, v>).  The characters are the E8Char.nb polynomials in the power sums of the
+  248, 3875 and 147250 (work/roots/chars/e8torus.wl; the user's weight files in Dynkin labels, converted to root coordinates by Cinv), and
+  the Jacobian du/dx at xi computed from them equals Lx of e8-group-data.m exactly (64 entries), with LW = Lx . Minv exactly: so the
+  dictionary of the data is tau = M x with x the ROOT coordinates (eq:Mdict with eq:E6Q), and det LW = 1.
+  Controls: v + alpha_1, v with the alpha_7 coefficient negated, and an unrelated vector are not family lines (u_7 not constant); the weight
+  files read as root coordinates instead of Dynkin labels give the wrong u_7(xi).
+
+F3. The discriminant along the line and the multiplicities (exact, e8op-line.wls).
+  prod over the 240 roots of (1 - zeta^(-m_beta) e^{<beta, v> s}) = -337500 (Lambda(s) - 2)^5 (Lambda(s) + 2)^4, an identity of Laurent
+  polynomials of degree 270 in e^s over Z[zeta120] (computed in the group ring Z[x]/(x^120 - 1) and reduced mod Phi_120 at the end;
+  control: one factor with m_beta + 1 breaks it).  Hence a = 5, b = 4 and the constant is A_9(1) = -(2^2 3^3 5^5) = -337500, independently
+  of the T_k data: this is cor:E8crit's first statement re-derived on the torus, with the sign of A_9 fixed (see Summary).  E7's constant was
+  c_8 = -27648, also negative.
+
+F4. The census of <beta, v> and the sheets (exact).  Over the 240 roots: <beta, v> = 0: 28; +-1: 30 each; +-2: 30 each; +-3: 20 each;
+  +-4: 15 each; +-5: 6 each; +-6: 5 each (sum of squares 1800 = 2 h <v, v>).  Along the line mu = zeta^(-m_beta) e^{<beta, v> s} and
+  Lambda = c e^{30 s} + c' e^{-30 s}, so the root beta lies on the sheet of parameter k = 30/|<beta, v>|: C_30 (60 roots), C_15^2 (60),
+  C_10^2 (40), Q (30, parameter 15/2), C_6 (12), C_5 (10), and the 28 roots with <beta, v> = 0 are the vertical lines; the congruences
+  -k m_beta = sign(<beta,v>) a (+ 60 for the sheets with s_k = -1), -15 m_beta = 2 sign a for Q, and the multiset {zeta^(-m_beta)} =
+  {-1 (x2), primitive cube roots (x3 each), primitive fifth roots (x5 each)} for the vertical roots, all hold: the torus parametrisation
+  of the line reproduces eq:E8P0 factor by factor, including the signs s_k = (-1, 1, 1, -1, 1) and A_9/(-mu^106).
+
+F5. The line points and the ORTHOGONALITY (exact).  t_k = (60 k - 90)/3600 = (2k - 3)/120, k = 0..59; X'_k over Lambda_0 = (-1)^k 2; all
+  defined over Q(zeta120).  At every one of the 60 points: |Phi_*^+| = 5 (over +2) or 4 (over -2) = the multiplicities a, b (as it must be:
+  along the line Lambda - Lambda_0 is quadratic in s and each wall root with <beta, v> != 0 vanishes simply); the Gram matrix is 2 x Identity,
+  type 5 A_1 resp. 4 A_1; <beta, v> != 0; g = prod s_beta maps v to -v; sum <beta, v>^2/2 = 30; the multisets {|<beta, v>|} are {1, 3, 3, 4, 5}
+  over +2 and {2, 2, 4, 6} over -2, the dimensions of the irreps of the two clusters.  The cluster points:
+      X'_2 = xi + (2 pi i/120) v (q = (-1/30, 0, -1/10, 0, -1/15, 0, -1/30, 0)), over +2: walls alpha_8 (label 3', <beta,v> = 3), alpha_6 (3, 3),
+             alpha_4 (5, 5), alpha_2 (4', 4), theta = (2,4,6,5,4,3,2,3) (1, -1);
+      X'_1 = xi - (2 pi i/120) v (q = (0, -1/15, 0, -1/12, 0, -1/20, 0, -1/20) mod Z), over -2: walls alpha_7 (2, -2), alpha_5 (4, -4),
+             alpha_3 (6, -6), alpha_1 (2', -2).
+  (E7: X'_0 had alpha_7, alpha_6, alpha_4, alpha_2, theta~ and X'_-1 had alpha_5, alpha_3, alpha_1: the same pattern, the simple roots of one
+  bipartite class plus the highest root over +2, the other class over -2.)
+  WHY the tacnodes and doubled tangencies do not spoil orthogonality.  At a line point X'_k the sheets of the curve through (mu_*, Lambda_0)
+  are the roots beta with e^{<beta, X'_k>} = mu_*, a simple sheet C_k being the pair {beta^-, beta^+ = g beta^-} with <beta, v> = -+30/k.
+  The local curve near (mu_*, Lambda_0) is the image of the (smooth, connected, 2^r-sheeted) local family F_X under beta' -> e^{<beta', X'>};
+  the image of a root beta' is a 2^n-fold cover of the Lambda-disc, n = #{walls gamma with <beta', gamma> != 0}, and two roots give the SAME
+  local component iff they are conjugate under the (commuting) reflections in the walls.  So a clean point is a root on C_30 non-orthogonal
+  to ONE wall (labels 2 or 2'); a tacnode is a W_k-orbit of a root non-orthogonal to TWO walls, and those two walls carry the two labels of
+  the conic; a doubled tangency C_15^2 cap C_30 is a root of C_15 non-orthogonal to exactly one wall (the line of lem:E8dt, label 4') plus a
+  conjugate pair {C_15 root, C_30 root} non-orthogonal to two walls (the conic, labels 1 and 3 or 3').  The orthogonality of the walls is
+  not touched by any of this; what the collisions encode is the pairing pattern of the sheet roots with the walls.  The exact ray data
+  confirm it (F7): m = 35 (tacnode C_6 cap C_30 at -2): m_beta != 0 exactly for the walls 4 and 6 = lem:E8tacmodel(c)'s alpha_- = 4, alpha_+ = 6;
+  m = 8 (tacnode Q cap C_30 at +2): walls 5 and 3' = alpha_+ = 5, alpha_- = 3'; m = 26 (doubled tangency C_15^2 cap C_30 at +2): walls 1 and 3',
+  and m_beta = 0 for the 4' wall = lem:E8dt(b): the ray on C_30 sees only the conic, not the split sheet C_15' that carries 4'.  The points
+  of lem:E8OP(d) likewise: m = 10 (C_6, C_15^2, C_30 at +2): 3, 3', 4'; m = 18 (C_5, C_10^2, C_15^2, C_30 at +2): 3, 4', 5; m = 51
+  (C_10^2 cap C_30 at -2, a doubled tangency not in the census remark): 2', 4; m = 0 ((1, 2): C_30, C_6, Q, C_10^2): the wall of label 1 twice.
+
+F6. The labels, EXACTLY (e8op-labels.wls, logs/e8op-labels.log: 23 checks, 6/6 controls, all 60 line points).  At each line point the chart
+  of lem:E7Icover(c) (zeta_l = z_l^2 on the walls, linear y on the complement): J = du/d(zeta, y) is invertible over Q(zeta120) (the chain
+  rule for d u/d zeta_l = (1/8) d^2_{beta_l} u is complete because the first derivatives of the power sums along the walls vanish at the
+  point, checked); for every wall the gradient (with respect to x) of its critical value lambda_beta(X),
+      grad lambda_beta = (du/dx)^T grad zeta_beta / (grad zeta_beta . e_3),
+  equals (Lambda_0/2) M^T w^(alpha) for EXACTLY ONE alpha, in the cluster of Lambda_0; the labels at one point are pairwise distinct and
+  exhaust the cluster; |<beta, v>| = dim(alpha) everywhere; the alternative convention tau = M x with x-coordinates matches no label at any
+  wall (control), and a gradient perturbed by 1, or compared with the other cluster, matches nothing (controls).  Conclusions:
+  (a) cor:E8crit's first-order terms (Lambda_0/2) w^(alpha) are reproduced on the torus side at all 60 points: the two routes to the
+      analyticity and the slopes of the critical values (Frobenius framework; chart + IFT) agree exactly.
+  (b) The assignment of the branches to the walls is exact: lem:E7Iorb(iv) for E8 needs no certified slope balls; the stage-2 certificate's
+      balls V_b(0) must CONTAIN these exact slopes (a check of seconds), and the identification alpha(b) = b, numerical for E7, is a theorem
+      for E8 given cor:E8crit.  The exact gradients are stored in data/e8op-labels.m (436 KB, polynomials in zeta).
+  (c) The pairs (label, |<beta, v>|) are the same at all 30 points of a cluster (W-transport consistency).
+
+F7. The nine rays (exact).  mu_* = zeta^(2m), Lambda_0 = (-1)^m 2, line points of the parity of m.  At every such point: a unique beta^- with
+  <beta, v> = -1 and e^{<beta, X'_k>} = mu_*, a unique beta^+ with +1, beta^+ = g beta^- (so the ray's lift starts on the section and ends on
+  g times it, Step 2 of the lemma), m_beta = -<beta^-, beta> in {-1, 0, 1} for m != 0 and {-2, 0} at m = 0 (where beta^- is the wall of label
+  1: at (1, 2) the C_30 sheet through the point IS a wall sheet), sum_beta m_beta <beta, v> = 2 = 2 K/30, the t = 0 sum rule
+  sum m_beta sign<beta,v> dim b(beta) = 2, the same row of R at all 30 line points.  The rows and det R = -4 q^210 are in the Summary; the
+  sheets through each special point (|<beta, v>| of the roots with eigenvalue mu_*, with multiplicity) are: m = 0: {1,1,3,3,3,3,4,4,5,5}
+  (C_30, C_10^2, Q, C_6); 8: {1,1,4,4} (C_30, Q: tacnode); 10: {1,1,2,2,2,2,5,5} (C_30, C_15^2, C_6); 17: {1,1} (clean, 2'); 18:
+  {1,1,2,2,2,2,3,3,3,3,6,6} (C_30, C_15^2, C_10^2, C_5); 26: {1,1,2,2,2,2} (C_30, C_15^2: doubled tangency); 35: {1,1,5,5} (C_30, C_6: tacnode);
+  49: {1,1} (clean, 2); 51: {1,1,3,3,3,3} (C_30, C_10^2: doubled tangency).  Tail coefficients |<beta, v>|/30 = dim(b)/30.  The branch of
+  Lambda^h on the rays is Part B's e^{i pi h m}((-1)^m Lambda)^h (e8lg-rays.wls), so the height factor is q^(m - k0(b)) with k0 = 0 over +2, 1 over
+  -2 exactly as for E7 (m - k0 even on every row).
+  Controls: beta^+ for beta^-, the opposite sign of m_beta, the labels 3 and 3' exchanged all change R; a wrong-parity point gives no data.
+
+F8. The vertical lines.  mu = zeta^j for j in {60 (x2), 40, 80 (x3 each), 24, 48, 72, 96 (x5 each)}, the same at every X' (they are the roots
+  with <beta, v> = 0, hence independent of t).  Distances of the special points zeta^(2m) in steps of 3 degrees: m = 0: 24, 8: 8, 10: 4, 17: 6,
+  18: 4, 26: 4, 35: 2, 49: 2, 51: 6.  So no special point of a chosen ray lies on a vertical line, the least distance being 6 degrees =
+  0.105 rad (rays 35 and 49, next to the fifth roots zeta^72, zeta^96), while Part B's detour radius is 1/25 = 0.04: the zeros of A_9 stay
+  outside the tubes, which is what the sheet lemma needs from the vertical lines (E7: the lines passed through the special points of six
+  rays and entered only through the zeros of p_3 kept away by the detour).
+
+F9. The V_0 hypothesis at first order, for the provisional direction d = (1, 1, 1, 2, 3, 4, 5, 6) (x-coordinates; the E7 choice extended by
+  one entry; lr may deliver another d).  The exact slopes d/dt u_alpha(xi + t d)|_0 = (Lambda_0/2) w^(alpha) . (M Cinv d) are purely imaginary
+  (M = i times a real matrix, d real; as for E7) and, numerically (i times): 1: -7040.04, 3: -139.13, 3': 262.15, 4': 117.31, 5: 90.24 over
+  +2; 2: 869.87, 2': -138.18, 4: -38.66, 6: -114.12 over -2.  Within each cluster the imaginary parts are pairwise distinct (least gaps 27.1
+  between 5 and 4', 24.1 between 2' and 6), so X(t) lies in V_0 for small t along this d.  For any other d the check is a dot product with
+  the stored exact gradients (seconds).
+
+F10. Uniqueness of the line (e8op-unique.wls, logs/e8op-unique.log: 14 checks, 3/3 controls).  (a) Structural: 1 <= m_beta <= 119, so xi is
+  off the walls and u is a local biholomorphism at xi (det LW = 1); F_xi = u^-1(u(xi) - C e_3) is smooth at xi with tangent
+  (du/dx)^-1 e_3 = kappa v EXACTLY, kappa = -(i/60); v is primitive, so the root-lattice directions of family lines through xi are k v, of norm
+  30 k^2.  (b) Enumeration: all 3721680 = 240 sum_{n <= 15} sigma_3(n) root-lattice vectors of norm <= 30 (E8 as D8^+ in the standard
+  coordinates, the Bourbaki simple roots reordered to the project order and checked against the Cartan matrix); the necessary filter
+  "p_n(248) constant along the line for n = 1..4" (T_1..T_4 contain no u_3 because omega_3 is not <= 4 theta but <= 5 theta: checked) as two
+  random real projections (exactly 0 at a family line, 1e-12 at v; controls: v + alpha_1 and a random vector give O(1)); survivors: exactly
+  v and -v, confirmed by the full exact test.  (A first run counted the zero vector, 3721681, and listed it as a trivial third survivor:
+  logs/e8op-unique-run1-zerovector.log; the rerun excludes it.)
+
+F11. THE HYPOTHESES OF THE FORCED-COEFFICIENT PICARD-LEFSCHETZ LEMMA FOR E8, one by one (holds / fails / open).
+  H1  The curve is the product over the roots (lem:E7Icurve analogue), degree 9 in Lambda, 240 in mu, palindromic, A_9 free of X, the
+      factorisation at xi.                                                HOLDS (input by construction, eq:E8red/E8P; Section 15; F4 checks it
+      along the line factor by factor).  Write A_9 = -mu^106 V.
+  H2  D(Lambda; X) of degree 9 with a constant leading coefficient; D(Lambda; xi) = c_9 (Lambda - 2)^5 (Lambda + 2)^4.
+                                                                          HOLDS: Section 15 (lem:E8disc, cor:E8crit) and F3 exactly, c_9 = -337500.
+  H3  The nine roots are analytic near xi with pairwise distinct first-order terms, labelled.
+                                                                          HOLDS: cor:E8crit (framework) and, independently, the chart at the
+      line points (F5 orthogonality + IFT) with the EXACT labels (F6); the two agree.
+  H4  The family line: u_i(xi + phi v) = u_i(xi) for i != 3, Lambda = (-1)^j 2 cosh 30 phi at the line points, the points over +-2.
+                                                                          HOLDS (F2, F5; unique, F10).
+  H5  Phi_*(j) = +-Phi_*(j)^+ with Phi_*^+ mutually orthogonal, five over +2 and four over -2, <beta, v> != 0, g_j v = -v.
+                                                                          HOLDS at all 60 line points (F5).  The user's concern of 1 Oct
+      (tacnode conics on C_10, doubled tangencies on C_15) does not arise; F5 explains what those collisions are on the torus.
+  H6  For each ray: unique beta^-+ with <beta, v> = -+30/k = -+1 and the eigenvalue mu_*, beta^+ = g beta^-, m_beta, the sum rule.
+                                                                          HOLDS (F7), with the new case m = 0 where beta^- is a wall and
+      |m_beta| = 2: the five steps of the proof go through unchanged (Step 1 needs only that the factor of beta^- vanishes identically in u,
+      Steps 4-5 only g beta^- - beta^- = sum m_beta beta over orthogonal walls), but the statement "m_beta in {-1, 0, 1}" of tab:E7Iorb must
+      become "in {-2, ..., 2}" and Pi_0 = 2 T_1.
+  H7  The labels b(beta) of the walls, pairwise distinct in the cluster, |<beta, v>| = dim b(beta), the same signed coefficients at all line
+      points of a parity.                                                 HOLDS EXACTLY (F6, F7), no ball arithmetic needed.
+  H8  The sheet lemma (lem:E7Isheet): for |u(X) - u(xi)| < r_* the ray's sheet Lambda(u; X) exists, is simple and holomorphic on the detoured
+      tube, |Lambda/Lambda_B - 1| < 1/5, Re((-1)^m Lambda) > 1/4, |Lambda -+ 2| > D_r/2 (so the tube avoids the walls and the other cluster).
+                                                                          OPEN: bk's item (2).  What it needs from here is in F7-F8: Lambda_B =
+      (-1)^m 2 cosh 30u on all nine rays; the sheets through each special point (the detour at radius 1/25 must separate C_30 from C_6, Q,
+      C_15^2, C_10^2, C_5 at the point; 2 cosh 30u - 2 cosh ku has no zero in 0 < |u| < 2 pi/(30 + k) >= 0.105 > 0.04); the vertical lines at
+      >= 0.105 rad from every special point.  E7's constants: r_* = 8.76e-9, D_r >= 0.968.
+  H9  X in V_0: within each cluster the roots are simple with pairwise distinct imaginary parts (so the horizontal rays rho_beta are disjoint
+      and free of other roots).                                           HOLDS at first order for the provisional d (F9); to be re-checked for
+      lr's d (seconds, exact) and certified at small t by the stage-2 start piece (same-argument exclusion), as for E7.
+  H10 Normalisation and height indices (lem:E7Inorm): tail coefficients dim(b)/30; the straight strings S_b valid on (0, t_small]; the
+      start height sigma_b + 2 n_st(b) = k0(b); the branch of Lambda^h on the ray gives q^m.
+                                                                          Tail coefficients HOLD (F7); the branch convention HOLDS (Part B's
+      e^{i pi h m}, e8lg-rays.wls); the strings and height indices are OPEN (stage-2 certificate and its assembler, as e7-R.wls).
+  H11 Continuation (lem:E7Icont): the nine roots simple and nonzero along the path on (0, T].
+                                                                          OPEN (stage 2: the tracker's certificate; stage 3 for large t).
+  H12 lem:E7Icover (a)-(d) for E8 (hand, rank-generic): needs the ring Z[P]^W = Z[u_1..u_8], i.e. u_i = orbit sum of omega_i plus
+      non-negative integer combinations of lower orbit sums.             HOLDS: the Freudenthal data of e8-orbits.m ("dominant": for each
+      u_i the dominant weights with positive multiplicities, the top one with multiplicity 1, e.g. u_1 = Sigma(omega_1) + 7 Sigma(theta) + 35)
+      is exactly this statement (E7 re-checked it by rev-ustruct.wls; for E8 it is read off the packaged data of verify-E8-group.wls).
+  The remaining hypotheses of prop:E7Idecomp's chain (thimbles as path classes, taut strings, the shift lemma) are rank-generic, as the E7
+  write-up records.
+
+F12. Differences E7 -> E8 to carry into the write-up of the E8 analogue of Section 17.4: the weights are the 240 roots (so <beta^-, beta> can
+  be +-2 and the ray m = 0 gives 2 T_1); 60 line points, t_k = (2k - 3)/120, cluster points xi +- 2 pi i v/120; K = 30, tail coefficients
+  dim b/30, the sum rule 2; nine rays all on C_30 with m up to 51 (powers q^8 ... q^50 in R); det R = -4 q^210; the labels exact.
+
+3. MEASUREMENTS (this desktop; one kernel per run; runner work/e6i/run-wl-par.sh, limit 540 s; "exact" = Q(zeta120) arithmetic)
+  e8op-line.wls      logs/e8op-line.log            exact                      13.8 s   28 checks, 6/6 controls, ALL CHECKS PASSED
+                     (first run 13.5 s, logs overwritten: it failed only the discriminant check with the sign +337500 and a mis-specified
+                     control vector; the exact content is unchanged)
+  e8op-labels.wls 3  logs/e8op-labels-n3.log        exact, 6 line points       21.3 s   23 checks, 6/6 controls, ALL CHECKS PASSED
+  e8op-labels.wls    logs/e8op-labels.log           exact, all 60 line points 219.9 s   23 checks, 6/6 controls, ALL CHECKS PASSED
+                     (3.6 s per line point: power sums and the 8 x 8 chart Jacobian over Q(zeta120), its inverse, the gradient match)
+  e8op-unique.wls    logs/e8op-unique.log           exact + machine filter    206.8 s   14 checks, 3/3 controls, ALL CHECKS PASSED
+                     (enumeration of 3721680 vectors 35 s; the filter 172 s in machine precision on 94 chunks of 40000; exact survivors < 1 s)
+                     first run logs/e8op-unique-run1-zerovector.log: 195.8 s, the zero vector included (3 failures, all that one cause)
+  Memory: the runner prints no figure; the largest objects are two packed 3721680 x 8 integer arrays (about 240 MB each) and 40000 x 240
+  real chunks (77 MB) in e8op-unique; the other runs are far below 1 GB.  Six kernel runs in all.
+
+4. PARALLELISATION  (STEP | what is computed | split dimension(s) | number of tasks | kernel time per task (MEASURED/ESTIMATED, from what)
+   | memory per task | checkpoint unit | where | depends on | data to ship (sizes) | risks)
+  op-line | the family line, D(Lambda; xi), the census, the 60 line points and Phi_* | none needed | 1 | MEASURED 13.8 s | < 0.5 GB | the
+    data file | local diagnostic (DONE) | group data, the weight systems | e8-group-data.m 19 KB, the weight systems (see risks) | the weight
+    files roots/Weights*.dat must not be shipped: a packaged or cluster version regenerates the 2401 + 26401 weights as W-orbits of the
+    dominant weights of scripts/data/e8/e8-orbits.m (seconds) and checks the counts 3875, 147250.
+  op-labels | exact chart Jacobians, wall labels, rays, R(q) | by line point (60) and by ray | 1 (or 60 if ever split) | MEASURED 219.9 s
+    (3.6 s per line point) | < 0.5 GB | per line point | local diagnostic (DONE) | op-line (data/e8op-line.m, 32 KB) | as above + e8lg-rays.m
+    31 KB | none.
+  op-unique | the tangent of F_xi and the uniqueness enumeration (norm <= 30) | chunks of vectors (94 x 40000) | 1 | MEASURED 206.8 s |
+    about 0.8 GB | the chunk index | local diagnostic (DONE) | op-line | none | none (the structural part alone takes 1 s).
+  op-rev | an independent re-derivation of F5-F7 (labels by W-transport of the cluster points to the fundamental alcove, a second
+    implementation of the rays and R; the E8 analogue of e7rev-B1.wls, E7: 13 s packaged) | by line point | 1 | ESTIMATED 1-3 min from E7's
+    13 s x (60/24 points) x (240/126 roots) | < 0.5 GB | none | local diagnostic | op-labels (data/e8op-labels.m, 436 KB) | none | none.
+  op-S4 | numerical confirmation at small t_0 along d: the critical points of Lambda on the curve near each of the nine special points,
+    their critical values against the exact labels (the E8 analogue of op7 S4, E7: 79 s = 112.5 - 33.1 s in op-s4c.log, six special points,
+    curve of degree 56, 70-264 Newton starts per point, curve data at 120 digits, Newton at 60) | by special point (9) | 9 | ESTIMATED
+    2-5 min each (20-40 min in all): E7's 79 s scaled by 15-30 for the degree 240 vs 56 curve, the degree 9 vs 3 in Lambda and the
+    third-order Taylor data in 8 vs 7 variables (scripts/data/e8/e8-prep.m is 3.35 MB); NOT measured | 1-2 GB | per special point | local
+    (nine sequential runs within 540 s each) or a 9-task Stanage array if the local runs exceed it | op-labels; the exact Taylor data
+    e8-prep.m, curveE8-op.m | e8-prep.m 3.35 MB, curveE8-op.m 221 KB, e8-group-data.m 19 KB, the weight systems | the Newton starts near
+    points where four sheets meet (m = 0, 18: 10-12 roots); it is a confirmation, not used in the proof (E7 did not use it either).
+  op-basis | the certified check [P_b] = [S_b] at t = 1/10000 for the nine labels (the E8 analogue of e7-basis.wls, E7: 3.1 s, packaged 8 s) |
+    by label (9) | 1 | ESTIMATED 10-20 s from E7's 3.1 s x 9/8 labels x the obstacle count | < 0.5 GB | none | local | the STAGE-2
+    certificate's start piece (nine slope balls, straight strings, the definitions data) and vt-arith.wl | the certificate's start.m,
+    assembly.m, defdata (MB) | none; the structural argument is lem:E7Inorm's, the check is supplementary.
+  op-R | R from the certified height indices and the replay of the string events (the E8 analogue of e7-R.wls, E7: 7 s) | none | 1 |
+    ESTIMATED 10-60 s from E7's 7 s and the number of events | < 0.5 GB | none | local | the stage-2 final run's assembly | its event records
+    (MB) | none.
+  op-slopes | the exact slopes (F6 gradients) against the certificate's slope balls V_b(0), and the V_0 check for the final d | none | 1 |
+    ESTIMATED < 10 s (dot products with stored exact gradients) | small | none | local | lr's d; the stage-2 start piece | data/e8op-labels.m
+    436 KB | none.
+  thim-small-t | the thimble decompositions Pi = R T at t = 1e-3, 1e-4 as numerical confirmations (E7: thim7-run.wls basis mode, 8 labels at
+    60 digits: 434 s at t = 1/1000, 381 s at 1/10000, 426 s at -1/10000, run-basis-*.log) | by label (9) x t-value (2-3) x h-value | 18-27 |
+    ESTIMATED 25-30 min each: E7's 381-434 s per 8 labels scaled by the character cost ratio 26400/758 weights (E8 power sums of the 248,
+    3875, 147250 against E7's 56, roots, 576) = about 35, divided over the labels; trk measures the actual E8 character and Jacobian cost
+    and should replace this factor | 1-2 GB | per label | Stanage array (as e7-thim7-trk) | op-labels (R, labels, line points), trk's
+    character layer and thimble integrator | group data, the weight systems, R and the line points (0.5 MB) | the integrator must handle the
+    walls of label 1 at m = 0 (the ray passes a wall sheet; the detour radius 1/25); not used in the proof.
+  sheet (bk) | the sheet lemma on the nine detoured tubes (E7: e7-sheet.wls 1512 s packaged, 8 rays, box covers of 2266-14734 boxes at 400
+    bits) | by ray (9), and by box block within a ray | 9 (x blocks) | ESTIMATED 15-30 min per ray (2-4 h in all): E7's 1512 s/8 rays scaled by
+    5-8 for the bounds through 240 mu-roots and 9 sheets instead of 56 and 3; NOT measured, bk's item | 1-2 GB | per box block | Stanage
+    array or local parallel | the Taylor data of P at xi (bk), F7-F8 of this report | e8-prep.m 3.35 MB + Part B's ray data | the thin tubes
+    near crossings of components (E7 needed eps = 0.0035 on one ray); nine new detours to size.
+  cert-start (stage 2) | the start theory at the two cluster points (walls alpha_8, alpha_6, alpha_4, alpha_2, theta over +2; alpha_7,
+    alpha_5, alpha_3, alpha_1 over -2) and its ball-arithmetic labels | by cluster point (2) | 2 | ESTIMATED minutes (E7's start theory ran
+    at 300 bits in minutes; the E8 local model has 5 + 4 walls and the 26400-weight power sums) | < 1 GB | none | local | the exact
+    coefficients (coef) | small | the exact slopes of F6 are the certified target: a mismatch would indict the certificate, not the labels.
+
+5. OPEN
+  (a) The sheet lemma for the nine rays with their detours (bk's item (2)): the hypothesis H8 of the PL lemma; the inputs from here are F7-F8.
+  (b) The stage-2 certificate: simple roots on (0, T], the start piece's slope balls (must contain the exact slopes of F6), the straight
+      strings on (0, 1/10000], the height indices sigma_b + 2 n_st(b) = k0(b); then op-basis and op-R above.
+  (c) The direction d: provisional d = (1, 1, 1, 2, 3, 4, 5, 6) here; lr's choice must be re-checked for H9 (seconds, exact).
+  (d) For the write-up of the E8 analogue of Section 17.4: the sign of eq:E8A9 (A_9 = -mu^106 V, A_9(1) = -337500); the ray m = 0 with
+      beta^- a wall and m_beta = -2 (Pi_0 = 2 T_1), so tab:E7Iorb's "m_beta in {-1, 0, 1}" becomes "in {-2, ..., 2}"; det R = -4 q^210 (R^-1
+      has denominators 4); the exact labels replace the balls of lem:E7Iorb(iv).
+  (e) Packaging: the three scripts read PROJECT/roots/Weights*.dat (read-only, never copied); a packaged version must build the weight
+      systems from scripts/data/e8/e8-orbits.m (dominant weights, multiplicities) by W-orbits and check the counts, as noted in the table.
+  (f) Not done, optional: op-rev (an independent second implementation with W-transport) and op-S4 / thim-small-t (numerical confirmations).
+  (g) Part B's own detour radius 1/25 and the rays' tubes: e8lg-rays.wls detours every special ray at radius 1/25; whether the sheet lemma
+      needs thinner tubes near the component crossings (as E7's rays {4,2}, {6,9}) is for bk.

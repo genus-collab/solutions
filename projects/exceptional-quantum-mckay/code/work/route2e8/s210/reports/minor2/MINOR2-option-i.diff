@@ -1,0 +1,40 @@
+# MINOR-2 option (i) (synthesis S2.10, round 2 e8s2: re-review V-4 control added; NOT APPLIED): unified diff against the round-2 reviewed sources
+# dev/dev/work/route2e8/cert8/tracker/vt-events-e8.wl (unchanged since frozen, 8568340a) and vtrack-assemble-src.wls (round 2)
+--- orig/vt-events-e8.wl	2026-10-11 09:44:50.836517400 +0100
++++ i/vt-events-e8.wl	2026-10-11 19:07:50.116540600 +0100
+@@ -76,6 +76,10 @@
+    If[! AllTrue[Flatten[trip, 1], liftQ], fail["an edge end or an obstacle is not a lift j:n (an edge ending at the far end is never a member): " <>
+       StringRiffle[Map["[" <> idStr[#[[1]]] <> ", " <> idStr[#[[2]]] <> "] O " <> idStr[#[[3]]] &, trip], "; "]]];
+    If[! AllTrue[trip, DuplicateFreeQ], fail["an edge with equal end ids, or an obstacle equal to an end of its edge"]];
++   (* minor2-i (MINOR-2 of the rule-T review, option (i)): the members of a rule-T group use THREE labels (BRIEF-T step 3: "three labels, not
++      modulus crossings"); a group whose triples use only two labels sits at a modulus crossing of that pair and is NOT a rule-T group (the job
++      then meets the e8r1 noRule refusal and stops FAILED) *)
++   If[Length[Union[Flatten[trip, 1][[All, 1]]]] <= 2, fail["the members use only the labels " <> ToString[Union[Flatten[trip, 1][[All, 1]]]] <> " (two labels: a modulus crossing): not a rule-T group (minor2-i)"]];
+    rel = Table[relation[trip[[i]], trip[[rep]]], {i, Length[trip]}];
+    bad = Pick[Range[Length[trip]], Map[! MatchQ[#, {_Integer, True | False}] &, rel]];
+    If[bad =!= {}, fail["member(s) not a 2 pi i-shifted copy of the representative [" <> idStr[trip[[rep, 1]]] <> ", " <> idStr[trip[[rep, 2]]] <> "] O " <>
+--- orig/vtrack-assemble-src.wls	2026-10-11 17:55:16.525420100 +0100
++++ i/vtrack-assemble-src.wls	2026-10-11 19:07:50.116540600 +0100
+@@ -358,6 +358,7 @@
+     trip = tTriples[gr];
+     If[! AllTrue[Flatten[trip, 1], MatchQ[#, {_Integer, _Integer}] &], Throw["lifts", "tRule"]];
+     If[! AllTrue[trip, DuplicateFreeQ], Throw["degenerate", "tRule"]];
++    If[Length[Union[Flatten[trip, 1][[All, 1]]]] <= 2, Throw["twolabel", "tRule"]];   (* minor2-i: T1 as the job: a rule-T group uses three labels *)
+     r = Lookup[gr, "rep", None]; If[! (IntegerQ[r] && 1 <= r <= k), Throw["rep", "tRule"]];
+     rel = Table[tRel[trip[[i]], trip[[r]]], {i, k}];
+     If[MemberQ[rel, None], Throw["relation", "tRule"]];
+@@ -372,6 +373,14 @@
+     If[Lookup[gr, "thull", None] =!= {Min[enc[[All, 1]]], Max[enc[[All, 2]]]}, Throw["thull", "tRule"]];
+     "ok"], "tRule"];
+ translateRuleOK[gr_] := translateRuleWhy[gr] === "ok";   (* e8s *)
++(* minor2-i (e8s2, re-review V-4): a constructed two-label rule-T record (string 1: [1:1, 2:0] O 1:5 and its shift by 1, [1:2, 2:1] O 1:6) must
++   be refused by the targeted condition "twolabel"; its positive twin (the obstacles of a third label, 3:5 and 3:6) is a valid record *)
++Module[{cons2 = <|"type" -> "translateGroup", "string" -> VTDefLabels[[1]], "members" -> 2, "bendsBefore" -> {{{1, 1}, 1}, {{2, 0}, 1}, {{1, 2}, 1}, {{2, 1}, 1}},
++     "edges" -> {2, 4}, "obstacle" -> {{1, 5}, {1, 6}}, "side" -> {1, 1}, "shift" -> {0, 1}, "reversed" -> {False, False}, "rep" -> 1,
++     "tMembers" -> {{1/3, 1/3 + 2^-50}, {1/3, 1/3 + 2^-50}}, "tlo" -> 1/3, "thi" -> 1/3 + 2^-50, "ends" -> {{{1, 1}, {2, 0}}, {{1, 2}, {2, 1}}}, "thull" -> {1/3, 1/3 + 2^-50}|>},
++  chk["(e) minor2-i: POSITIVE TWIN: the constructed record with the obstacles of a third label (3:5, 3:6) is a valid rule-T record (\"ok\")",
++   translateRuleWhy[Append[cons2, "obstacle" -> {{4, 5}, {4, 6}}]] === "ok", translateRuleWhy[Append[cons2, "obstacle" -> {{4, 5}, {4, 6}}]]];
++  ctlWhy["(h) minor2-i (V-4): a constructed two-label rule-T record (string 1, [1:1, 2:0] O 1:5 and its shift by 1)", translateRuleWhy[cons2], "twolabel"]];
+ chk["(e) rT: every rule-T group (translateGroup) obeys T1 recomputed exactly from its ids and bendsBefore (pairwise different edges, no far end, each member a 2 pi i-shifted copy of the representative or of its reversal with the recorded shift and flag), the predicted sides, and its enclosure = the intersection of its members'",
+   AllTrue[tgrp, translateRuleOK], ToString[Length[tgrp]] <> " rule-T groups, members " <> ToString[Lookup[tgrp, "members", {}]] <> ", shifts " <> ToString[Lookup[tgrp, "shift", {}]]];
+ (* rT, the FAR-END TIE, option (a) of the user's decision: the tie above (farOK) applies to the two-label one-edge groups (key "simultaneous")

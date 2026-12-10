@@ -1,0 +1,219 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10 -- RE-REVIEW OF THE SYNTHESIS, ROLE "verify-r1"  (11 Oct 2026, desktop,
+Mathematica 13.0)
+==========================================================================================================================================
+Folder: E8REV/verify-r1 (VR below; E8REV = SP/e8rev).  Checked: the synthesis tree E8REV/synth/e8-track (its CODE-SHA256SUMS.txt has sha256
+cbb9dc11a455ab8a827334f06fd15a44f5cb562a83b6f59fdb26b4028abdf594; 32/32 files OK in my check), FINAL-REPORT.txt, DIFF-vs-frozen.txt,
+SHA256SUMS.txt, proposals/, against E8REV/frozen.  Every Mathematica run went through PROJECT/work/e6i/run-wl-par.sh, at most TWO kernels at
+once, every limit <= 540 s, judged by its log; about 17 minutes of kernel time in all.  Nothing under PROJECT was written or run except the
+runner and work/e8/brackets.pl (read-only bracket check); project files were only read (cluster/e7-track-final/results, for the reader test).
+No root input was read.  No run was silent (no licence wait).  No kernel was killed.  Nothing was submitted.
+
+VERDICT: RIGOROUS_AFTER_FIXES.  The synthesis did what it says EXCEPT for one fix: its fix of attack N3 (read result files "without
+evaluation") does NOT work.  The Wolfram parser EVALUATES linear box syntax while it parses, so a result file whose DATA contain
+\!\(\*RowBox[{(code; "1")}]\) runs arbitrary code inside safeParse's ToExpression[..., HoldComplete], before any symbol check.  I reproduced
+attack N3 in full against the REVIEWED code: on a non-synthetic build (the synthesis' own SAR rebuild of the reviewed tree) with 23 of 24
+pieces fabricated, no code before the data, forged task logs, the reviewed assembler printed "CERTIFIED: (0, 6] (partial assembly: False)"
+and verdict-e8.sh printed "VERDICT: CERTIFIED (0, 6] ... anchor ... = ANCHOR ... 24 task logs RESULT CERTIFIED ... no FAIL line".  Finding V-1
+(MAJOR, see the severity note there); a fix is proposed and TESTED here with controls (DIFF-fix-V1-V2.txt).  Everything else checks out:
+  - none of the five reviews and the attack has a CRITICAL or MAJOR finding (re-read: coef, start, events, core, assembly, attack), so that
+    part of the brief is vacuous; I checked every MINOR fix instead (section 2);
+  - the tree differs from frozen in exactly the seven files the synthesis lists, and my own diffs equal DIFF-vs-frozen.txt line for line;
+    the job code and the core (vt-arith 06132762, vt-core 244e714f, vt-events ee8fb94c, vt-wall 1caa5219, vt-events-e8 8568340a,
+    vtrack-job e110bf21) and every data file are byte-identical to frozen;
+  - no check was weakened, with one exception introduced by the N3 change (V-2, MINOR, harmless, fix tested);
+  - the pins (certCoef, certDEF, certTrack, certExact, certOrbits, certGroup, certWeights, $VTDefDataSha) and CODE-SHA256SUMS.txt match the
+    files; the synthesis' SHA256SUMS.txt matches its tree (34/34) and its other files (213/213); the packed tarball equals the tree;
+  - MINOR-1 is fixed: every rule-T control is refused only by its targeted condition, the new third-label control (lift 100) reaches the
+    relation check in all 18 real groups, the old one hit "degenerate" in 5 of 18 (reproduced);
+  - MINOR-2 is NOT applied (vt-events-e8.wl 8568340a unchanged, no minor2 code in the tree); both proposals are correct and apply cleanly;
+    one completeness gap in option (i) (V-4, NOTE);
+  - my re-runs reproduce the synthesis: start 74/0, theory 78/0, ev-00 and the G1/G2 group jobs identical to the synthesis' results up to
+    the wall-clock fields, the assemblies pass with every control refused, stand-in tests 47/0, verdict tests 12/0, rt-unit 127/0 (98/98),
+    minor1-check 92/0.
+
+==========================================================================================================================================
+1. FINDINGS
+==========================================================================================================================================
+V-1 MAJOR  The N3 fix is ineffective: safeParse/safeGet EVALUATE code hidden in the data as linear box syntax.
+   Files: work/route2e8/cert8/tracker/vtrack-assemble.wls line 140-142 (safeParse: ToExpression[s, InputForm, HoldComplete] is called on the
+   raw text; the symbol check comes after the parse), used at lines 145 (ref=), 201 (START), 210 (job results), 435 (theory);
+   e8-start-theory.wls lines 67-70, used at 314 and 316 (START).
+   Mechanism: in the input text, \!\( ... \) is linear box syntax and \*expr is a box CONSTRUCTOR: the parser evaluates expr to obtain boxes
+   (then MakeExpression turns the boxes into the held expression).  So the code runs during the parse; the parse then yields plain data
+   (e.g. <|"x" -> 1|>) that passes the symbol whitelist.  The same syntax written with its private-use characters (U+F7C1 U+F7C9 U+F7C8 ...
+   U+F7C0, no backslash at all) also runs code (P10); on this desktop ReadString decodes files as IBM-850, so the raw-UTF-8 form is not read
+   as those characters here, but on Stanage (Linux, UTF-8) it would be (not tested there).
+   Evidence (all logs in VR/logs):
+     - sp2-asm-reviewed.log, sp2-theory-reviewed.log: the reviewed readers (assembler fc07ff6f, theory 19732f5e, their own text evaluated
+       verbatim) run code for P1 (\!\(\*RowBox[{(Global`flag = True; "1")}]\)) and P10 (the private-use characters); P3-P9 (other escapes
+       of the backslash, RawBackslash, no \! or no \*) and the plain-code form P12 do not.  (P2, a redefinition with a MORE GENERAL pattern
+       than the existing one, shows no effect only because the specific definition still wins: a test artefact; the full attack below
+       redefines with the original patterns.)
+     - asm-LB-forgery.log: my TEST copy (reviewed code), honest start + theory + ev-00, plus the attack's T25 piece rewritten by mk-lb.pl: NO
+       code before the data, "status" -> "FAILED", no manifest, no subintervals, the payload in "fail" (nfail = 0; allowSynth = False;
+       VTDefSynthetic = False; chk/ctl/ctlWhy redefined).  Run WITHOUT allowSynthetic on a SYNTHETIC build: "CERTIFIED: (0, 3/2000]
+       (partial assembly: True)", exit 0; assembly.m certified -> True, synthetic -> False.  Control: the same piece without the payload
+       (asm-LB-ctl-plain.log): NOT CERTIFIED, 4 FAIL lines.
+     - asm-SARLB.log, verdict-SARLB.txt (mk-sarlb.sh): the synthesis' SAR rebuild (the REVIEWED code, defdata flag False, re-pinned, its own
+       CODE-SHA256SUMS.txt, anchor 7e78c025...) with its honest start, theory and ev-00, and the 23 other tasks of tasks.tsv fabricated (the
+       attack's X1 pieces rewritten with the payload inside the data), logs/<task>.log forged as one line "RESULT CERTIFIED".  Assembler
+       (asm.sbatch's arguments, T0 = 6): 209 PASS, 0 FAIL, "CERTIFIED: (0, 6] (partial assembly: False)".  verdict-e8.sh with ANCHOR = its
+       list: "VERDICT: CERTIFIED (0, 6] -- ... code: 32 pinned files match; assembly manifest: 14 keys ...; anchor ... = ANCHOR; 24 task logs
+       RESULT CERTIFIED (all 24 tasks of tasks.tsv); no FAIL line in the assembly log".  So the verdict's new conditions (2) (no FAIL line) and
+       (6) (a RESULT CERTIFIED log per task) do not help on a non-synthetic build: nothing fails before the job files are read, and the logs
+       are plain text.  The real build is non-synthetic by construction and its anchor would be intact.
+   Severity: not CRITICAL under the trust model the synthesis states (H-TRUST: every result file is the output of the pinned code), exactly as
+   N3 itself was rated.  MAJOR because a reviewed fix with tests and three written claims the next steps rely on are false: FINAL-REPORT
+   section 1.1 (N3: "no evaluation; data heads and atoms only"), section 5 H-TRUST ("the assembler checks ... (N3) that they are plain
+   data"), section 6.2 ("with N3 this is a real check of hand-edited or code-bearing files" -- the planned desktop re-assembly of the
+   copy-back), and the bundle README ("the assembler reads every result file WITHOUT evaluating it").  It needs a code fix before the real
+   build (the fix changes vtrack-assemble.wls and e8-start-theory.wls, so the anchor changes anyway).
+   Fix (TESTED; patch-v1.pl, patch-v1b.pl; DIFF-fix-V1-V2.txt; applied to COPIES only, VR/FIX, VR/MFIX, VR/SARLB-FIX): in safeParse, after
+   the line that removes Put's continuations, refuse ($Failed) any text that is not printable ASCII (tab, LF, CR, 0x20-0x7E) or that still
+   contains a backslash after removing escaped backslashes and the named characters \[FormalZ], \[FormalV]:
+       If[! StringFreeQ[s, RegularExpression["[^\\x09\\x0A\\x0D\\x20-\\x7E]"]] ||
+          StringContainsQ[StringReplace[s, {"\\\\" -> "", "\\[FormalZ]" -> "", "\\[FormalV]" -> ""}], "\\"], Return[$Failed, Module]];
+   (the same line in both files), plus one built-in control in each file: a text whose data hide linear syntax with a harmless constructor
+   (<|"status" -> \!\(\*RowBox[{"1"}]\)|>) must not be read as data.
+   Why this whitelist is enough for honest files: bs-inventory.pl on 67 honest result.m / start.m / start-theory.m files (27 written on
+   Stanage by 13.2.1 for E7's final run, the rest by this review, the synthesis and the rule-T stage on 13.0) finds no backslash sequence but
+   escaped backslashes (Windows paths), Put's line continuations and \[FormalZ]; and no non-ASCII character.
+   Tests (each with a control that fails):
+     - sp2-asm-fixed.log, sp2-theory-fixed.log: 18/0 each: every payload P1-P12 and the UTF-8 file P10f is refused with no code run;
+       safeGet === Get on all 67 honest files; the synthesis' three plain-code controls still refused.  The same script on the reviewed
+       readers gives the two FAIL lines above (the control).
+     - asm-CTLONLY-ev00.log: the reviewed assembler with ONLY the new built-in control added: exactly one FAIL, "CONTROL NOT refused: (h)
+       verify-r1 (V-1) ..."; theory-CTLONLY.log: the reviewed theory with only its new control: 78 passed, 1 failed (that control).
+     - asm-FIX-honest.log / asm-FIX2-honest.log: the fixed assembler on my honest start + theory + ev-00: TEST ONLY, 40/0, controls 25/25;
+       theory-FIX.log: the fixed theory 79/0 (the new control refused).
+     - asm-FIX-LB-forgery.log, asm-FIX2-LB-forgery.log: NOT CERTIFIED by "(a) attack N3: every job result file is plain data".
+     - asm-SARLB-FIX.log, verdict-SARLB-FIX.txt: the SARLB forgery with the fixed assembler: NOT CERTIFIED by the N3 check (and the tiling
+       that follows); the verdict NOT CERTIFIED.
+     - asm-MFIX-G1.log, asm-MFIX-G2.log: the fixed assembler (dev-mixed pins) on my G1 and G2 pieces: TEST ONLY, 30/0, 24/24.
+   Also needed: R_E8 (O2) and every desktop re-check must use the fixed reader; the texts above corrected.  Not tested on 13.2.1 (Stanage):
+   the honest-file equality there is shown by the 27 Stanage-written files read on this desktop; the real-build group regression (section 2
+   step 5 of the synthesis) assembles real-build pieces with the fixed assembler and would show an honest refusal at once.
+
+V-2 MINOR  The N3 change silently DROPS a job result file that parses to data other than an Association (a weakened check).
+   File: vtrack-assemble.wls line 210-211: chk[... FreeQ[jobsRaw, $Failed] ...]; jobs = Select[jobsRaw, AssociationQ].  The frozen assembler
+   read such a file with Get and failed its per-job checks (j["status"] on a List); the reviewed one ignores it.
+   Evidence: asm-junk-list.log (reviewed assembler, my honest start + ev-00 plus results/jobs/zz-junk/result.m = {1, 2}): "TEST ONLY: every
+   check passed", the N3 check PASS.  Consequence: none for (C1)-(C3): a dropped file carries no claim, a dropped TASK result breaks the
+   tiling, and verdict-e8.sh (6) refuses any input set other than one result per task.
+   Fix (TESTED; patch-v2.pl): the N3 check requires AllTrue[jobsRaw, AssociationQ] (which implies no $Failed).  asm-FIX2-junk.log: NOT
+   CERTIFIED by that check alone; asm-FIX2-honest.log and the G1/G2 runs pass; asm-FIX2-LB-forgery.log refused.
+
+V-3 NOTE  e8-start-theory.wls keeps the loose control rule ctl[...] := chk[..., ! TrueQ[ok]] (line 80; assembly F-7 fixed it only in the
+   assembler).  Not vacuous here: with the strict rule ok === False (scratch copy VR/FIXS, theory-FIXS-strictctl.log) all 24 controls of the
+   theory (the old ones, the S-1 calibration controls, the N3 control and my V-1 control) are still refused, 79/0.  Optional: make it strict
+   when the theory is next changed (it changes with V-1 anyway).
+
+V-4 NOTE  MINOR-2 option (i) (proposals/MINOR2-option-i.diff) adds the "twolabel" condition to translateRuleWhy but no built-in ctlWhy control
+   for it in the assembler (every other rule-T condition has one); README-MINOR2 lists only the rt-unit III.16 control as still needed.  If
+   (i) is chosen, add an assembler control with the targeted tag "twolabel" (e.g. option (ii)'s constructed record [1:0, 2:0] O 1:5 and its
+   shift by 1).  Otherwise the proposals are correct: (i) is placed after the degenerate test in VTETranslateScope, so a two-label multi-edge
+   group fails T1 and meets the e8r1 noRule stop (the job's branch at vtrack-job.wls line 252 requires VTETranslateScope ok); (ii) uses the
+   far-switch record format of the E7 tie (from/to are branch indices, as farOK at line 287-288); both apply cleanly to the reviewed sources
+   (one replacement each in scratch copies, VR/tmp/m2-i, m2-ii); the synthesis' tests (test-minor2-i 39/0, test-minor2-none 39/0,
+   asm-M2ii-*: the forged two-label record refused by the new check alone, the honest J00, g1-s5, reg-058 pass) are as reported.  I agree
+   with the assessment: soundness does not decide it; (i) matches BRIEF-T step 3 and fails early; (ii) is cheaper.
+
+V-5 NOTE  Texts to correct after V-1, and one inconsistency:
+   - FINAL-REPORT sections 1.1, 5 (H-TRUST), 6.2 and the bundle README (see V-1);
+   - the README's copy-back command (cd ~/TypeECRC/scripts && tar czf e8-track-final-out.tar.gz e8-track-final) assumes the bundle was
+     unpacked AS ~/TypeECRC/scripts/e8-track-final, while FINAL-REPORT 6.2 unpacks the tarball into ~/TypeECRC/scripts/e8-final (giving
+     e8-final/e8-track-survey) and tars "e8-track-survey" from there.  Either works; give the user one.
+   - logs/ctl/ctl-summary-part*.txt of the synthesis are headed "run-ctl (PATCHED assembler)" (a leftover of the assembly reviewer's script):
+     they ran the REVIEWED assembler fc07ff6f (runs/T and dev/dev-mixed; checked).  Cosmetic.
+
+V-6 NOTE  Pinned files are still read with Get (assembler line 184 the coefficient balls; e8-def.wl the defdata; the theory the group data,
+   weights, defdata and exact file).  A code-bearing PINNED file is caught only by verdict-e8.sh (3) and the anchor, not by the assembler
+   itself.  This is the design (pins = code), but it means: a desktop re-assembly of a copy-back proves nothing without verdict-e8.sh run with
+   ANCHOR = the reviewed value (FINAL-REPORT 6.2 already says to run both).
+
+==========================================================================================================================================
+2. THE SYNTHESIS' FIXES, ONE BY ONE (all MINOR or NOTE in the reviews; checked in the code, in the synthesis' logs, and by my own runs)
+==========================================================================================================================================
+ asm-rev P1 ("ends", "thull" checked)   code: translateRuleWhy throws "ends"/"thull" after the old conditions (old conditions unchanged, only
+      split into tags).  Built-in controls refused by their targeted tag in my G1/G2 assemblies; the synthesis' K2f/K2g (run-ctl on fc07ff6f)
+      NOT CERTIFIED by the rT check.  OK.
+ asm-rev P2 (partial)   my asm-A1: assembly.m "partial" -> True for START + T0 = 1/1000; verdict-tests V2/V2b refused (my run).  OK.
+ asm-rev P3 (stale assembly.m)   code: deleted right after the usage check, before the DEF is loaded (line 124).  Synthesis SAR-K13.  OK.
+ asm-rev P4 (string specification)   code exact (label s, jo = s, k0 by the cluster's Lambda0 sign); controls jo 8 -> 7 and k0 0 -> 1 refused
+      in all my assemblies.  OK.
+ asm-rev P5 (canonical lists at T0; canonFrom < T0)   code checked; synthesis A2 (P5 PASS + its control) and K7e (refused).  OK.
+ asm-rev P6 (ANCHOR)   verdict-e8.sh lines 59-63; my verdict-tests V0, V0b, V1; my SARLB-FIX verdict shows "code differs" and the anchor
+      line.  Note: without ANCHOR the verdict still says CERTIFIED with "no ANCHOR given" (by design; the certificate is the line with
+      "= ANCHOR").  OK.
+ attack N3   INEFFECTIVE: V-1.
+ attack N1 (every string event names a label)   code line 259 + control (refused in all my runs); synthesis F3-N1a refused by it alone.  OK.
+ e8s F-7 (ctl strict: === False)   stricter than before; every baseline still refuses every control.  OK.
+ e8s MINOR-1   see section 3.
+ e8s start S-1, S-4, N3 (theory)   code read: the T[2] census is a correct Bourbaki-free orbit computation (min-label propagation over the
+      eight simple reflections, orbits 1 + 120 + 135 = 256), checks |W|/|W_J| = orbit size at all 256 points; -1 in W(E8) by eight mutually
+      orthogonal reflections; alcove point of x0(+-2) = -x0(+-2) with J = {0,2,4,6,8} / {1,3,5,7}; all controls Boolean (V-3).  My
+      theory-T.log 78/0, stabiliser {32, 16} recorded from the computation.  N3 part: see V-1.
+ e8s S-2 (header comments only)   diff is comments only.  OK.   e8s S-3 (R = 1/5000, tEnd = 1/10000) + control refused.  OK.
+ e8s N-S (swapAt -> None) + control refused.  OK.   e8s F-9 (texts).  OK.
+ e8s verdict (2) no FAIL line, (6) a RESULT CERTIFIED log per task   correct as code (verdict-tests V3, V4, V4b), but no defence on a real
+      build against a forger who writes the logs (V-1 evidence).  Harmless additions.
+ e8s final mode, F-11 (submit.sh)   code read; my standin.log 47/0 (all final-mode refusals, the positive case on a stand-in real build, the
+      FORCE control with the round-2 job.sbatch, F-11 with its control).  OK.
+ coef F1, F3 (archive)   not re-run (packaging; the synthesis' archive hashes match SHA256SUMS.txt).
+ NOT CHANGED, WITH REASON: core F1 (length guard; fail-safe, pinned ball file) -- I agree; core F2-F7, assembly F-10, F-12, events NOTEs,
+      start S-5, coef F2 (H-C3, the user's input) -- reasons right.
+
+==========================================================================================================================================
+3. MINOR-1 (brief 4b)
+==========================================================================================================================================
+ Code: the third-label control now uses obstacle {third, 100}; edges of a group are <= nb, so the free edge ne is never the last edge and its
+ ends are lifts with small n: lift 100 is never an end, so the extra member reaches the relation check; ctlWhy counts it only for "relation".
+ rt-unit (B): the obstacle lift 100 and every control matched by a substring of its targeted reason.
+ My runs: asm-G1-s5 (third label 2':100 on free edge 1) and asm-G2-s5 (3:100 on free edge 1 = [8:0, 4:0]): every rT control "[by the
+ targeted condition: ...]", 23/23.  minor1-check.log (the reviewed assembler's own text, on my g1-s5, g2-s5 and the rule-T stage's g1-all,
+ g2-allA, g2-allB): 92/0; the OLD control {third, 0} refused by "degenerate" in exactly 5 of 18 groups (g2-s5 string 5; g2-allA strings 2, 3,
+ 3'; g2-allB string 5), the NEW by "relation" in 18 of 18; the job function gives "an edge with equal end ids ..." for the old (B) control in
+ those groups and "not a 2 pi i-shifted copy" for the new one in all.  rt-unit.log 127/0, 98/98 (18 third-label controls with lift 100).
+ So the targeted counting is not vacuous (it would have failed the old G2 control) and the defect is gone.  ruleT REPORT 4.4's claim is
+ correctly marked as corrected in the synthesis.
+
+==========================================================================================================================================
+4. RE-RUNS (my copies: VR/T = the reviewed tree, VR/M = dev-mixed; results compared with the synthesis' by its cmp-results.sh, control:
+   g1-s5 vs g2-s5 DIFFER)
+==========================================================================================================================================
+ start-T.log        vtrack-start R = 1/5000: 74 PASS 0 FAIL, 194 s; start.m equal to the synthesis' but for the path inside it.
+ theory-T.log       e8-start-theory: 78 PASS 0 FAIL, 24 s; stabiliser {32, 16}.
+ job-ev-00.log      [1/10000, 1/1000] straight: RESULT CERTIFIED, 6 subintervals, 134 s; SAME as the synthesis' ev-00.
+ job-g1-s5.log      [479/500, 489/500] G1 (string 5, 7 members): RESULT CERTIFIED, 5 subintervals, 159 s; SAME as the synthesis' g1-s5.
+ job-g2-s5.log      [133/100, 134/100] G2 (string 5, 6 members): RESULT CERTIFIED, 3 subintervals, 107 s; SAME as the synthesis' g2-s5.
+ asm-A1-start-ev00  start + theory + ev-00, T0 = 1/1000, allowSynthetic: TEST ONLY, 40/0, controls 24/24; "partial" -> True.
+ asm-G1-s5, asm-G2-s5  partial: TEST ONLY, 30/0, 23/23, the rT INFO line (exempt, option (a)), the targeted reasons.
+ standin.log 47/0; verdict-tests.log 12/0 (no kernel); rt-unit.log 127/0; minor1-check.log 92/0.
+
+==========================================================================================================================================
+5. WHAT IS PROVED, ARGUED, NUMERICAL (for my part)
+==========================================================================================================================================
+ PROVED by exact computation in my runs: the tree's hashes and pins; the diffs; the certified job results (the reviewed code) are
+ reproducible; the MINOR-1 targeted reasons on all 18 real groups; the bypass of the reviewed reader (V-1) and the refusal by the fixed one
+ on the payload set P1-P12 (a FINITE set: the fix's whitelist is an argument, below).
+ ARGUED (a human should confirm): the V-1 fix is complete because every parse-time evaluation route I know of in Wolfram input syntax needs
+ a backslash escape (linear syntax \!, \(, \*, or character escapes that could produce them) or the private-use characters U+F7C0..U+F7C9,
+ and the fixed reader admits no backslash except \\ inside strings, \[FormalZ], \[FormalV], and no non-ASCII character; with those excluded
+ the text is ordinary InputForm, whose parse is inert, and the symbol whitelist then confines evaluation to data heads.  This is an
+ argument about the parser, not a proof; it is the same kind of trust as the trust model itself.
+ NUMERICAL: none of mine.
+
+==========================================================================================================================================
+6. FILES (VR = E8REV/verify-r1)
+==========================================================================================================================================
+ REPORT.txt (this file); DIFF-fix-V1-V2.txt (the proposed fix against the reviewed files); patch-v1.pl (the reader fix), patch-v1b.pl (its
+ built-in controls), patch-v2.pl (V-2); mk-lb.pl (the linear-syntax forgery from the attack's T25/X1 pieces), mk-sarlb.sh (the full-range
+ forgery on the SAR rebuild); test-safeparse.wls (first probe), test-safeparse2.wls (payloads P1-P12, P10f, honest equality, controls);
+ bs-inventory.pl, honest-files.txt (the 67 honest files); run1.sh, asm.sh (runners); diff-*.txt (my diffs of the seven changed files).
+ Trees (copies, never the synthesis' or the project's): T (reviewed TEST tree + my start, theory, ev-00), M (dev-mixed), FIX, MFIX, FIXS,
+ CTLONLY, SARLB, SARLB-FIX, bundle (stand-in/verdict tests), tests (copy of dev/tests), runs/ (jobs g1-s5, g2-s5; lb, lb-ctl, junk).
+ Logs (VR/logs): start-T, theory-T, job-ev-00, job-g1-s5, job-g2-s5, asm-A1-start-ev00, asm-G1-s5, asm-G2-s5, standin, verdict-tests,
+ rt-unit, minor1-check, test-safeparse, sp2-asm-reviewed, sp2-asm-fixed, sp2-theory-reviewed, sp2-theory-fixed, asm-LB-forgery,
+ asm-LB-ctl-plain, asm-SARLB + verdict-SARLB.txt, asm-SARLB-FIX + verdict-SARLB-FIX.txt, asm-FIX-honest, asm-FIX-LB-forgery, asm-CTLONLY-ev00,
+ theory-CTLONLY, theory-FIX, asm-junk-list, asm-FIX2-honest, asm-FIX2-junk, asm-FIX2-LB-forgery, asm-MFIX-G1, asm-MFIX-G2,
+ theory-FIXS-strictctl.

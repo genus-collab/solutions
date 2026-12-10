@@ -1,0 +1,175 @@
+{
+  "summary": "E8 lr8 fix round: the six MINOR findings of the WF1 reviews (F1-F4, M1, M2), then one verifier",
+  "agentCount": 2,
+  "logs": [],
+  "result": {
+    "fx": {
+      "role": "fixer",
+      "verdict": "DONE_WITH_GAPS",
+      "summary": "All six fixes are applied, each in its role folder. The originals are in <role>/r1/, superseded logs in <role>/r1/logs/, and there is one DIFF file per changed or new script or report in LR8/fix/.\n\nEvery rerun reproduces the mathematical outputs of the run it replaces. LR8/fix/scripts/fix-cmp.wls compares the rewritten data files with r1 field by field: 8 checks, 2/2 controls, ALL CHECKS PASSED (its run 1 failed because of a bug in the comparator itself, since fixed).\n- a1/e8-corners.m, b2/data/b2-book.m and b2/data/b2-events.txt are byte-identical to r1.\n- The two a1-levi data files differ from r1 only in timing and memory fields.\n- b2/e8-M.m differs only in its provenance field inputs/b2-lib.wl: the new sha256 is 6282605e..., and the r1 file (6daf941b) is kept. v-book's scripts compare this file by content, so they are unaffected.\n\nTwo places depart from the brief as written:\n- **M2:** the U-turn-only gap exchange cannot be a detected control. It changes 0 of 81 entries because it is an exact symmetry of the U-turn rule. It is now the check B6a, and the U-turn rule has a new control instead, \"U-turn passages one lift higher\" (50 of 81 entries fail).\n- **F2:** a1's verbatim code with symbolic coefficients does not finish E4&E5 at L = 201.5 within 480 s (2.15 GB at the limit). The proof rests on a normalised implementation of the same recursions, validated against a1's code at both of a1's draws.\n\nNo check was weakened, and nothing was written under P. The fix round used 2013 kernel-seconds.",
+      "reportPath": "<scratch>/scratchpad/lr8/fix/fix-REPORT.txt",
+      "perFix": "F1 (p1): On the clean rays' half-disc, Lemma P1(a) is restricted to what the certificate gives there, its Rouche part (a). The bound the proof needs, Re((-1)^m Lambda) > 2cos(2/5) - (2/5)cosh(2/5) > 7/5, is derived by hand from rho0 <= |Lambda_B|/5. The REPORT now states what the certificate gives on the half-disc, citing the code lines. New check of record p1/scripts/p1-disc.wls (1a44e11b), log p1/logs/p1-disc-2.log (1c9adaa4): 12 checks, 3/3 controls on altered input, 2.3 s. New exact fact: C(half-disc) <= C_* on both clean rays.\nF2 (a1): REPORT section 2.2.2a states the genericity hypothesis (G) and the coefficient-correction step (K) and proves (K) from (G). New check of record a1/scripts/a1-sym.wls (9b004fc9), 4 runs, 83 checks, 16/16 controls. At every level that decides an overlap (cubic arm 200.5, 201, 201.5; E4&E5 200.5, 201.5; E5&E6 201.5, 203) it shows: the lower coefficients vanish identically in A, B, C, E; every divisor's leading coefficient is a monomial; the series matches a1's RE8 at both draws; the leading coefficient matches the hand prediction. So the quintic 201 -> 203 overlap holds exactly at L = 201.5 for every nonzero coefficient value (rates 1/2, 1/2); the open interval (201, 202) still rests on the hand rate functions. At E5&E6 L = 203 the leading coefficient (9A^3C - 9A^2E - 4B^3)/(2A^2B^2) is not a monomial: the rate is at least 1 everywhere. The hand rate functions are written out for E2&E1, p1, E4&E5 and E5&E6. The verbatim attempt timed out at 480 s (logged).\nF3 (a1): Both arithmetic-constant controls are replaced by the check's own code on altered input. In a1-levi L0 the altered input is R_5 + Q3^2 a1 g/w3^4, which fails exactly for R_5; in a1-table T3 it is the corner product with lambda*_p7 of the wrong sign. Reruns of record: a1-levi 7,1,6,8 (18 checks, 5/5, 45.5 s), a1-levi 5,2,4 (14, 4/4, 194.2 s), a1-table (23, 5/5, 2.4 s). The data equal r1 except timings, and e8-corners.m is byte-identical (05571af1).\nF4 (a4d): a4d-p7b.wls (3d2dca38) now ends a run with no checks with \"NUM EXPLORATION, no checks\" instead of a PASS verdict. All five of its runs of record were rerun (p7c, crit, scan, e67 direct, e67 defl), and every printed number matches r1. The superseded logs and the two 0-check -v1 logs are in a4d/r1/logs.\nM1 (b1): The (S4) wording and the C3 item in b1/REPORT.txt now give the start wedge's radius: the local region, out to the nearest other corner level. The text says why the wedge read out to the first vertex is not empty on T_6. The (S1)-(S5) lists live in b1's REPORT; b1-skeleton.txt holds only the per-string skeleton. The same radius is stated in b2's (S4). Wording only.\nM2 (b2): In b2-lib.wl (66efd80f) the switch uSwap is split into uSwapU and uSwapP, and uLift is added; b2-book.wls is d5f92a4d. Fix run 1 (the literal split) showed the pass-only exchange detected (64 of 81 entries) and the U-turn-only exchange not detected (0 of 81, an exact symmetry). Final run of record: B6a checks that symmetry, the pass-only exchange is a control, and the new U-turn control fails 50 of 81 entries. 50 checks, 16/16 controls, identity 81/81, ALL CHECKS PASSED. b2-table was rerun too, since it loads the library.",
+      "findings": [
+        {
+          "id": "FX1",
+          "severity": "NOTE",
+          "title": "M2: the U-turn-only gap exchange is a symmetry, not a control",
+          "detail": "Fix run 1 (b2/logs/b2-book-fix-run1.log) split r1's uSwap control literally. The pass-only exchange was detected (64 of 81 entries, the same 64 as r1's control). The U-turn-only exchange was not detected (0 of 81 entries change), consistent with v-book E9. The brief's 'each detected' therefore cannot be met for the U-turn half. Resolution: B6a checks the symmetry (rows unchanged), and a new U-turn control, uLift = 1 'U-turn passages one lift higher', is detected (50 of 81 entries). The user may prefer a different U-turn control, for example v-book's 'same gap' variant."
+        },
+        {
+          "id": "FX2",
+          "severity": "NOTE",
+          "title": "b2/e8-M.m has a new sha256 (provenance field only)",
+          "detail": "e8-M.m records the sha256 of b2-lib.wl, which M2 changed: the new file is 6282605e..., the old one 6daf941b and kept in b2/r1/e8-M.m. Every mathematical field is identical (fix-cmp.log). v-book's scripts read the file by content, so they are unaffected. v-book/REPORT.txt still cites 6daf941b, and later stages should bind to the new hash or compare fields."
+        },
+        {
+          "id": "FX3",
+          "severity": "NOTE",
+          "title": "F2: a1's verbatim symbolic code is not feasible within 540 s",
+          "detail": "a1's RE8 copied verbatim (the copy is checked byte for byte against a1-charts.wls) did not finish E4&E5 at L = 201.5 within 480 s; it held 2.15 GB at the limit. The E5&E6 cases were not attempted verbatim. The normalised implementation of the same recursions finishes each case in 21-47 s and is validated against RE8 at a1's two draws (check c5)."
+        },
+        {
+          "id": "FX4",
+          "severity": "NOTE",
+          "title": "Left unchanged: the weak P0 control in a4d-p7.wls",
+          "detail": "v-rev's F4 finding also calls a4d-p7.wls P0's control 'b1 <-> b2 is detected' weak, because it compares the data with a swapped literal list. The fix brief's F4 asks only for the verdict of the 0-check runs, so this control was not changed. It is now recorded in a4d's REPORT."
+        },
+        {
+          "id": "FX5",
+          "severity": "NOTE",
+          "title": "M1: the label of b1-geom's check G2e is unchanged",
+          "detail": "The label of b1-geom's check G2e still states the wedge without a radius; the check itself tests only the angle. b1's REPORT now says how to read the label. Changing it would need reruns of b1-geom and of the files that consume its data, which the brief did not ask for."
+        },
+        {
+          "id": "FX6",
+          "severity": "NOTE",
+          "title": "Rerunning b2's scripts from byte copies writes into LR8/b2",
+          "detail": "b2-book.wls and b2-table.wls hard-code B2 = LR8/b2, and b2-book writes e8-M.m and its data files there. A verifier rerunning byte copies must adjust that path. The a1 scripts write relative to their own folder. p1-disc, a4d-p7b and fix-cmp write nothing."
+        }
+      ],
+      "remaining": "These points are open or deviate from the brief:\n- **M2:** the instruction 'each detected' could not be met for the U-turn half, because the U-turn-only exchange is a symmetry. It is resolved as a check plus a new U-turn control, and the user may want to choose a different U-turn control.\n- **F4:** the weak P0 control in a4d-p7.wls is unchanged (not in the brief's F4).\n- **F2, open:**\n  - the quintic overlap on the whole interval (201, 202), and the grid levels not run symbolically, still rest on the hand rate functions and a1's two draws;\n  - the E6&E7 rate function is not written out;\n  - the finite-t certification of the overlaps is stage D.\n- **M1:** the G2e label in b1-geom is unchanged.\n- **e8-M.m:** later stages should bind b2/e8-M.m to its new sha256, 6282605e....\n- **Verifier:** it should rerun from byte copies of the changed scripts and adjust b2's hard-coded B2 path. The a1-sym verbatim attempt is expected to end SOME CHECKS FAILED: its time-limit check c1 fails, and no mathematical check does."
+    },
+    "vf": {
+      "role": "fix-verify",
+      "verdict": "RIGOROUS",
+      "summary": "All six fixes are applied as the brief states them. There are 0 CRITICAL and 0 MAJOR findings; one MINOR (V1) remains as a record item, and its content is settled here.\n\n**Integrity**\n- Every sha256 in fix-REPORT matches.\n- The r1 originals match the hashes cited before the fix round (v-rev, v-book, the r1 REPORTs).\n- All 12 DIFF files reproduce the r1 -> r2 diffs hunk for hunk, with line endings kept.\n- Only the files of the six fixes changed in LR8, and nothing is newer under P or tc-local.\n\n**Reruns from byte copies** (17 runs, one kernel at a time, 1343 s)\n- Every mathematical output equals the fixer's r2: logs identical up to dates, timings and paths.\n- Byte-identical to r2: e8-corners.m 05571af1, b2-book.m, b2-events.txt and e8-M.m 6282605e.\n- e8-corners.m, b2-book.m and b2-events.txt also equal r1 byte for byte. e8-M.m equals r1 except inputs/b2-lib.wl.\n- The a1-levi and a1-sym data are equal field by field except timings.\n- The a4d logs differ from r1 only in the verdict line.\n- The verbatim a1-sym attempt hits the same time limit (480.9 s, 2152.5 MB).\n- Every new control fails for its stated reason.\n\n**Three independent scripts of mine** (all ALL CHECKS PASSED)\n- fv-K (42 checks, 3/3 controls) uses a1's own numeric RE8 at 11 deciding levels and 3 draws, one of them new. Rates and leading coefficients equal the hand predictions, and they are unchanged under random corrections of positive order in A, B, C, E. This tests step (K) directly. On the hypersurface the E5&E6 rate at L = 203 rises to 2.\n- fv-b2 (8 checks, 2/2 controls) shows that uSwapU changes the gap of all 108 U-turn events and is an exact symmetry at each U-turn. So B6a is not vacuous and the M2 departure from the brief is forced. The pass-only exchange first changes at a pass, and uLift first changes at a U-turn.\n- fv-cmp (13 checks, 3/3 controls) is an independent field-by-field comparator.",
+      "reportPath": "<scratch>/scratchpad/lr8/fix-verify/verify-REPORT.txt",
+      "perFix": "F1 (p1) applied.\n- Lemma P1(a) on the half-disc is restricted to the Rouche part (a).\n- The hand bound Re > 2cos(2/5) - (2/5)cosh(2/5) > 7/5 is correct.\n- The code lines cited from e8-sheet.tar.gz (lib:42-46, block:75-80, asm:21 and :166) say what is claimed.\n- p1-disc rerun: identical log, 12 checks, 3/3 controls.\n\nF2 (a1) applied.\n- (G) and (K) are stated and argued.\n- Symbolic rates at cubic 200.5/201/201.5, E4&E5 201.5, E5&E6 201.5 and 203. Four norm runs rerun with identical logs (83 checks, 16/16 controls).\n- RE8n performs the same recursions as RE8, checked line by line.\n- The verbatim infeasibility is reproduced.\n- The hand derivations are re-derived and agree.\n- fv-K adds a third draw and a direct test of (K).\n- Gaps V2 and V3 are NOTEs.\n\nF3 (a1) applied.\n- Both controls now run the check's code on altered input and fail for their stated reasons: R_5 minimum 0 with the other seven minima unchanged; product -1/337500.\n- a1-levi (both pilots) and a1-table rerun: data equal r1 and r2 except timings; e8-corners.m byte-identical.\n\nF4 (a4d) applied.\n- The five runs reproduce every printed number.\n- The 0-check runs end \"NUM EXPLORATION, no checks\".\n- No PASS-with-0-checks log is left outside the r1 archives.\n\nM1 (b1) applied.\n- The (S4) radius and the C3 item are stated. The lists live only in b1's REPORT; b1-skeleton.txt carries no list.\n- b2's (S4) has the same radius. Wording only.\n\nM2 (b2) applied, with the forced departure.\n- The split covers r1's uSwap exactly.\n- The pass-only exchange is detected (64), uLift is detected (50), and B6a has 0 of 81 entries changing.\n- Rerun: e8-M.m byte-identical to r2; b2-book.m and b2-events.txt byte-identical to r1.\n- fv-b2 confirms each switch at the event level.",
+      "findings": [
+        {
+          "id": "V1",
+          "severity": "MINOR",
+          "title": "b2-book B6a has no control of its own",
+          "detail": "The new check 'U-turn-only exchange leaves every row unchanged' would also pass if the switch uSwapU did nothing. Neither the fixer's run of record nor fix run 1 shows that it acts. Settled by FV fv-b2 E1: the switch alters all 108 U-turn events, and the root after each U-turn and the sum of its two values are unchanged. Suggestion: put the count of altered U-turn events, or the local-symmetry test with uLift as its control, into B6a. No effect on M or GO."
+        },
+        {
+          "id": "V2",
+          "severity": "NOTE",
+          "title": "a1-sym c4 monomial test accepts a square root of a non-monomial",
+          "detail": "monoQ[Sqrt[1-3aA]] = True. So the claim that monomial divisor leads imply Laurent polynomials also needs 'every square root is of a series with leading term 1'. This holds in every run: the printed divisor lists show lc(sp) = 1 for p1 and E5&E6, and it is also HAND. Wording only."
+        },
+        {
+          "id": "V3",
+          "severity": "NOTE",
+          "title": "E6&E7 hand rate derivation not written out",
+          "detail": "v-rev asked for five rate functions; the fix brief does not list this one and no positive overlap verdict uses it. Disclosed by the fixer. The interval (201,202) and the unsampled grid levels rest on the HAND rate functions and the two draws, as a1's REPORT states."
+        },
+        {
+          "id": "V4",
+          "severity": "NOTE",
+          "title": "Step (K) tested independently",
+          "detail": "fv-K K2 uses a1's verbatim numeric RE8 at 11 levels and 3 draws. With random corrections of orders s^1..s^3 in all four coefficients, rates and leading coefficients are unchanged. Two controls are detected: an order-0 correction and a negative-order correction. This is evidence for the HAND step, not a proof."
+        },
+        {
+          "id": "V5",
+          "severity": "NOTE",
+          "title": "b2 fix run 1 used an intermediate library that was not kept",
+          "detail": "b2-lib.wl 7fbe47c9 is printed in b2-book-fix-run1.log but not kept, so that log cannot be regenerated. Its finding is reproduced by the final B6a and by fv-b2 E1."
+        },
+        {
+          "id": "V6",
+          "severity": "NOTE",
+          "title": "e8-M.m rehash (FX2) confirmed harmless",
+          "detail": "v-book's scripts pin only a1/e8-corners.m (unchanged). v-book/REPORT.txt cites the r1 hash 6daf941b, kept in b2/r1/e8-M.m. Later stages must bind to 6282605e or compare fields."
+        },
+        {
+          "id": "V7",
+          "severity": "NOTE",
+          "title": "Out-of-brief items unchanged",
+          "detail": "The weak P0 control in a4d-p7.wls (v-rev F4 side remark) and the unqualified label of b1-geom's check G2e remain as the fixer records them."
+        },
+        {
+          "id": "V8",
+          "severity": "NOTE",
+          "title": "Loose sentence in pl's notes",
+          "detail": "PL-E8-notes.txt:192-193 says '(a)-(c) on the tubes N_m and the half-discs H_m'. This can be read as the over-claim that F1 removed from p1. pl's 3.2(a) and 3.5(c) are right. Suggested wording: '(a)-(c) on the tubes and (a) on the half-discs'."
+        },
+        {
+          "id": "V9",
+          "severity": "NOTE",
+          "title": "M2 departure from 'each detected' is forced",
+          "detail": "The U-turn-only exchange is an exact symmetry, shown event by event (fv-b2 E1), so it cannot be a detected control. The replacement control uLift first changes at a U-turn in every changed string and breaks 50 of 81 entries. The user may prefer another U-turn control, for example v-book's 'same gap'."
+        }
+      ],
+      "remaining": "One MINOR remains: V1. B6a has no control of its own in b2-book. This is a record item only; fv-b2 settles that the check is not vacuous.\n\nUnchanged OPEN items:\n- F2: the interval (201,202) rests on the HAND rate functions, the finite-t certification is stage D, and the base corrections are item O4.\n- The E6&E7 rate function is not written out.\n- The weak P0 control in a4d-p7.wls and the label of b1-geom's G2e are unchanged.\n- Later stages must bind b2/e8-M.m to its new sha256, 6282605e.\n\nWording NOTEs V2 and V8 are left for whoever edits a1 or pl next.\n\nCosts: 1364 in-kernel seconds over 20 runs. Nothing needs Stanage.\n\nFiles (FV = LR8/fix-verify):\n- scripts: fv-K.wls, fv-b2.wls, fv-cmp.wls, edit-b2-paths.py\n- logs/ and copies/"
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Fix"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "fixer",
+      "phaseIndex": 1,
+      "phaseTitle": "Fix",
+      "agentId": "a827fa0a3a2ee16dc",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792070483284,
+      "queuedAt": 1792070483250,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fixer",
+      "promptPreview": "You are the \"fixer\" agent of the E8 lr8 fix round (research project: genus-0 CRC for [C^2/G], type E8, Iritani form, stage 3). FIRST read <scratch>/scratchpad/lr8/BRIEF-LR8.txt (names, rules) and <scratch-root>/982b2be2-b8c5-49bd-9ef9-8b07914ad…",
+      "promptFramed": true,
+      "lastProgressAt": 1792074825340,
+      "tokens": 523337,
+      "toolCalls": 125,
+      "durationMs": 4342055,
+      "resultPreview": "{\"role\":\"fixer\",\"verdict\":\"DONE_WITH_GAPS\",\"summary\":\"All six fixes are applied, each in its role folder. The originals are in <role>/r1/, superseded logs in <role>/r1/logs/, and there is one DIFF file per changed or new script or report in LR8/fix/.\\n\\nEvery rerun reproduces the mathematical outputs of the run it replaces. LR8/fix/scripts/fix-cmp.wls compares the rewritten data files with r1 fiel…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "fix-verify",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a8ea239f46f424594",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792074828891,
+      "queuedAt": 1792074828881,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "fix-verify",
+      "promptPreview": "You are the \"fix-verify\" agent of the E8 lr8 fix round (research project: genus-0 CRC for [C^2/G], type E8, Iritani form, stage 3). FIRST read <scratch>/scratchpad/lr8/BRIEF-LR8.txt (names, rules) and <scratch-root>/982b2be2-b8c5-49bd-9ef9-8b07…",
+      "promptFramed": true,
+      "lastProgressAt": 1792077739395,
+      "tokens": 363031,
+      "toolCalls": 106,
+      "durationMs": 2910504,
+      "resultPreview": "{\"role\":\"fix-verify\",\"verdict\":\"RIGOROUS\",\"summary\":\"All six fixes are applied as the brief states them. There are 0 CRITICAL and 0 MAJOR findings; one MINOR (V1) remains as a record item, and its content is settled here.\\n\\n**Integrity**\\n- Every sha256 in fix-REPORT matches.\\n- The r1 originals match the hashes cited before the fix round (v-rev, v-book, the r1 REPORTs).\\n- All 12 DIFF files repr…"
+    }
+  ],
+  "totalTokens": 886368,
+  "totalToolCalls": 231
+}

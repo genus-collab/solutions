@@ -1,0 +1,436 @@
+m6-B -- THE MATRIX B FOR E8 (the E8 analogue of prop:E6IB and prop:E7IB)      agent m6-B, workflow 6 = lr8m6 (E8 Iritani form, main theorem), 18 Oct 2026
+====================================================================================================================================================
+Folder: LR8M6/m6-B = <scratch>/scratchpad/lr8m6/m6-B
+P = G:/My Drive/Projects/TypeECRC was only read; nothing was written, moved or deleted under P or <user home>/tc-local.  The only program run
+under P is the runner work/e6i/run-wl-par.sh (with scripts/tc-launch.wls), limit <= 540 s, one kernel at a time for this agent, no background or
+detached runs.  Notation: nu = the equivariant parameter, hbar = 2 nu/z (in the proofs nu = 1, hbar = h = 2/z, as in rmk:E6Ihomog), q = e^{i pi hbar},
+rho = -hbar/2, Re hbar < 0 unless said otherwise; w = e^{2 pi i/120}; phi = (1 + sqrt5)/2.  Kinds: HAND (proved by hand here, or a verbatim transfer
+of a proved E6/E7 argument), EXACT (machine identity in exact arithmetic), BALL (certified ball arithmetic, done elsewhere), INPUT (an input of the
+paper), CITED (a published theorem), NUM (numerical, never used in a proof), OPEN (not established).
+
+
+0. SHORT ANSWER
+---------------
+(i)   [HAND] Near tau = 0, Pi_m = sum_c B_mc J^X_c for each of the nine Part B rays m in {0, 8, 10, 17, 18, 26, 35, 49, 51}, and hence on the
+      tube W (both sides in V_W(hbar), dim 9).  Proved as E7's m6-B 3.3 (prop:E6IB(i) verbatim), from LR8/p1 Lemma P1 (a)-(d) (on the certified
+      sheet lemma, constant set 1, and the INPUT H-C3), thm:E8main with Tseng's theorem, all eight twisted sectors of age 1 (EXACT check, so
+      rmk:E6Ihomog applies), the convergence of J^X near 0, the uniqueness of a solution with a given 1-jet, and LR8D4/d12 Prop. D2 (a) for W.
+(ii)  [EXACT + HAND] Each entry of B is ONE Gamma product, and Xi is CONSTANT; the E7 factorisation holds with a scalar D_k:
+          B_{m,0} = q^m Gamma(rho)^2 / (60 z Gamma(-hbar)),
+          B_{m,c} = - q^m w^[m]_c Gamma(rho + f1(c)) Gamma(rho + f2(c)) / (60 Gamma(-hbar)),
+          w^[m]_c := (-1)^m iota_c(e^{i pi m/30}) = |C_c| cos(2 pi m f1(c))   (|C_c| = class size; = (|C_c|/2) chi_V(g_c^m)),
+      i.e. B = Gamma(-hbar)^-1 D_q D_k Xi G, D_q = diag(q^m) = diag(1, q^8, q^10, q^17, q^18, q^26, q^35, q^49, q^51), D_k = diag(1/(2k)) = (1/60) I_9
+      (all nine rays on C_30, k = 30), Xi the constant matrix with rows (1, -w^[m]) and entries in Z[phi], G = diag(Gamma(rho)^2/z,
+      Gamma(rho+f1(c)) Gamma(rho+f2(c))).  Derived from the insertions recomputed EXACTLY from the curve (Lemma B1: on C_30 every insertion is
+      a_c (mu^n + mu^-n) with n = 30 (1 - 2 f1(c)) and 2 a_c = |C_c|; none vanishes) and Euler's Beta integral (Lemma B2).  Part B's Beta-integral
+      recipe = the entrywise closed forms = the factorised form in 81/81 entries, EXACTLY as identities in hbar (formal Gamma symbols after the
+      exact shifts, Q(zeta_120) mod Phi_120), with certified controls (wrong ray order, two sectors exchanged, a sign flipped in Xi, the
+      opposite branch e^{-i pi h m}, a wrong insertion).
+(iii) [EXACT + HAND] det Xi = -2^13 3^7 5^6 = -279936000000 (hand proof in 3.5: a cosine factorisation and a parity block decomposition),
+      det(D_k Xi) = -1/36000, det D_q = q^214, and
+          det B = - e^{214 pi i hbar} Gamma(rho)^2 prod_c Gamma(rho+f1(c)) Gamma(rho+f2(c)) / (36000 z Gamma(-hbar)^9),
+      the product over the eight twisted sectors being Gamma(rho+1/2)^2 Gamma(rho+1/4) Gamma(rho+3/4) Gamma(rho+1/3) Gamma(rho+2/3)
+      Gamma(rho+1/6) Gamma(rho+5/6) prod_{k in {1,2,3,4,6,7,8,9}} Gamma(rho + k/10).
+      The q-dependence is the MONOMIAL q^214: no non-monomial Laurent factor appears, so the contingency of brief 2 (a) does not occur.  The ZERO
+      SET of det B in {Re hbar < 0} is EMPTY; indeed det B != 0 and B is holomorphic for every hbar not in [0, oo).  Lemma E8-CONN and the theorem
+      need no change on account of B: no point of Omega is excluded by B.
+(iv)  [NUM, not used] The closed B reproduces Part B's stored 40-digit Bclosed to 1e-40 and BclosedX to 1e-39 (row-relative), det B its Det to
+      1e-30 and its printed |det B| = 1.48553056925017671e36; Part B's per-ray quadratures of Pi_m(0) to <= 1e-39, its central differences (eps
+      = 1e-8 along tau_c) to <= 2.3e-13 |h Pi(0)|, its own symbolic closed forms to 1e-58, and its detour-below runs to the same accuracy.
+Machine checks (final runs): m6B-exact.wls 106 PASS lines = 86 checks + 20 controls (all certified, 0 refusals), 0 FAIL, ALL CHECKS PASSED, 31.2 s,
+539 MB peak; m6B-num.wls 50 PASS lines = 41 checks + 9 controls, 0 FAIL, ALL CHECKS PASSED, 3.4 s, 126 MB.  data/B.m (sha256 2f18d3ad...) holds
+B, D_q, D_k, Xi, Xi^-1, G, B^-1, det B, the insertions, the orders, the status and the hashes, for m6-asm and m6-jet.
+
+
+1. SETTING (the E8 data used, each read from the files named and checked in m6B-exact.wls S0-S1)
+------------------------------------------------------------------------------------------------
+- X = [C^2/2I], |2I| = 120.  Sector basis (1_0, 1_[-1], 1_[4], 1_[3], 1_[6], 1_[5], 1_[5'], 1_[10], 1_[10']) = classNames of
+  scripts/data/e8/e8-group-data.m (GD).  Age fractions (f1, f2): (1/2,1/2), (1/4,3/4), (1/3,2/3), (1/6,5/6), (1/5,4/5), (2/5,3/5), (1/10,9/10),
+  (3/10,7/10); f1 + f2 = 1 and 0 < f1 <= f2 < 1 for all eight twisted sectors, so EVERY TWISTED SECTOR HAS AGE 1 [EXACT, S0] and rmk:E6Ihomog
+  applies.  Centraliser orders (120,120,4,6,6,10,10,10,10), class sizes |C_c| = (1,1,30,20,20,12,12,12,12); every class is self-inverse
+  (invClass = identity), so eta_X = diag(1/|C(g)|) is diagonal [EXACT].  Irreps (1,2,2',3,3',4,4',5,6), dims (1,2,2,3,3,4,4,5,6); V = 2 is the
+  natural representation: chi_2(g_c) = 2 cos 2 pi f1(c) at all nine classes [EXACT, S0; control: 2' is not].  Phi_120 is GD's "cyclotomic";
+  sqrt5 = -1 + 2 w^8 + 2 w^12 - 2 w^28 = 1 + 4 cos(2 pi/5) (the positive root) [EXACT].
+- tau = M x (GD Mmat; M M^-1 = 1 exactly), x the root coordinates of X = xi + sum x_a alpha_a, <alpha_k, xi> = -2 pi i n_k/120.  u(xi) =
+  (1, 3, 0, 3, -3, 3, -2, -2) (eq:E8cfpt), du/dx = Lx and L_W := du/dtau = Lx M^-1 (an integer matrix, det 1), recomputed EXACTLY from the
+  orbit data (e8-orbits.m CNT, ACC, which LR8/p1 p1-mom validated against its own enumeration of the 3 207 121 weights) [S1].
+- The curve at tau = 0: P(mu, Lambda; u(xi)) = sum_e (-Lambda)^e Pe[[e+1]] (curveE8-op.m, Lambda = -lambda), degree 9 in Lambda, 240 in mu; its
+  first u-derivatives D1 (e8-prep.m; the same as curveE8-op.m's dPe [EXACT, S1]), d/du_3 = -d/dLambda (eq:E8P).  C_30: Lambda = mu^30 + mu^-30
+  is a component [EXACT, S1].
+- The rays (Part B, work/eki/e8lg-rays.wls, data/e8lg-rays.m "chosen"), in the RAY ORDER m = 0, 8, 10, 17, 18, 26, 35, 49, 51 (= the rows of R
+  in O2 e8-s215.m and of A^-1 in LR8D4/d12 [EXACT, S0, with the O2 consumer checks]): mu = mu_m e^u, mu_m = e^{i pi m/30} = w^{2m}, on C_30,
+  where Lambda_B := mu^30 + mu^-30 = (-1)^m 2 cosh(30 u).  Part B's path P^B_m: for the clean rays 17, 49 the real axis; for the seven special
+  rays 0, 8, 10, 18, 26, 35, 51 the path (-oo, -1/25], the upper half-circle |u| = 1/25 (phi from pi to 0), [1/25, oo) [read from the code, S0].
+  The special rays are exactly those whose point mu_m is a zero of dP/dLambda on C_30 (a collision with another sheet or a vertical line)
+  [EXACT, S1: this confirms exactly Part B's numerically computed "special" list].  Branch: Lambda^h := e^{i pi h m} exp(h Log((-1)^m Lambda)).
+  Ray period: Pi_m(tau) := int_{P^B_m} Lambda(u; tau)^h du on the sheet Lambda(u; tau) of LR8/p1 Lemma P1 (a).
+- B (def:E6IU(i) for E8): B_{m,0} = Pi_m(0)/z, B_{m,c} = d Pi_m/d tau_c (0); a 9 x 9 matrix, rows = rays in the ray order, columns = the sector
+  basis; the columns are tau-columns (d/d tau_c, tau = M x), the convention of def:E6IU(i), of Part B ("TAU-columns") and of eklg-k2.wls.
+
+
+2. THE STATEMENTS (suggested labels in brackets)
+------------------------------------------------
+LEMMA B1 [lem:E8Iins; the insertions on C_30; EXACT, with the cosine formula by HAND].  At tau = 0, on C_30, the first-order insertion
+iota_c := d Lambda/d tau_c at fixed mu (the derivative of the root Lambda = mu^30 + mu^-30 of P(mu, . ; tau), wherever it is simple), i.e.
+-(d_{tau_c} P)/(d_Lambda P) with d_{tau_c} = sum_i (L_W)_{ic} d_{u_i} and d_{u_3} = -d_Lambda (eq:E8iota), is the Laurent polynomial
+    iota_[-1] = 1,  iota_[4] = 15 (mu^15 + mu^-15),  iota_[3] = 10 (mu^10 + mu^-10),  iota_[6] = 10 (mu^20 + mu^-20),
+    iota_[5] = 6 (mu^18 + mu^-18),  iota_[5'] = 6 (mu^6 + mu^-6),  iota_[10] = 6 (mu^24 + mu^-24),  iota_[10'] = 6 (mu^12 + mu^-12),
+that is iota_c = a_c (mu^{n_c} + mu^{-n_c}) with n_c = 30 (1 - 2 f1(c)) and a_c = |C_c|/2.  Every monomial mu^n has |n| = 30 (1 - 2 f1(c)).
+NO insertion vanishes on C_30 (unlike E7, where three sectors vanished on each component).  These are the insertions of lem:E8ins /
+eq:E8insertions (e8lg-ins.m, C_30 entry) and Part B's iotaB.  Consequently, for every m in Z,
+    w^[m]_c := (-1)^m iota_c(e^{i pi m/30}) = |C_c| cos(2 pi m f1(c))   (c twisted; for [-1]: (-1)^m),
+since (-1)^m cos(pi m n_c/30) = cos(pi m (1 - n_c/30)) = cos(2 pi m f1(c)).  Equivalently w^[m]_c = (|C_c|/2) chi_V(g_c^m), the eigenvalues of
+g_c^m on V being e^{+-2 pi i m f1(c)}: w^[m] is the formula w^(alpha)_c = |C_c| chi_alpha(g_c)/d_alpha of eq:E8w applied to the (virtual)
+character g -> chi_V(g^m) of dimension 2 (remark, not used).  For the nine rays (columns [-1], [4], [3], [6], [5], [5'], [10], [10']):
+    w^[0]  = ( 1,  30,  20,  20,  12,      12,      12,      12    )   = w^(1)  (mu = 1; not used)
+    w^[8]  = ( 1,  30, -10, -10, -6 phi,   6/phi,   6/phi,  -6 phi )
+    w^[10] = ( 1, -30, -10, -10,  12,      12,      12,      12    )
+    w^[17] = (-1,   0, -10,  10, -6 phi,   6/phi,  -6/phi,   6 phi )   = w^(2')  (clean)
+    w^[18] = ( 1, -30,  20,  20, -6 phi,   6/phi,   6/phi,  -6 phi )
+    w^[26] = ( 1, -30, -10, -10,  6/phi,  -6 phi,  -6 phi,   6/phi )
+    w^[35] = (-1,   0, -10,  10,  12,      12,     -12,     -12    )
+    w^[49] = (-1,   0, -10,  10,  6/phi,  -6 phi,   6 phi,  -6/phi )   = w^(2)  (clean)
+    w^[51] = (-1,   0,  20, -20,  6/phi,  -6 phi,   6 phi,  -6/phi )
+with 6 phi = 3 + 3 sqrt5 and 6/phi = -3 + 3 sqrt5.  At the sixteen clean points the read-off is w^(2) (m = 1, 11, 19, 29, 31, 41, 49, 59) or
+w^(2') (m = 7, 13, 17, 23, 37, 43, 47, 53), as in lem:E8OP(a) [EXACT, S2].
+
+LEMMA B2 [lem:E8Irays (d), eq:E8Ijet; the 1-jets; HAND].  For each of the nine rays m, each twisted sector c and Re hbar < 0:
+    Pi_m(0) = q^m Gamma(rho)^2 / (60 Gamma(-hbar)),
+    d_c Pi_m(0) = - q^m w^[m]_c Gamma(rho + f1(c)) Gamma(rho + f2(c)) / (60 Gamma(-hbar)).
+They are Part B's recipe (e8lg-rays.m "recipe"; the same formula is used for B by Part K, eklg-k2.wls "Brow" with k = 30 [text checks, S0]):
+    row m = { e^{i pi h m} G(-h, 0)/(30 z),  h e^{i pi (h-1) m} sum_n a_{c,n} e^{i pi n m/30} G(1-h, n/30)/30 },
+    G(s, b) := Gamma((s+b)/2) Gamma((s-b)/2)/(2 Gamma(s)).
+
+PROPOSITION B [prop:E8IB].  Let nu != 0, Re hbar < 0, z = 2 nu/hbar, and B as in section 1.
+ (i)   [HAND] Near tau = 0 (on the ball U_r of Lemma P1), Pi_m = sum_{c=0}^{8} B_{m,c} J^X_c for each of the nine rays.  Continued along the
+       tube W = {X(t) + Y : t >= 0, |<beta, Y>| < 2 pi/120 for all beta in R+} (LR8/p1 section 4 = LR8D4/d12 D2), the identity holds on W.
+ (ii)  [EXACT] [eq:E8IBentries] B_{m,0} = q^m Gamma(rho)^2/(60 z Gamma(-hbar)), B_{m,c} = -q^m w^[m]_c Gamma(rho+f1(c)) Gamma(rho+f2(c))/
+       (60 Gamma(-hbar)); equivalently [eq:E8IBfact]
+              B = Gamma(-hbar)^-1 D_q D_k Xi G,   D_q = diag(q^m)_m,   D_k = diag(1/(2k)) = (1/60) I_9,
+              G = diag(Gamma(rho)^2/z, (Gamma(rho + f1(c)) Gamma(rho + f2(c)))_c),
+       with the CONSTANT matrix Xi (rows (1, -w^[m]) in the ray order; columns 1, [-1], [4], [3], [6], [5], [5'], [10], [10']; entries in Z[phi]):
+              m = 0:  ( 1, -1, -30, -20, -20, -12,      -12,      -12,      -12      )
+              m = 8:  ( 1, -1, -30,  10,  10,  3+3s5,    3-3s5,    3-3s5,    3+3s5   )
+              m = 10: ( 1, -1,  30,  10,  10, -12,      -12,      -12,      -12      )
+              m = 17: ( 1,  1,   0,  10, -10,  3+3s5,    3-3s5,   -3+3s5,   -3-3s5   )
+              m = 18: ( 1, -1,  30, -20, -20,  3+3s5,    3-3s5,    3-3s5,    3+3s5   )
+              m = 26: ( 1, -1,  30,  10,  10,  3-3s5,    3+3s5,    3+3s5,    3-3s5   )
+              m = 35: ( 1,  1,   0,  10, -10, -12,      -12,       12,       12      )
+              m = 49: ( 1,  1,   0,  10, -10,  3-3s5,    3+3s5,   -3-3s5,   -3+3s5   )
+              m = 51: ( 1,  1,   0, -20,  20,  3-3s5,    3+3s5,   -3-3s5,   -3+3s5   )      (s5 = sqrt5; 3+3s5 = 6 phi, 3-3s5 = -6/phi)
+       Row formula: Xi_{m,0} = 1, Xi_{m,c} = -|C_c| cos(2 pi m f1(c)).  The only zero entries are in the column [4] on the odd rays 17, 35, 49, 51
+       (cos(pi m/2) = 0).  ONE convention (E7 m2): this Xi, rows (1, -w^[m]), with D_k kept apart.
+       Xi^-1 (rows = sectors 1, [-1], [4], [3], [6], [5], [5'], [10], [10']; columns = rays 0, 8, 10, 17, 18, 26, 35, 49, 51), exact [S2]:
+         1:     ( 13/120,  17/120, -1/120, 1/5,  7/120,  1/5,  1/10,  1/30,  1/6 )
+         [-1]:  (-13/120, -17/120,  1/120, 1/5, -7/120, -1/5,  1/10,  1/30,  1/6 )
+         [4]:   ( -1/120,  -1/120,  1/120, 0,    1/120,  0,    0,     0,     0   )
+         [3]:   ( -1/120,   1/120,  1/120, 0,   -1/120,  0,    0,     1/60, -1/60 )
+         [6]:   ( -1/120,   1/120,  1/120, 0,   -1/120,  0,    0,    -1/60,  1/60 )
+         [5]:   (-1/240 - r, 1/240 + r, -1/80 + r, 1/120 + 2r, 1/240 + r, 1/120 - 2r, -1/60, 1/120 - 2r, 0)
+         [5']:  (-1/240 + r, 1/240 - r, -1/80 - r, 1/120 - 2r, 1/240 - r, 1/120 + 2r, -1/60, 1/120 + 2r, 0)
+         [10]:  (-1/240 + r, 1/240 - r, -1/80 - r, -1/120 + 2r, 1/240 - r, 1/120 + 2r, 1/60, -1/120 - 2r, 0)
+         [10']: (-1/240 - r, 1/240 + r, -1/80 + r, -1/120 - 2r, 1/240 + r, 1/120 - 2r, 1/60, -1/120 + 2r, 0)      with r := 1/(48 sqrt5),
+       so B^-1 = Gamma(-hbar) G^-1 Xi^-1 D_k^-1 D_q^-1 (exported in data/B.m and checked exactly: B^-1 B = 1).
+ (iii) [EXACT + HAND] [eq:E8IdetB] det Xi = -2^13 3^7 5^6 = -279936000000, det D_k = 60^-9, det(D_k Xi) = -1/36000, det D_q = q^214, and
+          det B = - q^214 Gamma(rho)^2 prod_c Gamma(rho + f1(c)) Gamma(rho + f2(c)) / (36000 z Gamma(-hbar)^9).
+       In particular det B != 0 for every hbar with Re hbar < 0: the zero set of det B in {Re hbar < 0} is EMPTY.
+ (iv)  [HAND] For each nu != 0, as a function of hbar, B is holomorphic and invertible on C minus [0, oo); hbar = 0 is a removable point, with
+       B_{m,0} -> -1/(30 nu) and B_{m,c} -> 0; B is meromorphic on C with poles only in {2n : n >= 1} u {2f + 2n : f an age fraction, n >= 0},
+       a subset of (0, oo).  In particular B is holomorphic on {Re hbar < 0}.
+
+
+3. PROOFS
+---------
+3.1 Proof of Lemma B1 (EXACT, m6B-exact.wls S1-S2; the cosine identity by hand).
+ The data: Pe (curveE8-op.m) gives P at tau = 0 with Lambda = -lambda; D1 (e8-prep.m) the seven derivatives d_{u_i}P at u(xi), i != 3, checked
+ equal to curveE8-op.m's dPe; L_W = Lx M^-1 with Lx = sum_p w^p ACC (e8-orbits.m) and u(xi) = sum_p CNT w^p, exactly over Q(zeta_120).  For a
+ polynomial F of degree <= 9 in Lambda put [F] := mu^270 F(mu, mu^30 + mu^-30), a polynomial in mu.  Then [P] = 0 (C_30 is a component) and
+ [d_Lambda P] != 0.  For each sector c put N_c := sum_{i != 3} (L_W)_{ic} [d_{u_i} P] - (L_W)_{3c} [d_Lambda P] (that is [d_{tau_c} P], as
+ d_{u_3} = -d_Lambda), and divide mu^60 (-N_c) by [d_Lambda P] in Q[mu]: the remainder is ZERO in all eight sectors, and the quotient divided by
+ mu^60 is the stated Laurent polynomial.  So -(d_{tau_c}P)/(d_Lambda P) restricted to C_30 is EXACTLY iota_c as a rational function of mu.  It is
+ d Lambda/d tau_c at tau = 0 wherever the root Lambda = mu^30 + mu^-30 is simple (implicit function theorem), in particular on the tubes N_m of
+ the sheet lemma and on the clean rays' real axes (LR8/p1 Lemma P1 (a)); as a Laurent polynomial it is entire in u.  The comparison with
+ e8lg-ins.m (C_30) and with Part B's iotaB is exact; the structure (two monomials +-n_c with equal coefficients, n_c = 30(1 - 2 f1(c)),
+ 2 a_c = |C_c|) is checked exactly; the zero pattern is empty.  The read-off formula: (-1)^m a_c (mu_m^{n_c} + mu_m^{-n_c}) = 2 a_c (-1)^m
+ cos(pi m n_c/30), and (-1)^m cos(pi m n/30) = (1/2)[cos(pi m (1 + n/30)) + cos(pi m (1 - n/30))] = cos(pi m (1 - n/30)) since cos(pi m (1 +
+ n/30)) = cos(2 pi m - pi m (1 - n/30)); with 1 - n_c/30 = 2 f1(c) and 2 a_c = |C_c| this is |C_c| cos(2 pi m f1(c)) [HAND]; it is also
+ verified exactly for all sixty m = 0..59 and all eight sectors [S2].
+
+3.2 Proof of Lemma B2 (HAND, as lem:E6Irays(d) and E7 m6-B 3.2; the recipe identity EXACT in S3).
+ (1) At tau = 0 the sheet of Lemma P1 (a) is Lambda_B = mu^30 + mu^-30 = (-1)^m 2 cosh(30 u): Lambda_B is a root (C_30 is a component, S1) with
+     |Lambda_B - Lambda_B| = 0 < rho0(u), so it is the unique root of P1 (a) in the disc (on the tube N_m, and for the clean rays also on an open
+     neighbourhood of the closed upper half-disc H_m of radius 1/75).
+ (2) The branch.  On the strip S := {|Im u| < pi/60}, Re((-1)^m Lambda_B) = Re 2 cosh(30 u) = 2 cosh(30 Re u) cos(30 Im u) > 0, so
+     Log((-1)^m Lambda_B) = Log(2 cosh 30u) is holomorphic there and Lambda_B^h = e^{i pi h m} (2 cosh 30u)^h = q^m (2 cosh 30u)^h (principal power).
+ (3) The detour.  1/25 < pi/60 and 30/25 = 6/5 < pi/2 [EXACT, S3]: the closed upper half-disc {|u| <= 1/25, Im u >= 0} lies in S.  The integrand is
+     holomorphic on S, so by Cauchy's theorem the special rays' path P^B_m may be replaced by R (outside [-1/25, 1/25] the two paths coincide);
+     the clean rays' path is R already.  (For the clean rays LR8/p1 (b) also shows Pi_m = the integral along the 1/75-detoured path on U_r; at
+     tau = 0 this is the same Cauchy step.)  The integrand decays like e^{30 Re(h) |u|} at both ends.
+ (4) Euler's Beta integral: G(s, b) := int_R (2 cosh sigma)^{-s} e^{b sigma} d sigma = Gamma((s+b)/2) Gamma((s-b)/2)/(2 Gamma(s)) for Re s > |Re b|.
+     Proof: x = e^{2 sigma} gives (1/2) int_0^oo x^{(s+b)/2 - 1} (1 + x)^{-s} dx = (1/2) B((s+b)/2, (s-b)/2) (DLMF 5.12.3; Mathematica's Integrate
+     returns Gamma(p) Gamma(q)/Gamma(p+q) for int_0^oo x^{p-1}(1+x)^{-p-q} dx, S3).  With sigma = 30 u: int_R (2 cosh 30u)^{-s} e^{30 b u} du =
+     G(s, b)/30.  Hence Pi_m(0) = (q^m/30) G(-h, 0) = q^m Gamma(-h/2)^2/(60 Gamma(-h)), valid as Re(-h) > 0.
+ (5) The derivative.  By Lemma P1 (b) the tau-derivative may be taken under the integral sign; d_c at fixed mu is d_c at fixed u; Log((-1)^m Lambda)
+     is holomorphic on the tube (P1 (a): Re((-1)^m Lambda) > 1/4 there, > 7/5 on H_m), so d_c(Lambda^h) = h Lambda^h (d_c Lambda)/Lambda, and at
+     tau = 0, d_c Lambda = iota_c(mu_m e^u) (Lemma B1; the root is simple on the path).  With Lambda_B^h/Lambda_B = (-1)^m q^m (2 cosh 30u)^{h-1}:
+          d_c Pi_m(0) = h (-1)^m q^m int_{P^B_m} (2 cosh 30u)^{h-1} iota_c(mu_m e^u) du.
+     The integrand is holomorphic on S (iota_c is entire in u), so again the path is R.  Writing iota_c = a_c (mu^n + mu^-n) (n = n_c; for [-1]
+     iota = 1, n = 0):  int_R (2 cosh 30u)^{h-1} e^{+-n u} du = G(1-h, +-n/30)/30, valid since Re(1-h) > 1 > 24/30 >= n/30 [EXACT, S3].  As
+     n/30 = 1 - 2 f1(c), ((1-h) +- n/30)/2 are rho + f2(c) and rho + f1(c) [EXACT for every monomial, S3], so G(1-h, +-n/30) =
+     Gamma(rho+f1) Gamma(rho+f2)/(2 Gamma(1-h)) for both signs, and the sum of the coefficients at mu_m is iota_c(mu_m) = (-1)^m w^[m]_c.  With
+     h/Gamma(1-h) = -1/Gamma(-h):  d_c Pi_m(0) = -q^m w^[m]_c Gamma(rho+f1(c)) Gamma(rho+f2(c))/(60 Gamma(-h)).
+ (6) General nu: the periods and their tau-derivatives depend on (nu, z) only through hbar = 2 nu/z (rmk:E6Iwk(c) verbatim); only the column 1_0
+     involves z otherwise, through B_{m,0} = Pi_m(0)/z.
+ Part B's recipe (e8lg-rays.wls P0cf, dPi, Brow; the same in eklg-k2.wls) is exactly this computation, term by term; S3 verifies recipe =
+ closed form in 81/81 entries as identities in h.
+
+3.3 Proof of Proposition B (i) (HAND; E7 m6-B 3.3 and prop:E6IB(i) with the E8 inputs).
+ Hypotheses (all established elsewhere, with their kinds):
+ (H1) thm:E8main (main_E_backup.tex 8440: the genus-0 CRC for [C^2/2I] in all degrees) with its inputs, rmk:E8inputs (8451) [CITED + EXACT].
+ (H2) Tseng's theorem with eq:twistedidentification: J^X = J^tw; by (H1), J^tw = J^OP (def:JOP, normalised by eq:JOPnorm) [CITED].
+ (H3) All eight twisted sectors of 2I have age 1 [EXACT, m6B-exact S0], so rmk:E6Ihomog applies verbatim with thm:E8main in place of thm:E6main:
+      a function solves eq:QDEtau at lambda = nu with parameter z iff it solves it at lambda = 1 with z/nu, and J^tw = J^OP at lambda = nu.
+ (H4) The constants eq:E8cres are holomorphic near tau = 0 (2 <= m_beta <= 119, so no wall passes through tau = 0) and the QDE with the string
+      equation is flat on convex wall-free sets: LR8D4/d12 Prop. D2 (a) (potentiality and commutativity EXACT; associativity CITED [MR2411404]
+      and PROVED exactly over the 1120 A2 planes, d12-a S2); on W, dim V_W(h) = 9 and Phi -> v(Phi)(X) = (Phi/z, d_1 Phi, ..., d_8 Phi)(X) is an
+      isomorphism onto C^9 for each X in W.
+ (H5) LR8/p1 Lemma P1 (REPORT r2), read exactly: for each of the nine rays m, with N_m, eps_m, r_*(m) of the certified sheet lemma, CONSTANT SET 1
+      (P/cluster/e8-run1/e8-sheet/results/e8-sheet.m 666a6ef0, r_* = 1.768e-39 overall at ray 35; BALL, D-12), and r > 0 with
+      |u(X(tau)) - y0|_inf < r_*(m)/2 on U_r = {|tau| < r} (no explicit r), for Re h < 0: (a) the sheet (BALL; on the clean rays' half-disc H_m
+      only the Rouche part, with Re((-1)^m Lambda) > 7/5 there by hand, p1-disc), (b) Pi_m converges absolutely, is holomorphic on U_r x {Re h < 0}
+      and may be differentiated under the integral sign (HAND, with the clean rays' Cauchy step onto the 1/75 detour), (c) Pi_m satisfies
+      eq:QDEtau on U_r in ALL EIGHT twisted directions (HAND; Step 1 = the E8 sheet equation through the CITED chain [MR1606165,
+      brini2025dubrovin, MR2070050] with the E8 normalisation (node 3, c = 2 with its sign) checked exactly; Step 2 = the exact form of
+      lem:E6exact on the E8 curve, which uses the INPUT H-C3 (D-11: P_0(mu; u(X)) = prod over the 240 roots, by construction); Steps 3-5 the
+      contour argument), (d) Pi_m continues uniquely to an element of V_W(h), holomorphic on W x {Re h < 0}; its 1-jet is Part B's recipe.
+ Take nu = 1 (H3), h = 2/z, Re h < 0.
+ (1) The 1-jets of J^X.  J^X(tau, z) = z 1_0 + tau + O(tau^2) (the J-function on the twisted span with tau_0 = 0: the terms with n >= 2
+     insertions of tau are O(tau^2)), i.e. the E8 form of eq:E6IJX / eq:E7IJX:
+          J^X_0(0) = z,  d_g J^X_0(0) = 0,  J^X_c(0) = 0,  d_g J^X_c(0) = delta_gc   (g, c twisted).
+     By (H1), (H2), J^X_c is the component c of J^OP, a formal solution of the QDE with this 1-jet.  A formal solution of the QDE with the
+     string equation is determined by its 1-jet: z d_g d_k Phi = C^0_gk Phi/z + sum_m C^m_gk(tau) d_m Phi expresses every second derivative,
+     and, differentiating, every higher derivative at 0 through lower ones (this is also why each tau-coefficient of J^OP is a Laurent
+     polynomial in z, so it may be evaluated at z != 0).  By (H4), for each z != 0 the analytic solution with this 1-jet exists on a convex
+     wall-free neighbourhood of 0; its Taylor series is a formal solution with the same 1-jet, hence equals J^X_c.  So J^X_c converges near 0
+     and is that analytic solution.
+ (2) By (H5) (b), (c), each Pi_m is holomorphic on U_r and solves the QDE there in all eight twisted directions.
+ (3) Phi := Pi_m - sum_c B_{m,c} J^X_c is holomorphic on U_r (shrunk to the ball on which the J^X_c converge) and solves the QDE.  Its 1-jet
+     vanishes: Phi(0) = Pi_m(0) - B_{m,0} z = 0 and d_g Phi(0) = d_g Pi_m(0) - sum_c B_{m,c} delta_gc = 0, by the definition of B and (1).  The QDE
+     and the string equation express all second derivatives of a solution linearly, with holomorphic coefficients, through Phi and its first
+     derivatives, so Psi := (Phi, d_1 Phi, ..., d_8 Phi) satisfies d_g Psi = A_g(tau) Psi with holomorphic A_g (entries C^0_gk/z^2 and C^m_gk/z);
+     along each segment s -> s tau in the ball, Psi solves a linear ODE with Psi(0) = 0, hence Psi = 0.  So Phi = 0 on U_r.
+ (4) Both sides lie in V_W(h): Pi_m by (H5) (d), the J^X_c by (H4) (continued along the convex tube W from a neighbourhood of xi, which W
+     contains).  They agree on the nonempty open set U_r n W; by (H4) a solution on W is determined by v(Phi) at one point, so they agree on W.
+     For general nu use (H3).  QED.
+ A formal alternative (not needed; E7 v-rev6 m5): the Taylor series of Pi_m at 0 is a formal solution with the 1-jet row m of B, and
+ sum_c B_{m,c} J^X_c is a formal solution with the same 1-jet, so they are equal as formal power series; as Pi_m's series converges and det B != 0
+ by (iii) (proved independently of (i)), J^X = B^-1 Pi as formal series, which converges on U_r.  This uses only that the QDE's coefficients are
+ convergent power series at 0, not the existence part of (H4).
+ Numerical confirmation of (i): m6-jet (decision W-1, outside the certified radius; NUM, not used).  No E8 J^OP data exist in the project.
+
+3.4 Proof of Proposition B (ii) (EXACT, m6B-exact.wls S3).
+ B_{m,0} = Pi_m(0)/z and B_{m,c} = d_c Pi_m(0) are Lemma B2.  The factorisation is a rewriting: the row m carries q^m/60, the column c the
+ factor G_c, and the constant entry is Xi_{m,0} = 1, Xi_{m,c} = -w^[m]_c.  Machine-exact: Part B's recipe (with Part B's own iotaB and
+ e^{i pi (h-1) m} = q^m (-1)^m), the entrywise closed forms (with w^[m]_c = |C_c| cos(2 pi m f1(c)) in Q(zeta_120)) and the factorised form (with
+ the hand table of Xi, sqrt5 = GD's representative) agree pairwise in 81/81 entries, as identities in (h, q, z): the Gamma functions are the formal
+ symbols GG[a, d] = Gamma(a + d h), 0 <= a < 1, after the exact shifts Gamma(x+1) = x Gamma(x); the rational functions of h, q, z and the GG's
+ are compared over Q(zeta_120), numerators reduced modulo Phi_120; 0 refusals.  Xi from the insertions = the hand table, exactly.
+
+3.5 Proof of Proposition B (iii) (HAND; every step also checked exactly, m6B-exact S2, S4).
+ (a) Cosine form.  Xi = C . diag(1, -1, -30, -20, -20, -12, -12, -12, -12) with C_{m,c} = cos(2 pi m f1(c)) (C_{m,0} = 1), since
+     Xi_{m,c} = -|C_c| cos(2 pi m f1(c)); the diagonal has determinant (+1) 30 . 20 . 20 . 12^4 = 2^13 3^5 5^3 (eight negative entries).
+     With s = (-1)^m, c4 = cos(pi m/2), t = cos(2 pi m/3), p = cos(2 pi m/5), p' = cos(4 pi m/5), the columns of C are
+     (1, s, c4, t, s t, p, p', s p', s p) for (1, [-1], [4], [3], [6], [5], [5'], [10], [10']), because (-1)^m cos(pi m a) = cos(pi m (1 - a))
+     for every integer m and real a ((-1)^m cos(pi m a) = (1/2)[cos(pi m (1 + a)) + cos(pi m (1 - a))] and cos(pi m (1 + a)) = cos(2 pi m -
+     pi m (1 - a))): a = 2/3, 4/5, 2/5 give cos(pi m/3) = s t, cos(pi m/5) = s p', cos(3 pi m/5) = s p.  With alpha = cos(2 pi/5) = (sqrt5 - 1)/4 and
+     beta = cos(4 pi/5) = -(sqrt5 + 1)/4 (alpha + beta = -1/2, beta - alpha = -sqrt5/2), the rows (s, c4, t, p, p') are
+        m = 0: (1, 1, 1, 1, 1);  8: (1, 1, -1/2, beta, alpha);  10: (1, -1, -1/2, 1, 1);  17: (-1, 0, -1/2, beta, alpha);  18: (1, -1, 1, beta, alpha);
+        26: (1, -1, -1/2, alpha, beta);  35: (-1, 0, -1/2, 1, 1);  49: (-1, 0, -1/2, alpha, beta);  51: (-1, 0, 1, alpha, beta).
+ (b) Parity change of basis.  Replace the column pairs (1, s), (t, s t), (p, s p), (p', s p') by ((x + s x)/2, (x - s x)/2) (the even and odd parts
+     E, O; tE, tO; pE, pO; p'E, p'O); this is C' = C T with det T = (-1/2)^4 = 1/16.  On the even rays (0, 8, 10, 18, 26) the odd columns vanish,
+     on the odd rays (17, 35, 49, 51) the even columns and c4 vanish.  Moving the even rays and the even columns (E, c4, tE, pE, p'E) first is a row
+     permutation (1,2,3,5,6,4,7,8,9) with 2 inversions and a column permutation (1,3,4,6,7,2,5,8,9) with 6 inversions, both even, so
+     det C' = det(Even) det(Odd) with
+        Even (columns 1, c4, t, p, p'):  (1,1,1,1,1), (1,1,-1/2,beta,alpha), (1,-1,-1/2,1,1), (1,-1,1,beta,alpha), (1,-1,-1/2,alpha,beta);
+        Odd (columns 1, t, p', p):       (1,-1/2,alpha,beta), (1,-1/2,1,1), (1,-1/2,beta,alpha), (1,1,beta,alpha).
+ (c) Even block.  R0 - R10 = (0, 2, 3/2, 0, 0) and R18 - R8 = (0, -2, 3/2, 0, 0) (replacing R0 and R18 leaves the determinant unchanged).  The
+     Laplace expansion along these two rows (positions 1, 4) and the columns c4, t (positions 2, 3), sign (-1)^{1+4+2+3} = +1, gives
+     det(Even) = det((2, 3/2), (-2, 3/2)) . det((1, beta, alpha), (1, 1, 1), (1, alpha, beta)) = 6 . (beta - alpha)(2 - (alpha + beta))
+               = 6 . (-sqrt5/2)(5/2) = -15 sqrt5/2.
+ (d) Odd block.  R51 - R49 = (0, 3/2, 0, 0); expanding along it (position (4, 2), sign +1):
+     det(Odd) = (3/2) . det((1, alpha, beta), (1, 1, 1), (1, beta, alpha)) = (3/2)(alpha - beta)(2 - (alpha + beta)) = (3/2)(sqrt5/2)(5/2) = 15 sqrt5/8.
+ (e) Hence det C' = (-15 sqrt5/2)(15 sqrt5/8) = -1125/16, det C = det C'/det T = -1125, and det Xi = 2^13 3^5 5^3 . (-1125) = -2^13 3^7 5^6
+     = -279936000000.  (Machine: the same value over Q(sqrt5) from the hand table and over Q(zeta_120) from the computed matrix.)
+ (f) det D_k = 60^-9 = 2^-18 3^-9 5^-9, so det(D_k Xi) = -1/(2^5 3^2 5^3) = -1/36000; det D_q = q^{0+8+10+17+18+26+35+49+51} = q^214.  By
+     (ii), det B = Gamma(-hbar)^-9 det D_q det(D_k Xi) det G, which is the stated formula; machine-exact three ways: (1) multilinearity on the
+     recipe's own structure (recipe = diag(q^m/30) kappa diag(s_j) exactly in 81/81, kappa = [1 | w^[m]] constant, det kappa = det Xi, s_0 =
+     G(-h,0)/z, s_c = h G(1-h, n_c/30)); (2) the factorisation; (3) the direct determinant of the canonical recipe matrix (formal Gamma symbols;
+     21.8 s).  FactorList of det B: only -1, 36000^-1, q^214, z^-1, Gamma(f - h/2) (f >= 0) and Gamma(-h)^-9 [S5].
+ (g) Nonvanishing.  Let Re hbar < 0.  The constant -1/36000 != 0; q^214 = e^{214 pi i hbar} != 0; 1/z = hbar/(2 nu) != 0; every numerator Gamma has
+     an argument f - hbar/2 with f in {0, 1/2, 1/4, 3/4, 1/3, 2/3, 1/6, 5/6, 1/10, ..., 9/10} (f >= 0) and Re(f - hbar/2) = f - Re(hbar)/2 > 0, so it
+     is finite, and nonzero as Gamma has no zeros; Gamma(-hbar) is finite and nonzero as Re(-hbar) > 0.  Hence det B != 0.  The same holds for
+     every hbar not in [0, oo): a numerator argument f - hbar/2 is a nonpositive integer only for hbar = 2(f + n) >= 0, and -hbar is a nonpositive
+     integer only for hbar in Z_{>=0}; and hbar != 0.  So the zero set of det B in {Re hbar < 0} is EMPTY, and there is no non-monomial Laurent
+     factor in q whose zeros would have to be removed (brief 2 (a)).
+
+3.6 Proof of Proposition B (iv) (HAND).
+ B is a product of the entire factors q^m, 1/Gamma(-hbar) and 1/z = hbar/(2 nu) with the functions Gamma(f - hbar/2), f >= 0 (f = 0 or an age
+ fraction), whose poles are at hbar in 2f + 2 Z_{>=0} subset [0, oo).  At hbar = 0 the double pole of Gamma(-hbar/2)^2 is cancelled:
+ hbar Gamma(-hbar/2)^2/Gamma(-hbar) -> -4, so B_{m,0} = q^m hbar Gamma(-hbar/2)^2/(120 nu Gamma(-hbar)) -> -1/(30 nu), while B_{m,c} -> 0 as
+ 1/Gamma(-hbar) -> 0.  The poles at the positive even integers can be partly cancelled by the zeros of 1/Gamma(-hbar).  Invertibility off [0, oo)
+ is 3.5 (g).  (Holomorphy on Re hbar < 0 also follows from Lemma P1 (b).)
+
+
+4. MACHINE CHECKS (folder LR8M6/m6-B; logs in logs/; sha256 of every file in SHA256SUMS.txt)
+-------------------------------------------------------------------------------------------
+Runner: bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT <script> > logs/<log> 2>&1, LIMIT 540 (300 for the probes).  Scripts
+locate themselves from First[$ScriptCommandLine]; the project root is an optional argument (default G:/My Drive/Projects/TypeECRC); no scratchpad
+path is hard-coded (E7 m8).  Every input is bound by sha256 and checked at the start of the script that reads it, with a control.  A control
+counts as detected only through a CERTIFIED nonzero (m6B-exact: an exact nonzero; or a difference equal to ONE Gamma monomial times an exact
+nonzero element of Q(zeta_120)(h, q) with z = 2/h -- a nonzero function, as Gamma has no zeros and h, e^{i pi h} are algebraically independent;
+or two single-monomial expressions with different orders at an exact point h0, Gamma having simple poles exactly at the nonpositive integers and
+no zeros) or (m6B-num) a numerical violation stated with its size; reducer refusals are counted separately (E7 v-rev6 m6).
+
+m6B-exact.wls (sha256 260e32c120405cf7918c9d71cb9402fdbe988098f47235843530a19ed5cd5b84) -> logs/m6B-exact-2.log (RUN OF RECORD):
+  106 PASS lines = 86 checks + 20 controls (20 of 20 detected, all certified), 0 FAIL, 0 reducer refusals, ALL CHECKS PASSED; 31.2 s kernel
+  time, 539 MB peak.  EXACT.  Writes data/B.m (fail-closed: data/B.FAILED.m unless all pass; stale outputs deleted at the start).
+  S0  13 inputs bound by sha256 (control: a wrong binding); Phi_120; sqrt5 and its sign (control: -sqrt5); the sector basis, ages (all ages 1),
+      centralisers, class sizes, self-inverse classes, eta_X, irreps; V = 2 (control: 2'); M M^-1 = 1; the ray order = Part B's chosen = O2's
+      rows of R (with the O2 consumer checks) = d12's ray order; Part B's recipe, paths (1/25 upper detour, clean rays on R) and branch in the
+      code of e8lg-rays.wls, and the same recipe in eklg-k2.wls (Part K's B), as text.
+  S1  u(xi) = cfpt and Lx from the orbit data; L_W = Lx M^-1 integer with det 1 (control: -xi); the curve's degrees; D1 = dPe; C_30 a component
+      (control: the notebook sign lambda = +Lambda); the eight insertions as exact quotients (zero remainders), their structure, a_c = |C_c|/2,
+      = e8lg-ins.m = iotaB, none vanishing (control: L_W columns [5] <-> [5'] exchanged); the special points of C_30 exactly = Part B's list.
+  S2  w^[m] = |C_c| cos(2 pi m f1(c)) for all sixty m; clean read-offs w^(2), w^(2') (control: ray 17 is not w^(2)); w^[0] = w^(1); Xi = the
+      hand table; the cosine form, the column relations, alpha, beta, the hand table of C, the parity matrix T, the block form, the even and odd
+      blocks step by step, the permutation signs, det C' = -1125/16, det C = -1125, det Xi = -2^13 3^7 5^6 over Q(sqrt5) and over Q(zeta_120);
+      D_k, det(D_k Xi) = -1/36000; det D_q = q^214; Xi^-1 (controls: a sign flipped in Xi; a wrong ray order).
+  S3  Euler's Beta integral (Integrate); the shift rule; the formal symbols separate different functions (control, by orders at h0 = 2/5);
+      the detour geometry (1/25 < pi/60, 6/5 < pi/2) and the convergence condition (|n|/30 <= 4/5 < 1); the Gamma arguments of every monomial;
+      recipe = entrywise closed form = factorised form, {81, 0, 0} each; non-vacuity (nonzero entries per column {9,9,5,9,9,9,9,9,9}).
+      Controls (certified): wrong ray order (single monomial); [5] <-> [5'] and [10] <-> [10'] exchanged (orders -1 vs 0 at h0 = 2/5, 1/5); the
+      insertion of [5'] used for [5] (orders 0 vs -1 at 2/5); a sign flipped in Xi_{17,[3]} (single monomial); the opposite branch e^{-i pi h m}
+      (single monomial, coefficient (q^-8 - q^8)/(60 z)); and the check that the opposite branch is invisible on the ray m = 0 only.
+  S4  the recipe's row/column structure (81/81); det kappa = det Xi; det B by multilinearity, by the factorisation and by the direct determinant
+      of the canonical recipe matrix (21.8 s), all equal to the closed form.  Controls (certified, single monomial): wrong ray order (sign); a
+      sign flipped in Xi; q^213 for q^214; the opposite branch (q^-214).
+  S5  the Gamma arguments of B (numerators f - h/2, f >= 0; the denominator Gamma(-h) only); FactorList of det B.
+  OUT the exported B(hbar, z), B^-1 (B^-1 B = 1) and det B equal the checked forms exactly (81/81).
+m6B-num.wls (sha256 9f6451f7c5fbd35534e698d33bbcec116f46d9997b698062020f63c5e0e69670) -> logs/m6B-num-2.log (RUN OF RECORD):
+  50 PASS lines = 41 checks + 9 controls (9 of 9 detected, numerical violations with sizes), 0 FAIL, ALL CHECKS PASSED; 3.4 s, 126 MB.  NUM.
+  Inputs bound: data/B.m 2f18d3ad... (status CERTIFIED, producer sha256 260e32c1...), GD, e8lg-rays.m, Part B's closed-mode log, the nine per-ray
+  files and their nine logs (hashes = work/MANIFEST.sha256; each run ended ALL CHECKS PASSED with the right mode).  At Part B's point nu = 1,
+  z = -10/7 + i/7, h = -140/101 - 14 i/101 (the rows of B span 9.5 orders of magnitude there, |q^m| = e^{0.4355 m}):
+  N1  row-relative |B - Bclosed| < 1e-40 (40-digit data), |B . diag(1, M) - BclosedX| < 6.7e-40 (39.2 digits); thresholds 1e-35.  Controls:
+      rows 8 <-> 10 (1.76), columns [5] <-> [5'] (1.27), [10] <-> [10'] (1.33), Xi_{17,[3]} sign-flipped (1.79), each > 1e-3.
+  N2  det B = Det[Bclosed] to 1e-30; |det B| = 1.4855305692501767179e36 = Part B's printed 1.48553056925017671e36 to 1e-15; the closed form =
+      q^214 Det[D_q^-1 B] (numerical, row-scaled) at h = -1/50 - i, -3/10 + 2i/7, -7/3 + i/9, -1/7 - 5i to <= 2.1e-59; and = the unscaled Det at
+      the first three (<= 5.6e-60).  (At -1/7 - 5i the rows span 348 orders of magnitude and the unscaled 60-digit Det is meaningless: run history.)
+  N3  the nine per-ray files (mode i = ray chosen[[i]], h of record, eps = 1e-8): |Pi(0)_quad/closed - 1| <= 6.1e-40; max |central difference
+      - closed|/|h Pi(0)| from 7.4e-15 (ray 35) to 2.3e-13 (ray 0); Part B's stored symbolic closed forms = data/B.m to <= 2.3e-59 |h Pi(0)|;
+      the seven special rays' detour-below runs give the same derivatives (<= 2.3e-13); the clean rays 17, 49 carry no detour.  Controls: the
+      opposite branch on the ray 8 (1061); the ray 10's Pi(0) against the ray 8's closed form (3.2); Part B's [5]-difference on the ray 0
+      against the [5'] closed form (0.48 |h Pi(0)|); the [3]-difference on the ray 17 against minus the closed form (7.4 |h Pi(0)|).
+Probes and diagnostics (not of record): t0-env.wls -> logs/t0-env.log (5.4 s: load times; one insertion; Integrate's Beta form; Gamma does not
+accept Interval arguments, so no ball enclosures of Gamma values are available here and the certified controls use the exact criteria above);
+m6B-numdiag.wls -> logs/m6B-numdiag-1.log (the determinant diagnostic of run 1, below; under 70 s by the log timestamps).
+TOTAL kernel time of the final runs: 34.6 s; all runs including development and diagnostics: about 2.5 kernel-minutes (one kernel at a time).
+
+
+5. RUN HISTORY (failures as they were)
+-------------------------------------
+- t0-env.wls: a probe; no PASS/FAIL lines of record.
+- m6B-exact run 1 (logs/m6B-exact-1.log, script copy m6B-exact-run1.wls.txt sha256 5970d115...): 103 PASS lines = 83 checks + 20 controls,
+  0 FAIL, ALL CHECKS PASSED, 30.3 s.  Run 2 (of record) adds three checks (Part B's paths and branch in its code; the detour geometry; the
+  convergence condition), sharpens one check label (chi_V(g^m) marked as hand), and adds the statement fields to data/B.m.  Nothing else changed;
+  the data/B.m of run 1 (sha256 833140cf...) was replaced by the run-2 file (the stale output is deleted at the start).
+- m6B-num run 1 (logs/m6B-num-1.log, script copy m6B-num-run1.wls.txt sha256 efbd8a89...): 46 PASS lines (39 checks + 7 controls), 3 FAIL.
+  (a) Two controls NOT detected: "rows 8 <-> 10 exchanged" (1.8e-8) and "Xi_{17,[3]} sign-flipped" (3.3e-7), against the threshold 1e-3.  Cause:
+      the deviation was normalised by the GLOBAL maximum of Bclosed, but the rows scale like |q^m| = e^{0.4355 m} (row maxima from 10^-0.3 to
+      10^9.2), so a change confined to the small rows 8, 10, 17 is invisible against the row 51.  This is the brief's warning about large entries
+      (E7 k-main run 1).  Fix: ROW-relative deviations, for the controls AND for the N1 checks (a strengthening of N1: each row is now compared
+      against its own maximum, at the same threshold 1e-35); the four controls then give 1.27-1.79.
+  (b) "det B = Det of the numerical matrix at four further h (1e-40)" FAILED at the fourth point h = -1/7 - 5i (|closed/Det - 1| = 1.0).
+      Diagnosis (m6B-numdiag.wls, logs/m6B-numdiag-1.log): at that point |q^m| = e^{5 pi m}, the rows of B span 348 orders of magnitude, and the
+      unscaled numerical Det is meaningless: at 60 digits Det[B] = 9.0e1468 + 6.9e1468 i, at 150 digits 3.7e1461 - 2.5e1461 i (Mathematica's
+      LUDecomposition reports a badly conditioned matrix), while q^214 Det[D_q^-1 B] = 3.4186e1461 - 3.2785e1461 i = the closed form to 58.7
+      digits at 60 and to 148.7 digits at 150.  A numerical-method failure, not a mathematical one (the exact checks S4 prove the closed form).
+      Fix: the numerical determinant is computed row-scaled, q^214 Det[D_q^-1 B], at all four points (same points, same threshold 1e-40), and the
+      unscaled Det is still checked at the first three points (|Im h| <= 1); the unscaled values at all four are printed.  (E7 used the same four
+      points with rows spanning at most 10^61, which is why the unscaled Det sufficed there.)
+  Run 2 (of record): 50 PASS lines, 0 FAIL, ALL CHECKS PASSED.  No threshold was relaxed and no point removed.
+
+
+6. WHAT IS NOT ESTABLISHED HERE, INPUTS, CAVEATS, NOTES
+-------------------------------------------------------
+- (i) rests on LR8/p1 Lemma P1 and its inputs (3.3, H5): the certified sheet lemma (BALL, constant set 1, e8-sheet.m 666a6ef0), the INPUT H-C3
+  (D-11; it enters Lemma P1 (c) Step 2, hence Prop. B (i), and also D2 (c) and Pi = R T: E7 v-rev6 m7), the cited Dubrovin-Zhang / Dubrovin
+  duality / shift chain (CITED, not consulted by me), the clean rays' Cauchy step (HAND, p1-disc).  It rests on thm:E8main with rmk:E8inputs,
+  Tseng's theorem, and LR8D4/d12 D2 (a) (associativity cited and proved).  I did not re-derive any of these.  The radius r of U_r is not
+  explicit (r_* = 1.768e-39 in |u - y0|); the continuation to W uses flatness, not a radius.
+- The 1-jet of J^X (the E8 form of eq:E6IJX) is that of the J-function by definition; NO E8 J^OP data exist in the project (brief 2 (e)), so
+  unlike E7's m6B-jet it is not checked here on data; m6-jet checks Prop. B (i) numerically (decision W-1; NUM, outside the certified radius).
+- No independence of the detour is claimed beyond tau = 0 and beyond P1's clean-ray Cauchy step; the closed forms at tau = 0 do not depend on
+  the detour (3.2 (3)).
+- NOTE (Part B's independence of the nine rows).  The brief (1.4) says Part B checked EXACTLY that the chosen nine rows are independent; the code
+  of e8lg-rays.wls (S2: MatrixRank[normRow /@ N[Bcl], Tolerance -> 10^-10] == 9 && Abs[Det[Bcl]] > 10^-40) is a 40-digit numerical test.  The
+  exact statement is now det Xi = -2^13 3^7 5^6 != 0 (Prop. B (iii)), which also gives the zero set of det B in hbar (empty in Re hbar < 0).
+- NOTE.  Part B's "special" list (computed in e8lg-rays.wls as Chop[N[cofactor, 50], 10^-30] == 0) is confirmed EXACTLY (S1).
+- NOTE.  w^[m] = (|C_c|/2) chi_V(g_c^m) (the w-vector of the 2-dimensional virtual character g -> chi_V(g^m)); at mu = 1 (ray 0) the read-off is
+  w^(1), at the clean rays w^(2), w^(2').  Not used.
+- NOTE (from LR8/p1, unchanged): eq:E8A9 is printed with +mu^106; in the Lambda convention the data give -mu^106.  Not used by B.
+- The numerical confirmations (m6B-num.wls; the probes) are significance arithmetic, not interval arithmetic; no step of the proofs uses them.
+- Outside this task (for m6-K, m6-asm): the Gamma-reflection reductions (the E8 eq:E6IOPside: B Gamma_X in rational form) are m6-K's K-RED; the
+  B of Part K's code (eklg-k2.wls Brow, with k = 30 and Part B's iotaB) is Part B's recipe [text check, S0], hence exactly the B of this report
+  [S3].  For the assembly: B is invertible on all of {Re hbar < 0} (indeed off [0, oo)), so lem:E6Iconn's use of prop:E6IB(iii) carries over
+  verbatim to Lemma E8-CONN and B contributes no exceptional set to Omega' or to the theorem; only the framings Gamma_X, Gamma_Z, ch_Z can
+  (brief 2 (c)).
+
+
+7. data/B.m (an Association; Get[...] returns it)  sha256 2f18d3adcd68f609d599e65e942b383e0b8889856dec534f88ddc1ab964c1066
+---------------------------------------------------------------------------------------------------------------------------------
+"status" ("CERTIFIED: written by m6B-exact.wls after ALL CHECKS PASSED ..."), "scripts" (<|"m6B-exact.wls" -> 260e32c1...|>), "inputs" (the 13
+project paths -> sha256), "checks" (counts), "note", "statementLemmaB1", "statementLemmaB2", "statementPropB";
+"rays" {0, 8, 10, 17, 18, 26, 35, 49, 51}, "rayOrder", "special" {0, 8, 10, 18, 26, 35, 51}, "clean" {17, 49}, "kOfRay" (30 x 9), "qExp" (= rays);
+"sectors" (classNames), "sectorOrder" (tau-columns), "ages";
+"insertions" (iota_c on C_30 as Laurent polynomials in the symbol mu), "insertionsList" ({n, a} lists, = Part B's iotaB), "insertionsVariable";
+"w" (9 x 8, w^[m]_c with Sqrt[5]), "Xi" (9 x 9, Sqrt[5]), "XiConvention", "XiInv", "detXi" -279936000000, "Dk" (I/60), "detDk", "detDkXi" -1/36000,
+"DqOfHbar" (diag(E^(I Pi hbar m))), "detDq" E^(214 I Pi hbar), "Gdiag" (in hbar, z);
+"BofHbarZ" (B in the symbols hbar, z; Gamma[...] heads, q = E^(I Pi hbar)), "BofNuZ" (the same with hbar = 2 nu/z), "BinvOfHbarZ" (B^-1),
+"detB", "detBofNuZ", "BformalGG", "detBformalGG" (formal form: GG[a, d] = Gamma[a + d hbar], 0 <= a < 1, after the shifts; q the symbol
+e^{i pi hbar}; w = e^{2 pi i/120} modulo Phi_120; z a symbol), "gammaForm" (this documentation), "zeroSetDetB".
+Columns are tau-columns; Part B's "BclosedX" is the x-column version (B_{m,0}, B_{m,(1..8)} . M).  m6-jet: evaluate BofHbarZ at a numeric hbar
+and z = 2 nu/hbar (nu = 1); m6-asm: Xi, D_q, D_k, G or BformalGG for exact work.
+
+
+8. INPUTS (read only; sha256 verified in the scripts at their start)
+-------------------------------------------------------------------
+ P/scripts/data/e8/e8-group-data.m          4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+ P/scripts/data/e8/e8-orbits.m              f4eb6bb437bf7f28cd70171114f41edec105ac816b8ce8806771614e9588a285
+ P/scripts/data/e8/e8lg-ins.m               6ca0ff86a14d46743efb125bb191b7b6478d14fd4fb00a03cb2c147f7db061a1
+ P/scripts/data/e8/e8-prep.m                9cad2e38d74930de6fb8f613c01bdd96abeac48d9570ea429d3a04ec4bb76429
+ P/scripts/data/e8/curveE8-op.m             e2a7413da3863472a890e6ae7506c9294edd2da6f81347989f6943fd57f94f93
+ P/work/eki/data/e8lg-rays.m                d7732b22b7a4d00181f129343b93798c59274ef15c965c15c4d3ecc7520238e8
+ P/work/eki/e8lg-rays.wls                   cab5ae097d3ab6a8b164620f71361c42dc080e02e37e319c54bfad65f9cf2911 (read as text)
+ P/work/eki/e8rays-tail3.wl                 eb216bfe7101a2f0fb1dc72d68580cb90302d6df119f52208d82b626f90390c8 (bound; the S3 tail of e8lg-rays.wls)
+ P/work/eki/eklg-k2.wls                     fe021b9cc1b4c86afac189a252c86deeed06cc0c35780a3e0aaef315d13873b2 (read as text)
+ P/work/route2e8/o2/s215/data/e8-s215.m     83a5311a94052cc4d750bbe153c7c63e7610e29f492ed44adfa67fcdb8a5836a (rows of R; consumer checks)
+ P/work/route2e8/lr8d4/d12/data/d12.m       0c72a3bdd17c198e8f2b45af1eeee22a2efa195a6ee81da479e79b73e9f8d305 (ray order; D2 statement)
+ P/work/route2e8/lr8/p1/REPORT.txt          80328faeea59476ef7dbe99071a3a5c05086938224bb25e44d4786a28ecb619c (Lemma P1, cited)
+ P/work/route2e8/lr8d4/d12/REPORT.txt       2bed714e5480dbf53ff8df91ff70c7d1f73f1ca51b0241d70b02991cb092e787 (= LR8D4/SHA256SUMS.txt; D2 (a), cited)
+ m6B-num.wls also: P/work/eki/logs/e8lg-rays3-closed.log 3304cf43...; P/work/eki/data/e8lg-rays-num1..9.m d7a3d429..., 3017036e..., 056309a2...,
+ dcc5e0a6..., 8ed79ed8..., b81a8a4d..., fadf0370..., 7320f580..., 5dd9c1cc...; P/work/eki/logs/e8lg-rays4-1..9.log 8175e566..., 0be13fd6...,
+ 95eda230..., 35597a54..., 14741841..., 26132f61..., 522d77ee..., 1d277be6..., 05de6412... (all as in P/work/MANIFEST.sha256); data/B.m 2f18d3ad....
+ Read, not executed: main_E_backup.tex Section 15 (eq:E8classes, eq:E8w, eq:E8cres, eq:E8P, eq:E8A9, lem:E8OP, eq:E8iota, lem:E8ins,
+ thm:E8main, rmk:E8inputs); E7M6/m6-B (REPORT.txt, m6B-exact.wls, m6B-num.wls, logs), E7M6/v-rev6 REPORT section 6; E7T sec17-01 (rmk:E7Ihomog,
+ eq:E7IJX, def:E7IU, lem:E7Iconn) and sec17-02 (def:E7Irays to rmk:E7Iwk); E6T sec16-01, sec16-02; LR8/README.txt; LR8D4/d12 REPORT sections 0-3.
+
+
+9. FILES OF THIS FOLDER (sha256 in SHA256SUMS.txt)
+-------------------------------------------------
+ REPORT.txt (this file); m6B-exact.wls (frozen, of record), m6B-exact-run1.wls.txt (run-1 version); m6B-num.wls (frozen, of record),
+ m6B-num-run1.wls.txt (run-1 version); m6B-numdiag.wls (diagnostic); t0-env.wls (probe); data/B.m; logs/m6B-exact-1.log, m6B-exact-2.log (record),
+ m6B-num-1.log (3 FAIL, diagnosed), m6B-num-2.log (record), m6B-numdiag-1.log, t0-env.log.
+ RE-RUNNING (Git Bash, from this folder): bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 m6B-exact.wls > logs/m6B-exact-N.log 2>&1,
+ then the same with m6B-num.wls (which binds data/B.m by its sha256: a re-run of m6B-exact.wls reproduces it byte for byte only if nothing
+ changed).

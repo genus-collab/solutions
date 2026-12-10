@@ -1,0 +1,177 @@
+E8 IRITANI FORM, PART A -- DAY 0: THE LOCAL DIAGNOSTICS, THE FIRST STANAGE BUNDLES, THE INTEGRATOR PORT -- COMMON BRIEF (9 Oct 2026)
+
+PROJECT = G:/My Drive/Projects/TypeECRC   (Git Bash: "/g/My Drive/Projects/TypeECRC"; READ ONLY: never write, move or delete anything
+          under it; never run a script that lives under it except the runner of section 3.  The E8 inputs in the project root
+          (E8SpecCurve.nb, DictFileRed.bin, SolFileE8Red.bin, E8v5.nb, ade.dat, roots/) are read-only, are read IN PLACE only by the
+          local-only steps named below, and are NEVER copied and never shipped in a bundle.)
+E8S0    = PROJECT/work/route2e8/s0   (Stage 0, read only: BRIEF-S0.txt; bk/, trk/, coef/, op/, lr/ with REPORT.txt, scripts, data, logs;
+          plan/PARALLEL-PLAN.txt = THE PLAN: its sections 2 (the table), 3 (the bundle anatomy and the bundles B1-B11), 4 (the local
+          diagnostics L1-L17), 6 (the decisions) and 7 (the risks) are binding for your role)
+E8D0    = <scratch>/scratchpad/e8d0
+          (Git Bash: <scratch>/scratchpad/e8d0)
+          Each agent writes ONLY in E8D0/<role>/.  The main session copies the results into PROJECT/work/route2e8/<role> and the
+          bundles into PROJECT/scripts/ afterwards.
+
+0. THE DECISIONS OF THE USER (9 Oct 2026, binding)
+ D1  the direction d = (2,1,1,2,1,1,1,3) (x-coordinates in the project's node order; levels C-+ 199, E2&E1 200, E4&E5 201, p8 202,
+     E5&E6 203, p1 204, E6&E7 206, p7 210; <2 rho, d> = 1824).  Every size, schedule and sample count is for this d.
+ D2  T1 = 6 for the certificate, provisionally (extended by whole units if the enclosures need t0 > 5).
+ D4  the forced-coefficient Picard-Lefschetz hypotheses as E8S0/op/REPORT.txt states them (H1-H7, H9, H10, H12 hold exactly; H8 by the
+     sheet lemma, H11 by the certificate).
+ D5  the nine rays are pinned at packaging with E8S0/bk/rays-pin-e8-DRAFT.txt, ordering {0,35,18,17,49,10,8,51,26} (stage 4; not now).
+ D6  rigorous primes: 20 primes + 2 spares under the direct bound (E8S0/coef).
+ D7  the weight tables are REGENERATED from PROJECT/scripts/data/e8/e8-orbits.m (dominant weights with multiplicities) by W-orbits in
+     every bundle and checked against the counts 240, 2160, 6720, 17280 and the dimensions 248, 3875, 147250; locally they are also
+     checked against PROJECT/roots/Weights*.dat by sorted-row checksums (read in place).  Nothing from roots/ is copied.
+ D8  the curve-data check: one local T_k pass at one checkpoint (after the track returns; the script is prepared now).
+ D9  the track runs as ONE sequential Stanage job (variant B) with every track7 acceptance rule inline.
+ Sheet lemma (plan D3 (a),(b)): certify parts (a)-(c) on the detoured path for all nine rays and part (a) also on the closed upper
+     half-disc for the clean rays 17 and 49 (the real-axis period equals the detoured one by Cauchy); evaluate BOTH constant sets (the
+     all-order row bound, and the v0-scaled first-order constants with v0 = 1e-12 if that bound is valid: state the inequality) in the
+     same box pass and report both r_*.
+ Later (not today): the band-type closures of the quintic-arm gaps, K1 completeness (the hand lemma is primary), the thimble pilot
+     before the full array, the scheduling under the 20-kernel cap.
+
+1. THE BUNDLE ANATOMY (every bundle; the models: PROJECT/work/route2e7/cert7/cluster/e7-coef, PROJECT/work/route2e7/thim7/cluster/
+   e7-thim7-trk, PROJECT/work/route2e7/cert7/cluster/e7-track-final -- read their job.sbatch, submit.sh, status.sh, run-guarded.sh,
+   tc-launch.wls, README and reuse the text; PROJECT/cluster/<same names> hold the copied-back runs with their timings)
+ - Self-contained folder <bundle>/ packed as <bundle>.tar.gz; every path from SLURM_SUBMIT_DIR; the data it reads inside (the project
+   layout under work/ and scripts/data/ as the scripts expect it, with work/TCWORK-ROOT.txt); NO root inputs (D7).
+ - tasks.tsv (one line per task; every column the task needs); job.sbatch: #SBATCH --array=0-N%20 (THROTTLE, default 20, counting every
+   bundle the user may run at the same time), --time and --mem set explicitly (batch partition: default 8 h, max 96 h, default memory
+   4016 MB; Stanage kills over-limit jobs), an in-kernel guard below each (TC_MEM_BYTES below --mem; the in-kernel time limit below
+   --time); the task's result file is its checkpoint (an existing result is never recomputed; FORCE=1 overrides); long tasks also
+   checkpoint inside (say where).
+ - A dependent assembly / collect / CRT job (afterany or afterok, as the step needs); submit.sh {pilot|all|todo|ids ...} that refuses
+   while its jobs are queued or running, refuses without wolframscript, takes SBATCH_EXTRA for partition and account, and chains the
+   dependent job; status.sh (done / failed / started / missing per task); run-guarded.sh (start-up marker, 20 s stagger by index in the
+   first wave, up to 3 attempts); every script that launches wolframscript loads the module itself:
+   MODULE_LOAD="${MODULE_LOAD:-Mathematica/13.2.1}"; module load "$MODULE_LOAD"; keeps MODULE_LOAD and WOLFRAMSCRIPT overrides; checks
+   command -v wolframscript and fails at once if missing; submit.sh checks the same before submitting.
+ - README.txt: what the bundle computes, the tasks, the timings (kernel-h, wall at 20), what to adjust (partition, account), how to
+   submit / resume / check, what must come back and the ONE tar command for the copy-back plus the unpack line into
+   PROJECT/cluster/<bundle>, and the local steps that follow.
+ - Every Mathematica script: one PASS or FAIL line per check, negative controls that must fail, a SUMMARY line, a nonzero exit on
+   failure; scripts locate themselves from First[$ScriptCommandLine]; ASCII only; wolframscript arguments never start with "-".
+ - TESTS before you report: bash -n on every shell script; submit.sh and job.sbatch with STAND-IN sbatch/squeue (a private bin/ with
+   fakes on PATH: the selection, ordering, %20, --time, the chaining, both refusals); job.sbatch run locally on ONE truncated task (a
+   TEST mode of the task script that limits the work to about a minute and keeps every check that does not need the full run: the
+   guarded start, the result/checkpoint files, the skip on rerun, the status output); the tar unpacks into a fresh folder and the same
+   tests pass from there.  Write down every test and its log.
+
+2. THE ROLES (five agents in parallel, one kernel each; then the reviews)
+ coef   THE BUNDLE e8-coef (plan B1, rows S2.1-S2.5; E8S0/coef: e8coef-lib.wl, e8-taskproto.wls, e8-size.wls, e8-bound-sketch.wls,
+        e8-modpoint.wls, REPORT.txt).  (1) L1: run e8-size.wls with d = (2,1,1,2,1,1,1,3): K_m = (1824, ..., 0), N = 3720 (the first
+        multiple of 120 >= 2 K_0 + 1), 18400 coefficients; data e8-size.m.  (2) L2: write the packaged exact e8-bound.wls (the direct
+        bound of E8S0/coef/REPORT.txt with Ceiling[log2], integer sums, the Vandermonde-norm enclosure for zeta120; the Rouche part
+        dropped; the exact data checks T_l(dims) = C(248, l), Disc(dims) = 0, D(Lambda; xi) = 337500 (2 - Lambda)^5 (2 + Lambda)^4; it
+        reads SolFileE8Red.bin IN PLACE: LOCAL ONLY, one run of about 3-5 min), data e8-bound.m: the coordinate bound 2^574.8 (or what it
+        gives), the prime list (31-bit primes p = 1 mod N, 20 + 2 spares; the product > 2 x bound + 1, checked).  (3) L12: the shared
+        module e8weights.wl (the four orbits generated by reflections from e8-orbits.m, the multiplicities, the counts and dimensions
+        checked; locally also the sorted-row checksums against roots/Weights*.dat read in place) used by the task script instead of any
+        root input.  (4) The bundle: tasks.tsv with 88 tasks x 8 (prime, embedding) units; e8coef-task.wls (per unit: the family route to
+        order 9 at the N circle samples q = c0 omega^i with the checks of plan row S2.3 -- J invertible at every sample, order-10
+        coefficient 0 and order-9 = -337500 at every 48th sample, a_9 constant, a_0 = the exact product at all coefficients, no
+        aliasing, the sharp extremes --, the inverse DFT, the unit result file task-pP-jJ.m, an in-task values checkpoint every ~1000
+        samples and resume from it; a TEST mode for the local test); e8coef-prime.wls (the 32 x 32 Vandermonde combination per prime ->
+        coord-pP.m, run as the last unit of the prime or in the dependent job); e8coef-crt.wls (CRT under the bound; the exact checks of
+        plan row S2.5; -> e8-coef.m); job.sbatch (array 0-87 %20, --time 04:00, --mem 8G, TC_MEM_BYTES 6 GB, in-kernel limit 3.5 h);
+        crt.sbatch (afterany, --mem 10G, guard 8 GB); submit.sh pilot = ONE task (8 units of the first prime) first, then all / todo;
+        README with the measured rate (0.326 s per sample desktop; Stanage x 0.76 by the E7 factor) and the timings (per unit 20 min,
+        per task 2.06 h, 164-181 kernel-h, 9 h wall at 20 kernels).  Tests as in section 1 (the truncated task: ~40 samples, the DFT
+        on the cheap a_0 circle values for one m).  Deliver E8D0/coef/out/e8-coef.tar.gz and E8D0/coef/REPORT.txt.
+ sheet  THE BUNDLE e8-sheet (plan B2, rows S2.16-S2.18; E8S0/bk: e8sheet-bench.wls, REPORT.txt sections on the sheet lemma, data, logs;
+        the E7 certificate PROJECT/work/route2e7/rE7/e7-sheet.wls with its log logs/e7-sheet-3.log and the lemma lem:E7Isheet in
+        PROJECT/work/writeup/parts/sec17-02-partB.tex; the ball library vt-arith.wl of the certified E7 tracker, PROJECT/cluster/
+        e7-track-final/.../vt-arith.wl or scripts/e7-iritani's copy).  The design of section 0.  Per box (400-bit balls): the lower
+        bounds of |A_9| and of the eight |Lambda_30 - Lambda_j| and |Lambda_30| by the linear factors, the upper bound F for both constant
+        sets, r(u), C(u), Re((-1)^m Lambda_B), |Lambda_B -+ 2|; per block the minima and the box count.  tasks.tsv: the ~120 blocks
+        (ray, eps, block index; the box list generated inside the task from these); e8sheet-block.wls (a block of ~5000 boxes, ~10 min;
+        result file per block; a TEST mode of ~100 boxes); e8sheet-asm.wls (the exact facts E1-E4 of E8S0/bk inside it; the minima over
+        the blocks; the exact end bounds; r_*(ray), C_*(ray), D_ray, gamma, r_* overall, for both constant sets; a MISSING block fails
+        the assembly; the data file and the lemma's table); job.sbatch (array %20, --time 01:00, in-kernel 40 min, --mem 4G, guard 3 GB);
+        asm.sbatch (afterok); submit.sh pilot = one block per ray (9 tasks); README.  Non-vacuity: the test includes a control box at a
+        special point (r = 0) and the two controls of e8sheet-bench.  Deliver E8D0/sheet/out/e8-sheet.tar.gz and REPORT.txt.
+ track  L3, L4, L5 AND THE BUNDLE e8-track (plan B3, rows S1.1-S1.6; E8S0/trk: trk-lib.wl, trk-m1..m6.wls, REPORT.txt; E8S0/op/data/
+        e8op-labels.m (the exact gradients) and REPORT.txt; the E7 model PROJECT/work/route2e7/track7: track7-lib.wl, track7-run.wls
+        (TAG MODE TEND BUDGET; init / cont; the state file every 20 accepted steps), track7-init.wls, track7-events.wls, the logs
+        track7-run-A1/A2.log, track7-events.log, and the status-log entries of 5 Oct 09:26 in PROJECT/context/plans/
+        zippy-conjuring-pnueli.md).  (1) L3: the exact slopes (Lambda_0/2) w^(alpha).(M Cinv d) for d from the stored gradients, the
+        V_0 condition (pairwise distinct imaginary parts within each cluster), seconds.  (2) L4: re-measure along d: the TrFund loss
+        rate (trk-m1 E5; predicted 4.8 digits per unit t), the polynomial root loss at t = 1, 2, 4, 10, 20 (trk-m2/m6), the slopes at
+        t = 20 against the levels 199-210: fix the precision schedule p(t) and the checkpoint-polynomial rule with the measured margins.
+        (3) L5: the nine segment lifts at T = 1e-4 along d (trk-m4 modes, two runs): the labels and walls confirmed against op's exact
+        ones.  (4) The bundle: e8track-lift.wls (the start job: the nine lifts; or the L5 files shipped as data, say which), e8track-run.wls
+        TAG MODE TEND BUDGET (variant B: the sequential track on [1e-4, 20] with EVERY track7 acceptance rule -- Newton converged,
+        correction < 1/50, |Delta arg| <= 1/10, distinct roots, prod u_a = -D(0; X)/c to 1e-30 --, the state file every 20 accepted
+        steps, resume with cont, the precision schedule of L4 with the loss measured at the critical points as track7 did), e8track-check.wls
+        (the 17 checkpoints: the polynomial by the Weyl-denominator series at the checkpoint precision, the bijection to 1e-30, the p vs
+        p + 60 stability, the nine wall Newtons at p + 40, the cancellation-free cross-evaluation, the digits lost), e8track-events.wls
+        (the events scan of plan row S1.5), e8track-lift5.wls (the lifts at T = 5 for the PL check), e8track-curvecheck.wls (D8: the one
+        T_k pass at one checkpoint, to run LOCALLY after the copy-back; prepared and syntax-checked, not run); job scripts: start.sbatch
+        (lifts), track.sbatch (--time 08:00, --mem 4G, guard 3 GB, budget 7.5 h, re-submission with cont documented), check.sbatch (array
+        0-16, afterok), events.sbatch (afterok), lift5.sbatch (array 0-8); submit.sh, status.sh, README (what comes back: the state file,
+        the 17 checkpoint records, the event list, the lifts, the logs).  Tests: the runner locally for a couple of minutes from the L5
+        lifts (a few accepted steps, the state file written, cont resumes it) and the stand-in tests of section 1.  Deliver
+        E8D0/track/out/e8-track.tar.gz and REPORT.txt with the L3-L5 results and the schedules.
+ thim   THE E8 THIMBLE INTEGRATOR (plan row S1.7, the bundles B4 e8-thim-basis and B5 e8-thim-trk as far as the drivers exist; risk R1,
+        decision D11).  Sources: PROJECT/work/route2e7/thim7 (e7thimble.wl, its drivers thim7-*.wls, logs, and cluster/e7-thim7-trk: the
+        job layout), the status-log entries of 5 Oct 10:40-13:20 (the three findings: the singular wall Newton at the ray points and the
+        local model e7tCritStart; the normalisation = the ONE-BRANCH integral; the tail constants: for E7 24 A integer and 12 turns),
+        E8S0/trk/trk-lib.wl (the character layer, du, the fibre Newton), E8S0/op (the exact special points, labels, the local root
+        systems 5A1/4A1, the ray m = 0 where beta^- is itself a wall and m_beta = -2, the closed forms Pi_m(0) = e^{i pi h m} G(-h,0)/30,
+        the ray decompositions R(q)), E8S0/trk/REPORT.txt F8.  Write e8thimble.wl: the E8 character layer (u, du, d^2u by the chain rule
+        through the power sums: the 8x8 gradient and the 8x8x8 Hessian), the fibre Newton with 8 equations, the taut-string geometry,
+        e8tCritStart at the nine special points (the local model with Phi_* and the critical point at distance O(sqrt t); the m = 0
+        case), the tail with the constants DERIVED for the Coxeter number 30 (state the derivation), the normalisation /30, and a
+        PANEL-LEVEL CHECKPOINT (the partial sums and the current panel written to a file at a stated cadence, resumable), so that no
+        tracked thimble is lost whole (R1).  Drivers: the basis-thimble driver (label, t, the Richardson set), the ray-thimble driver
+        (the direct thimbles at a special point at t = 1e-3, 1e-4, both detour sides), the tracked-thimble driver (class file + t).
+        VALIDATE one basis thimble at t = 1e-4 for one label against op's closed form (agreement O(t^2), say what you expect and what you
+        get; ONE run up to 1200 s is allowed for this measurement) and MEASURE the cost (the factor f against E7's 48 s per thimble at
+        t = 1e-4 on this desktop).  Write the bundle skeletons e8-thim-basis (tasks.tsv for the 72 basis + ~50 ray thimbles; the class
+        tasks need B3's state file: documented, not shipped) and e8-thim-trk (pilot = one class at the nine t; all; the t-list to be fixed
+        from B3's events) with job.sbatch (--time 08:00, --mem 8G, guard 6 GB, the panel checkpoint), collect.sbatch, submit.sh, status.sh,
+        README; stand-in tests.  Deliver E8D0/thim/ (the library, drivers, skeletons, logs) and REPORT.txt with f and the open items.
+ k1x    THE EXACT K1 FIELD LAYER AND THE BUNDLE e8-k1x (plan B8, rows S2.19-S2.21, decision D10; E8S0/bk/REPORT.txt section EXACT K1 and
+        e8k1-patterns.wls; the E7 model PROJECT/work/route2e7/lr7/p2: e7k1x-lib.wl, its scripts and REPORT.txt; PROJECT/work/eki/
+        eklg-clustersp.wls (argument 8, the F_p run; its log PROJECT/work/eki/logs/eklg-clustersp-8.log), eklg-frame.wls, eklg-k2.wls (S3:
+        the K2 identity), the data PROJECT/work/eki/data/e8lg-frame.m, e8lg-fix.m, e8lg-mkformula.m, e8lg-clustersp.m, e8lg-k2.m,
+        PROJECT/scripts/data/e8/e8-group-data.m).  Port the field layer to K = Q(i, sqrt5) (canonical forms; the quaternion generators of
+        S0; the nine irreducibles as symmetric powers / products of the two 2-dimensional ones; the Galois control sqrt5 -> -sqrt5
+        exchanging the conjugate cluster pairs); e8k1x-build.wls (S0-S2 over K, d <= 29), e8k1x-pattern.wls (one of the 8 predicted
+        patterns: the Schubert charts, the chart equations over K, Solve over Q-bar and conversion to K, the exact verification: ideal
+        G-stable, contains n, R/I = C[G] of dimension 120, V(I), uniqueness), e8k1x-analyse.wls (the fixed-point data, [R_rho] by
+        localisation, M_K, the comparison with the candidate e8lg-mkformula.m and with the F_p data e8lg-clustersp.m, the McKay isometry,
+        the K2 identity with the exact M_K); the bundle: build.sbatch -> array 0-7 (afterok) -> analyse.sbatch (afterok); --mem 8G / 4G /
+        8G with guards; submit.sh, status.sh, README.  Tests: the field layer's unit tests locally (arithmetic, canonical forms, the
+        group over K: 120 elements, the character table reproduced, the Galois control), a truncated build (small d) within 540 s if
+        possible, the stand-in tests.  ALSO write E8D0/k1x/LEMMA-A-E8.txt: the hand lemma of completeness for E8 (lr7/p2's Lemma A
+        transcribed: the fixed locus of the torus on the 2I-Hilbert scheme = the curve C and eight isolated points, with the fixed-point
+        count argument of eklg-frame.wls), in plain text with Unicode mathematics, every step with its justification, for the write-up.
+        Deliver E8D0/k1x/out/e8-k1x.tar.gz and REPORT.txt.
+ review (after coef and sheet) ADVERSARIAL REVIEW of ONE bundle each (coef or sheet): unpack the tar into a private folder, read every
+        file, and try to find: a path that is not from SLURM_SUBMIT_DIR; a read of a root input or of anything outside the bundle; a
+        missing module load or wolframscript check; a task that cannot resume or whose result is not its checkpoint; --time/--mem
+        without an in-kernel guard below them, or a guard above the request; a check that can pass vacuously (a control that cannot
+        fail; a comparison of two quantities from the same suspect intermediate); an aliasing or sample-count error (coef: N against
+        2 K_0 + 1, the circle scaling c0, the DFT indexing; sheet: the cover rule, eps per ray, the half-disc, a box crossing a special
+        point); a wrong constant (coef: the prime list, the bound; sheet: the constant sets); the throttle and the dependency chain;
+        the README's timings against the measured rates.  Re-run the stand-in tests and the truncated task yourself (one kernel).
+        Classify BLOCKING / MAJOR / MINOR with the exact evidence (file, line, text); write E8D0/review-<role>/REPORT.txt.
+
+3. RULES FOR EVERY AGENT
+- Mathematica only through: bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args] > <log> 2>&1,
+  LIMIT_SECONDS <= 540 (thim: one validation run <= 1200 s; coef: L2 <= 600 s), the Bash tool timeout 600000 (1300000 for those two).
+  ONE kernel at a time per agent.  A run that outlives its limit by minutes is not killed and no second kernel is started: report it.
+  A run that prints nothing for over a minute may be waiting for the licence server: report, do not kill.  13.0 on Windows here, 13.2.1
+  on Stanage: write nothing version-specific; ASCII only; And @@ / Or @@ over a nested Table stays unevaluated (Flatten first); a Module
+  initialiser cannot refer to an earlier local of the same Module; IntegerSqrt does not evaluate in 13.0; Dt is protected.
+- Never weaken a check; report failures as they are; every PASS shown non-vacuous by a control.  Judge runs by their logs.
+- Never write under PROJECT.  Never copy a root input.  Create files with the Write tool (bash heredocs break on apostrophes).  You
+  cannot write .md files: use .txt.  Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save your progress and
+  return "partial".  No Monitor tools, no chained background jobs, no messages to the main session.  Read what you need, not whole trees.
+
+4. OUTPUT
+E8D0/<role>/REPORT.txt: what you read, what you ran (script, log, seconds), the results of your diagnostics with the numbers, the bundle's
+contents and its tests (each with its log), the timings you assume with their source, what is open; and the structured result.

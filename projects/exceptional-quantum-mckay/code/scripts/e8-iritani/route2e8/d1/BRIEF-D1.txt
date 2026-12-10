@@ -1,0 +1,142 @@
+E8 IRITANI FORM, PART A -- DAY 1: THE THIMBLE CLASSES, THE TRACKED-THIMBLE BUNDLE, THE TRACKER PORT, TWO LOCAL CHECKS -- COMMON BRIEF
+(10 Oct 2026)
+
+PROJECT = G:/My Drive/Projects/TypeECRC   (Git Bash: "/g/My Drive/Projects/TypeECRC").  READ ONLY: never write, move or delete anything under
+          it; never run a script that lives under it except the runner of section 4.  The E8 inputs in the project root (E8SpecCurve.nb,
+          DictFileRed.bin, SolFileE8Red.bin, E8v5.nb, ade.dat, roots/) are read-only, are read IN PLACE only by the local-only step named
+          below (role checks, D8), and are NEVER copied and never shipped in a bundle.
+SP      = <scratch>/scratchpad
+E8D1    = SP/e8d1   (this day's folder; each agent writes ONLY in E8D1/<its folder>/; the main session copies results into the project)
+E8D0    = SP/e8d0   (day 0's working folders, read only: the development sources of the day-0 bundles, e.g. E8D0/track/bundle/e8-track,
+          E8D0/thim/src, E8D0/coef; also archived in PROJECT/work/route2e8/d0: README.txt, reports/, bundles/, d0-records.tar.gz)
+E8S0    = PROJECT/work/route2e8/s0   (Stage 0, read only; plan/PARALLEL-PLAN.txt = THE PLAN: rows S1.4, S1.8, S1.11-S1.14, S2.6-S2.11,
+          bundles B4, B5, B7, local items L6, L7, L9 are this day's; trk/REPORT.txt (T3, T6, F8, F9), op/REPORT.txt and op/data/e8op-labels.m
+          (labels, walls, rays, R(q)), coef/REPORT.txt (rows 6-7))
+
+0. THE USER'S DECISIONS IN FORCE (binding)
+ D1  d = (2,1,1,2,1,1,1,3) (levels C-+ 199, E2&E1 200, E4&E5 201, p8 202, E5&E6 203, p1 204, E6&E7 206, p7 210; <2 rho, d> = 1824).
+ D2  T1 = 6 for the certificate, provisionally.   D4 the PL hypotheses as E8S0/op/REPORT.txt states them.   D5 the ray pin at packaging.
+ D7  the weight tables are regenerated from scripts/data/e8/e8-orbits.m in every bundle (the shared module e8weights.wl); nothing from roots/.
+ D9  the track as one sequential Stanage job (done).   D11 the tracked thimbles: a PILOT before the full array.
+ 10 Oct: r_c = 1/75 (sheet lemma, certified); e8-coef with 12 primes (done: exact coefficients); the thimble reading of "both detour sides"
+     accepted; the e8-thim-basis FIX ROUND 2 (the per-task 1-jet comparison only for |t| <= 1/10000; the collection's new C4 at t = 1/1000;
+     PROJECT/work/route2e8/thimfix2/README.txt): its driver files are the current ones.
+ 10 Oct, the user agreed to this day: (1) the thimble classes (S1.8), (2) completing e8-thim-trk (B5) with a t-list from the events,
+     (3) the tracker port (S2.6 L7, S2.8 L6, S2.9 with the survey bundle e8-track-survey, B7), (4) two local checks (D8 = S1.4, and check
+     (8) of the e8-coef CRT), each built, reviewed adversarially and fixed.  The rigour review of the tracker port (S2.10) is a LATER, separate
+     workflow; nothing is submitted to Stanage by any agent (the user submits).
+
+1. WHAT EXISTS NOW (the first full Stanage run, copied back; read in place, copy into your folder what your tests need)
+ PROJECT/cluster/e8-run1/   (Mathematica 13.2.1 on Stanage; every task log passed except the three thimbles fixed in fix round 2)
+   e8-track/results/state-B.m (16.9 MB: the track on [1e-4, 20], 1048 accepted steps, 1049 samples, 40-digit u and z), track-B.done,
+     e8-track-events.m (67 same-argument events in t = [0.002036, 1.970], 75 anti-alignments, 52 real-axis crossings; the asymptotics),
+     e8-track-plot.tsv, checkpoints/ (17: t = 1/1000, 1/100, 1/10, 1/2, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20), lifts/, lifts-small.m,
+     lifts-big5.m; logs/ (track-B.log, events.log, cp-*.log, lift5-*.log).  The bundle as shipped: PROJECT/scripts/e8-track.tar.gz.
+   e8-coef/work/route2e8/coef/data/: e8-coef.m (the EXACT coefficients b_{m,k} in Z[zeta120], coords per m a (2 K_m + 1) x 32 integer array,
+     K = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0); CRT on 12 primes ALL CHECKS PASSED, reproduced on the desktop), coord-p*.m (12),
+     e8-size.m, e8-bound.m; logs/crt.log.  Bundle: PROJECT/scripts/e8-coef.tar.gz.
+   e8-thim-basis/: the 136 thimbles (results, logs, the collection); bundle (fix round 2) PROJECT/scripts/e8-thim-basis.tar.gz.
+   e8-sheet/results/e8-sheet.m (the sheet lemma, CERTIFIED).
+ PROJECT/work/route2e8/d0/bundles/e8-thim-trk.tar.gz : the e8-thim-trk SKELETON of day 0 (classes.txt: the 17 (label, level) pairs from
+   op's R(q) rows; tlist.txt: E7's nine times, PROVISIONAL; selftest task 0; the class-file interface in work/route2e8/thim/e8thim-trk.wls;
+   it ships the PRE-fix e8thim-drv.wl: replace it by the fix-round-2 file).
+ MEASURED STANAGE RATES (run 1, 13.2.1, against the desktop's 13.0): thimbles 0.55 x desktop (T[5](1/10000): 585 s against 1064 s; the nine
+   basis thimbles at 1/10000: 556-1444 s; all 136 in PROJECT/cluster/e8-run1/e8-thim-basis/logs); the track 6.75 s per accepted step at 91
+   digits (10.3-16.3 on the desktop), 7.86 s on [1/10, 20]; sheet boxes 76 ms (119 desktop); coef 0.051 s per sample (0.105 desktop).
+ ON STANAGE the user keeps the tarballs in ~/TypeECRC/scripts and unpacks them there: every README's submit and copy-back commands start
+   with  cd ~/TypeECRC/scripts  (copy-back: ONE tar command, plus the unpack line into "/g/My Drive/Projects/TypeECRC/cluster/<name>").
+ THE E7 MODELS (read only): PROJECT/work/route2e7/thim7 (thim7-taut, thim7-tautq, thim7-classes, thim7-trk, thim7-cluster, thim7-analysis:
+   the -body files are the sources; data/thim7-taut-<label>-L<level>.m the class files; logs/; jobs-taut.txt, runq-taut.sh;
+   cluster/e7-thim7-trk), PROJECT/work/route2e7/cert7/tracker (tracker-v3-e7r: README-v3.txt, VERSIONS.txt, vt-arith.wl, vt-core.wl,
+   vt-events.wl, vt-wall.wl, vtrack-start.wls, vtrack-job.wls, vtrack-assemble.wls, e7-def.wl, e7-start-theory.wls, make-e7-defdata.wls,
+   e7-coefballs.wls, tests/, data/), PROJECT/work/route2e7/cert7/cluster/{e7-track (the survey bundle), e7-track-final}, cert7/rigour
+   (E7's rigour review of the port: BRIEF.txt, reports/ -- read the findings: the same pitfalls must not recur), cert7/final-check,
+   PROJECT/cluster/e7-* (E7 copy-backs with timings).
+
+2. THE BUNDLE ANATOMY AND THE TESTS: exactly E8D0/../e8d0/BRIEF-D0.txt section 1 (read it), with the Stanage folder of section 1 above.
+
+3. THE ROLES
+ROLE classes  (plan row S1.8; a new Stanage bundle e8-thim-classes)
+ Goal: the taut-string classes of the 17 (label, level) pairs of e8-thim-trk/classes.txt along the E8 track (state-B.m), with the branch q
+ continued -- the E8 port of E7's thim7-taut / thim7-tautq (and thim7-classes for the pairs).  Read the E7 sources and logs and E8S0/trk
+ (T6: the design; the E7 lesson: its first |q| comparison failed spuriously because it compared the direction instead of the modulus).
+ - Code: work/route2e8/thim/e8thim-mkclass.wls (+ work/route2e8/thim/e8thim-class.wl if a library is needed), on top of the day-0
+   integrator e8thimble.wl (v4) and the FIX-ROUND-2 driver library e8thim-drv.wl (from PROJECT/scripts/e8-thim-basis.tar.gz).  Do NOT change
+   e8thimble.wl; if a change is unavoidable, bump e8tVersion, keep the behaviour of the basis and ray drivers, and justify it.
+ - Output per class: data/classes/e8thim-class-<label>-L<level>.m (label with ' written p) holding every key that BOTH consumers read:
+   (i) e8-thim-trk's driver work/route2e8/thim/e8thim-trk.wls (its header gives the format), and (ii) the tracker's defdata maker (E7's
+   make-e7-defdata.wls reads thim7-taut-<label>-L<level>.m: "nb", "finalBends", "events", "a", and checks that the classes of one label at
+   different levels give the same canonical list after the shift by D = (level - k0)/2 lifts).  State the format in the code header and in
+   REPORT.txt (role tracker reads it).
+ - Checks per class: E7's, ported (say which), each with a control; the canonical-list consistency across the levels of one label in the
+   collection job.
+ - Measure locally: one class truncated (<= 540 s) and ONE complete class as the validation run (<= 1200 s; choose a cheap class and say why);
+   put its class file into E8D1/classes/out/classes/ (role trk and role tracker use it).
+ - Bundle e8-thim-classes: tasks.tsv over the 17 classes, job.sbatch (array), a collect job (completeness, the consistency check, the
+   class-file inventory), submit.sh {pilot|all|todo|ids}, status.sh, README (timings from the validation run x 0.55 for Stanage; the copy-back
+   command; then the class files go into e8-thim-trk and the tracker defdata).  All tests of section 2.
+
+ROLE trk  (plan B5, rows S1.11-S1.12; starts after role classes is reviewed)
+ Complete the skeleton PROJECT/work/route2e8/d0/bundles/e8-thim-trk.tar.gz into a submittable bundle (E8D1/trk/out/e8-thim-trk.tar.gz):
+ (a) replace the pre-fix driver files by the fix-round-2 ones (e8thim-drv.wl and any other file shared with e8-thim-basis; diff them).
+ (b) THE t-LIST (decision D11, a PROPOSAL for the user): from the run-1 events (e8-track-events.m, logs/events.log): 67 same-argument events
+     in [0.002036, 1.970]; (0, 1/1000] is free of events.  Choose the times: 1/1000 first; E7's spacing where possible; extend past the last
+     same-argument event 1.970; every time clear of every same-argument event by a stated margin (decide, with reasons, whether
+     anti-alignments and real-axis crossings matter for the straight-ray / ell-path integration and the class at that t, and keep clear of
+     those that do).  E7's times 1/4, 1/2, 5/4, 2 lie 0.0012, 0.014, 0.007, 0.03 from E8 events (0.2512, 0.5141, 1.2572, 1.970).  Write
+     tlist.txt with each time's margin to its nearest event, and say in README that the user confirms it before submit.sh pilot.
+ (c) the classes: classes.txt as shipped; make-tasks.sh; test the driver with the REAL class file of role classes' validation run
+     (E8D1/classes/out/classes/) in TEST mode (a truncated task <= 540 s), plus the stand-in tests.
+ (d) the timings from the run-1 Stanage rates (section 1); the pilot (one class at all times) first; the in-kernel limits and --time; the
+     panel-checkpoint resume across jobs; the full-run cost (kernel-h, wall at 20).
+ (e) README: what the bundle needs before submission (the 17 class files from e8-thim-classes; the confirmed t-list), the pilot, the
+     copy-back command, the local step S1.14 afterwards.
+
+ROLE tracker  (plan S2.6 = L7, S2.8 = L6, S2.9 + bundle B7 e8-track-survey)
+ (a) L7: port cert7/tracker/e7-coefballs.wls to E8: the coefficient balls from PROJECT/cluster/e8-run1/e8-coef/work/route2e8/coef/data/e8-coef.m
+     in the format the tracker reads (E7's tracker/data), with the conjugation symmetry and the checks of the E7 script.  Local, minutes.
+ (b) L6: the TM radius / degree test on these balls (E7's core test: rho = 1/300 n = 40 and rho = 1/100 n = 60 pass, rho = 1/100 n = 40
+     fails); fix rho and n for E8 (exponent range 1824 against E7's 855); the per-step cost.
+ (c) S2.9: port tracker-v3-e7r to E8 (nine labels, degree 9 in Lambda, the 240 walls, 18400 coefficient balls; the start regime (0, 1/10000]
+     with its theory at the two cluster points -- walls alpha_8, alpha_6, alpha_4, alpha_2, theta over +2; alpha_7, alpha_5, alpha_3,
+     alpha_1 over -2; op's exact slopes are the certified targets; evolve tasks on [1/10000, 5/4]; fixed tasks on [5/4, T1 = 6]; the assembly
+     and the verdict).  The E8 defdata: make-e8-defdata.wls from the run-1 track (state-B.m: labels, walls of the lifts, predictors;
+     e8-track-events.m: the reference events), op (slopes, labels) and the CLASS FILES (canonical bend lists; format from role classes).  The
+     17 class files are computed on Stanage later: build and test make-e8-defdata with role classes' validation class file if present in
+     E8D1/classes/out/classes/, otherwise with a synthetic class file in E7's format, and state that the real defdata is made when the class
+     files return.  Read cert7/rigour/reports first: every pitfall E7's review found must be avoided in the port.
+ (d) the survey bundle e8-track-survey (start.sbatch + array %19 + asm.sbatch; models cert7/cluster/e7-track and e7-track-final;
+     CODE-SHA256SUMS.txt), with the anatomy and tests of section 2, tested locally on truncated tasks (the start job truncated, one evolve
+     sub-interval of a few steps, the assembly on the truncated results); the per-run cost from (b) and the local measurements.
+ If the port cannot be completed in one session, finish (a), (b) and every part of (c)-(d) you can with tests, and say exactly what is left.
+
+ROLE checks  (plan S1.4 = L9 = D8; check (8) of the e8-coef CRT)
+ (a) D8, the curve-data check, LOCAL ONLY: one T_k pass at one checkpoint, t = 1/2, 100 digits, along d, from the run-1 checkpoint
+     (PROJECT/cluster/e8-run1/e8-track/results/checkpoints/): P_0(mu; u(X)) = prod over the 240 roots of (mu - e^{<beta, X>}) at the base point
+     and at the 9 x 57 double points (lem:E8disc(c)), with the T_k data read IN PLACE from PROJECT/DictFileRed.bin and SolFileE8Red.bin.  The
+     day-0 track agent prepared this check (find it: E8D0/track, the e8-track bundle; plan row S1.4; trk T3, F9; PROJECT/work/steinberg/nb/
+     nb4-curve.wls and logs/nb4-curve-2.log; PROJECT/work/e8/e8lg-asv0.wls section (B), passAt).  One run <= 900 s, about 2 GB.  Controls.
+ (b) check (8) of e8coef-crt.wls: first fix the two day-0 review findings in a copy of the e8-coef bundle (PROJECT/scripts/e8-coef.tar.gz):
+     MINOR-A (check (8) requires an exact t and critical values to 40 or more digits, otherwise it skips with an INFO line) and MINOR-B (t and
+     the deviation printed with InputForm: one line per check).  Then make data/e8-crit-check.m from the run-1 track (the nine critical values
+     at the checkpoints' exact t, at the precision the checkpoint files hold: check it) and run e8coef-crt.wls FULL on the desktop in a copy of
+     the bundle with the 12 coordinate files of run 1: the critical values are roots of D(Lambda; xi + t d) built from the exact coefficients.
+     Decide the tolerance from the checkpoints' precision at each t (not a fixed 1e-25 if the digits are not there).  Controls (a perturbed
+     critical value fails).  Repack the e8-coef bundle as the new version with the test logs.
+
+4. RULES FOR EVERY AGENT
+- Mathematica only through: bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args] > <log> 2>&1,
+  LIMIT_SECONDS <= 540 (classes: one validation run <= 1200 s; checks: the D8 run <= 900 s), the Bash tool timeout 600000 (1300000 for those).
+  ONE kernel at a time per agent (the desktop allows 6; at most four agents run at once).  A run that outlives its limit is not killed and no
+  second kernel is started: report it.  A run that prints nothing for over a minute may be waiting for the licence server: report, do not
+  kill.  13.0 on Windows here, 13.2.1 on Stanage: nothing version-specific; ASCII only; And @@ / Or @@ over a nested Table stays unevaluated
+  (Flatten first); a Module initialiser cannot refer to an earlier local of the same Module; IntegerSqrt does not evaluate in 13.0; Dt is
+  protected; wolframscript arguments never start with "-"; scripts locate themselves from First[$ScriptCommandLine].
+- Never weaken a check; report failures as they are; every PASS shown non-vacuous by a control.  Judge runs by their logs.
+- Never write under PROJECT.  Never copy a root input.  Create files with the Write tool (bash heredocs only with a quoted delimiter).  You
+  cannot write .md files: use .txt.  Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save your progress and
+  return "partial".  No Monitor tools, no chained background jobs, no messages to the main session.  Read what you need, not whole trees.
+
+5. OUTPUT
+E8D1/<role>/REPORT.txt: what you read, what you ran (script, log, seconds), the results with the numbers, the bundle's contents and its tests
+(each with its log), the timings you assume with their source, what is open; and the structured result.

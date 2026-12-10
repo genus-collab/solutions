@@ -1,0 +1,333 @@
+E7 LARGE RADIUS, STAGE D PART 1 (WORKFLOW 4), AGENT d3-a3: THE A3 CHART (d5) AT p6 OVER THE FULL RANGE OF OFFSETS; THE TAILS OF THE A3 MODEL
+==========================================================================================================================================
+Folder: E7D4/d3-a3 (E7D4 = <scratch>/scratchpad/e7lr4).
+Date: 7 Oct 2026.  Data for workflow 5: data/local-p6.m (tD = 8).  Information only: data/local-p6-t5.m (the same statements for tD = 5).
+
+VERDICT
+ (1) DONE, certified, tD = 8.  For every t >= 8 the A3 chart (d5) at p6 holds on the offset range o := L - 122 in [-8, oo) with explicit majorants
+     (pointwise bounds; levels L >= 114).  On [-127/16, oo) (levels L >= 114 + 1/16) the Cauchy bounds of radius 1/2 in log lambda also hold.
+       Theta_p6(y, delta) = (28/3 + 4e-10) delta^4 + (3/11 + 6e-11) delta^8/y      (y = |lambda| = |Lambda/kappa_p|, exact rationals in the data file),
+       sup |theta_p6| <= Theta(lower end) = 0.272728 < 1/3 for all t >= 8 (Theta(lower) + Theta(upper) = 0.272728 + 1.2e-13),
+       |Phi_ij| <= PhiBar <= 0.20003, own rate delta^4, first correction (4/3) Q6 = -c_p6 certified (|theta - (4/3) Q6| = O(delta^7) at large y).
+     NEW: the Moebius chart is now EXPLICIT.  Its translation is A, the Hessian root of the arm quartic near al2/3 (a one-variable contraction with
+     Lipschitz constant 1.7e-14).  gam, S', c2, S, c1 and lam then follow in closed form.  This replaces the implicit-function chart of LR7/a1 (d5),
+     whose Jacobian 12 lam degenerates as bf -> 0.  It is the same chart: it lies in the uniqueness box of LR7C1/c1-a3 (c1a3-d) near the corner.
+ (2) The lower end L = 114 is FORCED by the method (proved and certified, not a limitation of the bounds).  The A3 parameter is the Moebius invariant
+     lamEx = -bf (1 + iota)^3/(1 - jota)^2 with iota = (al2^2 - 3 al3)/(12 bf) ~ -Q6^2/(12 lambda), so |iota| = e^{-(L - 114) t}/12 (1 + O(delta^3)).
+     Every Moebius chart to the A3 model has this parameter.  Certified:
+       - at L = 114, |theta| >= 0.2386 for every t >= 8 and every arg lambda; the majorant 0.2727 is sharp to 13%;
+       - at L = 114 - 1/16, |theta| > 1/3 for every t >= 64; for every fixed L in [110, 114), |theta| -> oo as t -> oo.
+ (3) IMPORTANT FINDING FOR WORKFLOW 5 (numerical diagnostic with analytic reason; NOT certified here).  The E5&E6 chart of LR7/a1 ((d4) + (d2)) has
+     the reciprocal defect.  Its theta contains -(3/2) log(1 - 3 al') with |al'| = e^{(L - 114) t} (1 + O(delta^3)): it is small only below 114,
+     about 2.08 at 114 for every t, singular on |al'| = 1/3 (L = 114 - log(3)/t), and unbounded above 114.
+     Hence the two charts of the quartic arm do NOT overlap.  The handover E5&E6 -> p6 required by section 3 of the brief cannot be met with these two
+     charts at ANY split level, and no certification effort changes this (section 7).  A remedy is proposed in section 7 (OPEN, not done; it needs
+     a decision).
+ (4) DONE, certified: the tails of the A3 model (the analogue of lem:E6Itails (a), (b)): orders 1/4 at the top and 1/3 (small roots) or 1 (big root) at
+     the bottom, explicit densities, and the ray-integral consequence, finite for -1/3 < Re hbar < 1/4.
+
+Final certified logs (all end with ALL CHECKS PASSED; Mathematica only through work/e6i/run-wl-par.sh, limits <= 540 s, one kernel at a time):
+    d3a3-a.wls  exact identities                  logs/d3a3-a.log   39 checks, 5/5 controls    (1.6 s)
+    d3a3-b.wls  certified bounds (tD = 8)         logs/d3a3-b.log   45 checks, 8/8 controls    (6 s)
+    d3a3-c.wls  tails of the A3 model             logs/d3a3-c.log   17 checks, 3/3 controls    (3 s)
+    d3a3-b.wls 5  information run (tD = 5)        logs/d3a3-b-t5.log 45 checks, 8/8 controls
+    d3a3-d.wls  numerical sanity (NOT a proof)    logs/d3a3-d.log   144 sample points + raw orbit sums, all within the bounds (224 s)
+    explore1.wls, explore2.wls  diagnostics without checks (the explicit chart; the E5&E6 handover, section 7)
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+0. NOTATION, HYPOTHESES AND INPUTS
+ep := e^{-t/2} (called s in LR7C1), delta = ep^2, t >= tD = 8, ep <= epD := 1832/10^5 (certified >= e^{-4}).  Q_k = e^{2 pi i marks_k/48} ep^{2 dd_k}, so
+|Q4| = ep^4, |Q5| = ep^6, |Q6| = ep^8 = delta^4.  At p6: M_p = Q4 Q5^2 Q6^3 (|M_p| = ep^40); lambda := Lambda/kappa_p = M_p lambda_C; offset o := L - 122;
+y := |lambda| = e^{o t};  yh := ep^16/y = delta^8/y = e^{-(8 + o) t}, so yh = 1 at o = -8 for every t and yh -> 0 as o -> oo.
+Base (a1, a2, b3, b2, b1, g) <- (S1, S2, S4, S5, S6, S7) (LR7/a1 (b)); Uu := 1/w3.
+Arm quartic P(v) = v^4 - v^3 + al2 v^2 - al3 v + bf, with al2 = Q6 b2/b1^2, al3 = Q6^2 Q5 b3/b1^3 and bf = M_p w3/b1^4.
+iota = (al2^2 - 3 al3)/(12 bf); jota = (8/3) al2 + (9 al2 al3 - 27 al3^2 - 2 al2^3)/(27 bf); lamEx = -(27/64) I^3/J^2.
+Ups(x) = x/(1 - x).
+Hypotheses and inputs (all from the project, LR7 and LR7C1; nothing new is assumed):
+ (H1) LR7/a1 Lemma 0 (the family F_X is the orbit-sum family; Lambda = Y_3(X) - Y_3(X')): hand proof there.
+ (H2) The E7 Levi form LR7/a1 data/e7-levi.m and the base system (LR7/a1 (a), (b)), re-verified in LR7/a1 and LR7C1/c1-a3 (A1); used as given.
+ (H3) The group data PROJECT/scripts/data/e7 (Cartan matrix, marks, orbits).
+ (H4) The corner table LR7/a1 e7-corners.m (level 122, M_p, c_p6 = -4 Q6/3, lambda* = -27/256).
+ (H5) Only for the consistency statements of section 9: the certified results of LR7C1/c1-a3 (c1a3-b, -d, -e).
+No dependence on R_E7, on the bookkeeping, or on stages C2/C3.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+1. THE EXACT REDUCTION AT p6 (the analogue of lem:E6Ilocal (a)); d3a3-a, exact symbolic identities
+(a) Invariants (A1).  I(P) = 12 bf (1 + iota), J(P) = -27 bf (1 - jota), lamEx = -bf (1 + iota)^3/(1 - jota)^2, and 27 disc P = 4 I^3 - J^2 =
+    -(J^2/27)(256 lamEx + 27).  Under a linear substitution, I and J are multiplied by det^4 and det^6 (generic quartic, symbolic).  I and J are
+    homogeneous of degrees 2 and 3.  The model form X^4 - X^3 Y - lam Y^4 has I = -12 lam and J = 27 lam.
+(b) THE CHART FROM A HESSIAN ROOT (A2; new).  Let p_k(A) be the Taylor coefficients of P at A: p0 = P(A), p1 = 4A^3 - 3A^2 + 2 al2 A - al3,
+    p2 = 6A^2 - 3A + al2, p3 = 4A - 1.  Put h(A) := 8 p0 p2 - 3 p1^2.  It has degree 4 in A, and h(A) = 48 H_P(A, 1), where H_P is the Hessian
+    covariant (checked).  Put T(A) := al2/3 + 2A^2 - p1^2/(8 p0); then T(A) - A = h(A)/(24 p0) and T'(A) = 4A - p1 p2/(2 p0) + p1^3/(8 p0^2).
+    For a root A of h with p0 != 0 define
+        gam := -p1/(4 p0),   Q(z) := p0 z^4 + p1 z^3 + p2 z^2 + p3 z + 1,   S' := -Q'(gam)/Q(gam),
+        c2 := gam S',   S := S' + A c2,   c1 := A/S,   lam := -p0/(S'^4 Q(gam)).
+    THEN, identically in v:  P(v) = Q(gam) [ (v - A)^4 - (v - A)^3 (S - c2 v) - lam (S - c2 v)^4 ].
+    Equivalently, the binary form of P is Q(gam) F_m o g with g = ((1, -A), (-c2, S)) and det g = S'.  This is checked symbolically in free
+    (q0, q1, q3, A) with q2 = 3 q1^2/(8 q0).  It is also a short hand computation: compare the coefficients of V = v - A.  V^1 gives the definition of gam;
+    V^2 is the Hessian condition; V^3 and V^4 follow from those two.
+    Hence, when Q(gam) != 0, S' != 0 and 1 + c2 u_i != 0, the roots of P are M(u_i) with M(u) = (S u + A)/(1 + c2 u) = S (u + c1)/(1 + c2 u), the u_i
+    being the roots of u^4 - u^3 - lam.  By (a), lam = lamEx(P) (J(P) = -27 bf (1 - jota) != 0).  It is also checked directly that
+    -(27/64) I^3/J^2 = -q0/(S'^4 Q(gam)) holds identically.
+    Simplified forms used by the bounds: Q(gam) = 1 + p3 gam + p2 gam^2 + (3/4) p1 gam^3 and Q'(gam) = p3 + 2 p2 gam + 2 p1 gam^2.
+    Write dl := A - al2/3.  Then p1 = 4 bf iota + E1, E1 = 2 al2 dl + 3 dl^2 + 4A^3 - 6 dl A; p2 = 6A^2 - 3 dl; p0 = bf + E0, E0 = A^4 - A^3 + al2 A^2 - al3 A;
+    gam = -(iota + E1/(4 bf))/(1 + E0/bf).  Also -Q'(gam) - Q(gam) = gam - 4A - 4A gam - 2 p2 gam - p2 gam^2 - 2 p1 gam^2 - (3/4) p1 gam^3.
+(c) The Phi terms (A3).  f_i/f_j = M(u_i)/M(u_j) = (u_i/u_j) e^{Phi_ij} with
+        Phi_ij = log((1 + c1/u_i)/(1 + c1/u_j)) - log((1 + c2 u_i)/(1 + c2 u_j))      (as LR7/a1 (d5); principal logs, see section 4).
+    The labelling is u_i := M^{-1}(f_i/b1): the model roots follow the arm roots.  For a root gamma the corner part on the arm {4,5,6} is
+    a456 dlog(f1/f2) + b456 dlog(f2/f3) + c456 dlog(f3/f4) (LR7/a1 (c)).  This is the whole arm part: it is traceless, so it has no W_p = S_4-invariant
+    part.  It equals the model form at lamEx plus dPhi_gamma, with Phi_gamma = a456 Phi_12 + b456 Phi_23 + c456 Phi_34.  Phi_12 = Phi_alpha6 vanishes at
+    the critical point (u_1 = u_2); Phi_23 and Phi_34 do not.
+(d) theta (A4).  With T3 := M_p (sigma3 - R3), w3 = (T3 - lambda)/M_p and x := -T3/lambda: lambda_C = sigma3 - w3 - R3, -w3/lambda_C = 1 + x,
+    bf = -lambda (1 + x)/b1^4, and lamEx/lambda = (1 + x) b1^-4 (1 + iota)^3 (1 - jota)^-2.  So
+        theta_p6 := log(1 + x) - 4 log b1 + 3 log(1 + iota) - 2 log(1 - jota)      (principal logs; LR7/a1 (e))
+    satisfies lamEx = lambda e^{theta}.  The base map is written in nh := lambda/(T3 - lambda) = -1/(1 + x), with 1/w3 = M_p nh/lambda.
+(e) The first correction (A6).  As lambda -> oo, theta -> -4 log b1 - 2 log(1 - (8/3) al2), b1 -> sigma6 (R6 has w3-exponent -1 only).  In the grading
+    Q_k -> et^{dd_k} Q_k this is (4/3) Q6 + O(grade 7) = -c_p6 (e7-corners.m: c = -4 Q6/3, thetaLeading = 4 Q6/3): -4 Q6 + (16/3) Q6.
+    Control: c = -Q6 does not match.
+(f) A3 model (A5): dlog v/dlog lambda = (v - 1)/(4v - 3); critical value -27/256 with the double root 3/4 of largest modulus.
+    Control: 4/27 is not a critical value.
+Controls of d3a3-a: wrong 256 in the discriminant identity; wrong Hessian condition; wrong gamma; wrong critical value; wrong first correction.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+2. THE BASE (the analogue of lem:E6Ilocal (b) for these levels); d3a3-b B1
+STATEMENT.  For every t >= 8 and every lambda with |lambda| >= ep^24 (o >= -12, i.e. L >= 110) consider the map
+    (base, nh) -> (sigma - R(base, Uu), lambda/(T3 - lambda)),   Uu = M_p nh/lambda,   T3 = M_p (sigma3 - R3(base, Uu)),
+on the polydisc |base_j - sigma_j| <= K_j ep^{n_j}, |nh + 1| <= q/(1 - q), q := KT ep^40/y, KT = 1001/1000.  It maps the polydisc into itself and is a
+contraction (weighted max norm, Lipschitz <= 8.06e-29).  Hence it has a unique fixed point, holomorphic in lambda: the base data of the fibre over
+Lambda = kappa_p lambda (1a, 1d; the arm roots are the roots of P).
+The radii {K_j, n_j} (a1, a2, b3, b2, b1, g):
+    {2.00000023, 22}, {2.00067, 20}, {2.0006717, 22}, {2.0006717, 28}, {2.0006717, 36}, {2.00067193, 28}.
+On the polydisc |Uu| <= ep^16/(1 - KT epD^16), |T3| <= KT ep^40 (certified: 1 + |sigma3 - 1| + |R3| <= 1.0003), and |b1 - 1| <= 1.27e-14 at epD.
+Method (as LR7C1/c1-a3 c1a3-e): exact majorant s-polys in ep with non-negative coefficients; each self-map inequality M_j(ep) <= K_j ep^{n_j} holds
+for all ep <= epD because M_j(ep)/ep^{n_j} is non-decreasing.  Control: the a2 radius divided by 4 fails.
+(The base region L >= 110 is larger than the chart needs.  It is used for the certified failure below 114 in section 6.)
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+3. theta_p6: THE MAJORANT, THE t-INDEPENDENT BOUND, THE FIRST CORRECTION; d3a3-b B2-B4
+The arm quantities are written as b-polys: sums c ep^k yh^m with c >= 0 rational and k, m >= 0 rational.  Factors 1/(1 - g) are replaced by the constant
+1/(1 - g(epD, 1)) (g monotone).  Single-variable parts are compressed to one monomial (valid for ep <= epD, exact at epD), and coefficients are rounded
+UP to 25 digits.
+    |b1 - 1| <= 1.0000000000 ep^8,  |b2 - 1| <= 1.0000001 ep^6,  |b3 - 1| <= 1.00034 ep^4,  |b1 - 1 - Q6| <= 1.0000001 ep^14;
+    |al2| <= abar = ep^8 (1 + eB2)/(1 - eB1)^2,  |al3| <= bbar = ep^22 (1 + eB3)/(1 - eB1)^3,  |x| <= KT ep^24 yh,
+    1/|bf| <= (1 + eB1)^4 ep^-16 yh/(1 - q);
+    |iota| <= iotabar = (abar^2 + 3 bbar)/(12 |bf|) = 0.0833333 yh,  |jota| <= jotabar = (8/3) abar + O(ep^8 yh).
+STATEMENT (theta).  For every t >= 8 and every lambda with o >= -8:
+    |x|, |b1 - 1|, |iota|, |jota| <= 1/8 (values at the worst point: 2.0e-42, 1.27e-14, 0.083333, 3.48e-14),
+so the principal-log formula 1(d) holds, and
+    |theta_p6| <= Theta := Ups(q) + 4 Ups(eB1) + 3 Ups(iotabar) + 2 Ups(jotabar) = 9.3333333337 ep^8 + 0.2727272728 yh
+                = (28/3 + 4e-10) delta^4 + (3/11 + 6e-11) delta^8/y.
+    t-independent bound: Theta <= Theta(epD, yh = 1) = 0.272728 (< 1/3).  Theta(lower end) + Theta(upper end) = 0.272728 + 1.18e-13 <= 1/3.
+    Leading form of the true theta: theta = (4/3) Q6 + 3 iota + ... with 3 iota ~ -Q6^2 (b2/b1^2)^2/(4 lambda).  The majorant's delta^4 coefficient
+    28/3 (= 4 + 16/3) does not use the cancellation -4 Q6 + (16/3) Q6 = (4/3) Q6; the sharp form below does.
+STATEMENT (sharp form, the first correction).  |theta - (4/3) Q6| <= Theta2 := 9.3399722503 ep^14 + 0.2727272728 yh + O(ep^24 yh^2) (data file).
+    So at large y, theta = (4/3) Q6 + O(delta^7) uniformly in t >= 8; (4/3) Q6 = -c_p6, own rate delta^4.
+    Control: with the first correction Q6 (c = -Q6) one would need (1/3)|Q6| <= 2 Theta2.  But (1/3) epLo^8 = 4.2e-15 > 2 Theta2(epD, 0) = 9.0e-24 at t = 8.
+Theta at t = 8 and o = -8, -127/16, -63/8, -31/4, -15/2, -7, -6, -4, -2, 0:
+    0.27273, 0.16542, 0.10033, 0.036910, 4.9952e-3, 9.1490e-5, 3.0692e-8, 1.2188e-13, 1.1842e-13, 1.1842e-13.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+4. THE MOEBIUS CHART AND THE Phi TERMS; d3a3-b B5, B6
+STATEMENT (chart).  For every t >= 8 and every lambda with o >= -8:
+  - T maps the disc |A - al2/3| <= RA ep^16, RA = 0.472223, into itself: (2|A|^2 + |p1|^2/(8|p0|))/ep^16 <= 0.23611.  It is a contraction there:
+    |T'| <= 1.69e-14.  So there is a unique Hessian root A in the disc, holomorphic in lambda.  p0 != 0: |E0/bf| <= 1.9e-15.
+  - Q(gam), S', S != 0 (|gam| + eQ <= 0.0834, eQ' <= 1.7e-14, S' >= 0.92308, |S| >= 0.92308), so 1(b) gives the chart and lam = lamEx.
+  - Bounds (all monotone b-polys, stored as functions of (y, delta)):
+        |gam| <= 0.08333333 delta^8/y,   |c2| <= 0.0909091 delta^8/y + O(delta^24/y^2),   |c1| <= 3.6111e-1 delta^4 (= |A|/|S|),
+        |S - 1| <= 1.4545 delta^4 + 0.0909091 delta^8/y + ...      (values at the lower end: 0.08333, 0.090909, 4.58e-15, 0.090909).
+    At o = -8 the chart is near the identity only in the weak sense |S - 1|, |c2| <= 1/11: it scales the small-root triangle by about 1/(1 + iota).
+    In the leading-order picture, S ~ 1/(1 + iota), c2 ~ -iota/(1 + iota), A ~ al2/3.  explore1 confirmed this numerically (root match 1e-80).
+  - Control: the A-disc radius divided by 4 fails.  Control (majorant term dropped): the radius computed without |p1|^2/(8|p0|) is too small.
+STATEMENT (Phi).  The model roots at lam satisfy max|u_i| <= 1 + |lam|^{1/4} and min|u_i| >= min(1, (|lam|/2)^{1/3}) (d3a3-c C5, hand proof).
+Also |lam| = y e^{Re theta} is in [y e^-Theta, y e^Theta].  Put
+        X1 := |c1| (1 + KL3 ep^{-16/3} yh^{1/3}) >= |c1|/min|u|,   X2 := |c2| (1 + KL4 ep^4 yh^{-1/4}) >= |c2| max|u|,
+with KL3 >= (2 e^Theta*)^{1/3} and KL4 >= e^{Theta*/4} rational.  Both are monotone; every yh^{-1/4} is absorbed because |c2| = O(yh).
+X1 <= 1.16e-5 and X2 <= 0.0909 at the lower end (<= 1/2), so 1 + c2 u_i != 0 and the principal logs are valid:
+        |Phi_ij| <= PhiBar := 2 Ups(X1) + 2 Ups(X2) <= 0.7222 delta^4 + 0.99655 delta^4 y^{-1/3} + 0.21411 delta^8 y^{-3/4} + 0.2000000025 delta^8/y,
+        PhiBar <= 0.20003 (lower end), 9.2e-15 (upper end).  |Phi_gamma| <= (|a456| + |b456| + |c456|) PhiBar.
+PhiBar at t = 8 and the offsets of section 3: 0.20002, 0.12133, 0.073593, 0.027079, 3.6693e-3, 6.8708e-5, 1.3473e-7, 5.4180e-10, 2.6249e-12, 2.1792e-14.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+5. RANGES, VALIDITY, MONOTONICITY, CAUCHY BOUNDS (the analogue of lem:E6Ilocal (c) with lem:E6IL); d3a3-b B7, B9
+RANGES (exact): pointwise bounds on Rtilde_p6 = [-8, oo) (levels >= 114); Cauchy bounds on R_p6 = [-127/16, oo) (levels >= 114 + 1/16).  For general tD
+the Cauchy range is [-8 + 1/(2 tD), oo): -79/10 for tD = 5.
+MONOTONICITY (proved).  Every majorant and every validity quantity is a b-poly in (ep, yh) with non-negative coefficients and non-negative exponents.
+This is checked by machine (bMonotone) for every quantity used.  Such a function is non-decreasing in ep and in yh.  At fixed offset o >= -8, ep = e^{-t/2}
+and yh = e^{-(8 + o) t} are non-increasing in t; at fixed t, yh decreases in y.  So each quantity is non-increasing in t at fixed offset and
+non-increasing in the offset at fixed t.  Its supremum over {t >= 8, o >= -8} is its value at (epD, yh = 1), evaluated in exact rational arithmetic
+(fractional powers of epD rounded up by certified roots).  The lower end o = -8 corresponds EXACTLY to yh = 1 for every t, so no exponential enclosure
+enters there.  Thus "at the range ends at t = tD" means here: at (epD, 1) and (epD, 0).
+VALIDITY TABLE (certified values at the lower end o = -8 (= max over the whole range) | the upper end o -> oo | threshold):
+    |x| = |T3/lambda|                     2.04e-42  | 0        | 1/8
+    |b1 - 1|                              1.27e-14  | 1.27e-14 | 1/8
+    |iota|                                0.083333  | 0        | 1/8
+    |jota|                                3.48e-14  | 3.38e-14 | 1/8
+    |E0/bf| (p0 != 0)                     1.88e-15  | 0        | 1/2
+    A-map bound / ep^16                   0.23611   | 0.22222  | RA = 0.472223
+    A-map Lipschitz                       1.69e-14  | 1.69e-14 | 1/2
+    |gam| + eQ (Q(gam) != 0)              0.083333  | 0        | 1/2
+    eQ' (S' != 0)                         1.69e-14  | 1.69e-14 | 1/2
+    |c2|                                  0.090909  | 0        | 1/10
+    |S - 1|                               0.090909  | 1.85e-14 | 1/8
+    X1                                    1.16e-5   | 4.58e-15 | 1/2
+    X2                                    0.090909  | 0        | 1/2
+    Theta                                 0.27273   | 1.18e-13 | 1/3
+    PhiBar                                0.20002   | 9.16e-15 | 1/4
+MULTIPLE ROOTS (B9; certified).  For each t >= 8 the arm has a multiple root at exactly one lambda with |lambda| >= ep^16.  The reason: J != 0, so a
+multiple root occurs iff lambda e^theta = -27/256.  For |lambda| <= 2/25, |lambda e^theta| <= 0.10508 < 27/256.  For |lambda| >= 2/25,
+|e^theta - 1| <= 1.18e-13, so there is no zero outside |lambda + 27/256| < 1/25 and exactly one inside it (Rouche).  This point is the p6 critical
+value of LR7C1.  The chart maps it to the model double root 3/4 (the top pair, f1 = f2).
+CAUCHY BOUNDS (B9).  theta, A, c1, c2, S are single-valued and holomorphic in lambda on a neighbourhood of {o >= -8}: the validity holds with margin.
+About a point of R_p6, a disc of radius 1/2 in log lambda changes the offset by at most 1/(2t) <= 1/16 and has yh <= e^{-t/16 + 1/2} <= 1.  So
+        |d^k theta/d(log lambda)^k| <= k! 2^k Theta(ep, e^{1/2} yh0) <= k! 2^k Theta(epD, 1);   first derivative <= 0.54545,
+and likewise for A, c1, c2, S - 1 with their majorants.  At o = -127/16, t = 8: Theta = 0.16542.
+Phi_ij is holomorphic in (lambda, u) on the model curve.  As a function of lambda it is holomorphic on every disc that avoids the p6 critical value,
+because the model roots branch only there (lam != 0).  The Cauchy bounds with PhiBar(y e^{-1/2}, delta) hold at every point whose log-distance to the
+lifts of log lambda* exceeds 1/2.  This includes every run at distance > 1/2 from the obstacles.  Near lambda*:
+dPhi_ij = sum_{k=i,j} (dPhi/du_k) u_k w_k dlog lam + (dPhi/dc1) dc1 + (dPhi/dc2) dc2, with |u dPhi/du| <= Ups(X1) + Ups(X2) and w_k the model densities.
+As in E6, Phi enters E_P through integration by parts, so only |Phi| is needed there.
+NOTE ON E6 (observation, for the record): E6's lem:E6Ilocal(c) claims Cauchy bounds for Phi_gamma (p1, p5) on discs of radius 1/2 in log lambda.
+Near the corner critical value Phi_gamma is not holomorphic in lambda (the roots v_i branch there).  The claim holds on discs avoiding the critical
+value, which is where it is used (runs on gap centre lines, distance ~pi from the obstacles; E_P at a start uses |Phi|, not its derivative).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+6. WHY THE RANGE CANNOT BE WIDER (lower end); d3a3-b B8, B11
+Mechanism.  |al2| = delta^4 (1 + O(delta^3)) and |bf| = y (1 + O(delta^4)), so |al2|^2/|bf| = delta^8/y = yh: iota ~ -Q6^2/(12 lambda), |iota| =
+yh/12.  The A3 parameter is lamEx = -bf (1 + iota)^3/(1 - jota)^2.  Since lamEx = -(27/64) I^3/J^2 is invariant under Moebius maps of the four arm
+roots, EVERY Moebius reduction to the A3 model has this parameter.  At o = -8 (|bf| = |al2|^2) the al2 v^2 term and the v^4 term distort the
+small-root triangle at the same relative order |v|.  Below, the invariant stops tracking lambda: as |bf| decreases, lamEx/lambda ~ (1 + iota)^3
+grows like yh^3, and lamEx returns to -27/256 at the lower collision E5&E6 (LR7/a1 (d5)).
+Certified (exact rational, all t >= 8, every arg lambda):
+  (i)   at o = -8: |iota| >= 0.0833333 and |theta| >= 3 (|iota| - |iota|^2/(2(1 - |iota|))) - [Ups(q) + 4 Ups(eB1) + 2 Ups(jota)] >= 0.23864.
+        The majorant is 0.27273 (ratio 0.875); the observed value is 0.26102 at arg = 0.3 for t = 8, 10, 12 (d3a3-d).  So theta is O(1) at L = 114,
+        independently of t, and the corner error does not decay there (rate 8 + o = 0).
+  (ii)  at o = -8 - 1/16, t = 64 (yh = e^4): |iota| >= 4.5498, so |Re theta| >= 3 log(|iota| - 1) - 2.2e-13 > 1/3 (certified via
+        (|iota| - 1)^3 = 44.7 > e^{1/3 + rest}).  For t > 64 the bound only improves, since every rest term is c e^{-(k/2 - m/16) t} with 8k > m.
+        The base of section 2 covers these points (o >= -12).
+  (iii) for every fixed o in [-12, -8): |Re theta| >= 3 log(kIota e^{-(8 + o) t} - 1) - C -> oo as t -> oo.  So no t-uniform bound exists below 114.
+Controls (B11): Theta without the term 3 Ups(iota) is below the certified lower bound (i) ("majorant term dropped").  With the lower end at -8 - 1/16,
+the check |iota| <= 1/8 fails at t = 64 and Theta(e^4) > 1/3 ("range end moved past").  The Cauchy range [-127/16, oo) is the pointwise range
+shrunk by 1/(2 tD); it cannot start lower for t >= 8.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+7. THE HANDOVER WITH E5&E6: THE TWO CHARTS OF THE QUARTIC ARM DO NOT OVERLAP (finding; numerical diagnostic + analytic reason; NOT certified)
+The E5&E6 chart of LR7/a1 ((d4) deflation of the big root vB, then (d2) on y^3 - y^2 + al' y - be') has
+    al' = c1/(1 - vB)^2,  c1 = (al3 - bf/vB)/vB,  s' = sqrt(1 - 3 al'),  lamEx_A2 = (c'^2 (1 - 2c') - be')/s'^3,
+and theta_E5&E6 contains -3 log s' = -(3/2) log(1 - 3 al').  For L < 118, 1 - vB = al2 (1 + small), so al' ~ -bf/al2^2 and
+|al'| = e^{(L - 114) t} (1 + O(delta^3)): the RECIPROCAL of 12 |iota|.  For |al'| >> 1, lamEx_A2 ~ -be'/s'^3 and |theta_E5&E6| ~ (3/2) log(3 |al'|).
+Mechanism: lamEx_A2 is the affine invariant of the deflated cubic.  Any Moebius variant has as its invariant the cross-ratio of the four roots, the
+same as the A3 invariant.  Above 114 the triangle's shape is governed by the big root (A3), below by the al2 term (A2).
+Diagnostic explore2.wls (true fibre points, 300 digits, max over 8 arguments of lambda; logs/explore2.log):
+    level L:                     113     113.5   113.75   113.94   114     114.06   114.25   114.5    115      116
+    t = 8   |theta_A3|          16.8     5.47    2.83     0.443    0.261   0.156    0.034    4.6e-3   8.4e-5   2.8e-8
+            |Re theta_E5&E6|    1.5e-3   0.084   0.765    1.55     2.08    2.67     4.71     7.66     13.6     25.6
+    t = 12  |theta_A3|          28.7     10.9    3.54     0.582    0.261   0.120    0.012    6.2e-4   1.5e-6   9.4e-12
+            |Re theta_E5&E6|    2.7e-5   0.011   0.240    1.32     2.08    2.99     6.17     10.6     19.6     37.6
+    t = 16  |Re theta_E5&E6| at 113.75: 0.084;  |al'| = 1.0000 at L = 114 for t = 8, 12, 16.
+Consequences.
+ (i)   The t-uniform ranges of the two charts meet only at L = 114.  There |theta_A3| <= 0.273 (certified) and |Re theta_E5&E6| ~ 2.08 (numerical), and
+       neither decays with t.  The (d4)+(d2) chart has |theta| <= 1/3 for t >= 8 only up to about L = 113.6 (o ~ -8.4).  Heuristically,
+       (3/2)|log(1 - 3 al')| <= 1/3 needs |3 al'| <~ 0.2, i.e. L <~ 114 - log(15)/tD; for no tD does it reach 114.  The chart is singular where
+       al' = 1/3 (|al'| = 1/3: L = 114 - log(3)/t, at one argument of lambda).
+ (ii)  In the E6 scheme the corner error of a piece in B_p is bounded through (Theta_p + PhiBar_p) along it (lem:E6Ilocated, "the pieces, corner
+       part").  This needs a positive rate at every level of B_p.  At a split S between B_E5&E6 and B_p6 the A3 chart has rate S - 114 and the
+       E5&E6 chart has rate 114 - S.  No S gives positive rates on both sides, and at S = 114 both rates are 0.  So the overlap required by section 3
+       of the brief (E5&E6 -> p6 "between 110 and 122") does not exist for these charts.  The obstruction is in the invariants, not in the bounds.
+ (iii) PROPOSED REMEDY (OPEN; not implemented, it changes the method and needs a decision).  In a band around 114 the true arm and both models are in
+       tail regimes.  The true small roots are v = al2/3 + w with w^3 ~ -bf, so dlog v/dlog lambda - 1/3 = O(al2/|v|) + O(|v|), i.e. rates
+       (L - 110)/3 and (122 - L)/3.  The A2 model at its top deviates from its slope at rate (L - 110)/3 (lem:E6Itails (b)); the A3 model at its
+       bottom at rate (122 - L)/3 (section 8).  In such a band the corner part of a piece can be compared with the model form at lambda (not at
+       lamEx) directly.  The theta and Phi terms, each O(1) there, cancel in the true form: s dtheta + dPhi_gamma = O(tails).  This needs
+       (a) a certified tail bound for the TRUE quartic arm in the band (root localisation of P with the al2 term, as d3a3-c C2 does for the model),
+       and (b) a modification in workflow 5: in the band the model path follows lambda instead of lamEx, with connectors where the charts are switched
+       on (def:E6Irep, lem:E6Isplit, lem:E6Ilocated).
+       The rate at the split would be min((S - 110)/3, (122 - S)/3), best 2 at S = 116.  The A3 chart would then be needed only from some
+       S_high > 114 upwards, with rate min(S_high - 114, (S_high - 110)/3) there (2 at 116).
+       The E5&E6 chart agent of this workflow should find the same upper limit (about 113.6 at tD = 8); a cross-check is advised.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+8. THE TAILS OF THE A3 MODEL (the analogue of lem:E6Itails (a), (b)); d3a3-c (17 checks, 3/3 controls)
+Model v^4 - v^3 = lambda.  dlog v_i = w_i dlog lambda with w_i = (v_i - 1)/(4 v_i - 3).
+ (a) TOP, |lambda| > 1: every root has |v| >= |lambda|^{1/4} - 1/4, because (R + 1/4)^4 - R^3 (R + 1) = (3/8) R^2 + R/16 + 1/256.  Hence
+        |w_i - 1/4| = 1/(4 |4 v_i - 3|) <= Dtop(|lambda|) := 1/(16 (|lambda|^{1/4} - 1)),  and y^{1/4} Dtop(y) is non-increasing.
+     For |lambda| >= 16, Dtop <= 1/(8 |lambda|^{1/4}).  Puiseux order 1/4.
+ (b) BOTTOM, |lambda| <= 1/64:
+     - the big root: v -> 1 + lambda/v^3 contracts {|v - 1| <= (11/10)|lambda|} into itself, so |w_1| <= C1 |lambda| with C1 = 176/149 (~1.181);
+       order 1;
+     - the three small roots: for each cube root z of -lambda, v -> z (1 - v)^{-1/3} (principal branch) contracts {|v| <= (6/5)|lambda|^{1/3}} into
+       itself.  The three fixed points lie in disjoint sectors |arg v - arg z| < pi/6, so with v_1 they are the four roots.
+       |w_k - 1/3| = |v_k|/(3 |4 v_k - 3|) <= C3 |lambda|^{1/3} with C3 = 2/9; order 1/3.
+ (c) Slopes of the corner form a456 dlog(u1/u2) + b456 dlog(u2/u3) + c456 dlog(u3/u4), with coefficients summing to 0: 0 at the top, and
+     -kappa_big/3 at the bottom, kappa_big being the coefficient of dlog of the root near 1.
+ (d) Consequence (as lem:E6Itails): if N times one of these forms has slope Ns at an end, order r there, and density within D(|lambda|) of s along the
+     horizontal ray from ell0 to that end, then its integral against e^{hbar ell} differs from the pure-slope integral by at most
+        |e^{hbar ell0}| |N| D(|lambda(ell0)|)/(r - Re hbar)  (top, r = 1/4),    |e^{hbar ell0}| |N| D(|lambda(ell0)|)/(r + Re hbar)  (bottom, r = 1/3 or 1).
+     Both are finite for -1/3 < Re hbar < 1/4.
+     Proof: D(y e^x) <= D(y) e^{-r|x|}, by (a) and (b): y^r D non-increasing at the top, y^{-r} D constant at the bottom.
+ (e) Root bounds used for Phi (C5): max|u| <= 1 + |lam|^{1/4}, because (1 + Y)^3 Y - Y^4 = Y + 3Y^2 + 3Y^3 >= 0; min|u| >= min(1, (|lam|/2)^{1/3})
+     (hand: |u| < 1 gives |lam| <= 2|u|^3).
+ Sanity (numerical, not a proof): observed deviation/bound at 112 points: top 0.984, bottom big root 0.952, bottom small roots 0.887; root bounds at
+ 80 points.  Controls: the A2 limit 1/3 at the top fails; rho3 = 11/10 fails; lam0 = 1/8 fails.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+9. CONSISTENCY WITH LR7C1/c1-a3 (certified, d3a3-b B10)
+ - The base radii of c1a3-e (t >= 5, |lambda + 27/256| <= 1/25) are <= ours for every ep <= epD.  So the fibre point of c1a3-e, and hence the wall-map
+   fixed point of c1a3-b (the p6 critical value), is our fixed point.
+ - On |lambda + 27/256| <= 1/25 our chart has |S - 1| <= 1.85e-14, |c1| <= 4.58e-15, |c2| <= 2.2e-28 and |lam + bf| <= 9.8e-15.  It therefore lies in
+   the uniqueness box of c1a3-d (0.0266, 0.00102, 0.0223, 0.00885), so it is the near-identity chart of LR7/a1 (d5) and LR7C1.  Away from the corner it
+   is the holomorphic continuation of that chart along the fibre.
+ - This report supersedes the restriction |lambda + 27/256| <= 1/25 of LR7C1 section 5c: the chart is now certified on o >= -8.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+10. RATES FOR WORKFLOW 5 (leading terms of the majorants and their decay rates at level L, t-uniform)
+    Theta_p6:  delta^4 (own rate 4);  delta^8/y (rate L - 114).
+    PhiBar:    delta^4 (4);  delta^4 y^{-1/3} (rate (L - 110)/3);  delta^8 y^{-3/4} (rate 8 + 3(L - 122)/4, never binding);  delta^8/y (L - 114).
+    Hence the corner-chart error rate of p6 at level L >= 114 is min(L - 114, (L - 110)/3, 4): 0 at 114, 2 at 116, 4 at L >= 122.
+    Tails of the A3 model: top rate (L - 122)/4; bottom rate (122 - L)/3 (small roots) and 122 - L (big root).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+11. SCRIPTS, LOGS, CHECKS, CONTROLS; RUN HISTORY
+  d3a3-lib.wl   library: checks, Levi data (LR7/a1), sigma, s-polys and majPoly (from c1a3-lib.wl), b-polys in (ep, yh), certified rational roots
+                (upPow/loPow), exponential enclosures (as E6's lr5-assmL-exact-v2.wls), outward rounding.
+  d3a3-a.wls    sections A1-A6 (exact identities)               logs/d3a3-a.log   39 checks, 5/5 controls, ALL CHECKS PASSED
+  d3a3-b.wls 8  sections B0-B11, writes data/local-p6.m          logs/d3a3-b.log   45 checks, 8/8 controls, ALL CHECKS PASSED
+  d3a3-b.wls 5  information run, writes data/local-p6-t5.m       logs/d3a3-b-t5.log 45 checks, 8/8 controls, ALL CHECKS PASSED (Cauchy range [-79/10, oo))
+  d3a3-c.wls    tails of the A3 model                           logs/d3a3-c.log   17 checks, 3/3 controls, ALL CHECKS PASSED
+  d3a3-d.wls    numerical sanity (NOT a proof).  At 144 points (t = 8, 10, 12; o from -8 to +6; four arguments):
+                |theta| <= Theta, |theta - (4/3) Q6| <= Theta2, |Phi_ij| <= PhiBar and the chart bounds all hold (max ratios: theta 0.957, Phi 0.579,
+                c2 0.99993, c1 0.997, S 0.99993); lam = lamEx = lambda e^theta to 1e-138; the roots of P are M(model roots) to 1e-139; the fibre
+                equations hold through the RAW orbit sums to 1e-378 (t = 8, 12).          logs/d3a3-d.log
+  explore1.wls  diagnostic: the Hessian-root chart at test quartics (lam = lamEx, root match 1e-80).                     logs/explore1.log
+  explore2.wls  diagnostic: theta_A3 versus theta_E5&E6 across L = 110..116 (section 7).                                   logs/explore2.log
+Run history (failed runs kept; no check was weakened):
+  - d3a3-a run1: a comment in the library contained "g*)" (from "1/(1 - g*)"), which closes a Mathematica comment early; renamed gStar.
+  - d3a3-b run1 passed (44 checks, 8/8).  Its log is 0.66 MB: huge exact rationals in prints, and 0^0 in expBounds[0] in an informational print.  Fixed by
+    outward rounding (rndUpRel: coefficients rounded UP; lower-bound constants rounded DOWN), x = 0 handled in expBounds, and N[] in prints.
+    run2 adds the certified uniqueness of the multiple-root point (B9; 45 checks).
+  - d3a3-b t5 run1: 3 FAILs, all from constants tuned to tD = 8: KT = 1001/1000 is too small for |Q3| = e^{-5}, and the Cauchy end -127/16 was hard-coded
+    (it is -8 + 1/(2 tD)).  KT and the Cauchy end are now functions of tD; tD = 8 is unchanged.  run3 (tD = 8) and the t5 rerun pass.
+  - d3a3-c run1 passed; afterwards three trivial checks were removed, and C5 (the root bounds used in B6) was added.
+  - d3a3-d run1 passed against the run2 data file; d3a3-d.log is the rerun against the final file (same majorants).
+  - A temporary edit helper was written once to /tmp (outside the folder) and deleted at once; nothing else was written outside E7D4/d3-a3.
+Nothing under the project folder was written, moved or run except the runner work/e6i/run-wl-par.sh.
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+12. OPEN / NOT DONE
+ - THE E5&E6 -> p6 HANDOVER (section 7): no overlap exists with the charts (d4)+(d2) and (d5).  A decision is needed on the remedy: a tail band for the
+   true arm around 114 and the matching change of def:E6Irep / lem:E6Isplit / lem:E6Ilocated in workflow 5.  Not attempted here (it changes the method
+   of the brief).  The E5&E6 side of section 7 is numerical evidence with an analytic explanation, not a certified statement.
+ - Cauchy bounds for Phi near the p6 critical value: only in the chain-rule form of section 5 (Phi is not holomorphic in lambda at lambda*); the same
+   holds in E6 (note in section 5).
+ - The sharp delta^4 coefficient (4/3) is certified only in the form |theta - (4/3) Q6| <= Theta2.  The main majorant Theta uses 28/3.
+ - Not part of this chart: the rest and the located bound (workflow 5), and the E4&E5 and E5&E6 charts (other agents).
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+13. THE DATA FILE data/local-p6.m (Association; exact rationals; functions of (y, delta), y = |lambda|, delta = e^{-t})
+ "corner" "p6"; "label" "1'"; "model"; "tD" 8; "epD" 1832/10^5;
+ "range" <|"pointwise" {-8, oo}, "cauchy" {-127/16, oo}, "base" {-12, oo}, "meaning"|>  (offsets o = L - 122);
+ "Theta" Function[{y, delta}, ...] (exact: 9.3333333337 delta^4 + 0.2727272728 delta^8/y), "ThetaCompact" (rounded, dominating);
+ "ThetaSharp" (bound for |theta - (4/3) Q6|); "thetaBound" 3409091/12500000 (= 0.27272728, the t-independent bound);
+ "PhiBar" (exact, 8 terms), "PhiBarCompact" (4 terms), "phiBound" 2500291/12500000 (= 0.20002328);
+ "chart" <|"A", "RA", "gamma", "c2", "c1", "Sminus1", "formulas"|>;
+ "validity" <|name -> <|"lowerEnd", "upperEnd", "threshold"|>|> (15 conditions, certified exact values);
+ "lowerBounds" (|theta| >= 0.23864 at o = -8); "cauchyRadius" 1/2, "cauchyNote"; "base" <|radii, KT, KU, lipschitz, region|>; "scripts"; "note".

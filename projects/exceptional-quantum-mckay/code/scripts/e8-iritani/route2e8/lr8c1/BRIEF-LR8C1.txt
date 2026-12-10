@@ -1,0 +1,98 @@
+E8 LARGE RADIUS (STAGE 3), STAGE C1 -- WORKFLOW 2 = lr8c1: CERTIFIED ENCLOSURES OF THE NINE CRITICAL VALUES FOR t >= t0 -- COMMON BRIEF
+(15 Oct 2026; the stage-3 plan was agreed on 14 Oct, check-in 1 on 15 Oct: "yep, go ahead")
+
+NAMES
+  P     = G:/My Drive/Projects/TypeECRC  (READ ONLY for you; see RULES)
+  SP    = <scratch>/scratchpad
+  LR8C1 = SP/lr8c1  (this workflow; your folder is LR8C1/<role>/, write only there)
+  LR8   = P/work/route2e8/lr8  (workflow 1, ARCHIVED: read LR8/README.txt first; a1/e8-corners.m 05571af1 = THE CORNER TABLE; a1/REPORT.txt
+          sections 2.2-2.4 (charts, the exact fixed-point maps of the nine corners, the series to s^16); a4d/REPORT.txt (the A4 and E6&E7 design);
+          a1/scripts/a1-corner-lib.wl and a1-lib.wl; LR8/BRIEF-LR8.txt rules)
+  LR    = P/work/route2e8/s0/lr  (E8 stage 0: Levi data data/e8-levi-*.m, lr-lib.wl)
+  F     = P/cluster/e8-track-final/e8-track-survey  (the certified validated-tracker run, VERDICT CERTIFIED (0, 6]; its tracker definitions and
+          data under F/work/route2e8/cert8/tracker: the polynomial D, the coefficient balls data/e8-coef.m sha256 28904148..., the ball
+          arithmetic vt-arith.wl (pinned); exact coefficients F/work/route2e8/cert8/data/e8-coef.m 6d98e6c6...)
+  E7C1  = P/work/route2e7/lr7c1  (the E7 C1 workflow: BRIEF.txt, README.txt, c1-node, c1-a12, c1-quart, c1-a3, c1-pre, c1-asm, v-kraw, v-kraw2,
+          v-rev; THE TEMPLATE; the survey SP/s3s/main/e7-lr-a.txt section 3 (lines 350-520) and its lessons L1-L.. (from line ~690) summarise it)
+  E6    = lem:E6Iencl and its proof, P/work/writeup/parts/sec16-09-combinatorics.tex lines 141-290; scripts P/work/route2/lr4/asym, verify4-c.wls
+  S3S   = SP/s3s/main (the agreed plan plan.txt, WF2 paragraph; critic-plan.txt)
+
+0. WHERE WE ARE
+Workflow 1 (LR8) proved the stage-A/B results for E8: the corner table, the corner integrals, and GO: R(q) M(h) = A^-1_pred(h) exactly in all 81
+entries.  Its inputs that are still numerical: the large-t combinatorial type of the strings (C3), the corner labels and the lift offsets N_b (C2).
+THIS WORKFLOW is C1: the E8 analogue of lem:E6Iencl (a), (b) (E7: lr7c1).  The certificate covers t in (0, 6], so t0 <= 6 is REQUIRED for a direct
+link; the TARGET is t0 = 5 (decision D-9; the link C2 is at t1 = 5 on F's piece fx-14 = [5, 21/4]).  If t0 = 5 fails for a corner, report the
+failing inequality with its margin and the smallest of 21/4, 11/2, 23/4, 6 that works.
+
+1. THE STATEMENT TO PROVE (C1)
+Notation (CHECK EVERY ENTRY AGAINST LR8/a1/e8-corners.m; the files rule): s = e^{-t/2}; path X(t) = xi + t d, d = (2,1,1,2,1,1,1,3), marks
+(2,4,6,5,4,3,2,3) (xi from the corner table's conventions); Q_k = e^{-<alpha_k, X>} with |Q_k| = s^{2 d_k}; r with r^2 = Q_3, arg r = pi/20 (the node
+plateau at x_3 = t - i pi/10, LR8/a2).  D(Lambda; t) := the polynomial of degree 9 in Lambda whose roots the certificate tracks, leading coefficient
+a_9 = -337500 independent of t (P/cluster/e8-run1/e8-coef/logs/crt.log:34; D(Lambda; xi) = 337500 (2 - Lambda)^5 (2 + Lambda)^4).  For each corner p
+with label b:  ell1_b(t) := L_p t + i pi phaseOverPi_p + log lambda*_can,p + Log(1 + c_p),  rho_b := u_b / (kappa_p lambda*_p (1 + c_p)).
+  corner  C-             C+             E2&E1        p1       E4&E5        E5&E6            E6&E7              p7         p8
+  label   6              1              4'           2'       5            4                3                  2          3'     (NUM, C2)
+  model   C              C              A1           A2       A1           A2               A3                 A4         A1
+  arm     node 3         node 3         cubic {2,1}  cubic    quintic      quintic          quintic            quintic    quadratic {8}
+  L_p     199            199            200          204      201          203              206                210        202
+  lam*    (1-r)^2        (1+r)^2        -1/4         4/27     -1/4         4/27             -27/256            256/3125   -1/4
+  c_p     -r(Q2+Q4+Q8)   +r(Q2+Q4+Q8)   -Q1/2-2Q2    -3Q1/2   -2Q4-Q5/2    -3Q5/2-2Q6/3     -4Q6/3-3Q7/4       -5Q7/4     -2Q8
+  g_p     5/2            5/2            2            3        2            2                2                  2          4
+  (quintic arm = {4,5,6,7}; E8 has no corner with g_p > 4; the series to s^16 are in LR8/a1/data/e8-corner-series-*.m.)
+CLAIM.  There are t0 <= 6 and, for each label b, a polynomial E_b(t) = sum_n E_{b,n} s^n with non-negative rational coefficients and all exponents
+n >= 2 g_b, such that for every t >= t0:
+ (a) the nine closed sets D_b(t) := exp(ell1_b(t) + closed disc(0, E_b(t))) are pairwise disjoint and each contains exactly one root of D(.; t);
+     these nine roots are all the roots, and they are simple;
+ (b) the root u_b(t) in D_b(t) depends continuously on t in [t0, oo), and for every continuous logarithm ell_b of u_b on [t0, oo) there is an
+     integer N_b with ell_b(t) = ell1_b(t) + 2 pi i N_b + theta_b(t), |theta_b(t)| <= E_b(t) <= E_b(t0).
+E_b(t0) as small as the method gives (E6: < 1e-3); C3 needs small margins (the A1 corners at 200, 201, 202 have large-t arguments within pi/60, LR8
+a1 2.4 (iii); the C pair is about 4 s apart in log Lambda).  The N_b values are C2's, not C1's.
+
+2. THE MODEL AND THE E8-SPECIFIC POINTS
+Steps 1-6 of the E6 proof as in E7's lr7c1 (read E7C1's BRIEF.txt section 2 and the reports of the role you mirror).  E8-specific (from LR8):
+ - The quintic arm {4,5,6,7} with P(v) = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - ...; the corner maps of LR8/a1 2.2 (E4&E5: unknowns x2, x3, y1;
+   E5&E6: p, q, ap; E6&E7: mu, y with the top double root of the normalised deflated quartic; p7: v with P'(v) = 0 as v = 4/5 - (...)/(5 v^3)).
+ - p7 (A4, decision D-3 as agreed at check-in 1): C1 by the wall-map fixed point P = P' = 0 with the polydisc CENTRED AT THE EXPLICIT SECOND
+   ITERATE F(F(c0)) (LR8/a4d: self-map ratio 0.50 at t = 5; centred at the leading values 0.69 at 5 and failing at 4); contraction ~1.25 s^2;
+   region lemma D_A4 exact with margin 1.5 (|al2| <= 1/100, |bf| >= 1/1000); c_p7 = -(5/4) Q7.
+ - E6&E7 (A3): no deflation needed for C1: in z = v/al2 it is E7's A3 wall map plus -al2 z^5 (LR8/a4d (3)); a region lemma D6' together with a
+   big-root separation lemma; use CANCELLATION-FREE coefficients in the deflated form (the naive ones hit the 540 s limit in a4d); E7's D6
+   constants put the limit near t0 = 4.6 (inference).
+ - The node: three arms (cubic {2,1}, quintic {4,5,6,7}, quadratic {8}); node neighbours w2, w4, w8 with the quintic recursion of LR8/a1 2.2.
+ - Step 1 needs the Levi identities S_i = s_i + R_i: seven of eight are proved by full expansion (LR8/a1); S_3 (1.137e8 generated terms, 34-41
+   min projected from measured rates, time assumed linear) is a STANAGE TASK in the bundle of this workflow (role c1-pre prepares it).
+ - Step 5: nine labels on levels 199 (C pair), 200, 201, 202, 203, 204, 206, 210; FIVE gap-1 level pairs (risk R3: t0 > 5 possible).
+
+3. CERTIFICATION RULES (all agents; rule 6)
+- Proof inequalities in EXACT RATIONAL arithmetic only (no machine or arbitrary-precision float in a proof step).  Transcendental constants
+  (e^{-t0/2}, pi, cos(pi/20), ...) enter only through certified rational bounds (partial sums with explicit tails, or ball/Interval arithmetic with
+  outward rounding), stated as such.  Numerics only for sanity checks, marked as such.
+- Every monotonicity or worst-case-at-s0 argument justified (non-negative coefficients, exponent bounds); every square root or logarithm with a
+  stated branch and a proof its argument stays where the branch is continuous.  Every bound for ALL s in (0, s0]; Taylor-model remainders majorise
+  ALL omitted terms.  Every certified check has a control that must fail.  Never weaken a check.
+- FROZEN FILES: a certified final run is made on frozen code; record the sha256 of every script, library and input; the assembly binds by sha256.
+
+4. RUNS AND THE STANAGE BUNDLE
+- Desktop: one kernel per agent, runs <= 540 s (the workflow keeps <= 5 kernels).  PILOT first at reduced order and MEASURE time and memory; a
+  final certified run that fits in 10 min runs locally; a longer one is NOT run: you write it as a self-contained task (script, inputs, expected
+  output, measured pilot cost and the projection with its assumption) in LR8C1/<role>/stanage/ for the bundle agent.
+- The bundle agent builds the Stanage bundle e8-lr-c1 (CLAUDE.md rule 13, read it in P/CLAUDE.md: self-contained, paths from SLURM_SUBMIT_DIR,
+  array job sized for 20 concurrent kernels counting every bundle that may run at once (%20), a dependent assembly job, checkpoints, run-guarded.sh
+  start-up retry, MODULE_LOAD/WOLFRAMSCRIPT overrides with the module loaded by every script that launches wolframscript, command -v check, submit
+  and resume scripts, README; Stanage limits: --time explicit, default 8 h / max 96 h, default memory 4016 MB; guards below requests).  Templates:
+  P/scripts/*.tar.gz bundles and P/cluster/e8-run1, P/cluster/e8-track-final (read only).  The user submits; the bundle is NOT submitted by anyone.
+
+5. RULES: as P/work/route2e8/lr8/BRIEF-LR8.txt section 1 (read it): P and <user home>/tc-local read only; Mathematica only through
+bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT <script.wls> [args] > <log> 2>&1 (LIMIT <= 540, Bash timeout 600000); never call
+wolframscript directly; ASCII .wls; brackets check with perl "G:/My Drive/Projects/TypeECRC/work/e8/brackets.pl"; Mathematica 13.0 pitfalls (And@@
+over nested Table; Module initialisers; Module locals capture contexts; Dt protected; IntegerSqrt; UTF-8; rules Global`n -> n inside n_ patterns are
+no-ops); judge runs by their logs; never kill kernels; MathLM check if silent; Python only for file handling; Write tool for files (heredocs break on
+apostrophes and primed labels); .txt not .md; never EnterPlanMode/ExitPlanMode (if in plan mode, save progress, return PARTIAL); no Monitor tools,
+no chained background jobs, no SendMessage.
+
+6. OUTPUT
+LR8C1/<role>/REPORT.txt (statements with hypotheses and kind, proofs or certified checks: script sha256, log, check and control counts, kernel s;
+OPEN items; inputs with sha256; measured costs).  A corner agent writes LR8C1/<role>/data/enc-<corner>.m per corner: an Association with
+"corner", "label", "t0", "s0" (exact rational, certified >= e^{-t0/2}), "Epoly" (E_b in the symbol s, exact rational coefficients), "gb", "cb",
+"lamstar", "ell1" (exact, as a function of t), "polydisc", "scripts" (sha256), "status" ("CERTIFIED-LOCAL" or "PENDING-STANAGE" with the task id),
+"note".  Then return the structured result.

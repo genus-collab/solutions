@@ -1,0 +1,223 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10 -- RE-REVIEW OF THE SYNTHESIS ROUND 2, ROLE "verify-r2"
+(11 Oct 2026, desktop, Mathematica 13.0)
+==========================================================================================================================================
+Folder: E8REV/verify-r2 (VR below; E8REV = SP/e8rev, SP = the session scratchpad).  Checked: the round-2 reviewed tree E8REV/synth/e8-track
+(TEST build), its sha256(CODE-SHA256SUMS.txt) = 9d4160576d792e20380c16ba416e4f60443b0c629d4a95e081dc50bbf04c1f12 (32/32 files OK in my
+check), FINAL-REPORT-2.txt, DIFF-vs-frozen.txt, DIFF-s2-vs-s1.txt, SHA256SUMS.txt, proposals/, against E8REV/frozen and the round-1 copies
+(synth/s2/s1-tree).  (The synthesis' minor1-check.wls, which I re-ran, writes one temporary extract into Mathematica's $TemporaryDirectory
+and deletes it at once; nothing else was written outside VR.)  Every Mathematica run went through PROJECT/work/e6i/run-wl-par.sh, at most TWO kernels at once, every limit <= 540 s,
+judged by its log; about 30 minutes of kernel time in all.  Nothing under PROJECT was written or run except the runner and work/e8/brackets.pl
+(read-only bracket check); project files were only read (cluster/e7-track-final: the four E7 core files, run-guarded.sh, tc-launch.wls, and
+the 27 Stanage result files of the honest-file list).  No root input was read.  No run was silent (no licence wait).  No kernel was killed.
+Nothing was submitted.  Every run used COPIES in VR (VR/T = the reviewed tree, VR/M = dev-mixed, VR/T1 = the tree with the round-1
+assembler, VR/T-i, T-ii, M-i, M-ii = MINOR-2 scratch trees, VR/sar = my own non-synthetic rebuilds); the synthesis' folders were only read.
+
+VERDICT: RIGOROUS (the round-2 tree as it stands; no further code fix needed).  Within the scope of this review (the CODE and LOCAL runs of a
+TEST build; (C4) open; the real build and its short review still to come):
+  - none of the five reviews and the attack has a CRITICAL or MAJOR finding (re-read: coef, start, events, core, assembly, attack); the only
+    MAJOR findings of the review are round 1's V-1 (re-review) = R-1 (re-attack), the linear-syntax bypass of the N3 reader.  It is FIXED,
+    and every control I ran fails on the round-1 code and passes on the round-2 code, INCLUDING the end-to-end false certificate on my own
+    NON-synthetic rebuild (round-1 assembler + verdict-e8.sh: "VERDICT: CERTIFIED (0, 6]" of 23 fabricated pieces; round 2: NOT CERTIFIED by
+    the N3 check);
+  - the tree differs from frozen in exactly seven files; my diffs equal DIFF-vs-frozen.txt line for line; the round-2 changes (against the
+    round-1 copies) are exactly the reader (V-1/R-1/R-N3), V-2, V-3, the R-N2 comment, the new built-in controls, the theory's PrintableASCII
+    writer, the README texts (V-5) and the new code list; nothing else;
+  - no check was weakened (every changed condition is the same or stricter; listed in section 2);
+  - the pins (certCoef, certDEF, certTrack, certExact, certOrbits, certGroup, certWeights, $VTDefDataSha) and CODE-SHA256SUMS.txt match the
+    files; the tree = dev/out/e8-track-survey = its tarball; SHA256SUMS.txt of the synthesis checks out (34 + 134 + 259 entries);
+  - MINOR-1 is fixed: every rule-T control is refused by its targeted condition; the third-label control (lift 100) reaches "relation" in
+    all 18 real groups, the old one hit "degenerate" in 5 of 18 (reproduced: minor1-check 92/0, rt-unit 127/0 with 98/98);
+  - MINOR-2 is NOT applied (vt-events-e8.wl 8568340a = frozen; no minor2 code in the tree); both proposals apply cleanly to the round-2
+    sources, their perl forms give the same change, and their behaviour is as the README says (reproduced on my own G1 job and on the forged
+    two-label record);
+  - my re-runs reproduce the synthesis: start 74/0, theory 81/0, ev-00, G1 (g1-s5) and G2 (g2-s5) jobs identical up to the wall-clock
+    fields, assemblies TEST ONLY with every control refused, stand-in tests 47/0, verdict tests 12/0.
+Five NOTEs (section 1); none is a gap in the proof or a route to a false certificate.
+
+==========================================================================================================================================
+1. FINDINGS (all NOTE)
+==========================================================================================================================================
+VR2-N1 NOTE  The built-in V-2 control is tautological.  vtrack-assemble.wls line 281:
+     ctl["(h) e8s2 (V-2): the job result files with one file that parses to a List added are all Associations",
+         AllTrue[Append[jobsRaw, safeParse["{1, 2}"]], AssociationQ]]
+   re-evaluates the predicate on a constructed list; it does not exercise the check line (line 227) and would stay refused if that check were
+   reverted to FreeQ[jobsRaw, $Failed].  Evidence: logs/asm-CTLONLY-A1.log (the round-2 controls inserted alone into the ROUND-1 assembler,
+   by the synthesis' mk-ctlonly.pl): 25 of 28 refused -- the three NOT refused are the reader controls; the V-2 control is refused by the
+   round-1 code as well.  The non-vacuity of the V-2 fix rests on the end-to-end test, which I reproduced: logs/asm-N3-junk.log (round 2:
+   NOT CERTIFIED, the N3/V-2 check the ONLY FAIL line) vs logs/asm-N3c-junk-s1.log (round-1 assembler, same folder: "TEST ONLY: every check
+   passed").  Proposed (optional, only if the assembler changes again): one predicate jobsDataOK[l_] := AllTrue[l, AssociationQ] used by both
+   the chk and the ctl.  Not applied, not tested (no change made by me).
+
+VR2-N2 NOTE  Text: FINAL-REPORT-2 1.1 (V-3) says "All 27 of the theory's controls are refused (theory-T.log, 81/0)".  The theory has 21
+   ctl[...] calls, five of them inside the two-cluster loops, so 26 control lines; the synthesis' s2/logs/theory-T.log and my logs/theory-T.log
+   both have 26 lines "CONTROL (must be False)", all PASS (and 81 checks, 0 failed).  The report's other count (78 + 3) is right.
+
+VR2-N3 NOTE  H-READ (the reader's completeness) remains an argument about the Wolfram parser, as the synthesis says; I add evidence, no gap.
+   New payloads against the reader text taken verbatim from the round-2 assembler and theory (wls/probe-r2.wls, wls/probe-r2b.wls; logs
+   probe-r2-asm.log 28/0, probe-r2-theory.log 28/0, probe-r2b-asm.log 8/0): two expressions in one text (code first, code second, CR as the
+   separator, a blank line, a SetDelayed redefinition, an nfail reset before a multi-line association), code split by a Put continuation
+   inside a symbol, Evaluate inside the data, System`Print, MessageName, a text that would close HoldComplete if pasted textually, an escaped
+   backslash pair OUTSIDE a string before [FormalZ], a Get operator, an escaped quote, RuleDelayed, a pure function, a shell escape "!cmd" at
+   the start and on a second line, "!!file", "?List", "<<file": every one refused ($Failed) with no code run (flag, redefinition, nfail and a
+   shell marker file all checked; controls: Get and Run of the same payloads DO run them).  Data cases accepted exactly (FormalZ, I,
+   Infinity, Rational, Complex, DirectedInfinity, None, Null, True, a big integer; a string that spells code; a comment holding paired
+   backslashes; a Put continuation after an escaped backslash in a path).  Measured: a bare ToExpression[text, InputForm, HoldComplete] on a
+   two-expression text returns HoldComplete[e1, e2] UNEVALUATED (no code ran); safeParse then refuses it by MatchQ[h, HoldComplete[_]].
+   That fact belongs in H-READ's evidence (the multi-expression route was not among P1-P22).  A human must still confirm H-READ.
+
+VR2-N4 NOTE  MINOR-2 proposals, one asymmetry, immaterial: option (i) refuses a group whose triples use <= 2 labels, option (ii) ties a group
+   with exactly 2 labels.  A one-label triple {A, B, O} (three lifts of one label) is collinear for every t (u conj w = 4 pi^2 (o-a)(b-a) is
+   real, c = 0 identically), so it can never be a certified insert; the difference cannot matter.  Otherwise both proposals are correct and
+   complete (section 4).
+
+VR2-N5 NOTE  (robustness of the certified run; fail-safe)  The e8s2 screen refuses an honest file whenever Put had to escape something:
+   a double quote, newline, tab or non-ASCII character in a string (written as \", \n, \t, \:xxxx).  No honest output type contains one:
+   test-reader-s2 on the round-2 assembler and theory reads 81 honest files with safeGet === Get (27 written on Stanage by 13.2.1, 5 with
+   FormalZ; I added my own start.m, start-theory.m, ev-00, g1-s5, g2-s5: logs/reader-fixed-*.log); perl screen.pl passes my 5 results; and
+   the assembler's own output assembly.m is read by the e8s2 reader exactly as Get on 9 of 9 files (wls/asmfile-read.wls, logs/asmfile-read.log,
+   with a control), so O2's plan to read assembly.m with that reader in R_E8 works.  The job's "why" strings are built from labels (ASCII,
+   apostrophes only) and numbers.  A refusal would cost a Stanage run, never give a false certificate; the reader test on the real build
+   (FINAL-REPORT-2 section 2 step 5) is the right guard and should stay in that list.
+
+==========================================================================================================================================
+2. THE TREE, THE DIFFS, THE PINS; NO CHECK WEAKENED
+==========================================================================================================================================
+ - diff -rq frozen/e8-track synth/e8-track: CODE-SHA256SUMS.txt, README.txt, submit.sh, verdict-e8.sh, e8-start-theory.wls,
+   vtrack-assemble.wls, vtrack-start.wls (seven files).  My unified diffs (mydiff-tree.txt) equal section 2 of DIFF-vs-frozen.txt but for
+   its separator lines.  Round 2 alone (d2-asm.txt, d2-theory.txt; against synth/s2/s1-tree, whose hashes are round 1's fc07ff6f, 19732f5e,
+   cbb9dc11 as verify-r1 checked them): the reader lines, the V-2 check, the V-3 ctl rule, the built-in controls, the R-N2 comment, the theory's
+   Block[{$CharacterEncoding = "PrintableASCII"}, Put[...]], header comments; README (V-5: one unpack folder, the matching copy-back, the
+   anchor note).  vtrack-start.wls, verdict-e8.sh, submit.sh unchanged since round 1 (hashes 15377ee1, 3a303c20, 1004d0c8 = SHA256SUMS.txt.s1).
+ - The reader is byte-identical in the assembler and the theory but for one comment (readers.txt).
+ - Unchanged and checked: vt-arith 06132762, vt-core 244e714f, vt-events ee8fb94c, vt-wall 1caa5219 (cmp = PROJECT/cluster/e7-track-final),
+   run-guarded.sh and tc-launch.wls (cmp = E7's), vt-events-e8 8568340a, vtrack-job e110bf21, e8-def 6e9789b1, every data file.
+ - Pins: certCoef 28904148, certDEF 6e9789b1, certTrack a0966cad, certExact 6d98e6c6, certOrbits f4eb6bb4, certGroup 4a106673, certWeights
+   516185a1, $VTDefDataSha a0966cad = sha256 of the files (computed).  dev/pins.txt and dev-mixed/pins.txt as stated; the dev-mixed
+   assembler differs from the tree's in certDEF/certTrack only (292c3fc1/8f1da750 = its files); the dev source vtrack-assemble-src.wls
+   differs from the built file only in the seven pin lines; the built theory = its body + the location block.
+ - The tree = dev/out/e8-track-survey (diff -r empty) = the tarball e75e7aaf... unpacked (diff -r empty).
+ - No check weakened.  Round 2: safeAllowed by short name -> by FULL name (stricter); the text screen (new, stricter); bytes instead of
+   ReadString (no decoding); job results FreeQ[$Failed] -> AllTrue[AssociationQ] (stricter: implies the old one; a refused file still drops
+   from "jobs", but the check now FAILs); the theory's ctl ! TrueQ -> === False (stricter); the Put now in PrintableASCII (output only).
+   Round 1 (re-checked from the removed lines of the full diff): every Get of a result file -> safeGet; ctl strict; jobParamsOK + swapAt;
+   translateRuleOK -> translateRuleWhy with exactly the old conditions split into tags plus "ends", "thull"; the rule-T controls counted
+   only for their targeted tag; the third-label control's obstacle lift 0 -> 100; "partial"; verdict and submit.sh only add refusals.
+ - A refused START or theory file FAILS its check (chk (f) "start regime result present and ok" needs AssociationQ; theoryOK on $Failed),
+   so a refusal is never a silent skip.
+
+==========================================================================================================================================
+3. THE MAJOR FINDING OF ROUND 1 (V-1 = R-1) AND ITS CONTROLS, RE-RUN BY ME
+==========================================================================================================================================
+ a. Reader test (the synthesis' s2/wls/test-reader-s2.wls, copied to VR/wls; the reader text read verbatim from SRC):
+      round-2 assembler 27/0, round-2 theory 27/0: P1-P22, the UTF-8 private-use file, the BOM, the re-attack's X1L file and the re-review's
+      LB file refused with no code run; P15 (a string that spells linear syntax) accepted as data; safeGet === Get on 81 honest files.
+      CONTROL: the round-1 assembler and theory readers (s2/s1-tree/*.s1) 27/0 in MODE=s1: code RUNS for exactly P1, P2, P10, P14, P21, P22,
+      P18, P19 and for no other.  (logs/reader-fixed-asm.log, reader-fixed-theory.log, reader-s1-asm.log, reader-s1-theory.log)
+ b. My new payloads: VR2-N3 (probe-r2 28/0 on both readers, probe-r2b 8/0).
+ c. The built-in controls are not vacuous: inserted ALONE into the round-1 files (mk-ctlonly.pl): the round-1 theory 78 passed, 3 failed
+      (exactly the three new controls; logs/theory-CTLONLY.log); the round-1 assembler 25 of 28 controls refused, the three reader controls
+      NOT refused (logs/asm-CTLONLY-A1.log).  On the round-2 code all are refused (theory-T.log, asm-A1-start-ev00.log).
+ d. End to end, TEST build (synthetic): the re-attack's X1L (23 linear-syntax pieces, T0 = 6), copied to VR/runs: round-2 assembler NOT
+      CERTIFIED by "(a) attack N3 ..." (+ the synthetic flag, tiling, switch; logs/asm-N2-X1L.log); CONTROL, the round-1 assembler (VR/T1):
+      "CERTIFIED: (0, 6] (partial assembly: False)", summary "checks passed 178, failed 0" (the payload reset the counters after the one FAIL
+      line printed before it; logs/asm-N2c-X1L-s1.log).
+ e. End to end, NON-synthetic rebuild (my own, mk-sar.sh + mk-sarlb.sh, adapted from the synthesis' scripts): sar/SAR = the tree with the
+      defdata flag False, re-pinned, its own CODE-SHA256SUMS.txt (anchor 0aea1529..., the same value the synthesis' SARLB2 recorded: the
+      rebuild is deterministic); honest start 74/0 (191 s), theory 81/0 (22 s), ev-00 CERTIFIED (122 s), no synthetic warning; the 23 other
+      tasks verify-r1's linear-syntax forgeries, forged task logs.  Round 2: assembler NOT CERTIFIED (FAIL N3, then tiling and switch),
+      verdict-e8.sh with ANCHOR = its own anchor "VERDICT: NOT CERTIFIED" (logs/asm-SARLB2.log, verdict-SARLB2.txt).  CONTROL, sar/SAR1 =
+      the same with the round-1 assembler re-pinned (anchor 99e512ef...): assembler 209 PASS 0 FAIL, "CERTIFIED: (0, 6] (partial assembly:
+      False)"; verdict "VERDICT: CERTIFIED (0, 6] ... code: 32 pinned files match ... inputs: start, theory and 24 job results = the files
+      present ... = ANCHOR" (logs/asm-SARLB1.log, verdict-SARLB1.txt).  So the round-1 false certificate on a stand-in for the real build is
+      EXECUTED here, and the round-2 code refuses it by the targeted check.
+ f. V-2: logs/asm-N3-junk.log / asm-N3c-junk-s1.log (VR2-N1).
+ g. The theory's PrintableASCII output: my start-theory.m is pure ASCII (screen.pl), 83 occurrences of \[FormalZ], read by safeGet === Get,
+      accepted by the assembler (theory check PASS) -- on 13.0; the 13.2.1 behaviour is guaranteed by the explicit encoding (the synthesis'
+      probe-s2b with its UTF-8-stream control); a failure would be fail-safe (VR2-N5).
+
+==========================================================================================================================================
+4. RULE-T REVIEW MINOR-1 AND MINOR-2 (brief section 4b)
+==========================================================================================================================================
+ MINOR-1 (fixed).  Code: translateRuleWhy returns the failing condition; ctlWhy counts a control only for its target; the third-label control
+   puts obstacle third:100 on the first free edge (never an end of it: edges of a group are <= nb, lifts in bend lists are small).  My runs:
+   asm-A3-g1-s5 (free edge 1, obstacle 2':100) and asm-A4-g2-s5 (free edge 1 = the G2 case, obstacle 3:100): all nine rT controls "[by the
+   targeted condition: ...]", the third-label one by "relation"; 27/27 each.  minor1-check.log (the assembler's own text, on my g1-s5, g2-s5
+   and the rule-T stage's g1-all, g2-allA, g2-allB): 92/0 -- the OLD control {third, 0} refused by "degenerate" in exactly 5 of 18 groups
+   (g2-s5 string 5; g2-allA 2, 3, 3'; g2-allB 5), the NEW one by "relation" in 18 of 18; so the targeted counting is not vacuous.  rt-unit.log:
+   127 passed, 0 failed, 98/98 controls, each by its targeted reason (18 third-label controls with lift 100).  ruleT REPORT 4.4 is correctly
+   marked as corrected in the synthesis.
+ MINOR-2 (NOT applied; the user's decision).  grep: no minor2 code in the tree; vt-events-e8.wl 8568340a = frozen; the INFO lines of option (a)
+   are frozen's.  Proposals (synth/proposals, round 2):
+   - MINOR2-option-i.diff and MINOR2-option-ii.diff apply cleanly (patch) to the round-2 dev sources (vtrack-assemble-src.wls, vt-events-e8.wl;
+     src2/orig = dev, cmp) and give exactly src2/i, src2/ii; minor2-option-i.pl / -ii.pl applied to the BUILT files give the same change
+     (diff of diffs empty); option (ii) leaves vt-events-e8.wl unchanged.
+   - Option (i): the job's VTETranslateScope fails a group whose triples use <= 2 labels (after the degenerate test), so the job meets the
+     e8r1 noRule refusal; the assembler mirrors it (tag "twolabel") with the V-4 control (constructed record string 1, [1:1, 2:0] O 1:5 and
+     its shift by 1; I checked by hand that its tTriples are those, the shift relation holds, ends/thull/enclosure are consistent) and the
+     POSITIVE TWIN (obstacles 3:5, 3:6, i.e. branch 4) "ok".  My runs (assembler part only, so the honest job manifests still match):
+     asm-M2i-g1-s5 31/0, 28/28, the twin "ok", the V-4 control refused by "twolabel"; asm-M2i-twolabel (the forged two-label record) NOT
+     CERTIFIED by "(e) rT", and the six built-in rT controls on that corrupted first group then add FAIL lines "got twolabel" (R-N2: they only
+     add FAILs).
+   - Option (ii): a check that every two-label rule-T group is tied to a certified far-end switch (same two labels as branch indices, as
+     farOK; intersecting enclosures), a positive twin and three controls.  asm-M2ii-g1-s5 33/0, 30/30; asm-M2ii-twolabel NOT CERTIFIED by
+     "(e) minor2-ii" ALONE (1 FAIL).
+   - Current behaviour (the reviewed assembler): asm-M2-cur-twolabel "TEST ONLY: every check passed" with the two INFO lines (exempt; two
+     labels) -- as documented.
+   - Complete: README-MINOR2 states for each option what is still needed if chosen (i: the rt-unit III.16 control, the job reruns, bundle
+     tests, a new anchor, a short re-review; ii: the assembler test suites, a new anchor, a short re-review); the statement that
+     vt-events-e8.wl is bound by equality (job manifests, CODE-SHA256SUMS.txt) and not by a constant pin is right (no such pin in the
+     assembler).  The assessment (soundness does not decide; (i) slightly favoured, (ii) if no job file may change; the real classes decide
+     whether it matters) is a fair reading of the evidence.  One immaterial asymmetry: VR2-N4.
+
+==========================================================================================================================================
+5. REGRESSION RE-RUNS (mine; compared with the synthesis' by its cmp-results.sh; control: g1-s5 vs g2-s5 DIFFER)
+==========================================================================================================================================
+ start-T.log        vtrack-start R = 1/5000, n = 60: 74 PASS 0 FAIL, 207 s; start.m equal to the synthesis' but for the paths inside it.
+ theory-T.log       e8-start-theory: 81 PASS 0 FAIL (26 controls refused), 26 s; start-theory.m equal to the synthesis' but for the START path
+                    and its sha (x0, exact slopes, slope balls, stabiliser {32, 16} identical).
+ job-ev-00.log      [1/10000, 1/1000] straight, rho 1/500: RESULT CERTIFIED, 6 subintervals, 148 s: SAME as the synthesis' ev-00.
+ job-g1-s5.log      [479/500, 489/500] G1 (string 5, 7 members): RESULT CERTIFIED, 5 subintervals, 1 event, 168 s: SAME as the synthesis'.
+ job-g2-s5.log      [133/100, 134/100] G2 (string 5, 6 members): RESULT CERTIFIED, 3 subintervals, 1 event, 128 s: SAME as the synthesis'.
+ asm-A1-start-ev00  start + theory + ev-00, T0 = 1/1000, allowSynthetic: "TEST ONLY ... every check passed", 40 checks, 28/28 controls;
+                    assembly.m certified False, synthetic True, testOnly True, partial True.  asm-A1c-nosynth (the same WITHOUT
+                    allowSynthetic): NOT CERTIFIED by the synthetic-flag check alone (the control that a TEST build cannot certify).
+ asm-A3-g1-s5, asm-A4-g2-s5  partial, START none: TEST ONLY, 30 checks, 27/27 controls; the rT INFO line (exempt under option (a), three
+                    labels {1, 2, 3} and {1, 2, 2'}); every rT control by its targeted condition.
+ standin.log        dev/tests/standin-tests.sh on synth/e8-track (copy in VR/tmpt; OLD_JOB_SBATCH = tests/job.sbatch.r2-51098851): 47/0
+                    (final mode and ANCHOR refusals, the positive case on a stand-in real build, F-11 and its control, the FORCE control).
+ verdict-tests.log  dev/tests/verdict-tests.sh: 12/0 (V0, V0b positive; V1-V8 refused for their targeted reasons).
+ minor1-check.log 92/0; rt-unit.log 127/0 (98/98).
+ Not re-run by me: job-tests.sh and unpack-tests.sh (job.sbatch/start.sbatch/asm.sbatch unchanged since frozen; the synthesis ran them on
+ the round-2 bundle, 11/0 and 5/5 + 47/0 + 11/0), the coefficient certificates (unchanged, archived), the round-1 suites run-ctl/asm-tests
+ (the synthesis' round-2 re-runs 46/46 and 23/23).
+
+==========================================================================================================================================
+6. WHAT IS PROVED, ARGUED, NUMERICAL (for my part)
+==========================================================================================================================================
+ PROVED by exact computation in my runs: the hashes, pins and diffs; that the job results of the reviewed code are reproducible (the
+   certified enclosures are the job's interval-arithmetic certificate; my runs reproduce them byte for byte up to the wall-clock fields); the
+   start theory's 81 exact checks in Q(zeta120); the MINOR-1 targeted reasons on all 18 real groups; that the round-1 reader runs code on a
+   finite payload set and the round-2 reader refuses that set and my 24 further payloads with no code run; the executed false certificate
+   of round 1 on a non-synthetic rebuild and its refusal by round 2.
+ ARGUED (a human must confirm for the write-up): H-READ (FINAL-REPORT-2 section 5; with the multi-expression fact of VR2-N3 added to its
+   evidence); H-TRUST as replaced in FINAL-REPORT-2 (provenance; the anchor; the final mode); V-6 (pinned files are code by status, bound
+   only by verdict-e8.sh and the anchor -- a desktop re-assembly of a copy-back proves nothing without "ANCHOR=<reviewed value> bash
+   verdict-e8.sh"); N-CK (the job's own checkpoint read with Get: provenance on Stanage); the items of FINAL-REPORT.txt section 5.
+ NUMERICAL: none of mine.
+
+==========================================================================================================================================
+7. FILES (VR = E8REV/verify-r2)
+==========================================================================================================================================
+ REPORT.txt (this file); runjob.sh, asm.sh (runners), mk-sar.sh, mk-sarlb.sh (my non-synthetic rebuild and the forgery on it);
+ wls/probe-r2.wls, wls/probe-r2b.wls (new reader payloads), wls/asmfile-read.wls (assembly.m through the reader), wls/test-reader-s2.wls and
+ wls/minor1-check.wls (copies of the synthesis' tests); tests/ (copy of dev/tests scripts, bin, kbin); d2-asm.txt, d2-theory.txt (round-2
+ diffs), mydiff-tree.txt, theirdiff-tree.txt, readers.txt, sumsA/B/C.txt (the synthesis' SHA256SUMS sections checked), m2/ (MINOR-2 patch
+ checks); tmp/honest.txt (the 81 honest files), tmp/asmfiles.txt.
+ Trees (copies): T (reviewed tree + my start, theory, ev-00, assembly), M (dev-mixed), T1 (round-1 assembler; CTLONLY files), T-i, T-ii,
+ M-i, M-ii (MINOR-2 assembler patches only), sar/SAR, SAR1, SARLB2, SARLB1; runs/ (g1-s5, g2-s5, asm-g1, asm-g2, junk, junk1, x1l, x1l-s1,
+ m2/, ctlonly/); tarchk/ (the tarball unpacked).
+ Logs (VR/logs): start-T, theory-T, job-ev-00, job-g1-s5, job-g2-s5, asm-A1-start-ev00, asm-A1c-nosynth, asm-A3-g1-s5, asm-A4-g2-s5,
+ standin, verdict-tests, minor1-check, rt-unit, reader-fixed-asm, reader-fixed-theory, reader-s1-asm, reader-s1-theory, probe-r2-asm,
+ probe-r2-theory, probe-r2b-asm, asmfile-read, theory-CTLONLY, asm-CTLONLY-A1, asm-N3-junk, asm-N3c-junk-s1, asm-N2-X1L, asm-N2c-X1L-s1,
+ start-SAR, theory-SAR, job-SAR-ev-00, mk-sarlb, asm-SARLB2, asm-SARLB1, verdict-SARLB2.txt, verdict-SARLB1.txt, asm-M2-cur-twolabel,
+ asm-M2i-twolabel, asm-M2ii-twolabel, asm-M2i-g1-s5, asm-M2ii-g1-s5.

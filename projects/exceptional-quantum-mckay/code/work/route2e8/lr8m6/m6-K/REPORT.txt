@@ -1,0 +1,543 @@
+M6-K REPORT -- E8 (G = 2I), IRITANI FORM, WORKFLOW 6 = lr8m6 (THE MAIN THEOREM): PART K FOR THE E8 ANALOGUE OF thm:E6Imain
+Agent m6-K, 18 Oct 2026.  Folder LR8M6/m6-K = <scratch>/scratchpad/lr8m6/m6-K
+Nothing was written under P or <user home>/tc-local.  One kernel at a time, every run through P/work/e6i/run-wl-par.sh with limit 540 s.
+Template: E7M6/m6-K (REPORT.txt, k-main.wls, k-lib.wl) and E7T sec17-03-partK.tex; the E7 lessons m1-m8 (E7M6/v-rev6 section 6) were applied.
+
+==========================================================================================================================================
+0. SUMMARY (VERDICT: DONE; no item of the task is open; the inputs and their status are listed in 1.4, 1.5 and 5)
+==========================================================================================================================================
+Notation: h = 2 nu/z, q = e^{i pi h} (all formulas below are in q itself: NO ROOT OF q IS NEEDED), F := pi^2/(z Gamma(-h)),
+D := diag(1, ..., 1, pi/z) (1 on the seven P_p and on 1_C, pi/z on omega_C).  Rays: the nine m in {0, 8, 10, 17, 18, 26, 35, 49, 51} on C_30
+(the order of Part B "chosen" = the row order of e8lg-k2.m, checked).  phi := (1 + sqrt5)/2.
+
+(1) K-RED [HAND + EXACT, new for E8] (2.2).  F and D are the right common factors for E8, and for every ray m and every sector c:
+      (B Gamma_X)_{m,c}   = F (-2 q^{m+1}/30) w^{[m]}_c/(q^2 - chi_V(g_c) q + 1)        (w^{[m]}_0 := 1, chi_V(1) = 2),
+      (A^{-1}_K Gamma_Z D)/F = 4 q^{2j+1} L_{mp}/((q^{2j}-1)(q^{2j+2}-1)) at the point p of weights (-2j, 2j+2), j = 1,2,1,2,3,4,1;
+                               4q(q^2+1) W_m/(q^2-1)^2 - 2iq R_m/(q^2-1) in the column 1_C;  -2iq W_m/(q^2-1) in the column omega_C;
+      ch_Z = D chZq,  chZq = ch_Z with 2 pi i/z replaced by 2i,
+    with the CONSTANT read-off matrix w^{[m]}_c = (-1)^m iota_c(e^{i pi m/30}) of table 2.2(a) (entries in Z[phi]; m6-B's Xi = rows
+    (1, -w^{[m]})).  FIELDS: (B Gamma_X)/F in Q(sqrt5)(q) (not in Q(q): the columns [5], [5'], [10], [10']); (A^{-1}_K Gamma_Z D)/F and chZq in
+    Q(i)(q) (not in Q(q)); both sides of K-ID divided by F in Q(q).  CERTIFIED EXACTLY TWO WAYS: (a) mechanically from the Gamma-function
+    matrices (reflection and recurrence of Gamma and psi, k8-lib.wl) to F times rational functions of v = q^{1/2} over Q(zeta_120), and (b) the
+    hand formulas, over Q(zeta_60)(q) and in radicals over Q(sqrt5, i)(q); (a) = (b) entry by entry exactly (81 + 81 + 81).  The three
+    reductions were so far only numerical (K1X analyse.log, EKI e8lg-k2.log); they are now exact.
+(2) K-ID [EXACT] (2.3).  B Gamma_X ch_X = A^{-1}_K Gamma_Z ch_Z M_K in 81 of 81 entries, with the exact M_K of K1X (D-12, bound by sha256 and
+    by analyse.log) and A^{-1}_K = AinvClosed of e8lg-k2.m, by THREE routes: Q (hand formulas over Q(zeta_60)(q)), V (mechanical, over
+    Q(zeta_120)(v)), S (hand formulas in radicals, Q[s5, ii]/(s5^2 - 5, ii^2 + 1) -- a second representation of the field).  12 controls of
+    K-RED/K-ID (besides the input-binding control) detected by CERTIFIED nonzeros (exact values at q = 2 in Q(sqrt5, i) or v = 2 in
+    Q(zeta_120); for the harmonic control a certified nonzero H-coefficient), among
+    them those the task names: M_K[2 <-> 2'], one exponent of M_K changed (two ways), a perturbed entry of A^{-1}_K, the omega_C entry of ch_Z
+    altered (two ways).  Each side, divided by F, lies in Q(q).  Example: ray 0, rho = 1 is Molien's series: T = -8q(q^30+1)/((q^12-1)(q^20-1))
+    = 4 cos(15 pi h)/(sin 6 pi h sin 10 pi h).
+(3) K-PRED [EXACT + HAND] (2.4).  det ch_X = 144000 = 2^7 3^2 5^3 (rational), (det ch_X)^2 = prod_c |C(g_c)|;
+      det ch_Z = (2 pi i/z) PZ(q),   PZ = q^-298 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8          (zeros: h in (1/4)Z u (1/3)Z);
+      det A^{-1}_K = (2 pi i/z) PA(q) [Gamma(h)Gamma(-2h)]^3 [Gamma(2h)Gamma(-3h)]^2 Gamma(3h)Gamma(-4h) Gamma(4h)Gamma(-5h)/(z^7 Gamma(-h)^7),
+                     PA = 4 q^320 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8 = 4 q^618 PZ;
+      det Gamma_X = Gamma(1+h/2)^2 prod_c Gamma(f1(c)+h/2) Gamma(f2(c)+h/2)/z^8;
+      det Gamma_Z = Gamma(1+h)^2 [Gamma(1-h)Gamma(1+2h)]^3 [Gamma(1-2h)Gamma(1+3h)]^2 Gamma(1-3h)Gamma(1+4h) Gamma(1-4h)Gamma(1+5h).
+    A^{-1}_K is holomorphic and invertible on ALL of Omega = {Re h < 0} minus P_J, P_J = (Z/3 u Z/4) minus 0.
+    EXCEPTIONAL SETS:  S_X := {Re h < 0 : Gamma_X or Gamma_Z has a pole, or det ch_Z = 0} = -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0});
+      S_X n Omega = {-k/5 : k >= 1, 5 not | k} (the non-integral fifths; E7 had the odd quarters), each point a pole of BOTH framings: of Gamma_Z
+      through p7 (Gamma(1+5h)) and of Gamma_X through exactly one of the sectors [5] (k = 2, 8 mod 10), [5'] (4, 6), [10] (1, 9), [10'] (3, 7);
+      Omega' := Omega minus S_X = {Re h < 0} minus S_X (P_J^- lies in S_X); the identification strip -17/621 < Re h < 0 meets neither S_X
+      (max -1/5) nor P_J (max of its negative part -1/4).  On Omega': A^{-1}_pred := B Gamma_X ch_X M_K^{-1} (Gamma_Z ch_Z)^{-1} = A^{-1}_K
+      (also checked exactly in the form T M_K^{-1} chZq^{-1} = LR).  Cross-check of Part B: B = Gamma(-h)^{-1} D_q D_k Xi G with Xi CONSTANT,
+      det Xi = -279936000000 = -2^13 3^7 5^6, det B != 0 on all of Re h < 0 (no non-monomial Laurent factor; m6-B owns Prop. B).
+(4) K-MK [HAND + EXACT] (2.5).  M_K in GL_9(Z[q, 1/q]); det M_K = q^164 by hand (rows O(phi_1..8) single monomials in the columns
+    nodeChar = (2', 4', 6, 5, 4, 3, 2, 3'), O_Z row 1 in the column 1; permutation (1 3 9)(2 7)(4 8 5 6), even; exponent sum
+    7+26+45+34+23+12+1+16 = 164); M_K^{-1} integral; [R_rho] = q^{s_rho} O(phi_k(rho)) + sum_j q^{-d_j(rho)} O_Z; classical limit = GSV.
+(5) K-FR [HAND + EXACT] (2.6).  c(z) = -4 pi^2/(z^2 q) (the same as E7):  (Gamma_Z ch_Z)(-z)^T eta_Z (Gamma_Z ch_Z)(z) = c(z) chi_Z and
+    (Gamma_X ch_X)(-z)^T eta_X (Gamma_X ch_X)(z) = c(z) chi_X, by hand (the seven points and the fixed curve C = E3 written out) and exactly
+    in 81 + 81 entries (mechanical reduction); chi_Z (localisation) and chi_X (class sum) recomputed and equal to the stored ones; 5 controls.
+(6) K-MCKAY [HAND + EXACT] (2.7).  M_K(1/q)^T chi_Z M_K(q) = chi_X in 81 entries (BKR with rho^* = rho); 4 controls (exact nonzeros).
+(7) K-LAB [HAND + EXACT] (2.8).  There is NO labelling choice for E8, and the identification of the exceptional curves with the
+    Ito-Nakamura curves (the labels nodeChar) is FORCED: rho^* = rho for all nine rho; the E8 Dynkin diagram has only the trivial automorphism
+    (8! tested); the affine E8 McKay graph has only the trivial automorphism (9! tested); nodeChar is the unique isomorphism of the Dynkin graph
+    onto the McKay graph minus the trivial vertex (8! tested); V(I) at the seven points (K1X) = the characters of the curves through them;
+    the 240 roots are one W(E8)-orbit closed under negation (no alternative orbit); the Galois conjugation sqrt5 -> -sqrt5 moves V = 2 to 2'
+    and breaks K-ID, K-MCKAY and symplecticity (controls).  Controls: the A_7 subchain has its flip; Z/5 has non-real characters and a
+    McKay-graph reflection; the positive roots alone are not closed under negation.
+(8) K0 [HAND + EXACT] (2.9).  e8lg-frame.m and e8lg-fix.m bound (sha256) and validated: GKM along E1, E2, E4, E5, E6, E7, E8, the degrees
+    delta_k3 on C = E3, the linearisation phi_k = -sum_j [E_j] (C^-1)_{jk} from the tangent weights (C^-1 integral: E8 is unimodular), the
+    volume 1/(120 nu^2), the intersection form -C^-1; 2 controls.
+Certificate: k8-main.wls (60 PASS = 47 checks + 13 controls, 35 s), k8-det.wls (59 = 51 + 8, 7 s), k8-iso.wls (62 = 46 + 16, 82 s),
+k8-data.wls (15 = 13 + 2, 4 s): 196 PASS lines = 157 checks + 39 controls, 0 FAIL, every log ALL CHECKS PASSED; about 129 kernel seconds.
+Output for the assembly: data/K.m (section 4), sha256 0cf64f7fe1bcac692d289e7b61779aec568c0f3a659294c67e570b24556c404e.
+
+==========================================================================================================================================
+1. SETTING, CONVENTIONS, INPUTS
+==========================================================================================================================================
+1.1 The group and the orbifold (GD, checked in S0).  2I, |G| = 120; classes (group-data order) 1, -1, [4], [3], [6], [5], [5'], [10], [10'] with
+  class sizes (1, 1, 30, 20, 20, 12, 12, 12, 12), centralisers |C(g)| = (120, 120, 4, 6, 6, 10, 10, 10, 10), age fractions
+  f1 = 0, 1/2, 1/4, 1/3, 1/6, 1/5, 2/5, 1/10, 3/10 and f2 = 1 - f1: EVERY TWISTED SECTOR HAS AGE 1 (checked), so rmk:E6Ihomog applies.
+  Every class is self-inverse (invClass = identity), so eta_X is diagonal and every character is real.  Irreducibles 1, 2, 2', 3, 3', 4, 4', 5, 6
+  (dims 1, 2, 2, 3, 3, 4, 4, 5, 6); V = 2 is the natural representation: chi_V(g_c) = 2 cos(2 pi f1(c)) EXACTLY (checked in Q(zeta_120)):
+      chi_V = (2, -2, 0, -1, 1, 1/phi, -phi, phi, -1/phi),   1/phi = (sqrt5 - 1)/2,
+  so q^2 - chi_V(g) q + 1 = q^2 det(1 - g/q), with the denominators (q-1)^2, (q+1)^2, q^2+1, q^2+q+1, q^2-q+1, q^2 - q/phi + 1,
+  q^2 + phi q + 1, q^2 - phi q + 1, q^2 + q/phi + 1, whose product is Phi_1^2 Phi_2^2 Phi_4 Phi_3 Phi_6 Phi_5 Phi_10 ([5], [5'] pair to Phi_5,
+  [10], [10'] to Phi_10; exact).  ch_X (rows classes, columns irreducibles; (ch_X)_{c,rho} = chi_rho(g_c^-1) = chi_rho(g_c)):
+        1_0  : 1,  2,      2,      3,      3,      4,  4,  5,  6
+        [-1] : 1, -2,     -2,      3,      3,     -4,  4,  5, -6
+        [4]  : 1,  0,      0,     -1,     -1,      0,  0,  1,  0
+        [3]  : 1, -1,     -1,      0,      0,      1,  1, -1,  0
+        [6]  : 1,  1,      1,      0,      0,     -1,  1, -1,  0
+        [5]  : 1,  1/phi, -phi,   -1/phi,  phi,   -1, -1,  0,  1
+        [5'] : 1, -phi,    1/phi,  phi,   -1/phi, -1, -1,  0,  1
+        [10] : 1,  phi,   -1/phi,  phi,   -1/phi,  1, -1,  0, -1
+        [10']: 1, -1/phi,  phi,   -1/phi,  phi,    1, -1,  0, -1
+  The Galois automorphism sqrt5 -> -sqrt5 (zeta_60 -> zeta_60^13, the galoisK = 73 of GD restricted to Q(zeta_60), equivalently zeta_60 -> zeta_60^7)
+  permutes the classes by galoisClass ([5] <-> [5'], [10] <-> [10']) and the irreducibles by galoisIrrep (2 <-> 2', 3 <-> 3'); it MOVES V.
+1.2 The resolution (D0 Lemma A, e8lg-fix.m; checked in S0 and K0).  Chain E1-...-E7, E8 on E3; C = E3 fixed pointwise (normal weight 2 nu,
+  N_C = O(-2)); seven isolated fixed points with tangent weights/nu (a1, a2) = (-2j, 2j+2):
+      E2&E1 (-2, 4), p1 (-4, 6), E4&E5 (-2, 4), E5&E6 (-4, 6), E6&E7 (-6, 8), p7 (-8, 10), p8 (-2, 4);   j = 1, 2, 1, 2, 3, 4, 1.
+  i_p^* phi_k = -nu (lambda_p)_k, i_C^* phi_k = -nu (lambda_C)_k 1_C + delta_{k3} omega_C with lambda of e8lg-fix.m ((lambda_C)_3 = 60):
+      lambda(E2&E1) = (20,42,60,48,36,24,12,30), lambda(p1) = (24,42,60,48,36,24,12,30), lambda(E4&E5) = (20,40,60,50,36,24,12,30),
+      lambda(E5&E6) = (20,40,60,50,40,24,12,30), lambda(E6&E7) = (20,40,60,50,40,30,12,30), lambda(p7) = (20,40,60,50,40,30,20,30),
+      lambda(p8) = (20,40,60,48,36,24,12,32), lambda_C = 2 omega_3 = (20,40,60,48,36,24,12,30).
+1.3 Bases and matrices (as in eq:E7Iframings, for E8; nu/z = h/2).  H(X) = (1_0, 1_[-1], ..., 1_[10']); H(Z) = (P_E2&E1, P_p1, P_E4&E5,
+  P_E5&E6, P_E6&E7, P_p7, P_p8, 1_C, omega_C); K(X) = (O_rho), rho in the order above; K(Z) = (O(phi_1), ..., O(phi_8), O_Z).  Rows of B and
+  A^{-1}: the nine rays m in Part B's order.
+  B (Part B recipe, e8lg-rays.m): B_{m,0} = e^{i pi h m} G(-h,0)/(30 z), B_{m,c} = h e^{i pi (h-1) m} sum_n a_{c,n} e^{i pi n m/30} G(1-h, n/30)/30,
+     G(s, b) = Gamma((s+b)/2) Gamma((s-b)/2)/(2 Gamma(s)), with the insertions on C_30 (iotaB): iota_[-1] = 1, iota_[4] = 15(mu^15 + mu^-15),
+     iota_[3] = 10(mu^10 + mu^-10), iota_[6] = 10(mu^20 + mu^-20), iota_[5] = 6(mu^18 + mu^-18), iota_[5'] = 6(mu^6 + mu^-6),
+     iota_[10] = 6(mu^24 + mu^-24), iota_[10'] = 6(mu^12 + mu^-12): every monomial has |n| = 30 (1 - 2 f1(c)) (checked);
+  Gamma_X = diag(Gamma(1+h/2)^2, (Gamma(f1(c)+h/2) Gamma(f2(c)+h/2)/z)_c);
+  Gamma_Z = diag((Gamma(1+a1(p)h/2) Gamma(1+a2(p)h/2))_p, Gamma(1+h) [[1, 0], [-(2/z) H_h, 1]]) on (1_C, omega_C), H_x = psi(1+x) + gamma;
+  (ch_Z)_{P_p, O(phi_k)} = q^{-(lambda_p)_k}, (ch_Z)_{1_C, O(phi_k)} = q^{-(lambda_C)_k}, (ch_Z)_{omega_C, O(phi_k)} = (2 pi i/z) delta_{k3} q^-60;
+     column O_Z: 1 at the points and at 1_C, 0 at omega_C;
+  eta_X = diag(1/(120 nu^2), 1/|C(g_c)|); eta_Z = diag((1/(a1 a2 nu^2))_p, [[1/(2 nu^2), 1/(2 nu)], [1/(2 nu), 0]]);
+  A^{-1}_K (e8lg-k2.m AinvClosed): (A^{-1}_K)_{mp} = L_{mp}(q) Gamma(-a1 h/2) Gamma(-a2 h/2)/(z Gamma(-h)) = L_{mp} Gamma(jh) Gamma(-(j+1)h)/(z Gamma(-h)),
+     (A^{-1}_K)_{m,1_C} = (2 W_m H_{-1-h} + pi R_m)/z,  (A^{-1}_K)_{m,omega_C} = W_m,  with L, W, R of table 2.2(b);
+  M_K (K1X e8k1x-result.m "MK" = the candidate e8lg-mkformula.m, 81/81): rows O(phi_1..8) the monomials q^7 (col 2'), q^26 (4'), q^45 (6),
+     q^34 (5), q^23 (4), q^12 (3), q (2), q^16 (3'); row O_Z = (1, q^-1, q^-7, q^-10 + q^-2, q^-10 + q^-6, q^-11 + q^-9 + q^-3,
+     q^-12 + q^-8 + q^-6, q^-12 + q^-10 + q^-8 + q^-4, q^-13 + q^-11 + q^-9 + q^-7 + q^-5);
+  chi_Z(V, W) := chi_{C*}(Z, V^v (x) W) (localisation), chi_X(rho, sigma) := (1/120) sum_g chi_rho(g) conj(chi_sigma(g))/det(1 - g q^-1).
+  Every one of these matrices was REBUILT in S1 from the ages, the weights, kAt/kC, L/W/R and the recipe, and compared EXACTLY with the
+  stored data (GammaX, GammaZ, chZ, chX (exponential form, in Q(zeta_120)), etaX, etaZ, AinvClosed); B against Bclosed numerically (1e-30, NUM).
+1.4 INPUTS (read only; bound by full sha256 and CHECKED at the start of every run, with a control; the 13 hashes are printed in every log):
+    P/scripts/data/e8/e8-group-data.m                                  4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+    P/work/eki/data/e8lg-rays.m       (Part B: chosen, iotaB, Bclosed)  d7732b22b7a4d00181f129343b93798c59274ef15c965c15c4d3ecc7520238e8
+    P/work/eki/data/e8lg-frame.m      (K0: framings, eta, chi)          70b9019197ea7c2ef2a6e9350ed7f3d9381c7cefeabcdbc322e1d6e120388928
+    P/work/eki/data/e8lg-fix.m        (K0: fixed points, restrictions)  e7a607f613e6d80d3f9bde170ac273e8daec4d2b699a2e4eb4629f6826bd6306
+    P/work/eki/data/e8lg-k2.m         (A^{-1}_K: LP, LW, LR)            75efd75d0c87c94edefad320f3075e7e16192d63ad1601a652b5b133e57e801f
+    P/cluster/e8-pilots/e8-k1x/work/route2e8/k1x/data/e8k1x-result.m  (exact M_K, V(I); D-12)
+                                                                        00f05639ee24fe523d21d14a54be79ce2fe1de81d8705d4b246da98410300100
+    P/cluster/e8-pilots/e8-k1x/logs/analyse.log                        8a5cfbbc73edb35e953c5f35b98a70a20fd0dc3fd9213e1a1150cef920db01a6
+    P/work/eki/data/e8lg-mkformula.m  (candidate M_K, covariant degrees) addf19b77d4ea54a73c0559127bdc01f3156d56e9e40e6c938f4389e8e47e5b7
+    P/scripts/data/e8/e8-orbits.m     (the 240 roots)                   f4eb6bb437bf7f28cd70171114f41edec105ac816b8ce8806771614e9588a285
+    P/work/eki/logs/e8lg-frame.log    (provenance, ALL CHECKS PASSED)   9e5bb429c08b24d35f153932192f9f8a4b7a32799c3914ab3d00b4fc6ab0bb97
+    P/work/eki/logs/e8lg-k2.log       (provenance, ALL CHECKS PASSED)   f93318230fa48bcce01bc5e8c98b382e5281ea253a8b830eed22ae7dba9f2dde
+    P/work/eki/logs/e8lg-mkformula.log (provenance)                     f6c3afd7ac2d5b96887148f68ff447b4cc579cc76553c76454b8ed12339e696b
+    P/work/eki/logs/e8lg-rays3-closed.log (provenance of e8lg-rays.m)  3304cf43c4e27bed1173de792cfccf08f7377505f7d1b3f086ef6fe18770cd17
+  The nine data files have the sha256 of the brief (section 1.8).  The four EKI logs are not in the brief's list; I bound them as provenance
+  (each ends ALL CHECKS PASSED, no FAIL line, a run for type E8; the frame log records writing e8lg-fix.m and e8lg-frame.m; the rays log is the
+  "closed" mode).  The K1X binding (D-12) is the result's sha256 plus analyse.log: last line ALL CHECKS PASSED, no FAIL line, "checks: 36 passed,
+  0 failed; controls: 10 of 10 detected", a "written ... e8k1x-result.m" line, and test -> False in the result.  Audit (bash, not a check of
+  record): P/scripts/e8-k1x.tar.gz (sha256 88d22583595e5ebb94c387a984cb2469e30926483ef217aa10b187549752344e) contains e8k1x-analyse.wls with
+  sha256 fcb5f28b2040990164d005749c33e9fdacd42a871bae9c8ebc065128ab04cd4f, the hash its own SHA256SUMS.txt lists, and the same data-file hashes
+  as the brief; reference copies in ref/ (not run).
+1.5 HYPOTHESES / STATUS OF THE INPUTS.  (I1) B is Part B's matrix (Prop. B, owned by m6-B): I used the Part B closed forms (e8lg-rays.m recipe)
+  directly; the factorisation with constant Xi (2.1) is a cross-check.  (I2) The fixed locus of Z (C = E3 and seven points, tangent weights) is
+  D0 Lemma A [HAND; completeness of the K1 clusters, decisions D-5/D10]; the framing matrices are K0's (e8lg-frame.m, e8lg-fix.m), REBUILT and
+  validated here (S1, K0).  (I3) M_K is the exact K1X matrix (D-12).  (I4) L, W, R (e8lg-k2.m) are exact Laurent polynomials found on 24 Sep by
+  a discrete Fourier transform of the numerical prediction; they are OUTPUTS that the exact identity K-ID verifies, not assumptions.
+  Cited theorems: the reflection and recurrence formulas of Gamma and psi; localisation in equivariant K-theory and cohomology; Molien's
+  formula; Bridgeland-King-Reid (MR1824990); Ito-Nakamura (V(I) and the exceptional curves), as in E6/E7.
+
+==========================================================================================================================================
+2. STATEMENTS AND PROOFS  (suggested labels in brackets)
+==========================================================================================================================================
+2.1 THE FACTORISATION OF B (cross-check for m6-B; Part B's statement).  Since every insertion monomial has |n|/30 = 1 - 2 f1(c),
+  {(1-h+n/30)/2, (1-h-n/30)/2} = {f2(c) - h/2, f1(c) - h/2}, so G(1-h, n/30) = Gamma(f1-h/2) Gamma(f2-h/2)/(2 Gamma(1-h)) for every monomial;
+  with h/Gamma(1-h) = -1/Gamma(-h) and e^{i pi (h-1) m} = (-1)^m q^m:
+     B_{m,0} = q^m Gamma(-h/2)^2/(60 z Gamma(-h)),   B_{m,c} = -(-1)^m q^m iota_c(e^{i pi m/30}) Gamma(f1(c)-h/2) Gamma(f2(c)-h/2)/(60 Gamma(-h)),
+  i.e.  B = Gamma(-h)^{-1} D_q D_k Xi G,  D_q = diag(q^m),  D_k = (1/60) Id (= diag(1/(2k)), k = 30),  G = diag(Gamma(-h/2)^2/z, (Gamma(f1-h/2) Gamma(f2-h/2))_c),
+  Xi = rows (1, -w^{[m]}) CONSTANT (m6-B's convention, E7 m2), w^{[m]}_c := (-1)^m iota_c(e^{i pi m/30}) (table 2.2(a)).  EACH ENTRY OF B IS ONE
+  GAMMA PRODUCT.  det Xi = det w = -279936000000 = -2^13 3^7 5^6 (exact; RATIONAL, as the Galois action permutes the columns of w in two
+  pairs), so
+     det B = q^214 det Xi Gamma(-h/2)^2 prod_c Gamma(f1(c)-h/2) Gamma(f2(c)-h/2)/(60^9 z Gamma(-h)^9)       (214 = sum of the m)
+  has no zero and no pole in Re h < 0 (1/Gamma(-h) vanishes only on Z_{>=0}, Gamma has no zeros, the Gamma(f - h/2) have poles only at h > 0,
+  1/z = h/(2 nu) != 0): B is holomorphic and invertible on all of {Re h < 0}; det B has no non-monomial Laurent factor (brief 2 (a)).
+  [k8-main S2: B/(q^m G_c/(60 Gamma(-h))) reduces to an h-free constant in 81/81 entries, equal to Xi (S3); k8-det S5: det Xi.]
+
+2.2 PROPOSITION K-RED [eq:E8IOPside, eq:E8ILRside].  For every nu != 0, z = 2 nu/h, as meromorphic functions of h:
+  (a) ORBIFOLD SIDE.  For the ray m and the sector c (c = 0 the untwisted sector, f1(0) := 0, w^{[m]}_0 := 1, chi_V(1) = 2):
+        (B Gamma_X)_{m,c} = -F q^m w^{[m]}_c/(60 sin pi(f1(c) + h/2) sin pi(f1(c) - h/2))                              (sine form)
+                          =  F (-2 q^{m+1}/30) w^{[m]}_c/(q^2 - chi_V(g_c) q + 1)                                          (q form)
+      (c = 0: F q^m/(60 sin^2(pi h/2)) = F (-2q^{m+1}/30)/(q - 1)^2).  THE READ-OFF MATRIX w = (w^{[m]}_c), a := 3(1 + sqrt5) = 6 phi,
+      b := 3(sqrt5 - 1) = 6/phi (a b = 36, a - b = 6):
+          m     1_0  [-1]  [4]  [3]  [6]   [5]  [5']  [10]  [10']
+          0      1    1    30   20   20    12    12    12    12        (= the class sizes)
+          8      1    1    30  -10  -10    -a     b     b    -a
+          10     1    1   -30  -10  -10    12    12    12    12
+          17     1   -1     0  -10   10    -a     b    -b     a
+          18     1    1   -30   20   20    -a     b     b    -a
+          26     1    1   -30  -10  -10     b    -a    -a     b
+          35     1   -1     0  -10   10    12    12   -12   -12
+          49     1   -1     0  -10   10     b    -a     a    -b
+          51     1   -1     0   20  -20     b    -a     a    -b
+      (iota_c(e^{i theta}) = 2 a_c cos(n_c theta): w_[4] = (-1)^m 30 cos(pi m/2), w_[3] = (-1)^m 20 cos(pi m/3), w_[6] = (-1)^m 20 cos(2 pi m/3),
+       w_[5] = (-1)^m 12 cos(3 pi m/5), w_[5'] = (-1)^m 12 cos(pi m/5), w_[10] = (-1)^m 12 cos(4 pi m/5), w_[10'] = (-1)^m 12 cos(2 pi m/5).)
+  (b) LARGE-RADIUS SIDE.  With (a1, a2) = (-2j, 2j+2) at the point p:
+        (A^{-1}_K Gamma_Z)_{mp}      =  F L_{mp}(q)/(sin(pi a1 h/2) sin(pi a2 h/2))  =  F 4 q^{2j+1} L_{mp}(q)/((q^{2j} - 1)(q^{2j+2} - 1)),
+        (A^{-1}_K Gamma_Z)_{m,1_C}   = -F (2 W_m(q) cot(pi h) + R_m(q))/sin(pi h)    =  F [4q(q^2+1) W_m/(q^2-1)^2 - 2iq R_m/(q^2-1)],
+        (A^{-1}_K Gamma_Z)_{m,omega} = -F (z/pi) W_m(q)/sin(pi h)                      =  F (z/pi) (-2iq W_m/(q^2-1)),
+      j = 1 at E2&E1, E4&E5, p8 (denominator (q^2-1)(q^4-1)), j = 2 at p1, E5&E6 ((q^4-1)(q^6-1)), j = 3 at E6&E7 ((q^6-1)(q^8-1)), j = 4 at p7
+      ((q^8-1)(q^10-1)).  The factor z/pi of the column omega_C cancels the factor 2 pi i/z of the row omega_C of ch_Z: ch_Z = D chZq with
+      chZq in Q(i)[q, 1/q].  THE LAURENT POLYNOMIALS [tab:E8ILWR] (e8lg-k2.m; qN means q^N; R_m = 0 except R_35 = 2i q50):
+        m   L(E2&E1)            L(p1)               L(E4&E5)            L(E5&E6)                L(E6&E7)                L(p7)                   L(p8)               W
+        0   2                   2                   2                   2                       2                       2                       2                   -2
+        8   q12-q14+q16+q20     q12-q14+q16+q20     q12-q14+q16+q20     q12-q14+q16+q20         q12-q14+q16+q20         q12-q14+q16+q20         q12-q14+q16+q20     -q12+q14-q16-q20
+                                                    -q22+q24            -q22+q24                -q22+q24                -q22+q24                +q22-q24
+        10  q12-q18+2q20        q12-q18+2q20        q12-q18+2q20        q12-q18+2q20            q12-q18+2q20            q12-q18+2q20            q12-q18+2q20        -q12+q18-2q20
+            +q24-q26            +q24-q26                                                        -q22+q28                -q22+q28                -q24+q26
+        17  q24+q30             q24+q34             q24+q30             q24+q30                 q24+q30                 q24+q30                 q24+q30             -q24-q30
+        18  q20-q22+q24+q30     q20-q22+q24+q30     q20-q22+q24+q30     q20-q22+q24+q30         q20-q22+q24             q20-q22+q24             q20-q22+q24+q30     -q20+q22-q24-q30
+            -q32+q34            -q32+q34            +q32-q34            +q32-q34                +q32-q34+q36            +q32-q34+q36
+        26  -q26+q32+q36+q40    -q26+q32+q36+q40    -q26+q32+q36+q40    -q26+q32+q36+q40        -q26+q32+q36+q40        -q26+q32+q36+q40        -q26+q32+q36+q42    q26-q32-q36-q40
+        35  -q38+q40+q42+q50    -q38+q40+q42+q50    -q38+q40+q42+q50    -q38+q40+q42+q48+q50    -q38+q40+q42+q48+q50    -q38+q40+q42+q48+q50    -q38+q40+q42+q50    q38-q40-q42-q50
+                                                                        -q52                    -q52                    -q52
+        49  q50+q60             q50+q60             q50+q60             q50+q60                 q50+q60                 q50+q68                 q50+q60             -q50-q60
+        51  q54-q58+q60+q62     q54-q58+q60+q62     q54-q58+q60+q62     q54-q58+q60+q62         q54-q58+q60+q62         q54-q58+q60+q62         q54-q58+q60+q62     -q54+q58-q60-q62
+                                +q64-q68                                -q64+q68                -q64+q68                -q64+q68
+  (c) FIELDS.  Every entry of (B Gamma_X)/F lies in Q(sqrt5)(q), and not all in Q(q) (the columns [5], [5'], [10], [10'] carry sqrt5); every
+      entry of (A^{-1}_K Gamma_Z D)/F and of chZq lies in Q(i)(q), not all in Q(q); every entry of (B Gamma_X ch_X)/F and of
+      (A^{-1}_K Gamma_Z ch_Z M_K)/F lies in Q(q).  No root of q is needed.  In the sine form the individual factors sin pi(f1 +- h/2) need
+      Q(zeta_120)(q^{1/2}) (the field of the mechanical route and of K1X's BGratOP, LRrat, chZrat); the product of the two sines of a sector is
+      (cos pi h - cos 2 pi f1)/2 = (q^2 - chi_V q + 1)/(4q), which removes the root.  [K1X's BGratOP, LRrat, chZrat = OP, LR, chZq here.]
+  PROOF (by hand).  (a) Multiply 2.1 by Gamma_X.  Column 0: Gamma(-h/2) Gamma(1+h/2) = -pi/sin(pi h/2), twice, and 1/z cancels.  Column c:
+  Gamma(x) Gamma(1-x) = pi/sin(pi x) at x = f1 - h/2 (1 - x = f2 + h/2) and at x = f2 - h/2 (1 - x = f1 + h/2), with sin pi(f2 - h/2) =
+  sin pi(f1 + h/2); the 1/z of Gamma_X supplies the 1/z of F.  This gives the sine form, with 60 = 2k.  Then
+  sin pi(f + h/2) sin pi(f - h/2) = (cos pi h - cos 2 pi f)/2 = (q^2 - 2 cos(2 pi f) q + 1)/(4q), which at f = 0 is -sin^2(pi h/2) = (q-1)^2/(4q);
+  since 2 cos 2 pi f1(c) = chi_V(g_c) the q form follows.  w is read off from the insertions: iota(e^{i theta}) = a_0 + sum_{n>0} 2 a_n cos(n theta).
+  (b) Gamma(-x) Gamma(1+x) = -pi/sin(pi x) at x = a_i h/2, twice, gives the isolated columns F L_{mp}/(sin(pi a1 h/2) sin(pi a2 h/2)); with
+  a1/2 = -j, a2/2 = j+1 and sin(pi b h) = (q^b - q^-b)/(2i): sin(-pi j h) sin(pi (j+1) h) = (q^j - q^-j)(q^{j+1} - q^{-j-1})/4 =
+  (q^{2j}-1)(q^{2j+2}-1)/(4 q^{2j+1}), which gives the q form; in the column 1_C, A_{m,1_C} Gamma(1+h) - A_{m,omega} (2/z) H_h Gamma(1+h) =
+  (Gamma(1+h)/z)(2 W_m (H_{-1-h} - H_h) + pi R_m) with H_{-1-h} - H_h = psi(-h) - psi(1+h) = pi cot(pi h), and Gamma(1+h) = -pi/(Gamma(-h) sin pi h);
+  the column omega_C is W_m Gamma(1+h).  In q: sin(pi h) = (q^2-1)/(2iq), cot(pi h) = i(q^2+1)/(q^2-1).  (c) Coefficients: w, chi_V, ch_X in
+  Z[phi] (Q(sqrt5)); L, W in Z[q, 1/q]; R in 2i Z[q, 1/q]; the remaining factors in Q(i)(q).  Q(q) for the products: on the orbifold side the
+  automorphism sqrt5 -> -sqrt5 acts on the character values of 2I as chi(g) -> chi(g^7) (7 is prime to the exponent 60; g -> g^7 exchanges
+  [5] <-> [5'] and [10] <-> [10'] and fixes the other classes, all classes being self-inverse), and it maps w^{[m]}_c to w^{[m]}_{c'} (c' the
+  class of g_c^7: cos(3 pi m/5) <-> cos(pi m/5), cos(4 pi m/5) <-> cos(2 pi m/5)) and chi_V(g_c) to chi_V(g_{c'}); so it permutes the summands of
+  sum_c w^{[m]}_c chi_rho(g_c)/(q^2 - chi_V(g_c) q + 1).  On the large-radius side R in 2iZ and the omega_C pair (-2i)(2i) = 4 leave rational
+  coefficients.
+  CERTIFICATE (k8-main.wls).  S2: the reductions carried out MECHANICALLY on the Gamma-function matrices with inert Gamma, H and e^{i pi x}
+  (rules of k8-lib.wl: G1 Gamma(x) = pi/(sin(pi x) Gamma(1-x)) when the h-coefficient of x is negative; G2 the recurrence bringing the constant
+  part into (0,1]; H1 H_x = H_{-x} + 1/x - pi cot(pi x); H2 the recurrence of H; a part that does not reduce is REFUSED, never dropped): every
+  entry of B Gamma_X and of A^{-1}_K Gamma_Z D is F times a rational function of v = e^{i pi h/2} over Q(zeta_120), free of pi, z, h, the
+  canonical Gamma factors cancelling and the coefficient of the canonical harmonic number being a certified zero (81 + 81 entries); D^{-1} ch_Z
+  is free of pi, z, h; B/(q^m G_c/(60 Gamma(-h))) is h-free (81).  S3: the hand formulas over Q(zeta_60)(q) equal the mechanical results
+  EXACTLY in 81 + 81 + 81 entries (OP, LR, chZq; and Xi); the radical forms (sqrt5, i) equal the cyclotomic forms exactly (w, chi_V, ch_X, OP,
+  LR, chZq); the closed form of the isolated columns; one control (the hand OP side with the [5], [5'] denominators exchanged differs from the
+  mechanical reduction: certified nonzero at v = 2).  Reducer behaviour (reported separately, NOT a control, E7 m6): with the Gamma factors of
+  [5] and [5'] exchanged in Gamma_X the reducer REFUSES the column [5] in 9 of 9 rows ("Gamma remain"); the corresponding control is the
+  numerical violation 0.44 (row-relative) in k8-det S6.  S4 fields: in the radical representation, (B Gamma_X)/F has no i, sigma: sqrt5 -> -sqrt5
+  moves an entry of the columns [5], [5'], [10], [10'] (certified nonzero at q = 2); (A^{-1}_K Gamma_Z D)/F and chZq have no sqrt5, tau: i -> -i
+  moves an entry of the omega_C column (certified nonzero at q = 2); the 81 entries of (B Gamma_X ch_X)/F are sigma-invariant and the 81 of
+  (A^{-1}_K Gamma_Z ch_Z M_K)/F are tau-invariant (exact); the common value T computed in Q(q) (free of i and sqrt5).  [k8-det S6, NUM, not used:
+  both reductions and ch_Z = D chZq against the Gamma-function matrices at h = -1/50 - i/2 and -3/10 + i/7, residuals 1e-79 (row-relative).]
+
+2.3 PROPOSITION K-ID [prop:E8Iidentity, eq:E8Iidentity].
+       B Gamma_X ch_X = A^{-1}_K Gamma_Z ch_Z M_K
+  as 9 x 9 matrices of meromorphic functions of h, for every nu != 0, z = 2 nu/h.  More precisely every entry of either side is F times an
+  element of Q(q), q = e^{i pi h}, and these elements agree (no root of q enters).
+  PROOF.  By K-RED the identity is equivalent to the 81 identities of rational functions
+       (-2 q^{m+1}/30) sum_c w^{[m]}_c chi_rho(g_c)/(q^2 - chi_V(g_c) q + 1)  =  sum_j (LR chZq)_{m,j} (M_K)_{j,rho},
+  LR := (A^{-1}_K Gamma_Z D)/F of 2.2(b), which are MACHINE-CERTIFIED: each difference brought to one fraction and its numerator reduced (the
+  denominator checked nonzero), result 0 in 81 of 81 entries, by three routes:
+     route Q: the hand formulas over Q(zeta_60)(q), numerators modulo Phi_60;
+     route V: the mechanical reductions of S2 over Q(zeta_120)(v), numerators modulo Phi_120;
+     route S: the hand formulas in radicals over Q(sqrt5, i)(q), represented as Q[s5, ii](q) modulo s5^2 - 5, ii^2 + 1 (a second, non-cyclotomic
+              representation of the field).
+  M_K is the exact matrix of K1X (D-12); eklg-k2.wls was not rerun.  The fields: 2.2(c).
+  CONTROLS (each must fail; each is detected by a CERTIFIED nonzero: the exact value of the difference at q = 2, an element of Q(sqrt5, i) with
+  nonzero reduced numerator and denominator, on the entries the change can affect): M_K[2 <-> 2'] (18 of 18 entries nonzero); the Galois-
+  conjugate labelling M_K[galoisIrrep] (36/36); one exponent of M_K changed, [R_6] -> q^46 O(phi_3) (9/9); an O_Z exponent changed, [R_3] with
+  q^-10 + q^-4 (9/9); a perturbed entry of A^{-1}_K, L_{0,E2&E1} = 2 + q^2 (9/9 of its row); the omega_C entry of ch_Z altered to 2i q^-58
+  (9/9) and to i q^-60 (9/9); the weight of O(phi_7) at p7 changed to q^-18 (9/9); ch_X transposed (9/9 of row 1); the denominators of [5],
+  [5'] exchanged on the OP side (4 of 9 of row 1); Gamma_Z without its entry -(2/z) H_h Gamma(1+h): the coefficient of the canonical harmonic
+  number in the column 1_C is a certified nonzero element of Q(zeta_120)(v, pi) (row 1: 8 v^2 w^30/(pi (v^4 - 1))) in 9 of 9 rows, so that
+  entry is not F times a function of v (H_{a+h} is not 4-periodic in h: H_{a+h+4} - H_{a+h} = sum_{k=1}^{4} 1/(a+h+k)), and numerically the
+  identity is violated by 131 (row-relative, k8-det S6).  The counts of the M_K controls agree with those of the development run made with
+  cyclotomic evaluations (pilot 2: 18, 36, 9, 9, 9, 9, 9, 9, 9, 4).
+  EXAMPLE (the E8 analogue of the hand-checked E6/E7 entry).  Ray m = 0, rho = 1: w^{[0]} = the class sizes, the column of ch_X is all 1, and
+  the column of M_K is e_{O_Z}.  The left side is -(q/15) sum_c |class c|/(q^2 - chi_V(g_c) q + 1) = -(q/15)(1/q^2) sum_{g in 2I} 1/det(1 - g/q)
+  = -(8/q) Mol(1/q) with Molien's series Mol(t) = (1 + t^30)/((1 - t^12)(1 - t^20)) of the invariants of 2I (degrees 12, 20, 30), so
+     T(0,1) = -8q(q^30+1)/((q^12-1)(q^20-1)) = 4 cos(15 pi h)/(sin(6 pi h) sin(10 pi h)).
+  The right side is sum_p 4q^{2j+1} L_{0p}/((q^{2j}-1)(q^{2j+2}-1)) + 4q(q^2+1)W_0/(q^2-1)^2 with L_{0p} = 2, W_0 = -2, R_0 = 0, i.e. with
+  s_k = sin(k pi h):  -2[3/(s1 s2) + 2/(s2 s3) + 1/(s3 s4) + 1/(s4 s5)] + 4 cos(pi h)/s1^2  (three points with j = 1, two with j = 2, E6&E7, p7);
+  the two agree (exact; at h -> 0 both are 1/(15 pi^2 h^2): -2(3/2 + 1/3 + 1/12 + 1/20) + 4 = 1/15).
+
+2.4 PROPOSITION K-PRED [prop:E8Ipred].  Let P_J = (Z/3 u Z/4) minus 0, P_J^- = P_J n {Re h < 0} = -((1/4)Z_{>0} u (1/3)Z_{>0}),
+  Omega = {Re h < 0} minus P_J, and
+      S_X := {h : Re h < 0, one of the framing matrices Gamma_X, ch_X, Gamma_Z, ch_Z has a pole at h or is singular there}.
+  (i) det ch_X = 144000 = 2^7 3^2 5^3 (rational), (det ch_X)^2 = prod_c |C(g_c)| = 120^2 4 6^2 10^4 = 2^14 3^4 5^6 (ch_X^T diag(1/|C|) ch_X = Id);
+      det Gamma_X = Gamma(1+h/2)^2 prod_c Gamma(f1(c)+h/2) Gamma(f2(c)+h/2)/z^8.  The poles of Gamma_X in Re h < 0 are
+      -((1/2)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0}); Gamma_X ch_X is holomorphic and invertible elsewhere in Re h < 0.
+  (ii) det ch_Z = (2 pi i/z) PZ(q), PZ = q^-298 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8 (Phi_n the cyclotomic polynomials in q;
+      Phi_8 = q^4 + 1); PZ(e^{i pi h}) = 0 iff q is a root of unity of order n in {1, 2, 3, 4, 6, 8} iff h in (1/4)Z u (1/3)Z.
+      det Gamma_Z = Gamma(1+h)^2 [Gamma(1-h)Gamma(1+2h)]^3 [Gamma(1-2h)Gamma(1+3h)]^2 Gamma(1-3h)Gamma(1+4h) Gamma(1-4h)Gamma(1+5h).
+      The poles of Gamma_Z in Re h < 0 are -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0}); the zeros of det ch_Z there are P_J^-.
+  (iii) det A^{-1}_K = (2 pi i/z) PA(q) prod_p Gamma(-a1(p)h/2) Gamma(-a2(p)h/2)/(z^7 Gamma(-h)^7)
+                    = (2 pi i/z) PA(q) [Gamma(h)Gamma(-2h)]^3 [Gamma(2h)Gamma(-3h)]^2 Gamma(3h)Gamma(-4h) Gamma(4h)Gamma(-5h)/(z^7 Gamma(-h)^7),
+      PA := det[L | R/(2i) | W] = 4 q^320 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8 = 4 q^618 PZ.  In Re h < 0 the entries of A^{-1}_K can have
+      poles only where their Gamma factors Gamma(jh), j = 1, 2, 3, 4, do, i.e. on P_J^-, and det A^{-1}_K has no zero outside P_J^- (PA vanishes
+      exactly on (1/4)Z u (1/3)Z, the Gamma factors have no zeros).  HENCE A^{-1}_K IS HOLOMORPHIC AND INVERTIBLE ON ALL OF Omega.
+  (iv) S_X = -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0});   S_X n Omega = {-k/5 : k >= 1, 5 not | k};
+      Omega' := Omega minus S_X = {Re h < 0} minus S_X  (P_J^- lies in S_X), a connected open set.
+      SOURCES: every point -k/5 of S_X n Omega is a pole of Gamma_Z (the factor Gamma(1+5h) at p7) AND of Gamma_X through exactly one Gamma
+      factor of one sector: [5] (Gamma(1/5+h/2) for k = 2 mod 10, Gamma(4/5+h/2) for k = 8), [5'] (2/5, 3/5: k = 4, 6), [10] (1/10, 9/10: k = 1, 9),
+      [10'] (3/10, 7/10: k = 3, 7); these are its only two sources.  Inside Omega the framings fail only there; A^{-1}_K and B have no
+      exceptional point in Omega (B none in all of Re h < 0, 2.1).  The identification strip -17/621 < Re h < 0 meets neither S_X nor P_J.
+  (v) On Omega', Gamma_Z ch_Z M_K is invertible (det M_K = q^164) and, by K-ID,
+         A^{-1}_pred := B Gamma_X ch_X M_K^{-1} (Gamma_Z ch_Z)^{-1} = A^{-1}_K,
+      so A^{-1}_pred extends holomorphically to Omega and meromorphically to C (as A^{-1}_K), with the closed corner form of 2.2(b).
+  PROOF.  (i)-(iii) The determinants and the factorisations of PZ and PA are exact machine computations (k8-det S5), as is the multilinearity
+  det[L | (2WH + pi R)/z | W] = (pi/z) det[L | R | W] identically in H (subtract 2H/z times the column omega_C from the column 1_C), which gives
+  the form of (iii) since the column p of A^{-1}_K is L_{.p} times g_p = Gamma(-a1 h/2) Gamma(-a2 h/2)/(z Gamma(-h)).  The pole and zero sets by
+  hand: Gamma(a + b h) with b > 0 has its poles at h = -(a + n)/b, n >= 0, and with b < 0 only at h >= 0 when a >= 0.  On X: Gamma(1+h/2) at -2Z_{>0};
+  Gamma(f + h/2) at -2(f + Z_{>=0}): f = 1/2 gives the odd integers, f = 1/4, 3/4 all half-odd-integers, f = 1/3, 2/3, 1/6, 5/6 all -k/3 with
+  3 not | k, and f in {1/5, 4/5, 2/5, 3/5, 1/10, 9/10, 3/10, 7/10} all -k/5 with 5 not | k (residues of k mod 10: 2, 8 / 4, 6 / 1, 9 / 3, 7):
+  together -((1/2)Z u (1/3)Z u (1/5)Z)_{>0}; ch_X is constant and invertible.  On Z: Gamma(1 - jh) has no pole in Re h < 0; Gamma(1 + (j+1)h)
+  with j+1 = 2, 3, 4, 5 has its poles at -(1/(j+1))Z_{>0} (the quarters from E6&E7, the fifths from p7); Gamma(1+h) and H_h = psi(1+h) + gamma at
+  -Z_{>0}: together -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}; ch_Z is entire, and det ch_Z = (pi i h/nu) PZ vanishes in Re h < 0 exactly where PZ does:
+  Phi_n(e^{i pi h}) = 0 iff h = 2k/n with gcd(k, n) = 1, and the union over n in {1, 2, 3, 4, 6, 8} is (1/4)Z u (1/3)Z.  The union of the three
+  sets is S_X.  A point -k/5 lies in Z/3 u Z/4 iff 5 | k, which gives S_X n Omega.  A^{-1}_K: Gamma(jh) has its poles at -(1/j)Z_{>0} (j = 1..4:
+  together P_J^-); Gamma(-(j+1)h), H_{-1-h} = psi(-h) + gamma, 1/Gamma(-h) and 1/z = h/(2 nu) are holomorphic in Re h < 0; Gamma has no zeros;
+  so in Re h < 0 det A^{-1}_K can vanish only where PA does, i.e. on P_J^- (PA has the same cyclotomic factors as PZ, all with n | 6 or n | 8).
+  (v) follows from K-ID as in prop:E6Ipred, using only the invertibility of M_K and of Gamma_Z ch_Z on Omega' (not that of B); equivalently
+  T M_K^{-1} chZq^{-1} = LR, checked exactly in 81 entries (radical route), since A^{-1}_pred = F T M_K^{-1} chZq^{-1} D^{-1} Gamma_Z^{-1} and
+  A^{-1}_K = F LR D^{-1} Gamma_Z^{-1} by K-RED.
+  CERTIFICATE (k8-det.wls).  S5: the determinants (det ch_X = 144000; ch_X^T diag(1/|C|) ch_X = Id; PZ, PA Laurent with integer coefficients;
+  multilinearity; the cyclotomic factorisations recomposed exactly; PA = 4 q^618 PZ; the indices n in {1,2,3,4,6,8}; the product of the orbifold
+  denominators; det Xi; the matrix factorisations OP = diag(-2q^{m+1}/30) w diag(1/(q^2 - chi_V q + 1)) and LR = [L|R|W] M, M = diag(c_p) +
+  [[-2iq/(q^2-1), 0], [4q(q^2+1)/(q^2-1)^2, -2iq/(q^2-1)]], which give det OP = (-1/15)^9 q^223 det(w)/(Phi_1^2 Phi_2^2 Phi_4 Phi_3 Phi_6 Phi_5 Phi_10)
+  and det LR by multiplicativity; the determinant of K-ID det(OP) det(ch_X) = det(LR) det(chZq) det(M_K) exactly; det Gamma_X, det Gamma_Z as
+  inert products; the predicted form (v), with a control).  S5c: S_X enumerated EXACTLY on [-6, 0) from every Gamma factor of Gamma_X and
+  Gamma_Z, from H_h and from the cyclotomic factors of PZ, and compared point by point with the closed form; the poles of Gamma_X and of Gamma_Z
+  separately; S_X n Omega; the sources of every point of S_X n Omega on [-6, 0) (printed for -1/5, ..., -9/5 and for the quarters, thirds,
+  halves and -1); the poles of A^{-1}_K and the zeros of PA there = P_J^-; the strip.  Controls: without p7 and the sectors [5], [5'], [10], [10']
+  the enumerated set misses -1/5 (exact); with P_J replaced by (1/2)Z the odd quarters appear in S_X minus P_J (exact).  (The enumeration is a
+  CHECK of the hand proof above on [-6, 0); the closed forms on all of Re h < 0 are the hand proof.)
+
+2.5 PROPOSITION K-MK [prop:E8IMK (iv)].  M_K has integer Laurent polynomial entries, det M_K = q^164, M_K^{-1} has integer Laurent polynomial
+  entries, so M_K in GL_9(Z[q, q^-1]).  BY HAND: the rows O(phi_1), ..., O(phi_8) have one nonzero entry each, the monomials q^7, q^26, q^45,
+  q^34, q^23, q^12, q, q^16 in the columns 2', 4', 6, 5, 4, 3, 2, 3' (the characters nodeChar of the nodes 1..8), and the row O_Z has 1 in the
+  column 1; expanding along the first eight rows leaves that 1, the permutation of rows to columns 1 -> 3, 2 -> 7, 3 -> 9, 4 -> 8, 5 -> 6, 6 -> 4,
+  7 -> 2, 8 -> 5, 9 -> 1 is (1 3 9)(2 7)(4 8 5 6), which is even (26 inversions), and the exponents add up to 7+26+45+34+23+12+1+16 = 164, so
+  det M_K = +q^164, a unit; M_K^{-1} = adj(M_K) q^-164 is integral.  STRUCTURE: [R_rho] = q^{s_rho} [O(phi_k(rho))] + sum_{j=1}^{dim rho - 1}
+  q^{-d_j(rho)} [O_Z], chi_k(rho) = rho, with the covariant degrees d(2) = (1), d(2') = (7), d(3) = (2, 10), d(3') = (6, 10), d(4) = (3, 9, 11),
+  d(4') = (6, 8, 12), d(5) = (4, 8, 10, 12), d(6) = (5, 7, 9, 11, 13) and s_rho = sum_j d_j(rho) (= 1, 7, 12, 16, 23, 26, 34, 45); [R_1] = [O_Z].
+  At q = 1 the column of rho is e_{phi_k(rho)} + (dim rho - 1) e_{O_Z} and the column of 1 is e_{O_Z} (Gonzalez-Sprinberg - Verdier).
+  [k8-det S5b: the five statements and the structure, exact.]
+
+2.6 LEMMA K-FR [lem:E8Iframing] (after main_D lem:framing_isometry).  With c(z) := -4 pi^2/(z^2 q),
+       (Gamma_Z ch_Z)(-z)^T eta_Z (Gamma_Z ch_Z)(z) = c(z) chi_Z,      (Gamma_X ch_X)(-z)^T eta_X (Gamma_X ch_X)(z) = c(z) chi_X,
+  as identities of meromorphic functions of z, for every nu != 0 (z -> -z sends h -> -h and q -> 1/q).  c(z) is the same as for E7.
+  PROOF (by hand).  Both sides are bilinear; by localisation the left side of the Z identity is a sum over the fixed components, and so is
+  chi_Z(V, W) = sum_p ch_p(V^v (x) W)/((1 - q^-a1)(1 - q^-a2)) + [the term of C].
+  THE SEVEN POINTS.  At p, with x_i = a_i h/2 and a1 + a2 = 2, Gamma_p(-z) Gamma_p(z) = Gamma(1+x1)Gamma(1-x1)Gamma(1+x2)Gamma(1-x2) =
+  (pi x1/sin pi x1)(pi x2/sin pi x2), eta_Z(P_p, P_p) = 1/(a1 a2 nu^2) and x1 x2/(a1 a2 nu^2) = h^2/(4 nu^2) = 1/z^2, so the contribution is
+  (pi^2/z^2) q^{lambda_p(V) - lambda_p(W)}/(sin(pi a1 h/2) sin(pi a2 h/2)) (ch_Z(-z) has q^{+lambda}, ch_Z(z) q^{-lambda}); and since
+  sin(pi a1 h/2) sin(pi a2 h/2) = -(1/4) q^{(a1+a2)/2} (1 - q^-a1)(1 - q^-a2) = -(q/4)(1 - q^-a1)(1 - q^-a2) (here a1, a2 even), this is
+  c(z) q^{lambda_p(V) - lambda_p(W)}/((1 - q^-a1)(1 - q^-a2)), c(z) times the term of p in chi_Z(V, W) (ch_p(V^v (x) W) = q^{lambda_p(V) - lambda_p(W)}).
+  THE FIXED CURVE C = E3.  On C, H_{C*}(C) has the basis 1_C, omega_C (omega_C^2 = 0, int_C omega_C = 1), N_C = O(-2) with weight 2 nu, so
+  1/e(N_C) = 1/(2 nu 1_C - 2 omega_C) = (1/(2 nu))(1_C + omega_C/nu) and eta_Z on (1_C, omega_C) is [[1/(2 nu^2), 1/(2 nu)], [1/(2 nu), 0]].
+  If V|_C = O(d_V) (x) chi_{a_V nu} (here a_V = -(lambda_C)_k, d_V = delta_{k3} for V = O(phi_k), and a = d = 0 for O_Z), the C-components of
+  ch_Z(z) are q^{a_V}(1_C + (2 pi i d_V/z) omega_C); with the Gamma_Z block, the (1_C, omega_C) components of (Gamma_Z ch_Z)(z) are
+  Gamma(1+h) q^{a_W} (1, (2/z)(pi i d_W - H_h)) and those of (Gamma_Z ch_Z)(-z) are Gamma(1-h) q^{-a_V} (1, -(2/z)(pi i d_V - H_{-h})).  Their pairing:
+     Gamma(1-h)Gamma(1+h) q^{Delta a} [1/(2 nu^2) + (1/(nu z))(pi i Delta d - H_h + H_{-h})],  Delta a = a_W - a_V, Delta d = d_W - d_V;
+  with H_h - H_{-h} = psi(1+h) - psi(1-h) = 1/h - pi cot(pi h) and 1/(nu z h) = 1/(2 nu^2) the bracket is (pi/(nu z))(cot(pi h) + i Delta d), and
+  Gamma(1-h)Gamma(1+h) = pi h/sin(pi h), h/(nu z) = 2/z^2: the contribution of C is (2 pi^2/z^2) q^{Delta a}(cot(pi h) + i Delta d)/sin(pi h)
+  = -(4 pi^2 q/z^2) q^{Delta a} [(q^2+1) + Delta d (q^2-1)]/(q^2-1)^2 (sin pi h = (q^2-1)/(2iq), cot pi h = i(q^2+1)/(q^2-1)).  The term of C in
+  chi_Z(V, W) is chi(C, (V^v (x) W)|_C (x) Sym(N_C^v)) = q^{Delta a} sum_{m>=0} q^{-2m} (Delta d + 2m + 1) = q^{Delta a}((Delta d + 1)/(1 - q^-2) +
+  2q^-2/(1 - q^-2)^2) (N_C^v = O(2) (x) chi_{-2 nu}, class q^-2) = q^{Delta a} q^2 [Delta d (q^2-1) + q^2 + 1]/(q^2-1)^2, and c(z) times it is the
+  contribution of C.  Summing, the Z identity holds.
+  THE ORBIFOLD.  All classes of 2I are self-inverse, so eta_X = diag(1/(120 nu^2), 1/|C(g_c)|).  For a twisted sector,
+  Gamma_c(-z) Gamma_c(z) = (Gamma(f1+h/2) Gamma(f2+h/2)/z)(Gamma(f1-h/2) Gamma(f2-h/2)/(-z)) = -pi^2/(z^2 sin pi(f1+h/2) sin pi(f1-h/2))
+  = -4 pi^2 q/(z^2 (q^2 - chi_V q + 1)) = c(z)/det(1 - g_c q^-1) by the two reflection pairs of 2.2(a) and the product formula
+  (q^2 - chi_V q + 1 = q^2 det(1 - g q^-1)).  The untwisted sector gives Gamma(1+h/2)^2 Gamma(1-h/2)^2/(120 nu^2) = pi^2 h^2/(4 sin^2(pi h/2) 120 nu^2)
+  = -4 pi^2 q/(120 z^2 (q-1)^2) = c(z)/(120 (1 - q^-1)^2), the term g = 1.  The weights 1/|C(g_c)| turn the sum over classes into (1/120) times
+  the sum over 2I, and ch_X is real and z-independent: the X identity holds.  (The age-1 property f1 + f2 = 1 and chi_V(g) = 2 cos 2 pi f1(g) are
+  all that is used; hence c(z) is the same as for E6, E7.)
+  CERTIFICATE (k8-iso.wls S7).  chi_Z of e8lg-frame.m equals the localisation formula recomputed from kAt, kC and the weights, and chi_X equals the
+  class sum recomputed over Q(zeta_60) (both exact); both satisfy the equivariant Serre duality chi(W, V)(q) = q^2 chi(V, W)(1/q) and chi_X is
+  symmetric with rational coefficients.  The two left sides were reduced MECHANICALLY (rules G1, G2, H1, H2) entry by entry and each entry
+  equals c(z) chi (exact zero test mod Phi_120): 81 of 81 on each side.  Controls (5): Gamma_X with the Gamma factors of [5] replaced by those of
+  [4] (64 of 81 entries certified different, exact value at v = 2); eta_X with 1/|C| of [10'] replaced by 1/4 (64/81, exact); c(z) without its
+  1/q (81 + 81, exact); Gamma_Z without its harmonic entry and eta_Z without its off-diagonal 1/(2 nu) (their pairings are not F-reducible: 1/h
+  terms survive; numerical violations 0.88 and 2.1, relative, at h = -3/10 + i/7).  [NUM sanity: the Z isometry
+  holds to 1e-59 at h = -3/10 + i/7.]
+
+2.7 PROPOSITION K-MCKAY [prop:E8IMcKay].  M_K(q^-1)^T chi_Z M_K(q) = chi_X as an identity of matrices of rational functions of q (over Q).
+  PROOF.  By bilinearity the left side is (chi_{C*}(Z, R_rho^v (x) R_sigma))_{rho,sigma} (the substitution q -> 1/q accounts for the dual).  As in
+  prop:E6IMcKay: the functor F -> (R pr_{Z*}(O_{Zuniv} (x) pr^* F))^{2I} (Zuniv the universal cluster) is an equivalence of derived categories
+  (Bridgeland-King-Reid, MR1824990), compatible with the C*-actions, and sends O_rho to R_{rho^*} = R_rho (2.8 (b)); so
+  chi_{C*}(Z, R_rho^v (x) R_sigma) = chi(O_rho, O_sigma) = (chi_X)_{sigma,rho} = (chi_X)_{rho,sigma} by the symmetry of chi_X.
+  CERTIFICATE (k8-iso.wls S8): exact in all 81 entries with chi_Z, chi_X of e8lg-frame.m, and again with the recomputed chi_Z, chi_X.  Controls
+  (exact nonzero rational functions over Q): the columns 2 <-> 2' (26 of 81 entries); the Galois-conjugate labelling (40/81); [R_2] = q^2 O(phi_7)
+  + q^-1 O_Z (17/81); M_K(q)^T in place of M_K(1/q)^T (63/81).  SYMPLECTICITY CONTROL: for M_K' = M_K[2 <-> 2'] and U' = Gamma_Z ch_Z M_K'
+  (Gamma_X ch_X)^-1, K-FR gives U'(-z)^T eta_Z U'(z) - eta_X = (F_X(-z)^-1)^T c(z) [M_K'(1/q)^T chi_Z M_K'(q) - chi_X] F_X(z)^-1, and the bracket is
+  the nonzero matrix above (exact); numerically the violation is 0.55 (relative) at h = -3/10 + i/7, while U = Gamma_Z ch_Z M_K (Gamma_X ch_X)^-1
+  is symplectic there to better than 1e-40 (k8-det S6, NUM; the threshold, the value is not printed).
+
+2.8 REMARK K-LAB [rmk:E8Ilabelling].
+  (a) Conventions: as in E6/E7 (2I acts on C[x,y] by g.x = g11 x + g21 y, g.y = g12 x + g22 y, the linear forms carrying V = 2; C* gives x, y the
+      weight -nu; clusters, R_rho with fibre Hom_{2I}(rho, C[x,y]/I), V(I) = I/(mI + n)).  With these conventions the curve attached to chi_k is
+      E_k: at each of the seven isolated fixed points the nontrivial summands of V(I) of the K1X cluster are exactly the characters nodeChar(k)
+      of the curves E_k through it (S9, from the K1X data "V"), and the K1X family on C has V(I_t) containing 6 = nodeChar(3), with the summands
+      4', 5, 3' (= nodeChar(2), nodeChar(4), nodeChar(8)) at its three special points C n E2, C n E4, C n E8 (K1X analyse.log S7; not
+      rechecked here).
+  (b) THERE IS ONE LABELLING, AND THE IDENTIFICATION IS FORCED.  Every class of 2I is self-inverse, every character is real, rho^* = rho for all
+      nine rho: the matrix of O_rho -> [R_rho^*] (labelling B of E6) and that of O_rho -> [R_rho] (labelling A, GSV at q = 1) are the same matrix
+      M_K, and P_* is the identity.  The E8 Dynkin diagram has no automorphism other than the identity, so the intersection graph E_i.E_j = -C_ij
+      identifies the curves with the nodes in exactly one way; the McKay graph of V (affine E8, which in the order (1, nodeChar) is 2 Id minus the
+      affine Cartan matrix, the trivial character adjacent only to V = 2 = nodeChar(7)) has no automorphism other than the identity; and nodeChar
+      is the ONLY bijection from the Dynkin nodes to the nontrivial irreducibles that carries the Dynkin graph onto the McKay graph minus the
+      trivial vertex.  By Ito-Nakamura the curves of 2I-Hilb are labelled canonically by the nontrivial irreducibles, with the McKay graph as
+      intersection graph; the two graph isomorphisms (curves -> nodes, curves -> irreducibles) therefore determine each other uniquely, and the
+      identification of the curve E_k, which carries Q_{alpha_k}, with the Ito-Nakamura curve of chi_k = nodeChar(k) is NOT A CONVENTION FOR E8:
+      it is forced.  FOR THE INPUTS REMARK (w5-ident 5.2 (U4); E7 v-rev6 m3 (d)): the item "the identification of the exceptional curves and the
+      labels (as in E6, E7)" is vacuous for E8, for this reason; the rest of (U4) (the group action and C*-weight conventions of (a), the bases,
+      h = 2 nu/z, q = e^{i pi h}) is kept.  The Galois conjugation sqrt5 -> -sqrt5 exchanges 2 <-> 2', 3 <-> 3' and the classes [5] <-> [5'],
+      [10] <-> [10']; it MOVES V (2 -> 2'), so it changes the embedding 2I in SU(2) and is not a relabelling of the McKay correspondence:
+      replacing M_K by M_K with the columns 2, 2' exchanged, or by the full Galois-conjugate labelling, breaks K-ID (2.3), K-MCKAY (2.7) and
+      symplecticity (2.7; numerically 0.55).
+  (c) The functor of 2.7 sends O_rho to R_{rho^*} = R_rho.
+  (d) The weights of the curve: the curve is built from the 240 roots of E8 (the adjoint orbit), which form ONE W(E8)-orbit closed under
+      negation (-1 lies in W(E8)); it equals +-posRoots of GD and the roots of e8-orbits.m.  The alternative orbit of rmk:E6Ilabelling (d)
+      (W(omega_1) versus W(omega_5) = -W(omega_1)) does not exist for E8.
+  CHECKS (k8-iso S9): self-duality (zeta_60 -> zeta_60^59); Dynkin automorphisms of E8: 1 of 40320; McKay graph: the matrix from the characters,
+  integral, symmetric, affine E8; its automorphisms: 1 of 362880; node-to-character isomorphisms: 1 of 40320 (= nodeChar); Ito-Nakamura at the
+  seven points; the 240 roots; the Galois action (classes, irreducibles, moves V).  Controls (4): on Z/5 the self-duality test finds the pairs
+  chi_1 <-> chi_4, chi_2 <-> chi_3; the A_7 subchain E1-...-E7 has two automorphisms (its flip); for Z/5 with V = chi_1 + chi_4 (affine A_4) the
+  McKay-graph search finds two automorphisms fixing the trivial character; the 120 positive roots alone are not closed under negation.
+
+2.9 K0 [lem:E8Ifixed, the restrictions].  The framing inputs are EKI data/e8lg-frame.m (GammaX, GammaZ, chX, chZ, etaX, etaZ, chiX, chiZ, kAt,
+  kC, wts, ptNames) and data/e8lg-fix.m (pts, weights, psiAt, psiC, phiAt, phiC, lamP, lamC, Cinv, etaZ, arms), bound by sha256 (1.4) and
+  produced by eklg-frame.wls (8) on 24 Sep (log bound, ALL CHECKS PASSED).  Checked here (k8-iso S10), all exact:
+  - Cinv = Cart^-1 (integral: E8 is unimodular, so the phi_k are integral combinations of the [E_j]);
+  - the restrictions [E_i]|_p = psiAt are the weights of the normal directions read off the tangent weights (the weight of the other branch at
+    p if p is on E_i, 0 otherwise), e.g. [E_1]|_{E2&E1} = -2 nu, [E_2]|_{E2&E1} = 4 nu, [E_1]|_{p1} = 6 nu, [E_7]|_{p7} = 10 nu, [E_8]|_{p8} = 4 nu;
+  - the LINEARISATION phi_k = -sum_j [E_j] (C^-1)_{jk}: phiAt = -psiAt C^-1, lambda_p = -phiAt/nu (integral);
+  - on C: [E_3]|_C = c_1(N_C) = 2 nu 1_C - 2 omega_C, [E_j]|_C = omega_C for the neighbours j = 2, 4, 8 of E_3, 0 otherwise (psiC), and
+    phi_k|_C = -sum_j [E_j]|_C (C^-1)_{jk} = -2 nu (C^-1)_{3k} 1_C + delta_{k3} omega_C (phiC): degrees delta_k3, lambda_C = 2 omega_3;
+  - GKM along every exceptional curve not fixed pointwise: E1 (E2&E1 -- p1), E2 (E2&E1 -- C), E4 (E4&E5 -- C), E5 (E4&E5 -- E5&E6), E6 (E5&E6 --
+    E6&E7), E7 (E6&E7 -- p7), E8 (p8 -- C): weight(L_a) - weight(L_b) = deg_{E_j}(L) (tangent weight of E_j at a) for the eight L = O(phi_k), i.e.
+    the restrictions at the two ends differ only in k = j, by that tangent weight (the convention is fixed by the tangent bundle itself:
+    T P^1 has degree 2 and fibre weights tau, -tau);
+  - the tangent weights add up to 2 at every isolated point (the symplectic form has weight 2 nu); along E1, E5, E6, E7 they are opposite at
+    the two ends; at the isolated end of E2, E4, E8 (the curves meeting C) the weight is -2;
+  - the volume: sum_p 1/(a1 a2) + 1/2 = -1/8 - 1/24 - 1/8 - 1/24 - 1/48 - 1/80 - 1/8 + 1/2 = 1/120, i.e. int_Z 1 = 1/(120 nu^2) = int_{[C^2/2I]} 1;
+  - the intersection form by localisation: int_Z phi_k phi_l = sum_p lambda_pk lambda_pl/(a1 a2) + (lambda_Ck lambda_Cl - lambda_Ck d_l - lambda_Cl d_k)/2
+    = -(C^-1)_{kl} (e.g. k = l = 1: -204 + 200 = -4).
+  Controls: lamP with the rows of E4&E5 and E5&E6 exchanged violates GKM; the arm weights (-(2j+1), 2j+3) give a wrong volume.  This answers
+  E7 v-rev6 m3 (b) for E8: the exact identities see M_K only through ch_Z M_K, and the integrality of U_K in the basis O(phi_k) rests on
+  i^* phi_k, which K0 validates independently (GKM, linearisation); the completeness of the fixed locus is D0 Lemma A [HAND].
+
+2.10 HOW THIS FEEDS THE MAIN THEOREM (for m6-asm; the E8 Steps 2 and 6 and cor:E8Isympl)
+  - Step 2: on Omega' (= {Re h < 0} minus S_X), B (m6-B; 2.1), Gamma_X ch_X, Gamma_Z ch_Z, M_K and A^{-1}_K are holomorphic and invertible
+    (2.1, 2.4, 2.5), and A^{-1}_pred = A^{-1}_K (2.4 (v)); multiplying U Gamma_X ch_X = Gamma_Z ch_Z M_K on the left by A^{-1} (A^{-1} U = B,
+    lem:E8Iconn) gives  U_K = M_K  <=>  B Gamma_X ch_X = A^{-1} Gamma_Z ch_Z M_K  <=>  A^{-1} = A^{-1}_pred = A^{-1}_K.  The last identity is
+    THEOREM E8-IDENT of LR8D5/w5-ident (A^{-1} = R M = A^{-1}_pred on Omega, A^{-1}_pred meaning the closed form A^{-1}_K of e8lg-k2.m).  Inside
+    Omega the framings fail only at the non-integral fifths, each a pole of both framings (p7 and one of [5], [5'], [10], [10']); the strip
+    -17/621 < Re h < 0 lies in Omega'.
+  - Step 6: U_K = M_K in GL_9(Z[q, q^-1]) and det U_K = q^164 (2.5).
+  - Symplecticity: with U(z) = (Gamma_Z ch_Z)(z) M_K(q) (Gamma_X ch_X)(z)^-1 (meromorphic on C^x, the continuation given by (i), E7 m1) and
+    F_X := Gamma_X ch_X,  U(-z)^T eta_Z U(z) = (F_X(-z)^-1)^T M_K(1/q)^T [c(z) chi_Z] M_K(q) F_X(z)^-1 = (F_X(-z)^-1)^T c(z) chi_X F_X(z)^-1 = eta_X
+    by K-FR (Z), K-MCKAY and K-FR (X), off the discrete set where a framing matrix is singular, hence identically.  [k8-det S6, NUM: for
+    U = (A^{-1}_K)^-1 B, U_K = M_K to 1e-69 and U(-z)^T eta_Z U(z) = eta_X to 1e-68 (relative) at h = -1/50 - i/2 and -3/10 + i/7.]
+
+==========================================================================================================================================
+3. MACHINE CHECKS
+==========================================================================================================================================
+Scripts (Mathematica 13.0 through P/work/e6i/run-wl-par.sh, limit 540 s, one kernel; ASCII; brackets checked with P/work/e8/brackets.pl;
+they locate themselves from First[$ScriptCommandLine]; the only hard-coded path is the project folder P):
+  k8-lib.wl     7c8a3e9aabcae450335ea89adb50de2f0cc47fe8f418e735cd18e13ffa38f07a   library: chk/ctrl (checks and controls counted separately),
+                the input binding with its control, the fields (Phi_120 in w, Phi_60 in y, the radical representation s5, ii), the zero tests and
+                certified nonzeros (exact evaluation at a rational point), the mechanical reducer (rules G1, G2, H1, H2; refusals), fail-closed writing.
+  k8-setup.wl   436619c927e16475261c86da3884e3094a2dfda1acaf53de132188e0aed5f0a9   S0 inputs and consistency (13 files), S1 the matrices
+                rebuilt and compared exactly with the stored data, S1b the hand-formula matrices.
+  k8-main.wls   be9a0cdbdfd40a1f67f1e50e0d04deb302ad2163c6b70dc7ead27bb405432e4d   run 1: S2 mechanical reductions, S3 hand formulas, S4 K-ID.
+  k8-det.wls    9e6d6d795fcf374f813932571ff2f763bad75d3857d9a3e4173e8b0dc920c7f4   run 2: S5 determinants, S5b M_K, S5c exceptional sets, S6 NUM.
+  k8-iso.wls    36cd651760307d9afd99c291add41ee5585b2f90bd55bce86927ffdc61a4565a   run 3: S7 K-FR, S8 K-MCKAY, S9 K-LAB, S10 K0.
+  k8-data.wls   c47049d07d2239dbc66e682a4ff4cba789d78feec2fd92ca5bfcf03e5bc76efd   assembly: binds the three records by sha256 (arguments),
+                checks status DONE and frozen code, re-verifies K-ID (radical route), T, K-MCKAY, K-MK, PZ, PA, c(z) from the STORED data, writes K.m.
+Runs of record (18 Oct 2026, in this order; each log ends ALL CHECKS PASSED, 0 FAIL lines):
+  bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 k8-main.wls > logs/k8-main.log 2>&1
+     logs/k8-main.log  a36d3f568ffad1ea384ca970dd6292af49c815e1d620cfbd132f1a35976e2412   60 PASS = 47 checks + 13 controls, 35.3 s, 126 MB
+  bash ... 540 k8-det.wls > logs/k8-det.log 2>&1
+     logs/k8-det.log   01be7e43811c5dd777081c2d444d443077428fc12fc56a7afc3fda29f0ec819c   59 PASS = 51 checks + 8 controls, 7.1 s, 151 MB
+  bash ... 540 k8-iso.wls > logs/k8-iso.log 2>&1
+     logs/k8-iso.log   497548d45f15db7c31245a9b990633ed0dc1c204d74e5cbb2ca4b51b12be3a8c   62 PASS = 46 checks + 16 controls, 82.2 s, 322 MB
+  bash ... 540 k8-data.wls 87c0b865...ff7e 5184eb43...13a8 dd61d7b0...386d > logs/k8-data.log 2>&1   (the full sha256 of the three records)
+     logs/k8-data.log  539dc34c4a2c6a9b68445c0558f44ad2e9a61def6177dce878201d8ff43b5059   15 PASS = 13 checks + 2 controls, 4.2 s, 114 MB
+  Total: 196 PASS lines = 157 checks + 39 controls, 0 FAIL; about 129 kernel seconds (plus about 15 s of launcher start-up).  Every run
+  checks the 13 input hashes at its start (with a control) and writes its record only if every check passed and every control was detected
+  (otherwise <name>.FAILED.m); stale outputs are deleted at the start.  NUM checks (labelled [NUM]) are sanity only, never used in a proof;
+  their thresholds were fixed in advance and are relative (row-relative for the identity, relative to max |M_K| for U_K).
+Run history (development runs; logs kept):
+  logs/k8-main-pilot1.log (an earlier single script S0-S6, not kept): every check through the determinant of Xi passed (67 PASS), one control
+    FAILED and the run hit the HARD TIME LIMIT of 540 s in S5.  (1) The control "Gamma_Z without its harmonic entry" failed for a bookkeeping
+    reason: the coefficient of H in that entry is 8 v^2 i/(pi (v^4 - 1)), legitimately with a factor 1/pi, and my certified-nonzero test excluded
+    pi; fix: pi is treated as an independent variable (legitimate: pi is transcendental over Q(zeta_120)(v)).  (2) Time: the controls' exact
+    nonzero tests by Together over Q(zeta_60) with unreduced cyclotomic denominators (about 500 s) and an exact 9 x 9 determinant of rational
+    functions at q = 3/7; fix: the work was split into k8-main, k8-det, k8-iso, the controls certified by exact evaluation at q = 2, and the
+    determinants of OP and LR obtained from their matrix factorisations (checked exactly) by multiplicativity.  No check was weakened.
+  logs/k8-main-pilot2.log (script kept as k8-main-pilot2.wls.txt): 60 PASS = 47 + 13, 0 FAIL, 456 s (controls by exact evaluation at q = 2 over
+    Q(zeta_60), Galois tests over Q(zeta_60)): the same verdicts and the same control counts as the final run.
+  logs/k8-main-pilot3.log: 59 PASS, 0 FAIL, 33 s (controls and field tests moved to the radical representation, where they take seconds).
+  logs/k8-det-pilot1.log (55 PASS, 0 FAIL) and logs/k8-iso-pilot1.log (61 PASS, 0 FAIL): before the EKI provenance logs were bound and before
+    the predicted form of K-PRED (v) and the inert determinant forms were added.
+  logs/k8-data-run1.log (sha256 58776b44929d0746c11a81e5765b152546683ac8c2f9f805f0d0497b03ec4618): the first assembly from the same three
+    records, 15 PASS, 0 FAIL; k8-data.wls was then edited only in two descriptive strings of K.m ("polesAK", "zerosDetAK": "exactly" replaced by
+    the precise statement of 2.4 (iii)) and rerun (logs/k8-data.log); the three runs of record were not affected (k8-data binds them).
+  The runs of record were made after the last edit of every script (k8-data checks the recorded script hashes against the files).
+
+==========================================================================================================================================
+4. data/K.m (for m6-asm; exact; read with Get)  sha256 0cf64f7fe1bcac692d289e7b61779aec568c0f3a659294c67e570b24556c404e
+==========================================================================================================================================
+Keys: "status" ("DONE"), "scripts" (sha256 of the six files), "records" (K-main.m, K-det.m, K-iso.m with sha256), "inputs" (13 files with
+  sha256), "note" (conventions); "raysM" (m), "rays" ({30, m}, = e8lg-k2.m), "irrNames", "classNames", "ptNames", "weights", "ages", "jOfPoint";
+  "wMatrix" (w^{[m]}_c, radicals), "Xi" (rows (1, -w), m6-B's convention), "detXi", "chiV"; "OPside" = (B Gamma_X)/F with "OPsideFormula";
+  "LRside" = (A^{-1}_K Gamma_Z D)/F with "LRsideFormula"; "chZq" (ch_Z = D chZq) with "chZqNote"; "chX"; "T" (the common value, Q(q));
+  "identityEntries" (81, 81, 81 by the routes Q, V, S); "fields"; "MK", "MKinv", "detMK" (q^164), "MKperm", "MKdegs"; "detChX" (144000), "PZ",
+  "PZfactored", "detChZ", "PA", "PAfactored", "detAK", "detGammaX", "detGammaZ"; "exceptionalSets" (PJ, SX, polesGammaX, polesGammaZ, zerosDetChZ,
+  SXcapOmega with the sources, OmegaPrime, polesAK, zerosDetAK, detB, and the exact enumerations on [-6, 0)); "Apred"; "cz" (-4 Pi^2/(z^2 q)),
+  "etaX", "etaZ", "chiX", "chiZ", "isometries" ({81, 81, 0} per side: reduced, equal, certified different), "labelling" (selfDual, Dynkin
+  automorphisms 1, McKay-graph automorphisms 1, nodeChar unique, roots one orbit closed under negation, Galois moves V, Ito-Nakamura), "K0"
+  (GKM per curve, volume 1/120, intersection form), "numerics" (the NUM residuals and violation sizes), "checksOfRuns", "checksAtWrite".
+The records: data/K-main.m 87c0b8658710618f13a7c12c93e4dc1b3fefa0113c6c7ab0cbb38f943377ff7e, data/K-det.m
+5184eb43afc917f118928a23f8d4d411abccbc636242075204085b01187013a8, data/K-iso.m dd61d7b09d7e2dc4493896af44bab6c9af96cf779d20d274f81ebe991140386d.
+
+==========================================================================================================================================
+5. NOT ESTABLISHED HERE, CAVEATS (nothing of the task is open)
+==========================================================================================================================================
+- B: its closed forms (e8lg-rays.m), their derivation as 1-jets of the ray periods and the identification of its tau-columns with the sector
+  coordinates are Part B's statements (Prop. B, agent m6-B).  I used the closed forms directly; the factorisation of 2.1 (constant Xi,
+  det Xi = -2^13 3^7 5^6, det B with no zero in Re h < 0) is a cross-check, not a replacement.  H-C3 (U1) enters Part B (Lemma P1), not Part K.
+- The fixed locus (C = E3 and seven isolated points with their tangent weights) is D0 Lemma A [HAND]; the completeness of the K1 clusters is
+  D-5/D10 (K1X).  K0 validates the restrictions i^* phi_k (GKM, linearisation, volume, intersection form) but does not reprove the fixed locus.
+- chi_Z: the equality of chi_{C*}(Z, V^v (x) W) with the localisation sum is the localisation theorem (cited); what is machine-checked is that
+  the stored chi_Z is that sum and that the framed pairing equals c(z) times it.  BKR and Ito-Nakamura are cited, as in E6/E7; the V(I) data
+  of the clusters are K1X's (machine-certified there), here only their consistency with nodeChar is checked.
+- S_X and the other exceptional sets: the closed forms on all of Re h < 0 are proved by hand (2.4); the machine enumeration is exact on [-6, 0).
+- The mechanical reducer and the zero tests are my code (k8-lib.wl) on top of Mathematica's exact polynomial arithmetic (Together,
+  PolynomialRemainder, Expand); not formally verified.  The three routes of K-ID use different fields, variables and derivations, and the
+  mechanical and hand reductions agree entry by entry; the controls show that the zero tests and the reducer can fail.  The radical forms of
+  ch_X were obtained by RootReduce/ToRadicals and then checked EXACTLY against the cyclotomic forms (S3), so no route rests on RootReduce alone.
+- No LaTeX was written; the statements of section 2 are written to be transcribed (labels suggested: eq:E8IOPside, eq:E8ILRside, tab:E8ILWR,
+  prop:E8Iidentity, eq:E8Iidentity, prop:E8Ipred, eq:E8IAK, prop:E8IMK, lem:E8Iframing, prop:E8IMcKay, rmk:E8Ilabelling, lem:E8Ifixed).
+  Not packaged into the project.
+
+==========================================================================================================================================
+6. FILES (LR8M6/m6-K; the sha256 of every file is in SHA256SUMS.txt)
+==========================================================================================================================================
+k8-lib.wl, k8-setup.wl, k8-main.wls, k8-det.wls, k8-iso.wls, k8-data.wls     the scripts of record (hashes in section 3)
+k8-main-pilot2.wls.txt                                                       the pilot-2 version of k8-main.wls (logs/k8-main-pilot2.log)
+logs/k8-main.log, k8-det.log, k8-iso.log, k8-data.log                        the runs of record
+logs/k8-main-pilot1.log, k8-main-pilot2.log, k8-main-pilot3.log, k8-det-pilot1.log, k8-iso-pilot1.log, k8-data-run1.log   development runs (section 3)
+data/K.m (for m6-asm), data/K-main.m, data/K-det.m, data/K-iso.m             the records
+ref/e8-k1x/README.txt, ref/e8-k1x/SHA256SUMS.txt, ref/e8-k1x/work/route2e8/k1x/e8k1x-analyse.wls   reference copies extracted from
+                                                                             P/scripts/e8-k1x.tar.gz (read, not run)
+REPORT.txt                                                                   this file

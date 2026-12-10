@@ -1,0 +1,857 @@
+{
+  "summary": "E8 stage 3, workflow 1 (lr8): P1, P3, Levi/charts/corners, corner integrals incl. A4, A4 design, PL(b); bookkeeping x2 with the exact GO test (81 entries); verification",
+  "agentCount": 11,
+  "logs": [
+    "a1: DONE_WITH_GAPS; a2: DONE; p3: DONE_WITH_GAPS",
+    "b1: DONE 81/81; b2: DONE 81/81"
+  ],
+  "result": {
+    "p1": {
+      "role": "p1",
+      "verdict": "DONE_WITH_GAPS",
+      "summary": "Lemma P1 holds for E8: the ray periods Pi_m of Part B's nine rays (m = 0, 8, 10, 17, 18, 26, 35, 49, 51, all on C_30) satisfy eq:QDEtau with the E8 constants (C^0 = 120 eta) in all eight twisted directions on a ball U_r around tau = 0, and each continues uniquely to an element of V_W(h) (dimension 9) on the wall-free convex tube W around X(t) = xi + t d, d = (2,1,1,2,1,1,1,3). Their 1-jets at 0 are Part B's rows.\n\nThe proof is E7 Lemma P1 transferred by hand, with these E8 substitutions:\n- the certified sheet lemma e8-sheet.m 666a6ef0, bound by sha256, with k = 30 and gamma = 6;\n- the marked node u_3, by heights: ht(omega_3) = 135 is the unique maximum;\n- P monic of degree 240 in mu with constant term 1;\n- a new Cauchy step moving the clean rays 17 and 49 (integrated by Part B on the real axis) onto the r_c = 1/75 detour, using the closed half-disc of the certificate;\n- a Weierstrass-preparation argument that Psi is holomorphic jointly in (u, tau).\n\nAll E8-specific identities were machine-checked: 6 final scripts, 151 PASS lines (35 of them detected controls), 0 FAIL, 602 kernel-s (about 10 minutes, as the plan estimated; no Stanage task). New beyond E7:\n- exact 4-jets of the eight fundamental characters at xi (3,207,121 weights);\n- the exact form of lem:E6exact at tau = 0 to second order, all 36 pairs, on every simple sheet (C_30, C_6, C_5, Q+-), exactly in Q(zeta_120);\n- the shift lemma in the E8 normalisation (weights -1/2 and -1), exactly at xi and over F_p at three random torus points;\n- H-C3 at xi to second order;\n- the constant c = 2 including its sign (c = -2 excluded);\n- the sheet-lemma constants used by the proof, read exactly from e8-sheet.m.\n\nOn thm:E8tpp: the E8 draft already fixes c at a clean point (cor:E8crit, line 7582), so the E7 error (\"at mu = i\") does not recur. Its sentence omits the sign argument; suggested wording is in REPORT 6(c).\n\nGaps: the inputs cited in rmk:E8inputs and H-C3 (D-11) are inputs, not proved here. No explicit radius r is claimed. Not done because the proof does not need them: the exact form at generic tau (needs the 911 MB dictionary) and the numerical confirmation along the rays.",
+      "established": [
+        "HAND (resting on BALL + EXACT + cited inputs + H-C3 input): E8 Lemma P1 (a)-(d). For each of the nine rays and Re h < 0: (a) the sheet root on N_m x U_r is unique, simple and holomorphic, with Re((-1)^m Lambda) > 1/4 and |Lambda/Lambda_B - 1| <= C_* r_*/2 < 1/8; (b) Pi_m converges absolutely, is holomorphic and can be differentiated under the integral; (c) Pi_m satisfies eq:QDEtau on U_r in all eight twisted directions; (d) Pi_m continues uniquely into V_W(h), with 1-jet equal to Part B's row",
+        "HAND: for the clean rays 17 and 49, the real-axis period equals the 1/75-detoured period, by Cauchy on the closed upper half-disc |u| <= 1/75 (continuous on it, holomorphic inside). Part B's 1/25 radius cannot be used: it contains the double-root points u = i pi/90 and i pi/150",
+        "HAND: Psi_gk is jointly holomorphic on N_m x U_r. For each fixed tau it has no pole in u (pole-order argument); Weierstrass preparation in u then gives holomorphy in (u, tau)",
+        "HAND + EXACT: the marked node. ht(omega_j) = (46,91,135,110,84,57,29,68), so node 3 (trivalent) is the unique maximum. u_3's other dominant weights, and all dominant weights of u_j for j != 3, have height < 135. Hence d/du_3 = d/dYhat_3",
+        "EXACT: P(mu,Lambda;y0) has degree 9 in Lambda and 240 in mu; eq:E8A9 holds with -mu^106 in the Lambda convention; eq:E8P0 holds in sheet form; P is palindromic; its mu^0 and mu^240 coefficients are 1, and those of all 119 Taylor derivatives (orders 1-3) are 0",
+        "EXACT: the walls and the path. 1 <= m_beta <= 119; <beta,d> >= 1; Im<beta,X(t)> stays at distance >= 2pi/120 from 2 pi Z; f1 + f2 = 1 in all eight sectors; M^T eta M = -C; the nine M^T w^(alpha) solve the x-eikonal system at xi with c^0 = -120 C",
+        "EXACT: the constant c = 2, fixed at the 16 clean points of C_30. iota_[-1] = 1 there, so c = +-2. c = -2 gives no central character. c = 2 gives w^(2) or w^(2') in all eight sectors. Ray 17 (w^34) reads w^(2'); ray 49 (w^98) reads w^(2)",
+        "EXACT: the calculus of lem:E6exact with eight generic directions (36 pairs) for a generic branch, plus its reduction at h = 2/z",
+        "EXACT (Q(zeta_120)): D Psi_ij = 2 D_i D_j log Lambda at tau = 0 for all 36 pairs, on C_30 (mu0 = 2, 3/5, 7/4), C_6, C_5 and Q+- (two points each), using e8-prep.m and the exact character Hessians",
+        "EXACT (Q(zeta_120)): the shift lemma at xi. V = dX/du_3 is twisted of weight -1/2 and W = D_V V of weight -1 (576 identities). W(xi) = 0 exactly",
+        "EXACT over F_p (consistency evidence only): the same 576 shift identities hold at three random torus points, with p = 2^31 - 1",
+        "EXACT: H-C3 at xi to second order. P(mu0,0;u(X)), its gradient and its Hessian at xi equal those of prod over the 240 roots of (mu0 - e^{<beta,X>}), at mu0 = 2, 3/5, 7/4",
+        "EXACT: the 4-jets of the eight fundamental characters at xi, validated against CNT, ACC, cfpt and Lx and against three W-invariance identities",
+        "EXACT (on BALL data): the certified sheet result e8-sheet.m is FULL (35/0, 8/8). Its nine rays are Part B's, and the clean rays are {17, 49}. On every ray: 0 < eps < dmin, C_* r_* < 1/4, reMin > 1/4, D > 0, gamma = 6. The overall r_* is 1.768e-39"
+      ],
+      "openItems": [
+        "Cited, not consulted: Dubrovin-Zhang's E8 Frobenius manifold with the trivalent node marked [MR1606165], brini2025dubrovin (E8), MR2070050 (shift lemma) and MR2411404 (associativity). The shift and exact-form checks are pointwise consistency checks of their normalisation, not proofs",
+        "H-C3 (the E8 curve is the characteristic polynomial, decision D-11) stays an INPUT. It is checked here only at xi to second order",
+        "Wording for the user (draft not edited): cor:E8crit (line 7582) and thm:E8tpp (line 7872) should add that c = -2 is excluded, so that the read-off is w^(2). Also, eq:E8A9's sign (+mu^106 printed, -mu^106 in the Lambda convention)",
+        "Not done (not needed by the proof): the exact form on the curve at generic tau (E7's S7). It needs the full T_k dictionary (911 MB, read-only)",
+        "Not done (optional, NUM): QDE residual quadrature along the nine rays (E7's p1-num/p1-num2). Estimated, not measured: at least 1 h per ray, so a 9-task Stanage array (bundle B9, deferred by D-6)",
+        "No explicit radius r; independence of the detour is claimed only for the clean rays' half-disc step",
+        "Outside P1: the J^Z basis (P3), the exact E8 associativity check (WF4 d12), and lem:E8Icont(b), which holds only if R is the ray matrix (conditional on lem:E8Inorm and PL(b))"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/p1/REPORT.txt",
+      "checks": "Scripts are in LR8/p1/scripts and logs in LR8/p1/logs. Each entry: script (sha256) -> log (sha256): checks, controls, verdict, kernel time.\n- p1-mom.wls (0e0f6c68...) -> p1-mom-1.log (9f5b16da...): 17 checks, 3/3 controls, ALL CHECKS PASSED, 113.6 s\n- p1-exact-a.wls (1afa2b23...) -> p1-exact-a-1.log (4b473101...): 50 checks, 13/13 controls, ALL CHECKS PASSED, 24.0 s\n- p1-exact-c.wls (2095d054...) -> p1-exact-c-2.log (cc1e2b96...): 29 checks, 7/7 controls, ALL CHECKS PASSED, 301.6 s\n- p1-shift.wls (7948f2f2...) -> p1-shift-2.log (1659dae1...): 13 checks, 6/6 controls, ALL CHECKS PASSED, 25.5 s\n- p1-shiftp.wls run with argument 3 (0bee3f1f...) -> p1-shiftp-2.log (bf9f5be0...): 21 checks, 5/5 controls, ALL CHECKS PASSED, 135.2 s\n- p1-sheet.wls (cb8df15e...) -> p1-sheet-2.log (f8d5f4d6...): 21 checks, 1/1 control, ALL CHECKS PASSED, 2.5 s\n\nTotals for the final runs: 151 PASS (35 detected controls), 0 FAIL, 602 kernel-s. With the superseded and diagnostic runs, about 760 s.\n\nEarlier failures, kept and explained in REPORT section 5:\n- p1-shift-1: the control 'weight -1 with c^0 = -60 C' was not detected because W(xi) = 0 exactly, so c^0 does not enter that identity at xi. It was replaced by Theta -> -Theta; the c^0 control is detected at the generic points in p1-shiftp.\n- p1-shiftp-1: a bookkeeping bug in the second derivatives of V, now fixed.\n- p1-sheet-1: a header comment closed early ('r_*)'), now fixed.",
+      "files": [
+        "<scratch>/scratchpad/lr8/p1/data/e8-xijets.m sha256 939ae3acc37087cd9d617ed5b444a149a641a1b9d8cdb43df0963ce2d3b25cca (has a note field): exact per-phase moments of orders 0-4 of the eight E8 fundamental characters at xi, giving their 4-jets in x-coordinates",
+        "<scratch>/scratchpad/lr8/p1/REPORT.txt"
+      ],
+      "findings": [
+        {
+          "id": "P1-F1",
+          "severity": "MINOR",
+          "title": "The constant c = 2 is fixed at a clean point, but its sign is not argued",
+          "detail": "cor:E8crit (main_E_backup.tex:7582), which thm:E8tpp (line 7872) relies on, fixes c by the [-1]-read-off at a clean point and takes w^(2)_[-1] = -1 for granted. The [-1]-entry alone gives only c = +-2. Exact check: c = -2 makes the read-off equal to iota(mu_0), which is no central character at any of the 16 clean points. The conclusion of thm:E8tpp is unaffected.",
+          "fix": "Add: every central character has [-1]-entry +-1, so c = +-2; c = -2 is excluded because the read-off would then be iota(mu_0) itself; with c = 2 the read-off is w^(2) in all eight sectors (for example at mu_0 = w^98, Part B's ray 49). Put this to the user."
+        },
+        {
+          "id": "P1-F2",
+          "severity": "NOTE",
+          "title": "Clean rays need the 1/75 Cauchy step",
+          "detail": "Part B integrates rays 17 and 49 along the real axis. The sheet lemma certifies them on the 1/75 detour together with the closed half-disc, so Lemma P1 for these two rays goes through the half-disc Cauchy step. The 1/25 half-disc contains the double-root points u = i pi/90 and i pi/150.",
+          "fix": "Write the half-disc Cauchy step into the E8 Lemma P1 (REPORT section 3(b))."
+        },
+        {
+          "id": "P1-F3",
+          "severity": "NOTE",
+          "title": "W(xi) = 0, so c^0 is not tested by the weight -1 identity at xi",
+          "detail": "At xi, W = D_V V vanishes exactly, so the c^0 term does not appear in the weight -1 identity there and a c^0 control is vacuous at that point. At generic points W != 0, and the c^0 control is detected there (p1-shiftp).",
+          "fix": "None needed; it is recorded in the run history."
+        },
+        {
+          "id": "P1-F4",
+          "severity": "NOTE",
+          "title": "eq:E8A9 sign in the draft",
+          "detail": "The draft prints A_9 = +mu^106 ... In the Lambda convention the data (curveE8-op.m) give -mu^106 ...; S1 checks this exactly. This is already known (e8-deps 3.4).",
+          "fix": "Fix in the write-up."
+        }
+      ],
+      "stanageTasks": "None needed for P1: all exact runs fit on the desktop, 602 kernel-s in total, the longest 302 s. The optional numerical confirmation (E7's p1-num) would be a 9-task array, one task per ray, estimated at 1 h or more per task (extrapolated from the E8 Part B 1-jet runs at 2939-3426 s per ray on the laptop; not measured). It is deferred under D-6 (bundle B9)."
+    },
+    "p3": {
+      "role": "p3",
+      "verdict": "DONE_WITH_GAPS",
+      "summary": "p3 is done, with one gap: J^Z for E8 is not yet confirmed against thimble periods (E7 had this check, e7-jz-d). The E7 p3 proofs carry over to E8 by hand. I re-derived and exactly checked every piece of E8 data in three ported scripts: e8-jz-a (69 PASS lines, 17/17 controls, 71 s kernel), e8-jz-b (34 PASS, 14/14, 45 s) and e8-jz-c (29 PASS, 6/6, 104 s). Each final log ends ALL CHECKS PASSED. Fixed locus: C = E_3 plus seven isolated points with tangent weights (-2m, 2m+2). The nine components J^Z_e in the basis (P_1..P_7, 1_C, omega_C) are, by construction, the columns of A^-1_pred in e8lg-k2.m 75efd75d. Leading terms: J_e = z kappa_e^h for the seven points and 1_C, J_omega = -x_3 kappa_C^h. Along X(t) the levels are (200,204,201,203,206,210,202;199) and x_3 = t - i pi/10; levels and phases agree with the stage-0 skeleton. Resonance set P_J = (Z/3 u Z/4)\\{0} (E7: Z/2 u Z/3); the A4 pair p7/E6&E7 brings in Z/4. First instanton orders: n_e = (1,2,1,1,1,1,3;1,1). Exact degree-one and leading path coefficients are in the report. The recursion is exact through path degree 4. Convergence holds along the path for every t>0. Two explicit majorants: the E7-style polydisc one, and a new path majorant with radius 1, |delta_e| <= 8 (e^{-t}/r)^{n_e} exp(kappa r/(1-r)), with exact constants on K avoiding a finite set E_R. Corollary: the nine J^Z_e form a basis on Omega = {Re h < 0} minus P_J. Deliverable: e8-JZ-leading.m, which has the same keys as E7's file plus PiLeadingForm, pathMajorant and polydiscMajorant.",
+      "established": [
+        "Lemma P3.1 (fixed locus of Z for E8). C = E_3 is pointwise fixed (N_C = O(-2)); seven isolated points E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8 with weights (-2m, 2m+2); lambda_F = lamP, lamC of e8lg-fix.m; localisation volume 1/120 and the intersection form -C. Independently from the BG product: the Q=0 eikonal system has exactly 8 distinct solutions (the Dynkin labels), and the Q=0 algebra has length 9 = 7+2 with a Jordan block at C. HAND + EXACT",
+        "Definition of J^Z (eq:E6IJZdef with E8 data). The components in (P_1..P_7, 1_C, omega_C) are the columns of A^-1_pred in e8lg-k2.m. Checked exactly: column structure L(q) G_m/z with G_m = Gamma(m h) Gamma(-(m+1) h)/Gamma(-h), m = 1..4 (p7 carries G4); GammaZ, chZ and etaZ of e8lg-frame.m rebuilt; no labelling choice (invClass = identity). Convention + EXACT",
+        "Leading terms: J_e = z kappa_e^h (points and 1_C), J_omega = -x_3 kappa_C^h, kappa_e^h = e^{(h/2)<lambda_e,X>}. Along X(t), <varpi_e, X(t)> = L_e t + i phi_e with L = (200,204,201,203,206,210,202;199) and phi/pi = (-569/60,-191/20,-19/2,-289/30,-587/60,-119/12,-142/15;-113/12); x_3 = t - i pi/10. The leading terms solve the Q=0 QDE, and levels and phases agree with e8-corners-skeleton.m. EXACT",
+        "Lemma P3.2(a,b): J^Z_e = J_e(1+delta_e) and J^Z_omega = J_omega(1+delta_C) + J_1C delta'_C. Coefficients are rational in h, holomorphic off P_J, O(h^2) at h = 0, with poles at the column's resonance points; convergence on polydiscs. HAND (E7 proof with E8 data); recursion EXACT through path degree 4 (177 multi-indices, 36 pair equations, matrix recursion and direct QDE residual agree)",
+        "Lemma P3.2(c): along the path the delta_e are power series in e^{-t} converging for every t>0 (radius 1). |delta_e| <= C_{K,r} e^{-n_e t}, and |J^Z_c - J_c| <= C' t e^{-t} |kappa_C^h| for Re h <= 0. HAND; the path recursion equals the exact coefficients to 1e-80 at four h (NUM check of an EXACT identity)",
+        "Lemma P3.2(d): P_J = (Z/3 u Z/4)\\{0}, min |h| = 1/4; 14 ordered nonnegative pairs; the Gamma-factor poles of A^-1_pred in Re h<0 are the resonance points with the lower neighbour; A^-1_pred is holomorphic on Omega. EXACT",
+        "Lemma P3.2(e,f): support rule and refined rule for delta_C; first orders n_e = (1,2,1,1,1,1,3;1,1) for (E2&E1,p1,E4&E5,E5&E6,E6&E7,p7,p8;1_C,omega_C). Degree-one localisation [Q_k]delta_p = 2w'/(z(z+w)) for all 11 point/curve pairs and the C formulas. Leading path coefficients, e.g. p7: 5h^2 e^{i pi/30}/(1-4h); p8: 2h^2 e^{i pi/20}/(1-h); delta_C: h^2 e^{i pi/10}. HAND (virtual localisation) + EXACT (recursion)",
+        "Proposition P3.3 (polydisc majorant): S = 118335/2; c_K = 1/2048 and rho_K = 1.97e-15 on K(1,1/20); |delta_e| <= 8((1-m/rho_K)^-8 - 1). HAND + EXACT constants; lower bound checked exactly on a grid",
+        "Proposition P3.5 (NEW, path majorant, radius 1): on K = {|h|<=R, dist(h,E_R)>=eps}, |P~_n|_max <= B_n with sum B_n y^n = exp(kappa_K y/(1-y)), so |delta_e(X(t))| <= 8 (e^{-t}/r)^{n_e} exp(kappa_K r/(1-r)). tau = 2387873/129; kappa(K(1,1/20)) = 7.79e7, which gives |delta_e| < 1 for t > 21.3. HAND + EXACT constants; consistent (NUM) with the computed coefficients at four h",
+        "Corollary P3.4: dim V_W = 9, and for h in Omega the nine J^Z_e are a basis, independent along the path on every [t', oo). HAND (associativity cited; checked EXACT at 3 random points with controls)"
+      ],
+      "openItems": [
+        "O1: no numerical confirmation that Pi_k = A^-1_pred J^Z for E8 (the analogue of E7's e7-jz-d needs E8 ray periods: V-d, deferred by D-6, with the Itail caveat on label-1 rows). The normalisation is a convention identical to the proven E6 case, its data are checked exactly, and stage B's GO test is a necessary test of it.",
+        "O2: dim V_W = 9 rests on the cited BG associativity (checked at three random exact points only).",
+        "O3: that the ray periods lie in V_W(h) is Lemma P1 (agent p1).",
+        "O4: for h in E_R minus P_J (path resonances that are not poles, e.g. -1/7, -1/11) the path constants come only from the maximum principle (finite, no number); C'_{K,r} is not evaluated numerically.",
+        "O5: the track's label-to-corner correspondence is not established here (stage A / C2).",
+        "O6 (remark for stage D): the largest level gap is 11, so the peeling strip has width at most 1/11.",
+        "O7: the machine recursion is exact only through path degree 4 (rule 3); the all-degree statements are the hand proofs."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/p3/REPORT.txt",
+      "checks": "Scripts in LR8/p3/scripts, all run through P/work/e6i/run-wl-par.sh with limit 540, one kernel at a time. Final runs: e8-jz-a.wls sha256 530b037d9dc0d6718b08c4d65fd155b36c22fbbb85e4271a9e0fccd5f25709f6, logs/e8-jz-a-3.log, 69 PASS incl. 17/17 controls, 71.3 s. e8-jz-b.wls (arg 4) sha256 b149011ec177ea690d21d812fdd37846f7cd956232547fa915388a3f08b7c22d, logs/e8-jz-b-3-n4.log, 34 PASS incl. 14/14 controls, 45.1 s. e8-jz-c.wls sha256 5bc920e50774f697e0f9a24e50e88eb1dfad5f43b355b11759148acfe4b5f523, logs/e8-jz-c-3.log, 29 PASS incl. 6/6 controls, 103.5 s. Every final log ends ALL CHECKS PASSED. Development runs that failed are kept and diagnosed in REPORT section 10; none was resolved by weakening a check. They were a precedence bug, the wrong assumption min m_beta = 1 (it is 2 for E8), Solve's multiplicity convention (replaced by an exact length computation), a non-generic vector, and four controls with wrong signs or that could not fail. Total kernel time 667 s over 9 runs.",
+      "files": [
+        "<scratch>/scratchpad/lr8/p3/e8-JZ-leading.m sha256 3f1f791a3864972c77c4b57f8305c9cbc29526a623df06932ecd42219c52554a (deliverable for the bookkeeping agents; key note)",
+        "<scratch>/scratchpad/lr8/p3/data/e8-jz-a.m sha256 dd7577275eac41e00be33c9f56ddcfc4821c1e9bbc98bc06e9d698eaf8337156",
+        "<scratch>/scratchpad/lr8/p3/data/e8-jz-b.m sha256 5784110b085569263e23b53c053da973a058be25655f2e9a7565f81d6525b878 (exact [Q^b] delta_e through path degree 4)",
+        "<scratch>/scratchpad/lr8/p3/data/e8-jz-c.m sha256 b53c51d7bd8e821af3aa98d6340598335a549fcbe7c1d2e9cda13f2f55fe2b95"
+      ],
+      "stanageTasks": "None. The final runs took 220 s of kernel time locally; measured wall time was 2.5-4 min per run, about 100 s of it launcher start-up."
+    },
+    "a1": {
+      "role": "a1",
+      "verdict": "DONE_WITH_GAPS",
+      "summary": "I finished items (1) to (5) except for the S_3 Levi identity, which projects to 34-41 min and is described as a Stanage task, and the 206->210 overlap, which stays OPEN because p7 has no chart.\n\n(1) A1c: seven of the eight Levi identities S_i = s_i + R_i are proved by full expansion as Laurent polynomials in w over Z[Q] (i = 1,2,4,5,6,7,8). The four pilot orbits ran, and S_2, S_4, S_5 also ran because they projected under 10 min. The S_3 swell is 1.137e8 generated terms, computed exactly; at the measured 1.80-2.16e-5 s per term this gives 34-41 min, so it was not run. The C-corner condition holds on all 18788 monomials (minimum 1). The W_L-groups of all orbits are closed under the seven arm reflections.\n\n(2) A1e: I wrote the E7-type charts for E8, with the A2 and A3 charts applied after deflating the big roots, and verified their identities. The exact tropical overlap test, which reproduces E7's limits as a control, gives:\n- cubic arm 200->204: overlap on (200,202).\n- quintic 201->203: overlap on (201,202), a narrow one (both rates 1/2 at L = 201.5).\n- quintic 203->206: no overlap. E5&E6 is usable for L < 204 and E6&E7 for L > 204. An exact identity gives 3 al' iota' = -1/4 + O(delta^{1/2}), the same structure as E7's gap at 114, so this handover needs a band.\n- 206->210: OPEN. E6&E7 is usable up to 208, and the A4 model holds in the root sense for L > 206.\n\n(3) A1f: exact series to s^16 at all nine corners, with c_p, g_p and the leading remainders. Examples: c_p7 = -(5/4)Q7, c_E6&E7 = -(4/3)Q6 - (3/4)Q7, g_p <= 4 everywhere.\n\n(4) Readings (B): a_9 = -337500 = -1/prod lambda* is EXACT. The node pair is the only pair with equal large-t argument (EXACT); the closest other pairs differ by pi/60. The series confirm u_p ~ kappa_p lambda*_p (1 + c_p) as formal series (EXACT).\n\n(5) A1d (NUM, at t = 10 and 20): the tracked points and the Levi-chart points lie on the fibre by all 881760 orbit-sum weights. The labels form a bijection matching the hypothesis. N_b = (0,8,7,7,7,8,7,7,7) in tracker order.\n\nThe corner table e8-corners.m is written for the bookkeeping agents.",
+      "established": [
+        "L0 [EXACT]: every monomial of R_1..R_8 has integer coefficient, Q3-exponent = alpha_3-grade >= 1, and 2 grade + (w3-exponent) >= 1 (the C-corner condition; minimum exactly 1 for each i); w3-exponent ranges as lr",
+        "L1 [EXACT]: in all eight orbits (881760 weights) the Levi keys are invariant under the 7 arm reflections, distinct weights give distinct Levi monomials, each W_L-group has exactly the permutation count (s_3 breaks the keys: control)",
+        "L2 [EXACT]: S_i(Q,w) = s_i + R_i as identities of Laurent polynomials in w_1..w_8 over Z[Q] for i = 7,1,6,8,5,2,4 (full expansion; expanded forms have exactly the orbit sizes); S_3 NOT run (projected 34-41 min, Stanage)",
+        "K [EXACT]: E8 charts: E2&E1, p1, p8 (E7 verbatim); E4&E5 lamEx = -p2/p1^2 = -e T3^3/(c T3 - T2 e)^2; E5&E6 affine chart of the deflated cubic; E6&E7 lamEx = -(27/64) I^3/J^2 = -A4(1+iota')^3/(1-jota')^2 of the deflated quartic; theta_p = log(-w3/lambda_C) - log(b-ratio) + log(lamEx/lead) with lead -eb/c^2, -ea^2/b^3, -e/a^4, -e",
+        "K7 [EXACT identity]: 3 al'(E5&E6) iota'(E6&E7) = -(1+eta-gam)(X-1-eta+gam)^2/(4X^2) + 3(1+eta-gam)(gam-eta)(r2+t1) r2^2/(4 X^2 t3); [EXACT at L = 203.5, 204, 204.5] it equals -1/4 + O(delta^{1/2})",
+        "T [EXACT at sampled half-integer levels, two random draws, converged; HAND rate formulas]: arm rates E2&E1 min(2,202-L), p1 min(2,L-200), E4&E5 min(1,202-L), E5&E6 min(1,L-201,204-L), E6&E7 min(1,L-204,208-L); OVERLAP 200->204 on (200,202), 201->203 on (201,202); NO OVERLAP 203->206 (touching at 204); E7 control reproduces E4&E5 <107, 104<E5&E6<114, p6>114 and the 114 gap",
+        "A4 [HAND]: the A4 model v^5-v^4-e holds in the root sense exactly for L > 206; no p7 chart; 206->210 overlap OPEN",
+        "A1f [EXACT]: order-16 series of lambda/lambda*-1 at all nine corners, stable; c: C-+ -+r(Q2+Q4+Q8), E2&E1 -Q1/2-2Q2, p1 -3Q1/2, E4&E5 -2Q4-Q5/2, E5&E6 -3Q5/2-2Q6/3, E6&E7 -4Q6/3-3Q7/4, p7 -5Q7/4, p8 -2Q8; g = 5/2,5/2,2,3,2,2,2,2,4; leading remainders in e8-corners.m; NUM agreement with the numerical fibre at t = 15, 20 to O(s^17)",
+        "Analyticity of the corner critical values [HAND, as E7 a1 (f)]: contraction maps near the model point (IFT); explicit constants are stage C",
+        "Reading a_9 [EXACT]: prod lambda*_p (r=0) = 1/337500, -1/prod = -337500 = certified a_9 (crt.log check (3))",
+        "Reading arguments [EXACT]: large-t arg u_p/pi = 7/12,7/12,-29/60,9/20,-1/2,11/30,-47/60,1/12,-7/15; only the node pair coincides; minimal other difference pi/60",
+        "Lemma 0 for E8 [HAND + EXACT data]: Cart^-1 > 0, heights 46,91,135,110,84,57,29,68 (omega_3 largest): the E7 a1 Lemma 0 transfers verbatim",
+        "A1d [NUM] t = 10, 20: tracked and Levi-chart critical points lie on the fibre (all orbit sums, condition <= 1e52); the corner values match the tracked values one to one (1e-152 / 1e-199); labels C- 6, C+ 1, E2&E1 4', p1 2', E4&E5 5, E5&E6 4, E6&E7 3, p7 2, p8 3'; N_b (1,2,2',3,3',4,4',5,6) = (0,8,7,7,7,8,7,7,7), the same at both t"
+      ],
+      "openItems": [
+        "S_3 Levi identity by full expansion: projected 34-41 min (measured rates 1.80-2.16e-5 s/term x exact swell 1.137e8, linear assumption): Stanage task (WF2 c1-pre / bundle e8-lr-c1)",
+        "Overlap 206->210: p7 has no chart (A4 design, a4d); E6&E7 is usable up to 208 and the A4 model holds in the root sense for L > 206; the test cannot be completed until a p7 chart exists. Precedent: E7's p6 Moebius chart was usable only from 114, although the A3 model held from 110",
+        "Decision D-4: the quintic handover 203->206 has no overlap (structural, 3 al' iota' -> -1/4), so it needs a band or another chart; the 201->203 and 200->204 overlaps are tropical (t -> oo); their certified ranges for t >= t_D are D3's, and the quintic one is narrow (rates 1/2 at L = 201.5)",
+        "Base corrections in theta_p taken O(delta) by the E7 argument; not re-derived quantitatively for E8",
+        "Own rates at generic |lambda| ~ 1 and the node chart's own rate not computed (the table gives the order at lambda*)",
+        "Labels and N_b are NUM; certification is C2",
+        "Node-chart handovers 199->200/201/202 and the C-pair separation with arg r = pi/20 not part of this task",
+        "t = 15 (not a checkpoint) not used"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/a1/REPORT.txt",
+      "checks": "Final runs (desktop, one kernel each, run-wl-par.sh, limits <= 540 s); every log ends ALL CHECKS PASSED with 0 FAIL lines:\n- a1-levi.wls (f21255bb): 7,1,6,8 -> 18 checks 5/5 ctrl 43.2 s; 5,2,4 noL1 100 -> 14 checks 4/4 ctrl 191.5 s.\n- a1-series.wls (56dd37e8): 16 corners A (C-,C+,E2&E1,p1,E4&E5) num -> 9 checks 3/3 ctrl 73.8 s; B (E5&E6,E6&E7,p7,p8) num -> 9 checks 3/3 ctrl 224.7 s.\n- a1-charts.wls (32b0bdab): E8 -> 25 checks 6/6 ctrl 97.8 s; E7 control -> 2 checks 1/1 ctrl 8.1 s.\n- a1-fibre.wls (0c94f084): t=10 -> 10 checks 2/2 ctrl 265.0 s; t=20 -> 10 checks 2/2 ctrl 284.9 s.\n- a1-table.wls (5d920e21): 23 checks 5/5 ctrl 2.4 s.\n- Libraries: a1-lib.wl 0e36b587, a1-corner-lib.wl 9eb3695d.\n- Total final: 120 checks, 31/31 controls, 1191 kernel s. All runs including development: about 4440 kernel s.\n- Development failures are kept in logs/ (a1-series-NN6, a1-series-NN16-test, a1-fibre-pilot, a1-charts-run1, a1-charts-E7-run1, dbg-f1) and explained in REPORT section 5. No check was weakened; vacuous or ill-posed tests were replaced, with reasons given.\n- Logs are in SP/lr8/a1/logs.",
+      "files": [
+        "<scratch>/scratchpad/lr8/a1/e8-corners.m  sha256 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896 (THE CORNER TABLE: label, model, arm, weights, level, phase, largeTArg, root, lambda* exact, log lambda*_can, c, g, remainderLead, Puiseux, Gamma ratio, Nb, ownRate, chartRegion, armRateOfLevel; note)",
+        "<scratch>/scratchpad/lr8/a1/data/e8-corner-series-Cminus_Cplus_E2nE1_p1_E4nE5.m  sha256 04634d3f29d1ee0c308bec63e7a7eeaf7487f6fac35eb53dd67b40e9cdaf2dc4 (exact series to s^16)",
+        "<scratch>/scratchpad/lr8/a1/data/e8-corner-series-E5nE6_E6nE7_p7_p8.m  sha256 73720e364abbcd3647c298ee24cc6df12b11e758b921265f153ae5615530cf79",
+        "<scratch>/scratchpad/lr8/a1/data/a1-charts.m  sha256 a372d5d5c9293afc4e21d66145b9586286593ae79607cff741bf8a0201fc1d31 (tropical chart rates, intervals, overlaps)",
+        "<scratch>/scratchpad/lr8/a1/data/a1-charts-E7.m  sha256 73c8d2555e6ae060344bb033be1d405c29de4d0f9a730913cd59ab5fb3d650fc (E7 control)",
+        "<scratch>/scratchpad/lr8/a1/data/a1-fibre-20_o1-2-3-4-5-6-7-8.m  sha256 6685336dbf00c574b8b6e41eed9441c59465b1846fbad8ddb626998ddccd81c3 (A1d t=20: labels, N_b, orbit-sum tests)",
+        "<scratch>/scratchpad/lr8/a1/data/a1-fibre-10_o1-2-3-4-5-6-7-8.m  sha256 9e014b051ddab5ea33d4ea0a1445844111b1596f21e9d7725cb08826ae5c1c99 (A1d t=10)",
+        "<scratch>/scratchpad/lr8/a1/data/a1-levi-7-1-6-8.m  sha256 23a8cf3274576d5be2892701ec56e4a1e4ef77bed8c20776e7196a1945bd7d3e (A1c pilot, swell of all orbits)",
+        "<scratch>/scratchpad/lr8/a1/data/a1-levi-5-2-4.m  sha256 4b410551b50d567c3fb403b344b249204c14d5570aacb03e99a665c06cb60f17"
+      ],
+      "stanageTasks": "One task: the S_3 Levi identity by full expansion (a1-levi.wls with arguments 3, noL1, block 500).\n- Measured inputs: the exact swell is 113721769 generated terms; desktop rate 1.80-2.16e-5 s per term, rising about 20% from S_2 to S_4.\n- Projection: 34-41 min, assuming time linear in the swell. Memory: partial sums about 0.8M terms (inferred from S_4's 1.6x peak), 1.5-3 GB.\n- Recommended form: one task with an in-kernel limit of 2.5 h, --time 03:00, --mem 8G, checkpointing the accumulated polynomial every 2000 monomials, with resume.\n- Alternative split: 4 tasks by blocks of R_3 monomials (about 10 min each, each writing its expanded block) plus a dependent assembly task (sum and compare with the 483840-term orbit sum, about 5 min).\n- A1d does not need Stanage: it measured 265 s and 285 s per t locally."
+    },
+    "a2": {
+      "role": "a2",
+      "verdict": "DONE",
+      "summary": "All four items of stage A2 for E8 are done. The work is in 9 scripts plus a library, run 12 times as final runs: 188 checks, 60 negative controls, every log ALL CHECKS PASSED. Each control was shown to fail for its stated reason.\n\n(ii) The new A4 corner p7 (v^5 - v^4 + lambda = 0, lambda* = 256/3125, canonical log real) is proved by hand and as exact identities:\n- K = (q^-1 - q)B(-5h,1+h) = (q^4 - q^-4)G4.\n- K^in = B(4h,1+h) = (q^4+q^2+1+q^-2+q^-4)G4.\n- P_0[v1..v5] = (-(q^4+q^2+1+q^-2), q^4, q^2, 1, q^-2)G4.\n- P_n[v_{j+2}] = q^{2n} P_0[v_{Mod[j+n,4]+2}].\n- Top relabelling: v1 -> v^(Mod[-n-1,5]), v_{j+2} -> v^(Mod[Mod[j+n,4]-n,5]). Its period is exactly 20.\n- Relations: sum = 0, P0[v1]-P0[v2] = -(K+Kin), P0[v1]-P0[v5] = q^2(K-Kin).\n- Hairpins: (P_k - P_{k-1})[v1] = -q^{2k}K, and +q^{2k}K on v_{Mod[-k,4]+2}.\n- Passage of a root: -q^{2n}G4 sum m_{j+1} q^{4-2Mod[j+n,4]}, with the five one-form coefficients cA4.\nG4/z is the p7 column factor of A^-1_pred.\n\n(i) The A1, A2 and A3 models and integrals are re-verified for E8: leading-order local models of all seven corners, one-forms of the 120 roots at the nine corners, FullSimplify of the closed forms, quadrature, tracking, and the passage of every root.\n\n(iii) The node plateau at x3 = t - i pi/10, arg r = pi/20 is proved by hand with explicit angle bounds and checked by quadrature. A by-product (exact, with O2's R): K_C- enters only T_6 (coefficient q^16), and K_C+ enters T_1 with coefficient 1.\n\n(iv) The 60-digit quadrature at 9 values of h agrees to 4e-37 .. 1e-62 against a tolerance of 1e-30. The measured cost of A2b is about 17 min of kernel time, against the plan's estimate of 40.\n\nThe deliverable e8-corner-integrals.m was written early and then finalised. Three incidents occurred (a wrong check coefficient and a vacuous control in sym run 1; an invalid finite-part formula causing the 540 s limit in SET 3 run 1; kernel messages in gapn run 1). Each was diagnosed and the method fixed; no check was weakened. All three are documented with their logs kept.",
+      "established": [
+        "HAND+EXACT: Lemma A4 (a): K_A4 = (q^-1 - q) B(-5h,1+h) = (q^4 - q^-4) G4, converging for Re h < 1/5; K_A4^in = B(4h,1+h) = (q^4+q^2+1+q^-2+q^-4) G4. G4 = Gamma(4h)Gamma(-5h)/Gamma(-h). The selection rule va = the root with Im > 0 and Re > 0 is proved: no non-real root lies on Re v = 0 for real lambda, since Im((iy)^4(1-iy)) = -y^5.",
+        "HAND+EXACT: Lemma A4 (b): P_0[v1] = q B(-5h,1+h) = -(q^4+q^2+1+q^-2) G4 and P_0[v_{j+2}] = q^{4-2j} B(4h,-5h), i.e. (q^4, q^2, 1, q^-2) G4. Here v1 is real > 1 and v2..v5 lie in the quadrants I..IV on the gap-0 line Im ell_p = pi, where lambda^h = q sigma^h.",
+        "HAND+EXACT: Lemma A4 (c): P_n[v1] = q^{2n} P_0[v1] and P_n[v_{j+2}] = q^{2n + 4 - 2 Mod[j+n,4]} G4; the gap-0 sheet map has period 4. Top relabelling: v1 -> v^(Mod[-n-1,5]), v_{j+2} -> v^(Mod[Mod[j+n,4]-n,5]); it is bijective for every n and has period exactly 20 (no proper divisor of 20 is a period).",
+        "HAND+EXACT: Lemma A4 (d): sum P_0 = 0; P0[v1]-P0[v2] = -(K+Kin); P0[v1]-P0[v5] = q^2(K-Kin); P_{n+4} = q^8 P_n. Hairpins around o_k: (P_k - P_{k-1})[v1] = -q^{2k} K, +q^{2k} K on v_{j+2} with j = Mod[-k,4], 0 on the other three small labels.",
+        "HAND+EXACT: Lemma A4 (e): one-form coefficients cA4 = ((4a+3b+2c+d)/5, (-a+3b+2c+d)/5, (-a-2b+2c+d)/5, (-a-2b-3c+d)/5, -(a+2b+3c+4d)/5), with (a,b,c,d) = (<g,a7>,<g,a6>,<g,a5>,<g,a4>); exact for all 120 positive roots. Passage in gap n = -q^{2n} G4 sum_j m_{j+1} q^{4-2Mod[j+n,4]}, m = (a, a+b, a+b+c, a+b+c+d).",
+        "HAND+NUM: the canonical half-thimble at lift 0 ends on the top labels (v^(0), v^(4)) and, inward, on the bottom labels (v1, v2).",
+        "EXACT: all 22 Beta-form identities (A1, A2, A3, A4) are proved by FullSimplify. The uniform A_n formula covers n = 1..4. The A4 forms are integer Laurent polynomials in q times G4. The A^-1_pred column factors are G1, G2, G1, G2, G3, G4, G1 at E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8 (e8lg-k2.m).",
+        "EXACT (+HAND reading, conditional on the base-system hypotheses H-b and H-theta, which are a1's): at each of the seven corners, the scaled arm polynomial equals model(v, m_p lambda) plus corrections whose Q-monomials have degree >= 1 along d. Minimal degrees: 2, 2, 1, 1, 1, 1, and none at p8.",
+        "EXACT: the model one-forms of all 120 positive roots at the nine corners: cA4 at p7, cA3 on (f2..f5) at E6&E7, cA2 at p1 and E5&E6, (1/2)<g,beta> at the A1 corners, (1/2)<g,a3> dlog(w^2/Q3) at the node.",
+        "HAND: the E8 node plateau (lem:E6Iplateau with x3 = t - i pi/10, r = e^{i pi/20}e^{-t/2}, s3: w3 -> Q3 w2 w4 w8/w3, t >= 5). The angle bounds are explicit: 2arg(1+r) <= 2|r|sin(pi/20) <= 0.0257 < pi/20, and -2arg(1-r) <= 0.028. Part (d) uses P3's J^Z as an INPUT.",
+        "EXACT (with O2's R, which is the ray matrix only CONDITIONAL on lem:E8Inorm and PL(b)): c_-(T_b) = q^16 for b = 6 and 0 otherwise; c_+(T_1) = 1; the per-ray and per-label c_+ are listed in REPORT section 5.3.",
+        "NUM: 60-digit quadrature of all A4 definitions at h = -1/50-i, -3/10+i/5, -3/20, -2/5+7i/10, -1/8-3i/2, -9/20, and three h outside (-1,0). Agreement 4e-37..1e-62 against a tolerance of 1e-30. The A1/A2/A3 re-runs agree to <= 5.8e-41 and the plateau to <= 3.6e-52.",
+        "NUM: root tracking confirms the A4 relabelling for n = 0..19 and the A3/A1/A2 rules. The passage of every E8 positive root agrees with the closed form: p7 to 7e-41, E6&E7 to 4.8e-54, the A1/A2 corners to 6.5e-54."
+      ],
+      "openItems": [
+        "OPEN (a1): hypotheses H-b (normalised base symbols -> 1) and H-theta (lambda_C = -w3(1+o(1)) at each corner level). Without them the models are only leading-order statements. The exact charts, remainders and regions of validity are stage C/D. Observation for a1/a4d: on the quintic arm the corrections are O(delta^1) along d (e.g. (b2/b1^2) Q7 v^3 at p7), not of E7's size.",
+        "OPEN (C2): which E8 label sits at which corner, with eps_b and N_b. The stage-0 predictions are carried in the deliverable as labelPredictedStage0 [p].",
+        "OPEN (b): which integrals the nine strings use; and identifying p7's four small bottom labels with E6&E7's four top labels (the A4 analogue of E7's (I3)).",
+        "INPUT (p3): the J^Z leading terms J_1C = z kappa_C^h and J_omegaC = -x3 kappa_C^h, used in plateau part (d).",
+        "CONDITIONAL: the per-label node by-product uses O2's R. That R is the ray matrix R_E8 is conditional on lem:E8Inorm and PL(b)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/a2/REPORT.txt",
+      "checks": "Folder LR8/a2 (all sha256 values are in REPORT section 12). Final runs: checks passed (controls), kernel seconds.\n- e8a2-sym 1c7f4ab1: 45 (10), 5 s.\n- e8a2-quad-a4 6167d4fd: SET 1 15 (7), 240 s; SET 2 15 (7), 242 s; SET 3 4 (1), 25 s.\n- e8a2-quad-a12 d5a0f72c: SET 1 15 (5), 75 s; SET 2 15 (5), 80 s.\n- e8a2-quad-a3 52a8bd88: SET 1 13 (6), 130 s; SET 2 13 (6), 139 s; SET 3 4 (1), 18 s.\n- e8a2-gapn f62da9ed: 18 (6), 18 s.\n- e8a2-plateau a2459092: 21 (5), 33 s.\n- e8a2-out e2bba3f0: 10 (1), 2 s.\n- Library e8a2-lib.wl 56c671a2.\n\nTotals: 188 checks, 60 controls, all detected. Logs are in logs/*.log.\n\nKept failed or superseded runs:\n- e8a2-sym-run1.log: wrong Puiseux coefficient in the check and a vacuous control; both fixed.\n- e8a2-quad-a4-set3-run1-timelimit.log: finite-part formula valid only for Re 4h > -1; method fixed.\n- e8a2-gapn-run1-messages.log: kernel messages from mixing exact and inexact values; fixed by 100-digit evaluation and finiteMax.\n- logs/pre-fix/: the first runs of SET 1 and 2, identical results.\n\nTotal kernel time about 17.5 min, plus 540 s lost in the timed-out run.",
+      "files": [
+        "LR8/a2/e8-corner-integrals.m sha256 50b7501377020c3383458885ccd3e29f33998bd8246ae508cb342065fb12d8f2: the deliverable, with a note. Contains the 9-corner table and A1, A2, A3 (E6&E7), A4 (p7) and C (node data, per-ray and per-label c_+-).",
+        "LR8/a2/data/e8a2-plateau.m 6d322460...: E8 plateau quadrature and the P5 decomposition.",
+        "LR8/a2/data/e8a2-gapn.m df65a4ff...: tracked relabelling maps, A4 for n = 0..19.",
+        "LR8/a2/data/e8a2-quad-a4-set1.m af9af1c8..., set2.m 9adbb0ba..., set3.m f2bbb4a5...: A4 quadrature values.",
+        "LR8/a2/data/e8a2-quad-a12-set1.m e5806c7c..., set2.m 74756c9c...; e8a2-quad-a3-set1.m 7f86215e..., set2.m 90b7f9cf..., set3.m 3667cd90...: A1/A2/A3 re-run values."
+      ],
+      "stanageTasks": "None needed. The largest run took 242 s; all A2b quadrature took about 17 min of kernel time in sets of at most 5.1 min."
+    },
+    "a4d": {
+      "role": "a4d",
+      "verdict": "DONE_WITH_GAPS",
+      "summary": "A4 design survey (rule 5), with small exploratory runs only. No certified run was made.\n\n(1) C1 at p7 by the wall-map fixed point P = P' = 0 (E7 c1-a3's route). The route works. Its contraction constant is of order |Q7| = s^2, because d7 = 1; E7's p6 had s^8. Measured at the fixed point: spectral radius 0.94 s^2 and weighted Lipschitz constant 1.25 s^2 (6.4e-3 at t = 5).\n- With E7's polydisc design (centre at the leading values), the sampled supremum over the polydisc is 0.28 and the self-map ratio is 0.69 at t = 5. At t = 4 the self-map ratio is 1.04, so it fails.\n- Centred at the second iterate F(F(c0)), the sampled supremum is 6.4e-3 and the self-map ratio 0.50 at t = 5; at t = 3 they are 0.049 and 0.52.\n- So t0 = 5 is reachable with margin if the polydisc is centred at an explicit second-order point (recommended for c1-a4).\n- The p7 region lemma D_A4 is feasible: its inequalities hold in exact rational arithmetic for |al2| <= 1/100 (margin 1.5 over the measured 6.7e-3) and every |bf| >= 1/1000.\n- The fixed-point value agrees with the stage-1 track's label 2 to 1e-18.\n- c_p7 = -(5/4) Q7 by a hand leading-order computation, confirmed numerically; the remainder is 1.21 s^4.\n\n(2) D3 at p7 without an exact chart. The E6 framework needs an exact reduction (theta and Phi defined so that the identities hold) plus bounds on them. A Moebius-exact chart is not required.\n- Proposed chart: rescale lambda so that the true and model critical values coincide. Then theta is constant along the fibre and is bounded by C1.\n- Phi is bounded by certified root localisation in three pieces: the top, the colliding pair at the critical value, and the bottom (deflation plus localisation of the four small roots).\n- Numerically: |log(v_i/u_i)| is about 1.8|al2| near and at the critical value. The rate is 1 above level 210 and (L - 206)/4 below it.\n\n(3) E6&E7. C1 needs no deflation: in the variable z = v/al2 it is E7's A3 wall map plus a term -al2 z^5.\n- Contraction 2.75 s^2; the value agrees with the track's label 3 to 1.6e-18.\n- First correction c = -(4/3) Q6 - (3/4) Q7. The -(3/4) Q7 term is new and comes from the big root.\n- The deflated form must use cancellation-free coefficients. With the naive ones the first run hit the 540 s limit.\n- E7's region lemma D6 holds at t0 = 5 with margin 1.5.\n- For D3, E7's Hessian-root chart applied to the deflated quartic is t-uniform only on levels (204, 208). At 204 |iota'| = 1/12 for t = 8, 12 and 16; at 208 |jota'| = 5/3 for t = 8, 12 and 16.\n\n(4) Handovers (numerical scan plus inference).\n- 206 -> 210 overlaps with the rescaled A4 chart on (206, 208): best split near 207.6, rate 0.4, so no band is needed.\n- 203 -> 206 almost certainly does not overlap (at 204), so a band is needed there, with rates about 1/4 of E7's.\n- 201 -> 203 and 200 -> 204 are expected to overlap by E7 scaling (inference only).\n- The node and its plateau do not affect these designs.\n\nMeasured cost: about 1705 kernel-seconds in all. Projected certified runs are minutes long and local; none needs Stanage.",
+      "established": [
+        "NUM: the p7 wall map converges at t = 3, 4, 5, 6, 8, 10 to a fixed point whose value lambda/sigma_3 equals the stage-1 track's label 2 to 1.25e-18 (t = 5) and 3.7e-20 (t = 10); a control confirms that lambda*(1 + c) alone differs from the track.",
+        "HAND: the p7 wall map F = (sigma_j - R_j(base, M_p nu); 4/5 - (3 al2 v^2 - 2 al3 v + al4)/(5 v^3); 1/(B1^5 bfv(v))) has as fixed points exactly the base solutions with P = P' = 0. Its contraction is of order s^2 (|Q7|, d7 = 1), not s^8 as for E7's p6.",
+        "EXACT: the s-orders of R_1..R_8 at p7 (|Uu| = s^22) are 30, 22, 16, 22, 26, 30, 34, 30; the base-radius orders are 30, 22, 22, 26, 30, 34, 30; the base-nu Lipschitz column has orders 2, 6, 8, 6, 4, 2, 2. The majorant layer at p7 takes 2.5 s + 4.9 s.",
+        "NUM: at t = 5 the spectral radius of DF is 0.94 s^2 and the pointwise Lipschitz constant 1.25 s^2. Sampled supremum over the polydisc / self-map ratio: 0.28 / 0.69 with centre c0, 6.4e-3 / 0.50 with centre c2 = F(F(c0)); at t = 3 with centre c2: 0.049 / 0.52.",
+        "HAND (leading order) + NUM: c_p7 = -(5/4) Q7; |rho - 1| = 1.21 s^4 (2 g_p7 = 4), so E_p7(5) is about 5.5e-5 (sharp numerical value).",
+        "HAND + EXACT (exploratory constants): region lemma D_A4(1/100, 1e-4, 1e-8, C) holds for every C <= |fs| - 1/1000, fs = -256/3125: any multiple root is the top double root, with |v - 4/5| <= 7.64e-3, exactly double, the other three roots of modulus < 7/10. Controls: a region containing the E6&E7-type collision is not certified; A = 1/8 is not certified. The crude R4 step fails at A = 1/50.",
+        "HAND (leading order) + NUM: E6&E7 by P = P' = 0 in z = v/al2 without deflation; c_E6E7 = -(4/3) Q6 - (3/4) Q7. Contraction 2.75 s^2; the value equals the track's label 3 to 1.6e-18 (t = 5) and 2.8e-20 (t = 10).",
+        "HAND: cancellation-free deflated coefficients: e3 = -(al2 vB^3 - al3 vB^2 + al4 vB - bf)/vB^4, e2 = (al3 - al4/vB + bf/vB^2)/vB, e1 = (bf/vB - al4)/vB, e0 = bf/vB. NUM: the deflation form gives the same E6&E7 value; with the naive coefficients the run hit the 540 s limit.",
+        "NUM (scan, base = sigma): the E6&E7 deflated-A3 chart is t-uniform only on (204, 208): |iota'| = 1/12 at 204 and |jota'| = 5/3 at 208, for t = 8, 12, 16. The rescaled A4 chart has rate (L - 206)/4 below 209 and 1 above, so the 206 -> 210 handover overlaps on (206, 208).",
+        "NUM: the rescaled A4 chart near the critical value: max_i |log(v_i/u_i)|/|al2| = 1.71-1.85 for |log(lambda/lambda_c)| <= 0.5 at t = 5, 8, 12, with no square-root growth.",
+        "INFER: 203 -> 206 has no chart overlap at 204 (E7's identity 3 al' iota = -1/4 transferred); 201 -> 203 and 200 -> 204 overlap by E7 scaling; the C1 node part and the node -> E2&E1 overlap transfer from E7, since arg r = pi/20 affects only the plateau geometry and B."
+      ],
+      "openItems": [
+        "O1 c1-a4: certified polydisc at the second-order centre; contraction and self-map majorants for all s <= e^{-5/2}; GTM for the value with exact cancellation through s^4; the majorant overestimation factor at t0 = 5 (to measure in a pilot).",
+        "O2 the p7 region lemma as a certified statement on the polydisc for all t >= 5 (the constants are in S7).",
+        "O3 c1-a3 (E6&E7): a region lemma D6' for z^4 - z^3 - al2 z^5 + ... together with a big-root separation lemma; the cancellation check with c = -(4/3) Q6 - (3/4) Q7. E7's D6 constants put the limit near t0 = 4.6 (inference).",
+        "O4 d3-a4: majorants for the rescaled chart (pieces top, critical, bottom), Cauchy bounds, A4 model tails. Also confirm in WF4/WF5 (sec17-08-bounds.tex) that the located bound needs only |theta|, |Phi|, Cauchy bounds and tails when dtheta = 0.",
+        "O5 d3-a3 at E6&E7: the deflation layer and E7's Hessian-root chart on (204, 208); the exact identity behind the 208 defect.",
+        "O6 exact overlap tests (A1e) for 201 -> 203, 200 -> 204, 206 -> 210; the band at 204 and its rates (decision D-4).",
+        "O7 the node: the C1-node and node-chart transfers are inference only.",
+        "All numerical results here are confirmations, not inputs; the scan approximates base = sigma and neglects x = T3/lambda."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/a4d/REPORT.txt",
+      "checks": "Scripts (in LR8/a4d/scripts):\n- a4d-lib.wl ad5352f3ec4cc58ed107c11564adee01347961e9ad39005059fccea30d28b689\n- a4d-p7.wls 32e072c9e4dd7c883223429e49b0716876edee5085dca427a45c77102a657d3d; log a4d-p7-run1.log: 9 checks, 3/3 controls, ALL CHECKS PASSED, 271.7 s\n- a4d-p7b.wls d42aa0921ceb66dc672c11abd93ebdb8a8f4310c3819a1314db957d36f028d99, modes:\n  - p7c (numerical, no checks): 329.9 s\n  - e67 direct: 4 checks, 2/2 controls, 69.2 s\n  - e67 defl: 2 checks, 1/1 controls, 33.3 s\n  - scan (numerical): 8.1 s\n  - crit (numerical): 7.2 s\n  - all ALL CHECKS PASSED\n- a4d-region.wls 4108fa4635a987a77c19e6146e9e5ed356183ac6f7f36dffb72ee0226e715f9a: 9 checks, 3/3 controls, exact rational arithmetic, ALL CHECKS PASSED, 4.5 s\n\nDevelopment runs, kept:\n- a4d-e67-run1.log: HARD TIME LIMIT 540 s, caused by the naive deflation coefficients.\n- a4d-region-run1.log: 2 FAILs.\n  - The A = 1/50 case fails at step R4. This is a real negative result and is reported.\n  - One control was ill-posed: the claimed counter-region is in fact covered by the lemma. It was replaced by a correct control: a region containing the lower collision, which the script verifies exists.\n- The p7c, scan and e67 runs were redone on the final script file; their output is identical apart from timings.\n\nTotal about 1705 kernel-seconds, one kernel at a time, through run-wl-par.sh, every run limited to 540 s.",
+      "files": [
+        "<scratch>/scratchpad/lr8/a4d/data/a4d-p7-pilot.m sha256 01d89f3c7151988eef9db836ca2e3e539d2fcbbc58b1debd57c816e7f31086c2 (numerical pilot results with a note field; orientation only, not an input)",
+        "<scratch>/scratchpad/lr8/a4d/REPORT.txt sha256 866dcfaa3e2f6953a39f92142bea96ba450ba71c9a9bd888b9221debcf4d8c74"
+      ],
+      "stanageTasks": "None needed for this survey. The projections below are extrapolations, not measurements; the measured basis is the p7 majorant layer, 7.4 s.\n- c1-a4 certified run: 1-3 min, local. Assumes the GTM to order 6 stays below about 1e4 monomials.\n- c1-a3 (E6&E7): 1-3 min, local.\n- d3-a4: 3-10 min, from E7's band-b time of 82 s scaled by 2-5. If it exceeds 10 min, it splits into three Stanage tasks (top, critical, bottom) plus an assembly.\n- d3-a3 (E6&E7): about 2-3 min (E7's d3a3-b time times LM)."
+    },
+    "pl": {
+      "role": "pl",
+      "verdict": "DONE_WITH_GAPS",
+      "summary": "I wrote PL(b) and the E8 PL lemmas as hand transfers of the E7 proofs, with every E8 substitution stated. The notes are <scratch>/scratchpad/lr8/pl/PL-E8-notes.txt (sha256 7448dfcc86b84e8f5e13830e540e68ed13509e04a6acb48bf037b109167645ea, 536 lines). They cover: lem:E8Icover (a)-(d), with the chart (c) at every line point; lem:E8Icurve (input H-C3); lem:E8Iorb (i)-(iv); the small-t setting with the certified E8 sheet constants (r_* = 1.768e-39, d_c = D_17/2 = 6872702772933803829/2^68 = 0.0233); and lem:E8IPL. In lem:E8IPL, part (a) is PL(a), O2's open item I10, and part (b) is PL(b), Pi_m = sum m_beta T^(m,k)_beta, with Pi_0 = 2 T_1. Each of the five E7 steps was checked: none uses |m_beta| <= 1, the number 12, E6's bound |<beta,v>| <= 3, or the local models of the tacnodes. The notes also give lem:E8Icont and prop:E8Idecomp, with det R = -4 q^210 worked out by hand. One step is new for E8: the clean rays 17 and 49, which Part B integrates along the real axis, are moved onto the 1/75 detour by Cauchy's theorem on the closed half-disc. The notes state the exact conditional status of the claim \"R is R_E8\" and of M6. They list 10 machine facts that are already checked by scripts of record, and 5 exact checks still to run (N-1..N-5), each with a control that must fail; N-6 is optional. No kernel was run in this role. The hand proofs have not yet been reviewed.",
+      "established": [
+        "HAND (rank-generic transfer) + EXACT: lem:E8Icover (a)-(d). Its group input Z[P]^W = Z[u_1..u_8] is EXACT (rev-ustruct, 25 PASS, 8/8 controls, log 9d3a0b0e). The chart (c) holds at every line point because the walls there are orthogonal (EXACT, e8-orb (P)). Op F6 confirms the chart Jacobian exactly at all 60 points.",
+        "INPUT + HAND: lem:E8Icurve, P(mu,Lambda;u(X)) = product over the 240 roots of (mu - e^<alpha,X'>) (H-C3, decision D-11).",
+        "EXACT + HAND: lem:E8Iorb (i)-(iii). The machine facts are e8-orb (L), (P), (R) and op F2, F5, F7. Derived by hand: g_k X'_k = X'_k; g_k v = -v; g beta^- - beta^- = sum m_beta beta; sum m_beta <beta,v> = 2; at m = 0, m_beta = 2 sign<beta,v> on the label-1 wall and 0 on every other wall.",
+        "HAND + EXACT: lem:E8Iorb (iv) and the roots u_b near xi. Labels at every line point by W-transport; |<beta,v>| = dim b; the signed rows are the same at all line points; sum rule = 2 (e8-orb (T), (R); e8-s213 E3; start-theory.log:70,77).",
+        "HAND: lem:E8IPL(a) = PL(a) (O2's I10). The lift X'_beta lands on the wall of beta only. T^(m,k)_beta is a thimble integral with tail coefficient <beta,v>/30, the same for all X in V_1.",
+        "HAND: lem:E8IPL(b) = PL(b). Pi_m = sum over Phi_*(k)^+ of m_beta T^(m,k)_beta on V_0, for each of the nine rays and every line point of its parity; Pi_0 = 2 sign<beta1,v> T^(0,k)_beta1. Inputs: the BALL sheet lemma (SHEET 666a6ef0), the EXACT orbifold data, H-C3.",
+        "HAND + BALL: the clean rays 17 and 49. Part B's real-axis period equals the period on the r_c = 1/75 detour by Cauchy on the closed half-disc: the sheet is certified holomorphic there, and Re((-1)^m Lambda) > 1.4 on it (explicit bounds).",
+        "HAND: the domain constants. V_1: |u(X) - y0|_inf < r_* = 1.768e-39, and the roots lie within d_c = 6872702772933803829/2^68 of +-2 (d_c read exactly from e8-sheet.m). t_orb exists but is not explicit; t_PL = min(t_orb, 1/10000).",
+        "HAND (rank-generic): lem:E8Icont (a), (b). Part (b) needs a holomorphic extension of Pi_m to W_J.",
+        "HAND + EXACT + CERT: prop:E8Idecomp (i), (ii). Pi = R(q) T on W_J0, J0 = (0, 6 + delta_0), where R T supplies the continuation of Pi_m along the path. The entries of R are EXACT (e8-orb (R), e8-s215 (3)). det R = -4 q^210 by hand (blocks 4 q^62 and -q^148, both permutations even).",
+        "CONDITIONAL: prop:E8Idecomp (iii), that this continuation is the twisted-period continuation, needs Lemma P1. Part (iv), Pi = R T for all t > 0, needs simple roots for t >= t0 (stage 3, C1)."
+      ],
+      "openItems": [
+        "O1: the HAND proofs in PL-E8-notes sections 1-6 are unreviewed; they should go to the phase-3 verifier and attacker of lr8.",
+        "O2: Lemma P1 (the E8 lem:E7Irays (c), (d)) belongs to agent p1. prop:E8Idecomp(iii) and M6's Pi = B J^X need it.",
+        "O3: simple roots of D(.;X(t)) for t > 6 (the E8 analogue of lem:E7Iencl(a)) come from stage 3 C1 (WF2). prop:E8Idecomp(iv) needs them.",
+        "O4: the exact checks N-1..N-5 of section 8 were not run (no kernel in this role). They cover: d_c and the sheet constants from e8-sheet.m; the thresholds of Steps 1-3 and of the Cauchy step; g beta^- - beta^- = sum m_beta beta and the m = 0 shape at all 270 pairs from e8-orb.m; <beta,d> >= 1 for all 120 positive roots; det R by blocks. Estimated under 30 s for all of them (not measured). N-6 (Remark 4.2 against Part B's G(-h,0)) is optional and not an input.",
+        "O5: t_orb and t_PL are not explicit (not needed).",
+        "O6 (inherited): H-C3 is an INPUT. The sheet lemma was certified on Stanage and is not archived; bind it by sha256 666a6ef0 (D-12). The human items H-READ, H-TRUST, H1-H9, H3 and the W-transport statement stay open; prop:E8Idecomp(v) also rests on H-rT, H-E3, H-HP, H-E5.",
+        "O7: the TeX write-up is stage 4, including the known sign fix of eq:E8A9."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/pl/REPORT.txt",
+      "checks": "This agent ran no scripts (0 kernel seconds). Every machine fact cited is a check of record:\n- e8-orb: 37/37 checks, 16/16 controls; log 67dd1bef, data b76d0fc5.\n- e8-s215: data 83a5311a.\n- rev-ustruct: 25 PASS, 8/8 controls; log 9d3a0b0e, script fb653352.\n- e8-sheet assembly: 35 checks, 8/8 controls; log 0e701b87, data 666a6ef0.\n- op e8op-line: 28 checks, 6/6 controls (f9306cd9); e8op-labels: 23 checks, 6/6 controls (46c9708b).\n- e8-coef crt.log; F VERDICT with anchor 0e43a0cc.\nArithmetic worked out by hand in the notes: det R by blocks; cos(2/5) > 0.921 and cosh(2/5) < 1.082; 2 cosh 15 (4/5) > 3; 2 cosh 2 > 3; 1/25 < pi/60; -log(4/5) < 1/4.",
+      "files": [
+        "<scratch>/scratchpad/lr8/pl/PL-E8-notes.txt sha256 7448dfcc86b84e8f5e13830e540e68ed13509e04a6acb48bf037b109167645ea (the notes)",
+        "<scratch>/scratchpad/lr8/pl/REPORT.txt",
+        "<scratch>/scratchpad/lr8/pl/inputs/ (read-only extracts: the e8-sheet README and e8sheet-lib.wl from P/scripts/e8-sheet.tar.gz 86ba339f; rev-ustruct.wls/.log/-out.m from s210-records.tar.gz e22cb3de)"
+      ],
+      "stanageTasks": "None. The TO RUN checks are exact and estimated at under 30 s in total on the desktop (estimated, not measured)."
+    },
+    "b1": {
+      "role": "b1",
+      "verdict": "DONE",
+      "summary": "GO: R(q) M(h) = A^-1_pred(h) holds exactly in all 81 entries, as meromorphic functions of h. Every entry was simplified to 0 exactly. The 81 equivalent Laurent identities in Z[i][q^+-1] also hold, and the derived rows equal R^-1 A^-1_pred row by row. As a control of the simplification, numerical evaluation at 5 complex h (40 digits) gives deviation 0; exchanging the rows of T_2 and T_2' is detected at every h.\n\nThe O2 consumer checks all pass: e8-s215.m 83a5311a has verdict ALL CHECKS PASSED, the script is 999da24d, orb b76d0fc5 is recorded, and there is no FAILED file. e8lg-k2.m 75efd75d is verified.\n\nWhat was worked out (rules HAND, sum and identity EXACT):\n- E8 canonical chart. Each top chart is a convention (T = rho_0(B)); each bottom chart is forced by the uniform identification \"t_k of A_m = v_{k+2} of A_{m+1}\". This gives (I1)-(I3) and the new (I4): E6&E7's top labels are p7's small bottom labels. The resulting charts are E6&E7 (v1,v4,v2,v3)/(t0,t3,t1,t2) and p7 (v1,v2,v5,v3,v4)/(t4,t0,t3,t1,t2).\n- A4 rules on the canonical chart. The passage value is given in closed form by n mod 4. The transport table has period exactly 20. The vertex rule uses the A2-type gap convention. Inward and outward A4 starts carry the lift relabelling.\n- Signs: eps_b = +1 for all 9 labels. It is derived from the tail coefficient c3/30; the final roots have alpha_3-coefficient dim(b), and label 6 ends on the highest root.\n- Table C8 and M(h). Each row is beta_b u + delta_b, with delta_b = q^{2k} times the outward factor of the start corner on that corner and the corners above it. c-_b = 0 except c-_6 = q^16; this reproduces a2's prediction.\n\nSkeleton (NUM): 9 starts, 582 crossings, and 229 vertices (56 C-turns, all counterclockwise, 8 of them hairpins; 54 U-turns; 119 passes), giving 874 events. It is the same at all 281 samples in [6, 20], and the exact t -> oo limit has the same type with every crossing regular. The tightest limiting crossing margin is 0.109, on the first edge of T_6 at the level of E5&E6.\n\nRuns: 5 final scripts, 106 checks, 30/30 controls, about 300 kernel s. Three development runs failed: a nested-# bug in a check, two vacuous controls, and precision messages. Each was diagnosed and fixed, the vacuous controls were replaced, and no check was weakened.",
+      "established": [
+        "GO [EXACT]: R(q) M(h) = A^-1_pred(h) in all 81 entries as meromorphic functions of h (81/81 simplified to 0); equivalently the 81 Laurent identities sum_b R_kb C_bp = LP_pk, sum_b R_kb W_b = LW_k, sum_b R_kb R_b = LR_k in Z[i][q^+-1]; numerical control at 5 h (40 digits) deviation 0, negative control (rows of T_2, T_2' exchanged) detected",
+        "O2 consumer checks [EXACT]: e8-s215.m 83a5311a verdict ALL CHECKS PASSED (47/0, 77/77, full, 0 messages), script 999da24d recorded, orb b76d0fc5 recorded, no e8-s215.FAILED.m; det R = -4 q^210; rays/columns orders match e8lg-k2.m (75efd75d) and p3's column order",
+        "Canonical chart [HAND convention + EXACT derivation]: top charts T = rho_0(B); bottom charts forced by the identifications; derived: E2&E1/E4&E5/p8 (vL,vs)/(+,-), p1/E5&E6 (v1,v2,v3)/(t2,t0,t1), E6&E7 (v1,v4,v2,v3)/(t0,t3,t1,t2) on (f2..f5), p7 (v1,v2,v5,v3,v4)/(t4,t0,t3,t1,t2) on (f1..f5)",
+        "Identification (I4) NEW [HAND at leading order under H-b, H-theta; NUM check]: for 206 < L < 210 the top label t_k of E6&E7 is the small bottom label v_{k+2} of p7 (e^{ell_p7/4} = Q7 e^{ell_E6E7/4}, common leading term Q7 b1^{-1/4} theta^{1/4} e^{(ell_E6E7 + 2 pi i k)/4}); (I1)-(I3) likewise; NUM: same root at 72 points each (worst 1.3e-2 relative), shifted identification refuted (4/4 controls)",
+        "A4 bookkeeping rules [HAND, from a2's Lemma A4 read on the canonical chart; EXACT checks]: passage value in gap n = -q^{2n}(a q^4 + (a+b) q^-2 + (a+b+c) q^2 + (a+b+c+d)) G4 for n = 0 mod 4 (and the three other residues, REPORT 4 (a2'')), (a,b,c,d) = <g,(a7,a6,a5,a4)>; transport table pi_n of period exactly 20 (REPORT); A2-type gap convention for vertices; starts at lift k: inward (q^4+q^2+1+q^-2+q^-4) q^{2k} G4 with (v1, v_{Mod[-k,4]+2}), outward (q^4-q^-4) q^{2k} G4 with (t_{-k}, t_{4-k}); transcription vs a2's PnExpr, relabelTopExpr, hairpinExpr and Lemma A4 (e) EXACT",
+        "A1/A2/A3 rules [HAND, E6/E7 lemmas]: E6&E7 carries E7's p6 chart, so E7's (a2') values and its 12-periodic transport table hold verbatim (EXACT comparison)",
+        "Sign [HAND + EXACT]: tail coefficient eps_b gamma_end_3/30 (Cart.p = e3/30); with eps = +1 the final roots have alpha_3-coefficient dim(b) for all nine labels, so eps_b = +1 for all; label 6 ends on the highest root",
+        "Table C8 [EXACT]: rows beta_b u + delta_b; beta = 1, q^2+q^12, q^8+q^14, q^2+q^10+q^12, q^6+q^10+q^14, q^4+q^10+q^12+q^14, q^6+q^8+q^12+q^14, q^4+q^8+q^10+q^12+q^14, q^6+..+q^16; delta_b = q^{2k_st} x outward factor of the start corner on that corner and the corners above it on its arm; R_6 = 2i q^16 the only R entry; all entries integer Laurent polynomials; c+- equal a2's 5.3 prediction",
+        "M(h) [EXACT definition]: M_{b,p} = C_bp G_p/z, M_{b,1C} = (2 W_b H_{-1-h} + pi R_b)/z, M_{b,omega} = W_b, W = -(c+ + c-), R = 2i c- (e8-M.m)",
+        "Large-t type (S1)-(S5) [NUM, 281 samples in [6,20] + EXACT t->oo limit]: 9 starts, 582 crossings (all regular in the limit), 229 vertices = 56 C-turns (all ccw at C+, 8 hairpins) + 54 U-turns (51 p7, 3 E6&E7) + 119 passes; partner at -19 pi/20 behind every C-turn; inward starts 2 (p7, k=8) and 3 (E6&E7, k=7), clockwise; only edge crossing the C level is the start of T_6; min turn 0.0054, clearance 0.12, limiting margin 0.109",
+        "Chart independence [EXACT]: any one (or all) top chart replaced by rho_1(B) with induced next bottom chart, and the uniform renaming of p7's top labels, leave all rows unchanged; denying (I4) changes 58 entries, denying (I3) 40"
+      ],
+      "openItems": [
+        "C3: certify (S1)-(S4) for all t >= t0 (582 crossings, 229 vertices; tightest limiting crossing margin 0.109 at the first edge of T_6 at E5&E6, min turn 0.0054 at the p1 passes ~ c/t) and the continuation from t = 6; skeleton in data/b1-geom.m and data/b1-skeleton.txt",
+        "C2: certify the corner labels and N_b = (0,8,7,7,7,8,7,7,7) (a1, NUM)",
+        "OPEN (C/D): the A4 rules must be read on an exact local chart with small theta at p7; no p7 chart exists (a1 2.2.3, a4d), as E7's p6 chart region was open; E5&E6 -> E6&E7 has no chart overlap (band, D-4); explicit error bounds for (I1)-(I4)",
+        "H-b and H-theta (a1/a2) are hypotheses of the leading-order identifications",
+        "D1: the analytic comparison T_b = V_b + small and the identification lemma (strip width, level gap 11)",
+        "D2: (S3) partner outside every C-turn is NUM only",
+        "R = op's R EXACT; R as the ray matrix R_E8 CONDITIONAL on lem:E8Inorm and PL(b)",
+        "Second independent implementation of the bookkeeping (plan WF1 phase 2) and V-c: for the other agents"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/b1/REPORT.txt",
+      "identityEntriesEqual": 81,
+      "identityTotal": 81,
+      "checks": "Final runs (Mathematica 13.0 via P/work/e6i/run-wl-par.sh, one kernel, all ALL CHECKS PASSED, 0 FAIL, no messages):\n- b1-geom.wls (825a25b7...): 26 checks, 6/6 controls, 236.6 s.\n- b1-book.wls (a99b9384..., library b1-lib.wl 39384edd...): 57 checks, 16/16 controls, 53.9 s.\n- b1-chart.wls (4443699e...): 8 checks, 4/4 controls, 1.7 s.\n- b1-table.wls (1b8e2c57...): 9 checks, 2/2 controls, 1.0 s.\n- b1-perm.wls (288e634e...): 6 checks, 2/2 controls, under 10 s.\nTotal: 106 checks, 30/30 controls, about 300 kernel s.\nLogs are in LR8/b1/logs: b1-geom.log 5e44a833, b1-book.log 4a9f39a5, b1-chart.log a69dbe3e, b1-table.log ef488211, b1-perm.log abeee9d0.\nKept failed runs: b1-book-run1.log (a nested-# check bug and 2 vacuous controls, now replaced), b1-chart-run1-messages.log (precision messages), b1-table-run1.log (a line-selector bug).",
+      "files": [
+        "<scratch>/scratchpad/lr8/b1/e8-M.m sha256 92263c062fa95090d1b9b5552f7025be02e15afa0bbec24badf92dfcc74c462d (M(h) with note; C, cPlus, cMinus, W, R, eps, final roots, charts, identityEntriesEqual 81/81)",
+        "<scratch>/scratchpad/lr8/b1/data/b1-geom.m sha256 0c0481a1e83f61d52af498551b9b8277338f8e57fb8060804e0d79c3fa4c433f (string skeleton for C3, with note)",
+        "<scratch>/scratchpad/lr8/b1/data/b1-skeleton.txt sha256 28691ad7f55bd45dbc6b56c0bb336378dacf06fd558fbf233ce6ae5691ea06c0 (skeleton text)",
+        "<scratch>/scratchpad/lr8/b1/data/b1-events.txt sha256 95b0237c5951dfcd0f30db6560363be3016257447037ec2adfe9ad40bfc36ee6 (874 events)",
+        "<scratch>/scratchpad/lr8/b1/data/b1-book.m sha256 a2415cd341509f41d2da5dcfee58adb6deb59b13e4a9bb6d76fa9d9a3abbc517 (rows, events, target, flags, controls)",
+        "<scratch>/scratchpad/lr8/b1/data/b1-chart.m sha256 92589048f5b54a35f51cf0d47bb65434c1e4055723f3b9a12b687cf0a964091d",
+        "<scratch>/scratchpad/lr8/b1/b1-lib.wl sha256 39384eddb28388216f181c127acf356375636306d7052948ad9bbbb22e64400c (the slot engine with the A4 rules)"
+      ],
+      "stanageTasks": "None needed. The largest run, b1-geom, took 237 s; b1-book took 54 s."
+    },
+    "b2": {
+      "role": "b2",
+      "verdict": "DONE",
+      "summary": "The test is a GO: R(q) M(h) = A^-1_pred(h) holds EXACTLY in all 81 entries as meromorphic functions of h. It holds three ways, all exact: as 81 Laurent identities in Z[i][q,1/q]; as 81 entries, each simplified exactly to 0 with q = e^{i pi h}, z = 2/h, the Gamma factors and H_{-1-h} included; and as the derived rows matching R^-1 A^-1_pred. As a control, a 40-digit evaluation at five complex h gives deviation 0, and exchanging two rows is detected.\n\nThis is the second, independent implementation. All code is new; b1 was not read; E7's code was read only for the rules.\n\nInputs and consumer checks:\n- O2 consumer checks on e8-s215.m all pass: verdict, script 999da24d, orb b76d0fc5 recorded, no FAILED file. The file hash 83a5311a and e8lg-k2.m 75efd75d were verified.\n\nStage-B content (the E8 analogues of def:E6Ichart, def:E6Ievents, lem:E6Ibook, rmk:E6Ibooknum):\n- **Canonical chart:** the quintic arm runs E4&E5 -> E5&E6 -> E6&E7 -> p7. The charts are E6&E7 bottom (v1,v4,v2,v3) on f2..f5 with top (t0,t3,t1,t2), and p7 bottom (v1,v2,v5,v3,v4) on f1..f5 with top (t4,t0,t3,t1,t2).\n- **Identifications I1-I4:** the new one is I4, t_k of E6&E7 = v_{k+2} of p7. All four are HAND at leading order and NUM-checked at the model level.\n- **Rules:** including the new A4 rule at p7 (period-20 permutation, explicit value formulas mod 4) and the A3 rule at E6&E7.\n- **Signs:** eps_b = +1 for all nine labels; the final roots have alpha_3-coefficient equal to dim(b).\n- **Table C8 and M(h):** c+- agree with a2's prediction.\n- **Controls:** 15 of 15 detected (each wrong rule breaks between 8 and 64 entries), and five chart conventions leave the rows unchanged.\n\nThe large-t type (S1)-(S5) is NUM, to be certified in C3:\n- The same fingerprint holds at all 281 samples in [6, 20], and all 582 crossings are regular in the exact limit t -> oo.\n- The skeleton has 9 starts, 229 vertices (56 C-turns, all counterclockwise; 54 U-turns; 119 passes) and 874 events.\n\nFinal runs: 90 checks including 26 controls, every log ALL CHECKS PASSED, 354 kernel seconds. No Stanage task is needed.",
+      "established": [
+        "GO [EXACT]: R(q) M(h) = A^-1_pred(h) in all 81 entries. (i) 81 Laurent identities in Z[i][q,1/q]: 63 point, 9 W, 9 R. (ii) Each of the 81 entries of R M - A^-1_pred simplifies exactly to 0, with q = e^{i pi h}, z = 2/h, G1..G4 and H_{-1-h}. (iii) The rows equal R^-1 A^-1_pred, 9 x 9. (iv) [NUM control] Deviation 0 at five complex h, 40 digits; two exchanged rows give deviation > 0.96 at every h.",
+        "O2 consumer checks [EXACT]: e8-s215.m sha256 83a5311a; verdict ALL CHECKS PASSED (47/47, 77/77, 0 messages); script sha256 999da24d recorded and on disk; orb b76d0fc5 recorded; no e8-s215.FAILED.m. R rows = the rays of e8lg-k2.m (75efd75d); det R = -4 q^210 recomputed.",
+        "Canonical chart def:E8Ichart [HAND]: the node is on the upper root. Cubic arm: (vL,vs) of E2&E1 below 200, (v1,v2,v3) of p1 between 200 and 204, (t2,t0,t1) above 204. Quintic arm: (vL,vs) of E4&E5 below 201; (v1,v2,v3) of E5&E6 on f3..f5 for 201-203; (v1,v4,v2,v3) of E6&E7 on f2..f5 for 203-206; (v1,v2,v5,v3,v4) of p7 on f1..f5 for 206-210; (t4,t0,t3,t1,t2) above 210. Arm {8}: (vL,vs) of p8 below 202, (v+,v-) above. [EXACT B5a]: five top-chart conventions leave every row unchanged.",
+        "Identifications [HAND at leading order, under a1/a2's hypotheses H-b and H-theta; NUM at the model level, b2-chart 8 checks, 4/4 controls]: (I1) v+- of E2&E1 = v2, v3 of p1; (I2) v+- of E4&E5 = v2, v3 of E5&E6; (I3) t_k of E5&E6 = v_{k+2} of E6&E7; (I4, NEW) t_k of E6&E7 = v_{k+2} of p7, from e^{ell_p7/4} = Q7 e^{ell_E6E7/4} and the chart scales s, m (the b-dependence cancels exactly). [EXACT controls]: denying I3 breaks 54 of 81 entries, denying I4 breaks 65.",
+        "Rules (a1)-(a5) of lem:E8Ibook [HAND]: the E6/E7 corner lemmas and a2's Lemma A4, read on the canonical chart. A4 at p7: upward passage in gap n has value -q^{2n} G4 [a q^{4-2Mod[n,4]} + (a+b) q^{4-2Mod[n+3,4]} + (a+b+c) q^{4-2Mod[n+1,4]} + (a+b+c+d) q^{4-2Mod[n+2,4]}], with (a,b,c,d) = <gamma, alpha7, alpha6, alpha5, alpha4>; transport by a position permutation pi_n of exact period 20 (table in REPORT section 4). A3 at E6&E7: E7's p6 rule and table, one position down the arm. [EXACT B1]: transcription agrees with a2's data for all 120 positive roots; all 240 roots are invertible for n = -10..30; periods 2, 6, 2, 6, 12, 20, 2; sheet sums vanish; A4 hairpins.",
+        "Starts (a5) [HAND; local lifts NUM via N_b]: C+ out k=0 (K_C+); C- out k=8 (q^16 K_C-). p7 in k=8: q^16 K_A4^in, (va,vb) = (v1,v2), root alpha7. E6&E7 in k=7: q^14 K_A3^in, root a6+a5+a4. p1 out k=8: root -alpha2. E5&E6 out k=8: root -alpha4. p8, E2&E1, E4&E5 out k=7: roots -alpha8, -alpha2, -alpha4.",
+        "Sign [HAND + EXACT]: the tail coefficient is eps gamma_3^end/30, since Cart.v = (0,0,1/30,0,...) for the far-end direction v. With eps = +1 the final roots have alpha_3-coefficient exactly dim(b) = 1,2,2,3,3,4,4,5,6 (string 6 ends on the highest root), so eps_b = +1 for all nine labels (lem:E8Inorm normalisation dim b/30).",
+        "Table C8 and M [EXACT]: rows beta_b u + delta_b with beta = c+ + c- = 1, q^2+q^12, q^8+q^14, q^2+q^10+q^12, q^6+q^10+q^14, q^4+q^10+q^12+q^14, q^6+q^8+q^12+q^14, q^4+q^8+...+q^14, q^6+...+q^16. delta_b = q^{2k_st} x (the outward half-thimble factor) on the corner of b and the corners above it; c- = q^16 only for label 6. M_{b,p} = C G_p/z, M_{b,1C} = (2W H + pi R)/z, M_{b,omega} = W. c+- equal a2's per-label prediction.",
+        "Large-t type (S1)-(S5) [NUM, from e8-defdata.m cf25a987 at 281 samples in [6,20], plus the exact t -> oo limit]: 9 starts and 229 vertices. C-turns: 56, all counterclockwise at C+ lifts, 8 of them hairpins at (1,1). U-turns: 54 (51 at p7, 3 at E6&E7). Passes: 119 (61 at E6&E7, 48 at p1, 9 at p7, 1 at E4&E5). 582 crossings, all regular in the limit; 874 events. Only the first edge of T_6 crosses the C level, inside its start. C partners lie at -19pi/20 behind both legs. Outward starts: 1, 2', 3', 4, 4', 5, 6; inward (clockwise): 2, 3. Far label: p7. The fingerprint is constant at all samples, there are no side flips, and every bend is taut in the limit. [b2-geom: 29 checks, 6/6 controls]"
+      ],
+      "openItems": [
+        "C3: certify (S1)-(S5) for t >= t0, including (S3) (partner outside the C-turns) and the start conditions (S4). Tightest margins (exact-limit data): a crossing distance of 0.109 rad (string 6, first edge, at E5&E6), and turns of order 1/t at the 48 passes at p1 and the 61 at E6&E7.",
+        "C2: the labels and N_b are a1's (NUM); also the link between t0 and the certified range (0, 6].",
+        "C/D: the certified form of the identifications I1-I4. I1 and I2 can use a1's overlaps (200-202 and 201-202). I3 needs a band: there is no chart overlap at 203->206 (decision D-4). I4 is OPEN: p7 has no chart (a4d). Reading (a2'') on an exact local chart with |theta| small (the analogue of lem:E6Ilocal(c)) is OPEN at p7.",
+        "D: the analytic comparison T_b = V_b + small, the A4 tails and strips, then the identification.",
+        "CONDITIONAL: R = op's R is EXACT, but that it is the ray matrix R_E8 rests on lem:E8Inorm and PL(b).",
+        "Phase 3: event-by-event comparison with b1 and with the third engine (V-c); not done here, since b1 was not read by design.",
+        "The hypotheses H-b and H-theta behind the leading-order identifications are a1/a2's; they are not established here."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/b2/REPORT.txt",
+      "identityEntriesEqual": 81,
+      "identityTotal": 81,
+      "checks": "Final runs (Mathematica 13.0 via P/work/e6i/run-wl-par.sh, one kernel at a time; every log ALL CHECKS PASSED):\n- b2-geom.wls 8a417d57 (logs/b2-geom.log a13654e6): 29 checks, 6/6 controls, 285.5 s.\n- b2-book.wls 4c43cf8c (logs/b2-book.log 84d2684b): 48 checks, 15/15 controls, 54.4 s; identity 81/81, Laurent 81/81.\n- b2-chart.wls dd57ab85 (logs/b2-chart.log d36f280b): 8 checks, 4/4 controls, 11.8 s.\n- b2-table.wls 0c86cb0b (logs/b2-table.log 4d32e1d2): 5 checks, 1/1 control, 2.3 s.\n- Library b2-lib.wl 6f77438a.\n- Total: 90 checks including 26 controls, 354 kernel seconds.\n\nKept development runs:\n- logs/b2-geom-run1.log: a printing bug (FractionalPart of a negative number); fixed, and checks were added.\n- logs/b2-book-run1.log: the sheet-sum check had nested pure functions, a bug in the check itself; fixed, with the claim unchanged.\n- logs/b2-chart-run1-messages.log: NSolve precision messages; fixed by raising the input precision.\n- Book run 0 (log deleted, 8 MB of messages): e8lg-k2.m was read as an Association, but the file is a list of rules.\n\nNo check was weakened. All runs including development took about 720 kernel seconds.",
+      "files": [
+        "<scratch>/scratchpad/lr8/b2/e8-M.m  sha256 6daf941b2f4b68f77fbc90272136bdba5fed573f79139cf9be7c6f8952c1917e (M(h) with note; C, c+-, W, R, eps, final roots, identity 81/81)",
+        "<scratch>/scratchpad/lr8/b2/data/b2-geom.m  sha256 3b232e186c5779a913b6934077a387d52477d73662c74b9f9f91210e558fb7d1 (string skeleton for C3, with note; limit crossings, limit turns, partners)",
+        "<scratch>/scratchpad/lr8/b2/data/b2-skeleton.txt  sha256 d29ae57ce65c9e3ffccea69c9bc7b49d02a2146bbe977bf2d32859e50d6562cf",
+        "<scratch>/scratchpad/lr8/b2/data/b2-events.txt  sha256 89e30c984781f6413f63bb38a9d2a0a08aa81e6c6ab9e74d8d0d79559754036c (874 events)",
+        "<scratch>/scratchpad/lr8/b2/data/b2-book.m  sha256 9f9edb98f82f8a6972248a98878e3b87d84cb86c4f9e526494e9a4b2a143ede1"
+      ],
+      "stanageTasks": "None. The longest run is b2-geom at 285.5 s, dominated by the side tables over the 281 samples. All final runs took 354 kernel seconds."
+    },
+    "vint": {
+      "role": "v-int",
+      "verdict": "RIGOROUS",
+      "summary": "V-a is done, verdict RIGOROUS: no CRITICAL, MAJOR or MINOR findings, four NOTEs. Everything I re-derived with my own code agrees with a2's and a1's files. Every deliberate alteration was detected: one Gamma factor, one relabelling, a label swap, a lift, and a wrong c, level, phase, sign of lambda* and label assignment.\n\nFinal runs: 4 scripts, 85 PASS lines (24 of them detected controls), 0 FAIL, 0 kernel messages, 178.5 kernel-s (about 575 s including development runs). Nothing needs Stanage.\n\n(1) A4 corner p7. My integrator is independent of a2's: log-plane Gauss-Legendre with Newton continuation, the infinite ends added exactly from Lagrange-inversion Puiseux finite parts, and one-forms derived from the Cartan pairing. Against a2's closed forms at seven h it reproduces, to <= 3.7e-42 (tolerance 1e-30):\n- K_A4, K_A4^in and P_n[v1..v5] for n = 0..19;\n- the relabelling, which has period exactly 20;\n- the sheet sums, the relations and the hairpins for k = 1..19;\n- the passages of all 120 positive roots;\n- the canonical half-thimble ends.\nA3 at E6&E7 and the A1/A2 integrals also agree. Value by value, my numbers match a2's own quadrature to <= 4.0e-37 at six common h, and a2's tracked relabelling table equals mine.\n\n(2) Node plateau with the E8 data (x3 = t - i pi/10). K_C+ and K_C-, computed from their definitions at t = 5, 8, 20, equal a2's series, a2's Euler form and K_C+ + 2 pi i F to the 60-digit working precision. The C-level passage 2 q^{2k+1} Gamma(-h) Gamma(1+h) F, the leading terms, one C-turn exchanging the roots, and the angle bounds of a2's hand proof all check.\n\n(3) Corner table. From the Newton polygons of the arm discriminants alone (EXACT), I derived for the seven isolated corners beta_p, varpi_p, level, phase, kappa_p/kappa_C, lambda*_p, the model and its Gamma factor. All of them equal a1's table, a2's corner rows and lamP/2 of e8lg-fix.m. Also EXACT: a_9 = -337500 and the large-t arguments; only the node pair coincides, and every other pair differs by at least pi/60. Against the run-1 track (state-B.m) at t = 10 and 20 (NUM), a1's c_p, g_p and leading remainders hold at all nine corners, and a1's labels and N_b are reproduced.",
+      "established": [
+        "NUM: K_A4 = (q^4 - q^-4) G4 and K_A4^in = (q^4+q^2+1+q^-2+q^-4) G4, plus a2's Beta forms, at seven h (deviation <= 5.5e-45, tolerance 1e-30), from the definitions with an integrator independent of a2's",
+        "NUM: P_n[v1..v5] equals a2's PnExpr for n = 0..19 at seven h (<= 3.7e-42); in particular P_0 = (-(q^4+q^2+1+q^-2), q^4, q^2, 1, q^-2) G4",
+        "NUM (discrete): every root tracked along the gap lines reaches exactly one top label. The table equals a2's relabelTopExpr v1 -> v^(Mod[-n-1,5]), v_{j+2} -> v^(Mod[Mod[j+n,4]-n,5]) for n = 0..19, has period exactly 20, and equals a2's own tracked table (e8a2-gapn mapA4)",
+        "NUM: the canonical half-thimble at lift 0 ends on the top labels (v^(0), v^(4)) outward and on the bottom labels (v1, v2) inward",
+        "NUM: the sheet sums vanish (2.9e-55). The relations hold: P0[v1]-P0[v2] = -(K+Kin), P0[v1]-P0[v5] = q^2(K-Kin), (q^2-1)P0[v1] = -q^2 K, P_{n+4} = q^8 P_n. The hairpins around o_k (k = 1..19) are -q^{2k}K on v1, +q^{2k}K on v_{Mod[-k,4]+2} and 0 on the other three (5.1e-45)",
+        "EXACT: my one-form coefficients (Cartan pairing, part anti-invariant under S5) equal a2's cA4 for all 120 positive roots, and a2's A3 coefficients on (f2..f5) at E6&E7",
+        "NUM: the passage of every positive root of E8 equals a2's closed forms: at p7 for n = 0..19 (3.5e-54) and at E6&E7 for n = 0..11 (2.0e-60)",
+        "NUM: the A3 integrals at E6&E7 (P_n for n = 0..11, relabelling, K, K^in, inward vb = v4) and the A2, A1 integrals equal a2's file (<= 2.3e-44)",
+        "NUM: number to number, my K, K^in and P_0[v1..v5] equal a2's quadrature values at six common h (<= 4.0e-37)",
+        "EXACT: the node data x3 = t - i pi/10 follows from marks_3 = 6 and d_3 = 1; the node model's critical values are (1 -+ r)^2. NUM: a2's hand angle bounds hold for arg r = pi/20 and rho <= e^{-5/2}",
+        "NUM: K_C+ (from its definition) equals a2's sum of KCpTerm and a2's Euler form, and K_C- = K_C+ + 2 pi i 2F1(-h,-h;1;Q3), at t = 5, 8, 20 and 4 h, to the 60-digit working precision. The leading terms have remainder <= 2.3 |Q3|(1+|x3|)",
+        "NUM: the passage through the C level equals 2 q^{2k+1} Gamma(-h) Gamma(1+h) F (k = 0, 1; t = 5, 8), and one turn around lambda*_+ exchanges w_up and Q3/w_up",
+        "EXACT: the Newton polygons of the arm discriminants give one corner per edge, with lambda* = -1/4, 4/27, -1/4, 4/27, -27/256, 256/3125, -1/4. Nine gradings give beta_p exactly, hence varpi_p, levels (200,204,201,203,206,210,202), phases, kappa_p/kappa_C, the model A_m and G_m; all equal a1's e8-corners.m, a2's corner rows and lamP/2 of e8lg-fix.m",
+        "EXACT: -1/prod lambda* = -337500 = a1's a9. The large-t arguments equal a1's; only the node pair coincides, and the minimal other difference is pi/60",
+        "NUM: against the run-1 track at t = 10 and 20, with a1's labels: |rho - c_p - R_p|/|R_p| <= 1.4e-2 at t = 10 and <= 9.1e-5 at t = 20 (bound 100 delta^{1/2}); |rho - c_p|/delta^{g_p} lies in [0.24, 2.0]; N_b = a1's values, integers to 1e-19"
+      ],
+      "openItems": [
+        "Not re-derived (outside the sample): a1's ownRate, chartRegion, armRateOfLevel and Puiseux fields; the general-Q form of c_p, which was tested along the path at t = 10, 20 only; the C-turn value -<gamma,alpha3> q^{2k} K_C+, of which only the root exchange was checked; a2's per-ray and per-label c+- (b1 and b2 cover these)",
+        "T1 takes the arm polynomials (a2 REPORT 4.1, base symbols set to 1) as an input. They rest on the Levi identities; S_3 by full expansion is still a1's Stanage task (a1 O1)",
+        "V-a is NUM (plan.txt:26), except the EXACT table entries. It does not replace C1/C2 certification of c_p, labels and N_b, nor the open items of a1/a2 (H-b, H-theta, the p7 chart, the 203->206 band)",
+        "NOTE N1 for later numerics (V-b, V-d, C3 margins): Sigma_- passes about 0.63|r| from lambda*_+ (E7: 1.04|r|), so any quadrature of K_C- must be graded there"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/v-int/REPORT.txt",
+      "checks": "Final scripts (LR8/v-int/scripts), each log ending ALL CHECKS PASSED, 0 FAIL, 0 messages:\n- v-a4.wls 8b0c8b9c: 36 PASS incl. 9 controls, 158.7 s, logs/v-a4.log 1636b173.\n- v-plat.wls bc2ef993: 17 PASS incl. 5 controls, 11.3 s, logs/v-plat.log 47eb3723.\n- v-tab.wls 3fae56bb: 26 PASS incl. 8 controls, 6.0 s, logs/v-tab.log 3a983208.\n- v-cmp.wls d8f31e53: 6 PASS incl. 2 controls, 2.5 s, logs/v-cmp.log 99aeff2d.\nTotal: 85 PASS, 24 of 24 controls detected, 178.5 kernel-s.\n\nDevelopment runs, logs kept, no check weakened:\n- v-a4 run 1: the series sample point was too close to the radius; fixed.\n- v-a4 run 2: numerical zeros were measured by Abs; now measured by their accuracy.\n- v-plat runs 1-2: the quadrature was ungraded near the double root and near lambda*_+; fixed.\n- v-tab run 1: the same accuracy fix as v-a4 run 2.\nAll runs together took about 575 kernel-s.",
+      "files": [
+        "<scratch>/scratchpad/lr8/v-int/REPORT.txt sha256 82b0ef3de45c2b3cdee06e9cb2f2017093519434b9a8e40e7212b11e26eadcd4",
+        "<scratch>/scratchpad/lr8/v-int/data/v-a4.m sha256 9a5e5e1a2467933667fee037d264276f9c016bce6d54f7ed385fa569aa13594c (note; A4/A3 values per h, deviations)",
+        "<scratch>/scratchpad/lr8/v-int/data/v-plat.m sha256 e7860e1559d71d7e8fba3243ee62a9ea659a79189b92cbb90422ca0a2f381fb9 (note; K_C+- values, deviations)",
+        "<scratch>/scratchpad/lr8/v-int/data/v-tab.m sha256 1f362897d45465126d321fe6bab33aafd584e5c9ca5d98be40bddc0621d81848 (note; derived corners, track comparison)"
+      ],
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "Sigma_- passes close to lambda*_+ (a numerical hazard for later quadratures)",
+          "detail": "With arg r = pi/20, the ray Sigma_- = lambda*_- [1, oo) passes about 4|r| sin(pi/20) = 0.63|r| from lambda*_+ (E7: 1.04|r|). w_up has a square-root branch point there, and in u = log s the near-singularity sits near u ~ 4r (Im 0.051 at t = 5). My ungraded quadrature of K_C- missed by 1.9e-11 at t = 5 before the panels were graded. The plateau lemma itself is exact and unaffected.",
+          "fix": "Grade the quadrature panels at Re sqrt(log(lambda*_+/lambda*_-)) in any later numerical integration of K_C- (V-b, V-d), and account for this distance in the C3 margins (a1 O7)."
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "Scope of the sample",
+          "detail": "Not re-derived: a1's ownRate, chartRegion, armRateOfLevel and Puiseux fields; the general-Q form of c (tested along the path only); the C-turn value formula (only the root exchange was checked); a2's per-ray and per-label c+-. T1 takes the arm polynomials (a2 4.1) as input."
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "Kind of the results",
+          "detail": "V-a is NUM confirmation of a2's HAND/EXACT integrals and of a1's formal series, apart from the EXACT table entries and one-form identities. It does not replace C1/C2."
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "Incidents in my own development runs (fixed, logs kept, no check weakened)",
+          "detail": "- v-a4 run 1: the series sample point was too close to the radius.\n- v-a4 run 2 and v-tab run 1: numerical zeros were measured by Abs, which could have passed vacuously; they are now measured by accuracy.\n- v-plat runs 1-2: the quadrature was ungraded.\nAll were diagnosed and fixed; final logs ALL CHECKS PASSED."
+        }
+      ],
+      "stanageTasks": "None. All four final runs took 178.5 kernel-s on the desktop, the longest being v-a4 at 158.7 s."
+    },
+    "vbook": {
+      "role": "v-book",
+      "verdict": "RIGOROUS",
+      "summary": "V-c is done and the attack on stage B found no CRITICAL or MAJOR issue; there are two MINOR findings and four NOTEs.\n\n(1) b1 and b2 agree exactly: M(h) entry by entry (81 of 81), C, c+, c-, W, R, eps and the final roots, and all 874 events one by one.\n\n(2) Third engine, written from the files without b1's or b2's code. It computes coefficients by LinearSolve, applies transport as reduced words of reflections, reads the A3/A4 rules from a2's stored expressions (checked against a2's passRoot for all 120 roots), derives the charts from the identification rule, and reads vertex events off the arcs. It reproduces the same rows and the same 874 events. R(q) M(h) = A^-1_pred(h) holds EXACTLY: 81/81 Laurent identities, 81/81 meromorphic entries simplified to 0, rows equal to R^-1 A^-1_pred, and numerical deviation 0 at five h (control detected).\n\n(3) Attack:\n- 63 single wrong rules or inputs all break the identity: signs, gap parities, A1-A4 relabellings and sheets, the A4 drift, the identifications I1-I4, lifts, node turns, starts, lift offsets N+-1, and labels 1 and 6 exchanged at the node.\n- So do all 36 row swaps, every eps flip, and q^2 added to any single entry.\n- Trying to make GO pass on wrong input: none of 465 pairs of wrong rules passes. Exactly 1 of 576 bijective identifications passes (b1/b2's I1-I4), and only the derived bottom chart passes at each of the 7 corners.\n- In two-parameter A4 and A3 rule families (675 rules, two chart conventions each), the only rules that pass are cyclic renamings of p7's top labels, i.e. top-chart conventions. The A4 drift and the A4 sheet map are pinned, and at E6&E7 so is the top naming.\n\n(4) The combinatorial inputs check out at all 281 samples in [6, 20] and in the exact t -> oo limit, which I computed from a1's exact data:\n- the skeleton is the same at every sample;\n- all 582 crossings are regular in the limit (smallest margin 23/1320 x 2 pi);\n- all 221 non-hairpin bends are taut in the limit;\n- the C-turn partners lie at -19pi/20, behind both legs;\n- the start wedges are empty and the far end is above every obstacle.\nEvery input the bookkeeping uses is in the (S1)-(S5) lists for C3, except that the radius of the start wedge needs stating (M1).\n\nFinal runs: 181 checks, 80/80 controls, about 765 kernel s; every final log ends ALL CHECKS PASSED. Four development runs failed. Three of these were bugs or mis-specified criteria in my own checks, each diagnosed and fixed. The fourth contained two vacuous controls, which were replaced. No check was weakened, and all logs are kept.",
+      "established": [
+        "EXACT: b1's and b2's M(h) are equal entry by entry (Together[M_b1 - M_b2] = 0 in all 81 entries). C, c+, c-, W, R, eps (+1 for all nine) and the final roots are equal too (vb-book S5).",
+        "EXACT: b1, b2 and this engine have identical event lists: 874 events (8,105,108,104,108,109,110,109,113 per string), equal in type, corner, gap/lift, direction, root before, value and root after. Three comparison controls were detected.",
+        "EXACT: the third engine's rows equal table C8 of b1/b2. With eps = +1 every final root has alpha_3-coefficient dim(b), and string 6 ends on the highest root. The only nonzero R entry is R_6 = 2i q^16.",
+        "EXACT: R(q) M(h) = A^-1_pred(h) with this engine's rows. It holds as 81/81 Laurent identities in Z[i][q^+-1], as 81/81 meromorphic entries simplified to 0 (Gamma factors from e8lg-k2's weights, equal to a2's), and row by row as R^-1 (LP^T|LW,LR). NUM control: deviation 0 at five h (40 digits); a row swap is detected. The O2 consumer checks pass and det R = -4 q^210.",
+        "EXACT: the local rules read from a2's file. Values equal a2's passRoot for all 120 roots in gaps -6..25 at A1-A4 (0 of 3840 differ per corner). Sheet sums vanish. rho_n is bijective, with exact periods 2, 6, 12, 20. The K and K^in factors are as stated. Transport by reflections maps roots to roots and down o up = id (240 roots x 41 gaps x 7 corners).",
+        "EXACT: the derived canonical charts equal b1's: E6&E7 (v1,v4,v2,v3)/(t0,t3,t1,t2), p7 (v1,v2,v5,v3,v4)/(t4,t0,t3,t1,t2).",
+        "EXACT (non-vacuity): 63 single alterations each break the identity. Some break very few of the 81 entries: A4 K^in with the A3 factor 1; C- lift +-1: 2. So do all 36 row swaps (8-40 entries), any eps_b = -1 (8-24) and q^2 added to any single entry (1-6).",
+        "EXACT: symmetries leave the rows unchanged: the U-turn orientation, and the top-chart conventions rho_1(B) with induced next bottom charts (each corner, and all seven at once).",
+        "EXACT (attempts to make GO pass on wrong input): 0 of 465 pairs of wrong rules pass. Exactly 1 of 576 bijective identifications passes, namely I1-I4. Only the derived bottom chart passes at each corner (p7 120, E6&E7 24, E5&E6 6, p1 6, A1 corners 2 each). The A4 family passes 5 of 375, all a2's rule up to cyclic renamings of p7's top labels (a convention). The A3 family passes 2 of 300, both a2's rule (-2 = 1 mod 3).",
+        "NUM + EXACT limit: at all 281 ref samples in [6,20], the skeleton is constant, N = (0,8,7,7,7,8,7,7,7), arc reading = flag reading, and all bends are taut (min 0.0054). The smallest crossing margin is 0.1167. Only the C-level crossing inside T_6's start occurs. Counts: 582 crossings, 54 U-turns, 119 passes, 56 ccw C-turns (8 hairpins).",
+        "NUM: the (S3) partners lie at distance 4e^{-t/2}(1+[2e-9,2e-3]) and direction -19pi/20+[4e-10,5e-4], behind both legs. The (S4) starts are out for 1,2',3',4,4',5,6 and in for 2,3; the local wedges are empty and the C partners are not swept. (S5) The far end lies log 50 beyond every obstacle.",
+        "EXACT: the t -> oo limit computed here from a1's exact levels, phases and log lambda* with integer N. All 582 crossings are regular (exact rational heights, none an integer) and the smallest margin is 23/1320 x 2pi. The limit events equal the observed ones. All 221 non-hairpin bends are taut by the leading coefficient. The partner direction is exactly -19pi/20.",
+        "HAND (reading): GO is sharp. Within the searched families it pins every non-convention element of the bookkeeping: the identifications, the charts, the A4 drift and sheet map, and the A3 rule. This corroborates I1-I4 exactly but does not prove them; their certified form is stage C/D."
+      ],
+      "openItems": [
+        "C3: certify (S1)-(S5) for t >= t0, stating the S4 wedge radius as local (finding M1). Tight margins: the limiting crossing margin 0.109 rad (T_6 first edge, E5&E6), the p1 pass turns ~c/t (0.0054 at t = 20), and the partner projections u_out down to -1.3e-6.",
+        "C2: the labels and N_b are a1's (NUM). They were re-derived here from the same ref table, so this is not an independent check.",
+        "C/D: the certified identifications I1-I4 and the charts (p7 has no chart; the 203->206 band), the analytic comparison T_b = V_b + small, and the hypotheses H-b and H-theta.",
+        "CONDITIONAL: R = op's R is EXACT; that R is the ray matrix R_E8 rests on lem:E8Inorm and PL(b).",
+        "Not done (out of scope, or deferred by D-6): large-t thimbles (V-d), an independent quadrature of the A4 integrals, and the plateau lemma."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/v-book/REPORT.txt",
+      "findings": [
+        {
+          "id": "M1",
+          "severity": "MINOR",
+          "title": "The S4 start-wedge statement needs its radius",
+          "detail": "b1's (S4) says the wedge between the first edge and the start's horizontal ray contains no obstacle. Read out to the first vertex, this is false for T_6: the start is (9,1) at C-, the first edge runs to (2,0) at p7, and p1's obstacle (3,1) at local lift 8 lies in that wedge. In the limit, at the p1 level, the edge is at 6.356 pi, the obstacle at 6.45 pi and the ray at 6.583 pi; the edge passes in gap 7, a horizontal ray in gap 8. The statement is true, and is what the bookkeeping needs, out to the nearest other corner level (checked at all 281 samples). b2's wording is implicitly local.",
+          "fix": "State the local radius (the start's corner region, up to the nearest other corner level) in the C3 item (S4)."
+        },
+        {
+          "id": "M2",
+          "severity": "MINOR",
+          "title": "b2's 'U-turn gaps exchanged' control also swaps the pass gaps",
+          "detail": "b2-lib.wl:148 (uSwap) swaps above/below for passes as well as U-turns. For U-turns alone the exchange is an exact symmetry: 0 entries change (vb-attack A4). So the 64 failing entries come from the passes, and the control tests the pass rule, not the U-turn rule. b1's description of the same control is accurate (b1-lib.wl:167). This repeats E7 v MINOR-1. The U-turn rule itself is tested here by 'same gap', 'one lift higher' and 'reverse order' (64, 43, 64 entries). No effect on M.",
+          "fix": "Relabel b2's control 'U-turns and passes with the gaps exchanged', and add U-turn-only controls."
+        },
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "GO does not see the absolute naming of p7's top labels",
+          "detail": "Cyclic renamings e = 1..4 of p7's top labels inside rho_n pass GO. These top labels reach only the final root's arm components, and eps reads only the alpha_3-coefficient; this is the top-chart convention freedom (b1/b2 B5). The A4 drift and sheet map are pinned. No string has an outward A4 start, so a2's outward ends (t0, t4) are never used."
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "b2's 'delta_6 = 0' omits the R column",
+          "detail": "In the u = (1..1|-1,0) form, delta_6 has R component 2i q^16, as b1 states; b2's T3 check covers the point columns only. Wording only: the tables agree exactly."
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "The dim(b) final-root test alone is weak",
+          "detail": "|gamma_3^end| = dim(b) still holds for 22 of the 63 single alterations (sheets, C-turn sign and lift, some C- lifts). Some wrong rules break only 1-3 of the 81 entries. GO detects all of them, but a later stage that relies on dim(b) alone would not."
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "GO selects I1-I4 uniquely: corroboration, not proof",
+          "detail": "Only 1 of the 576 bijective identifications, and only the derived chart at each corner, passes GO. This is an exact consistency check of the hand identifications. GO is the test, so the certified identifications remain stage C/D."
+        }
+      ],
+      "checks": "Final runs, Mathematica 13.0 via P/work/e6i/run-wl-par.sh, one kernel at a time:\n- vb-book.wls b184510b: logs/vb-book.log 8e11d28c; 59 checks, 6/6 controls, 45 s.\n- vb-attack.wls 885ab04f: logs/vb-attack.log e43879e3; 79 checks, 66/66 controls, 22 s.\n- vb-search.wls cb77be85:\n  - ident: 3c625cd0; 10 checks, 1/1 controls, 180 s.\n  - pairs: f4dc966e; 3 checks, the 465 failing pairs serve as controls, 117 s.\n  - famA4: faf377c3; 5 checks, 2/2 controls, 205 s.\n  - famA3: ef6c7e6d; 5 checks, 2/2 controls, 162 s.\n- vb-geom.wls 8582ad7a: logs/vb-geom.log 4ada5709; 20 checks, 3/3 controls, 34 s.\n- Libraries: vb-lib.wl ee8fcfde, vb-common.wl 387c77f4.\nTotals: 181 checks, 0 FAIL, 80/80 controls, about 765 kernel s in final runs (about 1600 s including development); every final log ends ALL CHECKS PASSED.\nKept failed runs:\n- vb-book-run1: 4 FAIL, bugs in my checks (zero-matrix test, hairpin tag).\n- vb-attack-run1: 2 vacuous C-start controls, replaced.\n- vb-search-famA4-run1: classification too strict; convention renamings.\n- vb-geom-run1: wedge out to the full edge; this gave M1.",
+      "files": [
+        "<scratch>/scratchpad/lr8/v-book/REPORT.txt",
+        "<scratch>/scratchpad/lr8/v-book/data/vb-book.m sha256 19f4e306838bd69984dd35208aff8fc3b425a50b8a106e5e6aaddfe699abb1a2 (rows, final roots, normalised events, N, counts, charts; note)",
+        "<scratch>/scratchpad/lr8/v-book/data/vb-attack.m sha256 e799907f670aca0db7c8aa012cb09b2b81015a8c9c43aca00bdd30733087b570",
+        "<scratch>/scratchpad/lr8/v-book/data/vb-geom.m sha256 c0ebd6b248898fbd0fac936182d73421f6a5d7f9b794cefbfe3b530ca16b565f (exact limit events, per-sample summary)",
+        "<scratch>/scratchpad/lr8/v-book/data/vb-search-ident.m sha256 29ce14ddd3792fdfdc4fdfa04c1e2303dbee0b96b5d6968cea86b5579f33a826",
+        "<scratch>/scratchpad/lr8/v-book/data/vb-search-pairs.m sha256 7231fd55ba8480f03b1477d2d6fa2034ea20506d18c37fe115576c98914ed029",
+        "<scratch>/scratchpad/lr8/v-book/data/vb-search-famA4.m sha256 81c4fe8ed54bccbe3226483164bb502bc4aeafc83bd091123c239b2293d1941a",
+        "<scratch>/scratchpad/lr8/v-book/data/vb-search-famA3.m sha256 dbaf85574a5388d9f78c8b02c1ad664ecf416967cbac071d3200bb3583852b0f",
+        "<scratch>/scratchpad/lr8/v-book/scripts/vb-lib.wl sha256 ee8fcfdef4025baa9d63708ef9b8ce9cc1462c5c505bf6a60e4a8cefc0a6c2e0 (the third engine)"
+      ],
+      "identityEntriesEqual": 81,
+      "identityTotal": 81,
+      "stanageTasks": "None. The longest run took 205 s; all runs, including development, took about 1600 kernel s on the desktop."
+    },
+    "vrev": {
+      "role": "v-rev",
+      "verdict": "RIGOROUS",
+      "summary": "I verified the phase-1 reports p1, p3, a1, a4d and pl. Verdict RIGOROUS: no CRITICAL and no MAJOR finding; 4 MINOR (F1-F4), 7 NOTE (F5-F11).\n\nReruns (all from byte copies whose sha256 match the reports; one kernel at a time, each run under 540 s): 6 p1 scripts, 3 p3 scripts, a1's levi pilot, charts (E8 and E7), series A and B, fibre at t = 20 and table, plus a4d-region. Every rerun ends ALL CHECKS PASSED with the agent's check and control counts.\n- p1's e8-xijets.m and p3's four data files came out byte-identical. p1-shift and p1-exact-c ran on my regenerated jets.\n- a1's chart files are byte-identical. Its series files, Levi pilot file and e8-corners.m match in every mathematical field; their sha256 differ only because they record run times (F11).\n- Every input hash in the reports was recomputed and agrees.\n\nHand steps checked line by line, with no error found:\n- p1: node, constant c = 2, implicit differentiation, identity theorem, Weierstrass argument, the ends, the tube.\n- p3: fixed locus, P_J, all nine degree-one coefficients recomputed by hand, levels and phases, the P3.3 and P3.5 majorants, P3.4.\n- a4d: wall-map fixed points, c_p7, the region-lemma steps R1-R4, the rescaling, the deflation.\n- pl: sections 1-6, including Steps 1-5 of PL(b) and det R = -4 q^210 by blocks.\n\npl's TO-RUN exact checks N-1..N-5 were written and run here (v-pl-chk.wls: 31 checks, 7/7 controls, ALL PASSED).\n\na1's overlap test is exactly what a1's REPORT says: exact Puiseux arithmetic at sampled half-integer levels with two random coefficient draws, and HAND intervals between the samples. I reran it with symbolic coefficients. At five levels (cubic arm and E4&E5) this proves the rates identically in the coefficients, which rules out non-generic coefficients there. The quintic E5&E6 cases did not finish within my 120 s per-case limit, so the narrow 201 -> 203 overlap still rests on the two random draws. The 203 -> 206 no-overlap rests on the exact K7 identity and does not depend on the draws.\n\nMain finding F1 (MINOR, p1): on the clean rays' half-disc the certificate gives only the Rouche part (a). It does not give the Re > 1/4 bound or the C_* ratio bound that p1 cites there (both are aggregated over tube boxes only). The bound p1's proof needs follows by hand from rho0 <= |Lambda_B|/5, as pl wrote it (Re > 1.4), and I checked it exactly. Lemma P1's conclusion is unaffected.",
+      "established": [
+        "EXACT (rerun): all final scripts of p1 (6), p3 (3), a1 (levi pilot, charts E8/E7, series A/B, fibre t=20, table) and a4d-region reproduce their logs (same PASS lines, counts, controls); p1/p3 data byte-identical; a1 data equal in all mathematical fields",
+        "EXACT: pl N-1: min_m D_m = D_17 = 6872702772933803829/2^67, d_c = /2^68 in (0,1/2), D_m/2 >= d_c all m, min reMin > 1/4, r_* = 1.768e-39 (e8-sheet.m 666a6ef0)",
+        "EXACT: pl N-2: cos(2/5) > 921/1000, cosh(2/5) < 1082/1000 by rational Taylor bounds; Re((-1)^m Lambda) > 7/5 on the clean half-disc from rho0 <= |Lambda_B|/5",
+        "EXACT: pl N-3 at all 270 (ray, line point) pairs of e8-orb.m: g_k beta^- - beta^- = sum m_beta beta, walls orthogonal (Gram 2 Id), m_beta = -<beta^-,beta>, beta^+ = g_k beta^-, <beta^-+,v> = -+1, sum m_beta <beta,v> = 2, m = 0 on the label-1 wall with m = 2 sign<beta1,v>, |m_beta| <= 1 for m != 0",
+        "EXACT: pl N-4 <beta,d> >= 1; N-5 R(e8-orb) = R(e8-s215), even permutations, blocks 4 q^62 and -q^148, det R = -4 q^210 (also by hand)",
+        "EXACT: a1 chart rates with SYMBOLIC leading coefficients: E2&E1 at 200.5, 201.5 (3/2, 1/2), p1 at 200.5, 203 (1/2, 2), E4&E5 at 200.5 (1); lower coefficients vanish identically, leading coefficients monomials; E6&E7 at 204 rate 0 with leading coefficient B^2(B^4+36B^2E+432E^2)/(1728E^3)",
+        "HAND (verified): p1 Lemma P1 steps (a) on tubes, (b)-(d); the node argument; c = 2 with sign; identity theorem; Weierstrass joint holomorphy",
+        "HAND (verified): p3 fixed locus, P_J = (Z/3 u Z/4)\\0, the nine degree-one path coefficients, levels/phases, P3.3, P3.5, P3.4",
+        "HAND (verified): a4d S3, S4, S7 (R1-R4), S8, S10",
+        "HAND (verified): pl Lemmas 1.4, 1.5, 2.1, 2.2, section 3 (incl. clean-ray Cauchy step 3.5(c)), Lemma 4.1 Steps 1-5, 6.1, 6.2 with the stated conditional marks",
+        "HAND (verified): a_9 = -1/prod lambda* = -337500 and the nine large-t arguments; only the node pair coincides, closest others pi/60"
+      ],
+      "openItems": [
+        "S_3 Levi identity by full expansion (Stanage, a1 O1)",
+        "Certified overlaps/bands (D3/D4), p7 chart and 206 -> 210 handover",
+        "Quintic E5&E6/E4&E5 rates at 201.5, 203 not proved symbolically (two random draws only); 201 -> 203 overlap exact only for the draws",
+        "J^Z normalisation NUM check against thimbles (p3 O1)",
+        "H-C3 INPUT; cited DZ/Dubrovin/shift/associativity inputs",
+        "Stage C (C1, C2 labels/N_b, C3)"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8/v-rev/REPORT.txt",
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "MINOR",
+          "title": "p1 cites the sheet certificate for properties not certified on the clean half-disc",
+          "detail": "Lemma P1(a) says that on the clean rays' closed half-disc 'the same holds' (Re((-1)^m Lambda) > 1/4, |Lambda/Lambda_B - 1| <= C_* r_*/2) and cites asm.log S5. In e8sheet-block.wls (lines 69-80) rRe, rD and C(tube) are aggregated over tube boxes only, and C_* excludes C(half-disc); the README certifies only (a) on the half-disc. The needed Re bound follows from rho0 <= |Lambda_B|/5 (pl 3.5(c), Re > 1.4; checked exactly in N-2). The conclusion is unaffected.",
+          "fix": "Restrict the half-disc statement to (a) and cite pl's bound; use cDisc if a ratio bound is wanted."
+        },
+        {
+          "id": "F2",
+          "severity": "MINOR",
+          "title": "a1 overlap test: genericity and coefficient corrections not argued",
+          "detail": "The test is exact on a leading-monomial model with two random draws at sampled levels; the intervals are HAND. a1 does not argue that the low coefficients vanish identically, nor that the b-corrections and the lambda phase leave the rates unchanged. The symbolic rerun proves this at 5 cubic-arm and E4&E5 levels; the quintic E5&E6 levels rest on the draws.",
+          "fix": "Reword the verdicts; add the two-line argument (identical vanishing implies insensitivity; cancellations only raise rates); write out the HAND rate derivations."
+        },
+        {
+          "id": "F3",
+          "severity": "MINOR",
+          "title": "Two a1 controls are arithmetic constants",
+          "detail": "The a1-levi L0 control '2*1 - 3 < 1' and the a1-table T3 control on -1/(prodLam(-1)) do not exercise code, yet they are counted among the 31 controls.",
+          "fix": "Replace them with data perturbations or drop them from the count."
+        },
+        {
+          "id": "F4",
+          "severity": "MINOR",
+          "title": "a4d NUM logs print ALL CHECKS PASSED with 0 checks",
+          "detail": "a4d-crit, a4d-p7c and a4d-scan have no checks but end ALL CHECKS PASSED. The P0 control 'b1 <-> b2' cannot fail while its check passes.",
+          "fix": "Print NO CHECKS (NUM run) when nPass = 0."
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "J^Z normalisation not confirmed numerically for E8",
+          "detail": "The GO test uses A^-1_pred's column factors, so it is not a thimble test of the normalisation. This remains open as a NUM item (p3 O1)."
+        },
+        {
+          "id": "F6",
+          "severity": "NOTE",
+          "title": "Weight -1 c^0 term tested only over F_p",
+          "detail": "W(xi) = 0, so the c^0 term of the weight -1 identity is tested only at three points over F_p; this is consistency evidence."
+        },
+        {
+          "id": "F7",
+          "severity": "NOTE",
+          "title": "The quintic 201 -> 203 overlap is narrow",
+          "detail": "Both arm rates are 1/2 at L = 201.5; D3/D4 must certify it at finite t."
+        },
+        {
+          "id": "F8",
+          "severity": "NOTE",
+          "title": "206 -> 210: a4d's NUM overlap vs a1's OPEN",
+          "detail": "Both are consistent: the rescaled A4 chart is a design and has no exact bounds yet."
+        },
+        {
+          "id": "F9",
+          "severity": "NOTE",
+          "title": "pl notes reviewed; N-1..N-5 run",
+          "detail": "No machine TO-RUN item remains among N-1..N-5; no error found in the hand proofs; the conditional statuses stand."
+        },
+        {
+          "id": "F10",
+          "severity": "NOTE",
+          "title": "Rate 0 at L = 204 for E6&E7 holds for generic lambda only",
+          "detail": "The leading coefficient vanishes for E/B^2 = (-1/24)(1 -+ i/sqrt3). The verdict is unaffected because K7 (3 al' iota' -> -1/4) holds for every lambda.",
+          "fix": "Wording: 'rate 0 for generic lambda; K7 forbids an overlap'."
+        },
+        {
+          "id": "F11",
+          "severity": "NOTE",
+          "title": "e8-corners.m cannot be regenerated byte-identically",
+          "detail": "Its inputs field hashes series files that record run times; compare a regeneration field by field."
+        }
+      ],
+      "checks": "My scripts:\n- v-pl-chk.wls (sha256 e34eaf04640dbbf64809c059225572b4b8c1638984204d7e0b92afb5c4a634fe), log v-pl-chk.log 8c972bab: 31 checks, 7/7 controls, ALL CHECKS PASSED, 1.6 s.\n- v-a1-sym.wls (sha256 d4e47f6716f706d40ae4e0781e2afec8fbfe7a8b1994b111995cedd1dced017f):\n  - log A 62e52de0 (first version), 169.7 s.\n  - log B f6542ec6, 428.7 s.\n  - Both logs end SOME CHECKS FAILED, but only through my own per-case completion check (4 cases timed out); every finished case agrees with a1.\n\nReruns, about 1460 kernel-s in all:\n- p1: 495 s.\n- p3: 187 s.\n- a1: 777 s.\n- a4d: 4.6 s.\n\nTotal kernel time about 2070 s. Logs are in v-rev/rerun/<role>/logs.",
+      "stanageTasks": "None. All my runs were local, the longest 429 s.",
+      "files": [
+        "<scratch>/scratchpad/lr8/v-rev/REPORT.txt",
+        "<scratch>/scratchpad/lr8/v-rev/scripts/v-pl-chk.wls sha256 e34eaf04640dbbf64809c059225572b4b8c1638984204d7e0b92afb5c4a634fe",
+        "<scratch>/scratchpad/lr8/v-rev/scripts/v-a1-sym.wls sha256 d4e47f6716f706d40ae4e0781e2afec8fbfe7a8b1994b111995cedd1dced017f"
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Prerequisites and local models"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Bookkeeping"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Verification"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "p1 twisted periods",
+      "phaseIndex": 1,
+      "phaseTitle": "Prerequisites and local models",
+      "agentId": "a8f6210cc5930f3b3",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792048232187,
+      "queuedAt": 1792048232150,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "p1",
+      "promptPreview": "You are the \"p1\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in ful…",
+      "promptFramed": true,
+      "lastProgressAt": 1792050685499,
+      "tokens": 400023,
+      "toolCalls": 63,
+      "durationMs": 2453311,
+      "resultPreview": "{\"role\":\"p1\",\"verdict\":\"DONE_WITH_GAPS\",\"summary\":\"Lemma P1 holds for E8: the ray periods Pi_m of Part B's nine rays (m = 0, 8, 10, 17, 18, 26, 35, 49, 51, all on C_30) satisfy eq:QDEtau with the E8 constants (C^0 = 120 eta) in all eight twisted directions on a ball U_r around tau = 0, and each continues uniquely to an element of V_W(h) (dimension 9) on the wall-free convex tube W around X(t) = xi…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "p3 J^Z",
+      "phaseIndex": 1,
+      "phaseTitle": "Prerequisites and local models",
+      "agentId": "a8e1c0357cb15b752",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792048232187,
+      "queuedAt": 1792048232150,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "p3",
+      "promptPreview": "You are the \"p3\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in ful…",
+      "promptFramed": true,
+      "lastProgressAt": 1792050229159,
+      "tokens": 321191,
+      "toolCalls": 43,
+      "durationMs": 1995091,
+      "resultPreview": "{\"role\":\"p3\",\"verdict\":\"DONE_WITH_GAPS\",\"summary\":\"p3 is done, with one gap: J^Z for E8 is not yet confirmed against thimble periods (E7 had this check, e7-jz-d). The E7 p3 proofs carry over to E8 by hand. I re-derived and exactly checked every piece of E8 data in three ported scripts: e8-jz-a (69 PASS lines, 17/17 controls, 71 s kernel), e8-jz-b (34 PASS, 14/14, 45 s) and e8-jz-c (29 PASS, 6/6, 1…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "a1 Levi, charts, corners",
+      "phaseIndex": 1,
+      "phaseTitle": "Prerequisites and local models",
+      "agentId": "a5fa85cd2246026b1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792048232187,
+      "queuedAt": 1792048232151,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "a1",
+      "promptPreview": "You are the \"a1\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in ful…",
+      "promptFramed": true,
+      "lastProgressAt": 1792055657123,
+      "tokens": 568590,
+      "toolCalls": 91,
+      "durationMs": 7423054,
+      "resultPreview": "{\"role\":\"a1\",\"verdict\":\"DONE_WITH_GAPS\",\"summary\":\"I finished items (1) to (5) except for the S_3 Levi identity, which projects to 34-41 min and is described as a Stanage task, and the 206->210 overlap, which stays OPEN because p7 has no chart.\\n\\n(1) A1c: seven of the eight Levi identities S_i = s_i + R_i are proved by full expansion as Laurent polynomials in w over Z[Q] (i = 1,2,4,5,6,7,8). The …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "a2 corner integrals",
+      "phaseIndex": 1,
+      "phaseTitle": "Prerequisites and local models",
+      "agentId": "ab59ff4377d69cd39",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792048232187,
+      "queuedAt": 1792048232151,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "a2",
+      "promptPreview": "You are the \"a2\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in ful…",
+      "promptFramed": true,
+      "lastProgressAt": 1792051752509,
+      "tokens": 449881,
+      "toolCalls": 77,
+      "durationMs": 3518439,
+      "resultPreview": "{\"role\":\"a2\",\"verdict\":\"DONE\",\"summary\":\"All four items of stage A2 for E8 are done. The work is in 9 scripts plus a library, run 12 times as final runs: 188 checks, 60 negative controls, every log ALL CHECKS PASSED. Each control was shown to fail for its stated reason.\\n\\n(ii) The new A4 corner p7 (v^5 - v^4 + lambda = 0, lambda* = 256/3125, canonical log real) is proved by hand and as exact iden…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "a4d A4 design",
+      "phaseIndex": 1,
+      "phaseTitle": "Prerequisites and local models",
+      "agentId": "a67064cf5e0a8d51a",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792048232187,
+      "queuedAt": 1792048232152,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "a4d",
+      "promptPreview": "You are the \"a4d\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in fu…",
+      "promptFramed": true,
+      "lastProgressAt": 1792051713009,
+      "tokens": 382475,
+      "toolCalls": 45,
+      "durationMs": 3478939,
+      "resultPreview": "{\"role\":\"a4d\",\"verdict\":\"DONE_WITH_GAPS\",\"summary\":\"A4 design survey (rule 5), with small exploratory runs only. No certified run was made.\\n\\n(1) C1 at p7 by the wall-map fixed point P = P' = 0 (E7 c1-a3's route). The route works. Its contraction constant is of order |Q7| = s^2, because d7 = 1; E7's p6 had s^8. Measured at the fixed point: spectral radius 0.94 s^2 and weighted Lipschitz constant …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "pl PL(b) notes",
+      "phaseIndex": 1,
+      "phaseTitle": "Prerequisites and local models",
+      "agentId": "acb6bbeaa38522681",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792048232187,
+      "queuedAt": 1792048232152,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "pl",
+      "promptPreview": "You are the \"pl\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in ful…",
+      "promptFramed": true,
+      "lastProgressAt": 1792049249319,
+      "tokens": 389461,
+      "toolCalls": 46,
+      "durationMs": 1015248,
+      "resultPreview": "{\"role\":\"pl\",\"verdict\":\"DONE_WITH_GAPS\",\"summary\":\"I wrote PL(b) and the E8 PL lemmas as hand transfers of the E7 proofs, with every E8 substitution stated. The notes are <scratch>/scratchpad/lr8/pl/PL-E8-notes.txt (sha256 7448dfcc86b84e8f5e13830e540e68ed13509e04a6acb48bf037b109167645ea, 536 lines). …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "b1 bookkeeping + GO",
+      "phaseIndex": 2,
+      "phaseTitle": "Bookkeeping",
+      "agentId": "ab242955a5edf8577",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792055660682,
+      "queuedAt": 1792055660677,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "b1",
+      "promptPreview": "You are the \"b1\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in ful…",
+      "promptFramed": true,
+      "lastProgressAt": 1792057587222,
+      "tokens": 471228,
+      "toolCalls": 63,
+      "durationMs": 1926540,
+      "resultPreview": "{\"role\":\"b1\",\"verdict\":\"DONE\",\"summary\":\"GO: R(q) M(h) = A^-1_pred(h) holds exactly in all 81 entries, as meromorphic functions of h. Every entry was simplified to 0 exactly. The 81 equivalent Laurent identities in Z[i][q^+-1] also hold, and the derived rows equal R^-1 A^-1_pred row by row. As a control of the simplification, numerical evaluation at 5 complex h (40 digits) gives deviation 0; excha…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "b2 bookkeeping + GO (independent)",
+      "phaseIndex": 2,
+      "phaseTitle": "Bookkeeping",
+      "agentId": "a799a98631e7d4414",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792055660682,
+      "queuedAt": 1792055660678,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "b2",
+      "promptPreview": "You are the \"b2\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in ful…",
+      "promptFramed": true,
+      "lastProgressAt": 1792058176945,
+      "tokens": 507604,
+      "toolCalls": 66,
+      "durationMs": 2516260,
+      "resultPreview": "{\"role\":\"b2\",\"verdict\":\"DONE\",\"summary\":\"The test is a GO: R(q) M(h) = A^-1_pred(h) holds EXACTLY in all 81 entries as meromorphic functions of h. It holds three ways, all exact: as 81 Laurent identities in Z[i][q,1/q]; as 81 entries, each simplified exactly to 0 with q = e^{i pi h}, z = 2/h, the Gamma factors and H_{-1-h} included; and as the derived rows matching R^-1 A^-1_pred. As a control, a …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "v-int integrals",
+      "phaseIndex": 3,
+      "phaseTitle": "Verification",
+      "agentId": "aa60dd51c07cd2e97",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792058180081,
+      "queuedAt": 1792058180076,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-int",
+      "promptPreview": "You are the \"v-int\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in …",
+      "promptFramed": true,
+      "lastProgressAt": 1792060114203,
+      "tokens": 338562,
+      "toolCalls": 43,
+      "durationMs": 1934121,
+      "resultPreview": "{\"role\":\"v-int\",\"verdict\":\"RIGOROUS\",\"summary\":\"V-a is done, verdict RIGOROUS: no CRITICAL, MAJOR or MINOR findings, four NOTEs. Everything I re-derived with my own code agrees with a2's and a1's files. Every deliberate alteration was detected: one Gamma factor, one relabelling, a label swap, a lift, and a wrong c, level, phase, sign of lambda* and label assignment.\\n\\nFinal runs: 4 scripts, 85 PA…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "v-book third engine + attack",
+      "phaseIndex": 3,
+      "phaseTitle": "Verification",
+      "agentId": "a8abcf7a26093f532",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792058180081,
+      "queuedAt": 1792058180076,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-book",
+      "promptPreview": "You are the \"v-book\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in…",
+      "promptFramed": true,
+      "lastProgressAt": 1792061608069,
+      "tokens": 444994,
+      "toolCalls": 65,
+      "durationMs": 3427986,
+      "resultPreview": "{\"role\":\"v-book\",\"verdict\":\"RIGOROUS\",\"summary\":\"V-c is done and the attack on stage B found no CRITICAL or MAJOR issue; there are two MINOR findings and four NOTEs.\\n\\n(1) b1 and b2 agree exactly: M(h) entry by entry (81 of 81), C, c+, c-, W, R, eps and the final roots, and all 874 events one by one.\\n\\n(2) Third engine, written from the files without b1's or b2's code. It computes coefficients b…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 11,
+      "label": "v-rev phase-1 review",
+      "phaseIndex": 3,
+      "phaseTitle": "Verification",
+      "agentId": "ade7ba621d144e3d2",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792058180082,
+      "queuedAt": 1792058180077,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-rev",
+      "promptPreview": "You are the \"v-rev\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form, stage 3 = large radius; the user is the domain expert). FIRST read the common brief <scratch>/scratchpad/lr8/BRIEF-LR8.txt in …",
+      "promptFramed": true,
+      "lastProgressAt": 1792060972647,
+      "tokens": 464233,
+      "toolCalls": 91,
+      "durationMs": 2792563,
+      "resultPreview": "{\"role\":\"v-rev\",\"verdict\":\"RIGOROUS\",\"summary\":\"I verified the phase-1 reports p1, p3, a1, a4d and pl. Verdict RIGOROUS: no CRITICAL and no MAJOR finding; 4 MINOR (F1-F4), 7 NOTE (F5-F11).\\n\\nReruns (all from byte copies whose sha256 match the reports; one kernel at a time, each run under 540 s): 6 p1 scripts, 3 p3 scripts, a1's levi pilot, charts (E8 and E7), series A and B, fibre at t = 20 and t…"
+    }
+  ],
+  "totalTokens": 4738242,
+  "totalToolCalls": 693
+}

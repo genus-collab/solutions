@@ -1,0 +1,117 @@
+[tc-launch] running a3-b.wls with args {5} under a hard limit of 540 s
+a3-b.wls   Thu 15 Oct 2026 18:14:41   t0 = 5   mode = final   nmax = 6   phase = True   write = True   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+PASS  B0: the inputs have the sha256 recorded by LR8/a1 (group data, Levi forms 1..8, corner table)
+
+=== B0  s0, pi, cos(pi d/60)   [4.2 s, 151 MB]
+  s0 = 41043/500000 = 0.082086`12. >= e^{-t0/2} = 0.08208499862389879516952867446715980784`12.  (certified: sum_{k<=60} (t0/2)^k/k! > 1/s0, all terms positive)
+PASS  B0: e^{-t0/2} < s0 (exact rational certificate: a partial sum of e^{t0/2} exceeds 1/s0)
+PASS  CONTROL detected: B0: the candidate s0 - 2/10^6 (< e^{-t0/2}) fails the same certificate
+PASS  B0: Machin's identity pi/4 = 4 arctan(1/5) - arctan(1/239): (5 + i)^4 (239 - i) = 114244 (1 + i) exactly
+PASS  B0: certified pi enclosure piLo < piHi (alternating partial sums), width < 10^-25, piHi 59/60 < piLo (pi d/60 in (0, pi) for 0 < d < 60), pi < sqrt 12
+PASS  B0: cos(pi d/60), d = 1..59: rational enclosures lo <= hi with hi - lo < 10^-20
+PASS  B0: numerical sanity: N[pi] and N[cos(pi d/60)] lie in the enclosures (not part of the proof)
+PASS  CONTROL detected: B0: the enclosure test is not vacuous: with the evaluation points swapped (lower sum at piLo, upper sum at piHi) lo <= hi fails for d = 1
+  |sigma - 1| (a1, a2, b4, b3, b2, b1, g): leading orders {4, 2, 4, 2, 2, 2, 6};  at s0: {4.571e-5, 6.784e-3, 4.602e-5, 6.784e-3, 6.829e-3, 6.784e-3, 3.080e-7}   [23.6 s, 325 MB]
+PASS  B0: every ep-poly |sigma_i - 1| has non-negative rational coefficients and integer exponents (histograms of the orbits, capped at s^60 and rounded up)
+
+=== B1  the region lemma D6' for z^4 - z^3 - al2 z^5 + A2 z^2 - A3 z + Bt, with the big-root separation (exact rational inequalities)   [23.6 s, 325 MB]
+  D6': a0 = 1/100, A0 = 1/100, B0 = 1/100, C0 = 1/20; R = 6/5, rl = 1/4, m = 7/10, r = 1/10:  (S) 6.125e-2 > 3.125e-2;  rho = 1.891e-2 (pass 1: 7.800e-2);  |Pz'' - 9/4| <= 3.421e-1;  (Ka) Pert(m) = 1.264e-1 vs min|K0| = 2.470e-1;  (Kb) pd = 6.423e-2, qd = 8.065e-2, Dd = 9.773e-2 < 1/8, mq = 0.756`4., dy = 0.329`4.;  allOK = True
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (S) big-root separation: Rouche on |v| = 1/2 against -v^3 (v - a): (1/8)(1/2 - a0) > 1/32 + A0 a0^2/4 + B0 a0^3/2 + (27/256 + C0) a0^4, and a0 < 1/2
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (Z1) Rouche on |z| = R against z^4 - z^3: R^3 (R - 1) > a0 R^5 + A0 R^2 + B0 R + 27/256 + C0, R > 1, and a0 R < 1/2 (the four zeros in |z| < R are the small zeros of P)
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (Z2) no zero in |z| <= rl: 27/256 - C0 > rl^4 + rl^3 + a0 rl^5 + A0 rl^2 + B0 rl
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (M) every multiple zero zs: |zs - 3/4| <= rho, rho <= rho1, 3/4 - rho > rl, 3/4 + rho < R
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (D) exactly double: |Pz''(zs) - 9/4| <= 12 rho + 12 rho^2 + 20 a0 (3/4 + rho)^3 + 2 A0 < 9/4
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (Ka) Rouche on |z| = m against K0 = z^2 + z/2 + 3/16: m^2 > 3/16 and Pert(m)^2 < min_{|z|=m} |K0|^2 (exact quadratic in cos): K has exactly two zeros in |z| < m
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (Kb) Dd = pd (1 + pd)/4 + qd < 1/8; mq >= |p|/2 + |D|^(1/2) and dy <= 2 (1/8 - Dd)^(1/2) (certified by squaring); k2lo r (dy - r) > a0 (mq + r)^3, 2 r < dy, mq + r < R: the two zeros are distinct and simple
+PASS  B1 (D6'(1/100, 1/100, 1/100, 1/20)): (Kc) the two other small zeros are smaller in modulus than zs: m < 3/4 - rho
+  information: D6'(1/50, 1/50, 1/100, 1/20) (would be needed near t0 = 4): a0 = 1/50, A0 = 1/50, B0 = 1/100, C0 = 1/20; R = 6/5, rl = 1/4, m = 7/10, r = 1/10:  (S) 6.000e-2 > 3.125e-2;  rho = 3.423e-2 (pass 1: 1.160e-1);  |Pz'' - 9/4| <= 6.577e-1;  (Ka) Pert(m) = 2.436e-1 vs min|K0| = 2.470e-1;  (Kb) pd = 1.250e-1, qd = 1.585e-1, Dd = 1.937e-1 < 1/8, mq = 0.878`4., dy = 0;  allOK = False
+PASS  CONTROL detected: B1: the region with |al2| <= 1/8 is NOT certified (the certificate can fail)
+PASS  B1 (control set-up): the exact point a = 10^-6, A = -0.0099549861495844875`6., B = -9.36689501308307947299361`3.*^-15, C = 1.4425018325077887132138093024552`6.*^-7 lies in the region (1/100, 1/100, 1/100, C0 = 27/256) and Pz has the double root w = -1/152 there (Pz(w) = Pz'(w) = 0 exactly): a lower collision, far from 3/4
+PASS  CONTROL detected: B1: the region with C0 = 27/256 (Bt down to 0, where lower collisions exist: the point above) is NOT certified
+
+=== B2  the wall map: self-map of a polydisc for every s in (0, s0]   [23.8 s, 325 MB]
+  radii of base - sigma {K_j, n_j} (a1, a2, b4, b3, b2, b1, g): {{590302753/25000000, 22}, {1180691469/50000000, 18}, {600686139/25000000, 20}, {1196713341/50000000, 22}, {2393246157/100000000, 24}, {297139957/12500000, 26}, {594307081/25000000, 22}}
+  |z - 3/4| <= 159905177/50000000 s^2 = 2.155e-2 at s0;  |nu - 256/27| <= 134744679/390625 s^2 = 2.324 at s0;  |1/w3| <= 1.181e1 s^14
+  |al2| <= 1.021 s^2, |A2| <= 1.028 s^2, |A3| <= 1.035 s^6;  |Btz - 27/256| <= 6.545e-3 at s0;  udev at s0: {4.571e-5, 6.784e-3, 4.602e-5, 6.784e-3, 6.829e-3, 6.784e-3, 3.080e-7}
+  self-map margins 1 - bound/radius (base 1..7, z, nu): {0.4999889681975966899`6., 0.4999889686048425054`6., 0.4999890118247187364`6., 0.4999889685583494935`6., 0.4999889682344761092`6., 0.4999889682983831796`6., 0.4999889682452658818`6., 0.4999937412680472935`6., 0.4999926164848253567`6.}   [26.8 s, 325 MB]
+PASS  B2 (self-map): base: epMin[M_j] >= n_j and M_j(s) <= K_j s^n_j for all s <= s0, j = 1..7 (|R_{i_j}| with |u_k| <= 1 + udev_k, |1/w3| <= KU s^14, |Q_k| = s^(2 d_k))
+PASS  B2 (self-map): z: |Fz - 3/4| <= Kz s^2 for all s <= s0
+PASS  B2 (self-map): nu: |Fnu - 256/27| <= Knu s^2 for all s <= s0
+PASS  B2 (self-map): domain: |b1 - 1|, |b2 - 1| < 1/10 (al2, A2, A3, Fnu divide by powers of b1, b2; the other base unknowns enter polynomially)
+PASS  B2 (self-map): domain: |z - 3/4| <= Kz s0^2 < 1/4 (z != 0, |z| > 1/2)
+PASS  B2 (self-map): domain: |nu - 256/27| <= Knu s0^2 < 256/27 (nu != 0, w3 = 1/(M_q nu) defined)
+PASS  B2 (self-map): domain: |Btz - 27/256| <= bdev(s0) < 27/256 and |b2^4 Btz| >= denNu > 0 (Fnu finite)
+PASS  B2: the self-map is strict (every margin > 0: F maps P(s) into a strictly smaller polydisc, so every fixed point lies in the interior)
+PASS  B2: F is continuous on P(s) (polynomials, and quotients by z^2, b1^2, b2^3, b2^4 Btz(z), all bounded away from 0 there) and P(s) is a product of closed discs (compact, convex): Brouwer gives a fixed point x*(s) for every s in (0, s0]
+
+=== B2c  the fixed point lies in D6': its double root is the collision f2 = f3 (the alpha_6 wall), not another collision   [26.9 s, 325 MB]
+  at x*: |al2| <= 6.877e-3 (D6': 1/100, margin 1.4540976480248736117`4.), |A2| <= 6.924e-3 (margin 1.4442324132713664289`4.), |A3| <= 3.165e-7, |Bt - 27/256| = |Btz(z*) - 27/256| <= 6.545e-3 (D6': 1/20)
+PASS  B2c: at the fixed point Bt = b1^3/(nu b2^4) = Btz(z*) (nu = Fnu) and (al2, A2, A3, Bt) lies in D6' for every s <= s0: |al2| <= Kal2 s0^2 <= 1/100, |A2| <= KA2 s0^2 <= 1/100, |A3| <= KA3 s0^6 <= 1/100, |Bt - 27/256| <= bdev(s0) <= 1/20; and al2 = Q7 b2/b1^2 != 0
+PASS  B2c: hence (D6') the arm P(v) = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - bf at x* has exactly one multiple root v* = al2 z* (z* the fixed point's z: Pz(z*) = Pz'(z*) = 0, a3-a A2), exactly double, |z* - 3/4| <= rho; one root vB with |vB| > 1/2 > |v*|; the other two simple, distinct, |v| < |al2| m < |v*|: f1 > f2 = f3 > f4, f5 in modulus (f = b1 v): the E6&E7 collision on the alpha_6 wall, no other coincidence
+  INFO: |z* - 3/4| <= min(rho, Kz s0^2) = min(1.891e-2, 2.155e-2)
+
+=== B2b  contraction of the wall map on P(s): uniqueness of the fixed point, continuity in t   [26.9 s, 325 MB]
+  weighted Lipschitz bound of F on P(s): min exponent 2, max_i L_i(s0) = 9.844e-2;  rows at s0: {9.844e-2, 9.844e-2, 9.805e-2, 9.844e-2, 9.844e-2, 9.844e-2, 9.844e-2, 1.979e-2, 7.785e-2}   [28.7 s, 325 MB]
+PASS  B2b: every L_i(s) is an s-poly with non-negative rational coefficients and all exponents >= 0, and max_i L_i(s0) < 1: F is a contraction of P(s) for every s in (0, s0]; so the fixed point x*(t) is UNIQUE in P(s(t))
+PASS  B2b: continuity: F, the centre and the radii depend continuously (analytically) on t, the self-map is strict (B2), so x*(t) lies in the interior of P(s(t)); I - DF is invertible (||DF|| < 1), and by the implicit function theorem and uniqueness x*(t), hence u_3(t), is continuous (analytic) in t >= t0
+
+=== B3  dz = z* - 3/4 at the fixed point: dz = w1 + O(s^4), then its graded Taylor model   [28.7 s, 325 MB]
+  |T3| = |M_q (sigma_3 - R_3)| <= 1.007 s^14;  |R_3| <= 1.793e1 s^16
+  pass 1: exact part of Fz - 3/4 of s-order 2: InputForm[(-2*Qv[6])/3 + (45*Qv[7])/64];  of order 0: InputForm[0]   [30.3 s, 325 MB]
+PASS  B3: the order-0 part of Fz - 3/4 vanishes and its order-2 part is EXACTLY w1 = (45/64) Q7 - (2/3) Q6 (identity of polynomials in independent symbols)
+PASS  B3: |Fz(x) - 3/4 - w1| <= e1Maj(s), an s-poly with non-negative coefficients and all exponents >= 4, for every x in P(s), s <= s0
+  |dz - w1| <= Ke s^4, Ke = 1.273e1  (at the fixed point dz = Fz(x*) - 3/4 with x* in P(s));  |w1| <= (45/64 + 2/3) s^2
+PASS  B3: pass 2 reproduces the order-2 part w1 exactly and |dz - w1| <= Ke2 s^4 at the fixed point (an s-poly of order >= 4)
+PASS  B3/B4: every graded symbol has a non-negative rational bound K and a non-negative integer order n (|symbol| <= K s^n on (0, s0])
+  pass 2: |dz - w1| <= Ke2 s^4, Ke2 = 2.362;  pass 3: exact part of dz: 14 monomials, order-4 part InputForm[(-2*Qv[5]*Qv[6])/3 + (20*Qv[6]^2)/27 - (113*Qv[6]*Qv[7])/192 - (45*Qv[7]^2)/512];  |dz - w1| <= 2.166 s^4   [31.8 s, 325 MB]
+PASS  B3: pass 3 reproduces the order-2 part w1 exactly and |dz - w1| = O(s^4)
+
+=== B4  the value: graded Taylor model of numE = (1 + c) b1^5 (rho - 1) to s-order 6 (all orders < 4 = 2 g must cancel exactly)   [31.8 s, 325 MB]
+  numE: 16 monomials;  exact part of the GTM: 10 monomials;  remainder from order 8   [0.5 s]
+  exact order-4 part: InputForm[(-4*Qv[5]*Qv[6])/3 + (2*Qv[6]^2)/27 + (11*Qv[6]*Qv[7])/12 + (3*Qv[7]^2)/128]
+  exact order-6 part: InputForm[(52*Qv[5]*Qv[6]^2)/27 + (52*Qv[6]^3)/729 - (23*Qv[5]*Qv[6]*Qv[7])/4 + (19*Qv[6]^2*Qv[7])/54 + (871*Qv[6]*Qv[7]^2)/192 + (35*Qv[7]^3)/256]
+PASS  B4: all terms of (1 + c) b1^5 (rho - 1) of s-order < 4 = 2 g cancel EXACTLY (the exact part has no monomial of order < 4; the remainder has order > nmax): the first correction c = -(4/3) Q6 - (3/4) Q7 is right, including the -(3/4) Q7 of the big root
+PASS  B4: the exact order-4 part equals LR8/a1's remainderLead -(4/3) Q5 Q6 + (2/27) Q6^2 + (11/12) Q6 Q7 + (3/128) Q7^2 (an independent series computation)
+  along the path: order-4 part = z4 s^4, |z4| <= 3.406e-1 (numerically 3.406e-1; triangle 2.348);  order-6 part = z6 s^6, |z6| <= 1.310 (numerically 1.310; triangle 1.277e1)
+PASS  B4: along the path the order-4 part is z4 s^4 with |z4| <= zU4 (certified: zU4^2 >= U4 >= |z4|^2, U4 from rational enclosures of pi and cos(pi d/60))
+PASS  B4: the order-6 part is a polynomial in Q only (no vv, e, T3) and along the path z6 s^6 with |z6| <= zU6 (certified likewise)
+PASS  B4: the bound epN of |numE| is an s-poly with non-negative rational coefficients and all exponents >= 4
+  diagnostic: |numE| <= epN(s), first coefficients {order, K}: {{4.`5., 0.34062746`5.}, {6.`5., 1.3095262`5.}, {8.`5., 2949.09854686012`5.}, {10.`5., 19771.1020930687`5.}, {12.`5., 150769.885694085`5.}, {14.`5., 1.06384406843119`5.*^6}};  of which the GTM remainder: {{8.`5., 2949.09854686012`5.}, {10.`5., 19771.1020930687`5.}, {12.`5., 150769.885694085`5.}, {14.`5., 1.06384406843119`5.*^6}}
+PASS  B4: |den| = |(1 + c) b1^5| >= den0 = 9.530e-1 > 0 on (0, s0] (|c| <= (4/3 + 3/4) s0^2 = 1.404e-2 < 1, |b1 - 1| <= udev < 1/10)
+PASS  B4: epsBar(s0) < 1/2 (so |rho - 1| <= epsBar(s) <= epsBar(s0) < 1/2, rho != 0, Log rho principal, |Log rho| <= |rho - 1|/(1 - |rho - 1|) <= epsBar(s)/(1 - epsBar(s0)))
+  |rho - 1| <= epsBar(s) <= 5.139e-1 s^4 on (0, s0];  E(t) <= 5.139e-1 e^{-2 t} (t >= 5);  E(t0) = 2.333e-5;  s^4, s^6 coefficients of E: 3.574e-1, 1.374   [32.3 s, 325 MB]
+PASS  B4: E(s) = epsBar(s)/(1 - epsBar(s0)) has non-negative rational coefficients and all exponents >= 4 = 2 g
+
+=== B5  the compact E polynomial and the data file   [32.3 s, 325 MB]
+PASS  B5: dominance on (0, s0]: the stored E (terms of order > 12 moved to s^12 with K s0^(n - 12), every coefficient rounded UP to 12 digits) >= E(s) for every s in (0, s0]; exponents >= 4
+  E_3(t) <= InputForm[(89361525149*s^4)/250000000000 + (137418467031*s^6)/100000000000 + (154735583539*s^8)/50000000 + (207473095319*s^10)/10000000 + (41517020471*s^12)/250000]  (s = e^{-t/2}, t >= 5);  E_3(t0) <= 2.333e-5;  E_3(6) <= 2.336e-6;  E_3(10) <= 7.369e-10
+PASS  B5: E_3(t0) < 10^-3 (the E6 criterion; in particular E <= E(t0) < 1/2 < pi for t >= t0)
+PASS  B5: |c| <= cmax < 1/50 on t >= t0 (the principal Log(1 + c) in ell1 is analytic in t)
+
+=== B6  the E6&E7 part of Step 5: D_3(t) is far from the other eight sets in Re log Lambda (conditional on their E_b)   [32.3 s, 325 MB]
+PASS  B6: e^{3/2} > 4, e^2 > 27/4, e^{23/10} > 256/27, e^{13/5} > 3125/256 (partial sums of the exponential series, all terms positive)
+PASS  B6: the corner table models and lambda* used in the bound: C: (1 -+ r)^2, A1: -1/4, A2: 4/27, A3: -27/256 (E6&E7 only), A4: 256/3125 (p7 only)
+  cbar = 1.460e-2;  lower bounds of |Re(ell1_3 - ell1_b)| for t >= t0: {C- -> 32.4915155694516680336`5., C+ -> 32.4915155694516680336`5., E2&E1 -> 26.1703689260842065939`5., p1 -> 5.6703689260842065939`5., E4&E5 -> 21.1703689260842065939`5., E5&E6 -> 10.6703689260842065939`5., p7 -> 15.0703689260842065939`5., p8 -> 16.1703689260842065939`5.}
+PASS  B6: every other level differs from 206 (|206 - L_b| >= 2: p1 at 204, p7 at 210)
+PASS  B6: for every other label b and every t >= t0, |Re(ell1_3(t) - ell1_b(t))| >= 5.670 > 0; so D_3(t) and D_b(t) are disjoint whenever E_3(t) + E_b(t) is smaller
+
+=== the data file data/enc-E6E7.m   [32.3 s, 325 MB]
+  wrote <scratch>\scratchpad\lr8c1\v-ver\rep\c1-a3\scripts\..\data\enc-E6E7.m (68609 bytes);  Epoly = InputForm[(89361525149*s^4)/250000000000 + (137418467031*s^6)/100000000000 + (154735583539*s^8)/50000000 + (207473095319*s^10)/10000000 + (41517020471*s^12)/250000]
+PASS  B5: the data file reads back identically (Function fields ell1, kappaLog compared as functions of t, all other fields with ===)
+PASS  CONTROL detected: B5: the readback comparison is not vacuous: an ell1 shifted by 2 pi i is detected
+
+=== B7  controls (each must FAIL the certified check it targets)   [32.4 s, 325 MB]
+PASS  CONTROL detected: B7: c = -(4/3) Q6 (E7's p6 value, WITHOUT the big root's -(3/4) Q7): a term of order < 4 survives: (-3*Qv[7])/4
+PASS  CONTROL detected: B7: c = -(4/3) Q6 - (3/4) Q7 + Q6 Q7 (wrong at order 4 only): orders < 4 cancel but the order-4 part is NOT remainderLead
+PASS  CONTROL detected: B7: lambda* = -1/4 (the A1 value): an order-0 term survives
+PASS  CONTROL detected: B7: lambda* = 4/27 (the A2 value): an order-0 term survives
+PASS  CONTROL detected: B7: the z-radius halved below the bound of Fz (Kz -> bound/2): the self-map inequality for z FAILS
+PASS  CONTROL detected: B7: the nu-radius halved below the bound of Fnu: the self-map inequality for nu FAILS
+PASS  CONTROL detected: B7: a base radius with too high an order (a2: s^(n+2)): the base self-map inequality FAILS
+PASS  CONTROL detected: B3/B7: the centre test is not vacuous: with w1 = (45/64) Q7 (the -(2/3) Q6 of A2 dropped) the remainder of Fz - 3/4 - w1 has an order-2 term
+PASS  CONTROL detected: B7: the leading-coefficient certificate rejects a value 10^-6 below |z4| (zD^2 >= U4 fails)
+PASS  CONTROL detected: B7: the contraction test on altered input (the z row L_z + 1) fails
+
+=== SUMMARY   [35.5 s, 325 MB]
+  checks: 65 passed, 0 failed;  controls: 15 of 15 detected;  run time 35.5 s;  max memory 325 MB
+ALL CHECKS PASSED

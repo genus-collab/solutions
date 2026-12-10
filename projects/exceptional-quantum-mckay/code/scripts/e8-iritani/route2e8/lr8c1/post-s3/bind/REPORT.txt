@@ -1,0 +1,430 @@
+E8 LARGE RADIUS (STAGE 3), STAGE C1 (lr8c1) -- AFTER THE STANAGE RUN -- AGENT bind: BINDING THE S_3 RESULT; C1 UNCONDITIONAL
+=====================================================================================================================================
+Folder: LR8C1/post-s3/bind, LR8C1 = <scratch>/scratchpad/lr8c1
+15 Oct 2026, desktop.  Nothing was written, moved or run under P = G:/My Drive/Projects/TypeECRC or <user home>/tc-local except the
+runner P/work/e6i/run-wl-par.sh (one kernel at a time, limits 120-540 s; the longest run took 7.8 s wall).  A find over P/cluster,
+P/work/route2e8, P/scripts and P/work/e6i for files modified after 21:55 (before my first action) returned nothing.  Nothing under LR8C1
+outside this folder was written (c1-asm's asm8-a.wls and final/ were COPIED here and run from the copy; check-c1.wls was copied here).
+Kinds: EXACT (machine identity or exact check; script and log named), HAND, NUM, CITED (proved elsewhere and named), OPEN.
+
+VERDICT: DONE.  All four checks pass; H1(i = 3) IS DISCHARGED.
+ (1) The copy-back P/cluster/e8-lr-c1 is intact and says VERIFIED.  Its outputs match OUTPUT-SHA256SUMS.txt (15/15 OK) and its shipped
+     files match SHA256SUMS.txt (16/16 OK; the same SHA256SUMS.txt ffad25ec as the tarball b9f66341).  The levi-S3 result has sha256 cd790280
+     and its log 66eea9aa, as pinned.  Every result field and log line is as required.  Each control log fails exactly the two L2 lines, both
+     tagged.  levi-S4 passed.
+ (2) check-c1.wls, rerun on the copy (root = the copy, out = here): exit 0, 87 passed (70 controls), 0 failed, VERDICT VERIFIED.  The
+     PASS/FAIL lines are identical to the cluster's.  VERDICT.txt is identical apart from the line ending (CRLF).  check-c1.m differs only in
+     root, date, version and machine.
+ (3) asm8-a.wls (frozen 90703e53) in mode=bundle, with leviS3 and leviS3log bound, from a copy: exit 0.  271 passed, 0 failed, 29 of 29
+     controls, ALL CHECKS PASSED, "C1 STATEMENT STATUS: UNCONDITIONAL, given the cited inputs I1-I4".  (The README expected 271 = 269 + 2.)
+     cmp-asm.wls (30 checks, 7/7 controls) compares the outputs with c1-asm's local-mode files of record (40a067c1, 38f9b1b0):
+     - they differ EXACTLY in the mode (assemblyMode) and in the H1 status (statementStatus; S3 in the exact file, S3status in the compact
+       one; and the texts that quote the status: note, statement, and the H1 line of hypotheses);
+     - every bound, t0, s0, s0Alt, ell1, step5, rootCount, inputs and scripts field is IDENTICAL (===).
+ (4) bind-s3.wls (64 checks, 28/28 controls) closes v-final's F2.  It checks:
+     - the log's script sha256 and input sha256 lines against the result and the frozen pins;
+     - the two PASS L2 lines and the single "wrote" line;
+     - eight ties showing that the log and the result come from ONE run;
+     - the sha256 in VERDICT, DONE, OUTPUT-SHA256SUMS and check-c1.m, and in the new assembly files.
+     v-final's MOCK is accepted by asm8-a's own predicates (copied verbatim: F2 reproduced) and REJECTED by bind-s3.
+ (5) The C1 statement for E8, now UNCONDITIONAL given the cited inputs I1-I4, is in section 5 with every constant.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+1. THE COPY-BACK (task (1); shell sha256sum and greps; the same facts are machine-checked again in bind-s3.wls, section 4)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - The checksum files.  cd P/cluster/e8-lr-c1:
+   - "sha256sum -c results/OUTPUT-SHA256SUMS.txt": 15 of 15 OK (5 logs, VERDICT.txt, check-c1.m, 4 DONE markers, 4 result files);
+   - "sha256sum -c SHA256SUMS.txt": 16 of 16 OK (the shipped bundle).
+ - The bundle is unchanged.  SHA256SUMS.txt (ffad25ec) is byte-identical to that of the tarball c1-bundle/e8-lr-c1.tar.gz b9f66341 (also
+   P/scripts/e8-lr-c1.tar.gz b9f66341).  "diff -r c1-bundle/e8-lr-c1 <copy>" shows only added outputs: lists/, logs/*, results/*.
+ - The task code and inputs are the frozen ones:
+   - tasks/levi-S3/levi-S3.wls = cbd952ba = c1-pre's original (LR8C1 and the archive P/work/route2e8/lr8c1);
+   - data/e8-levi-3.m = f28d8e18 and e8-levi-4.m = f87586e3 = P/work/route2e8/s0/lr/data;
+   - e8-group-data.m = 4a106673 = P/scripts/data/e8.
+ - The two pinned files: results/levi-S3/out/levi-S3-result.m sha256 cd7902805ae1fd424b6b58b663323c8d8d4d915c8280c49be0006f8c1ee1cd93, and
+   logs/levi-S3.log sha256 66eea9aa6321747fe4ec94113ea7e233e14309195da743b98ef026cdfbc126ac.  Both equal the brief's values and VERDICT.txt.
+ - results/VERDICT.txt (f376ff2a): "VERIFIED  e8-lr-c1: S_3(Q, w) = w3 + R_3 PROVED by full expansion (task levi-S3: identity True, 12134
+   monomials, 483840 terms = the orbit's, swell 59082082; script cbd952ba, Levi f28d8e18, group 4a106673; levi-S3-result.m sha256 cd790280...,
+   logs/levi-S3.log sha256 66eea9aa...).  Tasks: levi-S3 PASSED; levi-S4 PASSED; levi-S4-ctl FAILED AS REQUIRED; levi-S3-ctl FAILED AS REQUIRED".
+ - The result fields:
+   - orbit 3, identity True, control "none";
+   - monomials 12134, orbitTerms = expandedTerms = peakPartialTerms = 483840, swell 59082082;
+   - block 500, maxSwell 200000, merge 10;
+   - scriptSha cbd952ba..., leviSha f28d8e18..., groupSha 4a106673... (full 64 hex, = the pins);
+   - secondsThisRun 1528.38, secondsEarlierRuns 0, maxMemMB 1130;
+   - five checkpoints; monHash af0e4642... (= the desktop's value in README-TASK.txt);
+   - 13.2.1 for Linux x86, node140, 15 Oct 2026 21:40:14.
+ - logs/levi-S3.log:
+   - "script .../e8-lr-c1/tasks/levi-S3/levi-S3.wls   sha256 cbd952ba...(full)";
+   - "PASS  input e8-levi-3.m is agent lr's file (sha256 f28d8e189a2640ed...)" and "PASS  input e8-group-data.m is the project's file (sha256
+     4a1066735fd39e54...)";
+   - the Levi-file lines; "no valid checkpoint: starting from block 1"; 304 blocks;
+   - "difference: 0  (5.1 s)"; "PASS  the orbit of omega_3 has the orbit size 483840 and distinct weights";
+   - "PASS  L2: S_3(Q, w) = s_3 + R_3 EXACTLY as Laurent polynomials in w_1..w_8 over Z[Q_1..Q_8] (full expansion of all 12134 monomials)";
+   - "PASS  L2: the expanded Levi form has exactly the orbit's terms (483840)";
+   - "wrote /users/<user>/TypeECRC/scripts/e8-lr-c1/results/levi-S3/out/levi-S3-result.m";
+   - "=== SUMMARY  checks: 7 passed, 0 failed;  run time 1528.4 s (earlier runs 0. s);  max memory 1130. MB" and "ALL CHECKS PASSED".
+   It has no FAIL line.  Its first four lines are wolframscript's "Failed to open configuaration file ... WolframScript.conf" (before the
+   kernel starts; harmless, NOTE N3).
+ - The controls fail ONLY the two L2 lines, with their CONTROL tags.  Both logs have exactly 2 FAIL lines, "FAIL  L2: S_i ... [CONTROL RUN:
+   one block skipped; this check MUST FAIL]" and "FAIL  L2: the expanded Levi form has exactly the orbit's terms (...)  [CONTROL RUN: MUST
+   FAIL]".  The other 5 checks PASS (input sha256, Levi file, terms, orbit), and the summary is SOME CHECKS FAILED with exit 1.
+   - levi-S3-ctl (S_3 itself, block 2 = monomials 205..344 skipped): difference 26450 terms; identity False; expandedTerms 498260.
+   - levi-S4-ctl: difference 31453 terms (= the desktop value).
+   The comparison of THE TASK is therefore not vacuous on its own orbit.
+ - levi-S4 (the regression, on 13.2.1, of LR8/a1's S_4 identity): ALL CHECKS PASSED, "difference: 0", 241920 terms, 176.6 s; DONE PASSED.
+ - The run itself.  The DONE markers and the SLURM logs: array job 11840854, check job 11840855.
+   - levi-S3 ran as job 11840856 on node140: "attempt 1 started normally", "checkpoints present: 0" at the start, exit 0, PASSED.
+   - The two controls: FAILED-AS-REQUIRED, exit 1.
+   - The check job: 87 passed (70 controls), 0 failed, VERIFIED.
+   - All .err files are empty.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+2. check-c1.wls RERUN ON THE COPY (task (2); EXACT checker, frozen ea41b5a2)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - The command.  I ran a byte copy (scripts/check-c1.wls = ea41b5a2, the copy-back's).  Rule 1 forbids running a script that lives under P.
+   It reads only root and writes only out:
+     bash "$R" 300 bind/scripts/check-c1.wls "root=G:/My Drive/Projects/TypeECRC/cluster/e8-lr-c1" "out=bind/check-rerun"
+   R = P/work/e6i/run-wl-par.sh.
+ - The result: logs/check-c1-rerun.log (144a34de).  Exit 0.  "=== SUMMARY  checks: 87 passed (70 of them controls), 0 failed", ALL CHECKS
+   PASSED, VERDICT VERIFIED.
+   - K0: the task script, the inputs and tasks.tsv.
+   - K1: 64 mutations of the expected records and logs, all rejected.
+   - K2: all four tasks as expected, plus 6 controls on the real records and logs.
+ - Comparison with the cluster's run (13.2.1, node144):
+   - the PASS/FAIL lines of the two logs are IDENTICAL;
+   - check-rerun/VERDICT.txt equals results/VERDICT.txt byte for byte up to the line ending (CRLF here, LF on Linux);
+   - check-rerun/check-c1.m equals results/check-c1.m except in "root", "date", "version", "machine".  Every task's status, sha256, seconds,
+     memory and the check counts are the same.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+3. THE C1 ASSEMBLY WITH THE S_3 RESULT BOUND (task (3); asm8-a.wls 90703e53, mode=bundle; cmp-asm.wls)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - The copy.  asm/asm8-a.wls is a byte copy of c1-asm/asm8-a.wls (90703e53, = the archive's).  asm/final/ is a byte copy of c1-asm/final/:
+   diff -r identical, 67 of 67 OK against SHA256-final.txt.  In mode=bundle the script reads only ROOT/final/ and the two S_3 files, and
+   writes only out/ (I read the code, lines 25-38, 199-234, 469-525).
+ - The run: logs/asm8-a-bundle-S3.log (d1e67f60), with
+     bash "$R" 540 bind/asm/asm8-a.wls mode=bundle "root=bind/asm" "out=bind/asm/out"
+          "leviS3=P/cluster/e8-lr-c1/results/levi-S3/out/levi-S3-result.m" "leviS3log=P/cluster/e8-lr-c1/logs/levi-S3.log"
+   Exit 0, 3.5 s, 115.5 MB.  "checks: 271 passed, 0 failed;  controls: 29 of 29 detected", ALL CHECKS PASSED, no FAIL line.
+   - A0s: the binder self-test, then "the S_3 result ... has identity -> True, control none, 12134 monomials, 483840 orbit and expanded terms,
+     swell 59082082, leviSha f28d8e18..., groupSha 4a106673..., scriptSha cbd952ba..." PASS, and "its log ... has the orbit line,
+     'difference: 0', both PASS L2 lines ..., ALL CHECKS PASSED, and no FAIL line" PASS.
+   - "C1 STATEMENT STATUS: UNCONDITIONAL, given the cited inputs I1-I4 (the S_3 Levi identity is bound: the Stanage task levi-S3 passed)".
+   - It wrote asm/out/e8-enclosures-t5.m 6afcd0bb6a1936ba3a907bb094117388057c874da121ed03a1429066fa0dca1d and asm/out/e8-enclosures-compact-t5.m
+     120d2e875323eeb9035d3cbdc3c3d5ba03edf321b32a76b819327764b1e82d62 (the sha256 printed in the log).
+ - The comparison: cmp-asm.wls (1966361568b233bf7f765a086c39ac936728773c35f2ae13d771248bd700f234; logs/cmp-asm.log 763ad64e).  30 passed,
+   0 failed, 7 of 7 controls, ALL CHECKS PASSED.  EXACT (=== on the loaded Associations).
+   - X0: LOC = c1-asm/data (40a067c1, 38f9b1b0) and SIM = c1-asm/dev/bundle-sim (9da14699, 49b8b5cb) have their recorded sha256.  The run of
+     record is as stated, and it printed the sha256 of the two NEW files compared.
+   - X1, NEW against LOC.  The fields that differ (exact file), EXACTLY:
+       statementStatus  "CONDITIONAL on H1(i = 3), ... (Stanage task levi-S3, prepared, not yet run), and on the cited inputs I1-I4"
+                        -> "UNCONDITIONAL, given the cited inputs I1-I4 (the S_3 Levi identity is bound: the Stanage task levi-S3 passed)";
+       S3               <|status PENDING, task|> -> <|status BOUND, the same task, resultFile, resultSha256 cd790280..., logFile,
+                        logSha256 66eea9aa..., date 21:40:14, machine node140, version 13.2.1|>;
+       assemblyMode     "local (provenance checks ... were made)" -> "bundle (provenance checks against the originals not available here;
+                        they were made in the local run of record)";
+       note, statement  LOC's text with the status string replaced, and nothing else (checked by StringReplace);
+       hypotheses       only the H1 line: "...: PENDING" -> "...: BOUND".
+     The compact file differs EXACTLY in statementStatus, S3status (PENDING -> BOUND), assemblyMode (local -> bundle) and note (status
+     replaced).
+     IDENTICAL (===) in the exact file: bounds, conventions, cornerOfLabel, inputs, labels, orderByModulus, rootCount, s0, s0Alt,
+     s0AltCertificate, s0Certificate, scripts, step5, t0, trackerOrder.  The same holds for every field of each of the nine bounds:
+     Epoly, Et0, Estar, Et, Et0Up6, EstarUp6, EtUp6, ell1, polydisc, c, lamstar, g, remainderLead, source, ...
+     IDENTICAL in the compact file: Epoly, Et0Up, EstarUp, EtUp, ell1, c, cAlongPathS, g, level, phaseOverPi, logLamStarCan, remainderLead,
+     s0, s0Alt, t0, labels, orderByModulus, cPairConstant, ...
+     So every bound, t0 = 5, s0 = 41043/500000, every ell1, the 35 Step-5 pairs, minSlack, the C-pair constant 98/25 and a_9 = -337500 are
+     unchanged.
+   - X2, NEW against SIM (bundle mode without the S_3 result): they differ only in the H1 status fields and texts, not in assemblyMode.  Also
+     LOC against SIM: only assemblyMode (c1-asm's claim, confirmed).
+   - X3: the constants printed from NEW equal c1-asm's statement table.  Every E_b(5) < 6.08e-5; minSlack >= 3.42054.
+   - X4 controls (altered in-memory copies of NEW, all detected): an Epoly coefficient + 10^-12; t0 = 6; an ell1 shifted by 2 pi i; a compact
+     EtUp + 10^-12; minSlack - 10^-9; S3 status back to PENDING; a statement text changed beyond the status.
+ - Run history: cmp-asm run 1 (logs/dev/cmp-asm-run1-printing.log) had the same 30 PASS lines and 7/7 controls.  Only the X3 table printed in
+   2D form; I replaced the printing by asm8-a's sfE and reran.  The PASS/FAIL lines are identical.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+4. THE S_3 BINDING OF RECORD: bind-s3.wls (task (4); closes v-final F2; EXACT)
+-------------------------------------------------------------------------------------------------------------------------------------
+v-final F2: asm8-a's A0s requires the S_3-specific lines but NOT (i) the log's own "script ... sha256" line, (ii) its "PASS  input
+e8-levi-3.m" line, (iii) that the log and the result come from the same run.  v-final's MOCK (S_4 header and input lines, S_3 L2 lines) was
+accepted.  asm8-a is frozen (90703e53).  I did not change it; bind-s3.wls checks these ties itself.
+
+The run: bind-s3.wls 9a0e311c40835d0f2606edb39af86af9c92924c294879c4f4f1e7a395d396731; logs/bind-s3.log a50189d5.  64 passed, 0 failed,
+28 of 28 controls, 4.9 s, ALL CHECKS PASSED.  Its last line: "S_3 BINDING ESTABLISHED: H1(i = 3) DISCHARGED (levi-S3-result.m cd790280...,
+logs/levi-S3.log 66eea9aa...)".  It reads P and LR8C1 (read only) and writes only bind/controls/ (23 altered copies).
+
+ P  THE FROZEN PINS (9 checks).
+    - The copy-back's task script, c1-pre's original and the archived copy are all cbd952ba.  The byte copies of asm8-a.wls (90703e53) and
+      check-c1.wls (ea41b5a2) used here are pinned.
+    - levi-S3.wls (cbd952ba) embeds the eight Levi pins, with e8-levi-3.m = f28d8e18... and e8-levi-4.m = f87586e3..., and groupSha =
+      4a106673...  It prints "PASS  input e8-levi-<i>.m" ONLY IF the FULL sha256 equals the pin; otherwise it exits 2 (the exact code lines
+      are checked, and sha = IntegerString[FileHash[f, "SHA256"], 16, 64]).  So the 16-hex prefix printed in the log certifies the full
+      sha256.
+    - asm8-a.wls and check-c1.wls pin the same values.
+    - The originals have them: P/work/route2e8/s0/lr/data/e8-levi-3.m, e8-levi-4.m, P/scripts/data/e8/e8-group-data.m.  So do the
+      copy-back's shipped copies.  LR8/a1 REPORT writes the full f28d8e18... and 4a106673...
+ B  THE REAL STANAGE OUTPUTS (20 tests + acceptance + consistency, all PASS).
+    R   The result record: orbit 3, identity True, control none, 12134 / 483840 / 483840 / 483840 / 59082082, block 500, maxSwell 200000,
+        merge 10, leviSha f28d8e18..., groupSha 4a106673..., scriptSha cbd952ba..., secondsEarlierRuns 0.
+    L1  The log's script line: sha256 (full) = the pin = the result's scriptSha.  The path is <root>/tasks/levi-S3/levi-S3.wls, and root
+        (from the log's outdir) ends in /e8-lr-c1.
+    L2  The two input lines, exactly once: e8-levi-3.m (f28d8e189a2640ed) and e8-group-data.m (4a1066735fd39e54).  They equal the result's
+        leviSha and groupSha and the pins.  There is no other input line.
+    L3  The Levi-file lines (key i = 3; 12134 terms).
+    L4  The orbit line, the only difference line "difference: 0", and the two PASS L2 lines, exactly once each.
+    L5  Exactly one "wrote" line, = the log's outdir + "/levi-S3-result.m".  outdir, datadir and ckptdir are the bundle's results/levi-S3/out,
+        tasks/levi-S3/data and results/levi-S3/ckpt, under the same root as the script.  The copied-back result sits at that relative path.
+    L6  7 PASS lines, no FAIL line, SUMMARY "7 passed, 0 failed", last line ALL CHECKS PASSED.  There is no RESUMED, TEST STOP, PILOT,
+        BUDGET, CONTROL or launcher-limit line.  The run started from block 1.  The launcher and args lines say orbit 3, with no
+        control/limit/stopAfter/resume argument.
+    T1-T8  THE LOG AND THE RESULT ARE ONE RUN:
+        T1  the log's "S_3: 12134 monomials ... total swell 59082082 ... monomial-list hash" = the result's monomials, swell and monHash;
+        T2  the five checkpoint lines = the result's checkpoints: blocks 32, 88, 158, 222, 277; terms 166075, 229540, 367148, 367552,
+            440614; MB exactly; write seconds within 0.02 (equal here);
+        T3  the block plan (304 blocks) and the last block line;
+        T4  the expansion (1495.6), orbit-sum (18.1) and comparison (5.1) seconds = the result's values rounded to 0.1, and the term counts;
+        T5  the SUMMARY run time 1528.4 s against secondsThisRun 1528.38; earlier runs 0; memory 1130 MB;
+        T6  the header's machine (node140) and version (13.2.1) = the result's;
+        T7  the header's start, 21:14:46, plus 1528.38 s = the result's date, 21:40:14 (within 2 s);
+        T8  the start marker logs/levi-S3.log.started: "started Thu 15 Oct 2026 21:14:46 on node140, Wolfram 13.2.1 ...".
+    V1-V5  THE RECORDS THAT NAME THE FILES:
+        V1  VERDICT.txt: one VERIFIED line; its two sha256 = the files' sha256 = cd790280..., 66eea9aa...; all four tasks as expected;
+        V2  the DONE marker: PASSED, host node140, exit 0, with the two sha256;
+        V3  OUTPUT-SHA256SUMS.txt lists the two files, VERDICT.txt and DONE with their sha256;
+        V4  the cluster's check-c1.m and the desktop rerun's check-c1.m: verified, levi-S3 PASSED with the two sha256, 0 failed;
+        V5  the new e8-enclosures-t5.m: S3 BOUND, with resultSha256 and logSha256 = VERDICT's (v-final F1 step (4)); statementStatus
+            UNCONDITIONAL in both new files, and S3status BOUND in the compact one.
+    Consistency: asm8-a's S_3 predicates (s3Expected, s3LinesNeeded, s3ResultOK, s3LogOK, copied verbatim with the pins substituted) accept
+    the real pair, as in the run of section 3.
+ K  CONTROLS (28, each rejected by the TARGETED test; the log line lists every test that rejects it).
+    Altered copies of the log:
+      K01  the script sha256 replaced: L1.
+      K02  the e8-levi-3.m input line replaced by the e8-levi-4.m line: L2.
+      K03  the group line removed: L2.
+      K04  PASS L2 turned into FAIL: L4, L6.
+      K05  the second L2 line removed: L4, L6.
+      K06  the wrote line naming the CONTROL result: L5.
+      K07  the wrote line removed: L5.
+      K08  a RESUMED line inserted: L6.
+      K09  a checkpoint's term count + 1: T2.
+      K10  the header's machine changed: T6.
+      K11  one hex digit of the monomial hash changed: T1.
+      K12  the expansion seconds changed: T4.
+      K13  ONE byte changed in a progress line.  Setup checks: exactly one byte differs, and every R/L/T test still holds.  Rejected by
+           V1-V5 only: the sha256 binding is what fixes the bytes.
+    Altered copies of the result, each written at the mirrored relative path results/levi-S3/out/levi-S3-result.m:
+      K14  secondsThisRun + 30: T5, T7.
+      K15  a checkpoint time 1.31 -> 1.38: T2.
+      K16  machine -> node144: T6, T8, V2.
+      K17  leviSha = the S_4 pin: R, L2.
+      K18  ONE byte of the note changed.  Setup checks: one byte differs, all other fields are equal, and every R/L/T test still holds.
+           Rejected by V1-V5.
+    Genuine pairs that must not bind:
+      K19  the real S_3 CONTROL log with the real result: L4, L6, T2 (and others).
+      K20  the real S_3 log with the real CONTROL result: R, T2.
+      K21  the real levi-S4 pair: R, L2, L4, T1.
+      K22  v-final's MOCK (dc404206..., built from the bundle's S_4 dry run): ACCEPTED by asm8-a's verbatim predicates (a check: F2
+           reproduced) and REJECTED here by L2, T1, T2 (also L1, L3, L5, L6, T3, T4, T8, V1-V5).
+    Altered records:
+      K23  the result sha256 in VERDICT.txt changed: V1.
+      K24  VERDICT.txt with the log sha256 of levi-S3-ctl.log: V1.
+      K25  VERDICT.txt saying NOT VERIFIED: V1.
+      K26  DONE saying FAILED: V2.
+      K27  the assembly file with the CONTROL result's sha256: V5.
+      K28  the local PENDING file of record as the assembly file: V5.
+ - Run history.  bind-s3 run 1 (logs/dev/bind-s3-run1-K18-location.log, script logs/dev/bind-s3-run1-script-b21ba93a.wls.txt): every P and B
+   check passed and 28/28 controls were detected, but ONE setup check FAILED.  The check was "K18 (setup): every R/L/T test still holds on
+   the one-byte result copy".  Its cause was the control, not the binding: the copy sat at controls/K18-res-one-byte.m, and L5 requires the
+   result file at the relative path results/levi-S3/out/levi-S3-result.m.
+   Fix: the altered RESULT copies (K14-K18) are written at controls/<name>/results/levi-S3/out/levi-S3-result.m.  L5 is unchanged and no
+   check was weakened.  In run 2 (the run of record) each of K14-K17 is rejected by exactly its targeted tests (plus V1-V5).
+ - What this closes:
+   - v-final F2: the script line (L1), the input line (L2), and the same run (T1-T8);
+   - the brief's (4): the input lines against leviSha, groupSha and the pins (P, L2); the PASS L2 lines (L4); the wrote line (L5); the
+     VERDICT sha256 (V1);
+   - v-final F1's procedure, all four steps: (1) section 1; (2) section 2; (3) section 3; (4) V5.
+   The binding of record for H1(i = 3) is therefore asm8-a mode=bundle (A0s; section 3) TOGETHER WITH bind-s3.wls.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+5. THE C1 STATEMENT FOR E8, NOW UNCONDITIONAL (given the CITED inputs I1-I4)
+-------------------------------------------------------------------------------------------------------------------------------------
+NOTATION
+ - s = e^{-t/2}; X(t) = xi + t d, with <alpha_k, xi> = -2 pi i marks_k/120, marks = (2,4,6,5,4,3,2,3), d = (2,1,1,2,1,1,1,3).  Project
+   labelling: chain 1-..-7, node 8 on 3.
+ - Q_k = e^{-<alpha_k, X(t)>} = e^{i pi marks_k/60} s^(2 d_k):
+     Q1 = e^{i pi/30} s^4,  Q2 = e^{i pi/15} s^2,  Q3 = e^{i pi/10} s^2,  Q4 = e^{i pi/12} s^4,
+     Q5 = e^{i pi/15} s^2,  Q6 = e^{i pi/20} s^2,  Q7 = e^{i pi/30} s^2,  Q8 = e^{i pi/20} s^6;
+   r = e^{i pi/20} s (r^2 = Q3).
+ - D(Lambda; t) := Disc(u(X(t)) - Lambda e_3), where Disc in Z[y_1..y_8] satisfies Disc(u(X')) = Delta(X') and u are the fundamental
+   characters.  That D is the polynomial the validated tracker follows is I4.
+ - The first-order logs (principal Log): ell1_b(t) := L_b t + i pi phaseOverPi_b + log lambda*_b + Log(1 + c_b(t)), with
+   exp(ell1_b) = kappa_b lambda*_b (1 + c_b) and kappa_b = e^{<varpi_b, X(t)>}:
+   label 6  (C-)    199 t - (113/12) i pi  + 2 Log(1 - r)          + Log(1 - r (Q2 + Q4 + Q8))   g = 5/2
+   label 1  (C+)    199 t - (113/12) i pi  + 2 Log(1 + r)          + Log(1 + r (Q2 + Q4 + Q8))   g = 5/2
+   label 4' (E2&E1) 200 t - (569/60) i pi  + i pi - log 4          + Log(1 - Q1/2 - 2 Q2)        g = 2
+   label 5  (E4&E5) 201 t - (19/2) i pi    + i pi - log 4          + Log(1 - 2 Q4 - Q5/2)        g = 2
+   label 3' (p8)    202 t - (142/15) i pi  + i pi - log 4          + Log(1 - 2 Q8)               g = 4
+   label 4  (E5&E6) 203 t - (289/30) i pi  - log(27/4)             + Log(1 - 3 Q5/2 - 2 Q6/3)    g = 2
+   label 2' (p1)    204 t - (191/20) i pi  - log(27/4)             + Log(1 - 3 Q1/2)             g = 3
+   label 3  (E6&E7) 206 t - (587/60) i pi  + i pi - log(256/27)    + Log(1 - 4 Q6/3 - 3 Q7/4)    g = 2
+   label 2  (p7)    210 t - (119/12) i pi  - log(3125/256)         + Log(1 - 5 Q7/4)             g = 2
+   (lambda*_b = (1 -+ r)^2, -1/4, -1/4, -1/4, 4/27, 4/27, -27/256, 256/3125.  The file's ell1 Functions, printed in logs/print-consts.log, are
+   the same expressions with the phases combined: e.g. 4' has -(509/60) i pi = -(569/60) i pi + i pi.)
+
+LEMMA (E8, lem:E6Iencl (a), (b) for t >= t0 = 5; s0 = 41043/500000 > e^{-5/2}, certified).
+For each label b there is a polynomial E_b(t) = sum_n E_{b,n} s^n in s = e^{-t/2}, with non-negative rational coefficients and all
+exponents n >= 2 g_b (exact: bind/asm/out/e8-enclosures-t5.m = c1-asm/data/e8-enclosures-t5.m in every bound).  Rounded UP to 8
+significant digits it is dominated by (e8-enclosures-compact-t5.m):
+   6, 1 (C-+)  1.8850442 s^5 + 5.6774686 s^6 + 9.1633498 s^7 + 14.123930 s^8 + 16.953918 s^9 + 18.060658 s^10 + 24.728128 s^11
+               + 34.456747 s^12 + 40.872645 s^13 + 64.885972 s^14 + 99.415468 s^15
+   4' (E2&E1)  1.0249292 s^4 + 35.539913 s^6 + 72.274078 s^8 + 262.72695 s^10 + 503.82346 s^12
+   2' (p1)     1.5001715 s^6 + 1.6876929 s^8 + 46.130272 s^10 + 81.665583 s^12 + 111.94821 s^14
+   5 (E4&E5)   0.43760683 s^4 + 1.8126257 s^6 + 1.6597288 s^8 + 736.77378 s^10 + 5064.3840 s^12
+   4 (E5&E6)   0.40210666 s^4 + 0.81172757 s^6 + 3.1494381 s^8 + 2463.7449 s^10 + 43054.785 s^12
+   3 (E6&E7)   0.35744611 s^4 + 1.3741847 s^6 + 3094.7117 s^8 + 20747.310 s^10 + 166068.09 s^12
+   2 (p7)      1.3000911 s^4 + 5.7754189 s^6
+   3' (p8)     2.0000013 s^8 + 2.0000013 s^10 + 7.0000044 s^12 + 56.218625 s^14 + 25.245568 s^16
+It satisfies E_b(t) <= E*_b e^{-g_b t} for t >= 5, where E*_b = E_b(s0)/s0^(2 g_b) (exact rational, here rounded up).  The following hold
+for every t >= 5:
+ (a) The nine closed sets D_b(t) := exp(ell1_b(t) + closed disc(0, E_b(t))) are pairwise disjoint, and each contains exactly one root u_b(t)
+     of D(.; t).  These nine roots are all the roots, they are simple, and D(Lambda; t) = -337500 prod_b (Lambda - u_b(t)).  The sets are
+     ordered by modulus: every point of D_c(t) has larger modulus than every point of D_b(t) when b precedes c in
+     6 < 1 < 4' < 5 < 3' < 4 < 2' < 3 < 2.
+ (b) The root u_b(t) depends continuously on t in [5, infinity).  For every continuous logarithm ell_b of u_b on [5, infinity) there is an
+     integer N_b with
+        ell_b(t) = ell1_b(t) + 2 pi i N_b + theta_b(t),   |theta_b(t)| <= E_b(t) <= E_b(5) < 10^-4   (t >= 5),
+     and E_b(t) <= E_b(t1) for t >= t1.  The constants (exact rationals rounded UP to 6 digits; s0(t1) certified >= e^{-t1/2}: s0(21/4) =
+     72441/10^6, s0(11/2) = 63929/10^6, s0(23/4) = 28209/(5 10^5), s0(6) = 49789/10^6):
+        b    corner  g     E*_b       E_b(5)       E_b(21/4)    E_b(11/2)    E_b(23/4)    E_b(6)
+        6    C-      5/2   2.42149    9.02459e-6   4.68861e-6   2.44467e-6   1.27880e-6   6.70757e-7
+        1    C+      5/2   2.42149    9.02459e-6   4.68861e-6   2.44467e-6   1.27880e-6   6.70757e-7
+        4'   E2&E1   2     1.26777    5.75592e-5   3.34167e-5   1.95659e-5   1.15377e-5   6.84252e-6
+        5    E4&E5   2     0.450132   2.04370e-5   1.23173e-5   7.43437e-6   4.49246e-6   2.71692e-6
+        3'   p8      4     2.01382    4.15119e-9   1.52484e-9   5.60288e-10  2.05953e-10  7.57151e-11
+        4    E5&E6   2     0.408562   1.85496e-5   1.12038e-5   6.77565e-6   4.10127e-6   2.48374e-6
+        2'   p1      3     1.51367    4.63067e-7   2.18260e-7   1.02931e-7   4.85663e-8   2.29210e-8
+        3    E6&E7   2     0.513902   2.33323e-5   1.24751e-5   6.95201e-6   3.99037e-6   2.33635e-6
+        2    p7      2     1.33901    6.07938e-5   3.66370e-5   2.21096e-5   1.33581e-5   8.07726e-6
+ The separations behind (a), for t >= 5:
+   - the 35 level pairs have slack >= 3.42054 in log-modulus (smallest: C-+/E2&E1);
+   - the C pair: min log|D_1(t)| - max log|D_6(t)| >= LB(s0) s >= (98/25) e^{-t/2}, with LB(s0) = 3.92788;
+   - the 2 pi i lifts of one label are disjoint since E_b(5) < 10^-4 < pi.
+ (Not part of C1, and stage C2: the values of N_b and the link with the validated-tracker certificate at t1 in [5, 6], the analogue of
+ lem:E6Iencl (c).  N_b is known only numerically: (0, 8, 7, 7, 7, 8, 7, 7, 7) in tracker order 1, 2, 2', 3, 3', 4, 4', 5, 6.)
+
+KIND AND STATUS.  EXACT certified computation together with HAND steps, as in E6's lem:E6Iencl and E7's lr7c1:
+ Step 1  exact reduction, c1-pre steps156-a.wls be529ee8.  Its last missing input, H1(i = 3) -- the Levi identity S_3(Q, w) = w3 + R_3 as
+         Laurent polynomials in w_1..w_8 over Z[Q_1..Q_8] -- is now EXACT:
+         - full expansion of all 12134 monomials (59,082,082 generated terms) by levi-S3.wls cbd952ba on Stanage, Mathematica 13.2.1;
+         - the difference from the independently computed orbit sum is 0, with 483840 terms on both sides;
+         - non-vacuous: the same comparison with one block skipped fails on S_3 itself (26450 terms);
+         - the regression levi-S4 reproduces LR8/a1's S_4 identity on 13.2.1;
+         - bound by sha256: asm8-a A0s and bind-s3 (sections 3, 4).
+ Steps 2-4  wall maps, Brouwer self-maps and the value certificates of the nine corners: CERTIFIED-LOCAL corner files, pinned and bound to
+         passing logs of record in asm8-a A0.  The runs: c8n-a/-b, cub-a/-b, c1qi-a/-b, a3-a/-b/-d, c1a4-a/-b, all regenerated byte for byte
+         by v-ver and v-att.
+ Step 5  disjointness and the root count: asm8-a A3, plus c1-pre's steps156-b/-d.
+ Step 6  continuity and the lifts: HAND (c1-asm REPORT section 4); its constants are checked in asm8-a A3.
+ Reviews: v-ver and v-att RIGOROUS, v-final RIGOROUS (its MINOR F1 and its NOTE F2 are closed here).
+
+THE REMAINING CITED INPUTS (used, not re-proved in C1's runs; each proved or recorded elsewhere):
+ I1  Lemma 0 of LR8/a1 (F0, HAND): on the fibre, the character family equals the orbit-sum family.  It uses the unitriangularity of the
+     tracker's u_i over the orbit sums (USTRUCT (A2), EXACT).
+ I2  Disc in Z[y_1..y_8] with Disc(u(X')) = Delta(X') = prod over the 240 roots (1 - e^{<beta, X'>}) (Bourbaki VI.3.4; Z[P]^W =
+     Z[u_1..u_8]).  This is lem:E8Icover (a), LR8/pl/PL-E8-notes.txt 7448dfcc Lemma 1.4, reviewed by LR8/v-rev.  C1 uses only the
+     direction "a fibre point on a wall gives a root of D".
+ I3  The group data e8-group-data.m 4a106673; LR8/a1's Levi identities S_i = s_i + R_i for i != 3 (full expansion in LR8/a1, bound by
+     sha256); the corner table LR8/a1/e8-corners.m 05571af1 (checked in asm8-a A1 against the brief and for internal consistency).
+     (S_3 is no longer cited: it is the bound Stanage identity above.)
+ I4  The certified coefficient files: exact 6d98e6c6 via CRT, whose bound rests on the user's T_k data as an input (d0 coef-REPORT:88);
+     balls 28904148.  They are needed ONLY to identify D with the polynomial the validated tracker follows (needed by C2), and for the value
+     a_9 = -337500 in "D = -337500 prod (Lambda - u_b)".  The value a_9 is also forced by (a): a_9 = -1/prod_p lambda*_p(r = 0).  (a) and (b)
+     as stated for D := Disc(u(X(t)) - Lambda e_3) do not need I4.
+ Not used by C1 as assembled: H-C3 / D-11 ("the E8 curve is the characteristic polynomial", an input of the stage-3 programme).  It is not
+ among the inputs of c1-pre or c1-asm.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+6. NOTES (no CRITICAL, MAJOR or MINOR finding)
+-------------------------------------------------------------------------------------------------------------------------------------
+ N1 NOTE (costs; the lesson on measured rates).
+    - levi-S3 on Stanage took 1528.4 s (25.5 min), 1130 MB.  Its expansion ran at 2.531e-5 s per generated term, against the desktop's
+      measured 1.56-2.07e-5.
+    - levi-S4 took 176.6 s, against the desktop's 122.5-127.7 s: Stanage was about 1.4 times SLOWER per kernel for this Expand workload.
+    - So the README's alternative "0.76 x the desktop (e8-coef) -> 12-21 min" did NOT hold.  Its main projection, 16-27 desktop-kernel min,
+      did hold (25.5 min), and the inferred 1-2 GB memory held (1.13 GB).
+    - levi-S3-ctl took 1291.2 s and 1086 MB.
+    For later E8 Stanage bundles of this kind: budget about 1.4 x the desktop per-kernel time (measured here on S_4; one node type each,
+    nodes 140-144).
+ N2 NOTE: lists/ holds two submission lists (20261015-211302.lst, -211436.lst) with the same four tasks, but the copy-back has only one array
+    job (11840854) and one check job (11840855).  Every task ran once ("attempt 1 started normally", "checkpoints present: 0").  So the first
+    submission produced no job in this record (refused or cancelled before running; not visible here).  No effect.
+ N3 NOTE: every Stanage log starts with four lines "Failed to open configuaration file at path: /users/<user>/.config/Wolfram/WolframScript/
+    WolframScript.conf" from wolframscript, before the launcher line.  They are harmless.  They do not start with "FAIL", so no binder counts
+    them.  bind-s3 prints them as INFO.
+ N4 NOTE: README's caveat that monHash may differ between 13.0 and 13.2.1 did not materialise: af0e4642... in both.  So the monomial list is
+    the same on both versions.  The S_4 control's difference (31453 terms) also equals the desktop's.
+ N5 NOTE (process): the binding of record of H1(i = 3) is the pair asm8-a mode=bundle (A0s) + bind-s3.wls.  A later packaging could fold
+    bind-s3's L1, L2, L5 and T tests into asm8-a's A0s, as a new frozen version with its own run.  Optional; not needed now.
+ N6 NOTE (archive): this folder lives in the session scratchpad.  Archive it with lr8c1 (main session).  bind-s3.wls and cmp-asm.wls locate
+    LR8C1 as bind/../.. and read P by absolute path.  bind-s3 writes bind/controls/: rerun it from a copy once archived under P.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+7. FILES, RE-RUNNING, COSTS
+-------------------------------------------------------------------------------------------------------------------------------------
+ Scripts (ASCII; brackets checked with P/work/e8/brackets.pl):
+   scripts/bind-s3.wls       9a0e311c40835d0f2606edb39af86af9c92924c294879c4f4f1e7a395d396731  the S_3 binding of record (section 4)
+   scripts/cmp-asm.wls       1966361568b233bf7f765a086c39ac936728773c35f2ae13d771248bd700f234  the output comparison (section 3)
+   scripts/check-c1.wls      ea41b5a2682e72d7871989424311d8116ee6c83897b1364fd3c0bf1b884834ea  byte copy of the bundle's checker
+   scripts/print-consts.wls  6302ec296353edce2a70972e70700f867cacd5f97eca0673d986cf51f5f597a8  diagnostic print, no checks
+   asm/asm8-a.wls            90703e53970125e9f82d42ac734e935c078f1556ec4c19c3e6ca9aef0362e2ea  byte copy of c1-asm's, with asm/final/ (67 files)
+ Logs:
+   logs/check-c1-rerun.log    144a34de...  87 passed (70 controls), 0 failed, VERIFIED, 2.6 s
+   logs/asm8-a-bundle-S3.log  d1e67f60...  271 passed, 0 failed, 29/29, UNCONDITIONAL, 3.5 s
+   logs/cmp-asm.log           763ad64e...  30 passed, 0 failed, 7/7, 2.3 s
+   logs/bind-s3.log           a50189d5...  64 passed, 0 failed, 28/28, 4.9 s
+   logs/print-consts.log      5c1b6501...  diagnostic
+   logs/dev/                  cmp-asm-run1-printing.log 445f3353; bind-s3-run1-K18-location.log 87002ee2 (1 setup FAIL, section 4) and
+                              its script bind-s3-run1-script-b21ba93a.wls.txt
+ Data:
+   asm/out/e8-enclosures-t5.m          6afcd0bb6a1936ba3a907bb094117388057c874da121ed03a1429066fa0dca1d  (C1 exact file, status UNCONDITIONAL)
+   asm/out/e8-enclosures-compact-t5.m  120d2e875323eeb9035d3cbdc3c3d5ba03edf321b32a76b819327764b1e82d62  (compact file, S3status BOUND)
+   check-rerun/VERDICT.txt 812fe217, check-rerun/check-c1.m be361dc8 (the desktop re-check)
+   controls/ (23 altered copies made by bind-s3.wls; never bind or ship them)
+   SHA256SUMS.txt (every file of this folder except REPORT.txt, SHA256SUMS.txt and asm/final/, which has its own SHA256-final.txt)
+ Inputs (read only):
+   P/cluster/e8-lr-c1:
+     - results/levi-S3/out/levi-S3-result.m cd790280, logs/levi-S3.log 66eea9aa;
+     - results/VERDICT.txt f376ff2a, results/OUTPUT-SHA256SUMS.txt, results/check-c1.m 08ff9dfe;
+     - results/levi-S3/DONE fb65866c, logs/levi-S3.log.started;
+     - the control and S_4 logs and results, SHA256SUMS.txt ffad25ec, tasks/levi-S3/* (cbd952ba, f28d8e18, f87586e3, 4a106673).
+   LR8C1:
+     - c1-asm/asm8-a.wls 90703e53 and final/;
+     - c1-asm/data (40a067c1, 38f9b1b0), c1-asm/dev/bundle-sim/c1-asm/data (9da14699, 49b8b5cb);
+     - c1-pre/stanage/levi-S3/levi-S3.wls cbd952ba;
+     - v-final/mock/MOCK-NOT-A-RESULT (result dc404206...).
+   P: work/route2e8/s0/lr/data/e8-levi-3.m, -4.m; scripts/data/e8/e8-group-data.m; work/route2e8/lr8/a1/REPORT.txt;
+      work/route2e8/lr8c1/c1-pre/stanage/levi-S3/levi-S3.wls.
+ Re-run (Git Bash; R = "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh"; B = this folder; C = P/cluster/e8-lr-c1), in this order:
+   bash "$R" 300 "$B/scripts/check-c1.wls" "root=$C" "out=$B/check-rerun" > "$B/logs/check-c1-rerun.log" 2>&1
+   bash "$R" 540 "$B/asm/asm8-a.wls" mode=bundle "root=$B/asm" "out=$B/asm/out" "leviS3=$C/results/levi-S3/out/levi-S3-result.m" \
+        "leviS3log=$C/logs/levi-S3.log" > "$B/logs/asm8-a-bundle-S3.log" 2>&1
+   bash "$R" 300 "$B/scripts/cmp-asm.wls" > "$B/logs/cmp-asm.log" 2>&1
+   bash "$R" 300 "$B/scripts/bind-s3.wls" > "$B/logs/bind-s3.log" 2>&1
+ Kernel time: about 25 s in all, one kernel at a time:
+   - check-c1 2.6 s;
+   - asm8-a 3.5 s;
+   - cmp-asm 2 x 2.5 s;
+   - bind-s3 2 x 5 s;
+   - print-consts about 1 s.
+ No Stanage task.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+8. OPEN ITEMS (none is part of C1)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - C2: the labels and lift integers N_b and the link with the validated-tracker certificate at t1 in [5, 6] (the analogue of
+   lem:E6Iencl (c)); it needs I4.  E_b(t1) for t1 = 5, 21/4, 11/2, 23/4, 6 is in the files.
+ - C3: stability for t >= 5.
+ - Optional, carried: certify the collision types at E2&E1 and p1 (c1-asm N2); sharpen the node E_b; obtain a t0 below 5; fold bind-s3 into
+   asm8-a (N5).
+ - Archive post-s3/bind with lr8c1 into the project (main session); write the E8 lemma into the draft (the user's procedure, not started).

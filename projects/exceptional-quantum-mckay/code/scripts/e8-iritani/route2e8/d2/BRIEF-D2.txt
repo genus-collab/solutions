@@ -1,0 +1,105 @@
+BRIEF-D2 -- E8 IRITANI FORM, PART A, DAY 2: THE MINOR-FIX ROUND (11 Oct 2026, desktop, session 982b2be2)
+SP = <scratch>/scratchpad
+E8D1 = SP/e8d1 (day 1, the record: READ ONLY for you; never change a file there)     E8D2 = SP/e8d2 (this round)
+PROJECT = G:/My Drive/Projects/TypeECRC (READ ONLY)
+
+0. THE USER'S DECISIONS (11 Oct 2026)
+D1  t-list of e8-thim-trk CONFIRMED as proposed on day 1: 1/1000, 233/1000, 12/25, 4/5, 11/10, 3/2, 5/2, 3, 4 (E8D1/trk tlist.txt, unchanged).
+D2  e8-thim-trk SCOPE: the nine distinct classes, i.e. each label at its LOWEST level, plus label 1 at its second level:
+      1 L0, 3' L8, 5 L8, 3 L10, 4' L10, 2' L17, 4 L35, 6 L35, 2 L49   and   1 L26      (ten classes; 9 t each = 90 tasks + the selftest)
+    The other seven classes of the 17 are 2 pi i-translates of these (day-1 classes review M7: the class at level k0 + 2D is the k0 class
+    translated by 2 pi i D) and are NOT integrated; the level comparison C3 runs on label 1 (L0 against L26) only.
+    e8-thim-classes still computes ALL 17 class files (cheap; its own C3 checks the translation for every pair; the tracker needs all 17).
+D3  The minor-fix round: fix the open MINOR findings of the final day-1 reviews of the roles classes, trk and checks (lists in section 2);
+    each change retested; NO check weakened.  The tracker's minor findings are NOT in this round (they go into the tracker's next stage).
+D4  Pilot of e8-thim-classes: optional; the README recommends "bash submit.sh all" as the first submission (the whole run is 15-25 min).
+
+1. WHAT EXISTS (all in E8D1; the archive copy is PROJECT/work/route2e8/d1/)
+  classes: E8D1/classes (REPORT.txt; bundle/e8-thim-classes = the build folder; out/e8-thim-classes.tar.gz sha256 75060d35...; src/, tests/,
+           tools/, logs/; the validation class out/classes/e8thim-class-5-L8.m); final review E8D1/review-classes-r1/REPORT.txt (M1-M8).
+  trk:     E8D1/trk (REPORT.txt; bundle/e8-thim-trk; out/e8-thim-trk.tar.gz sha256 0da32e59... = the version reviewed in round 2; tests/, tools/,
+           src/, logs/); fix report E8D1/fix-trk-r1/REPORT.txt; final review E8D1/review-trk-r2/REPORT.txt (N1-N5); round-1 review
+           E8D1/review-trk-r1/REPORT.txt (MN1-MN5: check which the fix round already settled).
+  checks:  E8D1/checks (REPORT.txt; coef/ = the e8-coef working tree; out/e8-coef.tar.gz version 2 sha256 4412e65b...; out/d8/ = D8's script
+           e8track-curvecheck.wls and logs; tests/, logs/); final review E8D1/review-checks-r1/REPORT.txt (MINOR-1..7) with its probes in
+           E8D1/review-checks-r1/ (tests/rv-mkfix.wls, rv-crit-indep.wls; logs/rv-crt-probes.log).
+  The bundle anatomy and test practice: E8D1/BRIEF-D1.txt section 2 and SP/e8d0/BRIEF-D0.txt section 1 (read both).
+  Stanage run 1 copy-backs (READ ONLY): PROJECT/cluster/e8-run1/ (e8-coef residues, e8-track state and checkpoints, e8-thim-basis);
+  PROJECT/cluster/e8-thim-fix2/ (the completed e8-thim-basis).  A local unpack of the run-1 tarball is SP/run1/ (same files).
+
+2. THE ROLES (one agent each, in parallel; each starts by copying what it needs from E8D1/<role> to E8D2/<role>/ and works only there)
+
+ROLE classes  -- the e8-thim-classes bundle, version for submission
+  (a) tsamples.txt = the 13 default times and the six new times of D1:
+        1/10000 1/1000 1/4 1/2 3/4 1 5/4 3/2 2 3 5 10 20 233/1000 12/25 4/5 11/10 5/2 4
+      Its comment: the t-list CONFIRMED by the user on 11 Oct 2026 (remove the "BEFORE SUBMITTING: add ..." instruction, keep the FORCE note).
+  (b) The review's M1-M8 (E8D1/review-classes-r1/REPORT.txt), each fixed without weakening:
+      M1 the critical-point check is RELATIVE: say so in the check text, the header, the README and the REPORT.
+      M2 the three vacuous controls (q quarter-turn, missing requested time, "ell_b + i pi is not a lift"): make each inject its defect into
+         the REAL data path (e8cQStep and the qMaxRatio aggregation; the time reduction; the lift test) so that it could fail.
+      M3 the canonical time of the collection's C4: use 2 (E7's value; the last class event over the nine distinct classes lies in
+         (1.31511, 1.35081], day-1 trk survey and the trk reviewer's rv-geom logs).  This is a strengthening; say so.
+      M4 the README: the pilot's collection fails BY DESIGN (C1, C3 and the C4 control need the other classes); the pilot is optional; the
+         recommended first submission is "bash submit.sh all" (D4).
+      M5 regenerate the shipped reference class 5 L8 with the final tsamples.txt (desktop, one run of about 800-1000 s, limit 1800 s), so
+         that C5 compares like with like; ship it; say in the README what C5 compares.  (The trk reviewer's rv-ins logs showed that inserting
+         the new times keeps the event order and the final bends: cite them; the regenerated reference is the check.)
+      M6 the munfl text: two emitting rows (row 764 at t = 5.7605, u_5 = 5.212e307; row 820 at t = 8.55, u_6 = 1.5746e308); show the loss
+         estimate at row 820 is unaffected, as at row 764 (a short run), and correct README and REPORT.
+      M7 say in the README and in the collection's header that C3 is an identity by construction (the translation by 2 pi i D) and is kept as
+         a check of the implementation and of rounding.
+      M8 C1 must compare the library versions ("library", "classLib") it claims to compare; add the comparison, with a control.
+  (c) Tests, each with its log: the day-1 tests (tests/standin-test.sh, tests/jobtest.sh, tests/collecttest.sh, tests/trkcompat.sh at
+      t = 1/1000 AND at one new time, e.g. 233/1000, in TEST mode, on the regenerated class), pack.sh (the shared files byte-identical to
+      e8-thim-basis fix round 2), a fresh unpack of the final tar with the stand-in tests run from it; SHA256SUMS.txt; sha256 of the tar.
+  Deliver E8D2/classes/out/e8-thim-classes.tar.gz (+ .sha256) and E8D2/classes/REPORT.txt.
+
+ROLE trk  -- the e8-thim-trk bundle for the scope D2
+  (a) tlist.txt: unchanged times; its header says CONFIRMED by the user on 11 Oct 2026.
+  (b) classes.txt = the ten classes of D2 (in the file's format); make-tasks.sh; tasks.tsv; the pilot stays 6 L35.  get-classes.sh copies the
+      class files classes.txt lists (after the classes' collection passed, sha256 against its inventory, every t-list time present).
+  (c) C3 on label 1: the whole-bundle collection compares 1 L0 with 1 L26 at every t, mandatory (at least one comparison, as now).  State in
+      the README and the REPORT the EXACT relation C3 tests between the thimble at (label, k0 + 2D) and at (label, k0), and derive it from the
+      class translation (classes review M7) and the integrand: this relation is what gives the seven classes not integrated, so write it as a
+      statement with its hypotheses, for the write-up, and say that C3 checks it numerically on label 1 only.
+  (d) The final review's N1-N5 (E8D1/review-trk-r2/REPORT.txt): N1 is settled by the scope (label 1 at two levels): show it with the
+      synthetic whole-bundle collection test; N2 store the class file's sha256 in each result and compare it in C1 (control: a changed class
+      file under an old result fails C1), get-classes.sh refuses when results or checkpoints exist and the destination is absent OR different,
+      the README says to move logs aside too; N3 de-duplicate ids in submit.sh; N4 the README says how to clear a TEST result; N5 the t regex
+      (no "4/1" beside "4", no "0").  Also any MN1-MN5 of round 1 that fix round 1 left open (MN5: the README line on t = 4, citing the
+      round-2 reviewer's t = 5 run: Rc 4.148e456, 23.886 digits lost, no munfl).
+  (e) Cost and wall time for the ten classes from the model TSV (per t, total, the longest task, the wall time at 20 kernels by the
+      reviewer's submit-order simulation), the pilot unchanged; the README's OPTIONS section replaced by the decision D2.
+  (f) Tests, each with its log: stand-ins (all, extended for N2-N5), the renumbering test, job.sbatch with the real class 5 L8 (limit 540),
+      the collection tests including a synthetic WHOLE-bundle run for the ten-class scope that passes with C3 on label 1, and its control (one
+      label-1 L26 value perturbed: C3 fails), pack (shared files identical to fix round 2), a fresh unpack with the tests run from it.
+  Deliver E8D2/trk/out/e8-thim-trk.tar.gz (+ .sha256) and E8D2/trk/REPORT.txt.
+
+ROLE checks  -- e8-coef version 3 and D8
+  (a) e8-coef: the final review's MINOR-1..7 (E8D1/review-checks-r1/REPORT.txt):
+      MINOR-1 check (8) must show the nine values are NINE DISTINCT roots: pairwise separation larger than twice each value's error bound,
+              and Vieta (sum = -a_8/a_9, product = -a_0/a_9 with D's degree-9 coefficients a_m), with a control: a duplicated value FAILS
+              (the reviewer's probe E2 now fails).
+      MINOR-2 replace the tolerance claim by a per-value test that bounds the root error: the Newton step |D(u)/D'(u)| relative to |u| below
+              10^(c - acc) with acc the value's stated accuracy and c a stated small constant; the header and the README state what is
+              certified; the probes E4 and E6 (values moved by 1e-195 and 1e-83) then fail, E5 still fails; give each probe's outcome.
+      MINOR-3 a data/e8-crit-check.m that exists but is malformed, or whose every t is skipped, FAILS (control).
+      MINOR-5 print 3 significant digits (ScientificForm or NumberForm); MINOR-6 the rounding-model wording; MINOR-7 compare the temporary
+              file before the rename (nothing written on failure) or reword.
+      Rerun: e8coef-crt.wls FULL on the 12 run-1 residue files (as the reviewer's R6; the residues of PROJECT/cluster/e8-run1/e8-coef read in
+      place or from SP/run1), the reviewer's 13 probes (tests/rv-mkfix.wls) with the new outcomes, e8coef-mkcrit.wls, the stand-in and kernel
+      tests that the change touches; pack version 3 (only the intended files changed: give the diff against version 2), fresh unpack.  The
+      Stanage task script must stay byte-identical (so run 1's residues stay valid and no Stanage rerun is needed): check and say so.
+  (b) D8 (MINOR-4): the double-point tests at a threshold of about 1e-60 (the double points sit at <= 1.8e-104); the control (3') takes the
+      MINIMUM of |mu P_mu|/S' over the 126 simple points and requires it ABOVE the threshold; a PASS line for the count of lem:E8disc(c)
+      ("exactly 57"); rerun at t = 1/2 as on day 1 (limit 900 s, about 166 s and 4 GB; binaries read in place, never copied).
+  Deliver E8D2/checks/out/e8-coef.tar.gz (version 3, + .sha256), E8D2/checks/out/d8/ (script and logs) and E8D2/checks/REPORT.txt.
+
+3. RULES FOR EVERY AGENT: section 4 of E8D1/BRIEF-D1.txt, with these limits: LIMIT_SECONDS <= 540, except the classes reference run (<= 1800 s,
+  Bash timeout 1900000) and the D8 run (<= 900 s).  ONE kernel at a time per agent; at most three agents of this round run at once, and
+  another stage may use up to two more kernels: never start a second kernel.  Never weaken a check; every PASS non-vacuous by a control.
+  Never write under PROJECT; never copy a root input; E8D1 is read only.  Never call EnterPlanMode or ExitPlanMode (if in plan mode, save
+  progress and return "partial").  No Monitor tools, no chained background jobs, no messages to the main session.  .txt, not .md.
+
+4. OUTPUT: E8D2/<role>/REPORT.txt finding by finding (what changed, where, the test and its log; or why not, with evidence), the bundle and
+  its tests, what is open; and the structured result.

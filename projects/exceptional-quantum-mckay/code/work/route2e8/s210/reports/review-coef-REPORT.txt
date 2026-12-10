@@ -1,0 +1,511 @@
+E8 VALIDATED TRACKER -- RIGOUR REVIEW S2.10 -- ROLE "coef" -- REPORT (11 Oct 2026, desktop)
+
+E8REV   = <scratch>/scratchpad/e8rev
+PROJECT = G:/My Drive/Projects/TypeECRC.  It was read only.  Nothing under it was written or run, except the runner
+          work/e6i/run-wl-par.sh.  The user's T_k data (DictFileRed.bin, SolFileE8Red.bin) were READ IN PLACE by one script
+          (rev-data.wls), to check the bound's input.  They were never copied.
+My folder: E8REV/coef.
+  - Review tree: E8REV/coef/tree.  It is the v1 bundle's work/ and scripts/ (unpacked from PROJECT/scripts/e8-coef-v1.tar.gz,
+    sha c21f228b...), plus the 12 coord-p*.m of run 1 (copied from PROJECT/cluster/e8-run1/e8-coef).
+  - v3 bundle: E8REV/coef/v3 (PROJECT/scripts/e8-coef.tar.gz, sha 12be036c...).
+  - Run-1 exact file: E8REV/coef/exact/e8-coef-run1.m (sha 6d98e6c6...).
+  - Ball-certificate tree: E8REV/coef/balls, copied from the frozen bundle and frozen/dev.
+  - My scripts (ASCII, written from scratch): E8REV/coef/tree/work/route2e8/coef/rev/*.wls.
+  - Logs: E8REV/coef/logs/*.log.
+
+QUESTION
+1. Is the exact coefficient file PROVED to list the coefficients b_{m,k} of D(Lambda; xi + t d) = sum_m Lambda^m sum_k b_{m,k} e^{kt}?
+   The file is e8-coef run 1, sha256 6d98e6c6...; the copy in the frozen tree, work/route2e8/cert8/data/e8-coef.m, is byte-identical.
+2. Does the tracker's ball file (frozen/e8-track/work/route2e8/cert8/tracker/data/e8-coef.m, sha256 28904148...) enclose them?
+
+======================================================================================================================================
+VERDICT: RIGOROUS_AFTER_FIXES
+
+The exact file is correct, and the ball file encloses it.  No finding is CRITICAL or MAJOR.
+
+What is PROVED, and on what:
+- Row m = 0 (a_0 = Delta along the line): PROVED outright.
+  - The file's a_0 equals an independent exact product over the 120 positive roots of (2 - zeta^a q^b - zeta^-a q^-b).
+  - The roots are generated here from the Cartan matrix, so the check does not use the library's tables (rev-file F4).
+  - The pipeline's own check (4) uses the same tables as the samples.
+- Row m = 9: PROVED (a_9 = -337500, constant).
+- Rows m = 1..8: PROVED by the modular reconstruction, given four things:
+  (a) Written arguments that are standard and correct, which I checked line by line:
+      - Bourbaki VI.3.4 Thm 1;
+      - the dominance argument for the exponent range;
+      - the specialisation argument for the family route;
+      - Fourier on the compact torus;
+      - CRT uniqueness.
+  (b) The pipeline's character layer, now PROVED EXACTLY here (F1).  It was not established by the pipeline.
+      - The recipe's u_i (E8TrFundFormulas on the power sums of the 248, 3875, 147250) are EXACTLY the Freudenthal characters of
+        V(omega_1..omega_8), as elements of Z[P]^W.
+      - So they are integral, unitriangular and positive.  Z[P]^W = Z[u], Disc lies in Z[u], b_{m,k} lies in Z[zeta120], step 1.
+      - The exponent bounds K_m were re-derived independently.
+  (c) ONE INPUT, used only for the coordinate bound CB (F2): the user's T_k data are the exterior-power characters of the 248 in the
+      u's, so that Disc(u) = sum_l (-1)^l w_l T_l(u).
+      - Its consequences were re-derived EXACTLY: the B_m are identical.
+      - The identity itself is checked probabilistically (Schwartz-Zippel):
+        - for all l = 1..120, at 8 random torus points over F_q (q ~ 2^31);
+        - if T_l were false for some l, the check would pass with probability at most 2^-157.8.
+      - It is an input of the certificate, like E7's curve (the user's decision for E7, 6 Oct 2026).  The user should confirm the same
+        reading for E8 (H3).
+      - Any valid bound below 2^370 would do (12 primes give 2^372; any 11 give 2^341).  The actual largest coordinate is 2^53.83.
+  (d) The trust base:
+      - Mathematica's exact arithmetic (modular, rational intervals, IsolatingInterval).
+      - The run-1 logs, all PASS: 384 unit logs (33 checks + 4 controls each, J singular at 0 of 3720 samples), 12 prime logs, crt.log.
+- The bound's numerical side is EXACT (no floating point in any inequality; F4 NOTE).
+  - ||V^-1||_inf <= 1.59639... rational.  I confirmed an independent exact bound of 40/3 (Gram matrix of Ramanujan sums).
+  - Even with 40/3, CB' = 2^318.79 < (product of any 11 of the 12 primes - 1)/2.
+
+Ball file 28904148:
+- Every ball is RIGOROUSLY shown to contain its exact b_{m,k}, and every conjugate ball contains b_{m,-k}.
+  - Re-run of e8-coefballs-cert.wls (13f88ab3): 22 PASS 0 FAIL.
+  - It uses exact rational enclosures from IsolatingInterval and is independent of vt-arith.
+  - 9205 balls, radius <= 8.48e-103.
+- It is bound downstream to the exact file: the assembler pins certCoef, sourceHash = certExact, the bundle's exact file, and the
+  theory's exactCoef (E7's F4 (1) is fixed for E8).
+- The certificate itself is a local tool and is not shipped.  Its frozen dev log is from the previous version (F3, MINOR, packaging).
+
+What the "fixes" are:
+- No pipeline code needs to change.
+- F1: package rev-ustruct.wls and its log as the certificate of the character layer, and cite Bourbaki and Freudenthal.
+- F2: state the T_k identity as the user's input (H3), citing rev-data.
+- F3: archive e8-coefballs-cert.wls and a clean log with the certificate records.
+
+INDEPENDENT CONSISTENCY EVIDENCE (no proof):
+- Three-way check at a fresh 31-bit prime q, all agreeing (rev-data E4; the routes are independent):
+  - the exact file;
+  - the CURRENT library's family route;
+  - the user's T_k data (Disc(u(X) - Lambda_0 e3)).
+  At 4 random line points (j, q-value, Lambda_0), all ten a_m agree.
+- Newton on the characters, written from scratch (no library, track or tracker code), against D_file.  D_newton/D_file = 1:
+  - t = 0.3: 1.6e-153, 1.0e-121;
+  - t = 1.7: 4.1e-210, 2.9e-168;
+  - t = 4.9: 1.8e-270, 3.9e-313;
+  - t = 0.8+0.6i: 1.1e-146, 4.3e-164;
+  - t = 1.1, embedding j = 7: 4.5e-163, 2.9e-163.
+- At the compact points t = 2.2i (j = 1) and t = 0.9i (j = 7), all ten a_m(t) were recovered by a 10-point DFT of Newton values on
+  |Lambda| = 2 max|u_b|:
+  - they agree with the file to <= 8.7e-62 and <= 9.0e-68, relative to sum_k |b_{m,k}|;
+  - that is an absolute error far below 1, so one coordinate changed by 1 would show.
+- The original e8coef-crt.wls v1, rerun here on the 12 coordinate files, writes the same coords, primes, K, N and dd.
+- v3 does the same, and passes (8) at all 17 t.
+
+======================================================================================================================================
+RUNS (all through work/e6i/run-wl-par.sh, one kernel at a time, each under 9 minutes, judged by the logs)
+
+| Log | Result | What it checks |
+|---|---|---|
+| logs/rev-ustruct.log | 25 PASS 0 FAIL, controls 8/8, 90 s | (A1) roots, \|W\|; (A2) Freudenthal for all 8 V(omega_i); (A3) the library's weight tables; (A4) recipe = characters, EXACTLY; (A5) q-ranges, u(xi) |
+| logs/rev-bound.log | 15 PASS 0 FAIL, controls 4/4, 23 s | (B) S, \|S\| = 950077, K_m; (D) Gram bound 40/3, CB exact, prime products |
+| logs/rev-data.log | 24 PASS 0 FAIL, controls 6/6, 87 s | (E1) dictionary in S; (E2) c_I and B_m exact; (E3) Schwartz-Zippel; (E4) three-way check at a fresh prime |
+| logs/rev-file.log | 16 PASS 0 FAIL, controls 4/4, 21 s | The file as it is: residues of all 12 primes, \|coords\| <= CB, v1 rerun identical, independent a_0, D(xi), a_9, conjugation, sharp K |
+| logs/e8coef-crt-v1-rerun.log | 29 PASS 0 FAIL, controls 4/4, 30 s | The ORIGINAL v1 CRT in my tree |
+| logs/e8coef-crt-v3-rerun.log | 84 PASS 0 FAIL, controls 8/8, 31 s | The v3 CRT with (8) at the 17 t |
+| logs/rev-v3cmp.log | 3 PASS | v3 output coords = run 1 |
+| logs/e8-coefballs-cert-rerun.log | 22 PASS 0 FAIL, 31 s | The rigorous ball certificate (13f88ab3), rerun on a copy |
+| logs/rev-overflow.log | 6 PASS | 13.0 promotes packed-integer overflow to exact integers (Dot, Times, Total, the library's series-product pattern) |
+| logs/rev-newton-p03.log, -p17, -p49, -pc, -p11-j7 | 8 PASS 0 FAIL each, controls 3/3 each | Newton pairs |
+| logs/rev-newton-c22i.log, -c09i-j7 | 6 PASS 0 FAIL each, controls 2/2 each | Newton circles (all ten a_m) |
+| logs/rev-newton-test.log | ALL PASS | A 100-digit trial of the pair mode at t = 0.3 (superseded by -p03) |
+
+Provenance of run 1, checked by bash on PROJECT/cluster/e8-run1/e8-coef/logs:
+- 384 task logs, FULL mode: "ALL CHECKS PASSED", "checks: 33 passed, 0 failed; controls: 4 of 4", "J singular at 0 samples".
+  - Library string "e8coef-lib.wl 2026-10-09 (coef day 0)"; no resumes.
+- 12 prime logs: ALL CHECKS PASSED (Vandermonde, reproduction, conjugation across j and 120 - j, a_9).
+- crt.log: 29 PASS, 4/4 controls, 12 primes, largest coordinate 2^53.8282.
+- The slurm .err files contain only the WolframScript.conf message.
+- sha256 of the run-1 e8-coef.m = 6d98e6c6...  Every copy in the frozen tree and the dev trees is byte-identical (LF).
+  - My desktop reruns write CRLF files with other bytes but the same content: always pin the Stanage file.
+- The 13 residue-job files are byte-identical in v1, v2 and v3 (SHA256SUMS of both tarballs, checked).
+- e8coef-crt.wls differs v1 -> v3 only in its header and check (8) (diff read).
+
+======================================================================================================================================
+STEP-BY-STEP ASSESSMENT
+
+1. INTEGRALITY, THE EXPONENT RANGE, THE STEP
+ Written argument (correct, standard):
+  - Delta = prod over the 240 roots of (1 - e^beta) is W-invariant, so Delta lies in Z[P]^W.
+  - E8: P = Q, det Cart = 1, Cinv integral with positive entries.  Checked in (A1) and (B).
+  - If u_i = S(omega_i) + sum_{mu < omega_i} c_mu S(mu) with integer c_mu, then Z[P]^W = Z[u_1..u_8] with the u_i algebraically
+    independent (Bourbaki, Lie VI.3.4 Thm 1).
+  - Hence there is a unique Disc in Z[u] with Disc(u) = Delta, and D(Lambda; X) = Disc(u(X) - Lambda e3) lies in Z[P]^W[Lambda].
+  - Along X = xi + t d, every weight w has integral root coordinates c, so e^{<w,X>} = zeta120^(-c.marks) q^(c.d), q = e^t.
+  - Hence b_{m,k} lies in Z[zeta120], with INTEGER exponents (step 1; E7 had 1/2 because its Cinv has denominator 2).
+  - Power basis: zeta^0..zeta^31 is a Z-basis of Z[zeta120] (Phi_120 has degree 32, checked).
+ What the pipeline checked:
+  - u(0) = dims and u(j xi) = (1,3,0,3,-3,3,-2,-2) mod p (task lines 57-59);
+  - D(Lambda; j xi);
+  - the multiplicities of the three input representations against an independent record and the user's tables (e8weights.wl C5, C6).
+  - It did NOT check that E8TrFundFormulas (e8coef-lib.wl lines 83-94) give integral, unitriangular characters.
+  - The library's header (line 13) says the other five u_i come "by the same formulas (the Stage 0 code, verified there: u(0) = dims,
+    u(xi) = ...)": that is two points, not an identity.  F1.
+ Closed EXACTLY here (rev-ustruct.log), with my own code.
+  (A1)
+   - The Cartan matrix of the group data is E8 (chain 1-...-7, node 8 on node 3, det 1).
+   - 120 positive roots are generated from it; they are the group data's posRoots, with highest root = marks.
+   - |W| = 696729600 by Macdonald's formula.
+   - Orbit sizes by |W|/|W_J| agree with the generated orbits (240, 2160, 6720, 17280).
+  (A2) Freudenthal's formula gives the dominant multiplicities of all eight V(omega_i):
+   - number of dominant weights 3, 9, 24, 14, 8, 4, 2, 5;
+   - every multiplicity is a positive integer;
+   - sum_mu m_mu |W mu| = the Weyl dimension = uDims, for all eight;
+   - each is unitriangular: omega_i with coefficient 1, all others mu < omega_i with omega_i - mu in Q_+.
+  (A3) The library's 26400 x 8 weight matrix: every row lies in the W-orbit of its block's representative.
+   - The representatives are omega_7, omega_1, omega_6, omega_8; the multiplicities are those of Freudenthal:
+     248 (8, 1), 3875 (35, 7, 1), 147250 (370, 111, 29, 6, 1).
+  (A4) My transcription of the formulas equals the library's e8cuSer mod p at 6 random points.
+   - A different polynomial of degree <= 5 would pass with probability <= (5/p)^6.
+   - Evaluated EXACTLY in Z[P]^W (x) Q (orbit-sum algebra; the products have one factor among psi^k(248), 3875, psi^2(3875)), the
+     formulas give INTEGER orbit-sum coefficients.
+   - They give EXACTLY the Freudenthal character of V(omega_i), for i = 1..8.
+  (A5) The q-exponents of u_i fill [-<omega_i,d>, <omega_i,d>], with <omega_i,d> = (68,134,199,162,123,83,42,101) and 2 sum = 1824.
+   - u(xi) = (1,3,0,3,-3,3,-2,-2) EXACTLY in Q(zeta120) from my weight systems.
+  - Controls detected:
+    - the transcription with -31 A1 A4 differs from the library;
+    - the recipe's u_3 is not chi(omega_4);
+    - a one-coefficient change of u_3 breaks the identity;
+    - the positivity predicate is false on u_7 - u_1;
+    - multiplicity + 1 breaks the dimension sum;
+    - the 6720 block compared with omega_1 fails;
+    - a non-root;
+    - rotated marks.
+ Exponent range (written argument, correct):
+  - Delta's weights are sums eps_beta beta with eps in {-1, 0, 1}, so its dominant weights are <= 2 rho.
+  - Take a maximal n.omega among the monomials of Disc (n -> n.omega is injective).  Its S(n.omega) appears in Delta with
+    coefficient c_n, so n.omega <= 2 rho.
+  - Hence every monomial of Disc has n in S = {n : sum n_i omega_i <= 2 rho}.
+  - With the exact q-ranges of the u_i, the coefficient of Lambda^m is (-1)^m sum_n c_n C(n_3, m) u^(n - m e3).
+    It has |k| <= K_m = max over S with n_3 >= m of (n - m e3).(<omega_i, d>).
+ Re-derived independently (rev-bound (B)):
+  - Vectorised enumeration of S in the reversed label order (e8-size.wls recursed 1..8).
+  - |S| = 950077; counts by n_3 = (486023, 253585, 123460, 55099, 21967, 7493, 2031, 381, 37, 1).
+  - max n_3 = 9, attained only by 9 omega_3, so deg_Lambda D <= 9.
+  - K = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0) = e8-size.m = the bundle's K.
+  - K_0 = <2 rho, d>; N = 3720 >= 2 K_0 + 1 = 3649.
+ Sharpness: b_{m, +-K_m} != 0 for m = 0..8 (rev-file F8, crt (6)).
+  - This shows the bound is attained.  It is not a proof that it is an upper bound; the dominance argument is.
+ The data dictionary (949468 vectors) lies in S (rev-data E1).
+
+2. THE COORDINATE BOUND 2^314.72
+   The script: d0 records coef/e8-bound.wls, in PROJECT/work/route2e8/d0/d0-records.tar.gz, extracted to E8REV/coef/d0rec.
+   Its output data/e8-bound.m is byte-identical in the v1 and v3 bundles.
+ The chain, each step checked:
+   (i)   INPUT: Disc(u) = P_0(1; u) = sum_{l=0}^{120} (-1)^l w_l T_l(u), with w_l = 2 C(127-l, 8) + C(127-l, 7) (e8-bound.wls lines 6-7).
+         - I re-derived w_l: P_0 = P/(mu - 1)^8, P_0(1) = sum_{k<=240} (-1)^k T_k C(248-k, 8), folded by the palindromy of P_0.
+         - This needs T_l = chi(Lambda^l 248) in the u's for l <= 120: the user's data.  F2.
+   (ii)  On the compact torus, |u_i| <= dim_i.  This holds because u_i has nonnegative multiplicities, proved EXACTLY in (A2); the
+         pipeline did not check it.  Hence |a_m| <= B_m := sum_I |c_I| C(M_3, m) dim_3^(M_3 - m) prod_{i != 3} dim_i^(M_i)
+         (triangle inequality on the data's expansion).
+         - |a_0| <= 4^120 = 2^240 needs no data.
+         - B_9 = 337500.
+   (iii) For t in i R, X = j xi + t d lies on the compact torus.  a_m(j xi + i s d) = sum_k sigma_j(b_{m,k}) e^{iks}, so
+         |sigma_j(b_{m,k})| <= B_m (Fourier).  This uses step 1 (sigma_j of the coefficients along xi is the expansion along j xi).
+   (iv)  c = V^-1 (sigma_j(b))_j, V = (zeta^(jl)), so |c_l| <= ||V^-1||_inf max_m B_m.  This bounds the POWER-BASIS coordinates.
+   (v)   ||V^-1||_inf is enclosed EXACTLY (lines 115-152).
+         - Certified 120th roots of unity: delta_k = |z^120 - 1|/|z|^119.  Root inclusion n|p/p'| is correct; disjoint discs; the chain
+           r_k = r_1^k.
+         - Exact rational interval arithmetic for R = I - V W, and ||V^-1|| <= ||W||/(1 - ||R||) (Neumann).  I read every inequality;
+           all are exact.
+         - The Rationalize/N calls only produce candidate rationals, which are then checked exactly.
+         - This is NOT like E7's F3: there is no floating-point step here (F4 NOTE).
+   (vi)  CB = B_1 x 1.59639... = 2^314.7232.  The product of the 12 run-1 primes is 2^371.9985; of any 11 of them (the 11 smallest),
+         2^340.9985.  Both exceed 2 CB + 1 in exact integers.  The primes were checked by PrimeQ and trial division to 46341.
+ Re-derived here:
+  - rev-data (E2), my own code from the data read in place:
+    - c_I, cross-checked mod a 24-bit prime in every chunk;
+    - B_m EXACTLY = boundDirect for m = 0..9, with log2 = (346.78 [replaced by 240], 314.05, 280.17, 245.42, 209.88, 173.55, 136.36,
+      98.25, 59.11, 18.36);
+    - max |c_I| = 2^57.23;
+    - Disc(dims) = 0 exactly;
+    - D(Lambda; xi) = 337500 (2 - Lambda)^5 (2 + Lambda)^4 exactly.
+  - rev-bound (D):
+    - CB = max B_m x normVinvUp EXACTLY = the file's coordBound;
+    - the Gram matrix G = V* V is EXACTLY the matrix of Ramanujan sums c_120(l' - l) (reduced mod Phi_120);
+    - ||V^-1||_inf <= 32 max_l sum_l' |G^-1| = 40/3, an independent exact bound;
+    - CB' = 2^318.79 < (product of any 11 primes - 1)/2.
+  - Controls detected:
+    - the 10 smallest primes do not suffice;
+    - a changed Gram entry changes the bound;
+    - a changed 22-bit weight part breaks the cross-check.
+ The input (F2), checked here by Schwartz-Zippel (rev-data E3):
+  - At 8 random torus points Y over F_q (q = 2146882681, a prime = 1 mod 3720, not one of the 22):
+    - T_l(u(Y)) = e_l(eigenvalues of Y on the 248) for EVERY l = 1..120;
+    - Disc_data(u(Y)) = prod over the 240 roots of (1 - e^beta(Y)).
+  - u(Y) is the library's recipe, which is the true characters by (A4).  The eigenvalues come from the library's weight rows, which are
+    the true weight system of the 248 by (A3).
+  - Also, mod q: T_l(dims) = C(248, l) and T_l(u(xi)) = e_l(eigenvalues at xi), for all l.
+  - Degree bound: the data monomials lie in S, so every weight is within +-2 rho in root coordinates.  Cleared, every difference is a
+    polynomial of degree <= 2480 in the eight torus coordinates.  If the identity were false for some l (and not identically 0 mod q),
+    the pass probability is <= (2480/(q-1))^8 = 2^-157.8.
+  - Controls detected: u_3 <-> u_4 exchanged; Delta of another point; C(247, l).
+  - This is probabilistic evidence, not a deterministic proof.  A deterministic check would need the exact expansion of Disc in Z[u]
+    (|S| = 950077 unknowns), which is out of reach here.
+
+3. THE COMPUTATION MOD p (e8coef-lib.wl, e8coef-task.wls, e8coef-prime.wls; v1 = v3 byte-identical): code read line by line, correct
+ Family route (lib lines 116-138):
+  - The truncated exp recurrence F_n = (1/n) sum_{m=1..n} m k S_m F_{n-m}, with S_m = <c, z_m>.
+  - The part without z_n gives the residual R.  z_n enters as J z_n (the order-n coefficient of a product is bilinear; J = du/dx at X,
+    from the first-order series of the block totals).
+  - J z_n = -R - delta_{n1} e3 gives u(X'(Lambda)) = u(X) - Lambda e3 to order n.
+  - The moving coordinate is mv = 3, the 6899079264-dimensional V(omega_3) (uDims order; consistent with the data and the tracker's
+    e8-def.wl line 7).
+  - Then the product of the 240 series 1 - e^beta.
+ Specialisation argument (for the write-up; I checked it):
+  - At a sample, e^c -> E0_c exp(<c, z(Lambda)>), with E0_c = zp120^(j a_c) (c0 omega^i)^(b_c).  The exponents a_c, b_c are linear in c.
+  - This is a ring homomorphism Z[P] -> F_p[Lambda]/(Lambda^10), because the truncated exp is multiplicative for p > 9.
+  - It sends u to u(X) - Lambda e3, so it sends Delta = Disc(u) to Disc(u(X) - Lambda e3) = the image of D(Lambda; X).
+  - This uses Disc in Z[u] (step 1) and deg_Lambda D <= 9 (order 9 suffices; order 10 = 0 is checked at 78 samples per unit).
+ Divisions, all by invertible quantities:
+  - 2, 6, 24, 120 (p > 120);
+  - n <= 10;
+  - N = 3720;
+  - c0 = g (a primitive root);
+  - det J, checked != 0 at all 3720 samples of all 384 units (logs: "J singular at 0 samples").
+ Circle:
+  - e^beta = 1 at a sample would need (p-1)/N | b with 0 < |b| <= 42 < 577279 = (p-1)/N.  This only explains why det J != 0; the check
+    is decisive.
+ Aliasing:
+  - N = 3720 >= 2 K_0 + 1 = 3649, and the exponent range is rigorous (step 1).  The inverse DFT (lib lines 139-148: omega^(-k i)/N on the
+    window -1859..1860, then c0^-k) is exact.
+  - The units also check that every frequency outside |k| <= K_m vanishes, for EVERY m (E7 checked only a_0; NOTE F8).
+ Embeddings and Vandermonde:
+  - p = 1 mod 120, so Phi_120 splits into the 32 distinct zp120^j, and V is invertible (checked Vi.V = I per prime).
+  - The coordinates reproduce the 32 embedding values; conjugation holds across units j and 120 - j (independent computations).
+ Machine arithmetic:
+  - The library's series products sum up to 10 products < 2^62.  Mathematica 13.0 promotes packed-integer overflow to exact integers
+    (rev-overflow.log; also Dot, Times, Total).
+  - The inverse DFT splits into 16-bit halves (sums < 2^59).
+ Run 1:
+  - All 384 unit logs and 12 prime logs PASS.
+  - The residues were not reproduced unit by unit (the unit files were not copied back).
+  - Instead, the THREE-WAY check (rev-data E4) evaluates, at 4 random points of the line mod a fresh 13th prime q (j = 1, 7, 77, 119):
+    - the file;
+    - the current library's family route (e8cFamD);
+    - the user's data.
+  - All ten a_m from the file equal the family route's Taylor coefficients, and D(Lambda_0) from the file = Disc_data(u(X) - Lambda_0 e3).
+  - Controls detected: the conjugate embedding; Lambda_0 + 1.
+  - So run 1's file is what this code computes (a wrong row passes with probability <= (3648/(q-1))^4), and it agrees with a route that
+    shares nothing with the modular pipeline except the u-recipe.
+
+4. THE CRT (e8coef-crt.wls v1 as run; v3)
+ Symmetric residues:
+  - symRep maps [0, M) onto [-(M-1)/2, (M-1)/2] (M odd).
+  - Shown independently (rev-file F2): the file's integer coordinates reduce to the residues of all 12 coordinate files (12 x 18400 x 32),
+    and |coords| <= 2^53.83 <= CB < (product of any 11 primes - 1)/2.
+  - By CRT uniqueness the file IS the reconstruction.
+  - Control detected: the coordinate + the product of the primes has the same residues but leaves CB; that is what the bound is for.
+ Reruns:
+  - The original v1 script rerun here writes the same coords, primes, K, N, dd (F3 of rev-file).
+  - v3 does the same (rev-v3cmp).
+ What the exact checks prove:
+  - (1) primes, bound, every coordinate within CB, and (2) residue reproduction: together with the bound, PROOF of the reconstruction.
+    The stability part of (2) is an implementation guard, implied by (1) and residue reproduction.
+  - (3) a_9 exact; (4) a_0 exact, which PROVES the m = 0 row.
+    - The pipeline's (4) shares the exponent tables with the samples.
+    - My F4 uses roots generated from Cart and the positive-root factors (2 - e^beta - e^-beta), so it does not share them.
+  - (5) gives ONE linear relation per m (the sum over k at q = 1).
+  - (6) attainment only.
+  - (7) an implementation guard (implied by the per-prime conjugation check).
+  - (8) (v2/v3 only; not run in run 1, whose crt.log says so): a floating-point cross-check of the track's nine critical values at 17 t
+    against roots of D from the file.  It is stated as such in the v3 header (lines 11-33, 125-140).
+    - (8a) root inclusion 9|D/(u D')| uses a floating-point rounding model, not interval arithmetic.
+    - (8b) distinctness follows from (8a).
+    - (8c) Vieta is a guard.
+    - It ties the track to the file numerically; it adds nothing to the file's proof.
+ Rows m = 1..8 rest on steps 1-3 and the bound (NOTE F5).
+
+5. THE BALLS (frozen/dev/dev/work/route2e8/cert8/tracker/e8-coefballs.wls, e8-coefballs-cert.wls; logs frozen/dev/logs,
+   frozen/dev/T/logs/e8-coefballs-rT.log)
+ Builder: e8-coefballs.wls.
+  - zeta120^l = bCis2Pi[l/120] (vt-arith 06132762, reviewed for E6); then bScale by the integer coordinates, bAdd, bRound.
+  - Exact conjugation symmetry check (needed: vt-core forms B_{-k} = conj B_k), with controls.
+  - a_9 ball contains -337500, with a sign control.
+  - D(Lambda; xi) at t = 0 from the balls, with a control.
+  - Fields: deg 9, step 1, K = K_m, "B" for k = 0..K_m, sourceHash = 6d98e6c6...
+  - Its own containment test is a 120-digit numerical cross-check.
+  - Its logs (frozen/dev/logs/e8-coefballs.log, 16:02; T/logs/e8-coefballs-rT.log, strict ctl) are clean (no NUL bytes) and both
+    regenerate 28904148.
+ Rigorous certificate: e8-coefballs-cert.wls (sha 13f88ab3; the reviewer's independent code), rerun here on a copy.
+  - Logic read; it is correct.
+  - cos and sin of 2 pi l/120 are enclosed by IsolatingInterval of their exact algebraic values, widened outward to denominator 2^620.
+  - The box of b = sum c_l zeta^l is formed exactly, with the signs handled (p.lo + n.hi, p.hi + n.lo).
+  - box in disc <=> its 4 corners are in the disc (convexity).
+  - A non-Boolean test counts as NOT contained.
+  - Result:
+    - all 9205 balls contain b_{m,k};
+    - all 9195 conjugate balls contain b_{m,-k};
+    - max radius 8.48e-103, max |centre| 3.5e15.
+    - Controls refused: B_{3,0} contains b_{3,1}; centre + 3 radii; coordinate + 1 (two); Indeterminate centre.
+    - (R3) at the run-1 checkpoints t = 1/2 and 5, D from the exact file vanishes at the track's nine values (1.1e-105, 1.5e-127), with
+      the reversed exponent and the conjugate embedding refused.  This shows numerically that the convention is k <-> e^{kt},
+      zeta120 = e^{2 pi i/120}.
+ Binding downstream (frozen/e8-track/work/route2e8/cert8/tracker/vtrack-assemble.wls):
+  - certCoef = 28904148 (line 126), and (a) man["coef"] === certCoef (line 140).
+  - certExact = 6d98e6c6 (line 129).
+  - The balls' sourceHash === certExact (line 149).
+  - The bundle's ../data/e8-coef.m has sha certExact (line 150).
+  - theoryOK requires the start theory's manifest exactCoef === certExact (line 372ff), with the control at line 461 (theory on the
+    balls' hash).
+  - The jobs' manifests carry "coef" (jobKeys).  e8-start-theory.wls hashes TCWork/route2e8/cert8/data/e8-coef.m (lines 53-57).
+  - So E7's F4 (1) is fixed for E8.
+  - What is NOT in the certificate run is the containment itself (F3).
+
+6. INDEPENDENT NUMERICAL CROSS-CHECK (rev-newton.wls; consistency, not proof)
+ Code: written from scratch.
+  - My weight systems: orbits generated here from the Freudenthal dominant weights.
+  - My formulas (proved = characters in (A4)).
+  - Newton on the eight characters, at fixed precision WP + 20.
+  - Continuation in Lambda from Y = X: a segment to |u_b|min/3, then a log-radial ray in the largest argument gap of the critical values,
+    then arcs of |Lambda| = 2 max|u_b| (circle mode).
+  - D_newton = prod over the 120 positive roots of (2 - e^beta - e^-beta) at Y.  It does not depend on the preimage: Delta is
+    W-invariant.
+  - D_file = sum_m Lambda^m sum_k sigma_J(b_{m,k}) e^{kt}.
+  - The normalisation is 1 (Delta = Disc(u)), fixed once.
+ Results (|D_newton/D_file - 1| at two Lambda_0: inside the smallest critical value; between the 4th and 5th by modulus):
+ | t | j | digits | Lambda_0 inside | Lambda_0 between | sum\|terms\|/\|D\| |
+ |---|---|---|---|---|---|
+ | 0.3 | 1 | 150 | 1.6e-153 | 1.0e-121 | 3.9e14 and 1.1e13 |
+ | 1.7 | 1 | 200 | 4.1e-210 | 2.9e-168 | 59 and 16 |
+ | 4.9 | 1 | 300 | 1.8e-270 | 3.9e-313 | 3.2 and 1.2 |
+ | 0.8+0.6i | 1 | 150 | 1.1e-146 | 4.3e-164 | 1.1e4 and 5.1e2 |
+ | 1.1 | 7 | 150 | 4.5e-163 | 2.9e-163 | 27 and 15 |
+ Compact points, all ten a_m(t) from the 10-point DFT of Newton values on |Lambda| = 2 max|u_b|.  Error |a_m(Newton) - a_m(file)| relative
+ to sum_k |b_{m,k}|, m = 0..9:
+  - t = 2.2i, j = 1: 8.7e-62, 8.6e-68, 5.4e-74, 7.2e-80, 1.6e-85, 5.0e-91, 5.7e-96, 4.4e-101, 1.7e-106, 2.3e-99.
+  - t = 0.9i, j = 7: 9.0e-68, 2.5e-71, 1.5e-74, 5.9e-78, 6.5e-81, 3.1e-85, 3.3e-88, 5.6e-90, 1.7e-91, 1.5e-82.
+  - The cancellation inside a_m is up to 1e-9, which is still far within these figures.
+  - sum_k |b_{m,k}| <= 3649 x 32 x 2^54 < 1e21, so the absolute error is < 1e-40.  On |q| = 1, a change of 1 in ANY single coordinate
+    changes a_m by a modulus-1 amount, so it would be visible.
+ Controls detected:
+  - the conjugate embedding;
+  - the most visible coordinate + 1;
+  - Lambda_0 (1 + 1e-20);
+  - b_{4,1} + 1 in the circle mode.
+ At real t only the top q-powers are visible: the INFO line shows b_{4,0} + 1 changes D by 1e-132..1e-328.  The compact points cover the
+ rest.
+ Cheap exact checks of the CRT rerun on the file as it is: rev-file F1-F8, and the v1 and v3 scripts rerun.
+
+======================================================================================================================================
+FINDINGS
+
+F1  MINOR  (a gap in the pipeline's written argument; now closed by an exact check, with controls)
+    Where:  PROJECT/work/route2e8/coef bundle e8coef-lib.wl lines 12-13 and 83-94 (E8TrFundFormulas; "verified there: u(0) = dims,
+            u(xi)"); e8coef-task.wls lines 57-59.  The local e8-bound.wls line 12 uses "|u_i(X)| <= dim_i (u_i is a sum of dim_i
+            unit-modulus exponentials)", which assumes the u_i are characters.
+    Issue:  Three steps use the u_i, but the pipeline checks the formulas only at X = 0 and xi:
+            - integrality of b_{m,k}: Disc in Z[u] needs Z[P]^W = Z[u], i.e. unitriangular integral u_i;
+            - the exponent range;
+            - |u_i| <= dim_i in the bound (needs nonnegative coefficients).
+    Evidence: logs/rev-ustruct.log.
+            - The recipe's u_i = the Freudenthal characters of V(omega_1..8), EXACTLY in Z[P]^W (x) Q, with integer orbit-sum
+              coefficients.
+            - All Freudenthal multiplicities are positive integers; the dimension sums are uDims; unitriangular.
+            - The library's tables are the true weight systems; my transcription = the library's code (mod p, 6 random points).
+            - u(xi) is exact in Q(zeta120).
+            - 25 PASS, 8/8 controls.
+    Fix:    ship rev-ustruct.wls (+ log, + rev-ustruct-out.m) with the certificate as the proof of H1; cite Bourbaki VI.3.4 Thm 1 and
+            Freudenthal's formula.
+    Tested: yes, with the controls listed in step 1.
+
+F2  MINOR  (the INPUT of the coordinate bound; probabilistic check; the user to confirm, H3)
+    Where:  d0 records coef/e8-bound.wls lines 6-14 and 63-105 (reads DictFileRed.bin and SolFileE8Red.bin; B_m from c_I); bundle
+            data/e8-bound.m "boundDirect", "coordBound".
+    Issue:  CB = 2^314.72 bounds |a_m| on the compact torus only if Disc(u) = sum_l (-1)^l w_l T_l(u) as polynomials in the fundamental
+            characters, i.e. the user's T_l are chi(Lambda^l 248).
+            - The pipeline checks only T_l(dims) for l <= 5, Disc(dims) = 0 and D(Lambda; xi) (one point).
+            - Only the bound depends on this; the coefficients themselves come from the family route, which does not use the data.
+    Evidence: logs/rev-data.log.
+            - B_m recomputed EXACTLY by my code, equal for m = 0..9.
+            - T_l(u(Y)) = e_l(eigenvalues) for ALL l = 1..120 at 8 random torus points over F_q (false-pass probability <= 2^-157.8).
+            - Disc_data(u(Y)) = Delta(Y).
+            - T_l(dims) = C(248, l) and T_l(u(xi)) = e_l(xi) for all l.
+            - The three-way agreement of file, family route and data on the line.
+            - 24 PASS, 6/6 controls.
+            - Margin: any valid bound < 2^370 suffices; actual coordinates <= 2^53.83; B_0 (2^240) and B_9 (337500) need no data.
+    Fix:    no code change.  In the write-up, state the T_k identity as the user's input, as for E7's curve (memory note
+            e7-curve-charpoly-by-construction).  Cite the Schwartz-Zippel check as evidence only.  The user confirms (H3).
+    Tested: yes (probabilistic).  Controls: u_3 <-> u_4; Delta of another point; C(247, l).
+
+F3  MINOR  (packaging and provenance of the ball certificate)
+    Where:  frozen/dev/dev/work/route2e8/cert8/tracker/e8-coefballs-cert.wls (13f88ab3), a LOCAL tool, not in the bundle's 32 files
+            (CODE-SHA256SUMS.txt).  frozen/dev/logs/e8-coefballs-cert.log (10 Oct 19:10) is the RUN OF THE PREVIOUS VERSION: 20 checks,
+            no e8r2 lines.  The current version's runs are E8D1/fix-tracker-r2/logs/e8-coefballs-cert-r2.log,
+            E8D1/review-tracker-r3/logs/e8-coefballs-cert-r3.log and logs/e8-coefballs-cert-rerun.log here (22 PASS).
+    Issue:  The statement "the pinned balls 28904148 contain the exact coefficients 6d98e6c6" is established only by this local
+            certificate.
+            - The assembler pins both hashes and the sourceHash, but no certificate run re-establishes the containment.
+            - That is logically sufficient for two pinned files, but only if the certificate and a clean log of its CURRENT version
+              are archived with the certificate.
+    Fix:    archive e8-coefballs-cert.wls (13f88ab3) and logs/e8-coefballs-cert-rerun.log (or a fresh run) beside the bundle's records,
+            e.g. in the packaged scripts/ case folder.  Optionally ship it in the bundle and call it from asm.sbatch (31 s).
+    Tested: the containment, yes (rerun, all controls refused).  Packaging: not applicable.
+
+F4  NOTE   e8-bound.wls is EXACT in every inequality.
+           - Certified roots of unity, exact rational intervals for ||V^-1||, exact integer prime products, PrimeQ + trial division.
+           - Rationalize/N only propose rationals, which are then checked exactly.
+           - E7's F3 (floating point in the bound) does not recur.
+           - Independent confirmation: the exact Gram bound ||V^-1||_inf <= 40/3 (rev-bound.log) gives CB' = 2^318.79, still below
+             (product of any 11 primes - 1)/2 = 2^340.
+           - The script is local only (d0 records, PROJECT/work/route2e8/d0/d0-records.tar.gz); it reads the root data in place.
+
+F5  NOTE   Scope of the CRT's exact checks (step 4): only (4) proves a row (m = 0), and (3) the row m = 9.  (5) is one relation per m,
+           (6) attainment, (2)-stability and (7) implementation guards, (8) a floating-point cross-check (v2/v3).  Rows m = 1..8 rest on
+           the modular argument and the bound.  The evidence added here (independent a_0, the three-way fresh-prime check, Newton,
+           compact-point DFTs) is consistency except the a_0 identity, which is exact.
+
+F6  NOTE   Run-1 provenance.
+           - The copy-back holds the logs, the 12 coordinate files and the CRT output, but not the scripts or the unit results.
+           - The logs carry the library's version string and the v1 check labels; the residue-job files are byte-identical in v1-v3.
+           - rev-data (E4) shows the file equals the current library's family route mod a fresh prime at random points.
+           - Pin only the Stanage (LF) file 6d98e6c6: desktop reruns write CRLF files with other hashes and the same content.
+
+F7  NOTE   The library's modular series products (e8csMul: sums of up to 10 products < 2^62) rely on Mathematica's exact promotion of
+           packed-integer overflow.  Confirmed for 13.0 (rev-overflow.log), and long-standing in Mathematica.  The units' order-10, a_9
+           and all-frequency aliasing checks would expose a failure on 13.2.1.  Not a gap.
+
+F8  NOTE   An improvement over E7 (E7's F7): every unit checks no-aliasing for EVERY m over all 3720 frequencies.  The rigorous basis
+           remains the dominance argument (H2), re-derived here (rev-bound (B)).  E7's F5 (n_3 label) does not recur:
+           e8-size.wls tests max n_3 = 9 directly (rho2 - 9 col3 >= 0, rho2 - 10 col3 < 0).
+
+======================================================================================================================================
+ARGUMENTS A HUMAN MUST CONFIRM FOR THE WRITE-UP
+
+H1  Z[P]^W = Z[u_1..u_8] (Bourbaki, Lie VI.3.4 Thm 1; E8: P = Q), with u_i = chi(V(omega_i)).
+    - The identification of the recipe (E8TrFundFormulas on psi^k of the 248, 3875 and on the 147250) with the fundamental characters is
+      PROVED EXACTLY in rev-ustruct.log (Freudenthal multiplicities + an exact identity in Z[P]^W (x) Q).
+    - Hence Disc lies in Z[u], uniquely; D(Lambda; X) lies in Z[P]^W[Lambda]; b_{m,k} lies in Z[zeta120] with integral q-exponents
+      (step 1); and |u_i| <= dim_i on the compact torus.
+H2  Dominance: every monomial u^n of Disc has n.omega <= 2 rho (maximal element + unitriangularity).
+    - Hence deg_Lambda D <= 9 and |k| <= K_m, K = (1824, ..., 210, 0), over |S| = 950077, with the q-ranges +-<omega_i, d> of the u_i.
+H3  THE INPUT: the user's T_l (l <= 120) are the characters of Lambda^l(248) in the u's, by construction.
+    - Then Disc(u) = sum_l (-1)^l (2 C(127-l, 8) + C(127-l, 7)) T_l(u).  This is P_0(1) with P_0 = char poly/(mu-1)^8, folded by the
+      palindromy of P_0; re-derived here.
+    - Evidence: Schwartz-Zippel at 8 random torus points for every l (false-pass probability <= 2^-157.8 per l).  Not deterministic.
+    - Used ONLY for the coordinate bound.
+H4  The bound: |a_m| <= B_m on the compact torus (H1 positivity, triangle inequality on H3's expansion); |a_0| <= 4^120.
+    - Fourier on |q| = 1 per embedding.
+    - Coordinates c = V^-1 sigma(b), with ||V^-1||_inf <= 1.5964 (certified) or <= 40/3 (Gram).
+    - CB = 2^314.72 < (product of any 11 of the 12 primes - 1)/2 = 2^340.
+H5  The family-route specialisation (step 3).
+    - The per-sample map is a ring homomorphism Z[P] -> F_p[Lambda]/(Lambda^10) sending u to u(X) - Lambda e3, so Delta goes to the
+      image of D(Lambda; X).
+    - It needs p > 120 and det J != 0 (checked at every sample).
+    - The inverse DFT is exact by N >= 2 K_0 + 1.  The Vandermonde over the 32 embeddings is invertible.
+H6  CRT uniqueness: the file is congruent to all 12 primes' residues (re-verified independently), and |coords| <= CB < (PP - 1)/2.
+H7  The balls: rigorous containment by exact rational enclosures (rerun, 22 PASS).
+    - b_{m,-k} = conj b_{m,k} holds exactly (w_0 = -1: the characters are real), which justifies the core's B_{-k} = conj B_k.  The
+      conjugate balls were verified directly anyway.
+H8  Trust base: Mathematica's exact arithmetic.
+    - Modular Det, LinearSolve, PowerMod; rational Interval; IsolatingInterval; PrimeQ + trial division; packed-overflow promotion.
+    - The run-1 logs: 384 units, 12 primes, CRT, all PASS.
+
+FILES (mine)
+  E8REV/coef/REPORT.txt (this file).
+  Scripts in E8REV/coef/tree/work/route2e8/coef/rev/:
+  - rev-ustruct.wls (+ rev-ustruct-out.m);
+  - rev-bound.wls, rev-data.wls, rev-file.wls, rev-newton.wls, rev-v3cmp.wls, rev-overflow.wls.
+  E8REV/coef/logs/*.log (listed under RUNS).
+  E8REV/coef/balls/ (the certificate's copy and inputs).
+  E8REV/coef/v1, v3 (the unpacked bundles).
+  E8REV/coef/d0rec/coef (the extracted day-0 coef records, e8-bound.wls among them).

@@ -1,0 +1,29 @@
+@@@ OLD rays-pin: the eight rays of the certified chain are pinned (user decision of 8 Oct 2026, option A')
+chosen = Module[{sel = {}, rest = cands, best}, Do[best = First[MaximalBy[rest, Module[{sv = SingularValueList[normRow /@ Table[rowN[r], {r, Append[sel, #]}]]}, If[Length[sv] < Length[sel] + 1, 0, Min[sv]]] &]];
+    AppendTo[sel, best]; rest = DeleteCases[rest, best], {8}]; sel];
+@@@ NEW
+(* [pkg] pair rays-pin (user decision of 8 Oct 2026, option A'): the greedy choice of the original line meets exact ties at steps 1, 2, 3, 5, 7
+   and 8, which machine rounding broke (differently on the laptop and on the desktop at step 8).  The eight rays of the certified chain are
+   pinned (taken from cands through MaximalBy as before, so that chosen is the same expression, packed elements included: Put wraps
+   packed and unpacked lists differently), and a check at the end of the script (pair
+   rays-pin-check) verifies from the 40-digit rows that they are a greedy choice up to exact ties.  The original line chose greedily, at each
+   of the 8 steps, First[MaximalBy[remaining rays, smallest singular value of the normalised machine-precision rows]]. *)
+pinRays = {{4, 0}, {4, 3}, {6, 0}, {6, 6}, {6, 9}, {4, 4}, {4, 1}, {4, 2}};
+chosen = Module[{sel = {}, rest = cands, best}, Do[best = First[MaximalBy[rest, If[# === pinRays[[i]], 1, 0] &]];
+    AppendTo[sel, best]; rest = DeleteCases[rest, best], {i, 8}]; sel];
+@@@ END
+@@@ OLD rays-pin-check: the admissibility check of the pinned rays, placed after every output is written (40-digit evaluations earlier in the run change trailing digits of the stored rows)
+section["SUMMARY"];
+@@@ NEW
+(* [pkg] pair rays-pin-check: the pinned rays are a greedy choice up to exact ties (placed here, after every output is written, because
+   evaluating the 40-digit rows of all candidates earlier changes the trailing digits of the stored rows) *)
+row40 = Association[Table[r -> Brow[r[[1]], r[[2]], hV, zV], {r, cands}]];
+score40[sel_, r_] := Module[{sv = SingularValueList[normRow /@ Table[row40[x], {x, Append[sel, r]}]]}, If[Length[sv] < Length[sel] + 1, 0, Min[sv]]];
+adm40 = Table[Module[{sel = Take[pinRays, i - 1]}, {score40[sel, pinRays[[i]]], Max[score40[sel, #] & /@ DeleteCases[cands, Alternatives @@ sel]]}], {i, 8}];
+chk["[pkg] the pinned rays are a greedy choice up to exact ties: at each of the 8 steps the score of the pinned ray equals the best score of the remaining rays to a relative 10^-30 (40-digit rows)",
+  And @@ Table[adm40[[i, 1]] >= (1 - 10^-30) adm40[[i, 2]], {i, 8}]];
+ctrl["[pkg] the ray {12, 0} in place of the eighth pinned ray is not a greedy choice (its score falls short of the best by more than a relative 10^-30)",
+  score40[Take[pinRays, 7], {12, 0}] < (1 - 10^-30) adm40[[8, 2]]];
+chk["[pkg] chosen is the pinned list", chosen === pinRays];
+section["SUMMARY"];
+@@@ END

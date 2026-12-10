@@ -1,0 +1,260 @@
+E8 LARGE RADIUS, STAGE C1, WORKFLOW lr8c1 -- AGENT v-kraw: INDEPENDENT CERTIFIED CONFIRMATION AT FIXED TIMES, PART 1 (15 Oct 2026)
+==================================================================================================================================
+Folder: LR8C1/v-kraw (LR8C1 = <scratch>/scratchpad/lr8c1).
+P = G:/My Drive/Projects/TypeECRC;  F = P/cluster/e8-track-final/e8-track-survey (the certified tracker run, VERDICT CERTIFIED (0, 6]).
+Scripts (scripts/): kr8-main.wls (the certificate), kr8-h1.wls (the coefficient balls against the exact coefficients), kr8-recheck.wls (re-check
+of the stored file by a second code path); vt-arith.wl, vt-core.wl (byte copies of F's pinned libraries); kr8-explore.wls, kr8-explore2.wls,
+kr8-diag.wls (exploration and diagnosis only, no claim).  Logs: logs/.  Output: data/kraw-squares.m, data/kr8-h1-result.m.
+Independence: the corner agents' folders (c1-node, c1-cub, c1-quint, c1-a3, c1-a4, c1-asm) were not read.  Nothing was written under P or
+<user home>/tc-local; no project script was run (only the runner P/work/e6i/run-wl-par.sh, one kernel at a time, limit 540 s, foreground).
+Kinds: EXACT (exact rational/integer identity), BALL (certified: exact rationals and outward-rounded ball arithmetic only), NUM (numerical,
+never an input), HAND (proof written here), INPUT, OPEN.
+
+VERDICT.  Done as asked, with one extension (the hypothesis H1 is reduced to the exact coefficient file).  At each of the ten times
+t in T = {5, 21/4, 11/2, 6, 7, 8, 10, 12, 15, 20}:
+  - nine certified Krawczyk squares X_b(t), one around each root of D(.; t), half-widths 5.1e-116 to 6.7e-111 (as small as the arithmetic
+    allows: the least power of 2 >= 2 eta; rho/8 fails for all 90);
+  - a certified proof that the nine squares are pairwise disjoint modulo 2 pi i (pairwise disjoint Re-intervals), so their nine unique
+    zeros are ALL the roots of D(.; t) (degree exactly 9, a_9 = -337500), all simple, and l* = Log u (principal, -pi < Im l < pi strictly);
+  - the corner of each root by its level (certified), the C pair by Re l (C+ the larger modulus), certified consistent with the corner
+    table's leading modulus and phase AND with its first-order log ell1_b(t): |theta_b - R_b| < |R_b|/2 (largest 0.2215, C- at t = 5), with
+    certified bounds of |theta_b(t)|;
+  - the run-1 track's label (NUM) equals the label of the corner found by level at all 90 roots.
+  logs/kr8-main.log: 44 PASS, 0 FAIL, 19 of 19 controls detected, 82 s.  logs/kr8-h1.log: 18 PASS, 0 FAIL, 6 of 6 controls, 14 s.
+  logs/kr8-recheck.log: 12 PASS, 0 FAIL, 3 of 3 controls, 66 s.  ALL CHECKS PASSED in all three (final runs).
+  Run history (section 8): the recheck's tightness control FAILED in its first run (81 of 90); diagnosed and fixed by sharpening the main
+  certificate (eta from the better of two enclosures); no check weakened.
+
+---------------------------------------------------------------------------------------------------------------------------------------
+1. THE STATEMENTS ESTABLISHED
+
+Notation.  t > 0, s = e^{-t/2}.  D(Lambda; t) = sum_{m=0}^{9} a_m(t) Lambda^m, a_m(t) = sum_{k=-K_m}^{K_m} b_{m,k} e^{k t} (q = e^t: the
+coefficient files have exponent step 1), b_{m,-k} = conj(b_{m,k}), (K_0, .., K_9) = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0),
+a_9 = -337500.  f_t(l) := D(e^l; t), l = log Lambda.  Corner table LR8/a1/e8-corners.m (05571af1): levels L_p, phaseOverPi_p, lambda*_p, c_p,
+g_p, remainderLead R_p; r = e^{i pi/20} s, Q_k = e^{pi i marks_k/60} e^{-d_k t}, marks (2,4,6,5,4,3,2,3), d = (2,1,1,2,1,1,1,3).
+ell1_p(t) := L_p t + i pi phaseOverPi_p + log lambda*_can,p + Log(1 + c_p) (the brief's ell1_b; log lambda*_can = log|lambda*| + i pi
+[lambda* < 0] for the A corners, 2 Log(1 -+ r) for C-+; Log principal).
+
+INPUT H1-exact (the certificate's own input, not re-proved here).  The exact coefficient file F/work/route2e8/cert8/data/e8-coef.m (sha256
+6d98e6c6..., pinned in F's CODE-SHA256SUMS.txt; "family route mod primes + CRT on 12 primes, bound e8-bound.wls") holds the exact
+coefficients: b_{m,k} = sum_{l=0}^{31} coords[[m+1, k+K_m+1, l+1]] zeta^l, zeta = e^{2 pi i/120}.
+
+PROPOSITION H (EXACT + BALL; kr8-h1.wls).  H1-exact implies H1: the balls B_{m,k} of the certificate's coefficient file
+F/work/route2e8/cert8/tracker/data/e8-coef.m (sha256 28904148...) contain the exact coefficients, b_{m,k} in B_{m,k} (k >= 0) and
+b_{m,-k} in conj B_{m,k}, for all m and all 18400 indices.  Precisely:
+ (X1) EXACT: coords(b_{m,-k}) = Cmat . coords(b_{m,k}) for all m, k (Cmat = complex conjugation zeta^l -> zeta^{120-l} reduced mod Phi_120;
+      an involution); so b_{m,-k} = conj b_{m,k} exactly, b_{m,0} real.
+ (X2) EXACT: sum_k b_{m,k} = the coefficient of Lambda^m in -337500 (Lambda - 2)^5 (Lambda + 2)^4 = 337500 (2 - Lambda)^5 (2 + Lambda)^4
+      (D at X = xi, the brief's value); b_{9,0} = -337500 and B_{9,0} = {-337500, 0}.
+ (X3) BALL: the disc enclosing sum_l coords_l zeta^l (zeta^l by vt-arith's bCis2Pi at 704 bits, radii <= 2^-698) lies inside the file's ball
+      (vt-arith bSubset, exact comparisons) for every entry; the only radius-0 ball (a_9) is an exact equality.  The exact values lie at most
+      0.72 of a radius from the centres.
+ The ball file names the exact file as its source (sourceHash 6d98e6c6...).
+
+THEOREM K (BALL; kr8-main.wls; re-checked by kr8-recheck.wls).  Assume H1 (so, by Proposition H, assume H1-exact).  For each t in T and each
+corner p in {C-, C+, E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8} let X_p(t) = [x-, x+] + i [y-, y+] be the closed square stored in
+data/kraw-squares.m (exact rationals: x+- = Re c -+ rho, y+- = Im c -+ rho, c an exact dyadic centre, rho a power of 2, rho <= 1/27).  Then:
+ (K1) f_t has exactly one zero l_p(t) in X_p(t); it is simple (f_t'(l_p) != 0, i.e. D'(u_p; t) != 0 at u_p(t) := e^{l_p(t)});
+      |l_p(t) - c| <= rstar (stored, certified).
+ (K2) For each t the nine intervals [x-, x+] are pairwise disjoint.  Hence the nine squares are pairwise disjoint modulo 2 pi i and the
+      u_p(t) have pairwise distinct moduli; since deg D(.; t) = 9 exactly, {u_p(t)} is the set of ALL roots of D(.; t), all simple.
+ (K3) -pi < y- and y+ < pi (strictly; the brief asks for (-pi, pi]).  So l_p(t) = Log u_p(t), and exp(X_p(t)) contains exactly one root of
+      D(.; t), namely u_p(t).
+ (K4) THE CORNER BY ITS LEVEL.  For t > 4 the windows [L t - 3, L t + 1], L in {199, 200, 201, 202, 203, 204, 206, 210}, are pairwise
+      disjoint; [x-, x+] lies in exactly one of them and the levels found form the multiset {199, 199, 200, 201, 202, 203, 204, 206, 210}.
+      A root of level L != 199 is the corner with that level; of the two roots of level 199 the one with the larger Re l is C+ (the corner
+      table's convention: |1 + r| > |1 - r| since Re r = s cos(pi/20) > 0).  Certified consistency with the leading data on the whole square:
+        |Re l - L_p t - log|lambda*_p|| < 1/10 (seven A corners);  |Re l - 199 t| < 1/4 (C+-);
+        Im l - pi (phaseOverPi_p + [lambda*_p < 0]) in 2 pi Z + (-1/10, 1/10) (all nine).
+      Labels (the corner table's): C- 6, C+ 1, E2&E1 4', p1 2', E4&E5 5, E5&E6 4, E6&E7 3, p7 2, p8 3'.
+ (K5) THE FIRST-ORDER LOG.  With the stored integer M_p (C+- 5, E2&E1 4, p1 5, E4&E5 4, E5&E6 5, E6&E7 4, p7 5, p8 4: the same at all ten
+      times), theta_p(t) := l_p(t) - ell1_p(t) - 2 pi i M_p satisfies
+        thetaLow <= |theta_p(t)| <= thetaUp   and   |theta_p(t) - R_p(t)| <= devRelUp |R_p(t)| < |R_p(t)|/2
+      (stored, certified; R_p = remainderLead, of exact order s^(2 g_p) along the path).  Largest devRelUp: 0.2215 (C- at t = 5); C+ 0.095,
+      E6&E7 0.044, all others <= 0.030 at t = 5; all <= 1.4e-2 at t >= 10.  In particular the C pair naming by modulus agrees with the naming
+      by first-order log (ell1_C+ - ell1_C- ~ 4 r, far above |R_C|).
+ (K6) NUM, not part of the certificate.  The run-1 track (P/cluster/e8-run1/e8-track/results/state-B.m, 9a6a63d4; branches 1, 2, 2', 3, 3',
+      4, 4', 5, 6 = the certificate's order): at the exact sample times 5, 6, 7, 8, 10, 12, 15, 20 every centre matches exactly one tracked
+      value to all 40 digits of the samples (the differences print as zero at accuracy 1e-40; tolerance 1e-30, 1e-25), next-best Re
+      gap >= 1.79e-4 (the C pair at t = 20); at 21/4 and 11/2
+      (no sample; 4-point Lagrange interpolation in t of the logs of the four nearest samples, step 0.05; its error measured at t = 6 from the
+      neighbours: <= 7e-9) to <= 1.7e-9 (tolerance 1e-7), next gap >= 0.25.  The track's label = the corner table's label of the corner found
+      by level at all 90 roots.
+
+Sizes.  rho from 5.1e-116 to 6.7e-111; the largest are the C pair at large t (8.3e-112 at t = 15, 6.7e-111 at t = 20), where the two roots
+of level 199 are 4 s cos(pi/20) apart in Re l (0.326 at t = 5, 1.79e-4 at t = 20) and f' is small.  K/X = (eta + 1.5 rho kappa)/rho <= 0.4973,
+kappa <= 6.6e-106, rstar <= 3.1e-111.  The limit is the coefficient-ball radii (relative radii of the a_m(t) balls <= 9.6e-116), not the
+working precision (2^-400 = 3.9e-121).  rho is the least power of 2 >= 2 eta, so eta > rho/4 and rho/8 fails (control, all 90, both code
+paths).  The squares are 1e20 to 1e95 times smaller than |theta| (smallest |theta|: 3.6e-35, p8 at t = 20).
+
+---------------------------------------------------------------------------------------------------------------------------------------
+2. PROOFS AND THE CERTIFIED COMPUTATION
+
+2.1 Arithmetic.  vt-arith.wl of the certified tracker (sha256 06132762..., byte-identical to F's pinned file, checked in every run): a ball
+    {c, r} is an exact complex dyadic centre and an exact rational radius; every operation encloses the exact result for every member of
+    its input balls; centres rounded to $VTBits = 400 bits (704 in kr8-h1), the discarded part added to the radius; pi by Machin, exp by
+    halving + series + squaring, cos/sin by reduction + series, log of rationals by atanh series, all with explicit remainders.  Every
+    inequality is decided by exact rational comparison.  No floating-point number enters a bound (NSolve gives only the centres; M_p is an
+    integer chosen numerically; the statements hold for the integers chosen).
+2.2 Coefficient balls.  q = e^t and 1/q are bExpR[t], bExpR[-t].  A_m := B_{m,K_m}, A_m <- A_m q + B_{m,k} (k = K_m - 1, .., 0, Horner); the
+    negative part (conj B_{m,1} + (1/q)(conj B_{m,2} + ..)) (1/q).  By induction A_m contains a_m(t) for every choice of the b's in their balls.
+    B0 (NUM): the certificate's own VTCCoefNum (vt-core.wl, 450 digits) lies in these balls at t = 5, 20 (the convention q = e^t, step 1,
+    B_{-k} = conj B_k is the certificate's).  kr8-recheck evaluates the coefficients a second way (power sums with q^k by repeated products).
+2.3 Proposition H (kr8-h1.wls).  (X1) and (X2) are integer identities (Cmat from PolynomialRemainder by Phi_120, degree 32 = the coordinate
+    length).  (X3): the centre of the enclosure is the exact dot product of the integer coordinates with the exact zeta-ball centres, its
+    radius sum_l |coords_l| r_l; bSubset(enclosure, file ball) is an exact comparison, so the exact b_{m,k} (inside the enclosure) is inside
+    the file ball.  For k < 0 the file ball is conj B_{m,-k}, the ball vt-core uses (B_{m,-M} = conj B_{m,M}).
+2.4 The Krawczyk test.  X = the closed square of centre c, half-width rho, 0 < rho <= 1/27; C = an exact nonzero complex dyadic (the rounded
+    1/f'(c)).  Computed in ball arithmetic: E = bExp[c] (a ball containing e^c); f(c) and f'(c) enclosed TWICE, by power sums
+    sum_m A_m E^m and by Horner in E; then
+      eta   := min of the two upper bounds of |C f(c)|,
+      T     := 3 rho min( sum_{m=1}^{9} m^2 |A_m E^m|_up , sum_{m=1}^{9} m^2 |A_m|_up |E|_up^m ),
+      kappa := min of the two upper bounds of |1 - C f'(c)|, plus |C| T.
+    (Each enclosure contains the true value for every member of the coefficient balls, so each minimum of two upper bounds is an upper bound.)
+    CLAIM: if eta + (3/2) rho kappa < rho, f has exactly one zero l* in X, f'(l*) != 0, and |l* - c| <= eta/(1 - kappa).
+    PROOF (HAND, as E7's kr-main 2.3 with degree 9).  For l in X, w = l - c, |w| <= sqrt2 rho < (3/2) rho.
+    (i) f'(l) - f'(c) = sum_m m a_m e^{mc} (e^{mw} - 1); |e^z - 1| <= e^{|z|} - 1 <= |z| e^{|z|} <= 2|z| for |z| <= 1/2, and m|w| <= 9 (3/2) rho
+        <= 1/2 because rho <= 1/27.  So |f'(l) - f'(c)| <= 2 (3/2) rho sum m^2 |a_m e^{mc}| <= T (both forms of T bound sum m^2 |a_m e^{mc}|),
+        and |N'(l)| = |1 - C f'(l)| <= kappa on X, N(l) := l - C f(l).
+    (ii) The hypothesis gives kappa < 2/3; X is convex, so N is kappa-Lipschitz on X.
+    (iii) |N(l) - c| <= |N(c) - c| + kappa |l - c| <= eta + (3/2) rho kappa < rho, so N(X) lies in the interior of X.
+    (iv) Banach: N has exactly one fixed point l* in X; C != 0 (C = 0 would give kappa >= 1), so the fixed points are the zeros of f.
+    (v) |1 - C f'(l*)| <= kappa < 1 gives f'(l*) != 0; |l* - c| <= eta + kappa |l* - c| gives |l* - c| <= eta/(1 - kappa).
+    Every bound holds for every polynomial with coefficients in the balls A_m, hence (H1) for D(.; t).  f'(l*) = D'(e^{l*}) e^{l*}: the root
+    u* = e^{l*} is simple.  This is the E6 test of verify4-c.wls / E7 kr-main with discs for the derivative set.  Centre c: dyadic rounding
+    (2^-400) of a numerical root (NSolve, 380 digits, on the ball centres).  rho: the least power of 2 >= 2 eta (0 retries).
+2.5 All roots, simple, principal log (HAND).  Pairwise disjoint Re-intervals (sorted, consecutive hi < lo, exact) give distinct moduli, so no
+    two squares meet modulo 2 pi i.  Nine distinct roots of a polynomial of exact degree 9 are all of its roots, each simple.  -pi < y- uses
+    y- > -piLo and y+ < pi uses y+ < piLo (piLo the lower end of the pi ball).  If u in exp(X_p) is a root, u = e^l with l in X_p (the square
+    has height < 2 pi, exp is injective on it) and f(l) = 0, so l = l_p.
+2.6 Corners (HAND + BALL).  The windows are disjoint for t > 4: adjacent levels differ by >= 1, so (L+1) t - 3 > L t + 1.  They contain the
+    roots with margin: Re l - L_p t is log|lambda*_p| + O(s^2), in [-2.51, 0.16] at t = 5 (p7 -2.51, E6&E7 -2.26, C+ +0.157).  log|lambda*| by
+    bLogR, pi by the pi ball.  For C+-, arg lambda* = 2 arg(1 -+ r) ~ -+2 s sin(pi/20) <= 0.026 at t = 5, inside 1/10.
+2.7 The first-order log (BALL).  ell1_p(t) is evaluated on balls: r = bCis2Pi[1/40] bExpR[-t/2], Q_k = bCis2Pi[marks_k/120] bExpR[-d_k t]; c_p and
+    R_p as polynomials in r, Q (the corner table's expressions, checked equal to the brief's c_p); Log(1 + z) for a ball z with |z|_up <= 1/2 as
+    the partial sum sum_{k<=N} (-1)^{k+1} z^k/k in ball arithmetic plus the tail bound zb^{N+1}/((N+1)(1 - zb)) <= 2^-420 (the principal Log
+    on |z| < 1); 2 Log(1 -+ r) for C-+.  theta = {c, rstar} - ell1 - 2 pi i M as a ball; thetaUp = |theta|_up, thetaLow = |theta|_low,
+    devRelUp = |theta - R|_up / |R|_low.  kr8-recheck recomputes Log(1 + z) = 2 atanh(z/(2 + z)) (another series, its own tail) and its own
+    rstar', and checks that the stored bounds contain the recomputed ones.
+
+---------------------------------------------------------------------------------------------------------------------------------------
+3. CHECKS AND CONTROLS
+
+kr8-h1.wls (logs/kr8-h1.log; 18 PASS, 0 FAIL, 6/6 controls, 14 s; output data/kr8-h1-result.m 499aec56)
+  pinned hashes of the ball file, the exact file, vt-arith.wl (all in F's CODE-SHA256SUMS.txt); sourceHash; structures; X1; X2 and X2'; the
+  zeta balls; X3 for all 18400 entries.  Controls: one coordinate of b_{0,1824} (zeta^4) +1 -> X3 fails exactly at k = 1824; the rational
+  coordinate of b_{2,-7} +1 -> X3 fails exactly at k = -7 and X1 fails; the ball B_{0,1824} with its centre moved by 2^-200, and by 10^-20
+  (the perturbation of kr8-main's F4) -> X3 fails exactly at k = +-1824; X2 with (Lambda-2)^4 (Lambda+2)^5 fails; X1 with the identity in
+  place of Cmat fails.  (So a perturbed coefficient ball is detected EXACTLY, not only numerically.)
+kr8-main.wls (logs/kr8-main.log; 44 PASS, 0 FAIL, 19/19 controls, 82 s; output data/kraw-squares.m a8733d32)
+  A  pinned hashes: coefficient balls, vt-arith.wl, vt-core.wl and e8-def.wl (read, not run), corner table 05571af1, state-B.m 9a6a63d4;
+     structure; a_9 = {-337500, 0}; kr8-h1 passed on the same files; the corner table = the brief's table (labels, models, arms, levels, g,
+     lambda*, c_p by exact symbolic equality; conventions d, marks, a9, levelsSum = 1824 = K_0); log lambda*_can; the track's branch order;
+     B0 (NUM); the pi ball (width < 1e-100).
+  D  90/90 Krawczyk; Re-disjointness at all ten times (all roots, simple); the strip; rho <= 1/27 and disjoint windows; corner by level;
+     offset and phase consistency; first-order log |theta - R| < |R|/2 (90/90); M_p constant in t; NUM track labels = level labels.
+  F  controls (all detected):
+     F1  centre moved by 3 rho in Re, and by 3 rho i in Im: fails for 9/9 in each case at t = 6 and t = 20.
+     F1b tightness: rho/8 at the same centre fails for 90/90.
+     F2  B_{0,1824} (the top coefficient of a_0, |.| = 1, radius 1.2e-119) with its centre moved by 2^-200: the stored t = 6 squares fail for
+         7 of 9 (C-, C+, E2&E1, E4&E5, p8, E5&E6, p1).
+     F3  the same ball with its radius inflated to 2^-200: the stored t = 20 squares fail for 4 of 9 (C-, C+, E2&E1, E4&E5).
+     F4  B_{0,1824} moved by 1e-20: Krawczyk certifies all 9 roots of this WRONG polynomial at t = 10 (Krawczyk alone cannot know the data);
+         the run-1 track (computed from the critical points, independent of the coefficient file) does not match 3 of them (C+-: 3.5e-19,
+         E2&E1: 1.9e-28, against 1e-30).  The same perturbation is caught exactly by kr8-h1's X3 (its control D2).
+     F5  disjointness: the C+ square replaced by the C- square fails; the C+ square widened in Re to 2 |Re(l_C+ - l_C-)| (3.6e-4) fails.
+     F6  the windows at t + 1 fail; the p7 level replaced by 209 fails.
+     F7  the phase check with the i pi of lambda* < 0 dropped fails for exactly {E2&E1, E4&E5, E6&E7, p8}; the offset check with |lambda*| = 1/4
+         for the A2 corners fails for exactly {p1, E5&E6}; with |lambda*| of the A3 and A4 corners swapped for exactly {E6&E7, p7}.
+     F8  the t = 6 roots against the track at t = 7: no match; the t = 21/4 roots against the track interpolated at 11/2: no match.
+     F9  the E6&E7 square at t = 20 (the largest |Im l|, 0.68 above -pi) pushed across -pi fails the strip test.
+     F10 the first-order-log test with the C+ and C- squares exchanged fails for both (t = 8); with Log(1 + c_p) dropped from ell1 it fails for
+         9/9 (t = 8: the c_p are seen); on centres moved by 1e-3 it fails for 9/9 (t = 5).
+kr8-recheck.wls (logs/kr8-recheck.log; 12 PASS, 0 FAIL, 3/3 controls, 66 s), from the stored file alone and the pinned balls, second code path
+  (power-sum coefficients; Horner f, f'; the cruder T'; Log(1 + z) via atanh; its own rstar'): every square exactly centre +- rho, rho a power
+  of 2 <= 1/27; Krawczyk on all 90 (largest K/X 0.666; r*' <= 1.9 stored rstar); Re-disjointness; strip with the stored pi bounds, which
+  enclose a fresh pi ball; corner by level and C order = stored corner, labels and levels = the table's; the recomputed theta balls inside
+  the stored bounds and |theta' - R'| < |R'|/2 on all 90.  Controls: rho/8 fails for 90/90; the stored C- square of t = 5 fails against the
+  t = 21/4 balls; a stored thetaUp lowered below the recomputed lower bound is caught.  It prints the compact table of all 90 squares.
+
+---------------------------------------------------------------------------------------------------------------------------------------
+4. THE OUTPUT FILE data/kraw-squares.m (sha256 a8733d32fad15fc379bf34c3df2dad104dc2326b059cfc2059e8ee2d5794cfd3, 240 KB)
+
+An Association: "note", "agent", "script", "date", "coefFile", "coefSha256" (28904148...), "exactSha256" (6d98e6c6...), "h1Result" (499aec56...),
+"arith", "cornerTable" (05571af1...), "track" (9a6a63d4...), "piBounds" -> {piLo, piHi} (exact), "times" -> {5, 21/4, 11/2, 6, 7, 8, 10, 12, 15, 20},
+"corners", "labelOf", "squares" -> <| t -> <| corner -> entry |> |>.  Each entry:
+  "corner", "label", "level"; "reL" -> {x-, x+}, "imL" -> {y-, y+} (exact rationals, -pi < y- < y+ < pi); "centre" -> {Re c, Im c} (exact
+  dyadics), "rho" (a power of 2); "rstar", "eta", "kappa" (certified upper bounds rounded UP to 30 bits); "krawczyk" -> True;
+  "M" (integer), "thetaUp" (UP), "thetaLow" (DOWN), "devRelUp" (UP), "thetaTest" -> True: certified thetaLow <= |l* - ell1_p(t) - 2 pi i M| <=
+  thetaUp and |theta - R_p| <= devRelUp |R_p| < |R_p|/2;  "trackLabel", "trackMode" ("exact"/"interp"), "trackFrom" (sample times): NUM;
+  "thetaOverS2gNum" = thetaUp/s^(2 g_p) (NUM).
+For part 2: X_p(t) lies in ell1_p(t) + 2 pi i N + closed disc(E) for SOME integer N iff (squares being tiny) |theta_p(t)| + sqrt2 rho <= E for
+N = M_p; so thetaUp + sqrt2 rho <= E_b(t) is sufficient and thetaLow > E_b(t) refutes containment.  Any E_b(5) must be at least thetaLow at
+t = 5: C- 7.2666e-7, C+ 1.0169e-6, E2&E1 4.4528e-5, p1 4.6141e-7, E4&E5 2.0412e-5, E5&E6 1.8505e-5, E6&E7 1.4812e-5, p7 5.5304e-5,
+p8 4.1496e-9 (certified, rounded; full values in the file).  (M_p lifts the PRINCIPAL log; the lift offsets N_b of the continued logs are C2.)
+
+---------------------------------------------------------------------------------------------------------------------------------------
+5. NUMERICAL OBSERVATIONS (kr8-main section E; the certified bounds of K5 make most of these BALL, the ratios are printed as numbers)
+
+  corner  2g   |theta|/s^(2g) at t = 5, 6, 8, 10, 20             |R|/s^(2g) (the table's remainderLead)
+  C-      5    0.1950, 0.2199, 0.2402, 0.2466, 0.24998            1/4
+  C+      5    0.2729, 0.2683, 0.2582, 0.2532, 0.25002            1/4
+  E2&E1   4    0.9808, 0.9998, 1.0094, 1.0107, 1.01090            1.0109
+  p1      6    1.5083, 1.5031, 1.5004, 1.50006, 1.5000000         3/2
+  E4&E5   4    0.4496, 0.4420, 0.4382, 0.4377, 0.437598           0.4376
+  E5&E6   4    0.4076, 0.4041, 0.4024, 0.4021, 0.402099           0.4021
+  E6&E7   4    0.3262, 0.3354, 0.3399, 0.3405, 0.340627           0.3406
+  p7      4    1.2181, 1.2136, 1.2113, 1.2110, 1.210993           1.2110
+  p8      8    2.0132, 2.0049, 2.0007, 2.00009, 2.0000000         2
+So theta_b(t) = R_b(t) (1 + O(s)) with the corner table's leading remainders and exponents 2 g_b; the C pair has the largest relative
+correction (22% for C-, 9.5% for C+ at t = 5; |theta - R|/|R| is about 2.7 s at t = 5 and 2.1 s at t = 10 for C-, consistent with a
+next term of order s^6 against s^5: a NUM inference, not proved here).  The three A1 corners at 200, 201, 202 have Im l = -1.5184,
+-1.5708 (= -pi/2), -1.4661 at t = 20, i.e. -29 pi/60, -30 pi/60, -28 pi/60 to < 1e-8: within pi/60 of each other (LR8 a1 2.4 (iii)); only
+their levels separate them.  p8's Im l differs from its limit -28 pi/60 by 3e-14 at t = 10 and 7e-17 at t = 12.
+
+---------------------------------------------------------------------------------------------------------------------------------------
+6. WHAT IS NOT ESTABLISHED HERE (OPEN for the corner agents, part 2, C2, C3)
+
+- Only the ten times in T: a pointwise confirmation.  The statement for all t >= t0 (C1 (a) with the polydiscs and majorants E_b) and the
+  continuity in t (C1 (b)) are the corner agents'; t0 is not determined here.
+- H1-exact (the CRT coefficient file is D) is the certificate's input; used, not re-proved.  Independent NUMERICAL support of H1: (K6) with
+  control F4.
+- The corner names come from the levels, the modulus order and the first-order logs of the corner table; that these roots are the roots in
+  the corner agents' enclosures D_b(t) is part 2 (containment), not done here.  The labels are the corner table's; their identification with
+  the tracked labels of the certificate is NUM here (run-1 track) and certified only in C2.
+- The lift offsets N_b of the continued logs (C2) are not computed; M_p are lifts of the principal logs only.
+- Possible later use, not done: the squares at t = 5, 21/4, 11/2, 6 lie in the certified range (0, 6] of F (pieces fx-14 = [5, 21/4] ff.),
+  so they can serve the C2 link at t1 = 5.
+
+---------------------------------------------------------------------------------------------------------------------------------------
+7. INPUTS (read only; sha256 verified in the runs)
+
+F/work/route2e8/cert8/tracker/data/e8-coef.m (coefficient balls)   28904148a9ab99eb275b8da979e90cc535f95e17c3bbf702c2a4e0a3341d7738
+F/work/route2e8/cert8/data/e8-coef.m (exact coefficients)            6d98e6c668c6761d21fb77a3dff5fe8a29e399de6c943934b5247480f4ea7dd1
+F/work/route2e8/cert8/tracker/vt-arith.wl  (copied to scripts/)      061327625220c84c644ce355010f6c279d99e86114a5c38be5503a0b92859086
+F/work/route2e8/cert8/tracker/vt-core.wl   (copied to scripts/; used only for the NUM check B0)   244e714fe8ea8af1e4c4462d5794e6bdd704f39b4d06c17cd1f4a0ec33911d1e
+F/work/route2e8/cert8/tracker/e8-def.wl    (read for conventions, not run)                        eb9175cb021ecbcdec2d44895ec6dd72b3036c34f3fbfa56b2d88ebeab4c0938
+F/CODE-SHA256SUMS.txt (the pinned hashes; all five above are listed there); F/results/VERDICT.txt (CERTIFIED (0, 6], anchor 0e43a0cc)
+P/work/route2e8/lr8/a1/e8-corners.m (corner table)                   05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896
+P/cluster/e8-run1/e8-track/results/state-B.m (run-1 track, samples)  9a6a63d45fedee4a8649edbc9b934ab58800fa0b752f8c74888448cf7c21cc36
+Read for orientation only: LR8C1/BRIEF-LR8C1.txt; LR8/README.txt, BRIEF-LR8.txt, a1/REPORT.txt; E7C1/v-kraw (REPORT.txt, kr-main.wls) as the
+template; F/README.txt; P/cluster/e8-run1/e8-track/results/e8-track-plot.tsv and e8-track-events.m (format only).
+
+8. SCRIPTS, LOGS, RUN HISTORY (no check weakened)
+  scripts/kr8-main.wls     ad4fca7c108e926bdedd2dd132a7cd2a0b94c53bc19ac59f1e57e46bb3aeaf   logs/kr8-main.log     868447c9...  (run of record)
+  scripts/kr8-h1.wls       eb294696ec775b64dbf681ba309200feab38e00f1e458b668fe653a91df1221e   logs/kr8-h1.log       afc65990...
+  scripts/kr8-recheck.wls  af4b9b57c0209ae9a45aa69d3713bf66e5ba4736c6bcd1f613e4530d881abb93   logs/kr8-recheck.log  217e56aa...  (run of record)
+  scripts/kr8-explore.wls 419e262c..., kr8-explore2.wls 93e1fb5c..., kr8-diag.wls 2baf095d... (no claim; logs kr8-explore*.log, kr8-diag.log)
+  data/kraw-squares.m a8733d32fad15fc379bf34c3df2dad104dc2326b059cfc2059e8ee2d5794cfd3;  data/kr8-h1-result.m 499aec56174a96d698c6ef79555c743165adfce5e71270dfb6d0b1222b92de2c
+  - kr8-explore (17.6 s), kr8-explore2 (41.3 s): exploration (file formats, timings 4 s per coefficient evaluation, the track's samples: none
+    at 21/4 and 11/2, hence the interpolation; numerical theta/R ratios).
+  - kr8-main-run1.log (43 PASS, 18/18 controls) and kr8-main-run2.log (the same; only a print format fixed): eta from power sums only.
+  - kr8-recheck-run1.log (against run 2's file): SOME CHECKS FAILED: its tightness control (rho/8 must fail) failed for 9 of 90 squares,
+    all p7 (t = 5, 21/4, 11/2, 7, 8, 10, 12, 15, 20).  DIAGNOSIS (kr8-diag.log): at the largest root p7, Horner in e^c is better conditioned
+    than the power sums (a_9 u + a_8 nearly cancels there, since u_p7 dominates the other roots), so the second path's eta' was 4-5 times
+    smaller and the p7 squares were not as small as the arithmetic allows.  FIX: kr8-main encloses f(c), f'(c), T both ways and takes the
+    smaller certified bound (Horner smaller for 75 of 90 squares, by small factors except at p7); the new control F1b (rho/8 fails, 90/90)
+    in kr8-main; kr8-recheck unchanged and rerun: rho/8 fails for 90/90.  The certificate's other results were the same in all runs.
+  - kr8-main.log, kr8-recheck.log: the final runs on the frozen scripts above.
+  Cost: one kernel at a time; total kernel time about 7 min (main 82 s, recheck 66 s, h1 14 s, explorations and diagnosis about 3 min).
+  No Stanage task.

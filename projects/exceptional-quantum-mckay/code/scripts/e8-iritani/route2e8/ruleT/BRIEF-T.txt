@@ -1,0 +1,96 @@
+BRIEF-T -- E8 IRITANI FORM, PART A: THE TRACKER'S RULE T (exactly simultaneous inserts on 2 pi i-translated edges) (11 Oct 2026, desktop)
+SP = <scratch>/scratchpad
+E8D1 = SP/e8d1 (day 1: READ ONLY, never change a file there)     E8T = SP/e8t (this stage)     PROJECT = G:/My Drive/Projects/TypeECRC (READ ONLY)
+
+0. THE USER'S DECISION (11 Oct 2026, "yes" to the plan below, laid out in the chat)
+  Steps 0-5 below, with option (a) for the far-end tie.  The tracker's open minor findings are folded into this stage.  The rigour review
+  S2.10 of the whole port is a LATER, separate workflow (not this stage).  Another workflow (the minor-fix round of e8-thim-classes,
+  e8-thim-trk and e8-coef, SP/e8d2) runs at the same time with up to three kernels: never touch SP/e8d2.
+
+1. WHAT EXISTS
+  The tracker port tracker-v3-e8 after two fix rounds: E8D1/tracker (REPORT.txt; dev/ = the development tree work/route2e8/cert8/tracker with
+  vt-arith.wl, vt-core.wl, vt-events.wl, vt-wall.wl (byte-identical to the reviewed E7 files), e8-def.wl, vtrack-job.wls, vtrack-start.wls,
+  vtrack-assemble.wls, make-e8-defdata*, e8-coefballs*; dev-mixed/ = the tree with the REAL class 5 L8 used for the group tests; tests/
+  (standin-tests.sh, job-tests.sh, unpack-tests.sh, run-defdata-tests.sh, make-start-at, e8-core-test); build.sh, pin.sh, pack-survey.sh,
+  bundle-src/; out/e8-track-survey.tar.gz sha256 359d9a2d... = the version the round-3 review read).
+  The reports: E8D1/fix-tracker-r2/REPORT.txt section 2 (the facts G1, G2, the identity, the plan "rule T", MINOR-2's options),
+  E8D1/review-tracker-r3/REPORT.txt (NOTE-r3-1 on rule T; MINOR-r3-1, MINOR-r3-2, NOTE-r3-2, NOTE-r3-4; logs/r3-grp-062-defaults.log and
+  r3-grp-071-defaults.log = the certified events at 0.6288 and 0.7178; logs/force-*.log), E8D1/review-tracker-r1 and -r2 (logs/mix-grp-*,
+  r2-grp-133-defaults.log = G2), E8D1/fix-tracker-r1/logs (r1-grp-0958-defaults.log = G1).  E7's tracker and its rigour review:
+  PROJECT/work/route2e7/cert7 (tracker-v3-e7r; rigour/reports) -- read what you need.
+  The classes: E8D1/classes (src/e8thim-class.wl with e8cEvolve; REPORT.txt section 3 = the class-file format, "events", "bendHist", ids
+  j:n = the point ell_j(t) + 2 pi i n with j the BRANCH INDEX 1..9 (index 1 = label 1, 2 = 2, 3 = 2', 4 = 3, 5 = 3', 6 = 4, 7 = 4', 8 = 5,
+  9 = 6; check this mapping in the class library); out/classes/e8thim-class-5-L8.m = the real validation class); the classes reviewer's
+  E8D1/review-classes-r1/src (r1-geom.wls: e8cEvolve at stride 1 and 2 for one class in 80-260 s) and the trk role's E8D1/trk/src/trk-tsurvey.wls
+  (events, steps and bends of all nine distinct classes) and E8D1/review-trk-r1/logs/rv-geom-*.log.  The nine BASE classes (each label at
+  its lowest level): 1 L0, 3' L8, 5 L8, 3 L10, 4' L10, 2' L17, 4 L35, 6 L35, 2 L49.
+
+2. NOTATION AND THE IDENTITY (exact)
+  In the ell-plane (ell = log Lambda) the string is a polyline whose bends are lifts j:n; [A, B] an edge.  For an obstacle O:
+  u = O - A, w = B - A, c = Im(u conj w), f = Re(u conj w), q = |w|^2; an insert = a zero of c with 0 < f < q.
+  Shifted copies: if A, B, O are all shifted by the same 2 pi i m (same labels, all three lift numbers moved by one integer m), u and w are
+  unchanged: c, f, q are the same functions of t.  Reversed edge [B, A] with the same O: (u - w) conj(-w) = q - u conj w, so c' = -c,
+  f' = q - f, q' = q: the same zero, the same condition 0 < f < q, the opposite side.  So the simultaneity is PROVED by the integer ids; it is
+  not a numerical observation.
+  G1 (class 5 L8, basis-level ids, t* in [0.967658124088075, 0.967658124088077]): O_k = 4:-k into [2:-k, 1:7-k], k = 1..6, side -1; and 4:-6
+  once more, side +1, into the reversed edge [1:1, 2:-6] (the hairpin at 1:1).  G2 (t* in [1.33490383601837, 1.33490383601837]): 3:-k into
+  [1:7-k, 2:-1-k], k = 0..5, side -1, no reversed edge.
+
+3. THE STEPS (as approved)
+STEP 0  INVENTORY (role "inventory"; before any code).  Evolve the nine base classes locally with the shipped class code (e8cEvolve; one
+  kernel; <= 540 s per run; about 4 min each).  For every evolution step holding more than one event, partition its events by EXACT id
+  relations into: (K1) events not related to any other (generic, different instants: the tracker separates them); (K2) the existing v3 rule's
+  case: k >= 2 inserts on ONE edge with two labels (say whether a far-end switch occurs in that step, if the class data show it); (K3) a rule-T
+  group (T1 below), giving members, shifts m_i, reversals; (K4) anything else related by an exact id relation (e.g. translated groups of
+  tauten/remove events, a group mixing inserts with other events, a group with a third label) -- these are NOT covered and go to the user.
+  Also list every hairpin (A, O, H, O, A) that forms and every later event on its two edges [O, H], [H, O].  The class evolution is
+  non-rigorous and resolves events to one step: this is an inventory, not a certificate.  Output: E8T/inventory/INVENTORY.txt (per class:
+  every multi-event step with its partition, ids and kinds), a summary table, and the structured result.
+STEP 1  RULE T (role "ruleT"), a new branch before today's refusal ("simultaneous string events ...").
+  T1 scope (exact, from the ids): a group of events at one instant on one string qualifies only if every event is an insert, the edges are
+     pairwise different, every edge end and every obstacle is a lift j:n (never the far end), and every member is, by its integer ids, a
+     shifted copy of a representative member (same labels at A, B, O; all three shifted by one common integer m_i) or a shifted copy of its
+     reversal.  Everything else stays refused (the job stops FAILED, as now).
+  T2 certified: each member's zero is certified separately, as now (one zero of c in a certified enclosure, 0 < f < q on it, its side).
+     Rule T adds: every member's enclosure meets the representative's; each certified side equals the predicted one (the representative's
+     for shifted copies, the opposite for reversals); the group enclosure is the intersection of the members' enclosures.
+  T3 applied: each obstacle inserted into its own edge with its side, from the highest edge index down (inserts on different edges commute);
+     at a hairpin the result is A, O, H, O, A.
+  T4 re-checked after the event, as now: validity of every edge and turn of the new list, each new bend's expected tauten zero found exactly
+     once, no other event overlapping the group enclosure.
+  T5 recorded and replayed: one event record with the edges, obstacles, sides, shifts m_i, reversal flags, the representative, the enclosure
+     and the bends before; the assembler re-checks T1 and the predicted sides EXACTLY from the ids and the bends before.
+  Hairpins (review r3 NOTE-r3-1 (ii)): after A, O, H, O, A the edges [O, H] and [H, O] are reversed copies, so any later crossing of either is
+     a reversed pair with m = 0, which T1 covers; test it if the inventory shows one.
+STEP 2  CODE, CONTROLS, TESTS (role "ruleT").
+  Code: a NEW file vt-events-e8.wl (VTETranslateGroup), so vt-arith.wl, vt-core.wl, vt-events.wl and vt-wall.wl stay BYTE-IDENTICAL to the
+  reviewed E7 files; one branch in vtrack-job.wls; replay, the group check and the new event type in vtrack-assemble.wls; the manifest,
+  CODE-SHA256SUMS.txt, the README, pins.
+  Controls (each must be REFUSED): a member with one lift number off by one; correct ids with the wrong side; an extra member with a third
+  label; a reversed member given a shifted copy's side; an edge ending at the far end; in the assembler a wrong shift, a permuted edge list,
+  a removed member (refused in a FULL assembly; accepted in a PARTIAL one, as in E7: say so).
+  Tests (local, <= 540 s each; string 5 from the real class 5 L8 at the basis level, the other strings straight, start files by
+  tests/make-start-at as in the reviews): [479/500, 489/500] across G1 and [133/100, 134/100] across G2 must CERTIFY with the end list equal to
+  the class's list after the group; the regressions UNCHANGED: [29/50, 59/100] (the ten-insert two-label group at 0.588 with the far switch),
+  [59/100, 119/200] (halving), the events at 0.6288 and 0.7178 certified by review r3; then the bundle tests (stand-in, job, unpack) and the
+  defdata tests.
+STEP 3  THE FAR-END TIE, option (a): keep E7's tie (every two-label one-edge group at a certified far-end switch) for two-label groups, and
+  exempt rule-T groups (three labels, not modulus crossings).  Keep the INFO line that names any untied two-label insert.
+STEP 4  FOLDED IN: MINOR-r3-1 (FORCE=1 must move the old job directory OUTSIDE results/jobs, with a stand-in test that the assembler no longer
+  sees it), MINOR-r3-2 (the TEST-build sentence moves into the TEST-build note), NOTE-r3-2 (tests/e8-core-test.wls exits 1 on failure),
+  NOTE-r3-4 (the builder e8-coefballs.wls's ctl[] strict: a control counts as refused only if its test is exactly False; a rerun of the
+  builder must reproduce data/e8-coef.m byte-identical, sha256 28904148...).
+STEP 5  PROCESS: build, adversarial review, up to two fix rounds.  The survey bundle stays a TEST build (synthetic classes) until the real
+  17 class files return.
+
+4. RULES (as E8D1/BRIEF-D1.txt section 4): Mathematica only through
+  bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args] > <log> 2>&1, LIMIT_SECONDS <= 540, Bash
+  timeout 600000; ONE kernel at a time per agent and only one agent of this stage runs at a time; a run that outlives its limit is not killed:
+  report it; a silent run may be waiting for the licence server: report, do not kill.  Never weaken a check; every PASS non-vacuous by a
+  control.  Never write under PROJECT; never copy a root input; E8D1 is read only; never touch SP/e8d2.  Create files with the Write tool
+  (bash heredocs only with a quoted delimiter); .txt, not .md.  Never call EnterPlanMode or ExitPlanMode (if in plan mode, save progress and
+  return "partial").  No Monitor tools, no chained background jobs, no messages to the main session.
+
+5. OUTPUT: E8T/<role>/REPORT.txt (what you read, what you ran with logs and seconds, the results with numbers, the bundle and its tests, what
+  is open) and the structured result.  ruleT delivers E8T/ruleT/out/e8-track-survey.tar.gz (TEST build) with its sha256, a DIFF against
+  E8D1's round-2 tree, and its tests.

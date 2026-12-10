@@ -1,0 +1,603 @@
+{
+  "summary": "E8 Iritani form, workflow 6 (lr8m6): Part B matrix B and det B, Part K exact Gamma reductions and identity, determinants, isometries, labelling; numerical jet check; assembly of the E8 main theorem U_K = M_K and symplecticity; adversarial review; fix rounds only if needed",
+  "agentCount": 5,
+  "logs": [
+    "phase 1: m6-B DONE; m6-K DONE; det B: det B = - e^{214 pi i hbar} Gamma(rho)^2 prod_{c twisted} Gamma(rho+f1(c)) Gamma(rho+f2(c)) / (36000 z Gamma(-hbar)^9), with rho = -hbar/2. The product is Gamma(rho+1/2)^2 Gamma(rho+1/4) Gamma(rho+3/4) Gamma(rho+1/3) Gamma(rho+2/3) Gamma(rho+1/6) Gamma(rho+5/6) prod_{k in {1,2,3,4,6,7,8,9}} Gamma(rho+k/10). It comes from det Xi = -2^13 3^7 5^6 = -279936000000, det D_k = 60^-9 (so det(D_k Xi) = -1/36000) and det D_q = q^214. The q-dependence is the monomial q^214; there is no non-monomial Laurent factor. Zero set in {Re hbar < 0}: EMPTY. Every numerator Gamma has an argument f - hbar/2 with f >= 0, hence positive real part; Gamma(-hbar) is finite and nonzero; q^214 != 0 and 1/z = hbar/(2 nu) != 0. In fact det B != 0 for every hbar not in [0, oo). Lemma E8-CONN and the theorem need no change on account of B.; S_X: S_X: the points of {Re h < 0} where one of Gamma_X, ch_X, Gamma_Z, ch_Z has a pole or is singular. S_X = -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0}). Its parts:\n- Poles of Gamma_X: -((1/2)Z u (1/3)Z u (1/5)Z)_{>0}.\n- Poles of Gamma_Z: -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}. The quarters come from Gamma(1+4h) at E6&E7, the thirds from p1 and E5&E6, the halves from the j = 1 points, the fifths from Gamma(1+5h) at p7, and the integers from Gamma(1+h) and H_h on C.\n- Zeros of det ch_Z in Re h < 0: exactly P_J^- = -((1/4)Z u (1/3)Z)_{>0}.\n\nS_X n Omega (with Omega = {Re h < 0} minus P_J and P_J = (Z/3 u Z/4) minus 0) = {-k/5 : k >= 1, 5 not | k}, the non-integral fifths (E7 had the odd quarters). Each point is a pole of BOTH framings, with exactly two sources: Gamma(1+5h) at p7, and one Gamma factor of the sector [5] (k = 2, 8 mod 10), [5'] (4, 6), [10] (1, 9) or [10'] (3, 7).\n\nOmega' = Omega minus S_X = {Re h < 0} minus S_X, since P_J^- lies in S_X. Omega' is connected and open, and contains the identification strip -17/621 < Re h < 0 (max S_X = -1/5; max of P_J^- = -1/4).\n\nA^-1_K has no exceptional point in Omega, and B has none in all of Re h < 0.\n\nThe closed forms are proved by hand; the exact point-by-point enumeration on [-6, 0) agrees, with 2 controls.",
+    "assembly: m6-asm DONE; jet: m6-jet DONE (PILOT on ray 8, run first (logs/pilot-a-1.log, logs/pilot-b-1.log; desktop, Mathematica 13.0, one kernel). Ray 8 was chosen because it has the thinnest certified tube (eps = 4.71e-4; the special point i pi/75 sits 1.89e-3 from the top of the detour), so it has the most panels (182) and the smallest margin, and its cost bounds the other rays'.\n- Weyl orbits, once: 14.0 s.\n- u(X(tau1)) at 200 digits: 37.5 s.\n- Dictionary read, once: 7.1 s. Exact pass at cfpt: 0.7 s. Numerical pass at u(X(tau1)): 48.7 s (8.5 s monomials, 36.5 s exact integer dot products).\n- One quadrature of Pi_8(0) at the needed precision: 0.4 s with the exact integrand (5460 nodes, 1.4e-65); 13.3 s with Newton on the y0 curve.\n- One quadrature of Pi_8(tau1) on the numerically continued branch, with margins: 22.1 s. The 40-node repeat took 22.4 s (difference 1.1e-74).\n\nPROJECTION, made after the pilot: item (4) about 9 x (13 + 2 x 22 + 22) s, roughly 12 min; u and the curves at the two points about 3 min; item (2) about 1 min; J^OP 2 min. Total about 18-20 kernel-minutes. Assumptions: ray 8 bounds the per-ray cost and costs add up with one kernel at a time. This is far below 2 kernel-hours, so all nine rays were done at degree 4.\n\nMEASURED, runs of record (kernel seconds): jop 118.1, upts 86.3, curve-pts 135.2, num0 27.7, jet (three ray groups) 223.5, 231.3 and 229.6, jet-asm 2.7. Total 1054 s (17.6 min). Including superseded, failed and diagnostic runs, about 3668 s (1.02 kernel-hours; num0 run 1 is counted at its 500 s wall clock). Peak memory 2.9 GB, in the dictionary pass.)",
+    "review: v-rev6 RIGOROUS; CRITICAL/MAJOR: 0"
+  ],
+  "result": {
+    "B": {
+      "role": "m6-B",
+      "verdict": "DONE",
+      "summary": "Part B for E8 is done. Each entry of B is a single Gamma product and Xi is constant, so the E7 factorisation carries over with a scalar D_k: B = Gamma(-h)^-1 D_q D_k Xi G, where D_q = diag(q^m), m in {0,8,10,17,18,26,35,49,51}, D_k = (1/60) I_9 (all nine rays lie on C_30), Xi has rows (1, -w^[m]) with w^[m]_c = (-1)^m iota_c(e^{i pi m/30}) = |C_c| cos(2 pi m f1(c)) and entries in Z[phi], and G = diag(Gamma(rho)^2/z, Gamma(rho+f1) Gamma(rho+f2)), rho = -h/2. This is derived from the insertions on C_30, recomputed exactly from the curve (curveE8-op.m, e8-prep.m and L_W from the orbit data): iota_[-1] = 1 and iota_c = (|C_c|/2)(mu^n + mu^-n) with n = 30(1 - 2 f1(c)); no insertion vanishes. Part B's Beta-integral recipe, the entrywise closed forms and the factorised form agree in 81/81 entries, exactly as identities in h. det Xi = -2^13 3^7 5^6, with a hand proof (cosine factorisation and parity blocks), and det B = -q^214 Gamma(rho)^2 prod_c Gamma(rho+f1) Gamma(rho+f2)/(36000 z Gamma(-h)^9). The q-dependence is a monomial, so det B has no zero in Re h < 0; B is holomorphic and invertible on C minus [0, oo), and B adds no exceptional point to Lemma E8-CONN or the theorem. Prop. B(i), Pi = B J^X near tau = 0 and on W, is proved by hand from LR8/p1 Lemma P1, thm:E8main with Tseng's theorem, all ages being 1 (checked exactly) and LR8D4/d12 D2(a). Runs of record: m6B-exact (106 PASS lines = 86 checks + 20 certified controls, 0 FAIL, 31 s) and m6B-num (50 = 41 + 9, 0 FAIL, 3.4 s; numerical, not used). The first m6B-num run failed three checks; all were numerical-method failures (scaling), diagnosed and fixed without relaxing any threshold or dropping any point. data/B.m was written for m6-asm and m6-jet.",
+      "established": [
+        "LEMMA B1 [EXACT; the cosine formula also by HAND]: at tau = 0 on C_30 (Lambda = mu^30 + mu^-30), d Lambda/d tau_c = -(d_{tau_c}P)/(d_Lambda P) is an exact quotient with zero remainder in all eight sectors: iota_[-1] = 1, iota_[4] = 15(mu^15+mu^-15), iota_[3] = 10(mu^10+mu^-10), iota_[6] = 10(mu^20+mu^-20), iota_[5] = 6(mu^18+mu^-18), iota_[5'] = 6(mu^6+mu^-6), iota_[10] = 6(mu^24+mu^-24), iota_[10'] = 6(mu^12+mu^-12). So iota_c = a_c(mu^n+mu^-n) with n = 30(1-2 f1(c)) and 2 a_c = |C_c|; no insertion vanishes; it equals e8lg-ins.m and Part B's iotaB. Inputs: Pe, D1 (= dPe), and L_W = Lx M^-1 with Lx and u(xi) recomputed from the orbit data",
+        "w^[m]_c := (-1)^m iota_c(e^{i pi m/30}) = |C_c| cos(2 pi m f1(c)) (= (|C_c|/2) chi_V(g_c^m)), exact for all 60 m; clean read-offs w^(2) and w^(2') (ray 17 reads w^(2'), ray 49 reads w^(2)); w^[0] = w^(1)",
+        "Part B's special rays (the zeros of d_Lambda P on C_30 at mu = e^{i pi m/30}) confirmed EXACTLY: 44 special and 16 clean; of the nine rays, seven are special (0, 8, 10, 18, 26, 35, 51) and two clean (17, 49). The ray order equals Part B's chosen, O2's rows of R (consumer checks passed) and d12's ray order",
+        "LEMMA B2 [HAND; recipe identity EXACT]: Pi_m(0) = q^m Gamma(rho)^2/(60 Gamma(-h)) and d_c Pi_m(0) = -q^m w^[m]_c Gamma(rho+f1) Gamma(rho+f2)/(60 Gamma(-h)), via Part B's paths (1/25 upper detour, or the real axis for clean rays), the branch e^{i pi h m}, the Cauchy step (1/25 < pi/60, 6/5 < pi/2) and Euler's Beta integral (|n|/30 <= 4/5 < 1 < Re(1-h))",
+        "PROP B (ii) [EXACT, 81/81 entries, formal Gamma symbols over Q(zeta_120) mod Phi_120, 0 refusals]: Part B's recipe = the entrywise closed forms = the factorised form Gamma(-h)^-1 D_q D_k Xi G, D_k = (1/60) I, Xi constant in Z[phi]. Certified controls: wrong ray order, [5]<->[5'] and [10]<->[10'] exchanged (pole orders at h0 = 2/5 and 1/5), a wrong insertion, a sign flipped in Xi, the opposite branch e^{-i pi h m}. The same recipe is Part K's B (eklg-k2.wls Brow, text check)",
+        "PROP B (iii) [EXACT + HAND]: det Xi = -2^13 3^7 5^6 = -279936000000 (hand: Xi = C diag(1,-1,-30,-20,-20,-12^4), parity change of basis T with det 1/16, even block -15 sqrt5/2, odd block 15 sqrt5/8, det C = -1125); det(D_k Xi) = -1/36000; det D_q = q^214; det B = -q^214 Gamma(rho)^2 prod_c Gamma(rho+f1) Gamma(rho+f2)/(36000 z Gamma(-h)^9), verified three ways (multilinearity on the recipe, the factorisation, and the direct determinant of the canonical recipe matrix). Zero set in Re h < 0: EMPTY",
+        "PROP B (iv) [HAND]: B is holomorphic and invertible on C minus [0, oo); h = 0 is removable (B_{m,0} -> -1/(30 nu), B_{m,c} -> 0); the poles lie in (0, oo)",
+        "PROP B (i) [HAND]: Pi_m = sum_c B_mc J^X_c near tau = 0 and on W, from LR8/p1 Lemma P1 (a)-(d) (certified sheet lemma set 1, INPUT H-C3, cited chain), thm:E8main with Tseng's theorem, age 1 in all eight twisted sectors (EXACT), the 1-jet of J^X, convergence of J^X, uniqueness from the 1-jet, and LR8D4/d12 D2(a). E7's alternative argument is given only in its correct formal form, as not needed",
+        "[NUM, not used] The closed B equals Part B's Bclosed to < 1e-40 and BclosedX to < 6.7e-40 (row-relative). det B equals Det[Bclosed] to 1e-30 and Part B's printed |det B| = 1.48553056925017671e36. Against the row-scaled numerical determinant it agrees to <= 2.1e-59 at four further h. Against the per-ray numerics: Pi(0) to <= 6.1e-40, central differences to <= 2.3e-13 |h Pi(0)|, Part B's stored closed forms to <= 2.3e-59, and the detour-below runs to the same accuracy",
+        "data/B.m (sha256 2f18d3ad...) holds B in (hbar, z), in (nu, z) and in formal GG form, D_q, D_k, Xi (one convention: rows (1, -w)), Xi^-1, G, B^-1, det B, the insertions, the ray and sector orders, status CERTIFIED, the producer script's sha256 and the input hashes"
+      ],
+      "openItems": [
+        "Prop. B(i) rests on inputs not re-derived here: LR8/p1 Lemma P1 (its certified sheet lemma, BALL set 1; the INPUT H-C3 (D-11), which enters P1(c) Step 2, hence Prop. B(i), D2(c) and Pi = R T; the cited Dubrovin-Zhang / brini2025dubrovin / MR2070050 chain), thm:E8main with rmk:E8inputs, Tseng's theorem, and d12 D2(a) (associativity cited [MR2411404] and proved in d12-a). No explicit radius r is given (r_* = 1.768e-39); the continuation to W uses flatness",
+        "No E8 J^OP data exist in the project, so the 1-jet of J^X (the E8 eq:E6IJX, true by definition) and Prop. B(i) are not checked on data here. m6-jet confirms (i) numerically outside the certified radius (decision W-1; numerical, not used)",
+        "Detour independence is not claimed beyond tau = 0 and P1's Cauchy step for the clean rays",
+        "The Gamma-reflection reductions (the E8 eq:E6IOPside, B Gamma_X in rational form) belong to m6-K (K-RED); they are not done here",
+        "The numerical confirmations use significance arithmetic, not certified intervals. Mathematica 13.0 Gamma does not accept Interval arguments, so all certified controls use exact criteria (single-monomial exact nonzero coefficients, or different pole orders at exact points)"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8m6/m6-B/REPORT.txt",
+      "statement": "PROPOSITION B [prop:E8IB]. Let nu != 0, Re hbar < 0, z = 2 nu/hbar, q = e^{i pi hbar}, rho = -hbar/2. Let B be the 9 x 9 matrix with rows the Part B rays m = 0, 8, 10, 17, 18, 26, 35, 49, 51 on C_30 (mu = e^{i pi m/30} e^u) and columns the sectors (1, [-1], [4], [3], [6], [5], [5'], [10], [10']) as tau-columns: B_{m,0} = Pi_m(0)/z, B_{m,c} = d Pi_m/d tau_c(0). (i) [HAND] Near tau = 0, Pi_m = sum_c B_mc J^X_c, and on the tube W. (ii) [EXACT] B_{m,0} = q^m Gamma(rho)^2/(60 z Gamma(-hbar)) and B_{m,c} = -q^m w^[m]_c Gamma(rho+f1(c)) Gamma(rho+f2(c))/(60 Gamma(-hbar)), with w^[m]_c = |C_c| cos(2 pi m f1(c)); that is, B = Gamma(-hbar)^-1 D_q D_k Xi G with D_q = diag(q^m), D_k = (1/60) I_9, Xi constant (rows (1, -w^[m]), entries in Z[phi]) and G = diag(Gamma(rho)^2/z, Gamma(rho+f1) Gamma(rho+f2)). (iii) [EXACT + HAND] det Xi = -2^13 3^7 5^6, det(D_k Xi) = -1/36000, and det B = -q^214 Gamma(rho)^2 prod_c Gamma(rho+f1(c)) Gamma(rho+f2(c))/(36000 z Gamma(-hbar)^9), which is nonzero for every Re hbar < 0. (iv) [HAND] B is holomorphic and invertible on C minus [0, oo); hbar = 0 is removable; the poles lie in (0, oo). LEMMA B1 [EXACT]: on C_30, iota_c = (|C_c|/2)(mu^n_c + mu^-n_c) with n_c = 30(1 - 2 f1(c)), iota_[-1] = 1, none vanishing. LEMMA B2 [HAND]: the 1-jets are those of (ii).",
+      "detB": "det B = - e^{214 pi i hbar} Gamma(rho)^2 prod_{c twisted} Gamma(rho+f1(c)) Gamma(rho+f2(c)) / (36000 z Gamma(-hbar)^9), with rho = -hbar/2. The product is Gamma(rho+1/2)^2 Gamma(rho+1/4) Gamma(rho+3/4) Gamma(rho+1/3) Gamma(rho+2/3) Gamma(rho+1/6) Gamma(rho+5/6) prod_{k in {1,2,3,4,6,7,8,9}} Gamma(rho+k/10). It comes from det Xi = -2^13 3^7 5^6 = -279936000000, det D_k = 60^-9 (so det(D_k Xi) = -1/36000) and det D_q = q^214. The q-dependence is the monomial q^214; there is no non-monomial Laurent factor. Zero set in {Re hbar < 0}: EMPTY. Every numerator Gamma has an argument f - hbar/2 with f >= 0, hence positive real part; Gamma(-hbar) is finite and nonzero; q^214 != 0 and 1/z = hbar/(2 nu) != 0. In fact det B != 0 for every hbar not in [0, oo). Lemma E8-CONN and the theorem need no change on account of B.",
+      "exceptional": "B adds no exceptional point: det B has no zero in Re h < 0 and B is holomorphic there, so lem:E6Iconn's use of prop:E6IB(iii) carries over verbatim to Lemma E8-CONN on all of Omega = {Re h < 0} minus P_J. S_X and Omega' (the poles of Gamma_X and Gamma_Z, the zeros of det ch_Z) are m6-K's task and come only from the framings (brief 2(c)).",
+      "checks": "m6B-exact.wls, sha256 260e32c120405cf7918c9d71cb9402fdbe988098f47235843530a19ed5cd5b84 -> logs/m6B-exact-2.log (run of record, sha256 5e1ed76e...): 106 PASS lines = 86 checks + 20 controls (20/20 detected by certified nonzeros, 0 reducer refusals), 0 FAIL, ALL CHECKS PASSED, 31.2 kernel-s, 539 MB peak; it writes data/B.m (sha256 2f18d3adcd68f609d599e65e942b383e0b8889856dec534f88ddc1ab964c1066), fail-closed. Development run 1 (logs/m6B-exact-1.log, script copy m6B-exact-run1.wls.txt, sha256 5970d115...): 103 PASS lines = 83 checks + 20 controls, ALL CHECKS PASSED, 30.3 s. m6B-num.wls, sha256 9f6451f7c5fbd35534e698d33bbcec116f46d9997b698062020f63c5e0e69670 -> logs/m6B-num-2.log (run of record, sha256 f82a58d2...): 50 PASS lines = 41 checks + 9 controls (9/9 numerical violations of size 0.48-1061 against the threshold 1e-3), 0 FAIL, ALL CHECKS PASSED, 3.4 s, 126 MB; numerical, not used. Run 1 (logs/m6B-num-1.log, copy m6B-num-run1.wls.txt, sha256 efbd8a89...) had 3 FAILs, all numerical-method failures: two controls were normalised by the global maximum (rows scale like e^{0.44 m}), and an unscaled Det at h = -1/7 - 5i had rows spanning 348 orders of magnitude (diagnosed by m6B-numdiag.wls -> logs/m6B-numdiag-1.log). The fix uses row-relative deviations (a strengthening of N1) and a row-scaled determinant; same thresholds, same points. Probe t0-env.wls -> logs/t0-env.log, 5.4 s. All inputs are bound by sha256 and checked at the start of each script with a control; the per-ray files and logs are bound to work/MANIFEST.sha256. SHA256SUMS.txt covers all 14 files and verifies.",
+      "cost": "Measured kernel time: m6B-exact 31.2 s (run of record; the direct 9x9 determinant of the canonical recipe matrix took 21.8 s of it), 30.3 s (run 1); m6B-num 3.4 s per run (two runs); t0-env 5.4 s; m6B-numdiag under 70 s (from the log timestamps). Total about 2.5 kernel-minutes, one kernel at a time, desktop, Mathematica 13.0. Peak memory 539 MB.",
+      "files": [
+        "<scratch>/scratchpad/lr8m6/m6-B/REPORT.txt",
+        "<scratch>/scratchpad/lr8m6/m6-B/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8m6/m6-B/data/B.m",
+        "<scratch>/scratchpad/lr8m6/m6-B/m6B-exact.wls",
+        "<scratch>/scratchpad/lr8m6/m6-B/m6B-num.wls",
+        "<scratch>/scratchpad/lr8m6/m6-B/m6B-numdiag.wls",
+        "<scratch>/scratchpad/lr8m6/m6-B/t0-env.wls",
+        "<scratch>/scratchpad/lr8m6/m6-B/m6B-exact-run1.wls.txt",
+        "<scratch>/scratchpad/lr8m6/m6-B/m6B-num-run1.wls.txt",
+        "<scratch>/scratchpad/lr8m6/m6-B/logs/m6B-exact-2.log",
+        "<scratch>/scratchpad/lr8m6/m6-B/logs/m6B-exact-1.log",
+        "<scratch>/scratchpad/lr8m6/m6-B/logs/m6B-num-2.log",
+        "<scratch>/scratchpad/lr8m6/m6-B/logs/m6B-num-1.log",
+        "<scratch>/scratchpad/lr8m6/m6-B/logs/m6B-numdiag-1.log",
+        "<scratch>/scratchpad/lr8m6/m6-B/logs/t0-env.log"
+      ],
+      "findings": [
+        {
+          "id": "B-N1",
+          "severity": "NOTE",
+          "title": "Part B's independence of the nine rows was numerical; it is now exact",
+          "detail": "Brief 1.4 says Part B checked EXACTLY that the nine chosen rows are independent. The code of e8lg-rays.wls S2 runs a 40-digit numerical test instead: MatrixRank[..., Tolerance -> 10^-10] == 9 and |Det| > 10^-40. The exact statement is now det Xi = -2^13 3^7 5^6 != 0 (Prop. B(iii)), which also settles the zero set of det B in h.",
+          "fix": "In the write-up, cite Prop. B(iii) for the independence, not Part B's log."
+        },
+        {
+          "id": "B-N2",
+          "severity": "NOTE",
+          "title": "Part B's numerically computed list of special rays is confirmed exactly",
+          "detail": "e8lg-rays.wls computed the special points with Chop[N[cofactor, 50], 10^-30] == 0. m6B-exact S1 finds the zeros of d_Lambda P on C_30 at mu = e^{i pi m/30} exactly in Q(zeta_120): the same 44 special and 16 clean rays.",
+          "fix": "None needed."
+        },
+        {
+          "id": "B-N3",
+          "severity": "NOTE",
+          "title": "The first numerical run used global-max normalisation and an unscaled determinant",
+          "detail": "In m6B-num run 1, two controls went undetected and one check failed, because the rows of B scale like |q^m| (9.5 orders of magnitude at Part B's h, 348 at h = -1/7 - 5i). The 60-digit and 150-digit unscaled determinants disagree with each other, while the row-scaled determinant matches the closed form to 58.7 (resp. 148.7) digits. The fix uses row-relative deviations (a strengthening of N1) and the row-scaled determinant; thresholds and points are unchanged. The exact checks were never affected.",
+          "fix": "Applied in the run of record (logs/m6B-num-2.log)."
+        },
+        {
+          "id": "B-N4",
+          "severity": "NOTE",
+          "title": "Structure of the read-off vectors (not used)",
+          "detail": "w^[m]_c = (|C_c|/2) chi_V(g_c^m): the eq:E8w formula applied to the 2-dimensional virtual character g -> chi_V(g^m). At mu = 1 (ray 0) it is w^(1); at the clean rays it is w^(2) or w^(2'). Unlike E7, no insertion vanishes on C_30, so Xi is not block-triangular; det Xi follows instead from the parity block decomposition (even rays 0, 8, 10, 18, 26 against odd rays 17, 35, 49, 51).",
+          "fix": "Optional remark in the write-up."
+        }
+      ]
+    },
+    "K": {
+      "role": "m6-K",
+      "verdict": "DONE",
+      "summary": "Part K for E8 (2I) is complete and nothing in the task is open. All reductions, identities and determinants are exact; numerical checks were used only as sanity checks.\n\n(1) K-RED, the Gamma-reflection reductions. B Gamma_X = F OP, A^-1_K Gamma_Z D = F LR and ch_Z = D chZq hold with F = pi^2/(z Gamma(-h)) and D = diag(1,..,1, pi/z), which are the right common factors for E8. OP, LR and chZq are rational functions of q itself (no root of q is needed). OP has coefficients in Q(sqrt5) and LR, chZq in Q(i). They are written out by hand: the w-table, chi_V and the L/W/R table. Two independent certificates agree exactly in all 81+81+81 entries: a mechanical reducer working on the Gamma-function matrices over Q(zeta_120)(v), and the hand formulas over Q(zeta_60)(q) and in radicals over Q(sqrt5,i).\n\n(2) K-ID. B Gamma_X ch_X = A^-1_K Gamma_Z ch_Z M_K holds exactly in 81/81 entries, with the exact M_K (D-12) and AinvClosed, by three routes. 12 controls, including the four named in the task, are detected by certified exact nonzeros. Each side divided by F lies in Q(q). Example: the entry (ray 0, rho = 1) is Molien's series, -8q(q^30+1)/((q^12-1)(q^20-1)).\n\n(3) K-PRED. Exact determinants:\n- det ch_X = 144000.\n- det ch_Z = (2 pi i/z) q^-298 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8.\n- PA = 4 q^618 PZ, so det A^-1_K has the same cyclotomic zeros.\n- A^-1_K is holomorphic and invertible on all of Omega.\n- S_X = -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}; S_X n Omega is the set of non-integral fifths.\n- A^-1_pred = A^-1_K on Omega'.\n\n(4) K-MK. M_K lies in GL_9(Z[q,1/q]) and det M_K = q^164, also derived by hand (permutation (1 3 9)(2 7)(4 8 5 6), exponent sum 164).\n\n(5) K-FR. c(z) = -4 pi^2/(z^2 q), the same as for E7. Both framing isometries are proved by hand, including the fixed curve C = E3, and hold exactly in 81+81 entries.\n\n(6) K-MCKAY holds exactly in 81 entries.\n\n(7) K-LAB. There is no labelling choice for E8: the identification of the curves with their labels is forced, because the E8 Dynkin diagram and the affine E8 McKay graph have only the trivial automorphism, nodeChar is the unique graph isomorphism, and rho^* = rho for every rho. The Galois-conjugate labelling breaks K-ID, K-MCKAY and symplecticity (controls).\n\n(8) K0. GKM along the seven curves not fixed pointwise, the linearisation, the volume 1/120 and the intersection form -C^-1 all check exactly.\n\nRuns: four runs, 196 PASS lines = 157 checks + 39 controls, 0 FAIL, about 129 kernel seconds. data/K.m was written for m6-asm.",
+      "established": [
+        "K-RED [HAND + EXACT, eq:E8IOPside, eq:E8ILRside]. For every nu != 0 and z = 2 nu/h:\n- (B Gamma_X)_{m,c} = F (-2 q^{m+1}/30) w^{[m]}_c/(q^2 - chi_V(g_c) q + 1), with w^{[m]}_c = (-1)^m iota_c(e^{i pi m/30}), w_0 = 1, chi_V(1) = 2. w is a constant matrix with entries in Z[phi], phi = (1+sqrt5)/2.\n- (A^-1_K Gamma_Z D)/F = 4q^{2j+1} L/((q^{2j}-1)(q^{2j+2}-1)) at the point with weights (-2j, 2j+2), j = 1,2,1,2,3,4,1; 4q(q^2+1)W/(q^2-1)^2 - 2iqR/(q^2-1) in the column 1_C; -2iqW/(q^2-1) in the column omega_C.\n- ch_Z = D chZq.\nCertified two ways (mechanical reducer, and hand formulas over Q(zeta_60)(q) and Q(sqrt5,i)(q)), exact in 81+81+81 entries. Fields: OP in Q(sqrt5)(q) but not in Q(q); LR and chZq in Q(i)(q) but not in Q(q); no root of q.",
+        "K-ID [EXACT, prop:E8Iidentity]: B Gamma_X ch_X = A^-1_K Gamma_Z ch_Z M_K holds in 81/81 entries by three routes: Q over Q(zeta_60)(q), V over Q(zeta_120)(v), and S over Q[s5,ii]/(s5^2-5, ii^2+1). Both sides divided by F lie in Q(q). 12 controls are detected by certified exact nonzeros: M_K[2<->2'] (18/18 entries), the Galois labelling (36/36), two changed M_K exponents (9/9 each), a perturbed L entry (9/9), two omega_C alterations (9/9 each), a weight at p7 (9/9), ch_X transposed, the [5]/[5'] denominators swapped (4/9), the S3 comparison, and the harmonic-coefficient control.",
+        "Example (ray 0, rho = 1), proved by hand and checked exactly: T = -(q/15) sum_c |class c|/(q^2 - chi_V q + 1) = -8q(q^30+1)/((q^12-1)(q^20-1)) = 4cos(15 pi h)/(sin 6pi h sin 10pi h) by Molien's formula. This equals the large-radius side -2[3/(s1 s2) + 2/(s2 s3) + 1/(s3 s4) + 1/(s4 s5)] + 4cos(pi h)/s1^2.",
+        "K-PRED [EXACT + HAND, prop:E8Ipred]:\n- det ch_X = 144000 = 2^7 3^2 5^3, and (det ch_X)^2 = prod |C(g_c)|.\n- det ch_Z = (2 pi i/z) PZ, with PZ = q^-298 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8; its zeros are h in (1/4)Z u (1/3)Z.\n- det A^-1_K = (2 pi i/z) PA [Gamma(h)Gamma(-2h)]^3 [Gamma(2h)Gamma(-3h)]^2 Gamma(3h)Gamma(-4h) Gamma(4h)Gamma(-5h)/(z^7 Gamma(-h)^7), with PA = 4q^320 (same cyclotomic product) = 4 q^618 PZ.\n- det Gamma_X and det Gamma_Z are the products of their diagonal Gamma factors.\n- A^-1_K is holomorphic and invertible on all of Omega.\n- A^-1_pred = A^-1_K on Omega'; this was also checked exactly in the form T M_K^-1 chZq^-1 = LR.",
+        "Exceptional sets (hand proof, checked exactly point by point on [-6,0)):\n- S_X = -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0}).\n- Poles of Gamma_X: -((1/2)Z u (1/3)Z u (1/5)Z)_{>0}. Poles of Gamma_Z: -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}. Zeros of det ch_Z: P_J^-.\n- S_X n Omega = {-k/5 : 5 not | k}. Each such point has exactly two sources: Gamma(1+5h) at p7, and one Gamma factor of the sector [5] (k = 2, 8 mod 10), [5'] (4, 6), [10] (1, 9) or [10'] (3, 7).\n- Omega' = {Re h < 0} minus S_X.\n- The strip -17/621 < Re h < 0 meets neither S_X nor P_J.",
+        "Cross-check for Part B (m6-B owns Prop. B): B = Gamma(-h)^-1 D_q D_k Xi G with D_k = (1/60) Id and Xi = rows (1, -w) constant. Each entry of B is a single Gamma product. det Xi = -279936000000 = -2^13 3^7 5^6 (rational). det B = q^214 det Xi Gamma(-h/2)^2 prod_c Gamma(f1-h/2)Gamma(f2-h/2)/(60^9 z Gamma(-h)^9) has no zero and no pole in Re h < 0.",
+        "K-MK [HAND + EXACT, prop:E8IMK]:\n- M_K lies in GL_9(Z[q,1/q]) and M_K^-1 is integral.\n- det M_K = q^164 by hand: rows O(phi_k) are single monomials in the columns nodeChar; the permutation (1 3 9)(2 7)(4 8 5 6) is even; the exponents sum to 164.\n- [R_rho] = q^{s_rho} O(phi_k(rho)) + sum_j q^{-d_j} O_Z, with the covariant degrees d_j.\n- At q = 1 this is the Gonzalez-Sprinberg - Verdier correspondence.",
+        "K-FR [HAND + EXACT, lem:E8Iframing]: (Gamma_Z ch_Z)(-z)^T eta_Z (Gamma_Z ch_Z)(z) = c(z) chi_Z and (Gamma_X ch_X)(-z)^T eta_X (Gamma_X ch_X)(z) = c(z) chi_X, with c(z) = -4 pi^2/(z^2 q). The hand proof covers the seven points and the curve C = E3. Both identities are exact in 81+81 entries by mechanical reduction. chi_Z (localisation) and chi_X (class sum) were recomputed exactly and satisfy Serre duality. 5 controls (3 exact, 2 numerical with stated sizes).",
+        "K-MCKAY [HAND + EXACT, prop:E8IMcKay]: M_K(1/q)^T chi_Z M_K(q) = chi_X exactly in 81 entries, with both the stored and the recomputed pairings. The hand proof is BKR with rho^* = rho. 4 exact controls. By K-FR, the Galois-conjugate M_K also breaks symplecticity (exact; numerically 0.55).",
+        "K-LAB [HAND + EXACT, rmk:E8Ilabelling]:\n- rho^* = rho for all nine rho, so labellings A and B coincide.\n- The E8 Dynkin diagram has 1 automorphism among 8! permutations.\n- The affine E8 McKay graph has 1 automorphism among 9!.\n- nodeChar is the only isomorphism from the Dynkin graph onto the McKay graph minus the trivial vertex (1 of 8!).\n- At the seven points, V(I) from K1X equals the characters of the curves through each point.\n- The 240 roots form one W(E8)-orbit closed under negation.\n- The Galois conjugation moves V to 2'.\nHence the identification of the curves with their labels is forced, so item (U4) of the inputs remark is vacuous for E8. Controls: the flip of the A_7 subchain, Z/5 (non-real characters and a McKay-graph reflection), and the positive roots.",
+        "K0 [HAND + EXACT]: e8lg-frame.m and e8lg-fix.m are bound by sha256, together with their EKI logs.\n- GKM holds along E1, E2, E4, E5, E6, E7, E8.\n- deg O(phi_k)|_C = delta_k3 and lambda_C = 2 omega_3.\n- psiAt is the normal weights read off the tangent weights.\n- The linearisation phi_k = -sum_j [E_j](C^-1)_jk holds; C^-1 is integral.\n- Volume 1/120; intersection form -C^-1.\n- 2 controls."
+      ],
+      "openItems": [
+        "None of the task is open. The dependencies below are stated in REPORT section 5.",
+        "B's closed forms and their tau-column identification are Part B's (Prop. B, m6-B); my factorisation of B is only a cross-check.",
+        "The fixed locus (C = E3 plus seven points) is D0 Lemma A [HAND], and the completeness of the clusters is D-5/D10. K0 validates the restrictions i^*phi_k but does not reprove the fixed locus.",
+        "Cited theorems: localisation, Bridgeland-King-Reid, Ito-Nakamura, Molien, and the reflection and recurrence formulas of Gamma and psi.",
+        "The reducer and the zero tests are my code (k8-lib.wl), not formally verified. They are cross-validated by three independent routes and by controls.",
+        "The closed forms of the exceptional sets on all of Re h < 0 are hand proofs; the machine enumeration is exact only on [-6, 0)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8m6/m6-K/REPORT.txt",
+      "statement": "K-RED [eq:E8IOPside, eq:E8ILRside]. Write h = 2nu/z, q = e^{i pi h}, F = pi^2/(z Gamma(-h)) and D = diag(1,..,1, pi/z). Then:\n- (B Gamma_X)_{m,c} = F (-2q^{m+1}/30) w^{[m]}_c/(q^2 - chi_V(g_c) q + 1), where w^{[m]}_c = (-1)^m iota_c(e^{i pi m/30}) is a constant matrix (w_0 = 1).\n- (A^-1_K Gamma_Z D)/F = 4q^{2j+1}L/((q^{2j}-1)(q^{2j+2}-1)) at the isolated points (weights (-2j, 2j+2)); 4q(q^2+1)W/(q^2-1)^2 - 2iqR/(q^2-1) in the column 1_C; -2iqW/(q^2-1) in the column omega_C.\n- ch_Z = D chZq.\nNo root of q is needed. OP lies in Q(sqrt5)(q); LR and chZq lie in Q(i)(q). The reductions are certified exactly two ways.\n\nK-ID [prop:E8Iidentity]: B Gamma_X ch_X = A^-1_K Gamma_Z ch_Z M_K as 9 x 9 meromorphic matrices for every nu != 0. Each entry is F times an element of Q(q), and both sides agree in 81/81 entries by three exact routes.\n\nK-PRED [prop:E8Ipred]:\n- det ch_X = 144000.\n- det ch_Z = (2pi i/z) q^-298 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8.\n- det A^-1_K = (2 pi i/z) 4q^320 Phi_1^7 Phi_2^7 Phi_4^3 Phi_3 Phi_6 Phi_8 [Gamma(h)Gamma(-2h)]^3 [Gamma(2h)Gamma(-3h)]^2 Gamma(3h)Gamma(-4h) Gamma(4h)Gamma(-5h)/(z^7 Gamma(-h)^7).\n- A^-1_K is holomorphic and invertible on Omega = {Re h<0} minus (Z/3 u Z/4).\n- S_X = -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}; S_X n Omega = {-k/5 : 5 not | k}; Omega' = {Re h < 0} minus S_X.\n- On Omega', A^-1_pred := B Gamma_X ch_X M_K^-1 (Gamma_Z ch_Z)^-1 = A^-1_K.\n\nK-MK: M_K is in GL_9(Z[q,1/q]) and det M_K = q^164.\nK-FR: c(z) = -4pi^2/(z^2 q).\nK-MCKAY: M_K(1/q)^T chi_Z M_K(q) = chi_X.\nK-LAB: there is no labelling choice for E8; the identification of the curves with their labels is forced.",
+      "exceptional": "S_X: the points of {Re h < 0} where one of Gamma_X, ch_X, Gamma_Z, ch_Z has a pole or is singular. S_X = -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0}). Its parts:\n- Poles of Gamma_X: -((1/2)Z u (1/3)Z u (1/5)Z)_{>0}.\n- Poles of Gamma_Z: -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}. The quarters come from Gamma(1+4h) at E6&E7, the thirds from p1 and E5&E6, the halves from the j = 1 points, the fifths from Gamma(1+5h) at p7, and the integers from Gamma(1+h) and H_h on C.\n- Zeros of det ch_Z in Re h < 0: exactly P_J^- = -((1/4)Z u (1/3)Z)_{>0}.\n\nS_X n Omega (with Omega = {Re h < 0} minus P_J and P_J = (Z/3 u Z/4) minus 0) = {-k/5 : k >= 1, 5 not | k}, the non-integral fifths (E7 had the odd quarters). Each point is a pole of BOTH framings, with exactly two sources: Gamma(1+5h) at p7, and one Gamma factor of the sector [5] (k = 2, 8 mod 10), [5'] (4, 6), [10] (1, 9) or [10'] (3, 7).\n\nOmega' = Omega minus S_X = {Re h < 0} minus S_X, since P_J^- lies in S_X. Omega' is connected and open, and contains the identification strip -17/621 < Re h < 0 (max S_X = -1/5; max of P_J^- = -1/4).\n\nA^-1_K has no exceptional point in Omega, and B has none in all of Re h < 0.\n\nThe closed forms are proved by hand; the exact point-by-point enumeration on [-6, 0) agrees, with 2 controls.",
+      "detB": "This is a cross-check; m6-B owns Prop. B. B = Gamma(-h)^-1 D_q D_k Xi G, with:\n- D_q = diag(q^m), D_k = (1/60) Id;\n- Xi = rows (1, -w^{[m]}), constant (m6-B's convention);\n- G = diag(Gamma(-h/2)^2/z, Gamma(f1-h/2) Gamma(f2-h/2)).\nThen det B = q^214 det Xi Gamma(-h/2)^2 prod_c Gamma(f1(c)-h/2) Gamma(f2(c)-h/2)/(60^9 z Gamma(-h)^9), with det Xi = det w = -279936000000 = -2^13 3^7 5^6 (exact, rational).\n\nZero set in Re h < 0: EMPTY. There is no non-monomial Laurent factor; 1/Gamma(-h) vanishes only on Z_{>=0}; the Gamma(f - h/2) have their poles only at h > 0. So B is holomorphic and invertible on all of Re h < 0.\n\nHow it enters Part K: only K-PRED (v) and Step 2 use B, and A^-1_pred = A^-1_K needs only the invertibility of M_K and Gamma_Z ch_Z, not that of B.",
+      "checks": "All runs used Mathematica 13.0 through P/work/e6i/run-wl-par.sh with limit 540 s, one kernel at a time. Script hashes (sha256):\n- k8-lib.wl: 7c8a3e9aabcae450335ea89adb50de2f0cc47fe8f418e735cd18e13ffa38f07a\n- k8-setup.wl: 436619c927e16475261c86da3884e3094a2dfda1acaf53de132188e0aed5f0a9\n- k8-main.wls: be9a0cdbdfd40a1f67f1e50e0d04deb302ad2163c6b70dc7ead27bb405432e4d\n- k8-det.wls: 9e6d6d795fcf374f813932571ff2f763bad75d3857d9a3e4173e8b0dc920c7f4\n- k8-iso.wls: 36cd651760307d9afd99c291add41ee5585b2f90bd55bce86927ffdc61a4565a\n- k8-data.wls: c47049d07d2239dbc66e682a4ff4cba789d78feec2fd92ca5bfcf03e5bc76efd\n\nLogs of record (each ends ALL CHECKS PASSED, 0 FAIL):\n- logs/k8-main.log (a36d3f56...): 60 PASS = 47 checks + 13 controls, 35.3 s, 126 MB.\n- logs/k8-det.log (01be7e43...): 59 PASS = 51 checks + 8 controls, 7.1 s, 151 MB.\n- logs/k8-iso.log (497548d4...): 62 PASS = 46 checks + 16 controls, 82.2 s, 322 MB.\n- logs/k8-data.log (539dc34c...): 15 PASS = 13 checks + 2 controls, 4.0 s, 114 MB.\nTotal: 196 PASS = 157 checks + 39 controls. Peak memory 322 MB.\n\nBinding and fail-closed writing:\n- 13 project inputs are bound by sha256 and checked at the start of every run, with a control: the nine files listed in the brief plus four EKI provenance logs.\n- Records: data/K-main.m 87c0b865..., data/K-det.m 5184eb43..., data/K-iso.m dd61d7b0.... The assembly binds them by arguments and checks the frozen-code hashes.\n- data/K.m: 0cf64f7fe1bcac692d289e7b61779aec568c0f3a659294c67e570b24556c404e.\n\nDevelopment runs are kept in logs/*pilot*.log and logs/k8-data-run1.log. Pilot 1 hit the 540 s limit, and one control failed because pi was excluded from the nonzero test. The work was then restructured; no check was weakened.",
+      "cost": "Measured kernel seconds per run of record: k8-main 35.3 s, k8-det 7.1 s, k8-iso 82.2 s, k8-data 4.0 s, about 129 s in total (plus about 15 s of launcher start-up). Development pilots: about 540 s (stopped at the time limit), 456 s, 33 s, 5 s, 74 s and 4 s. No Stanage run was needed.",
+      "files": [
+        "<scratch>/scratchpad/lr8m6/m6-K/REPORT.txt",
+        "<scratch>/scratchpad/lr8m6/m6-K/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8m6/m6-K/data/K.m",
+        "<scratch>/scratchpad/lr8m6/m6-K/data/K-main.m",
+        "<scratch>/scratchpad/lr8m6/m6-K/data/K-det.m",
+        "<scratch>/scratchpad/lr8m6/m6-K/data/K-iso.m",
+        "<scratch>/scratchpad/lr8m6/m6-K/k8-lib.wl",
+        "<scratch>/scratchpad/lr8m6/m6-K/k8-setup.wl",
+        "<scratch>/scratchpad/lr8m6/m6-K/k8-main.wls",
+        "<scratch>/scratchpad/lr8m6/m6-K/k8-det.wls",
+        "<scratch>/scratchpad/lr8m6/m6-K/k8-iso.wls",
+        "<scratch>/scratchpad/lr8m6/m6-K/k8-data.wls",
+        "<scratch>/scratchpad/lr8m6/m6-K/logs/k8-main.log",
+        "<scratch>/scratchpad/lr8m6/m6-K/logs/k8-det.log",
+        "<scratch>/scratchpad/lr8m6/m6-K/logs/k8-iso.log",
+        "<scratch>/scratchpad/lr8m6/m6-K/logs/k8-data.log"
+      ],
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "E8 exceptional set inside Omega: the non-integral fifths",
+          "detail": "S_X n Omega = {-k/5 : 5 not | k}, where E7 had the odd quarters. Each point is a pole of both framings: Gamma(1+5h) at p7, and one of the sectors [5], [5'], [10], [10']. A^-1_K is holomorphic and invertible on all of Omega, and B is invertible on all of Re h < 0.",
+          "role": "m6-K",
+          "fix": "m6-asm: in Step 2 replace E7's Q_odd by these fifths, and Omega' by {Re h<0} minus S_X."
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "The labelling is forced for E8 (inputs remark, U4)",
+          "detail": "rho^*=rho; Aut(E8 Dynkin) and Aut(affine E8 McKay graph) are trivial; nodeChar is the unique isomorphism. So the identification of the exceptional curves with their labels is not a convention for E8. The Galois conjugation moves V and breaks K-ID, K-MCKAY and symplecticity.",
+          "role": "m6-K",
+          "fix": "m6-asm: in the inputs remark, mark this item of (U4) as vacuous for E8, give this reason, and keep the rest of (U4)."
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "Four EKI provenance logs bound in addition to the brief's list",
+          "detail": "Bound by sha256 as provenance of the 24 Sep data files: P/work/eki/logs/e8lg-frame.log, e8lg-k2.log, e8lg-mkformula.log and e8lg-rays3-closed.log. Each ends ALL CHECKS PASSED and has no FAIL line.",
+          "role": "m6-K"
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "Field tests done in the radical representation; two determinants are rational",
+          "detail": "Galois tests over Q(zeta_60) with unreduced cyclotomic denominators took about 400 s. The field tests and the control certificates were therefore moved to Q(sqrt5,i) = Q[s5,ii]/(s5^2-5, ii^2+1), where they take seconds. det ch_X = 144000 and det Xi = -2^13 3^7 5^6 are rational (E7 had sqrt2 factors).",
+          "role": "m6-K"
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "title": "K.m superseded once (string edit only)",
+          "detail": "The first assembly wrote K.m with sha256 c7121426.... k8-data.wls was then corrected in two descriptive strings only (polesAK, zerosDetAK) and rerun from the same three records; the current K.m is 0cf64f7f.... The first log is kept as logs/k8-data-run1.log.",
+          "role": "m6-K"
+        }
+      ]
+    },
+    "jet": {
+      "role": "m6-jet",
+      "verdict": "DONE",
+      "summary": "All four items are done at full degree 4, on all nine rays and at the stated precision. They are numerical confirmations of Prop. B (i) and (ii), not inputs of the theorem; the J^OP recursion is exact.\n\n(1) Pilot. Run on ray 8, the thinnest certified tube; the projection was about 20 kernel-minutes, so nothing was cut. Measured cost: 17.6 min for the runs of record, 1.02 kernel-hours for all runs.\n\n(2) Pi_r(0) and its derivatives. Fresh quadratures of the nine Pi_r(0) and the 72 derivatives d_c Pi_r(0) at h0 = -140/101 - 14i/101 and h1 = -6/5 + 2i/5 agree with Part B's recipe to 2.6e-64 at h0 and 8.7e-58 at h1 (the latter limited by the tail cutoff). 30 checks and 8 controls passed.\n\n(3) J^OP to degree 4. Computed exactly over Q(zeta_120) at z = -10/7 + i/7, with the 1-jet checked exactly. The recursion is consistent: 112/112 multi-indices agree at degree 3 and 322/322 at degree 4. Changing one constant of order 0, 1 or 2 breaks the consistency (exact nonzero differences). 24 checks and 5 controls passed.\n\n(4) D_d at tau1 = 3e-10 v1 and tau2 = 3e-9 v2, all nine rays. Pi(tau) comes from Newton continuation from Lambda_B on the curve at u(X(tau)).\n- D_1, D_2, D_3 equal the predicted next-order terms s_{d+1} of B J^OP to 1.31e-8, and D_4 <= 1.15e-8 s_4.\n- The numerical root margin is at least 0.122 everywhere.\n- All controls were detected.\n- The points lie outside the certified sheet radius, so this check is numerical.\n\nOne deviation from the brief: e8-prep.m holds the curve only to third order in u, which would silently reduce the test to degree 3. I therefore evaluated the user's T_l dictionary (DictFileRed.bin, SolFileE8Red.bin) in place, never copied. The evaluation is tied to the project data by the exact pass at cfpt, agreement with e8-prep.m through order 3, and H-C3 at both numerical points to 1e-180.",
+      "established": [
+        "[num:E8IBii] (item 2, NUM) For h0 = -140/101 - 14i/101 and h1 = -6/5 + 2i/5 and all nine rays, the quadratures of Pi_r(0) and of the eight d_c Pi_r(0) agree with Part B's recipe: max_c |quad - recipe|/max_c |recipe| <= 2.6e-64 at h0 and <= 8.7e-58 at h1 (limited by the tail cutoff |Re u| <= 18/5). The derivatives use the C_30 insertions of e8lg-ins.m along Part B's paths with the branch e^{i pi h m}((-1)^m Lambda)^h. Each sector's insertion on C_30 is one monomial pair a_c(mu^n + mu^-n) with |n| = 30(1 - 2 f1). Part B's Bclosed is reproduced to 1e-40. Part B's laptop numerics agree: Pi(0) to <= 6e-40, central differences to <= 2.4e-13 |h Pi(0)|. The insertions equal -(sum_i dP/du_i LW_ic)/(dP/dLambda) + LW_3c on C_30 at 20 nodes per ray, to at least 71 digits. Controls (sizes): wrong ray >= 0.73; [5]<->[5'] exchanged >= 0.041; opposite branch >= 0.999; the [5'] insertion used for [5] 0.995.",
+        "[jop:E8] (item 3, EXACT) The Taylor polynomial at tau = 0, of total degree <= 4, of the nine components J^X_c (c = 0, [-1], ..., [10']) was computed exactly over Q(zeta_120) at z = -10/7 + i/7 (z = (-10 + w^30)/7). It solves eq:QDEtau with the constants eq:E8cres (C^0 = 120 eta) and has the 1-jet of eq:E6IJX for E8. Method: the x-form recursion of the QDE (tau = M x, c^0 = -120 C, the constants to order 2) with the string equation. Checks: the 1-jet in tau-coordinates; the x-eikonal at the orbifold point solved by the nine M^T w^(alpha), with control Theta -> -Theta; consistency of the recursion, 112/112 at degree 3 and 322/322 at degree 4, all nine solutions; altering one constant of order 0, 1 or 2 by 1 breaks consistency with exact nonzero differences. Stored in data/jop-exact.m and, at 160 digits, data/jop.m.",
+        "[num:E8IBi] (item 4, NUM) At tau1 = 3e-10 v1 and tau2 = 3e-9 v2 (|tau|max 1.6e-10, 1.6e-9) on all nine rays, with D_d = |Pi_r(tau) - sum_c B_rc J^OP_c(<=d)(tau)|/|Pi_r(0)|. At tau1: D_1 in [1.8e-19, 3.1e-18], D_2 in [1.5e-28, 4.0e-27], D_3 in [2.0e-38, 4.2e-36], D_4 in [2.6e-47, 4.6e-45]. At tau2: D_1 in [1.8e-17, 4.0e-16], D_2 in [5.0e-26, 5.1e-24], D_3 in [9.6e-35, 6.1e-32], D_4 in [1.9e-43, 7.0e-40]. For d = 1, 2, 3, |D_d/s_{d+1} - 1| <= 1.31e-8, where s_{d+1} is the degree-(d+1) part of B J^OP; and D_4/s_4 <= 1.15e-8, so the degree-4 terms are matched and D_4 sits at the degree-5 level. Calibration at tau = 0 <= 1.45e-65. Quadrature error at tau2 (40 vs 30 nodes) <= 1.9e-66. Newton converged at every node (1, 5, 5 iterations). Numerical root margin along every path >= 0.122 (per ray 0.122 to 0.432), against a displacement |Lambda/Lambda_B - 1| <= 8.5e-8. All 10 controls per ray were detected at the predicted sizes.",
+        "The orders separate at the chosen points: from the exact J^OP, s_{d+1}/s_d <= 4.7e-9 at tau1 and <= 1.6e-8 at tau2 on every ray (effective radius 0.03 to 0.1 in tau). D_4 lies 18 or more orders above the quadrature floor of 1e-65.",
+        "The points lie OUTSIDE the certified sheet radius: |u(X(tau)) - y0| = 1.1e-9 and 1.0e-8, against set 1 r_* = 1.768e-39. The branch is the numerical continuation from Lambda_B, supported by the numerical margin.",
+        "u(X(tau)) was computed directly from the weights: the 24 Weyl orbits, 3207121 weights, at 200 digits. Exact checks: orbit sizes, dimensions, u(xi) = cfpt, du/dx(xi) = Lx with the -xi control. Against the exact 4-jets of LR8/p1, |u - T_K| falls about 1e-10 per order down to 1.0e-48 (tau1) and 2.3e-43 (tau2).",
+        "The curve at u(X(tau)) from the T_l dictionary: absolute error bound 2.1e-159 per coefficient. At cfpt it reproduces curveE8-op.m exactly. At both points: palindromic, A_9 constant, A_0 monic. H-C3 holds: A_0(mu) = prod over the 240 roots to 9.3e-181. It agrees with e8-prep.m through order 3. The fourth-order part missing from e8-prep.m is delta_3 = 7.9e-29 at tau1 and 9.0e-25 at tau2, which is why the dictionary was needed."
+      ],
+      "openItems": [
+        "NUM by design: nothing here is interval-certified, none of it is an input of Prop. B or the theorem, and the branch identification at tau1 and tau2 (outside r_* = 1.768e-39) rests on the numerical root margin alone. Certifying inside half the radius would need |tau| <= 1e-40 and 200-digit quadratures; it was not attempted, per decision W-1 = (i).",
+        "For the user: the dictionary binaries P/DictFileRed.bin (4e2fc11c...) and P/SolFileE8Red.bin (37757139...) were read in place, never copied (CLAUDE.md rule 15 allows reading). The brief said 'you should not need them', but e8-prep.m stops at third order, so they are needed for the degree-4 test. If agents should not open them, a one-off fourth-order Taylor file generated from the dictionary (as e8lg-prep.wls does to third order) would be needed instead. Their hashes were not recorded in the project before; they are recorded here.",
+        "Not done, outside the task: the component-by-component QDE residual of the nine ray integrals at tau = 0 (E7 p1-num; LR8/p1 6(f)). D_1 = s_2 confirms the second order only along the directions of tau1 and tau2.",
+        "The clean rays 17 and 49 were integrated on the real axis (Part B's path). LR8/p1's 1/75 detour was not run; the period is the same by Cauchy's theorem."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8m6/m6-jet/REPORT.txt",
+      "statement": "Prop. B (i) and (ii) are confirmed numerically (NUM) for all nine Part B rays.\n\n(ii) At h0 = -140/101 - 14i/101 and h1 = -6/5 + 2i/5, the quadratures of Pi_r(0)/z and d_c Pi_r(0) equal Part B's recipe to <= 2.6e-64 and <= 8.7e-58.\n\n(i) Residuals per order, with D_d = |Pi_r(tau) - sum_c B_rc J^OP_c(<=d)(tau)|/|Pi_r(0)| and J^OP the exact degree-4 polynomial at z = -10/7 + i/7. Each entry is ray: D_1, D_2, D_3, D_4 at tau1 | at tau2.\n- 0: 4.45e-19, 3.10e-28, 2.09e-37, 1.39e-46 | 3.29e-16, 2.99e-24, 1.93e-32, 7.13e-41\n- 8: 1.03e-18, 3.45e-28, 1.96e-37, 5.87e-47 | 4.11e-17, 2.24e-25, 6.81e-34, 2.23e-42\n- 10: 7.86e-19, 3.60e-28, 1.56e-37, 6.06e-47 | 4.28e-17, 2.17e-25, 7.39e-34, 2.08e-42\n- 17: 3.11e-18, 3.75e-27, 4.22e-36, 4.58e-45 | 3.86e-16, 5.06e-24, 6.08e-32, 6.95e-40\n- 18: 1.78e-19, 8.32e-28, 1.97e-38, 1.17e-46 | 1.94e-17, 1.83e-25, 1.47e-34, 1.24e-42\n- 26: 5.00e-19, 1.51e-28, 8.15e-38, 7.51e-47 | 1.47e-16, 1.51e-24, 9.96e-33, 3.42e-41\n- 35: 4.61e-19, 2.36e-28, 7.97e-38, 2.64e-47 | 1.83e-17, 5.04e-26, 9.64e-35, 1.88e-43\n- 49: 9.90e-19, 6.03e-28, 3.24e-37, 1.65e-46 | 3.83e-16, 4.68e-24, 5.10e-32, 5.21e-40\n- 51: 2.57e-18, 3.95e-27, 4.15e-36, 4.60e-45 | 3.96e-16, 5.04e-24, 6.08e-32, 6.95e-40\n\nFor d = 1, 2, 3, D_d = s_{d+1}(1 + delta) with |delta| <= 1.31e-8, where s_{d+1} is the next-order term of B J^OP; and D_4 <= 1.15e-8 s_4. So each degree 1..4 of J^OP is reproduced by the periods, and D_4 is at the degree-5 level.\n\nPoints: tau1 = 3e-10 v1 and tau2 = 3e-9 v2, outside the certified sheet radius (|u - y0| = 1.1e-9 and 1.0e-8 against r_* = 1.768e-39). Quadrature: calibration <= 1.45e-65 and error <= 1.9e-66. Root margins along all paths >= 0.122.",
+      "cost": "PILOT on ray 8, run first (logs/pilot-a-1.log, logs/pilot-b-1.log; desktop, Mathematica 13.0, one kernel). Ray 8 was chosen because it has the thinnest certified tube (eps = 4.71e-4; the special point i pi/75 sits 1.89e-3 from the top of the detour), so it has the most panels (182) and the smallest margin, and its cost bounds the other rays'.\n- Weyl orbits, once: 14.0 s.\n- u(X(tau1)) at 200 digits: 37.5 s.\n- Dictionary read, once: 7.1 s. Exact pass at cfpt: 0.7 s. Numerical pass at u(X(tau1)): 48.7 s (8.5 s monomials, 36.5 s exact integer dot products).\n- One quadrature of Pi_8(0) at the needed precision: 0.4 s with the exact integrand (5460 nodes, 1.4e-65); 13.3 s with Newton on the y0 curve.\n- One quadrature of Pi_8(tau1) on the numerically continued branch, with margins: 22.1 s. The 40-node repeat took 22.4 s (difference 1.1e-74).\n\nPROJECTION, made after the pilot: item (4) about 9 x (13 + 2 x 22 + 22) s, roughly 12 min; u and the curves at the two points about 3 min; item (2) about 1 min; J^OP 2 min. Total about 18-20 kernel-minutes. Assumptions: ray 8 bounds the per-ray cost and costs add up with one kernel at a time. This is far below 2 kernel-hours, so all nine rays were done at degree 4.\n\nMEASURED, runs of record (kernel seconds): jop 118.1, upts 86.3, curve-pts 135.2, num0 27.7, jet (three ray groups) 223.5, 231.3 and 229.6, jet-asm 2.7. Total 1054 s (17.6 min). Including superseded, failed and diagnostic runs, about 3668 s (1.02 kernel-hours; num0 run 1 is counted at its 500 s wall clock). Peak memory 2.9 GB, in the dictionary pass.",
+      "checks": "Final runs of record. All are ALL CHECKS PASSED, through P/work/e6i/run-wl-par.sh with limit <= 540 s, one kernel at a time. PASS lines = checks + detected controls.\n- jop.wls (6b4140f5...) -> logs/jop-2.log: 24 checks + 5 controls, 118.1 s, 227 MB.\n- upts.wls (0ecc1732...) -> logs/upts-4.log: 15 + 3, 86.3 s, 1084 MB.\n- curve-pts.wls (bd5b2bff...) -> logs/curve-pts-3.log: 21 + 4, 135.2 s, 2666 MB.\n- num0.wls (6aaf74e6...) -> logs/num0-4.log: 30 + 8, 27.7 s, 149 MB.\n- jet.wls (1f811a55...), using jet-lib.wl (2914da11...) and jet-quad.wl (21682d8d...): rays 0,8,10 -> logs/jet-a-3.log; rays 17,18,26 -> logs/jet-b-3.log; rays 35,49,51 -> logs/jet-c-2.log. Each run has 46 checks + 31 controls; 223.5 / 231.3 / 229.6 s; 166 MB.\n- jet-asm.wls (c3e83e1d...) -> logs/jet-asm-1.log: 8 checks + 1 bookkeeping control, 2.7 s.\n\nTotals: 247 checks and 113 controls over the runs of record; 0 FAIL.\n\nData files: jop.m 7bb39850, jop-exact.m 98a5f246, upts.m 8a5a0528, curve-pts.m 4c5ebbfd, num0.m e5f032e2, jet.m d87dbd97, plus nine data/jet-r<m>.m. Each records status, scripts and inputs by sha256.\n\nThresholds were fixed in the script headers before the runs.\n\nRun history, all failures diagnosed and fixed with no check weakened:\n- jop-1: 0^0 gave Indeterminate constants; the consistency checks then passed vacuously. Exactness guards added.\n- pilot-a: an ill-posed phase control (u(-xi) = u(xi)). Replaced by p1-mom's du/dx control.\n- upts-1: an Apply-versus-Factorial precedence bug in the jet validation. Fixed.\n- num0-1: a Module initialiser referred to another local of the same list and hit the memory limit. Fixed; an audit tool with a control was added.\n- jet-b-1: machine eigenvalues at the exactly double roots of the tau = 0 fibre (2.4e-6 > 1e-6). The margin of record is now computed at 40 digits at the minimising node.\n- jet-c-1: the 40-digit eigensolver broke down at a double root at Lambda = 0 (noise entries). Entries below 1e-80 are now clipped.\n\nAfter each library change the whole chain was rerun, so all runs of record share one frozen version.\n\nAll inputs were sha256-checked at the start of every script, with a control.",
+      "detB": "Not computed here (that is m6-B's role). B enters m6-jet only through Part B's closed recipe: at h0 for item (4), and at h0 and h1 for item (2). The recipe was evaluated at 160 digits and reproduces Part B's stored Bclosed to 1e-40. Invertibility of B and the zero set of det B are not used by the numerics.\n\nOne structural fact checked numerically (num0 S0) bears on m6-B's note (a): every C_30 insertion is a single monomial pair a_c(mu^n + mu^-n) with |n| = 30(1 - 2 f1(c)). So each entry B_{r,c} is one Gamma product, B_{r,[4]} = 0 on the odd rays, and B_{r,[5]} != B_{r,[5']} and B_{r,[10]} != B_{r,[10']} on every ray. The last fact is why the Galois-swap control is seen at first order for E8.",
+      "exceptional": "Not used. The jet check runs at the single value h0 = -140/101 - 14i/101, and item (2) also at h1 = -6/5 + 2i/5. Both lie in Re h < 0, and no framing matrix (Gamma_X, Gamma_Z, ch_Z) enters m6-jet, so S_X and Omega' play no role here (that is m6-K's role).",
+      "files": [
+        "<scratch>/scratchpad/lr8m6/m6-jet/REPORT.txt",
+        "<scratch>/scratchpad/lr8m6/m6-jet/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8m6/m6-jet/data/jet.m",
+        "<scratch>/scratchpad/lr8m6/m6-jet/data/jop.m",
+        "<scratch>/scratchpad/lr8m6/m6-jet/data/jop-exact.m",
+        "<scratch>/scratchpad/lr8m6/m6-jet/data/num0.m",
+        "<scratch>/scratchpad/lr8m6/m6-jet/data/upts.m",
+        "<scratch>/scratchpad/lr8m6/m6-jet/data/curve-pts.m",
+        "<scratch>/scratchpad/lr8m6/m6-jet/data/jet-r0.m (and jet-r8, jet-r10, jet-r17, jet-r18, jet-r26, jet-r35, jet-r49, jet-r51 .m in the same folder)",
+        "<scratch>/scratchpad/lr8m6/m6-jet/jop.wls",
+        "<scratch>/scratchpad/lr8m6/m6-jet/jet-lib.wl",
+        "<scratch>/scratchpad/lr8m6/m6-jet/jet-quad.wl",
+        "<scratch>/scratchpad/lr8m6/m6-jet/upts.wls",
+        "<scratch>/scratchpad/lr8m6/m6-jet/curve-pts.wls",
+        "<scratch>/scratchpad/lr8m6/m6-jet/num0.wls",
+        "<scratch>/scratchpad/lr8m6/m6-jet/jet.wls",
+        "<scratch>/scratchpad/lr8m6/m6-jet/jet-asm.wls",
+        "<scratch>/scratchpad/lr8m6/m6-jet/logs (jop-2, upts-4, curve-pts-3, num0-4, jet-a-3, jet-b-3, jet-c-2, jet-asm-1 = runs of record; pilot-a-1, pilot-b-1 = pilot; the others superseded or diagnostic)"
+      ],
+      "findings": [
+        {
+          "id": "MJ-1",
+          "severity": "NOTE",
+          "title": "Degree 4 needs the curve beyond third order: the user's T_l dictionary was read in place",
+          "detail": "The brief's curve sources (LR8/p1, e8-prep.m, curveE8-op.m) give P at y0 exactly and its Taylor data D1, H2, C3 only to third order in u. A curve built from them is wrong by delta_3 = 7.9e-29 (tau1) and 9.0e-25 (tau2) in the coefficients (curve-pts.wls S4). That error changes Pi(tau) at order |tau|^4, exactly the degree tested (s_4 ~ 1e-38 to 1e-36 at tau1), so using it would have silently lowered the degree. The curve at u(X(tau)) was therefore evaluated from P/DictFileRed.bin and P/SolFileE8Red.bin, read in place and never copied, as e8lg-prep.wls and nb4-curve.wls did before. The monomials were rounded at 10^-180 and the dot products done in exact integer arithmetic; the error bound is 2.1e-159. The evaluation is tied to the project data by the exact pass at cfpt (= curveE8-op.m), agreement with e8-prep.m through order 3, and H-C3 at both numerical points (9.3e-181). The binaries' sha256 were not recorded anywhere in the project; they are recorded here and checked: 4e2fc11c..., 37757139....",
+          "fix": "None needed for this work. If the user prefers agents never to open the binaries, generate a fourth-order Taylor file from them once (as e8lg-prep.wls does to third order) and bind it.",
+          "role": "m6-jet"
+        },
+        {
+          "id": "MJ-2",
+          "severity": "NOTE",
+          "title": "Prop. B (i) confirmed through degree 4 on all nine rays, outside the certified radius (NUM)",
+          "detail": "On all nine rays and at both points, D_d = s_{d+1}(1 + O(1.3e-8)) for d <= 3 and D_4 <= 1.15e-8 s_4. Root margins along all paths are >= 0.122 (the minimum is at the arc top u = i/25 on ray 8, next to the crossing of C_30 with C_5 at i pi/75), while the root moves by at most 8.5e-8 from Lambda_B. This is also numerical evidence for Lemma P1 (c) far beyond r_* = 1.768e-39. For the write-up: E7's remark 'numerical confirmation, not used' carries over with these numbers, stated as outside the certified radius.",
+          "fix": "Cite as NUM in rmk:E8Iinputs (f), under numerical confirmations not used.",
+          "role": "m6-jet"
+        },
+        {
+          "id": "MJ-3",
+          "severity": "NOTE",
+          "title": "For E8 the Galois-swap control is seen at first order (unlike E7)",
+          "detail": "All eight C_30 insertions are nonzero monomial pairs with distinct exponents (n = 15, 10, 20, 18, 6, 24, 12). So B_{r,[5]} != B_{r,[5']} and B_{r,[10]} != B_{r,[10']} on every ray, and exchanging [5]<->[5'] with [10]<->[10'] in tau is detected at first order: 1.5e-10 to 2.8e-9 at tau1 and 1.0e-9 to 3.7e-8 at tau2. E7 m6B-jet run 1 (b) needed third order on some rays. The non-Galois control [-1]<->[4] is also first order, since B_{r,[4]} = 0 only on the odd rays and B_{r,[-1]} != 0 everywhere.",
+          "fix": "No action; for the reviewer's expectations.",
+          "role": "m6-jet"
+        },
+        {
+          "id": "MJ-4",
+          "severity": "NOTE",
+          "title": "Exact degree-4 J^OP for E8 now exists (brief note (e))",
+          "detail": "data/jop-exact.m holds D^n J_c(0) for |n| <= 4 in root coordinates (495 multi-indices x 9 components), exactly in Q(zeta_120) at z = -10/7 + i/7; data/jop.m holds the same at 160 digits. The recursion was checked exactly for consistency (112/112 at degree 3, 322/322 at degree 4), with controls.",
+          "fix": "Available to m6-asm and v-rev6 if needed.",
+          "role": "m6-jet"
+        },
+        {
+          "id": "MJ-5",
+          "severity": "NOTE",
+          "title": "Lessons: four numerical pitfalls met and fixed (no check weakened)",
+          "detail": "(a) 0^0 = Indeterminate inside exact constants makes structural === comparisons pass vacuously (jop run 1); guard every comparison with an exact-rational test. (b) In Mathematica, Times @@ (counts)! parses as (Times @@ counts)! (upts run 1). (c) A Module initialiser that refers to another local of the same list (num0 run 1, memory limit); tools/modaudit.pl audits for this, with a control. (d) Root margins at the exactly double roots Lambda_10 and Lambda_15 of the tau = 0 fibre need more than machine precision; a double root at Lambda = 0 needs noise entries clipped before the arbitrary-precision eigensolver (jet runs b-1 and c-1).",
+          "fix": "Add to the lessons on record of the next brief.",
+          "role": "m6-jet"
+        }
+      ]
+    },
+    "asm": {
+      "role": "m6-asm",
+      "verdict": "DONE",
+      "summary": "The E8 main theorem is assembled and machine-checked, and the assembly itself has no open step. What it rests on is listed with kinds in REPORT section 7.\n\n(1) Lemma E8-CONN [lem:E8Iconn], proved by hand.\n- For every hbar in Omega = {Re hbar < 0} minus P_J, A^{-1} is invertible.\n- U = A B is the unique matrix with J^Z = U(J^X) on W. It does not depend on the nine solutions or the point of W, and it is holomorphic on Omega.\n- det B has no zero in Re hbar < 0, so no point of Omega is removed.\n\n(2) Theorem E8-MAIN [thm:E8Imain], proved in Steps 1-6.\n- Step 2 is the reduction U_K = M_K <=> A^{-1} = A^{-1}_K. It holds on Omega' = {Re hbar < 0} minus S_X, with S_X = -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}.\n- Inside Omega the framings fail exactly at the non-integral fifths {-k/5 : 5 not | k}. Each such point is a pole of both framings, with exactly two sources: Gamma(1+5 hbar) at p7, and one factor of the sector [5], [5'], [10] or [10'].\n- Steps 3-5 are THEOREM E8-IDENT: Pi = R T for all t > 0, R M = A^{-1}_K, and N = M on the strip -17/621 < Re hbar < 0.\n- Step 6 is the conclusion and the cancellation of the special functions.\n- U is holomorphic at the fifths; a remark records this.\n\n(3) Corollary E8-SYMPL [cor:E8Isympl] proves (ii) for the meromorphic continuation.\n\n(4) Remarks: the labelling [rmk:E8Ilabelling] (forced for E8), the inputs [rmk:E8Iinputs] (kinds (a)-(f) and the order of the argument), and the scope [rmk:E8Iscope].\n\n(5) asm-a.wls (EXACT) uses its own reducer and its own field presentation: Q(zeta_20) in et modulo Phi_20, with reductions in q itself.\n- Run of record: 174 PASS lines = 138 checks + 36 controls, 0 FAIL, ALL CHECKS PASSED, 39.2 s, 142 MB.\n- (R M) Gamma_Z ch_Z M_K = B Gamma_X ch_X holds in 81/81 entries.\n- U_K computed as the solution of P V = Q over Q(q) equals M_K in 81/81 entries; det = q^164.\n- Also checked: symplecticity, the determinants and exceptional sets, and the labelling facts.\n- The audit covers 354 logs; each matches its folder's archive list.\n\n(6) asm-b.wls (NUM, not used): 23 = 18 + 5 PASS lines, 0 FAIL. At -1/5, U = A B is finite while both framings are about 2e19.\n\nOne failed development run (21 FAIL) came from a wrong sqrt5 representative; the field check caught it, and no check was weakened.",
+      "statement": "THEOREM E8-MAIN [thm:E8Imain] (the Iritani form of the crepant resolution conjecture for [C^2/2I]).\n\nSetting:\n- nu != 0, hbar = 2 nu/z, q = e^{pi i hbar}.\n- P_J = (Z/3 u Z/4) \\ {0} and Omega = {Re hbar < 0} \\ P_J.\n- U = A B is the matrix of def:E8IU. It is holomorphic on Omega (Lemma E8-CONN) and satisfies J^Z = U(J^X) on the tube W along X(t) = xi + t d, d = (2,1,1,2,1,1,1,3).\n- U_K := ch_Z^{-1} Gamma_Z^{-1} U Gamma_X ch_X.\n- M_K is the matrix of O_rho -> [R_rho] = [R_rho^*].\n\n(i) U_K = M_K as meromorphic functions of hbar on Omega, hence identically in hbar. Consequently:\n- U_K extends to an entire function of hbar.\n- U continues meromorphically to C^x.\n- U Gamma_X ch_X = Gamma_Z ch_Z M_K.\n- Every Gamma, digamma and trigonometric function of nu/z in A and B cancels in U_K.\n- U_K is in GL_9(Z[q, 1/q]) and det U_K = q^164.\n\n(ii) U(-z)^T eta_Z U(z) = eta_X, for U the meromorphic continuation given by (i).\n\nNo labelling hypothesis enters: the identification of the curves with their labels is forced.\n\nU is holomorphic at the points of S_X n Omega = {-k/5 : 5 not | k}, where both framings have poles; the singularities cancel in the factorised form.\n\nLEMMA E8-CONN [lem:E8Iconn]. For every hbar in Omega:\n- A^{-1} is invertible.\n- U = A B is the unique matrix with J^Z = U(J^X) on W.\n- U does not depend on the nine solutions used.\n- U is holomorphic on Omega.\nThe zero set of det B in Re hbar < 0 is empty.\n\nCOROLLARY E8-SYMPL [cor:E8Isympl] is (ii).",
+      "established": [
+        "LEMMA E8-CONN [lem:E8Iconn, HAND]. For every hbar in Omega:\n- A^{-1} is invertible.\n- U = A B is the unique matrix with J^Z = U(J^X) on W; it is independent of the nine solutions and of the point of W.\n- U is holomorphic on Omega.\nNo point is removed: det B != 0 on Re hbar < 0 (m6-B Prop. B(iii)).\nInputs: D2(a), (b), (d), Lemma P1(d), Prop. B(i), (iii), (iv), Step 1(a).",
+        "THEOREM E8-MAIN (i) [HAND assembly of cited and certified inputs, Steps 1-6].\n- Step 2: the reduction U_K = M_K <=> A^{-1} = A^{-1}_pred = A^{-1}_K holds on Omega' = {Re hbar < 0} \\ S_X (eq:E8Ireduction).\n- Step 3: Pi = R(q) T for all t > 0, from O2 (lem:E8Inorm, lem:E8IRcert), LR8/pl (PL(b), lem:E8Ithimble (a), lem:E8Itaut, lem:E8Icont, prop:E8Idecomp), F on (0, 6], LR8C1 and LR8C23 for t >= 5; the classes are canonical for t >= 3/2.\n- Step 4: R M = A^{-1}_K in 81 entries (eq:E8IRM).\n- Step 5: THEOREM E8-IDENT on the strip -17/621 < Re hbar < 0, then by the identity theorem on all of Omega.\n- Step 6: the conclusion, including U_K = P^{-1} Q with P, Q in GL_9(Q(q)).",
+        "COROLLARY E8-SYMPL [cor:E8Isympl, HAND on exact inputs]: U(-z)^T eta_Z U(z) = eta_X for the meromorphic continuation. It follows from K-FR (both framing isometries, c(z) = -4 pi^2/(z^2 q)) and K-MCKAY.",
+        "Remark on S_X n Omega: the framings fail inside Omega exactly at the non-integral fifths -k/5 (5 not | k). Each is a pole of BOTH framings, with exactly two sources:\n- Gamma(1+5h) at p7;\n- one factor of [5] (k = 2, 8 mod 10), [5'] (4, 6), [10] (1, 9) or [10'] (3, 7).\nEither source alone produces all the fifths. U is holomorphic there (removable singularities). asm-a S8 checks this exactly; asm-b N4 confirms it numerically at -1/5 (agreement to 4.6e-19, framings about 2e19).",
+        "rmk:E8Ilabelling: rho^* = rho; the E8 Dynkin diagram has no automorphism (40320 permutations tested), and the McKay graph has none fixing 1 (40320 tested); nodeChar is the unique graph isomorphism; the Galois conjugation sqrt5 -> -sqrt5 moves V = 2 to 2' and breaks the identity, McKay and symplecticity (certified controls); the 240 roots form one W(E8)-orbit closed under negation (EXACT, asm-a S9). The labelling is therefore forced, and the corresponding item of (U4) is vacuous for E8.",
+        "rmk:E8Iinputs written with kinds (a) USER (U1)-(U4), (b) CITED, (c) HAND (including the human items of the certificate and K0), (d) EXACT, (e) INEQ with the tracker caveat and the RIGOROUS review statuses, and (f) NUM not used (including that no E8 large-t thimble numerics exist, D-6, and that the s114 stage-1 numerics are confirmations only), together with the order of the argument; rmk:E8Iscope written.",
+        "asm-a.wls S4 [EXACT, my reducer over Q(zeta_20)(q)]:\n- From R M: (R M) Gamma_Z D = F LR, equal to m6-K's LRside and to the hand form eq:E8ILRside.\n- B Gamma_X = F OP, equal to m6-K's OPside and to the hand form eq:E8IOPside.\n- THE ASSEMBLED IDENTITY LR chZq M_K = OP ch_X holds in 81/81 entries; all 81 entries are certified nonzero.\n- Fields: OP in Q(sqrt5)(q) and LR in Q(i)(q), neither in Q(q); both sides in Q(q).\n- Molien example: (ray 0, rho = 1) = -8q(q^30+1)/((q^12-1)(q^20-1)).",
+        "asm-a.wls S5-S6 [EXACT]: P = LR chZq and Q = OP ch_X lie in GL_9(Q(q)); det P != 0; V = LinearSolve[P, Q] = M_K in 81/81 entries; V is in GL_9(Z[q, 1/q]), det V = q^164, V^{-1} is integral; the classical limit (GSV) holds.",
+        "asm-a.wls S7 [EXACT]: both framing isometries hold (81 + 81 entries), the McKay isometry holds for the computed V, and Y(-z)^T eta_Z Y(z) = Gamma_X(-z) eta_X Gamma_X(z) holds in 81 entries, where Y = Gamma_Z ch_Z V ch_X^{-1}.",
+        "asm-a.wls S8 [EXACT]:\n- m6-B's det B satisfies det(B) det(Gamma_X ch_X) = F^9 det Q (36 Gamma factors).\n- m6-K's det A^{-1}_K satisfies det(A^{-1}_K) det(Gamma_Z ch_Z) = F^9 det P.\n- PZ and PA hold in factored form.\n- On [-6, 0): S_X (60 points), P_J^- inside S_X, and S_X \\ P_J = the fifths; the strip meets neither S_X nor P_J.",
+        "asm-a.wls S3 [EXACT]: m6-B's closed B equals Part B's Beta-integral recipe (e8lg-rays.m iotaB) in 81/81 entries, with exact algebraic coefficients tested by RootReduce. S2: R M = A^{-1}_K = A^{-1}_pred in 81 entries.",
+        "asm-a.wls S10 THE AUDIT: 354 logs pass, each with its last line ALL CHECKS PASSED (or F's CERTIFIED line, or SHEET's LEMMA CERTIFIED line), no failure-marker line, and the sha256 of its folder's archive list:\n- the 205 logs of ident-a's list;\n- 46 further logs: w5-ident ident-a, v-rev5 (24), K1X, F, SHEET, EKI (4), m6-B (2), m6-K (4) and m6-jet (8);\n- the 103 logs of record bound in d8asm-a.m.\nNine development or must-fail logs are rejected by the same audit.",
+        "data/asm.m written fail-closed (status CERTIFIED, sha256 60dae49c...): the theorem string, U_K, OP, LR, P, Q, the exceptional sets, the hashes and the check counts."
+      ],
+      "openItems": [
+        "None in the assembly itself. It rests on:\n- the inputs of REPORT section 7, which I did not re-derive: the cited theorems; the user inputs (U1) H-C3 (D-11), (U2) D-12, (U3) the band and Tier S decision of 18 Oct, and (U4) the conventions;\n- the hand proofs in LR8, O2, LR8C1, LR8C23, LR8D4, LR8D5, D0, m6-B and m6-K;\n- the human items of the certificate (H-READ, H-TRUST, H-rT, H-E3, H-HP, H-E5, H-E2, H1-H9, W-transport);\n- the correctness of the validated tracker's code behind F, which was reviewed by automated passes but not formally verified.",
+        "As for E6 and E7, the constants of Lemma P1 (radius r), Lemma P3.2 (C') and LOC/REST/DENS (K'_b, K0, C_mod, C_start) are finite and t-independent but not evaluated.",
+        "No numerical confirmation of Pi = A^{-1}_K J^Z, or of T_b = M J^Z at large t, exists for E8 (decision D-6). None is used.",
+        "The workflow-6 folders live in the session scratchpad and are not backed up. The main session should copy them into the project (e.g. work/route2e8/lr8m6). Packaging and the TeX write-up are not part of this task."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8m6/m6-asm/REPORT.txt",
+      "checks": "Scripts:\n- asm-lib.wl, sha256 74a624a1c231be4febf5d12596bf5064e8994fb334a99d29a14cd6b3b6084685.\n- asm-a.wls, sha256 4107d64e8fe7be07c85d4d007da155266eb3ef28b19a776ad25d6496fd155e43.\n- asm-b.wls, sha256 2507bfa6070e01b5716ddc70b132a844438ad1793d37465ab1f6d8d847587d4d.\n- The code was frozen: logs/FROZEN-before.txt = logs/FROZEN-after.txt.\n\nasm-a.wls run of record (EXACT), with m6-jet's 8 logs passed as the second argument:\n- Log: logs/asm-a.log, sha256 fa1288f912c3045e61799e7b2944edcba0271f3e999d9bedcc975afc66a262e1.\n- 174 PASS lines = 138 checks + 36 controls; 3 of the checks are reducer-refusal checks, counted separately; 0 FAIL; ALL CHECKS PASSED.\n- 39.2 kernel s, 142 MB peak.\n- It writes data/asm.m (60dae49c...).\n- Every control is refuted by a certified nonzero, a certified pole order, or an exact inequality.\n\nasm-b.wls run of record (NUM, not used):\n- Log: logs/asm-b.log, sha256 571c735a7e909ce3ba53ecc2b379ef4c0350f89e13564d422664d8a5ac663653.\n- 23 PASS lines = 18 checks + 5 controls, 0 FAIL, 3.8 s, 123 MB.\n\nOther runs:\n- logs/asm-a-nojet.log (bb9c2745...): the same frozen code, run before m6-jet finished; 174 PASS, 0 FAIL, 41.0 s, 346 logs audited.\n- Development runs: logs/dev/asm-a-dev1.log, 153 PASS, 21 FAIL, 447 s (wrong sqrt5 representative, diagnosed); asm-a-dev2.log, 174 PASS, 0 FAIL, 40.6 s; asm-b-dev1.log, 23 PASS.\n\nThe folder's SHA256SUMS.txt (21 files) verifies.",
+      "cost": "Measured kernel time (desktop, Mathematica 13.0, one kernel at a time):\n- Runs of record: 39.2 s (asm-a) and 3.8 s (asm-b).\n- First frozen run: 41.0 s.\n- Development runs: 447.3 s (dev1, which ran long on non-rational inputs because of the wrong field element), 40.6 s (dev2) and 3.7 s (asm-b dev1).\n- Inspection: under 1 min.\n- Total: about 10 kernel-minutes. Peak memory 171 MB. No Stanage run was needed.",
+      "detB": "det B enters Lemma E8-CONN step (4), where det A^{-1} = det B / det U' != 0. Here U' is the unique invertible matrix with J^Z = U'(J^X), so this step makes A^{-1} invertible and gives U = A B.\n\ndet B (m6-B Prop. B(iii)) = -q^214 Gamma(rho)^2 prod_c Gamma(rho+f1(c)) Gamma(rho+f2(c)) / (36000 z Gamma(-hbar)^9), with rho = -hbar/2.\n\nIt has no zeros in Re hbar < 0 and no non-monomial Laurent factor, so the lemma holds on all of Omega with no point removed.\n\nasm-a S8 re-checked m6-B's closed det B exactly: det(B) det(Gamma_X ch_X) = F^9 det Q, with my reducer pairing all 36 Gamma factors, and the formula re-read with its monomial q^214.",
+      "exceptional": "S_X = -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0}), the poles of Gamma_X and Gamma_Z and the zeros of det ch_Z in Re hbar < 0:\n- Gamma_X has its poles at -((1/2)Z u (1/3)Z u (1/5)Z)_{>0}.\n- Gamma_Z has its poles at -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}.\n- det ch_Z vanishes at P_J^-.\n\nS_X n Omega = {-k/5 : k >= 1, 5 not | k}, the non-integral fifths. Each is a pole of both framings, with exactly two sources: Gamma(1+5h) at p7, and one factor of [5], [5'], [10] or [10'].\n\nOmega' = Omega \\ S_X = {Re hbar < 0} \\ S_X, which is connected and open.\n\nHow they enter:\n- Step 2 holds on Omega'.\n- Step 6 extends the result from Omega' to all of Omega by meromorphy.\n- U is holomorphic at the fifths (Lemma E8-CONN), where the singularities of the factorised form cancel.\n- The identification strip -17/621 < Re hbar < 0 meets neither S_X (max -1/5) nor P_J (max -1/4).\n\nChecked exactly on [-6, 0) in asm-a S8, with a control.",
+      "files": [
+        "<scratch>/scratchpad/lr8m6/m6-asm/REPORT.txt",
+        "<scratch>/scratchpad/lr8m6/m6-asm/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8m6/m6-asm/asm-lib.wl",
+        "<scratch>/scratchpad/lr8m6/m6-asm/asm-a.wls",
+        "<scratch>/scratchpad/lr8m6/m6-asm/asm-b.wls",
+        "<scratch>/scratchpad/lr8m6/m6-asm/insp1.wls",
+        "<scratch>/scratchpad/lr8m6/m6-asm/data/asm.m",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/asm-a.log",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/asm-b.log",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/asm-a-nojet.log",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/asm-nojet.m.txt",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/FROZEN-before.txt",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/FROZEN-after.txt",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/insp1.log",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/dev/asm-a-dev1.log",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/dev/asm-a-dev2.log",
+        "<scratch>/scratchpad/lr8m6/m6-asm/logs/dev/asm-b-dev1.log"
+      ],
+      "findings": [
+        {
+          "id": "A-N1",
+          "severity": "NOTE",
+          "title": "Validate a field presentation before use",
+          "detail": "My first representative of sqrt5 in Q(zeta_20) was -1 + 2 et - 2 et^9 = 4 cos(pi/10) - 1, which is not sqrt5. The S4 field check (x^2 = 5 and the numerical value) caught it in development run 1. Every sqrt5-dependent check then failed rather than passing vacuously (21 FAIL).",
+          "fix": "Applied: sqrt5 = -1 + 2 et^2 - 2 et^8. Nothing else changed and no check was weakened. Later agents should place such a field check first.",
+          "role": "m6-asm"
+        },
+        {
+          "id": "A-N2",
+          "severity": "NOTE",
+          "title": "Bindings of the cluster logs used by the audit",
+          "detail": "Some logs are not bound by a ROUTE archive list:\n- levi-S4.log and check-c1.log of the Stanage run e8-lr-c1 are bound by P/cluster/e8-lr-c1/results/OUTPUT-SHA256SUMS.txt; levi-S3.log is also bound by LR8C1's README.\n- SHEET's asm.log is bound by PL-E8-notes.txt line 528.\n- K1X analyse.log and F's assemble.log are bound by the brief.\nThe S10 audit used exactly these bindings.",
+          "fix": "None needed; this is documented in REPORT 9.2 and 10.",
+          "role": "m6-asm"
+        },
+        {
+          "id": "A-N3",
+          "severity": "NOTE",
+          "title": "For the text: the singular set inside Omega is the non-integral fifths",
+          "detail": "S_X n Omega = {-k/5 : 5 not | k}. Every point has exactly two sources: p7's Gamma(1+5h), and one of [5], [5'], [10], [10']. Either source alone gives all of them. U is holomorphic there.",
+          "fix": "Transcribe the E7 paragraph after thm:E7Imain, with Q_odd replaced by the fifths.",
+          "role": "m6-asm"
+        },
+        {
+          "id": "A-N4",
+          "severity": "NOTE",
+          "title": "The S10 check label omits m6-jet",
+          "detail": "In the frozen asm-a.wls, the label of the check on the 46 further logs names m6-B and m6-K only. The per-log lines of logs/asm-a.log show m6-jet's eight logs, each marked ok, and the count of 46 includes them.",
+          "fix": "Cosmetic; explained in REPORT 9.2.",
+          "role": "m6-asm"
+        }
+      ]
+    },
+    "rev": {
+      "role": "v-rev6",
+      "verdict": "RIGOROUS",
+      "statement": "VERDICT: RIGOROUS. There are no CRITICAL and no MAJOR findings; there is 1 MINOR and 7 NOTEs.\n\nThe E8 main theorem as assembled by m6-asm is proved from the inputs it lists:\n- Lemma E8-CONN [lem:E8Iconn].\n- THEOREM E8-MAIN (i) [thm:E8Imain]: U_K = M_K on Omega = {Re h < 0} minus P_J, hence identically. Also U_K in GL_9(Z[q,1/q]), det q^164, and U Gamma_X ch_X = Gamma_Z ch_Z M_K.\n- Corollary E8-SYMPL (ii) [cor:E8Isympl], stated for the meromorphic continuation.\n- The remark on the non-integral fifths.\n- rmk:E8Ilabelling, rmk:E8Iinputs and rmk:E8Iscope.\n\nThe parts it rests on hold as stated:\n- Prop. B (m6-B).\n- K-RED, K-ID, K-PRED, K-MK, K-FR (with the fixed curve), K-MCKAY, K-LAB and K0 (m6-K).\n- m6-jet is a correct NUM confirmation: outside the certified radius, Part B's branch and paths, orders separated, thresholds fixed in advance, genuine controls, not used in any proof.\n\nThe interface with THEOREM E8-IDENT is consistent:\n- Omega and P_J are the same objects.\n- The strip E = (-17/621, 0) lies in Omega' (max S_X = -1/5, max P_J^- = -1/4) and in the peeling strip (17/621 < 1/11).\n- a* = 17/621 solves 17/96 + 145a/32 = 11a.\n\nThere is no circularity: the identity actually used, (R M) Gamma_Z ch_Z M_K = B Gamma_X ch_X, is proved with R M directly. The fitted A^{-1}_K is not an input of the conclusion.",
+      "summary": "I reviewed every folder of workflow 6 (m6-B, m6-K, m6-jet, m6-asm) adversarially: reports, scripts, logs and data. All four folders verify against their own SHA256SUMS (14, 25, 83 and 21 entries, nothing unlisted) and were left unchanged.\n\n(1) Reruns from unchanged byte copies (copies/). Every check line is identical to the log of record:\n- m6B-exact 106, m6B-num 50.\n- k8-main 60, k8-det 59, k8-iso 62, k8-data 15.\n- asm-a 174, asm-b 23.\n- m6-jet's pilot ray 8 with the final jet.wls: 31 lines, every printed number identical to all digits.\n- m6-jet's exact jop.wls: 29.\n\nData files:\n- B.m, K-main.m, K-det.m, K-iso.m, asm.m and jop-exact.m are byte-identical.\n- K.m differs only in three embedded absolute record paths.\n- jet-r8.m and jop.m differ only in paths and timings.\n\n(2) Independent exact re-check, rev6-a.wls (103 PASS = 80 checks + 23 controls, 0 FAIL, 9.5 s). It is built from the raw inputs (GD's character table, Part B's iotaB, R of O2, the Laurent table of M, K0's fixed-point data, K1X's M_K) with my own hand reductions. The field is Q(theta), theta = i + sqrt5, with minimal polynomial theta^4 - 8 theta^2 + 36; no root of unity of order 5, 10 or 120 is used. Results:\n- The assembled identity holds in 81/81 entries.\n- U_K = P^{-1} Q = M_K is computed, with det P = 2^20 q^59/(Phi1^2 Phi2^2 Phi3 Phi4 Phi5 Phi6 Phi10).\n- Symplecticity holds directly: M_K(1/q)^T S_Z M_K(q) = S_X with my own S_Z and S_X.\n- det B and its empty zero set; det ch_Z = (2 pi i/z) PZ; PA = det R det[C | R_b/(2i) | W] = 4 q^618 PZ, computed without e8lg-k2.m.\n- S_X, S_X n Omega = the non-integral fifths, each with exactly two sources; A^{-1}_K is invertible at every fifth.\n- K1X's fibre characters are consistent with M_K.\n- The replay counts quoted in Step 3(b) match e8-s215.m.\n- U is finite at -2/5.\n\n(3) Input probes, rev6-b.wls (28 PASS = 22 + 6, 4.6 s):\n- 2I built from its 120 icosians: classes, orders, traces, centralisers and self-inverse classes match GD. The power map g -> g^7 induces galoisClass; sigma(2I) is a different subgroup of SU(2).\n- GKM holds along E1, E2, E4 to E8; so do the linearisation, the volume 1/120 and the intersection form -C^-1.\n- -1 is in W(E8), as the product of the reflections in eight orthogonal roots (exact); the 240 roots form one orbit.\n\n(4) Line-by-line review: Prop. B including det Xi (I redid the hand proof), K-RED through K0, Lemma E8-CONN, Steps 1-6, the corollary, the remarks and the scope, and m6-jet. All hold.\n\nFindings:\n- MINOR m1 (relocation): K.m and m6-jet's per-ray records embed absolute scratchpad paths that asm-a.wls and jet-asm.wls dereference. Shown on byte copies: jet-asm.wls fails, and a rerun of k8-data.wls gives another K.m hash.\n- NOTEs n1-n7, including the two meanings of A^{-1}_pred and the pilot scripts not being rerunnable as they ran.\n\nMy script rev6-a run 1 had 3 FAILs, all script bugs (structural comparisons, and a complex number compared with >). They were fixed without changing any criterion; run 2 is the run of record.",
+      "established": [
+        "RERUNS [EXACT, identical]: m6B-exact.wls 260e32c1 (106 = 86+20, 29.3 s), m6B-num.wls 9f6451f7 (50 = 41+9), k8-main be9a0cdb (60 = 47+13, 33.7 s), k8-det 9e6d6d79 (59 = 51+8), k8-iso 36cd6517 (62 = 46+16, 72.9 s), k8-data c47049d0 (15 = 13+2), asm-a 4107d64e (174 = 138+36, 39.2 s), asm-b 2507bfa6 (23 = 18+5): every check line identical to the log of record; B.m 2f18d3ad, K-main.m 87c0b865, K-det.m 5184eb43, K-iso.m dd61d7b0, asm.m 60dae49c byte-identical; K.m equal to 0cf64f7f up to its three absolute record paths (normalised comparison, tools/normcmp.py)",
+        "m6-jet PILOT RAY 8 rerun with the final jet.wls 1f811a55 (31 = 20+11, 82.0 s): the 23 ray-8 lines identical to jet-a-3.log and every printed number identical (D_1..D_4 at tau1 1.0267e-18, 3.4529e-28, 1.9616e-37, 5.8678e-47; calibration 1.44e-65; quadrature error 1.08e-74; Newton {1,5,5}; margin 0.122); jop.wls 6b4140f5 (EXACT J^OP) rerun: 29/29 identical, jop-exact.m 98a5f246 byte-identical",
+        "rev6-a S6 [EXACT, own field Q(theta), theta = i + sqrt5]: (R M) Gamma_Z ch_Z M_K = B Gamma_X ch_X, i.e. LR chZq M_K = OP ch_X, in 81/81 entries, with R from e8-s215.m, M from the LR8/b2 Laurent table (= d12's M), B built from Part B's iotaB, ch_Z from lamP, lamC, phiC, ch_X from the character table converted exactly to Z[phi], M_K from K1X; all 81 entries certified nonzero; both sides in Q(q); OP in Q(sqrt5)(q), LR in Q(i)(q), neither in Q(q); example entry = Molien's -8q(q^30+1)/((q^12-1)(q^20-1)); 8 controls refuted by certified nonzeros",
+        "rev6-a S7 [EXACT]: P = LR chZq and Q = OP ch_X lie in GL_9(Q(q)); det P = 2^20 q^59/(Phi1^2 Phi2^2 Phi3 Phi4 Phi5 Phi6 Phi10); V = LinearSolve(P, Q) = M_K in 81/81; V in GL_9(Z[q,1/q]), det q^164, V^-1 integral; the GSV limit",
+        "rev6-a S8 [EXACT]: my localisation S_Z (seven points and the curve C with its degree term) = the stored chi_Z; my class sum S_X = the stored chi_X; M_K(1/q)^T S_Z M_K(q) = S_X in 81/81, which with the framing identities is U(-z)^T eta_Z U(z) = eta_X; the Gamma-function framing pairings equal c(z) S_Z and c(z) S_X numerically to 85-89 digits; 3 controls",
+        "rev6-a S2 [EXACT]: w^[m]_c = (-1)^m iota_c(e^{i pi m/30}) = |C_c| cos(2 pi m f1(c)); det Xi = -2^13 3^7 5^6 (m6-B's hand proof also redone by hand); Part B's recipe = the closed form in 81/81; B = Gamma(-h)^-1 D_q D_k Xi G; det B = -q^214 Gamma(rho)^2 prod Gamma(rho+f1) Gamma(rho+f2)/(36000 z Gamma(-h)^9); its zero set in Re h < 0 is EMPTY",
+        "rev6-a S10 [EXACT]: det ch_Z = (2 pi i/z) q^-298 Phi1^7 Phi2^7 Phi4^3 Phi3 Phi6 Phi8; PA = det R det[C | R_b/(2i) | W] = 4 q^320 (same) = 4 q^618 PZ, computed from R and the Laurent table of M, not from e8lg-k2.m; det ch_X = 144000; on [-6,0): S_X = -((1/4)Z u (1/3)Z u (1/5)Z)_{>0}, S_X minus P_J = the non-integral fifths, each with exactly the two sources p7 and one of [5], [5'], [10], [10']; A^{-1}_K invertible at every fifth (gcd(PA, Phi5) = gcd(PA, Phi10) = 1)",
+        "rev6-a S1, S5 [EXACT]: character orthogonality; V natural; the McKay graph from the characters = 2 Id - affine E8 Cartan; no Dynkin automorphism, no McKay automorphism fixing 1, nodeChar unique (8! each); Galois action; localisation consistency (ch_Z M_K) = K1X's fibre characters chAt, chRankC, chDegC",
+        "rev6-a S11: m6-B's Xi, m6-K's OPside, LRside (from A^{-1}_K) = my OP, LR (from R M), T, chZq, and m6-asm's computed U_K, P, Q all agree with mine; S12: e8-s215.m replay counts = those quoted in m6-asm Step 3(b)",
+        "rev6-a S9 [NUM, not used]: U = (R M)^{-1} B from the closed forms satisfies U_K = M_K and symplecticity to 83-87 digits at h1 = -31/100+27i/100 and next to the fifths -1/5, -3/5 (+1e-6 i); U finite at -2/5 (max |U| = 1.15)",
+        "rev6-b B1 [EXACT]: 2I as 120 icosians over Q(sqrt5), closed under products and inverses; 9 classes (size, order, trace) = GD's; centralisers = centOrd; all classes self-inverse; the power map g -> g^7 induces galoisClass; tr(g^7) = sigma(tr g); sigma(chi_V) = chi_2'; sigma(2I) is a different subgroup of SU(2)",
+        "rev6-b B2, B3 [EXACT]: GKM along E1, E2, E4, E5, E6, E7, E8; degrees delta_k3 and lamC = 2 (C^-1)_{3.}; tangent weights; lamP = normal weights . C^-1; volume 1/120; intersection form -C^-1; eight orthogonal roots give -Id: -1 in W(E8); the 240 roots form one W-orbit closed under negation = +-posRoots = e8-orbits.m",
+        "Mathematics reviewed [HAND] and found to hold: Lemma B2 and Prop. B(i)-(iv) (the Beta integrals, the branch on |Im u| < pi/60, the 1/25 detour, the formal alternative now correct); K-RED (re-derived), K-ID, K-PRED (zero sets and the two sources by hand), K-MK, K-FR with the curve C, K-MCKAY, K-LAB (forced identification), K0; Lemma E8-CONN (1)-(5); Steps 1-6; the corollary for the continuation; the inputs remark (U1)-(U4), with H-C3 entering Lemma P1 (c) Step 2 (checked in LR8/p1 REPORT line 172) and the review statuses checked against the READMEs; the scope, including that reading the nu = 1 data with z = 2 nu/hbar is correct"
+      ],
+      "openItems": [
+        "None of the review is open.",
+        "Not re-derived by me: the large-radius chain behind Steps 3-5 (O2, F/CERT, LR8, LR8C1, LR8C23, LR8D4, LR8D5). I audited it through the rerun of asm-a S10 (354 logs) and through the exact identity built on R M. The inputs of rev6-a are not re-derived either: R, the Laurent table of M, Part B's insertions, M_K and the fibre characters.",
+        "Not examined: the cited theorems, the user inputs (U1)-(U4), the hand proofs of LR8/p1, LR8/p3, D0 Lemma A, LR8/pl and O2, and the human items of the certificate. The correctness of the validated tracker's code behind F remains the standing caveat.",
+        "m6-jet's quadratures were reproduced on the pilot ray 8 only; the other eight rays were checked from their logs and data.",
+        "For packaging (finding m1): when the workflow-6 folders are copied into the project, k8-data.wls and the m6-jet chain must be rerun in place, and K.m must be re-bound in asm-a.wls and asm-b.wls; alternatively, the record paths can be made relative."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8m6/v-rev6/REPORT.txt",
+      "findings": [
+        {
+          "id": "m1",
+          "severity": "MINOR",
+          "title": "Data files of record embed absolute scratchpad paths that later scripts dereference: the certificate is not relocatable",
+          "detail": "Two data files store absolute scratchpad paths that later scripts look up.\n- K.m: its \"records\" field (from bindInputs) holds the absolute paths of K-main.m, K-det.m and K-iso.m, and asm-a.wls S0 hashes the files at those paths.\n- m6-jet's jet-r<m>.m: the \"inputs\" are keyed by BASE <> \"data/jop.m\" etc., which jet-asm.wls looks up with its own BASE.\n\nShown on byte copies:\n- Rerunning k8-data.wls from copies/ gives K.m 800a486c instead of 0cf64f7f; the content is otherwise equal. asm-a.wls and asm-b.wls bind 0cf64f7f, so they would refuse it.\n- Once the session scratchpad is removed, the frozen asm-a.wls fails its S0 records check even from byte copies.\n- jet-asm.wls on the unchanged byte copies fails with \"all nine read the current data/jop.m, data/curve-pts.m, data/upts.m\" (copies/m6-jet/logs/jet-asm-relocated.log).\n\nB.m, the K records, asm.m and jop-exact.m are location-independent. There is no mathematical consequence, and the runs of record are intact.",
+          "fix": "Store paths relative to the agent folder and resolve them against the workflow folder. Alternatively, after copying the folders into the project (e.g. work/route2e8/lr8m6), rerun k8-data.wls and the m6-jet chain in place and re-bind K.m in asm-a.wls and asm-b.wls, as new runs of record (the E7 m8 class).",
+          "role": "m6-K, m6-jet (packaging)"
+        },
+        {
+          "id": "n1",
+          "severity": "NOTE",
+          "title": "A^{-1}_pred is used for two objects",
+          "detail": "In d12, w5-ident and THEOREM E8-IDENT, A^{-1}_pred is the closed corner form of e8lg-k2.m, i.e. workflow 6's A^{-1}_K. In Step 2 and K-PRED (v) it is the product B Gamma_X ch_X M_K^-1 (Gamma_Z ch_Z)^-1. K-PRED (v) proves the two agree on Omega', and m6-asm already writes A^{-1}_K in Step 5, so nothing is wrong.",
+          "fix": "In the text, keep A^{-1}_pred for the product (as eq:E7Ipreddef) and quote E8-IDENT as A^{-1} = R M = A^{-1}_K (as eq:E7IAK).",
+          "role": "m6-K, m6-asm (write-up)"
+        },
+        {
+          "id": "n2",
+          "severity": "NOTE",
+          "title": "Part B's row independence was numerical (confirms B-N1 / F4)",
+          "detail": "Brief 1.4's exact claim was in fact a 40-digit test. The exact statement is det Xi = -2^13 3^7 5^6, recomputed in rev6-a S2.",
+          "fix": "Cite Prop. B(iii).",
+          "role": "m6-B"
+        },
+        {
+          "id": "n3",
+          "severity": "NOTE",
+          "title": "m6-jet's pilot scripts cannot be rerun as they ran",
+          "detail": "pilot-a.wls and pilot-b.wls used an earlier jet-lib.wl that was not kept; their logs are timing records only. The pilot ray itself was rerun with the final jet.wls and is identical.",
+          "fix": "Keep superseded libraries, or mark the pilot logs as not reproducible.",
+          "role": "m6-jet"
+        },
+        {
+          "id": "n4",
+          "severity": "NOTE",
+          "title": "m6-jet binds its intermediate data by recorded hashes",
+          "detail": "upts.wls, curve-pts.wls and jet.wls read jop.m, upts.m and curve-pts.m through bindLocal, which records each hash rather than checking a pre-registered one. The chain is closed by jet-asm.wls (all nine per-ray runs recorded the current hashes) and by m6-jet's SHA256SUMS in asm-a's audit. This is adequate for a NUM check that is not used.",
+          "fix": "Bind expected hashes when packaging (see m1).",
+          "role": "m6-jet"
+        },
+        {
+          "id": "n5",
+          "severity": "NOTE",
+          "title": "The T_l dictionary binaries were read in place (= MJ-1)",
+          "detail": "DictFileRed.bin 4e2fc11c and SolFileE8Red.bin 37757139 were read in place and never copied, which rule 15 allows. They were needed because e8-prep.m stops at third order. The hashes are now recorded.",
+          "fix": "For the user: optionally generate a fourth-order Taylor file once.",
+          "role": "m6-jet"
+        },
+        {
+          "id": "n6",
+          "severity": "NOTE",
+          "title": "det P has no zeros",
+          "detail": "det P = 2^20 q^59/(Phi1^2 Phi2^2 Phi3 Phi4 Phi5 Phi6 Phi10). So U_K = P^{-1} Q can only have poles where the entries of P and Q do, and these cancel to the Laurent polynomial M_K.",
+          "fix": "Optional remark in the text.",
+          "role": "m6-asm"
+        },
+        {
+          "id": "n7",
+          "severity": "NOTE",
+          "title": "asm-a S10 label omits m6-jet (= A-N4)",
+          "detail": "This is cosmetic: the per-log lines show m6-jet's eight logs, each ok.",
+          "fix": "None needed.",
+          "role": "m6-asm"
+        }
+      ],
+      "checks": "My scripts (in v-rev6):\n- rev6-a.wls e4c8a4d06f25490bafcdfaddba45e071d98ea911ac2b10702d9326b8a6d37bb3. Run of record logs/rev6-a-run2.log 185f4b16: 103 PASS = 80 checks + 23 controls, 0 FAIL, ALL CHECKS PASSED, 9.5 s, 136 MB.\n- Run 1 (logs/rev6-a-run1.log 9b08163e, script logs/rev6-a-run1.wls.txt 25ba38e1): 3 FAIL, all script bugs, fixed with criteria unchanged.\n- rev6-b.wls 686b19413de1024481a14a206f828120891988b095bf5a8ad724bf9609c928f2. logs/rev6-b-run1.log 7d0ff9f2: 28 PASS = 22 checks + 6 controls, 0 FAIL, 4.6 s, 115 MB.\n- tools/normcmp.py d6517c8f (file comparison only).\n\nReruns (copies/<agent>/logs), all with check lines identical to the records:\n- m6B-exact-rerun 106 (86+20), m6B-num-rerun 50 (41+9).\n- k8-main-rerun 60 (47+13), k8-det-rerun 59 (51+8), k8-iso-rerun 62 (46+16), k8-data-rerun 15 (13+2).\n- asm-a-rerun 174 (138+36), asm-b-rerun 23 (18+5).\n- jet-r8-rerun 31 (20+11), jop-rerun 29 (24+5).\n- jet-asm-relocated: 1 FAIL, the expected relocation failure (m1).\n\nData hashes compared:\n- Byte-identical: B.m, K-main.m, K-det.m, K-iso.m, asm.m, jop-exact.m.\n- K.m: only the three absolute paths differ.\n\nSHA256SUMS.txt covers all 172 files of the folder.",
+      "cost": "Measured kernel seconds (desktop, Mathematica 13.0, one kernel at a time; each run also has about 10-15 s of launcher start-up):\n- Reruns: m6B-exact 29.3, m6B-num 3.2, k8-main 33.7, k8-det 6.8, k8-iso 72.9, k8-data 3.9, asm-a 39.2, asm-b 3.7, jet.wls on ray 8 82.0, jop 120.6, jet-asm relocation probe 2.7; 398 s in all.\n- My scripts: rev6-a 9.5 + 9.5 s, rev6-b 4.6 s.\n- Total about 422 kernel seconds (7 min). Peak memory 539 MB (m6B-exact). No Stanage run.",
+      "detB": "det B = -q^214 Gamma(rho)^2 prod_c Gamma(rho+f1(c)) Gamma(rho+f2(c))/(36000 z Gamma(-hbar)^9), with rho = -hbar/2 and det Xi = -2^13 3^7 5^6. Its zero set in Re hbar < 0 is EMPTY. Checks:\n- Re-verified by the rerun of m6B-exact (identical).\n- Independently in rev6-a S2: det Xi from Part B's insertions in Q(theta), the closed form by multilinearity, and a FactorList showing only a nonzero rational, q^214, hbar, 1/nu, Gamma(f - hbar/2) with f >= 0, and Gamma(-hbar)^-9.\n- m6-B's hand proof of det Xi (cosine form, parity blocks -15 sqrt5/2 and 15 sqrt5/8, det T = 1/16) redone by hand.\n\nIt enters Lemma E8-CONN (4): A^{-1} = B U'^{-1} is invertible on all of Omega, so no point is removed. The contingency of brief 2(a) (a non-monomial Laurent factor) does not arise.",
+      "exceptional": "S_X = -((1/4)Z_{>0} u (1/3)Z_{>0} u (1/5)Z_{>0}). Its parts:\n- poles of Gamma_X: -((1/2)Z u (1/3)Z u (1/5)Z)_{>0};\n- poles of Gamma_Z: -((1/4)Z u (1/3)Z u (1/5)Z)_{>0};\n- zeros of det ch_Z: P_J^-.\n\nS_X n Omega = {-k/5 : 5 does not divide k}, the non-integral fifths. Each has exactly two sources:\n- Gamma(1 + 5h) at p7;\n- the one age fraction (k mod 10)/10, from the sector [5], [5'], [10] or [10'].\n\nOmega' = {Re h < 0} minus S_X. Verification:\n- proved by hand in 5.2;\n- re-checked exactly on [-6, 0) in rev6-a S10, with a control;\n- A^{-1}_K is invertible at every fifth (gcd(PA, Phi5) = gcd(PA, Phi10) = 1, Gamma factors finite);\n- U is finite at -2/5 (S9, NUM).\n\nThe strip (-17/621, 0) meets neither S_X nor P_J.",
+      "files": [
+        "<scratch>/scratchpad/lr8m6/v-rev6/REPORT.txt",
+        "<scratch>/scratchpad/lr8m6/v-rev6/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8m6/v-rev6/rev6-a.wls",
+        "<scratch>/scratchpad/lr8m6/v-rev6/rev6-b.wls",
+        "<scratch>/scratchpad/lr8m6/v-rev6/tools/normcmp.py",
+        "<scratch>/scratchpad/lr8m6/v-rev6/logs/rev6-a-run2.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/logs/rev6-a-run1.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/logs/rev6-a-run1.wls.txt",
+        "<scratch>/scratchpad/lr8m6/v-rev6/logs/rev6-b-run1.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/copies/m6-B/logs/m6B-exact-rerun.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/copies/m6-K/logs/k8-data-rerun.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/copies/m6-K/data/K-rerun.m",
+        "<scratch>/scratchpad/lr8m6/v-rev6/copies/m6-asm/logs/asm-a-rerun.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/copies/m6-jet/logs/jet-r8-rerun.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/copies/m6-jet/logs/jop-rerun.log",
+        "<scratch>/scratchpad/lr8m6/v-rev6/copies/m6-jet/logs/jet-asm-relocated.log"
+      ]
+    },
+    "fixes": [],
+    "open": []
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Part B and Part K"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Assembly"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 4,
+      "title": "Fix"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "m6-B Part B: the matrix B, det B",
+      "phaseIndex": 1,
+      "phaseTitle": "Part B and Part K",
+      "agentId": "a0af9c6afbf1ab392",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792336230406,
+      "queuedAt": 1792336230379,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m6-B",
+      "promptPreview": "You are the \"m6-B\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; M6 = workflow 6: the main theorem U_K = M_K and the symplecticity of U, i.e. the E8 analogues of prop:E6IB, prop:E6Iidentity, prop:E6Ipred, lem:E6Iframing, prop:E6IMcKay, lem:E6Iconn, thm:E6Imain and cor:E6Isympl; the user is …",
+      "promptFramed": true,
+      "lastProgressAt": 1792338920829,
+      "tokens": 623911,
+      "toolCalls": 66,
+      "durationMs": 2690422,
+      "resultPreview": "{\"role\":\"m6-B\",\"verdict\":\"DONE\",\"summary\":\"Part B for E8 is done. Each entry of B is a single Gamma product and Xi is constant, so the E7 factorisation carries over with a scalar D_k: B = Gamma(-h)^-1 D_q D_k Xi G, where D_q = diag(q^m), m in {0,8,10,17,18,26,35,49,51}, D_k = (1/60) I_9 (all nine rays lie on C_30), Xi has rows (1, -w^[m]) with w^[m]_c = (-1)^m iota_c(e^{i pi m/30}) = |C_c| cos(2 p…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "m6-K Part K: reductions, identity, isometries",
+      "phaseIndex": 1,
+      "phaseTitle": "Part B and Part K",
+      "agentId": "a21854edd36f0e938",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792336230406,
+      "queuedAt": 1792336230379,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m6-K",
+      "promptPreview": "You are the \"m6-K\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; M6 = workflow 6: the main theorem U_K = M_K and the symplecticity of U, i.e. the E8 analogues of prop:E6IB, prop:E6Iidentity, prop:E6Ipred, lem:E6Iframing, prop:E6IMcKay, lem:E6Iconn, thm:E6Imain and cor:E6Isympl; the user is …",
+      "promptFramed": true,
+      "lastProgressAt": 1792340914034,
+      "tokens": 688870,
+      "toolCalls": 122,
+      "durationMs": 4680030,
+      "resultPreview": "{\"role\":\"m6-K\",\"verdict\":\"DONE\",\"summary\":\"Part K for E8 (2I) is complete and nothing in the task is open. All reductions, identities and determinants are exact; numerical checks were used only as sanity checks.\\n\\n(1) K-RED, the Gamma-reflection reductions. B Gamma_X = F OP, A^-1_K Gamma_Z D = F LR and ch_Z = D chZq hold with F = pi^2/(z Gamma(-h)) and D = diag(1,..,1, pi/z), which are the right …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "m6-jet jet check (NUM)",
+      "phaseIndex": 1,
+      "phaseTitle": "Part B and Part K",
+      "agentId": "a37bec3b93ccefb83",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792336230406,
+      "queuedAt": 1792336230379,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m6-jet",
+      "promptPreview": "You are the \"m6-jet\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; M6 = workflow 6: the main theorem U_K = M_K and the symplecticity of U, i.e. the E8 analogues of prop:E6IB, prop:E6Iidentity, prop:E6Ipred, lem:E6Iframing, prop:E6IMcKay, lem:E6Iconn, thm:E6Imain and cor:E6Isympl; the user i…",
+      "promptFramed": true,
+      "lastProgressAt": 1792344718587,
+      "tokens": 713862,
+      "toolCalls": 156,
+      "durationMs": 8484582,
+      "resultPreview": "{\"role\":\"m6-jet\",\"verdict\":\"DONE\",\"summary\":\"All four items are done at full degree 4, on all nine rays and at the stated precision. They are numerical confirmations of Prop. B (i) and (ii), not inputs of the theorem; the J^OP recursion is exact.\\n\\n(1) Pilot. Run on ray 8, the thinnest certified tube; the projection was about 20 kernel-minutes, so nothing was cut. Measured cost: 17.6 min for the …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "m6-asm the E8 main theorem",
+      "phaseIndex": 2,
+      "phaseTitle": "Assembly",
+      "agentId": "aab5d9a6d9f4027f7",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792340917777,
+      "queuedAt": 1792340917773,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m6-asm",
+      "promptPreview": "You are the \"m6-asm\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; M6 = workflow 6: the main theorem U_K = M_K and the symplecticity of U, i.e. the E8 analogues of prop:E6IB, prop:E6Iidentity, prop:E6Ipred, lem:E6Iframing, prop:E6IMcKay, lem:E6Iconn, thm:E6Imain and cor:E6Isympl; the user i…",
+      "promptFramed": true,
+      "lastProgressAt": 1792344893628,
+      "tokens": 839548,
+      "toolCalls": 143,
+      "durationMs": 3975850,
+      "resultPreview": "{\"role\":\"m6-asm\",\"verdict\":\"DONE\",\"summary\":\"The E8 main theorem is assembled and machine-checked, and the assembly itself has no open step. What it rests on is listed with kinds in REPORT section 7.\\n\\n(1) Lemma E8-CONN [lem:E8Iconn], proved by hand.\\n- For every hbar in Omega = {Re hbar < 0} minus P_J, A^{-1} is invertible.\\n- U = A B is the unique matrix with J^Z = U(J^X) on W. It does not depe…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "v-rev6 rigour review",
+      "phaseIndex": 3,
+      "phaseTitle": "Review",
+      "agentId": "a35b0ebc52e56484b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792344896789,
+      "queuedAt": 1792344896786,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-rev6",
+      "promptPreview": "You are the \"v-rev6\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; M6 = workflow 6: the main theorem U_K = M_K and the symplecticity of U, i.e. the E8 analogues of prop:E6IB, prop:E6Iidentity, prop:E6Ipred, lem:E6Iframing, prop:E6IMcKay, lem:E6Iconn, thm:E6Imain and cor:E6Isympl; the user i…",
+      "promptFramed": true,
+      "lastProgressAt": 1792348426729,
+      "tokens": 883851,
+      "toolCalls": 116,
+      "durationMs": 3529939,
+      "resultPreview": "{\"role\":\"v-rev6\",\"verdict\":\"RIGOROUS\",\"statement\":\"VERDICT: RIGOROUS. There are no CRITICAL and no MAJOR findings; there is 1 MINOR and 7 NOTEs.\\n\\nThe E8 main theorem as assembled by m6-asm is proved from the inputs it lists:\\n- Lemma E8-CONN [lem:E8Iconn].\\n- THEOREM E8-MAIN (i) [thm:E8Imain]: U_K = M_K on Omega = {Re h < 0} minus P_J, hence identically. Also U_K in GL_9(Z[q,1/q]), det q^164, an…"
+    }
+  ],
+  "totalTokens": 3750042,
+  "totalToolCalls": 603
+}

@@ -1,0 +1,198 @@
+THE DECOMPOSITION OF THE E7 RAY PERIODS:  Pi = R(q) T  ON (0, 6]
+==================================================================
+Working notes for the exact R_E7 (plan agreed 6 Oct 2026; status log context/plans/zippy-conjuring-pnueli.md).  The E6 model is Section 16.4 of
+the long draft (work/writeup/parts/sec16-04-lambda.tex: lem:E6Icover, lem:E6Icurve, lem:E6Icancoord, def:E6Ithimble, lem:E6Ithimble,
+def:E6Istring, lem:E6Itaut, lem:E6Iorb, lem:E6IPL, lem:E6Inorm, lem:E6Icont, prop:E6Idecomp) and Part B (sec16-02-partB.tex: def:E6Irays,
+lem:E6Irays).  Below, "transfers verbatim" means that the E6 proof uses no E6-specific datum; every E7-specific datum is listed with its source.
+Status marks: [EXACT] machine-certified in exact arithmetic; [BALL] machine-certified in ball arithmetic (outward rounding, vt-arith.wl);
+[CERT] statement of the validated-tracker certificate (final run, cluster/e7-track-final, VERDICT CERTIFIED (0, 6]); [HAND] proved by hand;
+[INPUT] input of the paper; [OPEN] not done.
+
+0. NOTATION (E7)
+  h = Cartan subalgebra of E7 with the form < , > normalised by <alpha, alpha> = 2; T = h/2 pi i Q^vee; W the Weyl group, |W| = 2903040;
+  walls {X' : e^{<beta, X'>} = 1}; Delta(X') = prod_beta (1 - e^{<beta, X'>}) (126 roots); u = (u_1, .., u_7) the fundamental characters
+  (track7's recipe from the power sums over the 56, the roots and the 576-orbit); Disc in Z[y] with Disc(u(X')) = Delta(X') (Bourbaki VI.3.4
+  Thm 1: Z[P]^W = Z[u]; the recipe's u_i are Z-unitriangular with nonnegative multiplicities [EXACT: rev-ustruct.wls, rigour/synth/coefcheck]).
+  Family: F_X = {X' : u_i(X') = u_i(X), i != 3}, Lambda(X') = u_3(X) - u_3(X'); D(Lambda; X) = Disc(u(X) - Lambda e_3); Crit(X) its roots.
+  Path X(t) = xi + t d, x(xi) = -2 pi i marks/48, dd = (1,1,1,2,3,4,5).  Labels b in {1, 1', 2, 2', 2'', 3, 3', 4} (the irreducible
+  representations of 2O); clusters: Lambda_0b = +2 for {1, 1', 2'', 3, 3'}, -2 for {2, 2', 4}; basis height index k0(b) = 0 over +2, 1 over -2.
+  q = e^{pi i h}; Re h < 0.
+
+1. THE COVERING (lem:E6Icover (a)-(d))                                                             [HAND; transfers verbatim]
+  The proof is rank-generic (Bourbaki, Chevalley, Steinberg's description of W_0); only "6" becomes "7".
+
+2. THE CURVE (lem:E6Icurve)                                                                        [INPUT + EXACT]
+  P(Lambda, mu; X) = prod over the 56 weights omega of (e^{<omega, X'>} - mu) for X' in F_X over Lambda.  At Lambda = 0 this is the
+  characteristic polynomial of the 56 BY CONSTRUCTION of the curve (user, 5 and 6 Oct 2026; memory e7-curve-charpoly-by-construction);
+  the Lambda-dependence is lem:E7shift, P(mu, Lambda; u) = P(mu, 0; u_3 -> u_3 - Lambda) [EXACT: e7lg-rays.wls].  A Schwartz-Zippel
+  check modulo large primes (failure probability <= 2^-201.75, rev-ustruct.wls) is consistency evidence only.  The curve has degree 3 in Lambda
+  and 56 in mu, is palindromic, P = mu^56 P(1/mu), and its Lambda^3 coefficient p_3 = -mu^22 (mu-1)^2 (mu+1)^2 (mu^2+1)^4 does not depend on
+  X [EXACT: e7-sheet.wls (E1), (E2)].  At the orbifold point P = p_3 prod_{j = 4, 6, 12} (Lambda - (mu^j + mu^-j)) [EXACT: (E1)]: the
+  components C_j: Lambda = mu^j + mu^-j, and the vertical lines mu = +-1 (multiplicity 2) and mu = +-i (multiplicity 4).
+  The 56 weights are W(omega_6) in the project's labelling of the nodes (omega_7 in Bourbaki's).  The 56 is self-dual, W(omega_6) = -W(omega_6),
+  so, unlike E6, there is no choice of the weight orbit to state (compare rmk:E6Itwentyseven(b)).
+
+3. THE CRITICAL VALUES (lem:E6Icancoord)
+  (a) roots of D = the canonical coordinates of M_AW at y = u(X) [HAND, as E6]; D has degree 8 with leading coefficient c8 = -27648 and
+      D(Lambda; xi) = c8 (Lambda - 2)^5 (Lambda + 2)^3 [EXACT: e7coef-crt.wls checks (3), (5); the exact coefficient file 359e0408...].
+  (b) near xi the eight roots are holomorphic, u_b(X), labelled by the wall labels at the cluster points [EXACT + BALL: e7-start-theory.wls
+      (A1)-(A3), (B) (labels by certified slope balls), part of the final certificate]; (c) the slopes along d are pairwise distinct
+      [BALL: the eight slope balls V_b(0) of the start piece are pairwise disjoint].
+
+4. THIMBLES AS PATH CLASSES, STRINGS, TAUT STRINGS (def:E6Ithimble, lem:E6Ithimble, def:E6Istring, lem:E6Itaut)   [HAND; transfer verbatim]
+  The shift lemma T_b[gamma + 2 pi i m] = q^{2m} T_b[gamma] and the taut-string lemma (stability, insert of p >= 1 obstacles on one edge,
+  release, far-end switch) are rank-generic.  E7 uses inserts with p = 2 and p = 4 at t* (the group inserts) [CERT: the assembler re-checks
+  k_i, sides and the two-label rule exactly, fix e7r-14], and ONE RELEASE (unlike E6): string 4 releases its bend (1, 0) (side -1) at
+  t in [0.0518908736402236, 0.0518908736402282] (task ev-01), case (c) of the taut-string lemma [CERT].  The history: 61 string-event records = 60 inserts (7 of them
+  group inserts) + 1 release, 72 events with the groups expanded; one far-end switch 1 -> 1' at t* = 0.28628.
+
+5. THE DATA AT THE ORBIFOLD POINT (lem:E6Iorb; plan Step 1)                                         [EXACT: work/route2e7/rE7/e7-orb.wls]
+  Part B's rays R_{k,m} = {mu = e^{i pi m/k} e^u} on C_k (k = 4, 6), m chosen: {4,0},{4,3},{6,0},{6,6},{6,9},{4,4},{4,1},{4,2}.
+  v := -(alpha_1 + 2 alpha_3 + alpha_5) (x-coordinates (-2,3,-4,3,-2,1,2)); the family line X'(s) = xi + s v; line points
+  X'_j = xi + (2 pi i (2j+1)/48) v over (-1)^j 2.
+  (i)   u_i(xi + s v) = u_i(xi) (i != 3), Lambda(X'_j - u v) = (-1)^j 2 cosh 12u.
+  (ii)  at each of the twelve line points over (-1)^m 2: Phi_* = five (over +2) or three (over -2) mutually orthogonal positive roots,
+        <beta, v> != 0, g := prod s_beta satisfies g v = -v.
+  (iii) a unique omega^- in the 56 with <omega^-, v> = -12/k and e^{<omega^-, X'_j>} = e^{i pi m/k} (and omega^+ = g omega^- likewise with +12/k);
+        m_beta := -<omega^-, beta> in {-1, 0, 1}; sum_beta m_beta <beta, v> = 24/k.
+  (iv)  the label b(beta) of the critical value on the wall of beta: the first-order slope of the wall lies in exactly one certified slope
+        ball of the final run's start piece (distance >= 10.2 from the others).
+  The rows of R (below) are the same at all twelve line points; |<beta, v>| = dim(b(beta)) for every beta.
+  Log: logs/e7-orb.log (25 checks, 7/7 controls).
+
+6. THE RAY'S SHEET (lem:E6Irays (a), (b); plan Step 2a)                                             [EXACT + BALL: e7-sheet.wls]
+  Ray {k, m}; Part B's path in the u-plane: (-inf, -r_k] + the upper half-circle |u| = r_k + [r_k, inf), r_k = 6/(5k); the tube N_k :=
+  {dist(u, path) < eps_k}; |y - y0| := max_i |y_i - y0_i| with y = u(X), y0 = u(xi) = (-2,3,-3,0,1,0,0).
+  STATEMENT: there is r_* > 0 (explicit, per ray) such that for |y - y0| < r_*: P(., mu_* e^u; y) has a unique zero Lambda(u; y) with
+  |Lambda - Lambda_B| < rho0(u) (in particular |Lambda/Lambda_B - 1| < 1/5), Lambda_B = (-1)^m 2 cosh(k u); it is simple and holomorphic in
+  (u, y) on N_k x {|y - y0| < r_*}; Lambda(u; y0) = Lambda_B; |Lambda/Lambda_B - 1| <= C_* |y - y0| on N_k, and <= C_end |y - y0| e^{-g|Re u|}
+  for |Re u| >= 2 (g = 1 on C_4, 2 on C_6); Re((-1)^m Lambda) > 1/4 and |Lambda -+ 2| > D_k/2 on N_k, where D_k := the certified minimum of
+  |Lambda_B - 2| and |Lambda_B + 2| over the box cover of N_k (below; D_k >= 0.968 for all eight rays).  Consequently the ray period
+  Pi_{k,m} = int_path Lambda^h du (branch e^{i pi h m} ((-1)^m Lambda)^h) converges absolutely for Re h < 0 and is holomorphic.
+  PROOF: Rouche on |Lambda - Lambda_B| = rho, main term p_3 prod_j (Lambda - Lambda_j), perturbation sum_n (p_n(y) - p_n(y0)) Lambda^n with the
+  y-dependent coefficients only at the mu-powers [13,43], [6,50], [1,55] (n = 2, 1, 0) and |delta c| <= K |y - y0| [EXACT (E3), (E4)];
+  lower bounds for |p_3|, |Lambda_k - Lambda_j|, |Lambda_k| through their factorisations into |mu - zeta|, zeta roots of unity [BALL, box cover of
+  N_k cap {|Re u| <= 2}]; explicit monomial bounds for |Re u| >= 2 (degree gaps 1 and 2), and palindromy for Re u <= -2 [EXACT].
+  THE BOX COVER CONTAINS THE TUBE: boxes of side h = eps_k/2 on the grid over [-2-h, 2+2h] x [-eps_k-h, r_k+eps_k+2h] are selected when their
+  centre c has dist(c, path) <= eps_k + h (evaluated in machine numbers; the margin h - h/sqrt2 = 0.29 h absorbs the rounding); a point p of N_k
+  with |Re p| <= 2 lies in a grid box whose centre c has |p - c| <= h/sqrt2, so dist(c, path) < eps_k + h/sqrt2 and that box is selected; every
+  box is enclosed in the disc of radius 71h/100 > h/sqrt2 about its centre, and the bounds are certified on that disc.  So the certified minima
+  and the bound r_* hold on all of N_k cap {|Re u| <= 2} (the cover is slightly larger than the tube, so its minima are conservative).
+  Precision: the scripts set $VTBits = 300 in the Global context, which VTArith`$VTBits shadows: the ball arithmetic ran at its default of
+  400 bits (harmless; noted by the independent check).
+  The vertical lines (mu = +-1, +-i) pass through the special points of six of the eight rays; they enter only here, through the zeros of p_3,
+  which the detour keeps at a positive distance.  Constants per ray (FINAL LOG logs/e7-sheet-3.log: ALL CHECKS PASSED, 13 checks, 4/4 controls;
+  logs/e7-sheet-2.log has the same constants and fails only an obsolete summary check with the threshold 1/2 in place of 1/4):
+      ray     eps_k      boxes   r_*         C_*        gap  min Re((-1)^m Lambda_B)  min |Lambda_B -+ 2|   (minima over the box cover)
+      {4,0}   0.02317     2266   4.17e-7     4.79e5     1    0.401                    0.977
+      {4,3}   0.02317     2266   4.65e-7     4.30e5     1    0.401                    0.977
+      {6,0}   0.01545     3290   2.00e-7     9.35e5     2    0.401                    0.968
+      {6,6}   0.01545     3290   2.00e-7     9.35e5     2    0.401                    0.968
+      {6,9}   0.006366    7985   1.21e-8     1.60e7     2    0.591                    1.146
+      {4,4}   0.02317     2266   4.17e-7     4.79e5     1    0.401                    0.977
+      {4,1}   0.02317     2266   1.88e-7     1.06e6     1    0.401                    0.977
+      {4,2}   0.003539   14734   8.76e-9     8.18e6     1    0.672                    1.225
+  so the lemma holds for all eight rays when |u(X) - u(xi)|_max < r_* = 8.76e-9 (an exact rational in data/e7-sheet.m).  The thin tubes of {4,2}
+  and {6,9}: Part B's half-circle passes within 0.0142 (resp. 0.0255) of a point where two components of the orbifold-point curve cross
+  (Lambda_4 = Lambda_6, resp. Lambda_6 = Lambda_12); the tube stays inside.  A control with eps = 1/50 on {4,2} crosses that point: a box with
+  B = 0, r_* = 0 (the cover is not vacuous).
+  First run (logs/e7-sheet.log) FAILED with r_* = 0: the long ball products (mu^22 etc.) at |mu| ~ 1 overestimated the radii (vt-arith's bMul
+  bounds |c| by |Re c| + |Im c|); the bounds were then taken through the factorisations into |mu - zeta| and two exponentials.
+  Part B's independence of the detour (E6 (e)) is NOT needed: the decomposition lemma below is proved for Part B's own path.
+
+7. THE FORCED-COEFFICIENT PICARD-LEFSCHETZ LEMMA (lem:E6IPL; plan Step 2)                            [HAND, with the inputs of 5 and 6]
+  DOMAIN (as E6's "after shrinking V_1, with V_0 as above"): V_1 := a ball around xi on which |u(X) - y0| < r_*, the roots of D(.; X) lie within
+  d_c := min_k D_k/2 of +-2, and (Step 3) the part of F_X over |Lambda - Lambda_0| < r_1 lies in the union of the W-translates of the chart
+  neighbourhood of X'_j (properness of u); V_0 := the open subset of V_1 on which, within each cluster, the roots are simple with pairwise
+  distinct imaginary parts (so the rays rho_beta below are pairwise disjoint and contain no other root).  V_0 contains X(t) for 0 < t < t_orb:
+  u_c(X(t)) = Lambda_0 + v_c t + O(t^2) and Im(v_c - v_b) != 0 for c != b in a cluster [CERT: the start piece's same-argument exclusion
+  certifies Im((V_c - V_b)/Lambda_0) != 0 at s = 0, Lambda_0 real].
+  For X in V_0 and Re h < 0:
+      Pi_{k,m}(X) = sum_{beta in Phi_*(k,m)^+} m_beta T^{(k,m)}_beta(X),
+  T^{(k,m)}_beta := int over rho_beta := u_{b(beta)}(X) + (-1)^m [0, inf) of e^{h l} <beta, dX'_beta>, X'_beta the lift that agrees on the far part
+  of rho_beta with the section s_{k,m} (below).  Changes against the E6 proof, step by step:
+  Step 1 (the ray on the family): the line u_f -> X'_j - u_f v carries Part B's ray: e^{<omega^-, X'_j - u_f v>} = mu_* e^{(12/k) u_f}, so
+     u = (12/k) u_f, and Lambda = (-1)^m 2 cosh 12 u_f = (-1)^m 2 cosh(k u) [EXACT 5(i)]; the sheet of the integrand is omega^- (a factor
+     e^{<omega, X'>} - mu_* e^u vanishes identically in u only if <omega, v> = -12/k and e^{<omega, X'_j>} = mu_*: unique by 5(iii); the
+     vertical-line weights (<omega, v> = 0) and the other components never vanish identically).  Wall avoidance: on F_xi a point of a wall lies
+     over Crit(xi) = {+-2}, and Lambda_B != +-2 on the tube [BALL: D_k > 0], so the tube avoids the walls (simpler than E6's argument through
+     |<beta, v>| <= 3; for E7 |<beta, v>| <= 4).  The sheet lemma 6 replaces lem:E6Irays(a).
+  Step 2 (the ends): unchanged, with B_{k,m} := {Re((-1)^m Lambda) > 3, |Im Lambda| < Re((-1)^m Lambda)} and the section s_{k,m}(Lambda; xi) =
+     X'_j + u_f v on its real part; g := prod s_beta maps X'_j + u_f v to X'_j - u_f v [EXACT 5(ii)].
+  Step 3 (where the rays land): unchanged (Lemma 1(c) at X'_j; the fibre over u_{b(beta)} near X'_j lies on the wall of beta only).  The tail
+     coefficient of (beta, s_{k,m}) is lim <beta, v> du_f/d log(2 cosh 12 u_f) = <beta, v>/12 (E6: /6).
+  Step 4 (the loop): unchanged; it uses only that Phi_*^+ is orthogonal, so that the products of reflections over subsets are distinct.  The
+     convex set is U_{k,m} := {Re((-1)^m Lambda) > 1/4} (E6: > 1): it contains the cluster at (-1)^m 2, the projection of Part B's path
+     [BALL: Re((-1)^m Lambda) > 1/4 on the tube] and b_*, and excludes 0 and the other cluster.
+  Step 5 (the tails): unchanged.  g omega^- - omega^- = sum_beta m_beta beta [EXACT 5(iii)].
+  Check at X = xi (not used): sum m_beta sign<beta, v> dim(b) = 24/k, the t = 0 sum rule [EXACT 5].
+
+8. NORMALISATION AND HEIGHT INDICES (lem:E6Inorm; plan Steps 3 and 4)
+  T_b := the thimble of the straight string S_b of label b (start l_b + 2 pi i nStart(b), far end log 50 + max_c Re l_c + i pi k0(b)), valid on
+  (0, 1/10000] [CERT].  Tail coefficient A_0(b) = dim(b)/12 [EXACT 5: |<beta, v>| = dim b].  STATEMENT: for 0 < t < t_PL,
+      T^{(k,m)}_beta = sign<beta, v> q^{m - k0(b)} T_b,   b = b(beta).
+  PROOF (E6's, transferred): height indices (m - k0 even; the image of rho_beta at height index k0 starts at l_b + 2 pi i nStart, by the certified
+  relation sigma_b + 2 nStart(b) = k0(b) [CERT, assembler e7r-16]); the class: both P_b (the image of rho_beta) and S_b are graphs over
+  Re l >= Re l_b in the band |Im l - pi k0| <= C t; the cluster's obstacles have heights Im l_b + (t/Lambda_0) Im(v_c - v_b) + O(t^2), and
+  Im(v_c - v_b) != 0 for c != b in the cluster [CERT: as in 7, from the start piece's same-argument exclusion at s = 0], while
+  Re l_c - Re l_b = O(t); both graphs have slope O(t) near the start, so over abscissae O(t) they deviate from the start height by O(t^2), less
+  than the obstacles' height offsets of order t; other obstacles are pi away; so for small t every obstacle of the band to the right of the
+  start is on the same side of both graphs, and the vertical interpolation is a homotopy avoiding the obstacles.  The sign: tail coefficients.
+  (In fact the slopes are imaginary, so Re l_c - Re l_b = O(t^2): complex conjugation maps X(t) to -X(-t) because x(xi) is imaginary and d
+  real, w_0 = -1 lies in W(E7) and the characters have integer coefficients, so u(X(-t)) = conj u(X(t)); with the certified labels this gives
+  conj v_b = -v_b.  This is not needed for the argument.)
+  CERTIFIED CHECK (user: structural argument plus a certified check) at t = 1/10000, the end of the certified start piece:
+  [P_b] = [S_b] for all eight labels, every in-band obstacle to the right of the start being strictly on the same side of both graphs
+  [BALL: work/route2e7/rE7/e7-basis.wls, logs/e7-basis.log: 8 checks, 2/2 controls; four labels have such an obstacle].
+
+9. CONTINUATION (lem:E6Icont)                                                                        [HAND; transfers verbatim]
+  The eight roots of D(.; t) are simple and nonzero on (0, 6] [CERT (C1)]; so the continued classes exist on (0, 6], and the thimbles T_b are
+  holomorphic on a connected neighbourhood W_J of the path (continuation lemma (a), J = (0, 6]).  MEANING OF Pi ALONG THE PATH: Part B defines
+  Pi_{k,m} near xi (holomorphic on |u(X) - y0| < r_* by 6); along the path Pi_{k,m} denotes its analytic continuation, which exists on W_J and
+  equals R T there: R T is holomorphic on W_J and equals Pi_{k,m} on the open subset of V_0 where 7 and 8 hold.  (E6 instead had Pi_k holomorphic
+  on a tube W by the twisted-period property, lem:E6Irays(c); its E7 analogue is not proved here and is needed only if a later step uses Pi as
+  a solution of the quantum differential equation on a tube [OPEN, Part B].)  For t >= 5/4 the continued class of S_b is
+  the canonical class of e7-def.wl's VTDefStrings [CERT (C3): the assembler replays the 61 certified string events from the straight strings].
+  t > 6 needs the large-radius analysis [OPEN].
+
+10. THE PROPOSITION (prop:E6Idecomp)
+  For every t in (0, 6], X near X(t), Re h < 0:  Pi_{k,m} = sum_b R_{(k,m), b}(q) T_b, with
+      R_{(k,m), b} = m_beta sign<beta, v> q^{m - k0(b)},  beta = the root of Phi_*(k,m)^+ with b(beta) = b  (0 if b is not in the cluster),
+  rows (Part B's chosen rays) {4,0},{4,3},{6,0},{6,6},{6,9},{4,4},{4,1},{4,2}, columns 1, 1', 2, 2', 2'', 3, 3', 4:
+      ( 0      1     0     0     1     0     1     0   )
+      ( 0      0     q^2   0     0     0     0     q^2 )
+      ( 0     -1     0     0     1     0     1     0   )
+      (-q^6    0     0     0     q^6   q^6   0     0   )
+      ( 0      0     q^8   q^8   0     0     0     0   )
+      ( q^4    0     0     0     q^4   q^4   0     0   )
+      ( 0      0     0     1     0     0     0     1   )
+      ( 0      0     0     0     0     q^2   q^2   0   )
+  det R = 16 q^22 [EXACT 5: equal to op7's R in all 64 entries].
+  STEP 6 [EXACT: work/route2e7/rE7/e7-R.wls, logs/e7-R.log: 21 checks, 5/5 controls]: from the certified files of the final run (every file
+  bound by the sha256 recorded in the certified assembly; VERDICT CERTIFIED (0, 6]): kStart(b) = sigma_jo + 2 nStart(b) = k0(b) for all eight
+  labels; an independent replay of the 61 certified string-event records from the straight strings reproduces every recorded bendsBefore, every
+  task's start and end lists, and the canonical lists at 5/4 and 6 (no event in the fixed tasks); R recomputed from Step 1's table and the
+  certified kStart equals Step 1's R and op7's R; det R = 16 q^22.  R involves only labels and height indices (a class invariant; the far-end
+  constant 50 fixes only representatives).
+  INDEPENDENT CHECK (user, 6 Oct; an agent, report check/REPORT.txt): verdict CONFIRMED_WITH_GAPS, no critical or major finding; the minor
+  gaps (M1 D_k and the cover argument, M2 the domain of the decomposition lemma, M3 the meaning of Pi along the path) and the notes (N1 the
+  labelling of the 56, N2 the release time, N3 the final sheet log, N4 the precision, N5 the imaginary slopes, N6 a stray line in R) are
+  addressed in this file.  Second implementations: check/e7rev-B1.wls (Step 1 with the labels by W-transport from the certified cluster points:
+  36 checks, 11/11 controls; labels agree with the slope-ball labels at all 96 line points; R = op7's R), check/e7rev-B2.wls (the replay:
+  17 checks, 5/5 controls), check/e7rev-C.wls (the sheet bounds against true values at 50+ digits, the cover, the zero location at |y - y0| =
+  r_*/2 and near the box-local radius, the end bounds: 8 runs, all checks passed, 3/3 controls each).
+  Remaining [OPEN]: t > 6 and R M = A^-1_pred (the large-radius analysis); the E7 analogue of lem:E6Irays(c) if needed later.
+
+UPDATE 7 Oct 2026 (main session; large-radius workflows in work/route2e7/lr7, lr7c1, lr7c23):
+  (1) The E7 analogue of lem:E6Irays(c) (line 154, [OPEN, Part B]) is derived: Lemma P1 in lr7/p1/REPORT.txt (all seven twisted directions,
+      continuation to the wall-free tube around X(t)); this closes review finding M3.
+  (2) t > 6 (line 156): for the classes of the strings this is closed by stage C2 (the link at t1 = 5, lr7c23/c2-link: the labels and
+      N = (5,4,4,0,4,4,4,4) in tracker order) and stage C3 (certified stability for every t >= 5, lr7c23/c3-one, c3-two, c3-asm), with the
+      enclosures of stage C1 (lr7c1): the canonical classes hold for all t >= 5/4.  Inputs as stated there.
+  (3) R M = A^-1_pred holds exactly (lr7/b, verified by lr7/v); its analytic identification with A^-1 (stage D) remains [OPEN].
+  (4) UPDATE 8 Oct 2026: item (3) is now closed: the analytic identification is proved (workflow 5, work/route2e7/lr7d5/w5-ident, with the band of
+      the user's closure (A)): A^-1 = R M = A^-1_pred on Omega, identification strip -1/70 < Re h < 0.  Open: the E7 main theorem assembly
+      (U_K = M_K, symplecticity), the write-up and packaging.
+  (5) UPDATE 8 Oct 2026: the E7 MAIN THEOREM (the analogue of thm:E6Imain) is assembled (workflow 6, work/route2e7/lr7m6/m6-asm): U_K = M_K
+      identically, U_K in GL_8(Z[q, 1/q]), det U_K = -q^43, symplecticity; det B != 0 on Re h < 0; the identity at the two ends exact with the
+      exact M_K.  Review: no critical or major finding.  Open: the write-up and packaging.

@@ -1,0 +1,390 @@
+REPORT w5-rep -- E7 LARGE RADIUS, WORKFLOW 5 (STAGE D PART 2), TASK D4: THE CANONICAL REPRESENTATIVES WITH THE BAND, STEP 1 OF THE
+SPLITTING (THE HOMOTOPY), MAJOR-1, AND THE DATA FOR THE SPLITTING AND THE LOCATED BOUND                         (agent w5-rep, 7 Oct 2026)
+=====================================================================================================================================
+Folder: E7D5/w5-rep, E7D5 = <scratch>/
+scratchpad/e7lr5.  Nothing was written, moved or deleted under the project folder; the only program run under it is the runner
+work/e6i/run-wl-par.sh (limits 300-540 s, one kernel at a time; the longest run took 39 s).  Notation as BRIEF.txt and LR7/b: t >= 8,
+s = e^{-t/2}, r = e^{i pi/12} s, ell = log Lambda, levels L = Re ell/t, Y = Im ell/pi, lambda_C = Lambda e^{-<omega_3, X(t)>}
+(|lambda_C| = e^{(L - 102) t}), zeta = w3/r; labels 1 (C+), 4 (C-), 3 (E2&E1), 3' (E4&E5), 2 (p1), 2'' (p7), 2' (E5&E6), 1' (p6).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+0. VERDICT: DONE (with the open inputs of section 7, none of them inside this task)
+-------------------------------------------------------------------------------------------------------------------------------------
+ (1) THE E7 CANONICAL REPRESENTATIVE Gamma*_b WITH THE BAND (def:E6Irep for E7, section 2) is defined for every split set S = (S0, .., S4)
+     in the certified windows W* (or more generally in the d3-asm windows with S2 < 104.761244, S3 < 106.826713, S4 < 109.761307) and the
+     band [113, 116].  It is built by machine from the CERTIFIED combinatorial type of LR7C23 (asm-type.m), which reproduces LR7/b's 365
+     events event by event.  The machine-checked facts F1-F11 (exact; rep-a.wls, 43 checks, 10/10 controls) hold for every such S:
+     consecutive events in the same region (exactly the 26 U-turns), in adjacent regions (290), or at E5&E6 and p6 across the band (41);
+     every string ends with an upward pass at p6 run to +oo; 25 U-turns turn upwards first, ONE (the hairpin (2,0) of T[1'] at p1) turns
+     downwards first (its vertical segment lies on the lower line S2; it carries alpha_6, orthogonal to alpha_1, alpha_2); 365 events,
+     380 pieces (41 in the band), 372 crossings; every vertical move <= 2 pi; all heights in [-pi/8, 257 pi/24] + 0.012 pi around phi_C.
+ (2) STEP 1 OF lem:E6Isplit FOR E7 (section 3): for every t >= 8 and every S as in (1), Gamma*_b is in the class of the canonical string
+     of b.  Proof as in E6, region by region, on certified inputs: the obstacle distances from all split lines (rep-b.wls B2, exact,
+     >= 0.0899 at t = 8 on W*, increasing in t), the vertical clearance of the runs (>= pi - 0.0374), the certified type (LR7C23), the
+     C-turn rule with the partner behind the vertex (LR7C23 F1) and the start wedge (LR7C23 F2/F3).  Numerical confirmation (not proof):
+     11136 winding numbers, all 0 (rep-c.wls).
+ (3) MAJOR-1 (section 4): along every Gamma*_b the canonical chart point lies on the node sheet (|w3| >= e^{-t/2}/4, base data the N1
+     fixed point in {|a_j - 1| <= 1/100}, node at the upper root), and depends continuously on ell between events.  Above S0 by N2(b)
+     (|lambda_C| >= e^2 > 2); on the C pieces by a new perturbation argument (Rouche, from N3 (|Delta_C| <= 4.32442 e^{-3t/2}) and N5
+     (|zeta_pm -+ 1| <= 1.08008 e^{-t})): the continued upper root Z satisfies |Z| > 1 except within rho1 <= 0.0321 (in c-units) of the
+     critical value, where |Z - sigma| < 3/10; so |w3| >= (7/10) e^{-t/2}.  This also settles MAJOR-2 as v-rev4 formulated it
+     ("|zeta| >= 1/4 along the lifted rays from the C critical values").  Certified constants: rep-b.wls B4.
+ (4) Every piece and crossing carries its root (LR7/b's rules), its corner, its event values, the rest slope s_p(gamma) and, at the
+     crossings, the slope s_sigma: data/rep.m (for the splitting and located-bound agents, everything as functions of S) and the readable
+     listing data/rep-table.txt.
+ Machine checks (final logs, all ALL CHECKS PASSED):  rep-a.wls 43/0, 10/10 controls;  rep-b.wls 27/0, 8/8;  rep-c.wls (numerical
+ sanity) 5/0, 2/2;  rep-table.wls 1/0.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+1. INPUTS (read only; sha256 printed by the scripts)
+-------------------------------------------------------------------------------------------------------------------------------------
+ LR7C23/c3-asm/data/asm-type.m (4a74f238) the certified type (starts, edges with crossing gaps, vertices with lifts, sides, types);
+ LR7C23/c3-asm/data/asm.m (e882b288) positions (l_b, y_b, psi_b); LR7C23/c2-link/data/link.m (74aff590) N, y, corners;
+ LR7C23/c3-two/data/stab-two.m (0870bdbd) dSup (comparison only); LR7C1/c1-asm/data/e7-enclosures-compact-t5.m (6d114e9a) ell1_b, E_b(s),
+ c_b along the path; LR7/b/data/b-book-a.m (ab22bfa9) event lists with roots and values, rows, final roots; LR7/b/data/b-geom.m (e5d62083)
+ types; LR7/a1/e7-corners.m (4c84fc01); LR7D4/d3-node/data/local-C.m (955bbaa5: KDelta = 216221/50000, Keta = 13501/12500, chart range),
+ local-base.m (a2c3de09: Lam0 = 2, nu0 = 1001/1000); the D3 chart files local-E2E1.m (31fc2ab7), local-p1.m (05034f89), local-p7.m
+ (66727919), local-E4E5.m (573d9c9c), local-E5E6.m (5ac30cd1), local-p6.m (4591d587) (usable ranges only); scripts/data/e7/e7-group-data.m
+ (a9d82bee: Cartan matrix, dims); CERT defdata e7-defdata.m (371b13bb; rep-c only).  For the method: sec16-08-bounds.tex (def:E6Irep, the
+ facts after it, lem:E6Isplit Step 1), LR7/b REPORT, LR7C23 REPORT (3.2-4.5), LR7D4 d3-asm and d3-node REPORTs, v-rev4 (MAJOR-1, MAJOR-2).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+2. THE CANONICAL REPRESENTATIVE (E7 analogue of def:E6Irep, with the band)
+-------------------------------------------------------------------------------------------------------------------------------------
+2.1 SPLIT SETS, REGIONS, OFFSETS.  A split set is S = (S0, .., S4) in
+      W* :  S0 in [102 + 1/4, 102 + 7/12],  S1 in (103, 103 + 11/16],  S2 in (104, 105 - 1/4],  S3 in (105, 107 - 1/4],  S4 in (107, 110 - 1/4].
+    W* is the set of the d3-asm windows (LR7D4/d3-asm 3.3) cut by the obstacle-distance condition of 3.2 below: everything in this report
+    holds for every S in W*; the distance positivity (hence Step 1) holds on the larger set of the d3-asm windows with S2 < 104.761244,
+    S3 < 106.826713, S4 < 109.761307 (exact rational lower bounds of the thresholds; for S0, S1 the whole d3-asm windows are admissible).
+    The restriction is NECESSARY at t = 8, not a weakness of the bound: with S2 = 105 - 1/5, S4 = 110 - 1/5 or S3 = 107 - 1/6 the obstacles
+    of p1, E5&E6 or p7 lie on the wrong side of the split line at t = 8 (certified controls of rep-b B2).  (Reason: l_b = -log(27/4) for the
+    A2 corners and -log 4 for the A1 corners puts the obstacles at L_p t + l_b, left of the corner level.)
+    The BAND has the fixed lines 113 and 116.  Lines j = 0..6: S0, S1, S2, S3, S4, 113, 116; line j separates region j (below) from region j+1.
+    Regions (closed; levels L = Re ell/t):
+      0 B_C = {L <= S0},  1 B_E2&E1 = [S0, S1],  2 B_E4&E5 = [S1, S2],  3 B_p1 = [S2, S3],  4 B_p7 = [S3, S4],  5 B_E5&E6 = [S4, 113],
+      6 the BAND = [113, 116] (no corner),  7 B_p6 = [116, oo).
+    Offsets s = L - L_p in the region of the corner p (as functions of S; ranges over W*):  C: s <= S0 - 102 <= 7/12;  E2&E1: [S0 - 103,
+    S1 - 103] in [-3/4, 11/16];  E4&E5: [S1 - 104, S2 - 104] in (-1, 3/4];  p1: [S2 - 105, S3 - 105] in (-1, 7/4];  p7: [S3 - 107, S4 - 107]
+    in (-2, 11/4];  E5&E6: [S4 - 110, 3] in (-3, 3];  p6: [-6, oo).  Each lies in the usable range (pointwise and Cauchy bounds) of the chart
+    of its corner (LR7D4 data files; E4&E5 and E5&E6 Tier S): certified in rep-b B2b.  In the band the quartic arm is in its tail regime
+    (offsets 3..6 above E5&E6, -9..-6 below p6); the band agent certifies it on [113 - 1/16, 116 + 1/16].
+    Handover points of the non-corner arms (not split points; for the rest, LR7D4/d3-asm 3.3): cubic E2&E1 -> p1 in
+    [S1, S2] n [103 + 7/64, 103 + 11/16]; quartic E4&E5 -> E5&E6 in [S2, S4] n [104 + 5/32, 106 + 43/64]; quartic E5&E6 -> band at 113,
+    band -> p6 at 116 (both are split lines).
+2.2 HEIGHTS.  phase/pi of the corners (LR7/a1): C -67/12, E2&E1 -137/24, E4&E5 -137/24, p1 -47/8, p7 -17/3, E5&E6 -47/8, p6 -6.  Centre line of
+    the gap n (LR7/b conventions): A1 and A3 (gap n between the lifts n-1 and n): Y = phase/pi + 2n; A2 (gap n between n and n+1):
+    Y = phase/pi + 2n + 1.  The obstacle (c, n) = ell_c + 2 pi i n has Y = y_c + 2n + Im(d_c)/pi, d_c = psi_c + theta_c, |d_c| <= dbar_c
+    (3.1); y = (2 33/8, 4 29/12, 2' 17/8, 1 -67/12, 1' 3, 2'' 10/3, 3' 79/24, 3 79/24).  The two adjacent obstacles of a gap lie exactly pi
+    above and below its centre line at leading order.
+2.3 DEFINITION (the canonical representative Gamma*_b, t >= 8, S in W*).  For each event of the event list of b (LR7/b section 4 =
+    def:E6Ievents for E7; derived here from the certified type, 2.4):
+     - a PASSAGE at an arm corner p in the gap n (a crossing of an edge, one of the two passages of a U-turn, or a pass): a horizontal run
+       across the region of p on the centre line of the gap, in the direction of the passage; an upward passage at p6 runs to Re ell = +oo;
+     - a START at an arm corner: the horizontal run from the critical value u_b (the obstacle (b, nStart)) to the boundary of the region of
+       its corner, outward (p1, T[2]) or inward (E2&E1, E4&E5, p7, E5&E6, p6: T[3], T[3'], T[2''], T[2'], T[1']);
+     - a START at C+ or C- (T[1] from (1,0), T[4] from (4,1); both outward): the horizontal run from the critical value to the line S0;
+     - a C-TURN at a lift (1, k) of u_1: the run folded onto the horizontal ray from ell_(1,k): from S0 to the critical value, a small loop
+       around it (counterclockwise; clockwise for the first C-turn of T[1'] at (1,4)), and back to S0.
+    Between consecutive events:
+     - in ADJACENT regions: a vertical segment on the line separating them, between the heights of the two runs, assigned to the LOWER
+       region (as in E6);
+     - at E5&E6 and p6 (in either order; the band between): the run of the E5&E6 event continued across the band at its height, and a
+       vertical segment on the line 116 between that height and the height of the p6 run; both are assigned to the BAND;
+     - the two passages of a U-TURN at p: a vertical segment on the far line of the region of p in the direction of the first passage
+       (the upper line for the 25 U-turns that turn upwards first; the lower line S2 for the hairpin (2,0) of T[1'] at p1), assigned to the
+       region of p; for the 16 U-turns at p6 (all upwards first) the two runs go to Re ell = +oo and are joined there (no finite segment).
+    The run of the last event (an upward pass at p6) continues to Re ell = +oo.
+    A PIECE is a maximal part of Gamma*_b in one region (with the assignments above; a U-turn is a single piece, a band piece holds no
+    event); a CROSSING sigma is a common end, on a line, of two consecutive pieces in adjacent regions, at ell_sigma; its height is that of
+    the run of the piece above (the vertical segment belongs to the lower piece); eps_sigma = +1 (upward, Re ell increasing) or -1.
+    The heights are exact rationals except at the starts and the C-turn lifts, where they are those of the critical values
+    (lead + Im(d_c)/pi).  Nothing in the construction depends on S except the abscissae of the lines; the pieces, crossings, roots,
+    heights and counts are the same for every S in W*.
+2.4 THE EVENT LISTS FROM THE CERTIFIED TYPE (rep-a section 1).  From asm-type.m (certified for t >= 5, LR7C23 4.2): the start; for every
+    edge its crossings in order (corner, gap, edge direction); for every vertex: a C-turn (lift k); a U-turn = the passage in the gap on
+    the side of the incoming edge (the gap below the obstacle if side * dIn = +1, above otherwise; gaps below/above the lift k: k/k+1 for
+    A1, A3 and k-1/k for A2), then the other adjacent gap in the opposite direction; a pass = the single passage in the gap on the side of
+    the string.  Result: the event lists equal LR7/b's (b-book-a.m) event by event in kind, corner, gap or lift and direction, for all
+    eight strings (0 mismatches of 365).  Controls: the U-turn rule with the wrong side, and the p7 lifts shifted by one, are refused.
+    Roots before/after and values are then taken from b-book-a.m; root continuity between events and the final roots are checked.
+2.5 THE MACHINE-CHECKED FACTS (rep-a.wls section 2, exact arithmetic; the analogue of the list after def:E6Irep).
+ F1  Consecutive events are in the same region (only the two passages of a U-turn: 26 transitions), in adjacent regions (290), or at
+     E5&E6 and p6 with the band between (41, the band counted as a region); no other transition.  Controls: the statement "always the
+     same or adjacent regions, the band counted as a region" is FALSE (the strings cross the band); an event list with one crossing removed
+     (T[2'] event 5) is refused by the construction.
+ F2  Every string ends with an upward pass at p6 whose run continues to +oo (last piece in the region of p6, exit at infinity).
+ F3  26 U-turns: p7 4, p1 1, E5&E6 5, p6 16.  25 turn upwards first; ONE turns downwards first: the hairpin (2,0) of T[1'] at p1 (events
+     13, 14: down in gap 5, then up in gap 4), whose vertical segment lies on the lower line S2 of the region of p1.  Every U-turn segment
+     lies in the region of its corner (16 at +oo), so every U-turn is a single piece.  [E6: all U-turns turned upwards first.]
+ F4  Events: 365 = 8 starts + 261 crossings + 29 C-turns (1 clockwise, 7 hairpins) + 52 U-turn passages (26 U-turns, 1 hairpin) + 15 passes;
+     per string 7 (T[1]), 63 (T[1']), 50 (2), 51 (2'), 48 (2''), 45 (3), 46 (3'), 55 (4).  Pieces 380 (8, 63, 51, 55, 50, 47, 48, 58), of
+     which 41 band pieces (1, 6, 5, 7, 5, 5, 5, 7); crossings 372 (7, 62, 50, 54, 49, 46, 47, 57): 60, 59, 58, 61, 52 on S0..S4 and 41 on
+     each of 113 and 116; pieces = crossings + 1 per string.  Piece kinds: startC 2, startOut 1, startIn 5, crossing 261, pass 7, final
+     pass 8, U-turn 26, C-turn 29, band 41.
+ F5  Every vertical move has length <= 2 pi (with the deviations dbar/pi of the critical heights); the maximum, exactly 2 pi, is attained by
+     the U-turn segments (between two adjacent gap centres); 341 vertical segments.  Control: with the p6 gap heights one lift higher (a
+     wrong N_1') a move of 2.875 pi appears.
+ F6  All heights: (Im ell - phi_C)/pi in [-1/8, 257/24] at leading order (minimum at the gap-0 centres of E2&E1, E4&E5; maximum at the
+     gap-5 centre of p1), every deviation Im(d_c)/pi <= 0.0119 for t >= 8.  (E6: [-1/6, 47/6].)
+ F7  At every event at a corner p the W_p-invariant part of the root is unchanged (the rest is single-valued near the obstacles of p), and
+     at every start it is zero (s_p = 0 at the starts).  Control: with W(E5&E6) in place of W(p6) at the p6 events it fails.
+ F8  Every piece lies in one region; consecutive pieces lie in adjacent regions and meet at their crossing, whose direction is the sign of
+     the region step; a piece holds one event, the two passages of a U-turn, or (in the band) none; the root carried by every vertical
+     segment, band run and crossing is the root after the preceding event.
+ F9  Tropical slopes (velocities of the canonical variables per annulus between consecutive corner levels, LR7/a1 (c) coefficients): the
+     top slope of the final root is gamma_3/12 = dim(b)/12 = A_0(b) for all eight strings (control: E6's base coefficient 1/6 fails); at
+     every arm corner the slope of the W_p-invariant part is the same on both sides of L_p (so s_p(gamma) is constant on the region of p;
+     control: the full slope changes); the two crossings of every band traversal carry the same root and slope (the slope of 110 < L < 122).
+     The rest slope at C is 0 for every root carried there.
+ F10 The event values summed per corner reproduce LR7/b's rows (table C7) for all eight strings (control: one altered value is detected).
+ F11 In the region of C every segment is a C start run (outward to S0), a C-turn fold, or a vertical segment on S0 (no run crosses the
+     level of C).  The downward-first U-turn and the clockwise C-turn both carry alpha_6, orthogonal to alpha_1, alpha_2 resp. alpha_3 (their
+     corner parts vanish identically, values 0; LR7/b 6 (iv)).
+ In particular the paths of 2.3 are well defined for every S in W*.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+3. STEP 1 OF THE SPLITTING (E7 lem:E6Isplit, Step 1): Gamma*_b IS IN THE CLASS OF THE CANONICAL STRING
+-------------------------------------------------------------------------------------------------------------------------------------
+3.1 CERTIFIED INPUTS (rep-b.wls; exact rational arithmetic, outward rounding).
+ B0  s8 = 18317/10^6 >= e^{-4} (s8 times a partial sum of e^4 is >= 1); pi by Machin's formula; log 2, log(3/2) by atanh series with
+     remainders (widths < 1e-14); sqrt 2, sqrt 6 bounds, sin(pi/12) >= 0.2588.
+ B1  dbar_b >= sup_{t >= 8} |psi_b(t) + theta_b(t)|:  |theta_b| <= E_b(s) (C1 polynomial, non-negative coefficients), |psi_b| <=
+     Ups(cbar_b(s)) (+ 2 Ups(s) at C+-), Ups(x) = x/(1 - x), cbar_b the moduli of the terms of c_b along the path; all monotone in s, so
+     evaluated at s8:  C+, C- 3.732e-2;  E2&E1 8.396e-4;  p1 5.037e-4;  E4&E5 2.252e-7;  E5&E6 5.700e-11;  p7, p6 <= 1e-12 (rounded up).
+     (c3-two's sup over t >= 5: 0.1652, 0.1721, 0.01703, 0.01024, 9.2e-5, 4.6e-7, 2.8e-11, 2.7e-9.)  Control: the C term 2 Log(1 -+ r) is
+     essential (the bound without it is violated by a certified lower bound of |2 Log(1 + r)| at s8).
+ B2  Distances.  Re ell_b = L_b t + l_b + Re d_b with l_b <= 0, so for the lines bounding the region of the corner of b:
+       line S below L_p:  Re ell_b - S t >= (L_p - S) t - |l_b| - dbar_b;      line S above L_p:  S t - Re ell_b >= (S - L_p) t + |l_b| - dbar_b
+     (|l_b| enclosed by the certified logarithms).  Linear in t with slope |L_p - S| > 0 on W*, so t = 8 is the worst case; linear in S.
+     Minima over W* at t = 8:
+       C (labels 1, 4) vs S0 1.96268 | E2&E1 vs S0 1.94620, vs S1 1.38545 | E4&E5 vs S1 1.11371, vs S2 1.38629 | p1 vs S2 0.0899538
+       (S2 = 105 - 1/4), vs S3 1.90904 | p7 vs S3 0.613706, vs S4 1.38629 | E5&E6 vs S4 0.0904575 (S4 = 110 - 1/4), vs 113 25.9095 |
+       p6 vs 116 45.7507.
+     Hence for every t >= 8 and S in W*: every obstacle lies strictly inside the region of its corner, at distance >= 0.0899 (increasing
+     in t) from its two bounding lines; the region of C holds exactly the lifts of u_1 and u_4, every other region except the band exactly
+     the lifts of its corner's label; the split lines and the band hold no obstacle (the band lines are >= 25 from every obstacle).
+     The exact formulas, as functions of (S, t), are stored in data/rep.m ("distanceTable", "bounds" -> "distances").
+ B2b Every region lies in the usable range of the chart of its corner (2.1).
+ B3  A run on the centre line of a gap passes the two adjacent obstacles at vertical distance >= pi - dbar_b >= 3.10427 (all t >= 8).
+3.2 CERTIFIED INPUTS FROM LR7C23 (for t >= 5, hence t >= 8): the type (S1)-(S5) (asm-type.m): no edge passes through an obstacle, each edge
+    crosses each corner level strictly between its end levels in the gap of LR7/b (the 261 crossing lift intervals), the vertex lifts,
+    sides and types; the edge directions ((B0)); the C partners: (4, k - 4) - (1, k) = -4 r (1 + eps), |eps| <= 0.00574, i.e. in the open
+    left half-plane at the vertex, at distance 4 e^{-t/2}(1 +- 0.0057), behind both legs (the foot relation; F1 of LR7C23: the side of c
+    may change for two pairs, the foot relation does not); every first edge is not vertical (| |theta| - pi/2 | > pi/4, F2); the start
+    wedges (F3); m_41 <= -1.033 e^{-t/2} (the C- start ray of T[4] passes below (1,5)); Re(ell_1 - ell_4) >= 3.855 e^{-t/2}.
+3.3 STATEMENT.  For every t >= 8, every S in W* (or in the larger set of 2.1) and every b, Gamma*_b is homotopic to the canonical string
+    gamma_eps of b among admissible paths (fixed start at the critical value, ends to Re ell = +oo in a horizontal strip, avoiding all
+    other obstacles).  Hence (the continued class is the canonical one for t >= 5/4, LR7C23 4.1; the thimble depends only on the class,
+    lem:E6Ithimble (a) for E7)  T_b = int_{Gamma*_b} Lambda^h <gamma, dX'_can>, with the root gamma of LR7/b transported along Gamma*_b.
+3.4 PROOF (E6's argument with the E7 data).
+ (a) Both paths cross the split lines only finitely often, in the same order.  The string is a polygon whose edges join obstacles of
+     different labels at different levels (no edge joins C+ and C-; the C- label is only the start of T[4]); an edge is straight and not
+     vertical, so it meets each vertical line (split line or obstacle line) at most once.  An edge passing through a region other than the
+     band crosses the obstacle line of its corner (which lies strictly inside, B2), i.e. contributes a crossing event; an edge ending in a
+     region ends at a vertex, an obstacle of that region's corner.  So the sequence of regions visited by the string is the sequence of
+     the regions of its events, with the band inserted between E5&E6 and p6, which is the sequence of the pieces of Gamma*_b (F1, F8).
+ (b) Region by region.  Let P be a piece in the region B of the corner p, and E the part of the string in B at the same visit; join their
+     ends by segments of the bounding lines (they carry no obstacle, B2).  The closed curve lies in B, whose only obstacles lie on the
+     obstacle line of p (B2):
+     - crossing: E crosses the obstacle line in the gap of the event (LR7C23, the crossing lift intervals), and so does the run of P
+       (B3: at distance >= 3.10 from both adjacent obstacles); the closed curve meets the obstacle line only inside that open gap, so its
+       winding number around every obstacle is 0;
+     - pass (side s at the obstacle O): the pushed-off bend and the run both cross the line in the gap on the side of the string (below O
+       if s * d = +1, above otherwise);
+     - U-turn: the pushed-off bend crosses the line in the two gaps adjacent to O, the representative in the same two gaps, joined by a
+       vertical segment beyond O (on the far line, or for p6 in the obstacle-free half-plane H(X) = {Re ell > Re ell_1'}, moved to +oo); the
+       closed curve meets the line only in these two open gaps: winding 0 around every lift (signed count of the crossings above each lift);
+       this holds for the downward-first U-turn at p1 as well (far line S2);
+     - C-turn at (1, k): both legs point into the open right half-plane at (1, k) (their other ends lie on higher levels, (B0)); the
+       sectors swept when each leg is folded onto the horizontal ray to the right lie in the closed right half-plane at (1, k) and meet the
+       line Re ell = Re ell_1 only at (1, k) (the other lifts of u_1 are 2 pi above and below); the lifts of u_4 lie on Re ell_4 < Re ell_1;
+       so no obstacle is swept; the small loop has radius < 4 e^{-t/2}(1 - 0.0057), so it does not enclose the partner (4, k - 4), and it
+       turns as the bend does (clockwise only for the first (1,4) of T[1']).  [The partner being behind both legs (F1) is what LR7/b's rule
+       (a4) needs; the homotopy itself needs only Re ell_4 < Re ell_1.]
+     - start: the first edge is not vertical, so it is replaced by the horizontal ray from the start, outward or inward; the wedge between
+       them meets the start's obstacle line only at the start (the other lifts are exactly 2 pi away), and the region holds no other
+       obstacle, except at C: for T[4] (start (4,1), outward, edge falling) the partner (1,5) lies above the ray (m_41 < 0) and (1,4) below
+       the edge (c < 0, certified); for T[1] (start (1,0), outward, edge rising) the partners lie behind the start (Re ell_4 < Re ell_1).
+     - band: the closed curve lies in the band, which holds no obstacle.
+ (c) The far end: the last edge runs from the last vertex (a lift of 1') to F = log 50 + Re ell_1' + i pi k0 in H(X) and then horizontally
+     to +oo; the last run of Gamma*_b goes to +oo in the region of p6; they are joined in H(X).
+ (d) The homotopies of (b), (c) fix the joins on the split lines, which carry no obstacle; composing them gives Gamma*_b ~ gamma_eps.
+     That the path of 2.3 exists and has the properties used is the content of F1-F11.                                            QED
+3.5 NUMERICAL CONFIRMATION (rep-c.wls; NOT part of the proof).  At t = 8, 12, 20 and two split sets in W* (the middle of the windows and
+    their extreme corners), with the obstacles from C1's ell1_b + 2 pi i (N_b + n), the canonical strings of the certificate (defdata
+    371b13bb, bends pushed off on their sides by arcs of radius 1e-8, far end log 50 + Re ell_1' + i pi k0) and the representatives of
+    data/rep.m: (N1) the items of every representative join up geometrically; (N2) every obstacle other than the start and the C-turn lifts
+    stays at distance >= 4.700e-5 from the representative (the minimum is the C- start ray of T[4] passing below (1,5) at t = 20:
+    1.035 e^{-10} = 4.70e-5, as predicted); (N3) the closed curve string + reversed representative has winding number 0 around every
+    obstacle (start excluded): 11136 winding numbers, all 0.  Controls: one run moved by one gap, or one C-turn turned the other way round,
+    give a nonzero winding number.  Zero winding numbers are a necessary condition only (pi_1 of the punctured plane is not abelian); the
+    proof is 3.4.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+4. MAJOR-1: THE LIFTS STAY ON THE CANONICAL SHEET DESCRIBED BY THE CHARTS
+-------------------------------------------------------------------------------------------------------------------------------------
+4.1 STATEMENT.  Let t >= 8, S0 in [102 + 1/4, 102 + 7/12] (S1..S4 arbitrary in W*), b a label, ell a point of Gamma*_b.
+ (a) If Re ell >= S0 t (every piece outside the region of C, and the vertical segments of the C pieces, which lie on S0): |lambda_C| >= e^2
+     > 2; the node equation lambda_C = sigma_3 - w3 - R3(a(w3), 1/w3) has exactly one root w3 in the chart {|w3| >= e^{-t/2}/4} (N2(b)), the
+     upper root, analytic in lambda_C, with |w3 + lambda_C| <= 1001/1000 (so |w3| >= e^2 - 1.001 > 6); the base data are the N1 fixed point
+     a(w3) in P = {|a_j - 1| <= 1/100}.
+ (b) If Re ell < S0 t, then ell lies on a C piece (F11): the start run from u_1 (sigma = -1) or u_4 (sigma = +1), or a C-turn fold (from a
+     lift of u_1, sigma = -1).  Then lambda_C runs on the ray R_sigma = {lambda*_sigma e^x : x >= 0} (or on a small loop around lambda*_sigma),
+     where lambda*_sigma = F(zeta_sigma) is the critical value at the alpha_3-wall point zeta_sigma of N5 (C- at zeta ~ +1, C+ at zeta ~ -1).
+     The node root of the canonical point, defined by continuation of the upper root from |lambda_C| = 2 along R_sigma, exists for every
+     x > 0, is a simple root, and satisfies: |Z| > 1 where rho(x) := |lambda*_sigma/r| (e^x - 1) >= rho1, and |Z - sigma| < 3/10 where
+     rho(x) <= rho1 (rho1 <= 0.03201 for all t >= 8); Z(x) -> zeta_sigma as x -> 0+.  On the small loops the roots near zeta_sigma stay in
+     |zeta - sigma| < 3/10.  Hence |w3| = e^{-t/2}|Z| >= (7/10) e^{-t/2} > e^{-t/2}/4, and (offset <= 7/12 < 31/48, d3-node N3) |w3| <=
+     e^t/16: the point lies in the node chart, with base data a(w3) in P (N1).
+ (c) CONSEQUENCE.  At every point of every Gamma*_b the canonical chart point X'_can (LR7/b section 2: node on the upper root, base data the
+     N1 fixed point) is well defined, lies on the node sheet {|w3| >= e^{-t/2}/4, a in P}, and its node and base data depend continuously
+     (analytically) on ell along each piece between consecutive events.  The corner charts (where used: |lambda_C| >= 2, base in P, node
+     root in {|w3 + lambda_C| <= 1001/1000}) and the node chart (e^{-t/2}/4 <= |w3| <= e^t/16, base in P) therefore describe THE canonical
+     point (LR7D4/d3-asm 2.2 with N1, N2(b)).  Since the fibre over Lambda (off the critical values) is one W-orbit with trivial stabiliser,
+     the analytic continuation X'(ell) of the start point along Gamma*_b is w X'_can(ell) with w in W constant on every segment between
+     events: the integrand of T_b is <gamma, dX'_can> with gamma = w^{-1} a_b changing only at the events, as the bookkeeping (LR7/b) uses.
+     [Arm labels: X'_can also fixes the labels of the arm roots by the corner charts; their identification across the handover overlaps
+     and across the band ((I1)-(I3) of LR7/b) is not part of this statement; section 7.]
+ Also: the Cauchy bounds of d3-node 2.5 (radius 1/2 in log w3, valid for |w3| >= (33/20) e^{-t/2}/4 = 0.4125 e^{-t/2}) apply at every
+ point of every C piece (0.4125 < 7/10).
+4.2 PROOF OF (a).  e^{(L - 102) t} >= e^{t/4} >= e^2 >= 7 > 2 for L >= S0 >= 102 + 1/4, t >= 8.  N2(b) (d3-node 2.3; Lam0 = 2, nu0 =
+    1001/1000 in local-base.m) gives the unique chart root, its analyticity and the bound; N1 (2.2) the base data along every path of
+    fibre points in the chart starting at X' = X or at a point with base data in P (both the C critical points and, above S0, every point
+    of the sheet).  Control: with S0 = 102 + 1/16, e^{8/16} < 2 (certified upper bound), so (a) would fail.
+4.3 PROOF OF (b) (new; the constants are certified in rep-b B4 at s = s8 and are monotone in s, so they hold for every t >= 8).
+ Setting.  In the node chart A = {1/4 <= |zeta| <= R}, R = e^{3t/2}/16, d3-node N1, N3 give the exact form
+     F(zeta) := lambda_C(r zeta) = 1 + r^2 - r J(zeta) + Delta(zeta),   J(zeta) = zeta + 1/zeta,   |Delta| <= D := KDelta s^3 on A,
+ KDelta = 216221/50000, F analytic for |zeta| > 1/4 (N1); the canonical sheet over lambda_C consists of the fibre points with node root
+ r zeta, F(zeta) = lambda_C, base data a(r zeta).  N5: the alpha_3-wall in A consists of two points zeta_pm, |zeta_pm -+ 1| <= Keta s^2,
+ Keta = 13501/12500, critical points of F (d3-node 2.6, cited) whose values are the C critical values of LR7C1.  Write eta := D/s =
+ KDelta s^2, c(lambda) := (1 + r^2 - lambda)/r; then F(zeta) = lambda iff J(zeta) - c(lambda) = eps(zeta) := Delta(zeta)/r, |eps| <= eta; the
+ model m = 1 + r^2 - r J has m - lambda = -r (J - c), with zeros zeta_m, 1/zeta_m.  On the ray, c(x) = c_0 + rho(x) e^{i beta},
+ c_0 = c(lambda*_sigma), e^{i beta} = -(lambda*_sigma/r)/|lambda*_sigma/r|.
+ Constants.  c_0 = J(zeta_sigma) - eps(zeta_sigma) and J(zeta) - 2 sigma = (zeta - sigma)^2/zeta give |c_0 - 2 sigma| <= j0 + eta =: e0,
+ j0 = (Keta s^2)^2/(1 - Keta s^2).  lambda*_sigma = (1 - sigma r)^2 - r (c_0 - 2 sigma) gives |lambda*_sigma - 1| <= a0 := 2 s + s^2 + s e0 <= 1/2,
+ so |arg lambda*_sigma| <= arcsin a0 <= (2 pi/3) a0 <= phiMax := (2 (22/7)/3) a0, and beta = 11 pi/12 + arg lambda*_sigma lies in (pi/2, pi)
+ with sin beta >= sin(pi/12) - phiMax >= sinLow > 0.  Put rho1 := 2 (e0 + eta)/sinLow, e1 := e0 + rho1, x1: rho(x1) = rho1, x2: |lambda(x2)| = 2.
+ Values at s8 (upper bounds for all t >= 8): eta 1.451e-3, j0 1.314e-7, e0 1.451e-3, a0 3.700e-2, phiMax 7.752e-2, sinLow 0.1813,
+ rho1 3.201e-2, e1 3.346e-2, 2 (e1 + eta) 6.983e-2 <= (3/10)^2.
+ Part 1 (x1 <= x <= x2).  Im c(x) >= -e0 + rho sin beta >= e0 + 2 eta > eta, so dist(c(x), [-2, 2]) > eta.  Rouche on A' = {1 < |zeta| < R}:
+ on |zeta| = 1, J(zeta) in [-2, 2], so |m - lambda| = s |J - c| > s eta >= |Delta|; on |zeta| = R, |J - c| >= R - 1/R - (3 + s^2)/s > eta
+ (condOuter; |lambda| <= 2).  The model has exactly one zero in A' (c not in [-2, 2]; it is < R, condModelInside), so F - lambda(x) has
+ exactly one zero Z_ext(x) in A', continuous in x (argument principle).  At x2, N2(b) says the chart contains exactly one root, the upper
+ root; Z_ext(x2) is a chart root, so it is the upper root.  By uniqueness the continuation of the upper root from x2 to x1 is Z_ext:
+ |Z| > 1 on [x1, x2].  (rho(x2) >= (1 - a0)/s >= rho1, condRho2, so x1 <= x2.)
+ Part 2 (0 < x <= x1, and the small loops).  |c - 2 sigma| <= e1.  Every chart root zeta satisfies |zeta - sigma|^2/|zeta| = |J(zeta) -
+ 2 sigma| <= e1 + eta < 1/2 (condFar), hence |zeta| < 2 (as (u - 1)^2/u >= 1/2 for u >= 2) and |zeta - sigma|^2 < 2 (e1 + eta) <= (3/10)^2
+ (condDisc): all chart roots lie in B_sigma = {|zeta - sigma| < 3/10}, inside {|zeta| > 7/10}.  Rouche on the circle |zeta - sigma| = 3/10:
+ |J - c| >= (3/10)^2/(13/10) - e1 > eta (condRoucheB), so F - lambda has exactly two zeros in B_sigma (as the model).  Rouche for
+ F' = m' + Delta' on the same circle: |m'| = s |zeta - sigma| |zeta + sigma|/|zeta|^2 >= s (3/10)(17/10)/(13/10)^2 > (5/2) D >= |Delta'|
+ (Cauchy on discs of radius 2/5, inside {|zeta| > 1/4}, condCauchyDisc; condRoucheDeriv): F' has exactly one zero in B_sigma, which is
+ zeta_sigma.  So for lambda != lambda*_sigma the two roots in B_sigma are distinct; the continued root (in B_sigma at x1) stays a simple
+ root in B_sigma for 0 < x <= x1 and tends to the double root zeta_sigma as x -> 0+.  For x >= x2 the root is that of (a).
+ Conclusion: |Z| > 7/10 along the whole ray.                                                                                    QED
+ Monotonicity in s: eta, j0, e0, a0, phiMax, rho1, e1, 2(e1 + eta) are increasing and sinLow decreasing in s; the left side of condOuter and
+ (1 - a0)/s are decreasing; so all conditions at s8 >= e^{-4} imply them for all t >= 8.  Controls (rep-b): with |Delta_C| 100 times larger
+ four conditions fail (condFar, condDisc, condRoucheB, condRoucheDeriv); with the radius 1/10 instead of 3/10 the disc and Rouche conditions
+ fail.
+4.4 RELATION TO MAJOR-2.  v-rev4 formulated MAJOR-2 as "|zeta| >= 1/4 along the lifted rays from the C critical values", to be proved by a
+    perturbation certificate from DeltaBar <= 4.33 e^{-3t/2} (N3) and the critical-point shift <= 1.08 e^{-t} (N5).  4.3 is such a
+    certificate and gives |zeta| > 7/10 (> 1 except within rho1 of the critical value).  What the C-piece bound may need beyond this (for
+    instance the length of the lifted path in log zeta, or its distance from the model path in Part 1) is not done here.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+5. PIECES AND CROSSINGS: ROOTS, CORNERS, VALUES, SLOPES (task item 4); THE DATA FILE
+-------------------------------------------------------------------------------------------------------------------------------------
+ data/rep.m (sha256 4aca1076...) = data/rep-paths.m (rep-a, 0388a8f8...) + "bounds" (rep-b).  Top-level keys:
+   note, conventions, inputs (sha256), regionNames, lines {S0, S1, S2, S3, S4, 113, 116}, windowsD3, handoverD3, corners (level, type,
+   phaseOverPi, argOverPi, region, labels, WpSimpleRoots, puiseuxBottomTop), labelData (corner, y, l, N, dbarT8),
+   strings -> <|b -> <|"events", "items", "pieces", "crossings", "counts"|>|>, totals, facts, distanceTable, pathsFile, bounds.
+   events: {i, kind (start, cross, uturn1, uturn2, pass, cturn), corner, gap or k, dir, vertex id, side, rootBefore, rootAfter, value, unit}
+     (values in units G_p kappa_p^h, K_C+ kappa_C^h or K_C- kappa_C^h, as LR7/b);
+   items: the path in order: segments {kind (startRun, run, vert with role step/band/U-turn, bandRun, fold, atInfinity), region, from, to
+     (levels: S-symbols, 113, 116, Infinity, "crit"), Y = {lead, label} (label None: exact; otherwise + Im(d_label)/pi), event, root, dir, cw}
+     and crossings;
+   pieces: {index, region, corner (None in the band), kind, events, segments, entry, exit (crossing indices, "start", "infinity"), rootIn,
+     rootOut, restSlopes = {root, s_p(root)}}: s_p = slope of the W_p-invariant part on the region (C: 0), in the band the full slope;
+   crossings: {index, lineIndex, line, Y, dir, root, lower, upper, slope s_sigma} (s_sigma = tropical slope of <root, dX'/d ell> between the
+     corner levels of the two regions; 110 < L < 122 for 113 and 116);
+   bounds: constants, dbar (t >= 8), Wstar, distances (formula in (S, t), minimum on W* at t = 8, t-coefficient), thresholdsT8,
+     chartCoverage, verticalClearance, major1 (the C-ray constants and conditions).
+ data/rep-table.txt: the same, readable (2273 lines): per string, per piece its segments, its events with roots and values, its rest
+ slopes, and the crossing that ends it.
+ Example (T[1], 7 events, 8 pieces): C start run from u_1 to S0 at Y = -67/12 + d, vertical on S0 to -137/24, crossing S0 upward (root
+ alpha_3, slope 2), runs at the gap-0 centres of E2&E1, E4&E5 (-137/24), p1 (-39/8), p7 (-17/3), E5&E6 (-39/8), the band run at -39/8 and
+ the vertical on 116 to -4, crossing 116 (slope 1/6), and the final pass at p6 in gap 1 at Y = -4 to +oo (top slope 1/12 = A_0(1)).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+6. REMARKS FOR THE SPLITTING, LOCATED-BOUND AND BAND AGENTS
+-------------------------------------------------------------------------------------------------------------------------------------
+ R1  The downward-first U-turn (T[1'] events 13, 14, at p1): its vertical segment lies on the LOWER line S2, so in Step 2 of the splitting
+     the vertical segment of P-hat^natural cannot be moved to the top end.  It does not matter here: the root is alpha_6, orthogonal to
+     alpha_1 and alpha_2, so the corner part of the integrand vanishes identically in the region of p1, V_P = 0 = the values of the two
+     passages, and E_P is the rest part only.  (In general V_P would still be the sum of the two passage values, by moving the segment to
+     the bottom end and continuing in h from Re h > 0; not needed.)  Both of its ends are crossings of S3 at the same point (13/3), down
+     then up.
+ R2  The band pieces (41): a band run at the height of the E5&E6 event and a vertical segment on 116; no event, model form s_band(gamma) d ell
+     with s_band = the slope of 110 < L < 122, so V_P = 0 (the integral of the pure slope over P-hat, from -oo to +oo, has finite part 0) and
+     E_P = int_P Lambda^h (<gamma, dX'> - s_band d ell) is the band agent's tail bound (on [113, 116], inside its [113 - 1/16, 116 + 1/16]).
+     At a crossing of 113 tau_sigma reduces to the TOP tail of the E5&E6 model along the line at the E5&E6 run's height (from 113 to +oo);
+     at a crossing of 116 to the BOTTOM tail of the p6 model along the line at the p6 run's height (from -oo to 116); the band's own halves
+     vanish (pure slope = s_sigma).  The two crossings of a band traversal carry the same root and the same s_sigma (F9).
+ R3  Puiseux orders at the crossings (for the convergence strip of tau_sigma): S0 C top 1 / E2&E1 bottom 1; S1 E2&E1 top 1/2 / E4&E5 bottom 1;
+     S2 E4&E5 top 1/2 / p1 bottom 1/2; S3 p1 top 1/3 / p7 bottom 1; S4 p7 top 1/2 / E5&E6 bottom 1/2; 113 E5&E6 top 1/3; 116 p6 bottom 1/3;
+     so all tau_sigma converge on -1/3 < Re h < 1/3, which contains the splitting strip -1/3 < Re h < 0.
+ R4  Located bound: lift factor e^{|Im h| (|phi_C| + max |Im ell - phi_C|)} with (Im ell - phi_C)/pi in [-1/8 - 0.012, 257/24 + 0.012];
+     vertical moves <= 2 pi; the vertical segments lie on S0..S4 (their regions as assigned), on 113 (U-turns at E5&E6, in B_E5&E6), on 116
+     (band) and on S2 (the one downward-first U-turn, in B_p1).  The C pieces have |zeta| > 7/10 (4.1 (b)).
+ R5  The split points chosen by w5-loc must lie in W*, or at least satisfy the thresholds of 2.1 (S2 < 104.761244, S3 < 106.826713,
+     S4 < 109.761307); with t_D = 8 the parts of the d3-asm windows above these values are NOT admissible (the obstacles would change region).
+     For E4&E5 Tier S near S0 (Theta <= 1/3 for the quartic arm in B_E2&E1) d3-asm notes S0 >= 102 + 21/64; Tier X or N3 (d) otherwise.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+7. NOT ESTABLISHED HERE / OPEN (none of them inside this task)
+-------------------------------------------------------------------------------------------------------------------------------------
+ O1  The identification of the canonical ARM LABELS across the handover overlaps and the band: (I1) cubic E2&E1/p1 (both charts usable on
+     [103 + 7/64, 103 + 11/16]), (I2) quartic E4&E5/E5&E6 (on [104 + 5/32, 106 + 43/64]), (I3) quartic E5&E6/p6 across the band.  LR7/b
+     section 2 gives a hand argument and numerics; LR7C23 lists explicit bounds as open.  The bookkeeping's rules at E2&E1, E4&E5 and the
+     canonical labels in the band rely on them; MAJOR-1 (4.1) concerns the sheet (base data and node), not these labels.  Suggested:
+     (I1), (I2) from the two charts' root parametrisations with |theta| <= 1/3 in the overlaps (the two matched roots differ by a factor
+     close to -1 from the other candidate); (I3) from the band agent's cube-root localisation of the deflated cubic.
+ O2  Inputs cited, not re-proved: the certified type and constants of LR7C23 (C2, C3 with their hypotheses: CERT, D_cert = D, the C1 lemma);
+     the C1 enclosures; d3-node N1, N2(b), N3 (a), N5, the node-chart range, and the identification "alpha_3-wall points = critical points of
+     lambda_C with the C critical values" (d3-node 2.6, LR7C1); lem:E6Ithimble (a) and lem:E6Itaut for E7; the bookkeeping rules of LR7/b;
+     Rouche's theorem and the argument principle.
+ O3  For the later agents (not mine): Steps 2-4 of the splitting (with R1-R3), the rest (lem:E6Irest), the located bound (with R4, R5),
+     the C-piece bound (MAJOR-2 beyond 4.4), the identification.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+8. SCRIPTS, LOGS, CHECKS, CONTROLS, RUN HISTORY
+-------------------------------------------------------------------------------------------------------------------------------------
+ rep-lib.wl     shared definitions: inputs, certified constants (exp, pi, log, sqrt bounds), corner/label/region tables, dbar_b, the distance
+                formulas, the event derivation from the type, buildRep (2.3), pieces, crossings, tropical slopes, the W_p projection, the
+                MAJOR-1 constants maj1[s].
+ rep-a.wls      the representatives and F1-F11; writes data/rep-paths.m.        logs/rep-a.log: 43 passed, 0 failed, 10 of 10 controls.
+ rep-b.wls      B0-B4 (certified inequalities: constants, dbar, distances, W*, thresholds, chart coverage, clearance, MAJOR-1); writes
+                data/rep.m.                                                     logs/rep-b.log: 27 passed, 0 failed, 8 of 8 controls.
+ rep-c.wls      numerical sanity (winding numbers etc.), NOT a proof.            logs/rep-c.log: 5 passed, 0 failed, 2 of 2 controls.
+ rep-table.wls  writes data/rep-table.txt.                                       logs/rep-table.log: 1 passed.
+ insp1-4.wls, rep-inspect.wls, rep-inspect2.wls: inspection of inputs and outputs, no checks (logs/insp*.log, logs/rep-inspect*.log).
+ brk.pl         bracket checker (copied from LR7/b).
+ Re-run (Git Bash, from this folder; order rep-a, rep-b, then rep-c, rep-table):
+   bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 rep-a.wls > logs/rep-a.log 2>&1   (likewise rep-b, rep-c; rep-table 300)
+ Run history (development runs kept; no check was weakened):
+  - logs/rep-a-run1.log: ALL CHECKS PASSED (39/0, 9/9), before the cbar fix below, F11 and the rest-slope data; same check lines otherwise.
+  - logs/rep-b-run1.log: 3 FAILED, 6/7 controls.  (1) "cbar_b with rational coefficients" FAILED for E2&E1: its two s^2 terms of c_b
+    (-(1/2) e^{i pi/12} s^2 - 2 e^{i pi/8} s^2) had been merged into one coefficient whose modulus is irrational, so the exact-rational check
+    correctly refused it; fixed by bounding term by term (triangle inequality, 5/2 s^2), which is what the check requires.  (2) The control
+    "p7 with S3 = 107 - 1/5 on the wrong side" was NOT detected: my expectation was wrong (8/5 > log 4 = 1.386, so S3 = 107 - 1/5 is still
+    admissible for p7); the control was replaced by S3 = 107 - 1/6 (8/6 < log 4), which is detected; the E5&E6 part was right.  (3) "|w3| >=
+    e^2 - 1.001 > 6" FAILED because the lower bound e^2 >= sum_{k<=4} 2^k/k! = 7 is too crude (7 - 1.001 < 6); replaced by the partial sum to
+    k = 12 (7.389 - 1.001 > 6).  rep-a was re-run after the library change (dbar of E2&E1: 8.396e-4 instead of 8.384e-4).
+  - logs/rep-c-run1.log: passed (same results), printing tidied afterwards.
+ Data: data/rep.m 4aca10762d84573fe440b9f8f81dfca461f406e53f5b4bd293955cb717cbcc66, data/rep-paths.m 0388a8f80acb0bf53bbb72be8ec520fcc1756fd6
+ 77513fd36e2fed53ff97d521, data/rep-table.txt bf8c53183b632163c6484d9f5161550f1243d5a2e08891ef9fc027c83d7c0471 (all files: SHA256SUMS.txt).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+9. FILES (E7D5/w5-rep)
+-------------------------------------------------------------------------------------------------------------------------------------
+ REPORT.txt (this file), SHA256SUMS.txt, rep-lib.wl, rep-a.wls, rep-b.wls, rep-c.wls, rep-table.wls, insp1.wls .. insp4.wls,
+ rep-inspect.wls, rep-inspect2.wls, brk.pl, data/rep.m, data/rep-paths.m, data/rep-table.txt, logs/*.log.
