@@ -23,8 +23,6 @@ Listed for the record; workshop PDFs carry no individual author names
 3. **Human verification performed** (who checked what, and how):
 4. **Archived AI transcripts:** `transcripts/`
 
-There is no stigma attached to extensive AI use, nor to none.
-
 ## Claim status
 
 | Claim (label in `main.tex`) | Status | Verifier / method |
