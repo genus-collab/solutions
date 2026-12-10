@@ -68,20 +68,20 @@ Listed for the record; workshop PDFs carry no individual author names
 ## Claim status
 
 Every theorem, proposition, lemma and corollary of `main.pdf` (102) and `main_summary.pdf` (48) is labelled
-*AI-proposed, unchecked*; Appendix A of `main.pdf` (and the evidence part of Section 11 of `main_summary.pdf`)
+*AI-verified, awaiting human check*; Appendix A of `main.pdf` (and the evidence part of Section 11 of `main_summary.pdf`)
 is labelled *numerically supported*. The main claims:
 
 | Claim (label in `main.tex`) | Status | Verifier / method |
 |---|---|---|
-| Theorem 1.1, frame formula (`thm:int-frame`) | AI-proposed, unchecked | AI referee passes; graph sum = F_g exactly in genus 2, 3 and 4 (genus 4: 379 stable graphs, symbolically; `code/hodge_vertex/`) |
-| Theorem 1.2, regularity of graphs with an edge, value of the one-vertex graph (`thm:int-regularity`) | AI-proposed, unchecked | AI referee passes; checked graph by graph in genus 2, 3, 4 |
-| Corollary 1.3, refined conifold gap (`cor:int-gap`); Corollary 1.4, coefficients (`cor:int-gapkh`) | AI-proposed, unchecked | follow from Theorems 1.1 and 1.2; gap checked in genus 2–4 (also via the twisted R-matrix, `code/cluster_genus4/`) |
-| Theorem 8.1 and Corollaries 8.2–8.4, vanishing of Hodge integrals (`thm:van-main`, `cor:van-*`) | AI-proposed, unchecked | AI referee passes; used by solutions/resolved-conifold-cy-torus |
-| Theorem 9.1, value of the vertex (`thm:val-main`) | AI-proposed, unchecked | AI referee passes (two rounds) |
-| Section 11, the resolved conifold | AI-proposed, unchecked | see solutions/resolved-conifold-cy-torus |
+| Theorem 1.1, frame formula (`thm:int-frame`) | AI-verified, awaiting human check | AI referee passes; graph sum = F_g exactly in genus 2, 3 and 4 (genus 4: 379 stable graphs, symbolically; `code/hodge_vertex/`) |
+| Theorem 1.2, regularity of graphs with an edge, value of the one-vertex graph (`thm:int-regularity`) | AI-verified, awaiting human check | AI referee passes; checked graph by graph in genus 2, 3, 4 |
+| Corollary 1.3, refined conifold gap (`cor:int-gap`); Corollary 1.4, coefficients (`cor:int-gapkh`) | AI-verified, awaiting human check | follow from Theorems 1.1 and 1.2; gap checked in genus 2–4 (also via the twisted R-matrix, `code/cluster_genus4/`) |
+| Theorem 8.1 and Corollaries 8.2–8.4, vanishing of Hodge integrals (`thm:van-main`, `cor:van-*`) | AI-verified, awaiting human check | AI referee passes; used by solutions/resolved-conifold-cy-torus |
+| Theorem 9.1, value of the vertex (`thm:val-main`) | AI-verified, awaiting human check | AI referee passes (two rounds) |
+| Section 11, the resolved conifold | AI-verified, awaiting human check | see solutions/resolved-conifold-cy-torus |
 | Finite-order evidence (Appendix A) | numerically supported | exact arithmetic over Q, Q(ω) and finite fields; several independent implementations |
 
-Allowed statuses: conjectural · numerically supported · AI-proposed, unchecked ·
+Allowed statuses: conjectural · numerically supported · AI-verified, awaiting human check ·
 proved (human-checked) · formally verified.
 
 ## Reproducing

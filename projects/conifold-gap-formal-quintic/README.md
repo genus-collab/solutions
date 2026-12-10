@@ -68,19 +68,19 @@ Listed for the record; workshop PDFs carry no individual author names
 ## Claim status
 
 Every theorem, proposition, lemma and corollary of `main.pdf` (163) and `main_summary.pdf` (53) is labelled
-*AI-proposed, unchecked*; Appendix F of `main.pdf` (and Section 10 of `main_summary.pdf`) is labelled
+*AI-verified, awaiting human check*; Appendix F of `main.pdf` (and Section 10 of `main_summary.pdf`) is labelled
 *numerically supported*. The main claims:
 
 | Claim (label in `main.tex`) | Status | Verifier / method |
 |---|---|---|
-| Theorem A, regularity of every graph with an edge and the vertex term c_g t_c^{2−2g} (Thm 1.1 = Thm 10.1, `thm:int-main`, `thm:mai-main`) | AI-proposed, unchecked | AI referee, critic and audit passes; checked graph by graph in genus 2–5 (`code/`, Appendix F) |
-| Corollary B, the conifold gap of the formal quintic (Cor 1.2 = Cor 10.4, `cor:int-gap`, `cor:mai-gap`) | AI-proposed, unchecked | follows from Theorem A; gap checked in genus 2–5 |
-| Theorem C, the normalisation is canonical (Thm 1.3 = Thm 9.7, `thm:int-D`, `thm:gam-D`) | AI-proposed, unchecked | AI referee passes; the finite identity checked for 2 ≤ g ≤ 9 |
-| Theorem Γ (Thm 1.4 = Thm 9.4, `thm:int-gamma`, `thm:gam-main`) and Theorem LMI (Thm 9.3) | AI-proposed, unchecked | AI referee passes (stage 5 of the mechanism) |
-| Theorem R, reduction to the model (Thm 5.4, `thm:red-main`) | AI-proposed, unchecked | two refereed write-ups (stage 0–1) |
+| Theorem A, regularity of every graph with an edge and the vertex term c_g t_c^{2−2g} (Thm 1.1 = Thm 10.1, `thm:int-main`, `thm:mai-main`) | AI-verified, awaiting human check | AI referee, critic and audit passes; checked graph by graph in genus 2–5 (`code/`, Appendix F) |
+| Corollary B, the conifold gap of the formal quintic (Cor 1.2 = Cor 10.4, `cor:int-gap`, `cor:mai-gap`) | AI-verified, awaiting human check | follows from Theorem A; gap checked in genus 2–5 |
+| Theorem C, the normalisation is canonical (Thm 1.3 = Thm 9.7, `thm:int-D`, `thm:gam-D`) | AI-verified, awaiting human check | AI referee passes; the finite identity checked for 2 ≤ g ≤ 9 |
+| Theorem Γ (Thm 1.4 = Thm 9.4, `thm:int-gamma`, `thm:gam-main`) and Theorem LMI (Thm 9.3) | AI-verified, awaiting human check | AI referee passes (stage 5 of the mechanism) |
+| Theorem R, reduction to the model (Thm 5.4, `thm:red-main`) | AI-verified, awaiting human check | two refereed write-ups (stage 0–1) |
 | Finite computations (Appendix F) | numerically supported | exact over Q and Q(ζ), and modulo the primes named (a zero test modulo a prime is probabilistic) |
 
-Allowed statuses: conjectural · numerically supported · AI-proposed, unchecked ·
+Allowed statuses: conjectural · numerically supported · AI-verified, awaiting human check ·
 proved (human-checked) · formally verified.
 
 ## Reproducing

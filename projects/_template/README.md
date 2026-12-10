@@ -29,7 +29,7 @@ Listed for the record; workshop PDFs carry no individual author names
 |---|---|---|
 | Thm 1 | conjectural | — |
 
-Allowed statuses: conjectural · numerically supported · AI-proposed, unchecked ·
+Allowed statuses: conjectural · numerically supported · AI-verified, awaiting human check ·
 proved (human-checked) · formally verified.
 
 ## Reproducing
