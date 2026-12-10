@@ -69,21 +69,21 @@ Listed for the record; workshop PDFs carry no individual author names
 ## Claim status
 
 Every theorem, proposition, lemma and corollary of `main.pdf` (114) and `main_summary.pdf` (67) is labelled
-*AI-proposed, unchecked*; Appendix A of `main.pdf` (and Section 8 of `main_summary.pdf`) is labelled
+*AI-verified, awaiting human check*; Appendix A of `main.pdf` (and Section 8 of `main_summary.pdf`) is labelled
 *numerically supported*. The main claims:
 
 | Claim (label in `main.tex`) | Status | Verifier / method |
 |---|---|---|
-| Theorem A, leaf structure (Thm 1.1 = Thm 4.1, `thm:int-leaf`, `thm:lea-main`) | AI-proposed, unchecked | AI referee passes; exact checks of the leaf coefficients (Appendix A.2–A.3) |
-| Theorem B, graph sum = potential (Thm 1.2 = Prop 5.1, `thm:int-ident`, `prop:ide-main`) | AI-proposed, unchecked | AI referee passes; graph sum = F_g exactly in genus 2–4 (`code/hodge_vertex_conifold/`) |
-| Theorem C, regularity and polar part (Thm 1.3 = Cor 6.13, `thm:int-reg`, `cor:reg-main`) | AI-proposed, unchecked | AI referee passes; regularity of every graph with an edge checked exactly in genus 2, 3, 4 (379 stable graphs in genus 4) |
-| Theorems 6.8, 6.9 (`thm:reg-L`, `thm:reg-VI`), cited from the local P² × C² project | AI-proposed, unchecked | status as in that project |
-| Lemma A (`code/hodge_vertex_conifold/lemmaA/LEMMA_A_PROOF.md`) | AI-proposed, unchecked | two AI referee passes (round 6) |
-| Theorem D, rigidity (Thm 1.4, `thm:int-rig`) | AI-proposed, unchecked | AI referee passes; closed form checked exactly in genus 2–4 |
-| Corollary 1.5, rigidity conjecture of [BS] for the resolved conifold (`cor:int-conj`) | AI-proposed, unchecked | follows from Theorem D and genus 0, 1 |
+| Theorem A, leaf structure (Thm 1.1 = Thm 4.1, `thm:int-leaf`, `thm:lea-main`) | AI-verified, awaiting human check | AI referee passes; exact checks of the leaf coefficients (Appendix A.2–A.3) |
+| Theorem B, graph sum = potential (Thm 1.2 = Prop 5.1, `thm:int-ident`, `prop:ide-main`) | AI-verified, awaiting human check | AI referee passes; graph sum = F_g exactly in genus 2–4 (`code/hodge_vertex_conifold/`) |
+| Theorem C, regularity and polar part (Thm 1.3 = Cor 6.13, `thm:int-reg`, `cor:reg-main`) | AI-verified, awaiting human check | AI referee passes; regularity of every graph with an edge checked exactly in genus 2, 3, 4 (379 stable graphs in genus 4) |
+| Theorems 6.8, 6.9 (`thm:reg-L`, `thm:reg-VI`), cited from the local P² × C² project | AI-verified, awaiting human check | status as in that project |
+| Lemma A (`code/hodge_vertex_conifold/lemmaA/LEMMA_A_PROOF.md`) | AI-verified, awaiting human check | two AI referee passes (round 6) |
+| Theorem D, rigidity (Thm 1.4, `thm:int-rig`) | AI-verified, awaiting human check | AI referee passes; closed form checked exactly in genus 2–4 |
+| Corollary 1.5, rigidity conjecture of [BS] for the resolved conifold (`cor:int-conj`) | AI-verified, awaiting human check | follows from Theorem D and genus 0, 1 |
 | Finite-order checks (Appendix A) | numerically supported | exact rational arithmetic and computations over F_p, several independent implementations |
 
-Allowed statuses: conjectural · numerically supported · AI-proposed, unchecked ·
+Allowed statuses: conjectural · numerically supported · AI-verified, awaiting human check ·
 proved (human-checked) · formally verified.
 
 ## Reproducing

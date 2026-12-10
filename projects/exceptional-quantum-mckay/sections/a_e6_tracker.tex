@@ -1,0 +1,607 @@
+\section{The validated tracker for type \texorpdfstring{$E_6$}{E6}, and the certificate on \texorpdfstring{$(0,6]$}{(0,6]}}\label{app:tracker}
+
+This appendix describes the computer-assisted proof of \Cref{thm:E6Icert}: the algorithms of the validated tracker
+(\Cref{app:overview}--\Cref{app:assembly}), the hand lemmas on which its output depends, the review of the code with the
+defects it found and the attempts to make the code certify something false (\Cref{app:review}), and the runs
+(\Cref{app:runs}). \Cref{app:status} lists what is proved by hand, what is machine-certified, and what is numerical only.
+The notation is that of \Cref{ssec:E6Icomb}. Statements called lemmas are proved by hand; an algorithm is not a proof by
+itself, and the proof of \Cref{thm:E6Icert} consists of these lemmas, of the code that implements the decisions they
+license, and of the output of the final run, bound to that code and to its data by cryptographic hashes.
+
+\subsection{Overview}\label{app:overview}
+
+\emph{What is computed.} The seven critical values are the roots of $D(\Lambda;t) = \sum_{m=0}^7a_m(t)\Lambda^m$
+(\Cref{lem:E6Isamedisc}); the tracker follows their logarithms $\ell_b(t)$ along $t\in(0,T_0]$, $T_0 = 6$, and certifies the
+events of \Cref{rmk:E6Iconditions}. Time is cut into \emph{subintervals}: for a centre $t_m$ and a step $\rho>0$, every object
+is a Taylor model in $s := (t-t_m)/\rho$ on the closed unit disc $|s|\le1$, i.e.\ on the complex disc $|t-t_m|\le\rho$, and
+the decisions are made on the real segment $s\in[-\tfrac12,\tfrac12]$, i.e.\ on $[t_m-\rho/2,t_m+\rho/2]$. Consecutive
+subintervals share their end points exactly ($t_{k+1} = t_k+\rho_k$ in exact rationals). The default step is $\rho = 1/100$;
+near $t = 0$, $\rho\le t/2$, so that the disc stays away from $t = 0$, where the roots collide. When a decision fails on a
+subinterval, the step is halved, at most six times; then the job stops and reports the certified prefix.
+
+\begin{sloppypar}
+\emph{Programs and data.} \texttt{vt-arith.wl} (ball and Taylor-model arithmetic), \texttt{vt-core.wl} (coefficient Taylor
+models, root enclosures, the decision procedure), \texttt{vt-events.wl} (same-argument events, taut-string conditions, the
+far end, the rule at $t_*$), \texttt{e6-def.wl} (the type-specific definitions: labels, walls, clusters, canonical strings),
+\texttt{vtrack-start.wls} and \texttt{start-theory.wls} (the regime $t\to0^+$), \texttt{vtrack-job.wls} (one job on an
+interval $[T_1,T_2]$), \texttt{vtrack-assemble.wls} (the assembly of all pieces into one certificate), and
+\texttt{asym-match.wl} (the link of \Cref{lem:E6Iencl}(c)). The data are the coefficient file \texttt{e6-coef.m} with its
+exact certificate (the folder \texttt{coefcert}), the bounds file \texttt{asym-bounds-t5.m}, and the stage-1 event list
+\texttt{e6-trackevents.m}, used only for comparison. The script \texttt{vt-wall.wl} is loaded and hashed by every job but
+enters no certified statement. Every script is run by a launcher with a hard time limit; a run is judged by its output files
+only, never by its exit code (on the machine used for the tests the launcher returned $0$ even after an abort).
+\end{sloppypar}
+
+\emph{Modes.} A job in \emph{evolve} mode starts from given bend lists (straight strings, or the lists at the end of the
+previous piece) and applies the certified string events in time order; a job in \emph{fixed} mode starts from the canonical
+lists and must find no event at all (for $t\ge5/4$). The start regime certifies $(0,R/2]$, $R = 1/500$.
+
+\subsection{Arithmetic}\label{app:arith}
+
+\emph{Balls.} A ball $\{c,r\}$ is the closed disc $|z-c|\le r$ with an exact dyadic Gaussian rational centre $c$ and an exact
+dyadic radius $r\ge0$. Every rounding is done explicitly on exact rationals, and the discarded part is added to the radius:
+centres are rounded to $400$ significant bits (the shift $|\Delta\operatorname{Re}c|+|\Delta\operatorname{Im}c|\ge|\Delta c|$ is added),
+radii are rounded \emph{up} to $30$ bits; truncations lose less than one unit per component and two units are charged. Sums add
+the radii; the product of $\{c_1,r_1\}$ and $\{c_2,r_2\}$ has radius $\mathrm{abs}_1(c_1)r_2+\mathrm{abs}_1(c_2)r_1+r_1r_2$
+with $\mathrm{abs}_1(c) := |\operatorname{Re}c|+|\operatorname{Im}c|\ge|c|$; the inverse uses $|1/(c+\epsilon)-1/c|\le
+r/(\mathrm{lo}(\mathrm{lo}-r))$ for $|\epsilon|\le r$, with $\mathrm{lo} := \max(|\operatorname{Re}c|,|\operatorname{Im}c|)\le|c|$ and
+$\mathrm{lo}>r$; moduli are bounded by exact integer square roots; all predicates (containment, disjointness, signs) compare
+squared distances exactly. No floating-point number and no built-in interval or elementary function of the computer algebra
+system enters any bound; floating point is used only to choose the number of series terms, as a first guess of integer
+square roots (which is then corrected exactly), and for printing.
+
+\emph{Elementary functions} of exact arguments are computed by series in exact rational arithmetic with explicit
+remainders: $\pi$ by Machin's formula (alternating series); $\exp y$ for $|y|<1/4$ with remainder $2|y|^{J+1}/(J+1)!$, after
+halving, then squaring; $\cos$ and $\sin$ by alternating series with decreasing terms ($z^2<(2j+1)(2j+2)$) after reduction by a
+ball of $\pi$, the radius of a real argument being propagated by $1$-Lipschitz continuity; $\log x = k\log2+2\operatorname{artanh}z$
+with $|z|\le1/3$ and tail $|z|^{2J+3}/((2J+3)(1-z^2))$; on complex balls, $|\re^{c+\epsilon}-\re^c|\le|\re^c|(\re^{|\epsilon|}-1)$.
+
+\emph{Taylor models.} A Taylor model $\{P,r\}$ of degree $n$ is a polynomial $P(s) = \sum_{k\le n}p_ks^k$ with exact dyadic
+coefficients (integer mantissas with a common binary exponent) and an exact rational $r\ge0$; it stands for every function $f$
+holomorphic on a neighbourhood of the closed unit disc with $|f(s)-P(s)|\le r$ there. The norm $\|P\| := \sum_k\mathrm{abs}_1(p_k)$
+bounds $\sup_{|s|\le1}|P|$. Sums add remainders; the product remainder is $\|P_A\|r_B+\|P_B\|r_A+r_Ar_B$ plus the $\ell^1$ norm of
+the truncated coefficients of degree $>n$ plus the rounding of the mantissas. The conjugate model, with conjugated coefficients
+and the same $r$, encloses $f^*(s) := \overline{f(\bar s)}$, which is holomorphic and equals $\overline{f(s)}$ for real $s$; hence
+$(F\pm F^*)/2$ and $(F-F^*)/2\ri$ are Taylor models of holomorphic functions equal to $\operatorname{Re}f$ and $\operatorname{Im}f$ on the
+real segment. The exponential is $\exp f = \re^{c_0}\big(\exp((f-c_0)/2^k)\big)^{2^k}$ with tail $x^{J+1}\re^x/(J+1)!$; the
+logarithm $\log(1+x)$ is the principal branch for $\|x\|\le15/16$, with tail $\|x\|^{J+1}/((J+1)(1-\|x\|))$; evaluation at $s$ is
+allowed only for $|s|\le1$ (checked exactly).
+
+\begin{lem}[inclusion]\genusstatus{AI-verified, awaiting human check}\label{lem:E6Iballs}
+Each ball operation returns a ball containing the result of the exact operation for all arguments in the argument balls; each
+Taylor-model operation returns a model that encloses the result of the exact operation for all functions enclosed by the
+arguments. If $\{P,r\}$ encloses $f$, $f(0) = 0$ and $P(0) = 0$, then $\{P(s)/s,r\}$ encloses $f(s)/s$; without the conditions,
+$\{(P(s)-P(0))/s,2r\}$ encloses $(f(s)-f(0))/s$.
+\end{lem}
+
+\begin{proof}
+The ball formulas follow from the triangle inequality and the bounds $\mathrm{abs}_1(c)\ge|c|$, $\mathrm{lo}\le|c|$; rounding only
+enlarges the disc. For Taylor models, $(P_A+R_A)(P_B+R_B) = P_AP_B+P_AR_B+P_BR_A+R_AR_B$ with $|R_A|\le r_A$, $|R_B|\le r_B$ on
+the disc, and $\|\cdot\|$ bounds the supremum; the series remainders are the standard Lagrange or geometric bounds. For the
+division, $h := f-P$ is holomorphic with $|h|\le r$ on the closed disc and $h(0) = 0$, so $|h(s)/s|\le r$ by the maximum principle
+(Schwarz's lemma); in general $|h(s)-h(0)|\le2r$.
+\end{proof}
+
+The division by $s$ is used only in the start regime, for $F = \log(1+Rs\mathsf V_b(Rs)/\Lambda_0)$, where $F(0) = 0$ holds for every enclosed
+function and the model has $P(0) = 0$ exactly (checked).
+
+\subsection{The coefficients}\label{app:coef}
+
+The tracker reads $a_m(t) = B_{m,0}+\sum_{M=1}^{K_m}\big(B_{m,M}\re^{Mt}+\overline{B_{m,M}}\re^{-Mt}\big)$ from balls of the
+$B_{m,M}$, $0\le M\le K_m$ ($1178$ balls, with $B_{7,0} = 2916$ exactly and $K_7 = 0$). By \Cref{lem:E6Isamedisc} these balls
+contain the exact coefficients of $D$. The exact coefficients were computed (\texttt{exact-coef.wls}) modulo five primes
+$p\equiv1\pmod{1728}$ below $2^{26}$, by evaluation at the $1728$-th roots of unity under the $24$ embeddings of $\zeta_{72}$ and an
+exact inverse transform (no aliasing occurs since every exponent of $\mathsf y = \re^{t/3}$ is at most $852<864$ in absolute value),
+followed by the Chinese remainder theorem with a rigorous coordinate bound ($2^{105.4}$ against the product $2^{130}$ of the
+primes); the containment test (\texttt{exact-cert.wls}, $23$ checks) found every exact value inside its ball, with largest
+ratio $|B-\text{centre}|/\text{radius} = 3.4\cdot10^{-20}$, and excluded $171$ of $171$ Galois conjugates and $247$ of $247$
+balls of a perturbed file (controls). The exponent bounds $K_m = (284,246,208,169,129,88,46,0)$ are sharp and two-sided: $K_m$
+is the sum of the $7-m$ largest levels $46,42,41,40,39,38,38$. (A comment in \texttt{e6-def.wl} gives the stale formula
+$284-38m$ and a one-sided bound; the file was not edited, to keep its hash, and the correct statement is the one above.) The
+balls were first produced by a different, rigorous route (ball expansion of the product over the roots for $m = 0$, and a
+discrete Fourier transform of point enclosures for $1\le m\le6$), whose argument for $a_7$ was circular; that route is
+superseded by the exact certificate. The scripts of the exact certificate are runnable entries of the package; re-run from it, they
+reproduced the exact discriminant \texttt{e6-disc-exact.m}, the five residue files and \texttt{e6-coef-exact.m} byte for byte, with all
+checks passed (\Cref{rmk:E6Iverification}(g)).
+
+\subsection{Root enclosures}\label{app:roots}
+
+\emph{Coefficient models.} On a subinterval, $a_m(t_m+\rho s) = \sum_Mw_M\sum_j(M\rho s)^j/j!$ with $w_M = B_{m,M}\re^{Mt_m}$ (in
+balls), truncated at degree $n = 40$ with remainder $\sum_M|w_M|(|M|\rho)^{n+1}\re^{K_m\rho}/(n+1)!$, the Taylor remainder of the
+exponential; this needs $\rho\ge0$, which is checked.
+
+\emph{Root models.} Each root is enclosed in the variable $L = \log u$: $g(L,s) := \sum_mA_m(s)\re^{mL}$, with the coefficient
+models $A_m$. A polynomial predictor $P(s)$ and a polynomial preconditioner $C(s)$ are computed non-rigorously (series Newton
+iteration); they are then rounded to exact data, and every bound below is computed for these exact $P$ and $C$.
+
+\begin{lem}[Krawczyk test and counting]\genusstatus{AI-verified, awaiting human check}\label{lem:E6IKrawczyk}
+Let $\varepsilon>0$, and let $\eta$ and $\kappa$ be such that $|C(s)g(P(s),s)|\le\eta$ and $|1-C(s)\partial_Lg(L,s)|\le\kappa$ for
+all $|s|\le1$ and all $|L-P(s)|\le\varepsilon$. If $\eta+\kappa\varepsilon<\varepsilon$, then for every $s$ with $|s|\le1$ the function
+$g(\cdot,s)$ has exactly one zero $L(s)$ with $|L(s)-P(s)|\le\varepsilon$; it satisfies $|L(s)-P(s)|\le\eta+\kappa\varepsilon$ and
+$\partial_Lg(L(s),s)\ne0$, and $s\mapsto L(s)$ is holomorphic for $|s|<1$ and continuous for $|s|\le1$. If, moreover, seven such
+zeros $L_1,\dots,L_7$ satisfy $\re^{L_a(s_0)}\ne\re^{L_b(s_0)}$ for $a\ne b$ at one point $s_0$, then the $\re^{L_b(s)}$ are, for every
+$|s|\le1$, the seven roots of $D(\cdot\,;t_m+\rho s)$, all simple.
+\end{lem}
+
+\begin{proof}
+Fix $s$ and put $N(L) := L-C(s)g(L,s)$, holomorphic on a neighbourhood of the closed disc $\bar{\mathbb D}(P(s),\varepsilon)$, with
+$|N'|\le\kappa<1$ there. By the mean value inequality on the convex disc, $N$ is $\kappa$-Lipschitz, and
+$|N(L)-P(s)|\le|N(P(s))-P(s)|+\kappa|L-P(s)|\le\eta+\kappa\varepsilon<\varepsilon$; so $N$ maps the disc into itself and is a contraction,
+with one fixed point. Since $|1-C\partial_Lg|<1$, $C(s)\ne0$ and $\partial_Lg\ne0$ on the disc; so the fixed points of $N$ are
+exactly the zeros of $g(\cdot,s)$ in the disc, and they are simple. The holomorphic implicit function theorem gives
+holomorphy in $s$. For the counting: the set of $s$ where $\re^{L_a(s)} = \re^{L_b(s)}$ is closed, and it is open because a
+simple root has a unique continuation near any point; the closed unit disc is connected, so the set is empty once it misses
+$s_0$. Thus the seven values are distinct roots for every $s$; since $D(\cdot\,;t)$ has degree $7$ with $a_7 = 2916$
+(\Cref{lem:E6Isamedisc}), they are all the roots.
+\end{proof}
+
+In the code, $\eta$ is the norm of the Taylor model of $Cg(P,\cdot)$ and $\kappa$ that of $1-C\,\partial_Lg$ over the tube
+$P+\varepsilon\bar{\mathbb D}$, where $\re^{m(P+\epsilon)} = \re^{mP}w$ with $|w-1|\le\re^{m\varepsilon}-1$. The tube radius is below
+$1/16<\pi$, so a tube never contains two lifts of one root; distinctness at $s_0 = -\tfrac12$ is certified by balls whose
+exponentials are disjoint, i.e.\ by checking that the balls of different labels are disjoint modulo $2\pi\ri\bbZ$.
+
+\begin{lem}[boundary lemma]\genusstatus{AI-verified, awaiting human check}\label{lem:E6Iboundary}
+Let $t_{\rm b}$ be a common end point of two consecutive subintervals (or pieces), and for each label $b$ let $\mathbb E^-_b$ and
+$\mathbb E^+_b$ be balls of radii $r^\pm_b$ containing the values at $t_{\rm b}$ of the logarithms $\ell^-_b$ and $\ell^+_b$ enclosed on
+the two sides. Suppose that $\mathbb E^-_b\cap\mathbb E^+_b\ne\emptyset$ and $r^-_b+r^+_b<1$ for every $b$, that $\mathbb E^-_b$ is
+disjoint from $\mathbb E^+_c+2\pi\ri\bbZ$ for $b\ne c$, and that the seven roots $\exp\ell^+_c(t_{\rm b})$ are distinct. Then
+$\ell^-_b(t_{\rm b}) = \ell^+_b(t_{\rm b})$ for every $b$: the labels and the branches of the logarithms continue across $t_{\rm b}$.
+\end{lem}
+
+\begin{proof}
+The seven distinct values $\exp\ell^+_c(t_{\rm b})$ are all the roots of $D(\cdot\,;t_{\rm b})$, and $\exp\ell^-_b(t_{\rm b})$ is a root;
+so $\exp\ell^-_b(t_{\rm b}) = \exp\ell^+_c(t_{\rm b})$ for some $c$, and the disjointness hypothesis forces $c = b$. Then
+$\ell^-_b(t_{\rm b})-\ell^+_b(t_{\rm b})\in2\pi\ri\bbZ$ has modulus at most $2(r^-_b+r^+_b)<2<2\pi$, hence vanishes.
+\end{proof}
+
+The lemma is applied at every subinterval boundary inside a job, at every boundary between pieces in the assembly, at the
+hand-over $t = R/2$ from the start regime, and at $t = 5/4$.
+
+\subsection{Event functions and the decision procedure}\label{app:decide}
+
+Every event function is the real or imaginary part, on the real segment, of a Taylor model of a holomorphic function built from
+the certified models $L_b$ by $+$, $-$, $\times$, conjugation and real or imaginary parts: the functions
+$\operatorname{Im}(\ell_a-\ell_b)-2\pi n$, the crossing functions $c$, the feet $f$ and $f-\mathsf l$, the turns $T$, and
+$\operatorname{Re}(\ell_a-\ell_b)$. Write $H = \{P_H,r_H\}$ for such a model with real coefficients and $h$ for the function.
+
+\begin{lem}[decision procedure]\genusstatus{AI-verified, awaiting human check}\label{lem:E6Idecide}
+For $s\in[-\tfrac12,\tfrac12]$, $h(s)\in P_H(s)+[-r_H,r_H]$ and $|h'(s)-P_H'(s)|\le r_H/(1-|s|)\le2r_H$. Consequently, on a
+segment $[s_a,s_b]\subset[-\tfrac12,\tfrac12]$: (i) if the range of $P_H$ on $[s_a,s_b]$, widened by $r_H$, excludes $0$, then $h$
+has no zero there (\emph{exclusion}); (ii) if $h(s_a)$ and $h(s_b)$ have certified opposite signs and the range of $P'_H$,
+widened by $2r_H$, excludes $0$, then $h$ has exactly one zero in $(s_a,s_b)$, it is simple, and the sign of $h'$ there is
+certified (\emph{unique zero}); the zero is then enclosed by bisection on certified signs.
+\end{lem}
+
+\begin{proof}
+The function $h-P_H$ is the real part (or imaginary part) on the real axis of a holomorphic function $\varphi$ with $|\varphi|\le r_H$
+on the closed unit disc; Cauchy's inequality on the disc of radius $1-|s|$ about $s$ gives $|\varphi'(s)|\le r_H/(1-|s|)$. Then (i)
+is clear, and (ii) follows from the intermediate value theorem and strict monotonicity.
+\end{proof}
+
+The procedure \texttt{VTCDecide} cuts a segment into pieces that tile it exactly; each piece is excluded or carries a
+certified unique zero, or is \emph{undecided}, in which case the subinterval fails and the step is halved. The ranges of
+polynomials on segments are computed by re-centring the exact polynomial and taking $\ell^1$ bounds. (The procedure never
+certifies a zero that lies exactly on a dyadic bisection point or at $s = \pm\tfrac12$; such a case would only make the run
+fail. It did not occur.)
+
+\subsection{Same-argument events}\label{app:samearg}
+
+For a pair $a<b$ in the tracker order, $\arg u_a = \arg u_b$ if and only if $\operatorname{Im}(\ell_a-\ell_b)\in2\pi\bbZ$; shifting
+one logarithm by $2\pi\ri K$ only shifts the integer, so the event set does not depend on the lifts. On each segment the
+certified range $[x,y]$ of $\operatorname{Im}(\ell_a-\ell_b)$ is computed, and every $n$ with $2\pi n\in[x,y]$ is examined: $n$ runs
+from $\lfloor\min(x/2\pi_{\rm lo},x/2\pi_{\rm hi})\rfloor-1$ to $\lceil\max(y/2\pi_{\rm lo},y/2\pi_{\rm hi})\rceil+1$, where
+$[\pi_{\rm lo},\pi_{\rm hi}]$ is the ball of $\pi$ (this covers every needed $n$, since $x/2\pi$ is monotone in $\pi$). For each
+$n$, $\operatorname{Im}(\ell_a-\ell_b)-2\pi n$ is excluded or has a certified unique zero (\Cref{lem:E6Idecide}). At a zero the
+\emph{inner} value is the one of smaller modulus, certified by the sign of $\operatorname{Re}(\ell_a-\ell_b)$ on the zero's
+enclosure (so the moduli are distinct, and $u_{\rm inner}$ lies on the segment $[0,u_{\rm outer}]$); the \emph{direction} is the
+certified sign of $\frac{\rd}{\rd t}\operatorname{Im}(\ell_a-\ell_b)$. Distinctness of the roots follows as well: $u_a = u_b$ would
+need both $\operatorname{Im}(\ell_a-\ell_b)\in2\pi\bbZ$ and $\operatorname{Re}(\ell_a-\ell_b) = 0$.
+
+\subsection{Taut strings}\label{app:strings}
+
+\emph{Obstacles.} The obstacles are all lifts $(c,n)$ of all seven values, $n\in\bbZ$; the origin $\Lambda = 0$ sits at
+$\operatorname{Re}\log\Lambda = -\infty$; the half-plane to the right of the far end \eqref{eq:E6Ifarend} contains no obstacle.
+The start of a string is an obstacle for every edge of the string that does not end at it. (On the second edge, which starts at
+the first bend, the crossing function of the start equals the turn $T$ at the first bend identically, so there the
+condition coincides with (B2).) The far end \eqref{eq:E6Ifarend} coincides with the definition of the classes construction,
+$\max(\log50+\max_j\operatorname{Re}\ell_j,\operatorname{Re}e_{\rm b}+1)$ for the last bend $e_{\rm b}$, because
+$\operatorname{Re}e_{\rm b}\le\max_j\operatorname{Re}\ell_j$ and $\log50>1$.
+
+\emph{Conditions.} For an edge $[A,B]$ and an obstacle $O$, $O\in[A,B]$ if and only if $c = 0$ and $0\le f\le\mathsf l$. On a piece, the
+pair is \emph{excluded} if $c\ne0$, or $f<0$, or $f>\mathsf l$ on the whole piece; an \emph{insert} event is a certified unique zero of
+$c$ with $0<f<\mathsf l$ on its enclosure. Two distinct obstacles never coincide (the roots are distinct). An obstacle whose certified
+box misses the bounding box of the edge cannot touch it; since the obstacle set is invariant under translation by $2\pi\ri$, the
+boxes and the lift range of \Cref{app:samearg} enumerate all candidates. At a bend $V_k$ that is not a hairpin, the condition is
+$\mathrm{side}\cdot T>0$; a \emph{release} event is a certified zero of $T$ with $\cos>0$ (the two edges point in the same
+direction) at which $T$ had the sign of the side before the zero ($\mathrm{dir} = -\mathrm{side}$). A zero of $T$ with $\cos<0$
+is a \emph{hairpin passage}; it coincides with an insert at a neighbouring edge and is processed together with it. A zero of
+$T$ with $\mathrm{dir} = \mathrm{side}$ means that the bend was not taut before the zero; it is called a \emph{tauten} zero and
+makes the list invalid, unless it is the expected zero of a bend inserted by the job itself (see below).
+
+\emph{Evolution.} At an insert, the obstacle is inserted at the crossed edge with $\mathrm{side} := $ the sign of $c$ before the
+crossing; the turn of the new bend is identically $-c$, so its only zero at the event is the expected tauten zero. At a
+release, the bend is removed; afterwards the crossing function of the released obstacle on the new edge is identically $-T$.
+After an event the list is re-checked on the rest of the subinterval, ignoring exactly the one expected zero; any other event
+whose time enclosure meets that of the processed event is refused, since its order would not be certified. Events with
+pairwise disjoint time enclosures are ordered; overlapping events are refused, except the hairpin passage with its insert and
+the group at $t_*$ (\Cref{app:tstar}). By \Cref{lem:E6Itaut}, these rules carry the class of each string from the start to the
+end of a job; the classes are carried across jobs only through the exact equality of the bend lists at every boundary, checked
+by the assembly.
+
+\emph{Completeness.} The conditions checked are those of \Cref{rmk:E6Iconditions}: (A) for the $21$ pairs and all $n$; (B0)
+through the far-end specification (\Cref{app:tstar}); (B1) for every (edge, obstacle) pair, all labels, all lifts, the start
+included; (B2) at every non-hairpin bend. In fixed mode on $[5/4,6]$ the lists are the canonical ones, with the $29$
+non-hairpin bends and the three hairpins of \Cref{thm:E6Istab}, and every (edge, obstacle) pair that survives the box filter is
+decided; for $t\ge5$ the relevant pairs are the $676+18$ pairs of \Cref{thm:E6Istab}.
+
+\subsection{The start regime}\label{app:start}
+
+At $t = 0$, $D(\Lambda;0) = 2916(\Lambda-2)^4(\Lambda+2)^3$: the roots form a cluster of $k = 4$ at $\Lambda_0 = 2$ (labels $1,1',1'',3$)
+and of $k = 3$ at $\Lambda_0 = -2$ (labels $2,2'',2'$). In the scaled variable $\mathsf v := (\Lambda-\Lambda_0)/t$,
+\[
+D(\Lambda_0+t\mathsf v;t) \;=\; \sum_{j,i\ge0}e_{j,i}\,\mathsf v^jt^{i+j},\qquad e_{j,i} := \text{the coefficient of }t^i\text{ in }
+\sum_m\binom mj\Lambda_0^{m-j}a_m(t).
+\]
+Let $x_0$ be the point of the torus with coordinates $(\bra\alpha_k,x_0\ket)_k = 2\pi\ri(0,-\tfrac16,0,-\tfrac16,0,-\tfrac16)$ for
+$\Lambda_0 = 2$ and $2\pi\ri(-\tfrac1{12},0,-\tfrac14,0,-\tfrac1{12},0)$ for $\Lambda_0 = -2$ (the points $X'_0$ and $X'_{-1}$ of the
+orbifold-point data of \Cref{ssec:E6Ilambda}), and let $\Phi(x_0)$ be the set of roots $\beta$ with $\re^{\bra\beta,x_0\ket} = 1$.
+
+\begin{lem}[the start regime]\genusstatus{AI-verified, awaiting human check}\label{lem:E6Istart}
+For each cluster, $e_{j,i} = 0$ whenever $i+j<k$. Hence $\mathsf Q(\mathsf v;t) := t^{-k}D(\Lambda_0+t\mathsf v;t)$ is a polynomial
+in $\mathsf v$ with coefficients holomorphic in $t$ near $0$, and $\mathsf Q(\mathsf v;0) = \sum_{i+j = k}e_{j,i}\mathsf v^j$ is the
+edge polynomial. Moreover $\mathsf Q(\mathsf v;0) = (-1)^kP_0\prod_{l = 1}^k(a_l\mathsf v+b_l)$, where
+$P_0 = \prod_{\beta\notin\Phi(x_0)}(1-\re^{\bra\beta,x_0\ket})\ne0$ and $a_l,b_l$ are the derivatives in $\Lambda$ and $t$ at
+$(\Lambda_0,0)$ of the local coordinate $\zeta_l$ of the proof, so that $-b_l/a_l$ is the first-order slope of the critical value on
+the wall of the $l$-th root of $\Phi(x_0)$. The leading coefficient is $2916\cdot4^3 = 186624$ at $\Lambda_0 = 2$ and
+$2916\cdot4^4 = 746496$ at $\Lambda_0 = -2$.
+\end{lem}
+
+\begin{proof}
+First proof (by hand, with exact hypotheses). Let $y(\Lambda,t) := \mathbf y_{X(t)}(\Lambda) = Y(X(t))-\Lambda e_3\in\bbC^6 = \bbT/W$ (\Cref{ssec:E6Ilambda}), so
+that $D = \mathrm{Disc}\circ y$ (\Cref{lem:E6Isamedisc}). (A1) $Y(x_0) = y(\Lambda_0,0)$: these are identities in
+$\bbQ(\zeta_{72})$. (A2) The roots $\beta$ with $\re^{\bra\beta,x_0\ket} = 1$ form
+$\Phi(x_0) = \pm\{\tilde\alpha,\alpha_5,\alpha_1,\alpha_3\}$ (type $4A_1$) and $\pm\{\alpha_6,\alpha_2,\alpha_4\}$ (type $3A_1$),
+mutually orthogonal. (A3) $|W\cdot x_0| = 3240 = 51840/16$ and $6480 = 51840/8$, so the stabiliser $W_{x_0}$ has order $2^k$ and is
+generated by the $k$ commuting reflections. The quotient map $\bbT/W_{x_0}\to\bbT/W$ is a local biholomorphism at the image of $x_0$,
+and near $x_0$ the coordinates of $\bbT/W_{x_0}$ are $\zeta_l = z_l^2$ ($1\le l\le k$) and $w$, where $z_l$ is a coordinate transverse to
+the wall of $\beta_l$; in them $\mathrm{Disc} = (-1)^k\prod_l\zeta_l\cdot U$ with $U(x_0) = P_0\ne0$. Each $\zeta_l(y(\Lambda,t))$ is
+holomorphic in $(\Lambda,t)$ and vanishes at $(\Lambda_0,0)$, so it is $O(t)$ uniformly for bounded $\mathsf v$ when
+$\Lambda = \Lambda_0+t\mathsf v$. Hence $D(\Lambda_0+t\mathsf v;t) = O(t^k)$, which is the vanishing. The first-order expansion
+$\zeta_l(\Lambda_0+t\mathsf v,t) = t(a_l\mathsf v+b_l)+O(t^2)$ gives the factorisation of $\mathsf Q(\mathsf v;0)$. The hypotheses
+(A1)--(A3) are checked exactly by \texttt{start-theory.wls} (rational and cyclotomic arithmetic; $|W\cdot\xi| = 51840$ checks the
+orbit enumeration).
+
+Second proof (machine-certified). \texttt{exact-start-check.wls} computes the $e_{j,i}$ with $i+j<k$ from the exact coefficients
+$B_{m,M}$ ($6$ of them at $\Lambda_0 = -2$, $10$ at $\Lambda_0 = 2$) and finds them all exactly $0$, and computes the exact edge
+polynomials, whose roots are the slopes.
+
+The leading coefficient $e_{k,0}$ is the coefficient of $(\Lambda-\Lambda_0)^k$ in $D(\Lambda;0)$, i.e.\ $2916(\Lambda_0-\Lambda'_0)^{7-k}$,
+$\Lambda'_0$ the other cluster point.
+\end{proof}
+
+\emph{What \texttt{vtrack-start.wls} and \texttt{start-theory.wls} certify} on $(0,R/2]$, $R = 1/500$, with Taylor models in
+$s = t/R$ on $|s|\le1$ and decisions on $s\in(0,\tfrac12]$: (1) the Krawczyk test (\Cref{lem:E6IKrawczyk}, in the variable
+$\mathsf v$)
+for each cluster root $\mathsf v = \mathsf V_b(t)$ of $\mathsf Q(\cdot\,;t)$, as a Taylor model in $s$, so that
+$u_b(t) = \Lambda_0+t\mathsf V_b(t)$ are simple roots; the dropped coefficients
+$e_{j,i}$, $i+j<k$, are $0$ by \Cref{lem:E6Istart} (the script itself checks only the necessary condition that their balls
+contain $0$); (2) the label identification: the wall slopes $-b_l/a_l$, computed from the first-order local model in ball
+arithmetic, are such that the slope of the wall of each label meets the certified ball $\mathsf V_b(0)$ of that label and misses the
+others of its cluster (controls: the walls of $1'$ and $1''$ exchanged, of $2''$ and $2'$ exchanged, are refused); the local
+model is checked quantitatively, the exact leading coefficients $186624$ and $746496$ lying in balls of radius about $10^{-81}$;
+(3) the principal branch: $\ell_b = \log2+\pi\ri\sigma_b+F_b$ with $F_b = \log(1+Rs\mathsf V_b(Rs)/\Lambda_0)$, $\|Rs\mathsf V_b/\Lambda_0\|\le0.419<15/16$
+and the sign of $\operatorname{Im}\mathsf V_b$ certified constant on the cluster at $-2$, so $\ell_b = \operatorname{Log}u_b$ on $(0,R/2]$;
+(4) no same-argument event on $(0,R/2]$: writing $\operatorname{Im}(\ell_a-\ell_b)-2\pi n = \operatorname{Im}(F_a-F_b)+\pi c_n$ with
+$c_n = \sigma_a-\sigma_b-2n\in\bbZ$, the pairs from different clusters have $c_n$ odd and $|\operatorname{Im}(F_a-F_b)|<\pi$, and
+the pairs in one cluster have $c_n\ne0$ excluded in the same way and, for the one $n$ with $c_n = 0$,
+$\operatorname{Im}(F_a-F_b) = s\operatorname{Im}(\tilde F_a-\tilde F_b)$ with $\tilde F := F/s$ (\Cref{lem:E6Iballs}), certified of one
+sign on $[0,\tfrac12]$; (5) the straight strings are valid: the far end has the height index of the start's lift
+($k_0-\sigma-2n_{\rm st} = 0$), and no obstacle $(c,n)$, $n\in\bbZ$, meets any of them (the obstacles of the start's own cluster at the
+start's lift after division by $s$); (6) the balls at $t = R/2 = 1/1000$, handed to the first job by \Cref{lem:E6Iboundary}.
+The theory script binds its result to the start output by the hash of the latter. In the final run the start made $50$ checks
+and the theory $25$, with no failure; the minimal values of $|c|$ along the straight strings were between $0.056$ and $1.5$.
+
+\subsection{The rule at \texorpdfstring{$t_*$}{t*}}\label{app:tstar}
+
+At $t_*\approx0.5019292$ the real parts of $\ell_1$ and $\ell_{1'}$ cross. Two things happen at that instant: the label of the
+far end switches from $1$ to $1'$, and in the strings $2$, $2''$, $2'$, $1'$ the obstacles $(1,2)$ and $(1',-1)$ cross the edge
+$[(1',0),(1,1)]$ simultaneously. The second fact is an identity.
+
+\begin{lem}[two-label identity]\genusstatus{AI-verified, awaiting human check}\label{lem:E6Itwolabel}
+Let $a,b$ be two labels, $\delta := \ell_b-\ell_a$ and $x := \operatorname{Re}\delta$, and let $A$, $B$, $O$ be lifts of $\ell_a$ or $\ell_b$,
+with $A$ a lift of $\ell_a$: $B-A = e_1\delta+2\pi\ri m_1$ and $O-A = e_2\delta+2\pi\ri m_2$ with $e_1,e_2\in\{0,1\}$ and
+$m_1,m_2\in\bbZ$. Then
+\[
+\operatorname{Im}\big[(O-A)\overline{(B-A)}\big] \;=\; 2\pi\,k\,x,\qquad k := m_2e_1-m_1e_2\in\bbZ ,
+\]
+identically in $t$. The same formula holds for every turn whose three vertices are lifts of $\ell_a$ or $\ell_b$.
+\end{lem}
+
+\begin{proof}
+$(e_2\delta+2\pi\ri m_2)(e_1\bar\delta-2\pi\ri m_1) = e_1e_2|\delta|^2+4\pi^2m_1m_2-2\pi\ri m_1e_2\delta+2\pi\ri m_2e_1\bar\delta$, whose
+imaginary part is $2\pi(m_2e_1-m_1e_2)\operatorname{Re}\delta$.
+\end{proof}
+
+For the edge $[(1',0),(1,1)]$ ($a = 1'$, $b = 1$) one finds $k = +1$ for $(1,2)$ and $k = -1$ for $(1',-1)$; both crossing functions
+vanish exactly when $\operatorname{Re}\ell_1 = \operatorname{Re}\ell_{1'}$, which is also where the far end switches. The rule of the
+reviewed tracker (version $3$) handles this case and refuses every other coincidence.
+
+\emph{The far end.} On each subinterval the candidates for the label of the far end are the labels whose upper bound of
+$\operatorname{Re}\ell$ is at least $M$, the largest lower bound; every other label lies strictly below the maximum. With one
+candidate, the label is unique on the segment (\emph{unique by box}). With exactly two candidates $a,b$, the procedure of
+\Cref{lem:E6Idecide} is applied to $h := \operatorname{Re}(\ell_a-\ell_b)$: if $h$ has a certified constant sign, the maximum is
+certified on the whole segment (\emph{unique by sign}); if it has exactly one certified zero $s^*\in[z_{\rm lo},z_{\rm hi}]$, with the
+signs of all other pieces checked ($-\mathrm{dir}$ before, $\mathrm{dir}$ after), the far end is that of the first label on
+$[-\tfrac12,s^*]$ and of the second on $[s^*,\tfrac12]$ (\emph{switch}), and it is continuous at $s^*$. Anything else (three
+candidates, undecided, two zeros) fails the subinterval. Only the last edge and the last turn of a string depend on the far end;
+in the switch case they are checked with the far end of the first label on $[s_a,\min(s_b,z_{\rm hi})]$ and of the second on
+$[\max(s_a,z_{\rm lo}),s_b]$, so every point is checked with its true far end, and on $[z_{\rm lo},z_{\rm hi}]$ only exclusions are
+accepted. A switch moves the far end continuously inside the obstacle-free half-plane and changes no bend list.
+
+\emph{The group insert.} If the first events of a string on a subinterval are $k\ge2$ inserts on one edge whose end points and
+obstacles are all lifts of the same two labels (checked from the identifiers), then: each $k_i$ of \Cref{lem:E6Itwolabel} is
+computed exactly and must be nonzero; $x = \operatorname{Re}(\ell_b-\ell_a)$ must have exactly one certified zero $s^*$ on the
+segment, so that every $c_i = 2\pi k_ix$ vanishes there and only there and changes sign; $0<f_i<\mathsf l$ on the zero's enclosure, so
+each obstacle is in the open edge at $s^*$; the ranges of $f_i/\mathsf l$ must be pairwise disjoint, which certifies their order along the
+edge; the side of each, $\operatorname{sign}(k_i)$ times the sign of $x$ before $s^*$, must agree with the side certified for that
+event, and each event's enclosure must meet that of $s^*$. The group is complete: every obstacle touching the open edge at $s^*$
+is a certified event of that edge whose enclosure contains $s^*$, and any other event in the group's enclosure makes the job
+fail. The obstacles are then inserted in foot order with these sides, as one string event. In the re-check of the new list, each
+new bend has neighbours that are lifts of the same two labels, so its turn is $2\pi k'x$ with only the zero $s^*$; exactly these
+$k$ expected tauten zeros are ignored, each must be found exactly once, and every other condition of the new list is certified
+on the rest of the segment. The new list is only claimed after $s^*$.
+
+\emph{Tests.} On the control interval $[\tfrac{49693}{100000},\tfrac{50693}{100000}]$ the rule certified, in one subinterval
+of length $1/100$, the switch at $t\in[0.501929247986907,0.501929247986916]$ and the group insert of $(1,2)$ then $(1',-1)$
+(sides $+1$, $-1$; feet $0.36103$ and $0.63897$ of the edge) in the four strings, ending in the lists of the classes
+construction at $t = 11/20$; the previous version refused that interval. Three controls stopped with the stated reason: a third
+obstacle added to the group (not lifts of two labels), a far-end decision with a tangency, and one with an undecidable sign. On
+$[\tfrac{47}{100},\tfrac{11}{20}]$ the job needed $8$ subintervals, all of length $1/100$, against $660$ (with steps down to
+$10^{-65}$) for the previous version, which stopped at $t_*$. All $19$ job results common to versions $2$ and $3$ are identical.
+
+\subsection{Jobs, assembly, and the hash binding}\label{app:assembly}
+
+\emph{A job} validates its arguments (exact rationals $0<T_1<T_2$, exact positive $\rho$, integer degree and precision, known
+options, existing files; otherwise it stops without result), hashes (SHA-256) every file it loads and the coefficient file
+\emph{before} loading them and again when writing the result (a difference makes the result fail), writes a checkpoint after
+every subinterval carrying the full argument signature (a checkpoint written with other arguments is moved aside), and runs, on
+each subinterval: the coefficient models, the seven root models, the continuity with the previous subinterval
+(\Cref{lem:E6Iboundary}), the distinctness of the roots, the same-argument events, the far-end specification, and the string
+conditions in the mode of the job. Its result records the status (certified, event found, failed, timeout), the certified
+subintervals, the events with their enclosures, the bend lists at start and end, the balls at start and end, the parameters and
+the hashes.
+
+\emph{The assembly} reads the start regime, the theory result and all job results, and certifies $(0,T_0]$ exactly when all of
+the following checks pass:
+\ben
+\item[(a)] \emph{manifest}: every piece recorded the hashes of the reviewed code and of the coefficient file, equal to those of the
+files next to the assembler; the coefficient file is the certified one, the definitions file is the reviewed one (the file used
+for \Cref{thm:E6Istab}), and the stage-1 list is the frozen one; the degree and the precision are as planned ($n = 40$ and
+$400$ bits for the jobs, $n = 30$ for the start); the assembler's own files are re-hashed at the end;
+\item[(b)] every job is certified, and its subintervals chain exactly from $T_1$ to $T_2$;
+\item[(c)] the pieces tile $(0,T_0]$ exactly;
+\item[(d)] at every boundary: \Cref{lem:E6Iboundary} holds; the later piece starts from the bend lists with which the earlier one
+ended; at $R/2$ the lists are empty; the switch from evolve to fixed is exactly at $5/4$, where the lists are canonical, and every
+fixed piece starts from the canonical lists;
+\item[(e)] events: the same-argument events have certified moduli and pairwise disjoint enclosures, and their ordered list (pair,
+inner value, direction) equals the stage-1 list; the string events of each string are pairwise disjoint in time; there is no
+string event in a fixed piece;
+\item[(f)] the start result is valid, ends exactly at $R/2$, and is bound by its hash to a theory result that passed all checks
+and identified the labels;
+\item[(g)] the link: the bounds file and \texttt{asym-match.wl} are those of \Cref{lem:E6Iencl} (by hash), the marks and the
+vector $d$ agree exactly with the bounds file, the lifts are \eqref{eq:E6IN}, $t_1$ is a piece end point, and the test of
+\Cref{lem:E6Iencl}(c) accepts the balls of the piece ending at $t_1$ and of the piece starting there;
+\item[(h)] built-in controls, run with the same check functions on altered copies of the real data, are all refused: two labels
+swapped at a boundary (two cases), a ball moved by $2\pi\ri$, altered start lists, a piece with another coefficient hash, a piece
+with another \texttt{vt-events.wl}, a job with its first subinterval removed, a duplicated event, a reference event with its
+direction flipped, a theory result for another start file, and, for the link, two labels swapped, a ball on another lift and a
+wrong lift integer.
+\een
+The certificate is the file \texttt{assembly.m} with ``certified'' $\to$ True, and the last line \texttt{CERTIFIED: (0, 6]} of
+the assembly log. The assembler deletes the previous \texttt{assembly.m} first, and any violated contract in the arithmetic
+aborts the whole run before a result is written. The run bundle adds a manifest of all its files and a verdict script that
+accepts only when the assembly is certified on $(0,6]$ with the link at $t_1 = 5$, every file of the manifest matches, and every
+code file matches the reviewed code's list of hashes.
+
+\emph{The hash binding} closes the gap between the mathematics and the files: each piece certifies statements about the roots of
+the polynomial defined by the coefficient file it loaded, and (a) guarantees that this is the certified file of
+\Cref{lem:E6Isamedisc}; the boundary checks (d) and the link (g) therefore compare roots of the same polynomial $D$.
+
+\subsection{The rigour review}\label{app:review}
+
+\emph{How the review was made.} Before the final run, the code that had been frozen for the exploratory survey was examined by
+separate automated review passes: instances of a large language model (Claude), each run as an independent agent, under the
+direction of the author, on a copy of the frozen code, and none of them the pass that had written the code. Six passes examined one
+component each (the arithmetic, the core, the coefficients, the start regime, the events, and the link with the assembly), with
+their own test code; a seventh pass had the task of making the code certify something false; and a final synthesis pass applied
+every fix that was small, mechanical and testable, each with a control that had to fail. The rule at $t_*$ added afterwards was
+examined in the same way by a further review pass and attack (below). What follows describes what these passes checked and
+found; it is not a formal verification, and no review of the code by an independent human expert is claimed. The outcome,
+component by component, was as follows.
+
+\emph{Arithmetic} (\texttt{vt-arith.wl}). Sound: no enclosure produced by the frozen file was wrong. The review pass's own tests
+made more than $75000$ checks against references of at least $330$ digits, at $32$ to $1000$ bits, with no failure; $23$ of $23$
+deliberately weakened copies of the functions were caught. Thirteen minor defects were found: unchecked contract conditions
+(for instance evaluation of a model outside the unit disc, a negative remainder increment, the logarithm of a non-positive
+number, which looped), failure values that did not abort, two losses of tightness, and wrong comments. All contract conditions
+now abort on violation, which ends the run without a result.
+
+\emph{Core} (\texttt{vt-core.wl}). Sound, with minor findings: two missing guards (a negative step gave an invalid coefficient
+model; this was later exploited to show that such a model is violated at $64$ of $64$ test points, though a job with a negative
+step can only time out), and arguments not written in the code (the Krawczyk conclusion, the counting argument), now written. The
+review pass's independent tests compared the models with roots computed at $1100$ digits, on and inside the unit disc.
+
+\emph{Coefficients} (\texttt{e6-coef.m}). The file is correct; its original certificate chain contained a circular step for $a_7$
+and unreviewed code; it is replaced by the independent exact certificate of \Cref{app:coef}.
+
+\emph{Start regime.} Two major gaps: the vanishing of the $e_{j,i}$ with $i+j<k$ was only checked as a necessary condition, and
+the claim that the principal branch was certified at $t = 1/1000$ was false for $R = 1/1000$. Both are closed: by
+\Cref{lem:E6Istart} with the exact hypotheses checked by \texttt{start-theory.wls}, now a required step bound by hash, and by
+$R = 1/500$. The script now stops at the first failed root model.
+
+\emph{Events.} The frozen code was not a certificate: the start of a string was never an obstacle for its own edges after the
+first (\Cref{rmk:E6Iconditions}); the direction of a release zero was not checked; the order of events inside the re-check window
+was not enforced; and the lifts were enumerated with the divisor $6$ instead of $2\pi$. All four are fixed; on the real data, a
+numerical scan (not a proof) shows that the start never comes closer than $0.513$ to a later edge on $(0,5/4]$.
+
+\emph{Link and assembly.} The mathematics of the link was correct (the test of \Cref{lem:E6Iencl}(c) accepted the tracker's balls
+at $t = 5$ and $t = 101/20$, and refused $99$ of $99$ controls), but the assembler trusted the result files without binding them
+to the certified inputs: the recorded parameters were never read, a stale checkpoint was resumed silently (a result could claim
+an interval it had not computed), and the order of events was not certified. The assembler was rewritten with the checks
+(a)--(h) of \Cref{app:assembly}.
+
+\emph{Attack: three false certificates.} The attack produced three independent ways in which the frozen code certified false
+statements. None of them is triggered by the production inputs, but each was critical for a proof.
+\ben
+\item[(1)] \emph{Lift enumeration.} The integers $n$ were enumerated with the divisor $6$ in place of $2\pi$, which silently
+skips the relevant lifts once the imaginary range exceeds about $133$ in absolute value. With the logarithm of the label $3$
+continued on the lift $+50$, a job on $[\tfrac{47}{40},\tfrac{237}{200}]$ certified \emph{no} same-argument event, whereas the
+event $\{1',3\}$ lies at $t\in[1.18056844661583,1.18056844661584]$ and does not depend on the lifts; and a control string
+translated by $2\pi\ri\cdot100$ was certified free of events, whereas the untranslated one has a certified insert at
+$t\approx2.2142267$. Closed by the enumeration of \Cref{app:samearg}; with it, the same runs give the event with $n = -50$ and the
+insert, with identical enclosures.
+\item[(2)] \emph{Assembly rule.} The bend-list test of the assembler parsed, by operator precedence, as ``the lists continue, or
+the later piece is fixed and the earlier one ended canonical, or \dots'', so it never looked at the lists from which a fixed piece
+actually started. A fixed piece run with another definitions file, placed after a piece ending in the canonical lists, was
+accepted ($6$ checks passed, $0$ failed), certifying canonical lists on an interval where no piece had checked them. Closed by the
+strict rule (d) and the hash of the definitions file in (a).
+\item[(3)] \emph{Doctored coefficients.} Replacing $a_0$ by $a_0+\epsilon(\cosh t-1)^3$, $\epsilon = 3.6\cdot10^7$, changes $D$ only at
+order $t^6$ at $t = 0$, so that the start regime and the theory pass (they involve only the $e_{j,i}$ with $i+j\le k\le4$), and
+changes the logarithms by less than $10^{-40}$ for $t\ge1/2$ (numerical probe), so that the link at $t = 5$ cannot see it. Jobs
+with this file certified same-argument enclosures disjoint from the true ones (gaps of about $6\cdot10^{-13}$), and the
+assembler accepted them, the comparison with the stage-1 times having a tolerance of $10^{-11}$. Closed only by the hash binding:
+every piece records the hash of its coefficient file, which must be the certified one.
+\een
+After the fixes, every attack and every control is refused.
+
+\emph{The rule at $t_*$.} The reviewed code still stopped at $t_*$, refusing rather than certifying anything wrong. The rule of
+\Cref{app:tstar} was added (only \texttt{vt-events.wl} and the string part of \texttt{vtrack-job.wls} changed; every other file,
+in particular the five pinned data and link files, is byte-identical) and examined line by line by a further automated review pass,
+independent of the pass that wrote it, with a re-derivation of \Cref{lem:E6Itwolabel} and of the switch argument (both are proved
+in \Cref{app:tstar}). Verdict of that pass: approved, no defect. Ten job-level attacks were all refused for the
+stated reasons: the group in reversed foot order, flipped sides, one expected zero deleted or duplicated, a release or a second
+insert overlapping the group, a third label crossing at exactly $t_*$ or $10^{-20}$ away, a start state with a flipped last bend,
+and the lists after $t_*$ used before it. Two assembly-level attacks were refused: a piece after $t_*$ started from the lists
+before $t_*$ (it is locally valid, so the job certifies, but the boundary check (d) fails), and a perturbed coefficient file (the
+manifest check (a) fails). The unit-level attacks ($30$ checks) all behaved as required. A diagnostic with a third-label crossing $10^{-6}$ away from
+$t_*$ was certified as two separate events, as a hand computation predicts.
+
+\emph{Remaining citations.} The review covered the tracker; three results enter from outside it: \Cref{lem:E6Isamedisc} with the
+exact-disc computation of \Cref{rmk:E6Isamedisccaveat}; \Cref{lem:E6Iencl}, whose proof was reviewed structurally and confirmed
+rigorously at nine times, but whose majorant proof for all $t\ge5$ was not re-derived independently; and the hand lemmas of this
+appendix.
+
+\subsection{The survey and the final run}\label{app:runs}
+
+\emph{The survey} ran the frozen code (before the review) on a computing cluster over $(0,20]$, in a mode that records a failed
+subinterval and restarts non-rigorously beyond it: $87$ tasks (the start regime with $R = 1/1000$, $11$ evolve intervals over
+$(1/2000,5/4]$, $75$ fixed intervals of length $1/4$ over $[5/4,20]$). It covered $19.99$ of $20$ units in $88$ certified pieces; the
+only gap, of length $0.01$, was at $t_*$, approached with $660$ subintervals; $18$ of the $19$ stage-1 events were certified (the
+nineteenth, at $t\approx0.5073$, lies in the gap), all $24$ string events of the classes construction outside the gap were
+matched, the bend lists agreed at all $88$ boundaries, and there was no event on $[5/4,20]$. Since the frozen code is not a
+certificate (\Cref{app:review}), the survey is not part of any proof; it located $t_*$ and calibrated the final run. Its
+copy-back is kept in the package as data (\Cref{rmk:E6Iverification}(g)).
+
+\emph{The final run} used the reviewed code (version $3$), installed in the run bundle by a script that checks every code file
+against the reviewed list of hashes and the five pinned files against their pins, and was run on the cluster with Mathematica
+$13.2.1$: one start task (start regime and theory), $11$ evolve jobs over $[1/1000,5/4]$ starting from the end lists of the
+previous job (the first from straight strings), and $19$ fixed jobs of length $1/4$ over $[5/4,6]$; then the assembly with the link
+at $t_1 = 5$, and a second assembly with the link at $t_1 = 6$ as a cross-check. A preliminary check found the start lists of
+every evolve job equal to the end lists of the previous one. \Cref{tab:E6Ifinalrun} lists the jobs.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{l|c|r|r|r}
+piece & interval & subintervals & events & time (s)\\
+\hline
+start & $(0,1/1000]$ & -- & $0$ & $21$\\
+E01 & $[1/1000,3/20]$ & $22$ & $18$ & $102$\\
+E02 & $[3/20,7/25]$ & $13$ & $4$ & $55$\\
+E03 & $[7/25,2/5]$ & $12$ & $5$ & $53$\\
+E04 & $[2/5,47/100]$ & $7$ & $3$ & $32$\\
+E05 & $[47/100,11/20]$ & $8$ & $6$ & $50$\\
+E06 & $[11/20,69/100]$ & $14$ & $6$ & $64$\\
+E07 & $[69/100,17/20]$ & $16$ & $2$ & $69$\\
+E08--E09 & $[17/20,21/20]$ & $20$ & $0$ & $86$\\
+E10 & $[21/20,23/20]$ & $10$ & $3$ & $51$\\
+E11 & $[23/20,5/4]$ & $10$ & $1$ & $45$\\
+F01--F19 & $[5/4,6]$ & $19\times25$ & $0$ & $106$--$126$ each
+\end{tabular}
+\caption{The final run: the start regime ($50$ checks) and the theory ($25$ checks, $36$ s), and the $30$ jobs, all certified
+($607$ subintervals). The $48$ events are the $19$ same-argument events, the $28$ string events and the far-end switch (in E05).}
+\label{tab:E6Ifinalrun}
+\end{table}
+
+\emph{The result.} Every job is certified; the assembly with the link at $t_1 = 5$ made $204$ checks with $0$ failures and refused
+$13$ of $13$ built-in controls, and ended with \texttt{CERTIFIED: (0, 6]}; the assembly with $t_1 = 6$ made $203$ checks with $0$
+failures and $13$ of $13$ controls. The verdict script reported
+\begin{center}\small
+\texttt{VERDICT: CERTIFIED (0, 6]}
+\end{center}
+with the bundle manifest ($105$ of $105$ files) and the code ($24$ of $24$ files) matching. (The scripts of the bundle that
+install the code, schedule the jobs and print this verdict are not part of the mathematical chain, which consists of the
+checks of the assembly; they were tested, but their last revision was not reviewed separately.) The certified events are those of \Cref{tab:E6Isamearg} and \Cref{tab:E6Istringev}; the link accepted the balls at $t = 5$ for all
+seven labels, with the lifts \eqref{eq:E6IN}. The hashes that bind the certificate are in \Cref{tab:E6Ihashes}; the locations of
+the files, the logs and the run bundle are in \Cref{rmk:E6Iverification}.
+
+\begin{table}[ht]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{l|l}
+file & SHA-256\\
+\hline
+list of hashes of the reviewed code & \texttt{b3ccb1ab29e58ac6f5f26656ad4f00b7a443b9c6454f94cce5f3cf93520cb467}\\
+\texttt{vt-arith.wl} & \texttt{061327625220c84c644ce355010f6c279d99e86114a5c38be5503a0b92859086}\\
+\texttt{vt-core.wl} & \texttt{12476a96db979931730e9e8ab8f1063e6869a6d143b2ff94dc7218d71fcca846}\\
+\texttt{vt-events.wl} & \texttt{ee8fb94cb2431af4d3855a7fbc606367e07681993e0576359d671d9eeab404a3}\\
+\texttt{vtrack-job.wls} & \texttt{1ef488ffb17f5cb4ff8134a664aba662c19019fb2c9f9ccfe926db13b18c06fe}\\
+\texttt{vtrack-start.wls} & \texttt{de4456f13ed7740ec67fea7ae16ff99f81603e697878a157e57d04c9f89254c8}\\
+\texttt{start-theory.wls} & \texttt{69e54a4d6e838415bfebcebbb795afa0a21ea63c362ff043c33a24c2b4b3b270}\\
+\texttt{vtrack-assemble.wls} & \texttt{0864a4c18d3184e681eb56ee908ac458a6cf8d01176355581423e3d6f470c6e7}\\
+\texttt{e6-def.wl} & \texttt{dc2c1b61fd88e527d610d5b153a7b4dd7ead83a72501a4baab1672a0822fae22}\\
+\texttt{e6-coef.m} & \texttt{894ab35842c105b5bfea4ab41d985a28c852f4c7819690b1570bc5d31fd047e2}\\
+\texttt{e6-coef-exact.m} & \texttt{2c62a7e9be2b654492db00746c47838b07c6af1eefa8f4d3c93f00e6cc3adcae}\\
+\texttt{e6-disc-exact.m} & \texttt{7518f3014f40619c3614a5d6ae9ae9000489cd7abb1b383ae39d2ff4d9d8e210}\\
+\texttt{e6-trackevents.m} & \texttt{396ed679b57d1c7244602826d4b5a5e9ec5eb593e584cb0e3d055cd31f72936f}\\
+\texttt{asym-match.wl} & \texttt{fe8ccea37b396b4da3ac4109dcb27742cc8c9fd98c5f90f917071b7ee5a0879f}\\
+\texttt{asym-bounds-t5.m} & \texttt{e2788011242aaa09b2a54d491903658c27c990da1fe99f7e6dbd7149cde1e58f}\\
+start output of the final run & \texttt{6d0876d118284d4267a6d70d1f6e21be928ddffc0155e6635e2fe62c2f99894b}\\
+manifest of the run bundle & \texttt{7ed6a7e186c78085eb5f060a6d266666ac6d142ab3bd68ebe728aea4ca7b2f22}\\
+run bundle (tarball) & \texttt{67ce17fc8229cecaa6cfc1d8c03feebcb9059a91e3ab40437d356ba49db4530c}
+\end{tabular}
+\caption{The hashes that bind the certificate of \Cref{thm:E6Icert} to its code and data.}
+\label{tab:E6Ihashes}
+\end{table}
+
+\subsection{What is proved by hand, what is machine-certified, what is numerical}\label{app:status}
+
+\emph{Proved by hand} (in this appendix and in \Cref{ssec:E6Icomb}): the inclusion properties of the arithmetic
+(\Cref{lem:E6Iballs}); the Krawczyk test and the counting argument (\Cref{lem:E6IKrawczyk}); the boundary lemma
+(\Cref{lem:E6Iboundary}); the decision procedure (\Cref{lem:E6Idecide}); the criteria for same-argument events, inserts,
+releases and the far end (\Cref{app:samearg}, \Cref{app:strings}); the theory of the start regime under its exact hypotheses
+(\Cref{lem:E6Istart}); the two-label identity, the switch argument and the group insert (\Cref{lem:E6Itwolabel},
+\Cref{app:tstar}); the reductions in the proofs of \Cref{lem:E6Iencl} (Brouwer's theorem, monotonicity of majorants, continuity
+of roots, constancy of lifts) and of \Cref{thm:E6Istab} (box reduction, the imaginary window, completeness of the condition list,
+continuation); and \Cref{lem:E6Isamedisc}(a).
+
+\emph{Machine-certified}: \Cref{lem:E6Isamedisc}(b), (c), by exact multi-modular and interval computations, with the exact-disc
+computation as a cited input (\Cref{rmk:E6Isamedisccaveat}); the identities and inequalities in the proof of \Cref{lem:E6Iencl}; the
+$786$ conditions of \Cref{thm:E6Istab}, twice, by independent code; \Cref{thm:E6Icert}, by the final run of the reviewed tracker;
+the exact recomputations in \Cref{lem:E6IRcert} and \Cref{lem:E6Ibranch}. Each depends on the correctness of its code as an
+implementation of the algorithm described; the code of \Cref{thm:E6Icert} was reviewed as described in \Cref{app:review}.
+
+\emph{Numerical only} (never used in a proof): the stage-1 event times; the numerical list of string events of the classes
+construction; the survey; the scans of the clearance of the own start; the high-precision comparisons of \Cref{rmk:E6Ienclchecks};
+and every comparison with tolerances in the logs.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Appendix B: the validated tracker for type E7 (the port of Appendix A), its review, and the certificate on (0, 6].
+% Drafting agent appB (round C2, 9 Oct 2026; completed after an interrupted first draft).
+% Fix round r1 (round C3, 9 Oct 2026): the findings of review appB-r1 addressed; previous version app-e7cert.tex.r1.
+% Minor round (9 Oct 2026): the MINOR findings of review appB-r2 addressed; previous version app-e7cert.tex.pre-minor.
+% Labels defined here: app:e7cert, app:e7overview, app:e7arith, app:e7coef, app:e7roots, app:e7decide, app:e7start,
+% lem:E7Istart, app:e7tstar, app:e7assembly, app:e7review, app:e7runs, tab:E7Ifinalrun, tab:E7Ihashes, app:e7status.
+% Nothing of Appendix A is restated: its lemmas are cited with the substitutions, and only what differs for E7 is given
+% (the inputs, the run, the review).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

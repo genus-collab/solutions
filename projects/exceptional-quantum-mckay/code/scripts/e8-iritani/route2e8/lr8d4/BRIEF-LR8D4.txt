@@ -1,0 +1,90 @@
+E8 LARGE RADIUS (STAGE 3), STAGE D PART 1 -- WORKFLOW 4 = lr8d4: THE EXACT RELATION AND THE LOCAL BOUNDS AT THE CORNERS -- COMMON BRIEF
+(16 Oct 2026; the stage-3 plan was agreed on 14 Oct; WF4 launched on the user's "please go ahead" after WF3)
+
+NAMES
+  P      = G:/My Drive/Projects/TypeECRC  (READ ONLY for you; see RULES)
+  SP     = <scratch>/scratchpad
+  LR8D4  = SP/lr8d4  (this workflow; your folder is LR8D4/<role>/, write only there)
+  LR8    = P/work/route2e8/lr8    (stages P, A, B; README.txt: p1 Lemma P1, p3 J^Z (e8-JZ-leading.m 3f1f791a), a1 Levi/charts/overlaps/series and
+           THE CORNER TABLE a1/e8-corners.m 05571af1, a2 corner integrals (e8-corner-integrals.m 50b75013), a4d THE A4 DESIGN SURVEY, pl PL(b) and
+           the E8 PL lemmas (PL-E8-notes.txt 7448dfcc), b1/b2 bookkeeping with GO 81/81 (b1/e8-M.m 92263c06, b2/e8-M.m 6282605e))
+  LR8C1  = P/work/route2e8/lr8c1  (C1 for t >= 5, unconditional given I1-I4: README.txt incl. POST-STANAGE; wall maps and polydiscs of the nine
+           corners c1-node, c1-cub, c1-quint, c1-a3, c1-a4; files of record post-s3/bind/asm/out/e8-enclosures-t5.m 6afcd0bb)
+  LR8C23 = P/work/route2e8/lr8c23 (C2-C4: link, labels, N_b, stability for t >= 5, the classes canonical for t >= 3/2 with the bookkeeping type;
+           README.txt)
+  F      = P/cluster/e8-track-final/e8-track-survey (the certified tracker run on (0, 6], anchor 0e43a0cc)
+  O2     = P/work/route2e8/o2 (R_E8: Pi = R T on (0, 6], R = op's R exactly, det R = -4 q^210; "R is the ray matrix" CONDITIONAL on lem:E8Inorm and
+           PL(b) -- PL(b) now written by hand in LR8/pl)
+  E7D4   = P/work/route2e7/lr7d4  (the E7 workflow 4: BRIEF.txt, README.txt, d12, d3-node, d3-a12, d3-quart, d3-a3, d3-asm, v-rev4: THE TEMPLATE;
+ the survey SP/s3s/main/e7-lr-b.txt summarises WF4-WF6 with timings and lessons)
+  E6     = P/work/writeup/parts/sec16-08-bounds.tex: lem:E6Iinst (line ~108), lem:E6Iqde (~229) and proof, prop:E6Iexact (~301) and proof, the
+           canonical representative and local bounds (from ~372), lem:E6Ilocal (~435) with tab:E6Ilocal, lem:E6IL (~521), lem:E6Itails,
+           lem:E6Irest (~543-633); E6 scripts P/work/route2/lr5/{local, frame, global5, verify}, P/work/writeup/final/mf1/lr5-assmL-exact-v2.wls
+
+0. WHERE WE ARE
+Proved for E8 (each with its stated inputs): Pi = R(q) T on (0, 6] (O2); Lemma P1, J^Z with leading terms and instanton corrections (LR8 p1, p3);
+GO: R(q) M(h) = A^-1_pred(h) exactly (LR8 b1, b2, v-book); C1 enclosures for t >= 5 (LR8C1); C2 link, labels and N_b, C3 stability: the classes
+are the canonical ones for all t >= 3/2 and the large-t type is the bookkeeping's (LR8C23).  Remaining: stage D, the analytic identification
+T_b = sum_c M_bc J^Z_c (N = M), hence A^-1 = R M = A^-1_pred.  As for E6/E7:
+  D1 lem:E6Iqde (the QDE for Lambda-plane integrals)                                       -- THIS WORKFLOW (d12)
+  D2 prop:E6Iexact (the exact relation; with WDVV over the 1120 A2 planes, EXACT)          -- THIS WORKFLOW (d12)
+  D3 lem:E6Ilocal with lem:E6IL (local bounds at the corners; computer-assisted)          -- THIS WORKFLOW (d3-*)
+  D4 def:E6Irep, lem:E6Itails, lem:E6Irest, lem:E6Isplit; bands where a handover has no overlap; D5 lem:E6Ilocated; D6 lem:E6Iident -- WF5
+
+1. THE E8 DATA (the files rule; check every item against LR8/a1/e8-corners.m and LR8/a1/REPORT.txt)
+Arms and corners (level, model, collision): node 3: C-+ (199, C); cubic arm {2,1}: E2&E1 (200, A1, e2 = e3), p1 (204, A2, e1 = e2); quintic arm
+{4,5,6,7}: E4&E5 (201, A1, f4 = f5), E5&E6 (203, A2, f3 = f4), E6&E7 (206, A3, f2 = f3), p7 (210, A4, f1 = f2); quadratic arm {8}: p8 (202, A1,
+g1 = g2).  Models (LR8/a2): A1 v^2 - v = lambda (-1/4), A2 (4/27), A3 v^4 - v^3 - lambda = 0 (-27/256), A4 v^5 - v^4 + lambda = 0 (256/3125), the
+node.  delta = e^{-t}, s = e^{-t/2}; for a point at level L the offset from corner p is L - L_p, |Lambda/kappa_p| = e^{(L - L_p) t}.
+THE HANDOVERS (LR8/a1 2.2, exact tropical overlap test, with fix F2; decision D-4 as agreed at check-in 1):
+  cubic 200 -> 204: overlap on (200, 202);  quintic 201 -> 203: overlap on (201, 202), NARROW (both rates 1/2 at L = 201.5; exact at 201.5 for
+  every nonzero coefficient, the open interval on the hand rate functions);  quintic 203 -> 206: NO overlap (exact: 3 al' iota' -> -1/4, the
+  structure of E7's gap at 114) -- a BAND in WF5, so here make E5&E6 reach as high and E6&E7 as low as the method allows and report both ends;
+  quintic 206 -> 210: OPEN (p7 has no Moebius-exact chart; E6&E7 usable up to 208 per a1; the A4 model holds in the root sense for L > 206).
+LR8/a4d (the A4 design survey): (2) D3 at p7 without an exact chart: rescale lambda so that the true and model critical values coincide; theta is
+then constant along the fibre and bounded by C1; Phi bounded by certified root localisation in three pieces (top, the colliding pair at the
+critical value, bottom: deflation plus localisation of the four small roots); |log(v_i/u_i)| ~ 1.8 |al2|; rate 1 above level 210 and (L - 206)/4
+below.  (3) E6&E7: E7's Hessian-root chart applied to the deflated quartic is t-uniform only on levels (204, 208) (at 204 |iota'| = 1/12, at 208
+|jota'| = 5/3 for t = 8, 12, 16); the deflation must use cancellation-free coefficients.  These are DESIGNS (NUM evidence), not proofs.
+C1 review carry-over (as E7's F1): the colliding pairs at E2&E1 and p1 are only illustrated in C1: certify them along the D3 ranges.
+
+2. WHAT D3 MUST DELIVER (the input of WF5)
+For each chart (the node chart and the base; the charts of the seven isolated corners), for all t >= t_D (aim t_D = 8; a larger finite t_D >= 5 is
+acceptable if needed), on an offset range R_p relative to its corner level AS WIDE AS THE METHOD ALLOWS: the exact reduction to the model (theta_p,
+and for A2, A3, A4 the Phi terms that vanish at the critical point); explicit majorants Theta_p(y, delta) of |theta_p| and of the Phi terms; the
+validity conditions certified (exact rational arithmetic at the range ends plus a PROVED monotonicity in delta and in the offset, as lem:E6IL); a
+t-independent bound (E6: Theta_p <= 1/3); Cauchy bounds for the derivatives along the fibre (radius 1/2 in log lambda); for A3 and A4 the tails of
+the model (densities of d log v_i w.r.t. d log lambda, bounds for |lambda| large and small, the Puiseux orders, the consequence for integrals along
+horizontal rays).  Each arm needs its charts to cover all levels from the region of C upwards, with OVERLAPPING ranges at the handovers above
+(except 203 -> 206, a band) and the top corner (p1, p7, p8) to +infinity.  Report the certified ranges exactly, and where and why a wider one fails.
+
+3. CERTIFICATION RULES (all agents; rule 6)
+- Proof inequalities in exact rational arithmetic, or ball arithmetic with exact rational end points rounded outward; constants through certified
+  series with explicit remainders; numerics only for sanity checks, marked as such.
+- Every bound for ALL t >= t_D on the WHOLE stated range: monotonicity or a box argument PROVED, not sampled.
+- Every certified check has a control that must fail (a wrong first correction, a range end moved past the certified one, a majorant term dropped).
+  Never weaken a check.  Frozen code for every run of record; inputs bound by sha256.  Finite-degree checks: degree 4 is enough (rule 3).
+
+4. RUNS AND THE STANAGE BUNDLE
+- Desktop: one kernel per agent, runs <= 540 s.  PILOT first (one corner, reduced size), measure time AND memory (E7's d3 certificates took 1193 s
+  in all; E8 extrapolation x LM = 23.3 is NOT a measurement; E7 hit a 12 GB memory abort once); a final run that fits in 10 min runs locally on
+  frozen code; a longer one is written as a Stanage task in LR8D4/<role>/stanage/ (script, inputs with sha256, expected output, measured pilot cost,
+  projection with its assumption; Stanage was measured ~1.4x SLOWER per kernel than the desktop).
+- The bundle e8-lr-d3 (only if tasks exist) follows P/CLAUDE.md rule 13 exactly, modelled on P/work/route2e8/lr8c1/c1-bundle/e8-lr-c1 (read only).
+  The user submits; nobody else.
+
+5. RULES: as P/work/route2e8/lr8/BRIEF-LR8.txt section 1 (read it): P and <user home>/tc-local read only; Mathematica only through
+bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT <script.wls> [args] > <log> 2>&1 (LIMIT <= 540, Bash timeout 600000); never call
+wolframscript directly; ASCII .wls; brackets check with perl "G:/My Drive/Projects/TypeECRC/work/e8/brackets.pl"; Mathematica 13.0 pitfalls (And@@
+over a nested Table; Module initialisers; Module locals capture contexts, e.g. a loop variable r capturing Global`r; Dt protected; IntegerSqrt;
+UTF-8; rules Global`n -> n inside n_ patterns are no-ops; a comment containing (v*) closes early; exact rationals grow -- round bounds outward);
+judge runs by their logs; never kill kernels; MathLM check if silent; Python only for file handling; Write tool for files (heredocs break on
+apostrophes and primed labels such as 3'); .txt not .md; never EnterPlanMode/ExitPlanMode (if in plan mode, save progress, return PARTIAL); no
+Monitor tools, NO chained background jobs, NO detached runs (no trailing "&"), no SendMessage.
+
+6. OUTPUT
+LR8D4/<role>/REPORT.txt (statements with hypotheses and kind; proofs or certified checks: script sha256, log, check and control counts, kernel s,
+peak memory; OPEN items; inputs with sha256; measured costs).  A chart agent also writes LR8D4/<role>/data/local-<corner>.m per chart: an
+Association with "corner", "tD", "range" (exact offsets), "Theta" (the majorant, exact, as a function of y and delta), "thetaBound", "validity"
+(the conditions with their certified values at the range ends), "cauchyRadius", "scripts" (sha256), "status" (CERTIFIED-LOCAL or PENDING-STANAGE),
+"note".  Then return the structured result.

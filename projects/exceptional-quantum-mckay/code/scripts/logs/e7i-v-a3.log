@@ -1,0 +1,57 @@
+[tc-launch] running v-a3.wls with args {} under a hard limit of 600 s
+[pkg] e7-iritani package: script <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7/v/v-a3.wls; inputs <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/data; outputs <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani
+v-a3.wls  Thu 8 Oct 2026 19:19:09
+
+=== S0 the Puiseux series (exact coefficients) against the model at sample points   [1.1 s]
+  residuals of v^4 - v^3 - lambda: small {2.15e-54, 1.50e-54, 2.34e-54}  v1 2.28e-73  top {1.25e-64, 1.80e-64, 1.05e-64, 1.79e-64}
+PASS  the bottom series (three small labels, v1) and the top series (four labels) solve v^4 - v^3 = lambda to 1e-40
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7/a2/e7-corner-integrals.m
+  h values: {-0.02`2.4514581519667393 - 1.`4.150428156302758*I, -0.3`4.070664576398235 + 0.2`3.8945733173425534*I, -0.15`4., -0.4`3.8461183108385253 + 0.7`4.08915635952482*I, -0.125`3.0698309967145034 - 1.5`4.149012242762128*I, -0.45`4., -0.13`3.670980182406121 + 0.37`4.1252385541662795*I}
+
+=== S1 the A3 integrals P_0[v1..v4] on the gap-0 line and P_n for n = 0..11; the top labels reached   [1.1 s]
+  done   [21.7 s]
+  P_0[v1..v4] against a2's closed forms: max relative deviation 2.18e-48
+PASS  P_0[v1] = -(q^2+1+q^-2) G3, P_0[v2] = q^2 G3, P_0[v3] = G3, P_0[v4] = q^-2 G3 at seven h (to 1e-30)
+  P_n[v_i], n = 0..11, against a2's P_n = q^{2n} P_0[sheet map]: max relative deviation 2.33e-47
+PASS  P_n[v1] = q^{2n} P_0[v1], P_n[v_{j+2}] = q^{2n} P_0[v_{Mod[j+n,3]+2}] for n = 0..11 (to 1e-30)
+  top labels reached (n = 0..11, labels v1..v4): {{0, 1, 2, 3}, {3, 1, 2, 0}, {2, 1, 3, 0}, {1, 2, 3, 0}, {0, 2, 3, 1}, {3, 2, 0, 1}, {2, 3, 0, 1}, {1, 3, 0, 2}, {0, 3, 1, 2}, {3, 0, 1, 2}, {2, 0, 1, 3}, {1, 0, 2, 3}}
+PASS  the top label reached by the root tracker equals a2's relabelling v1 -> v^(Mod[-n,4]), v_{j+2} -> v^(Mod[Mod[j+n,3]+1-n,4]) for n = 0..11
+PASS  CONTROL detected: the relabelling shifted by one gap (n+1 in a2's formula) disagrees with the tracker
+PASS  CONTROL detected: P_0[v2] with q^0 in place of q^2 disagrees
+PASS  CONTROL detected: P_0[v1] with G2 in place of G3 disagrees
+  max over n, h of |sum_i P_n[v_i]| / max_i |P_n[v_i]| = 3.85e-50
+PASS  the four sheets sum to 0 in every gap (sum_i P_n[v_i] = 0, dell has finite part 0; relative to the largest value, to 1e-30)
+
+=== S2 K_A3 and K_A3^in from their definitions   [21.9 s]
+  K_A3: va, vb reach the top labels {0, 3}   [22.7 s]
+  K_A3 against (q^4 - q^-2) G3: max relative deviation 2.30e-36
+PASS  K_A3 = (q^4 - q^-2) G3 at seven h (to 1e-30)
+
+N::precsm: Requested precision 6 is smaller than $MinPrecision. Using $MinPrecision instead.
+
+N::precsm: Requested precision 6 is smaller than $MinPrecision. Using $MinPrecision instead.
+  K_A3^in: the bottom labels v1 and v4 continued up to u* - 1/4 land on va, vb with |difference| 1.72723371101888892507727037256007991422320007288725627700474069403371836063249`50.*^-77, 2.59085056652833338761590555884011987133480010933088441550711104105057754094873`50.*^-77
+PASS  K_A3^in: va continues to the bottom label v1 and vb to v4 (j = 2, mu real positive on Im ell = pi)
+  K_A3^in against (q^4 + q^2 + 1 + q^-2) G3: max relative deviation 4.49e-36
+PASS  K_A3^in = (q^4 + q^2 + 1 + q^-2) G3 at seven h (to 1e-30)
+PASS  CONTROL detected: K_A3 with the lift log lambda* = log(27/256) - i pi (q^-2 times the value) disagrees
+PASS  CONTROL detected: K_A3 against (q^4 - q^-2) G2 (a wrong Gamma ratio) disagrees
+
+=== S3 relations, hairpins and the passage of every positive root of E7 at p6   [23.4 s]
+PASS  P_0[v1] - P_0[v4] = K - K^in and P_0[v1] - P_0[v2] = -q^-2 (K + K^in) (numerical values; to 1e-30)
+  hairpins: max deviation relative to q^{2k} K: 2.30e-36
+PASS  hairpins (P_{k+1} - P_k)[v1] = -q^{2k} K, = +q^{2k} K on v_{Mod[2-k,3]+2}, 0 on the other two small labels (k = 0..10; to 1e-30)
+  passages: max deviation relative to q^{2n} G3: 0
+PASS  the passage of every positive root of E7 at p6 in the gap n (n = 0..11) is -q^{2n} G3 sum_j m_{j+1} q^{2-2Mod[j+n,3]}, m = (a, a+b, a+b+c) (to 1e-30)
+PASS  CONTROL detected: the n = 1 formula used in the gap 0 fails for alpha_6
+
+=== S4 regression: the A2 and A1 models (E6's corner integrals, a2's file) with the same engine   [26.7 s]
+  A2: P_m[v_i], m = 0..5, against q^{2m} P_0[sheet] (a2/E6): max relative deviation 3.59e-48; top labels reached {{0, 1, 2}, {0, 2, 0}, {0, 3, 1}, {1, 1, 1}, {1, 2, 0}, {1, 3, 2}, {2, 1, 0}, {2, 2, 1}, {2, 3, 2}, {3, 1, 2}, {3, 2, 1}, {3, 3, 0}, {4, 1, 1}, {4, 2, 2}, {4, 3, 0}, {5, 1, 0}, {5, 2, 2}, {5, 3, 1}}
+PASS  A2 regression: P_m[v1] = q^{2m} P_0[v1], P_m[v2], P_m[v3] = q^{2m} P_0[v2 or v3] (exchanged for odd m), m = 0..5 (to 1e-30)
+PASS  A2 regression: top labels v1 -> v^(2-m), (v2, v3) -> (v^(-m), v^(1-m)) (m even), (v^(1-m), v^(-m)) (m odd) (mod 3)
+  A1: P_m[vL] (form dlog v), m = 0..3, against -q^{2m} G1: max relative deviation 1.53e-48; top labels (0 = v+, 1 = v-) {{0, 0}, {1, 1}, {2, 0}, {3, 1}}
+PASS  A1 regression: P_m[vL] = -q^{2m} G1 and vL -> v+ (m even), v- (m odd) (to 1e-30)
+
+=== SUMMARY   [35.8 s]
+  checks: 20 passed, 0 failed;  controls: 6 of 6 detected;  run time 35.800000000000004 s
+ALL CHECKS PASSED

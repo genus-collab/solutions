@@ -1,0 +1,562 @@
+THE E8 RAY PERIODS ON (0, 6]: THE NORMALISATION LEMMA (lem:E8Inorm) AND R_E8 FROM THE CERTIFIED DATA (lem:E8IRcert)
+=====================================================================================================================
+Working notes of O2 (E8 Iritani form, Part A, Route 2).  Plan agreed 13 Oct 2026, fix round 2 agreed 14 Oct 2026 (status log
+context/plans/zippy-conjuring-pnueli.md, entries "O2 + lem:E8Inorm: plan AGREED" and "O2 round 1 built and reviewed").  Written by the notes
+agent of round 2, HAND; reviewed by the round-2 notes verifier (O2/reports/verify2-notes-REPORT.txt: 1 MAJOR, 2 MINOR, 7 NOTE) and revised in fix
+round 3 (BRIEF-O2-R3 S2: MAJOR-1 in section 4 (a), 7 and 9; MINOR-1 in I5; MINOR-2 in the statement and I10; NOTE-1 in H-i; NOTE-3 in RA2-N1;
+NOTE-4 and the new human arguments in section 7; NOTE-5 in the statement; NOTE-7: the round-2/3 runs of record are cited), for review.
+Model: work/route2e7/rE7/notes/R-E7-proof.txt and the E7 write-up lemmas lem:E7Inorm
+(work/writeup/parts/sec17-04-lambda.tex) and lem:E7IRcert (work/writeup/parts/sec17-09-combinatorics.tex).  "Transfers" means that the E7 proof
+uses no E7-specific datum; every E8 datum is listed with its source.
+Names: P = the project folder; F = P/cluster/e8-track-final/e8-track-survey, the copy-back of the S2.11 certified run (F/results/VERDICT.txt:1,
+"VERDICT: CERTIFIED (0, 6]"); OP = P/work/route2e8/s0/op (op's exact stage-0 table and REPORT.txt).
+Evidence: a machine check is cited by SCRIPT and CHECK LABEL: the six O2 scripts (s212-compare, e8-s213, e8-orb, e8-s214, e8-s214b, e8-s215; the
+labels are those of their logs of record, kept in rounds 2 and 3) and the notes' own check e8-notes-k
+(notes/chk/work/route2e8/notes/e8-notes-k.wls); evidence of the certified run is cited by F file and line.  No script hashes here: the archive
+README binds them.  Every cited line is listed in notes/notes-sources.txt (with the line numbers of the final logs of record).
+Status marks (as R-E7-proof.txt): [EXACT] machine-certified in exact arithmetic (integers, rationals, Q(zeta120)); [BALL] machine-certified in ball
+arithmetic (outward rounding; the pinned vt-arith.wl at 400 bits); [CERT] a statement of the S2.11 certified run; [HAND] proved by hand (a transfer
+of an E7 or E6 proof where so stated); [INPUT] an input of the paper; [NUM] a numerical confirmation, not used in any proof; [OPEN] not done.
+
+1. SETTING (N-1)
+  E8 with < , > normalised by <alpha, alpha> = 2; W = W(E8); walls {X' : e^<beta, X'> = 1}; u = (u_1, .., u_8) the fundamental characters (the
+  polynomials of E8Char.nb in the power sums, as in the certified start theory); the family F_X = {X' : u_i(X') = u_i(X), i != 3} with
+  Lambda(X') = u_3(X) - u_3(X'); D(Lambda; X) = Disc(u(X) - Lambda e_3), degree 9 in Lambda, D(Lambda; xi) = -337500 (Lambda - 2)^5 (Lambda + 2)^4
+  [EXACT: op REPORT.txt F3/H2].  The orbifold point xi: <alpha_l, xi> = -2 pi i n_l/120 with the marks n = (2,4,6,5,4,3,2,3); u(xi) =
+  (1, 3, 0, 3, -3, 3, -2, -2) [EXACT: F/logs/start-theory.log:22].  The path X(t) = xi + t d, d = (2,1,1,2,1,1,1,3) in x-coordinates <alpha_l, d>
+  (the final d; e8-s213 S1).  q = e^(i pi hbar), Re hbar < 0.
+  The family line and the line points [EXACT: e8-orb (L); op F2, F5]: v = -(alpha_1 + 3 alpha_3 + 2 alpha_5 + alpha_7), <alpha_l, v> =
+  (-2, 4, -6, 5, -4, 3, -2, 3), <v, v> = 30; u_i(xi + s v) = u_i(xi) for i != 3; X'_k = xi + 2 pi i ((2k - 3)/120) v (k = 0, .., 59) lies over
+  Lambda0 = (-1)^k 2 and Lambda(X'_k + phi v) = (-1)^k 2 cosh 30 phi identically.  The cluster points are X'_2 = xi + 2 pi i v/120 (over +2) and
+  X'_1 = xi - 2 pi i v/120 (over -2), the certified start theory's x0(+2), x0(-2) (e8-orb (P); F/logs/start-theory.log:7-8).
+  Part B's nine rays m in {0, 8, 10, 17, 18, 26, 35, 49, 51} (mu_* = zeta^(2m), zeta = zeta_120), over (-1)^m 2: m even over +2, m odd over -2.
+  The labels b = the irreducible representations of 2I, in the tracker order 1, 2, 2', 3, 3', 4, 4', 5, 6 (tracker indices 1..9):
+      label  dim  Lambda0  k0  sigma  nStart  wall at the cluster point        <beta_cl, v>  tail A0(b) = dim b/30
+      1      1    +2       0    0     0       theta = (2,4,6,5,4,3,2,3)  X'_2   -1           1/30
+      2      2    -2       1    1     0       alpha_7                    X'_1   -2           1/15
+      2'     2    -2       1   -1     1       alpha_1                    X'_1   -2           1/15
+      3      3    +2       0    0     0       alpha_6                    X'_2    3           1/10
+      3'     3    +2       0    0     0       alpha_8                    X'_2    3           1/10
+      4      4    -2       1    1     0       alpha_5                    X'_1   -4           2/15
+      4'     4    +2       0    0     0       alpha_2                    X'_2    4           2/15
+      5      5    +2       0    0     0       alpha_4                    X'_2    5           1/6
+      6      6    -2       1   -1     1       alpha_3                    X'_1   -6           1/5
+  Clusters: C+ = {1, 3, 3', 4', 5} over Lambda0 = 2 (walls of type 5A1 at X'_2), C- = {2, 2', 4, 6} over Lambda0 = -2 (4A1 at X'_1); k0 = 0 over +2
+  and 1 over -2, so (-1)^k0 Lambda0 = 2 for every label [EXACT: the pinned defdata (clusters, walls, strings); F/logs/start-theory.log:28-35 (A2);
+  e8-s214 I6, e8-s214b I4, e8-orb S1].  sigma is the certified start's [CERT: F/logs/assemble.log:580], nStart and k0 the defdata strings, and
+  sigma + 2 nStart = k0 = (0, 1, 1, 0, 0, 1, 0, 0, 1) [CERT: F/logs/assemble.log:580; e8-s215 (1); e8-s214 I7; e8-s214b I4].
+  The start piece [CERT: F/logs/start.log:9, :13-55, :123; vtrack-start.wls (1), (2)]: R = 1/5000, s = t/R, so s in (0, 1/2] is t in (0, 1/10000];
+  u_c(X(t)) = Lambda0 (1 + x_c(s)) with x_c(s) = R s V_c(s)/Lambda0, V_c the certified root Taylor model on |s| <= 1 (so u_c = Lambda0 + t V_c(t/R));
+  l_c(t) = log 2 + i pi sigma_c + F_c(s), F_c = Log(1 + x_c) principal; Ft_c := F_c/s (F_c(0) = 0).
+  The exact slopes s_b = V_b(0) in Q(zeta120) (F/results/start-theory.m "slopesExact"; section 2, I4) are purely imaginary, s_b = i y_b with
+  y = -4086.737 (1), -159.813 (3), 150.820 (3'), 98.531 (4'), 65.247 (5); 632.427 (2), -162.767 (2'), 9.541 (4), -83.092 (6) [EXACT e8-s213 E4; the
+  values are a display]; least gaps within a cluster 33.285 (4', 5) and 79.675 (2', 6).
+  Obstacles (c, n) := l_c + 2 pi i n; H(X) := {Re l > max_c Re l_c}, a convex obstacle-free half-plane; the height index of (c, n) is sigma_c + 2 n.
+  The straight string of label b with the far-end constant K: S_b^K = the segment from A := l_b + 2 pi i nStart(b) to B_K := log K + max_c Re l_c +
+  i pi k0(b), then the horizontal half-line B_K + [0, inf); S_b := S_b^50 (the tracker's constant).  P_b := the image of the horizontal ray
+  rho_b = u_b + (-1)^k0 [0, inf) under l = Log((-1)^k0 Lambda) + i pi k0.
+
+2. THE NORMALISATION LEMMA lem:E8Inorm (N-2)
+  STATEMENT.  For a label b let T_b(X(t)) := T_b[S_b] be the thimble of the straight string S_b, 0 < t <= 1/10000 (where S_b is valid, I6), on the
+  sheet with the positive tail coefficient A0(b) = dim b/30 (the table of section 1).  There is t_PL in (0, 1/10000] such that for 0 < t < t_PL,
+  every ray m in {0, 8, 10, 17, 18, 26, 35, 49, 51}, every line point X'_k of the parity of m (k congruent to m modulo 2, so (-1)^m 2 = Lambda0(b)
+  for the labels of its walls) and beta = beta(k, b), the wall of Phi_*(k)^+ with label b:
+        T^(m)_beta = sign<beta, v> q^(m - k0(b)) T_b        at X(t),
+  and the same holds on a neighbourhood of X(t) when both sides are continued (lem:E7Icont transferred).  Here, as in eq:E7IPL,
+  T^(m)_beta(X) := int over rho_beta := u_b(X) + (-1)^m [0, inf) of e^(hbar l) <beta, dX'_beta>, with l = Log((-1)^m Lambda) + i pi m (Part B's branch
+  e^(i pi hbar m) ((-1)^m Lambda)^hbar) and X'_beta the lift that agrees on rho_beta cap B_m with the section s_m of the ray at X'_k.  As for E7
+  (sec17-04-lambda.tex:614-638): B_m := {Lambda : Re((-1)^m Lambda) > 3, |Im Lambda| < Re((-1)^m Lambda)}, and s_m = s_(m,k) is the continuous
+  section of the trivial covering over B_m x V_1 with
+        s_m((-1)^m 2 cosh 30 phi; xi) = X'_k + phi v        for real phi >= 1/15
+  (30 phi >= 2 and 2 cosh 2 > 3; the family-line identity of section 1), chosen PER LINE POINT X'_k of the parity of m (E7 fixes one X'_j and
+  phi >= 1/6, sec17-04-lambda.tex:631-632; "any j of the parity of m would do", :615).
+  HYPOTHESES (each with its source)
+   I1  The orbifold-point data at all 60 line points: Phi_*(k) = +-Phi_*(k)^+ with five (over +2) or four (over -2) mutually orthogonal positive
+       roots, <beta, v> != 0, g_k := prod s_beta with g_k v = -v; for each ray at each of the 30 line points of its parity a unique beta^- (<beta, v> =
+       -1, eigenvalue mu_*) and a unique beta^+ = g_k beta^-, m_beta = -<beta^-, beta>, the sum rules, the same row at all 30 points.
+       [EXACT: e8-orb (P), (R); op F5, F7, independently.]
+   I2  The labels b(beta) of the walls: at the cluster points EXACT (the gradient of the critical value on the wall of label b equals
+       (Lambda0/2) M^T w^(b); F/logs/start-theory.log:70, 77), at all 60 points by W-transport [EXACT: e8-orb (T) W-TRANSPORT, with the HAND statement
+       of N-7 (u is W_aff-invariant)], equal to op's exact-gradient labels at all 270 walls [EXACT: e8-orb (T) COMPARISON; e8-s213 E3];
+       |<beta, v>| = dim b(beta) at every wall [EXACT: e8-orb (T) TAIL COEFFICIENT].
+   I3  u_c(X(t)) = Lambda0(c) + t V_c(t/R) with V_c analytic on |s| <= 1 [CERT: vtrack-start (1), F/logs/start.log:13-55].
+   I4  V_c(0) = s_c = (Lambda0/2) w^(c) (M C^-1 d) exactly: the slope of every wall equals this prediction (cor:E8crit) and the cluster's slopes are the
+       roots of the edge polynomial [EXACT: F/logs/start-theory.log:71, 78, 82, 85; e8-s213 E1 (op's slopes = the theory's), E2 (the formula), E3
+       (op's gradients at all 270 walls)]; s_c lies INSIDE the certified ball V_c(0) and the other exact slopes of its cluster outside it [BALL:
+       e8-s213 B1, B2]; since the true V_c(0) lies in the ball and is a root of the edge polynomial, V_c(0) = s_c.
+   I5  Within each cluster the imaginary parts are pairwise distinct: at s = 0 EXACTLY (the slopes are purely imaginary and pairwise distinct:
+       e8-s213 E4, E5; F/logs/start-theory.log:81, 84), and on the whole start piece: Im((V_c(s) - V_b(s))/Lambda0) is sign-definite on s in [0, 1/2]
+       for all 16 same-cluster pairs [BALL: e8-s214b P3].  So within each cluster the roots have pairwise distinct imaginary parts on all of
+       (0, 1/10000] (Lambda0 real).  (The start's check (3), F/logs/start.log:59-94, certifies distinct ARGUMENTS of the roots, a different
+       function; it is not used for I5, only in section 3, Step 10.)
+   I6  S_b is straight and valid (B1) on (0, 1/10000] [CERT: the start's check (4), vtrack-start.wls:181-200, F/logs/start.log:95-120].
+   I7  sigma_b + 2 nStart(b) = k0(b) [CERT: F/logs/assemble.log:580; e8-s215 (1), e8-s214 I7]; the logs l_c are principal on (0, 1/10000]
+       [CERT: vtrack-start (2), vtrack-start.wls:158-161; for the cluster over -2 the sign of Im V is constant, F/logs/start.log:17, 22, 27, 32].
+   I8  Lambda0 = +-2, real, |Lambda0| the same in both clusters [EXACT: F/logs/start-theory.log:23-24; CERT: F/logs/start.log:8].
+   I9  The thimble and shift lemmas (def:E7Ithimble, lem:E7Ithimble (a), (b)) and the continued class [HAND: rank-generic,
+       sec17-04-lambda.tex:351-383], with the tail extension H-i of section 3.
+   I10 PL(a) for E8: for X in V_0 the lift X'_beta converges, as Lambda -> u_b along rho_beta, to a point of the wall of beta and of no other wall;
+       so T^(m)_beta is a thimble integral with tail coefficient <beta, v>/30 (= lim <beta, v> dphi/d log(2 cosh 30 phi); E7: /12).  [HAND: Step 3
+       of the proof of lem:E7IPL transfers (sec17-04-lambda.tex:707-718), with these E8 inputs at the line point X'_k of the statement:
+       (i)   the chart of lem:E7Icover(c) at EVERY line point (zeta_l = z_l^2 on its mutually orthogonal walls, linear y on their complement):
+             J = du/d(zeta, y) is invertible over Q(zeta120) at all 60 line points [EXACT: op F6, OP REPORT.txt:154-161], and at the two cluster
+             points also in the certified start theory [EXACT: F/logs/start-theory.log:67, 74];
+       (ii)  the section s_m = s_(m,k) of the statement, chosen per line point: at X = xi its continuation along rho = Lambda0 + (-1)^m [0, inf) is
+             X'_k + phi v with phi decreasing to 0, which converges to X'_k (Lambda(X'_k + phi v) = (-1)^m 2 cosh 30 phi identically [EXACT:
+             e8-orb (L)]); so, after shrinking V_1 (properness, as E7), for X near xi the lift X'_beta enters the disc |Lambda - Lambda0| < r_1
+             at a point of the chart neighbourhood N(X'_k) of (i) and stays in it;
+       (iii) near X'_k the fibre over u_b lies on the wall of beta only, the labels at one line point being pairwise distinct [EXACT: e8-orb (T)
+             W-TRANSPORT]; with I1 and I2;
+       the tail coefficient of (beta, X'_beta) is that of (beta, s_m), <beta, v>/30 at X = xi, and does not depend on X in V_1 (the integrality
+       argument in the proof of lem:E6Icont(a), as sec17-04-lambda.tex:715-718); not yet written for E8.]
+   I11 Part B's branch on the rays, e^(i pi hbar m) ((-1)^m Lambda)^hbar [INPUT: Part B, e8lg-rays.m; op F7], and m - k0(b) even on every
+       nonzero entry [EXACT: e8-orb (R)].
+  PROOF (the proof of lem:E7Inorm, sec17-04-lambda.tex:755-783, transferred, with its class step replaced by section 3).
+   Height indices.  Since (-1)^m = (-1)^k0(b), the image of rho_beta under l = Log((-1)^m Lambda) + i pi m is its image under
+   Log((-1)^k0 Lambda) + i pi k0 translated by i pi (m - k0), m - k0 even (I11); by the shift lemma (lem:E7Ithimble(b)) T^(m)_beta = q^(m - k0) times
+   the integral of e^(hbar l) <beta, dX'_beta> along P_b, the image at the height index k0.  P_b starts at Log((-1)^k0 u_b) + i pi k0 = l_b +
+   2 pi i nStart(b) = A, the start of S_b (section 3, Step 1; it uses I7, I8 and Re((-1)^k0 u_b) > 0, e8-s214b P1).  For E8 this step replaces the
+   use of lem:E7Ibranch(a).
+   The class.  [P_b] = [S_b] for EVERY t in (0, 1/10000] (section 3, Steps 1-6, Conclusion 1) [HAND + BALL + CERT].  This replaces E7's small-t
+   band argument ("for t < t_PL"); it uses I3-I8 through the hypotheses H-a .. H-j of section 3.
+   The sign.  By PL(a) (I10) the tail coefficient of (beta, X'_beta) is <beta, v>/30 != 0.  By lem:E7Ithimble(a) the integrands of the admissible
+   pairs over one class are +- one another and the tail coefficient changes sign with the integrand; T_b is defined with the pair of positive
+   tail coefficient, |<beta, v>|/30 = dim b/30 (I2).  So the integrand of (beta, X'_beta) along [P_b] = [S_b] is sign<beta, v> times that of T_b,
+   and T^(m)_beta = sign<beta, v> q^(m - k0(b)) T_b.
+   Neighbourhoods.  As for E6 and E7.
+  WHAT NEEDS t_PL AND WHAT DOES NOT.
+   Needs X(t) in V_0 (the domain of the E8 forced-coefficient Picard-Lefschetz lemma: V_1 a ball around xi with |Y(X) - Y_0| < r_* (the E8 sheet
+   lemma, r_* = 1.768e-39 for constant set 1, P/cluster/e8-run1/e8-sheet/logs/asm.log:97), the roots within d_c of +-2, shrunk in Step 3 by
+   properness; V_0 its subset with distinct imaginary parts within each cluster; as sec17-04-lambda.tex:627-635): the very definition of T^(m)_beta
+   (the section s_m on B_m x V_1 and the lift X'_beta), PL(a) (I10) and PL(b) (Pi_m = sum m_beta T^(m)_beta; the m = 0 row with |m_beta| = 2 and the
+   tacnodes enter only there: op H6, F5; BRIEF-O2.txt structural reading).
+   Does not need t_PL: the height-index relation (I7, certified on the whole start piece), the class [P_b] = [S_b] (all of (0, 1/10000], section 3),
+   the validity of S_b (I6), the distinct imaginary parts within the clusters (I5, all of (0, 1/10000]).  So t_PL = min(t_orb, 1/10000) suffices,
+   t_orb being the time below which X(t) lies in V_0; t_orb is not explicit (Step 3's shrinking of V_1 is not quantified).
+  A CERTIFIED CHECK AT t = 1/10000 (supplementary, as e7-basis for E7): e8-s214 C1 (the start A of S_b is the start Log w + i pi k0 of P_b),
+   C2 (every in-band obstacle is a cluster mate at the height index k0), C3 (every in-band obstacle to the right of the start lies strictly on the
+   same side of P_b and of S_b: E7's test), C4 (each such side equals the sign predicted by the exact slopes, sign Im((s_c - s_b)/Lambda0)), C5
+   (non-vacuous: (4,0) and (6,1) for 2', (5,0) for 3' and for 4', (4,0) for 6; all five below both graphs) [BALL].  C4 is load-bearing: three
+   consistently relabelled or mirrored inputs passed C3 and were refused only by C4 (attack-s214 NOTE-6).  The proof is section 3; this is a check.
+  REMARK (purely imaginary slopes).  Complex conjugation maps X(t) to -X(-t) (<alpha_l, xi> imaginary, d real), -1 lies in W(E8) [EXACT:
+   F/logs/start-theory.log:52] and the characters have integer coefficients, so u(X(-t)) = conj u(X(t)) and the multiset of slopes is invariant under
+   z -> -conj z (the E7 remark, sec17-04-lambda.tex:785-791).  For E8 the stronger statement s_b + conj(s_b) = 0 is checked exactly for all nine
+   labels [EXACT: e8-s213 E4] (op F9 states it for the provisional d: M = i times a real matrix).  It is used only in the exact route to I5 at s = 0;
+   section 3 does not use it.  Within a cluster it gives Re l_c - Re l_b = O(t^2).
+
+3. THE HAND STEP S2.14b: [P_b] = [S_b] ON ALL OF (0, 1/10000], AND THE FAR-END CONSTANT (N-3)
+  Source: the round-1 s214 builder's text (O2/b-s214/hand-step.txt = build-s214-REPORT.txt section 5), reviewed line by line by verify-s214 (section
+  6: every step HOLDS; MINOR-1, MINOR-2, NOTE-5) and attack-s214 (section 5: sound; MINOR-3, NOTE-2, NOTE-3).  The three review fixes of BRIEF-O2-R2
+  N-3 are applied and marked FIX (i), (ii), (iii); two presentation notes are applied where marked NOTE.
+  NOTATION (section 1, and:)
+   N1 The clusters, k0 and (-1)^k0 Lambda0 = 2 as in section 1 [EXACT: defdata; e8-s214 I6, e8-s214b I4].
+   N2 s = t/R, R = 1/5000; s in (0, 1/2] is t in (0, 1/10000].
+   N3 u_c = Lambda0 (1 + x_c(s)), x_c = R s V_c(s)/Lambda0, V_c analytic on |s| <= 1 (the certified root TM); F_c = Log(1 + x_c), principal
+      (||x_c|| <= 15/16 on the disc, the precondition of tmLog1p; 0.4705 for label 1, F/logs/start.log:39); Ft_c = F_c/s (F_c(0) = 0, Schwarz);
+      l_c = log 2 + i pi sigma_c + F_c(s).  [CERT: vtrack-start.wls:126-161 ((1), (2)), F/logs/start.log:13-55, :123 (74 passed); rerun on the desktop
+      by e8-s214b R1-R5, bit-identical, N-7.]
+   N4 Obstacles O = l_c + 2 pi i n (c a label, n an integer).
+   N5 S_b^K, A, B_K as in section 1; B_{K,js} := log K + Re l_js + i pi k0 for a label js attaining the max (at a given s it is the same js for
+      every K).
+   N6 P_b as in section 1 (the thimble path of the decomposition lemma at the height index k0, as in lem:E7Inorm).
+   N7 w_c := (-1)^k0 u_c = 2 (1 + x_c(s)) for c in the cluster of b (N1, N3).
+   N8 pi_bc := sign Im((s_c - s_b)/Lambda0) for b != c in one cluster, s the exact slopes [EXACT input; certified nonzero and antisymmetric in ball
+      arithmetic: e8-s214 B3, e8-s214b P0]; V_b(0) = s_b (section 2, I4).
+  HYPOTHESES
+   H-a sigma_b + 2 nStart(b) = k0(b) for every b.  [CERT: F/logs/assemble.log:580; the start's level lines F/logs/start.log:95, 97, 100, 103, 106,
+       109, 112, 115, 118 ("the far end is level"); e8-s214 I7, e8-s214b I4.]
+   H-b The representation l_c = log 2 + i pi sigma_c + F_c(s), F_c principal, |Lambda0| = 2 in both clusters.  [CERT: vtrack-start.wls:161 ((2));
+       F/logs/start.log:8; review-start H5 (P/work/route2e8/s210/reports/review-start-REPORT.txt:294-296).]
+   H-c Re(1 + x_c(s)) > 0 for s in [0, 1/2] and every label c.  [BALL: e8-s214b P1, least lower bound 0.985496; it also follows from
+       ||x_c|| <= 15/16.]
+   H-d (P side) For each of the 16 same-cluster pairs {b, c}: Im((V_c(s) - V_b(s))/Lambda0) is sign-definite on s in [0, 1/2], of sign pi_bc.
+       [BALL: e8-s214b P3 (16 lines), computed on the TM (x_c - x_b)/(R s) with x = exp(F) - 1 from the desktop rerun's TMs; P3 and its control
+       "one pair's sign flipped" use one pipeline and one comparator, and the pipeline-level controls e8-s214b PC1 (the 16 pair TMs built as
+       (x_b - x_c), b and c exchanged) and PC2 (divided by -Lambda0) each fail P3 for all 16 pairs with a certified sign opposite to the
+       predicted one; e8-s214b P2: at s = 0 the TM contains the exact (s_c - s_b)/Lambda0.]
+   H-e (S side) For every string b, every cluster mate c at the height index k0 (sigma_c + 2 n = k0, c != b) and every far-end candidate js:
+       c_50(s)/s := Im[(Ft_c - Ft_b) conj(B_{50,js} - A)] is sign-definite on the CLOSED interval [0, 1/2].  [CERT: the start's check (4),
+       vtrack-start.wls:181-200, its cluster branch :189-190 and the range test :192-194; F/logs/start.log:95-120; reproduced by the rerun (e8-s214b
+       R1) and by the port (e8-s214b S1: the least |c| per string equals start.log to 3 digits).]  Here B_{K,js} - A = log K + Re F_js - F_b (H-a, H-b).
+       Its sign is pi_bc (Step 5, by hand from s = 0); e8-s214b S2 confirms it on the TMs.
+   H-f (band) pi - 2 max_c sup_[0,1/2] |Im F_c| > 0, and sigma_c - k0(b) is odd for every c outside b's cluster.  [BALL: e8-s214b T2, max_c sup
+       |Im F_c| = 0.204337; the parity is EXACT: sigma = 0 on C+, +-1 on C-.]
+   H-g Re(B_{K,js} - A) > 0 on [0, 1/2] for K = 50 and 1000, every string and every js.  [BALL: e8-s214b S3, least 3.90568.]
+   H-h (far end 1000) For K = 1000 the port of check (4) passes for every string (every obstacle at the lifts nStart +- 3, every js, and the bound
+       for the other lifts): the strings S_b^1000 are straight and obstacle-free on (0, 1/10000] [BALL: e8-s214b S3]; and for every string, every
+       obstacle of H-e and every js, c_50/s and c_1000/s have the same strict sign on [0, 1/2] [BALL: e8-s214b T1].
+   H-i (thimbles of paths; tails) Thimble integrals of admissible paths (def:E7Ithimble: the tail gamma(s) = gamma(1) + s - 1, s >= 1, horizontal in
+       H(X)) converge absolutely for Re hbar < 0 and depend only on the homotopy class rel the start [HAND: lem:E7Ithimble(a); its proof is
+       rank-generic, sec17-04-lambda.tex:374-378: the Puiseux expansion at the far end and Cauchy's theorem].
+       FIX (ii) (verify-s214 MINOR-2, attack-s214 NOTE-2; the graph hypothesis added in round 3, verify2-notes NOTE-1).  The same holds for a
+       path from the start whose tail, beyond some abscissa X0, is the graph {x + i h(x) : x >= X0} of a continuous function h with bounded slope
+       (|h(x) - h(x')| <= L |x - x'|) lying in H(X) inside a horizontal strip {|Im l - y0| <= C}, not necessarily horizontal.  P_b, S_b and the
+       paths G_lambda of Step 6 are such graphs over [Re A, inf), with tails in the band Sigma_b(s) of height |Im F_b(s)|: at its point over y >= 0,
+       P_b has the slope Im(1/(w_b + y))/Re(1/(w_b + y)) = -Im w_b/(Re w_b + y), bounded by |Im w_b|/Re w_b (Re w_b > 0, H-c) and tending to 0
+       (Step 2); S_b is piecewise linear (Step 3, Re(B_50 - A) > 0 by H-g); G_lambda = graph of (1 - lambda) h_P + lambda h_S has a slope bound at
+       most the larger of the two (Step 6).  On such a strip |e^(hbar l)| = e^(Re hbar Re l - Im hbar Im l) <= e^(|Im hbar| (|y0| + C)) e^(Re hbar Re l)
+       decays exponentially as Re l -> +inf, uniformly in Im l (Re hbar < 0), and <a, dX'/dl> stays bounded there for large Re l (the convergent
+       Puiseux expansion of e^<a, X'> at Lambda = inf, uniform on a sector of bounded opening: the uniform Puiseux bound of the proof of
+       lem:E7Icont(a), sec17-04-lambda.tex:807-810).  Along the graph |dl| <= (1 + L^2)^(1/2) dx, so the integral along the tail converges
+       absolutely; and Cauchy's theorem on the region of H(X) between the graph over [X0, x] and the horizontal segment from its point at X0
+       (obstacle-free; the lift of e^l is single-valued and holomorphic on the convex set H(X)), closed by the vertical segment at abscissa x (of
+       length <= 2 C), whose integral is at most C' e^(Re hbar x) -> 0 (x -> inf), shows that cutting the path at X0 and continuing horizontally
+       does not change the integral.  [HAND; the same step is used, without being stated, in lem:E7Inorm.]
+   H-j The straight strings S_b^50 are valid (B1) on (0, 1/10000].  [CERT: the start's check (4); F/results/VERDICT.txt:1.]
+  STEP 1 (the start).  By H-a, H-b: A = l_b + 2 pi i nStart = log 2 + F_b(s) + i pi (sigma_b + 2 nStart) = log 2 + F_b(s) + i pi k0.  By N7, H-c and the
+   principal F_b: Log w_b = log 2 + F_b(s).  So A = Log w_b + i pi k0, the start of P_b.  Likewise every obstacle O = l_c + 2 pi i n with c in b's
+   cluster and sigma_c + 2 n = k0 equals Log w_c + i pi k0.  [Certified at s = 1/2 by e8-s214 C1.]
+  STEP 2 (P_b is a graph in the band).  On rho_b, (-1)^k0 Lambda = w_b + y, y >= 0: a horizontal half-line in the right half-plane (H-c).  |w_b + y|
+   increases strictly with y, so P_b is the graph of a continuous function h_P on [Re A, inf); its height Im l - pi k0 = arg(w_b + y) lies between
+   arg w_b = Im F_b(s) and 0 and tends to 0.  So P_b lies in the closed band
+       Sigma_b(s) := {l : Im l - pi k0 lies between 0 and Im F_b(s)}.
+  STEP 3 (S_b is a graph in the band).  Re(B_50 - A) > 0 (H-g), so the segment [A, B_50] is the graph of an affine function over [Re A, Re B_50]; its
+   heights lie between Im A - pi k0 = Im F_b(s) and Im B_50 - pi k0 = 0; the tail is at the height pi k0.  So S_b is the graph of a continuous
+   function h_S on [Re A, inf), inside Sigma_b(s).
+  STEP 4 (which obstacles can meet the band).  Let O = l_c + 2 pi i n != A.  Then Im O - pi k0 = pi m + Im F_c(s) with m = sigma_c + 2 n - k0 (H-b, H-a).
+   (i)  m != 0: |Im O - pi k0| >= pi - |Im F_c(s)| > |Im F_b(s)| (H-f), so O is not in Sigma_b(s).
+   (ii) m = 0: c is in b's cluster (for c outside it sigma_c - k0 is odd, H-f, so m is odd), and c != b (c = b and m = 0 give n = nStart, O = A).
+        FIX (i) (verify-s214 MINOR-1): conversely O != A for every such c != b, since by Step 1 O = Log w_c + i pi k0 and A = Log w_b + i pi k0, and
+        Im w_c - Im w_b = 2 R s Im((V_c(s) - V_b(s))/Lambda0) != 0 for s > 0 (H-d).  So the obstacles that can meet the band, other than A itself,
+        are exactly the cluster mates of b at the height index k0 (the obstacles of H-e), each distinct from A; by Step 1, O = Log w_c + i pi k0.
+  STEP 5 (both sides of such an obstacle are pi_bc).  Fix an obstacle O as in Step 4(ii) and s in (0, 1/2].
+   If |w_c| <= |w_b|, then Re O <= Re A: O is not over the open half-line Re l > Re A, and on the line Re l = Re A both graphs (and every graph of
+   Step 6) pass only through A, which is not O (FIX (i)).
+   If |w_c| > |w_b|, then Re O > Re A, and:
+    P side: the point of P_b at the abscissa Re O is Log z + i pi k0, z the point of the half-line {Im z = Im w_b, Re z > 0} with |z| = |w_c| (it
+    exists because |w_c| > |w_b|).  On the right half of the circle |z| = |w_c| the argument increases strictly with Im z, and Re w_c > 0 (H-c);
+    so O is strictly above P_b iff Im w_c > Im w_b, strictly below iff Im w_c < Im w_b.  Im w_c - Im w_b = 2 Im(x_c - x_b) = 2 R s
+    Im((V_c(s) - V_b(s))/Lambda0) (N3, one Lambda0), whose sign is pi_bc (H-d).
+    S side: Re O <= max_c Re l_c < Re B_50, so O is over the segment; with Re(B_50 - A) > 0 (H-g), O is strictly above the segment iff
+    c_50 := Im[(O - A) conj(B_50 - A)] > 0 (indeed c_50 = Re(B_50 - A) (Im O - h_S(Re O))).  O - A = F_c - F_b = s (Ft_c - Ft_b), so
+    c_50/s = Im[(Ft_c - Ft_b) conj(B_{50,js} - A)] for the js attaining the max at this s.  For every js this function is sign-definite on the CLOSED
+    interval [0, 1/2] (H-e) -- NOTE (verify-s214 NOTE-5(a)): that is why its value at s = 0 fixes its sign on all of [0, 1/2].  At s = 0, F(0) = 0 gives
+    B_{50,js} - A = log 50 (real) and Ft_c(0) - Ft_b(0) = F_c'(0) - F_b'(0) = R (V_c(0) - V_b(0))/Lambda0 = R (s_c - s_b)/Lambda0 (N3, N8), so the value
+    at 0 is R log 50 Im((s_c - s_b)/Lambda0), of sign pi_bc.  Hence c_50(s)/s has the strict sign pi_bc on all of [0, 1/2], for every js (confirmed
+    on the TMs by e8-s214b S2).
+   So O lies strictly on the side pi_bc of both P_b and S_b.
+  STEP 6 (the homotopy).  For lambda in [0, 1] let G_lambda be the graph over [Re A, inf) of (1 - lambda) h_P + lambda h_S.  (lambda, x) -> x +
+   i((1 - lambda) h_P(x) + lambda h_S(x)) is continuous; every G_lambda starts at A and lies in Sigma_b(s).  A point of an obstacle on some G_lambda,
+   other than A, lies on the closed vertical segment between P_b and S_b over an abscissa > Re A (Step 5, first case), hence in Sigma_b(s); by Step 4
+   it is an obstacle of Step 4(ii) with Re O > Re A, and by Step 5 it is strictly on the same side of both graphs, so not on that segment: a
+   contradiction.  So the homotopy G_lambda avoids every obstacle except at the fixed start A.  For Re l > max_c Re l_c every G_lambda lies in the
+   convex obstacle-free half-plane H; cutting at an abscissa X0 > Re B_50 and continuing by the horizontal half-line from the cut point (a homotopy
+   inside H) gives admissible paths, and H-i with FIX (ii) gives [P_b] = [S_b], the thimble integral along P_b being the one of the decomposition
+   lemma (as in lem:E7Inorm).
+   CONCLUSION 1: [P_b] = [S_b] for EVERY t in (0, 1/10000] and every label b; the class step of lem:E8Inorm needs no t_PL (PL(b) still does).  With
+   H-j, T_b(X(t)) := T_b[S_b] is the thimble of the class of P_b on the whole start interval.
+  STEP 7 (the straight strings with the constant 1000).  By H-h, S_b^1000 is valid (no obstacle on the closed segment [A, B_1000] but A, all lifts,
+   every far-end candidate) on (0, 1/10000].
+  STEP 8 (the triangle).  For s in (0, 1/2] let D(s) be the closed triangle with vertices A, B_50, B_1000 (the same js).  Its vertices have the heights
+   Im A - pi k0 = Im F_b(s) and 0, 0, so D(s) lies in Sigma_b(s); by Step 4 an obstacle in D(s) other than A is one of Step 4(ii).  For such an O,
+   c_50(O) and c_1000(O) := Im[(O - A) conj(B_1000 - A)] have the same strict sign: H-h (by hand: c_1000/s is sign-definite on [0, 1/2] by the
+   K = 1000 port, and its value at s = 0 is R log 1000 Im((s_c - s_b)/Lambda0), so its sign is pi_bc, as for c_50/s).  A point P of D(s) is
+   P = A + alpha (B_50 - A) + beta (B_1000 - A) with alpha, beta >= 0, alpha + beta <= 1; c_50 and c_1000 are real-linear in P - A with c_50(B_50) =
+   c_1000(B_1000) = 0, so c_50(P) = beta C and c_1000(P) = -alpha C with C := Im[(B_1000 - A) conj(B_50 - A)] = log 20 Im F_b(s) (B_1000 - A = B_50 - A +
+   log 20) [EXACT identities: e8-notes-k A2, for every real shift L = log(K/50)].  So c_50(P) and c_1000(P) never have the same strict sign (if C = 0
+   the triangle is a segment and the strict signs still exclude O), and no obstacle of Step 4(ii) lies in D(s).  So D(s) holds no obstacle but its
+   vertex A.
+  STEP 9 (the far-end homotopy).  B_lambda := (1 - lambda) B_50 + lambda B_1000 runs along a horizontal segment at the height pi k0 with Re B_lambda >=
+   Re B_50 > max_c Re l_c (in H).  The paths [A, B_lambda] + (B_lambda + [0, inf)) sweep D(s) and a part of H and meet no obstacle but the fixed start
+   A (Step 8), so by H-i [S_b^50] = [S_b^1000] for every t in (0, 1/10000] and every b.
+  STEP 10 (every far-end constant K >= 50; the hand remark of lem:E7IRcert(c), transferred).  FIX (iii) (attack-s214 MINOR-3).
+   WHAT WAS READ.  The start's check (3), vtrack-start.wls:169-180 (header item (3) at :45-47): for each pair {a, b} of VTDefPairs -- all 36 pairs
+   of the nine labels (e8-def.wl:40) -- in one cluster it forms the Taylor model h = Im(Ft_a - Ft_b) (:176: VTCImTM of tmSub of the FtTM of :157, the
+   same TMs as in the cluster branch of check (4), :190) and requires its range on the closed segment [0, 1/2] (VTCRange[h, 0, 1/2]) to be of one
+   strict sign (:177).  F/logs/start.log:59-94 are its 36 PASS lines; the 16 same-cluster pairs are the lines 61, 62, 64, 65 (1 with 3, 3', 4', 5),
+   67, 70, 73 (2 with 2', 4, 6), 76, 79 (2' with 4, 6), 80, 82, 83 (3 with 3', 4', 5), 86, 87 (3' with 4', 5), 91 (4, 6), 92 (4', 5), each with a
+   printed range of one strict sign; the other 20 lines are the cross-cluster bound |Im(F_a - F_b)| < pi - 1/10.  The start passed all 74 checks
+   (start.log:123) and is part of the certified run (H-j).
+   DECISION: the condition of BRIEF-O2-R2 N-3 (iii) holds, so Step 10 is stated for EVERY K >= 50 (not only for K in [50, 1000]).  Reasons:
+    (a) check (3) certifies Im(Ft_c - Ft_b) sign-definite on [0, 1/2] for each of the 16 same-cluster pairs, i.e. for every pair (b, c) whose
+        obstacles Step 4(ii) admits [CERT];
+    (b) its sign is pi_bc: Ft_c(0) - Ft_b(0) = R (s_c - s_b)/Lambda0 (Step 5), so the value at s = 0 is R Im((s_c - s_b)/Lambda0), of sign pi_bc, and
+        sign-definiteness on the closed segment carries it to all of [0, 1/2] [HAND].  Machine confirmation [e8-notes-k B1-B3]: the code text is
+        the one described; exactly the 16 same-cluster pairs print a range; for each the exact value R Im((s_a - s_b)/Lambda0) lies in its certified
+        range (up to the last printed digit) with its sign, e.g. (1, 3): range [-0.39303, -0.39202], exact -0.3926924; (4', 5): [0.0033284,
+        0.0033285], exact 0.0033285 (rounded); controls: the slopes of 3 and 3' exchanged, and Lambda0 of the wrong sign, are refused.
+   THE ARGUMENT.  For K > 0, B_K - A = (B_50 - A) + log(K/50), a real shift (N5, H-a, H-b; the same js for every K).  For an obstacle O of Step 4(ii),
+   O - A = s (Ft_c - Ft_b), and with c_K(O) := Im[(O - A) conj(B_K - A)]:
+        c_K/s = c_50/s + log(K/50) Im(Ft_c - Ft_b)                           [EXACT identity: e8-notes-k A1]
+   For K >= 50 both terms have the strict sign pi_bc on [0, 1/2] (the first by Step 5; the second by (a), (b), with log(K/50) >= 0, and it vanishes
+   for K = 50), so c_K/s has the strict sign pi_bc on [0, 1/2] for every js [e8-notes-k A3].  Hence for every K >= 50 and s in (0, 1/2], c_50(O) and
+   c_K(O) have the same strict sign at every obstacle of Step 4(ii), and Step 8 with B_K in place of B_1000 (c_50(P) = beta C_K, c_K(P) = -alpha C_K,
+   C_K = log(K/50) Im F_b(s); e8-notes-k A2) shows that the closed triangle D_K(s) = (A, B_50, B_K) holds no obstacle but A (Step 4 needs only H-f,
+   which covers all lifts, and D_K(s) lies in Sigma_b(s)).  In particular the closed edge [A, B_K] of D_K(s) meets no obstacle but A, and B_K and the
+   tail B_K + [0, inf) lie in H: S_b^K is a valid straight string on (0, 1/10000] for every K >= 50 (e8-s214b S3 is the certified instance
+   K = 1000).  Step 9 with B_K in place of B_1000 gives [S_b^50] = [S_b^K] for every K >= 50, every t in (0, 1/10000] and every b.
+   CONSEQUENCE.  The continued class of a class along t exists and is unique while the obstacles move continuously and stay pairwise distinct
+   (sec17-04-lambda.tex:380-383; lem:E7Icont), which holds on (0, 6] (the nine roots are simple there [CERT]).  So for every K >= 50 the classes
+   carried to (0, 6] from the straight strings with the constant K are the classes the certified run carried from those with the constant 50; only the
+   representatives (bend lists, event times) may differ (E8 has last-edge events, H-R of the S2.10 synthesis).  R depends on the certified data only
+   through kStart = sigma + 2 nStart = k0, the labels and these classes (section 4 (c)); hence R does not depend on the far-end constant K >= 50.
+   (Nothing is claimed for K < 50.)
+  REMARKS ON THE HAND STEP
+   R1 (attack-s214 NOTE-3, verify-s214 NOTE-5(c)).  [P_b] = [S_b] needs only that each in-band obstacle has one strict side, the same on both graphs.
+      N8 (the exact slopes) says WHICH side (pi_bc) and ties the prediction to the labels; the common sign at 0+ can also be read off H-d at s = 0.  The
+      exact slopes are therefore a cross-check and the labelling, not a dependency of the class step.
+   R2 Margins (build-s214 F11; confirmed by verify-s214 NOTE-7): P side least |Im((V_c - V_b)/Lambda0)| on [0, 1/2] = 16.64 (pair 4', 5); S side least
+      |c| >= 0.0130 (K = 50) and >= 0.0230 (K = 1000); least Re(B - A) 3.906; max sup |Im F_c| = 0.2043 against pi/2.  Nothing is near a decision
+      boundary.
+   R3 Independent re-derivations by the round-1 reviewers (not certificates of the step): verify-s214 V1 (vs214-a: exact rational interval
+      arithmetic, no vt-arith; Steps 1, 4, 5, 8 at s = 1/2 for all lifts) and V2 (vs214-b: numerical, from the exact coefficient file, 35 points of
+      [0, 1/2]); both agree with every result of e8-s214 and e8-s214b they cover.
+   WHAT THE HAND STEP DOES NOT CLAIM: nothing for t > 1/10000 beyond the uniqueness of continuation (Step 10); nothing about PL(b) or t_PL; the
+   identity T^(m)_beta = sign<beta, v> q^(m - k0) T_b also needs the height-index and sign parts of lem:E8Inorm (section 2); nothing for K < 50.
+
+4. R_E8 FROM THE CERTIFIED DATA: lem:E8IRcert (N-4)
+  STATEMENT (the E8 counterpart of lem:E7IRcert, sec17-09-combinatorics.tex:959-977).  Let T_b(t) be the thimble of label b along the class of the
+  straight string S_b at t <= 1/10000 (start l_b + 2 pi i nStart(b), far end at the height pi k0(b)), continued in t as in lem:E7Icont, on the sheet
+  with the positive tail coefficient dim b/30.  Then:
+   (a) for every t in [3/2, 6] the class of T_b(t) is the class of the canonical bend list of b (the defdata's strings "canon", canonFrom = 3/2);
+   (b) with lem:E8Inorm (section 2) and the E8 forced-coefficient Picard-Lefschetz lemma PL(b) (NOT claimed here, section 8), the decomposition
+       Pi_m = sum_b R_{m,b}(q) T_b holds at X(t) for 0 < t < t_PL and hence along the path: R T is holomorphic on the connected neighbourhood W_J
+       of {X(t) : 0 < t <= 6} of lem:E7Icont(a) (the roots are simple on (0, 6] [CERT]), and along the path Pi_m denotes the analytic continuation
+       that R T supplies (as for E7 before Lemma P1, R-E7-proof.txt:149-155), with
+           R_{m,b} = m_beta sign<beta, v> q^(m - k0(b)),   beta = the wall of label b at a line point of the parity of m (0 if b is not in its cluster),
+       rows m = 0, 8, 10, 17, 18, 26, 35, 49, 51, columns 1, 2, 2', 3, 3', 4, 4', 5, 6:
+           m = 0 : ( 2,     0,     0,      0,      0,      0,      0,     0,     0    )
+           m = 8 : ( 0,     0,     0,      0,     -q^8,    0,      0,     q^8,   0    )
+           m = 10: ( 0,     0,     0,      q^10,   q^10,   0,     -q^10,  0,     0    )
+           m = 17: ( 0,     0,     q^16,   0,      0,      0,      0,     0,     0    )
+           m = 18: ( 0,     0,     0,      q^18,   0,      0,      q^18, -q^18,  0    )
+           m = 26: (-q^26,  0,     0,      0,      q^26,   0,      0,     0,     0    )
+           m = 35: ( 0,     0,     0,      0,      0,     -q^34,   0,     0,     q^34 )
+           m = 49: ( 0,     q^48,  0,      0,      0,      0,      0,     0,     0    )
+           m = 51: ( 0,     0,    -q^50,   0,      0,      q^50,   0,     0,     0    )
+       = op's R(q), det R = -4 q^210 [EXACT: e8-s215 (3); e8-orb (R)];
+   (c) R depends on the certified data only through kStart(b) = sigma_b + 2 nStart(b) = k0(b) [CERT: F/logs/assemble.log:580; e8-s215 (1)], the exact
+       labels of the walls (at the cluster points and, transported, at all 60 line points; I2) and the classes in (a); in particular not on the 67
+       same-argument events, nor on the far-end constant K >= 50 (section 3, Step 10).
+  PROOF.  (a) By I6 the straight strings are valid on (0, 1/10000]; the certified string events carry them, in the certified order through the 24
+   pieces, to the canonical lists at canonFrom = 3/2, and they stay canonical to 6 (the 18 fixed pieces carry no string event) [CERT:
+   F/logs/assemble.log:132, 168, 331; e8-s215 (2) THE REPLAY and the canonical lists].  The records [CERT: F/logs/assemble.log:318, 322, 326;
+   e8-s215 (2) the record inventory]: 46 inserts (38 single inserts and 8 two-label group records with 88 obstacles, 10 or 12 each), 5 releases, 16
+   rule-T groups (108 members), 67 same-argument events, one far-end switch 1 -> 2 at t in [0.588005256267068, 0.588005256267072].  Each string
+   event preserves the class, by the following hand arguments [HAND; those marked "human" are among the arguments that the S2.10 synthesis keeps
+   for a human to confirm (synth-FINAL-REPORT-2.txt:250-251; the S2.10 reports cited here are in P/work/route2e8/s210/reports/); section 7]:
+    - a single insert of one obstacle: lem:E7Itaut(b) with p = 1 (rank-generic: its proof, sec16-04-lambda.tex:419-428, is a winding argument in a
+      thin neighbourhood of the one edge).  For a single insert that FORMS a hairpin, the hairpin-forming rule H-HP (human; S2.10
+      synth-FINAL-REPORT.txt:269, review-events-REPORT.txt:298): the crossing function of P into [H, F] equals the turn at H identically, one
+      event, result P, H, P, F (E7 counts these among the p = 1 inserts of lem:E7Itaut, sec17-04-lambda.tex:470-471);
+    - a release: lem:E7Itaut(c); the far-end switch: the last sentence of lem:E7Itaut (the far end moves continuously in H(X(t)));
+    - the 8 two-label group inserts at the far switch, 10 or 12 obstacles of the labels {1, 2} on ONE edge (12 for the strings 2, 2', 4, 6, 10 for
+      3, 3', 4', 5; F/logs/assemble.log:326; e8-s215 (2) "the 8 two-label group records"): lem:E7Itaut(b) with p = 10, 12, whose hypotheses (one
+      instant, the obstacles in the interior of one edge with pairwise distinct feet, their order and sides) are H-E3 (human; S2.10
+      synth-FINAL-REPORT.txt:267-268, review-events-REPORT.txt:296-297: c_i = 2 pi k_i Re(delta), the new turns T_i = 2 pi K_i Re(delta), one
+      certified simple zero of Re(delta), disjoint feet, K_i = -1, +1 alternating, sign(K_i) dirX = side_i; the class is A -> O_(1) .. O_(k) -> B
+      in foot order);
+    - the 16 rule-T groups (vt-events-e8.wl:5-49, T1-T5; F/logs/assemble.log:329-330; e8-s215 (2) "the 16 rule-T groups"): simultaneous inserts
+      of 2 pi i-translated copies of one triple (A, B, O), or of its reversal (B, A, O), on DIFFERENT edges of one string.  lem:E7Itaut does NOT
+      cover them: its case (b) needs every obstacle that meets a closed edge at t_e (other than its end points) to lie on ONE edge
+      (sec17-04-lambda.tex:446-449 = sec16-04-lambda.tex:400-402), and T3 (vt-events-e8.wl:39-41) is the job's bookkeeping rule for the order of
+      the list inserts, not a class argument.  The class step is H-rT (human; S2.10 synth-FINAL-REPORT.txt:270-274, review-events-REPORT.txt:
+      291-295) together with H-E5:
+        (1) the identity: c, f, q are unchanged under a common 2 pi i m shift of A, B, O, and c'' = -c, f'' = q - f, q'' = q under reversal
+            (vt-events-e8.wl:8-14), so every member has a zero at the same t with 0 < f < q;
+        (2) ONE INSTANT t*: by crossDecide's completeness every member's event in the group is at the first event's zero (vt-events-e8.wl:28-32);
+        (3) different edges are local and independent; coincident strands (a reversed pair, or a copy with m = 0, on the same segment) are pushed
+            by one obstacle from one physical side, hence the sides s and -s for a reversal (s, s for a copy); at a hairpin A, H, A the result is
+            A, O, H, O, A, with H structural and its side unchanged;
+        (4) T4 certifies the new list valid after t* (vt-events-e8.wl:42-43), and H-E5 (human; taut-string uniqueness, S2.10
+            synth-FINAL-REPORT.txt:280-281: a polyline with bends only at obstacles, no obstacle on an edge and every non-hairpin turn of the sign
+            of its side is the unique shortest path in its class) makes it the taut representative of the continued class.
+      THE HAIRPIN CASE OCCURS in the certified data.  In each of the 8 G1 groups at t* = 0.96766 (strings 3, 3', 4', 5: 7 members, shifts
+      (0, -1, -2, -3, -4, -5, -5); strings 2, 2', 4, 6: 8 members, shifts (0, -1, .., -6, -6); F/logs/assemble.log:329-330; their "reversed"
+      flags in F/results/jobs/assembly.m are (False, .., False, True)) the last member is the REVERSAL of the previous one with the SAME shift:
+      one obstacle O crosses both strands [A, H] and [H, A] of a hairpin A, H, A at once, and at t* it lies on two closed edges
+      (review-events-REPORT.txt:165-167: A = 2:-6, H = 1:1, O = 4:-6, result 2:-6, 4:-6, 1:1, 4:-6, 2:-6; ids j:n with j the tracker index).
+      For example string 3's record (F/results/jobs/assembly.m:909-931): edges 3, 5, .., 13, 14; the last two are [2:-6, 1:1] and [1:1, 2:-6],
+      both with the obstacle 4:-6, with the sides -1 and +1 (s and -s).  This is case (3) of H-rT, not the insert case of lem:E7Itaut.  The 8 G2
+      groups at t* = 1.33490 (6 members each, shifts (0, -1, .., -5), none reversed) have no such member.
+   Between events the class is constant (lem:E7Itaut(a)).  The entries of R do not depend on (a): R(q) in (b) is computed from kStart, the exact
+   labels and the orbifold table alone (e8-s215 (3); e8-orb (R)), and lem:E8Inorm (section 2) and section 3 do not use (a) either; (a), through the
+   classes named in (c), identifies the thimbles T_b(t) on which R acts at t >= 3/2 with the canonical bend lists, which the large-radius link (O1,
+   not claimed, section 8) uses.  (b) The derivation of R as for E7 (lem:E7IPL, lem:E7Inorm, lem:E7Icont) with lem:E8Inorm, applied to the
+   classes of (a).  (c) Same-argument events are no condition on any edge or turn of a string; they are the Picard-Lefschetz jumps of radial
+   thimbles, which are not used.  K: section 3, Step 10.
+  MACHINE-CERTIFIED (e8-s215, on the files of the final run, every file bound by its SHA-256 and read through the e8s2 reader):
+   (0) integrity: the anchor; VERDICT "CERTIFIED (0, 6]" with the anchor; assembly.m certified True, range {0, 6}, version tracker-v3-e8, synthetic,
+       testOnly and partial False, link None; the input SHA-256s recorded in assembly.m equal the files present; the defdata with its 17 class hashes;
+       RA2-M1 (below);
+   (1) kStart(b) = sigma_jo + 2 nStart(b) = k0(b) for all nine strings;
+   (2) the independent replay from the straight strings at 1/10000 through all 24 pieces, reading only the event fields type, string, edge, edges,
+       bend, obstacle, side, shift, reversed, bendsBefore, tlo, thi, ends, thull (plus the far switch's from/to and the piece fields); it reproduces
+       every piece's start list, every bendsBefore and every end list; the canonical lists at 3/2 and to 6; integer lifts; the two-label groups and
+       rule T as below; the pinned record inventory;
+   (3) R from kStart and op's table equals op's R(q) in all 81 entries; det R = -4 q^210; the m = 0 row is (2, 0, ..., 0); the support (17 entries) is
+       the 17 (m, label) classes of the defdata's class files; R from orb's independently rebuilt table (e8-orb, no code of op's; W-orbits of
+       e8-orbits.m, labels by W-transport) with the certified kStart is the same R.  [EXACT]
+   e8-orb (R) gives the same R from its own table: R = op's R in all 81 entries, det R = -4 q^210, the m = 0 row (2, 0, ..., 0).  [EXACT]
+   Every check predicate of e8-s215 has a built-in negative control: the round-1 controls and e8-s215 R2-C01 .. R2-C44, each calling the check's
+   own predicate (verify-s215 M1, attack-s215 M3; in round 1 several were shown non-vacuous only by the reviewers' diagnostics and attacks; closed
+   by the round-2 scripts verifier); and its run of record reads orb's output of record, pinned by its argument (e8-s215 ARGS [R2-K1], S0 [R2-K2],
+   and (3) the two comparisons with orb, ok1 with the controls R2-C42, R2-C43 and ok2 with R2-C44).  Second implementations by the round-1
+   reviewers give the same results: verify-s215 vs215-indep (replay by Insert, own rule T, R from per-record rows: 26 checks, 13 controls) and
+   combined-s213-orb rev-orb (labels by an invariant, not by W-transport: 18 checks, 9 controls).
+  RA2-M1 (P/work/route2e8/s211/README.txt:55-58): the anchored assembler accepts a zero-length piece and verdict-e8.sh (6) ignores a job directory
+   with an unusual name; the check without code: results/jobs holds exactly the 24 task directories of tasks.tsv and assembly.m, each directory
+   exactly ckpt.m and result.m [e8-s215 (0) RA2-M1; also enforced through assembly.m's input record and the pieces (verify-s215 section 2); a
+   zero-length piece is refused by the replay's tiling, e8-s215 (2), attack-s215 section 4].
+  RA2-M2 (README.txt:59-60): the two-label one-edge groups at the far switch get no stand-alone completeness check; they are complete only through
+   the job's re-check and the full chain.  In R_E8 they are used only inside the full certified chain, anchored at the straight strings and at the
+   canonical lists at canonFrom [e8-s215 (2) "the whole chain: no failure of any kind"], and each is tied to the far switch 1 -> 2 by its two labels
+   {1, 2} and by enclosure overlap [e8-s215 (2) "the 8 two-label group records"; CERT: F/logs/assemble.log:324, 326].  No id-level completeness
+   criterion is established, and none is claimed.
+  RA2-N1 (reattack-r2): integer lifts and integer sides +-1 in every list read [e8-s215 (2) RA2-N1 integer lifts]; and no group is accepted pre-split
+   into single inserts: refused by the pre-split rules (a) (no single insert of the far switch's two labels meeting its enclosure) and (d) (no single
+   insert with a 2 pi i-translate of its edge in its list) [e8-s215 (2) RA2-N1 pre-split], and by the pinned record inventory and the length/string
+   pin of the 8 two-label records [e8-s215 (2) the record inventory; the 8 two-label group records].  The pre-split rules have their controls
+   (string 2's two-label group as 12 single inserts at the switch, and its rule-T group at t = 0.9677 as 8 single inserts: each accepted by the
+   list replay and refused by its rule, e8-s215 CONTROL RA2-N1 presplit-far, presplit-ruleT).  Where the pre-split rules accept, the operative
+   refusals are the pinned inventory and the 8-record pin (verify-s215 N2; attack-s215 V2, V4, V5), each with a built-in control: a two-label
+   group pre-split into 12 single inserts with sub-enclosures BEFORE the far switch (e8-s215 R2-C32: 7 two-label records) and a 6 + 6 split
+   into two two-label records (R2-C35: 9 records) are refused by the 8-record pin (and by the inventory); one single insert more (R2-C33) and a
+   transient insert/release pair removed with the lists adjusted (R2-C34) are refused by the pinned inventory alone.
+  WHAT THE REPLAY PROVES (attack-s215 N1, N2).
+   - It proves CONSISTENCY: the certified event records, applied in order from the straight strings, reproduce one another (every bendsBefore) and
+     the recorded lists (every start and end list, the canonical lists at 3/2 and to 6), with the group rules (rule T re-derived, completeness
+     included; the two-label groups tied to the switch), integer lifts and sides, and the pinned inventory.
+   - It does NOT re-certify the CONTENT of the events (their times, sides and lifts): a consistent forgery of a transient bend (inserted and
+     released before canonFrom), with every changed file re-pinned, passes (attack-s215 V1, V1b, V3b); the same-argument and far-switch records are
+     counted and tied, not re-certified (V7, V8d).  The event content rests on the certified run (the reviewed tracker; the S2.10 and S2.11 reviews;
+     the jobs' certificates) and on H-READ and H-TRUST (human arguments, section 7).  The rule-T predicates follow the same specification T1 as the
+     assembler (verify-s215 N3): a misreading of T1 would be common to both.
+   - The entries of R do not depend on the event history: R is fixed by kStart, the labels and the orbifold table; the history enters (a), the class
+     at t >= 3/2, which the large-radius link (O1, not claimed) uses.  Moreover (attack-s215 section 5; the arithmetic checked by hand here): given
+     the support (the 17 classes), |m_beta sign<beta, v>| = 1 off m = 0 and = 2 at m = 0, and the t = 0 sum rule sum m_beta sign<beta, v> dim b = 2,
+     each row has exactly one sign solution (m = 10: dims 3, 3, 4, only 3 + 3 - 4 = 2; m = 18: 3, 4, 5, only 3 + 4 - 5; m = 8: 3, 5, only -3 + 5;
+     m = 26: 1, 3, only -1 + 3; m = 35: 4, 6, only -4 + 6; m = 51: 2, 4, only -2 + 4; m = 17, 49: +2; m = 0: 2 x 1).  [HAND]
+
+5. THE m = 0 ROW (N-5; correction K1 of BRIEF-O2-R2)
+  FALSE: "m_beta in {-2, 0} at m = 0" (op REPORT.txt F7, :171-172; repeated in plan-corrections C8 and BRIEF-O2.txt item orb, :99-100).
+  CORRECT [EXACT: e8-orb (R) the finer statement, log INFO "{{2, 15}, {-2, 15}}"; e8-s215 (3) op's rays]: at m = 0, at every one of the 30 even line
+  points, exactly one wall has m_beta != 0, the wall of label 1, and there m_beta = 2 sign<beta, v> (= +2 at 15 line points, -2 at the other 15);
+  every other wall has m_beta = 0.  So the R entry m_beta sign<beta, v> q^(0 - k0(1)) is always 2, and Pi_0 = 2 T_1 (given PL(b)).  Examples: at X'_2
+  the label-1 wall is theta = (2,4,6,5,4,3,2,3), <theta, v> = -1, beta^- = theta and m_theta = -<theta, theta> = -2 (op's case); at X'_0 the label-1
+  wall is (2,4,6,5,4,3,1,3), <beta, v> = +1, beta^- = -(2,4,6,5,4,3,1,3) and m_beta = +2 (e8-orb log, ray m = 0 at X'_0).  op's phrase "beta^- is the
+  wall of label 1" holds up to sign (combined-s213-orb NOTE-1).  For the write-up: "m_beta in {-2, ..., 2}; at m = 0, |m_beta| = 2 with
+  m_beta sign<beta, v> = 2" (op H6, REPORT.txt:220-224, is right).  Found by the orb builder (its development run 1 tested op's wording and failed,
+  build-s213-orb F-1) and the s215 builder (build-s215 F1); confirmed independently by combined-s213-orb (rev-orb) and verify-s215 (vs215-indep).
+  R and det R are unaffected.  |m_beta| = 2 enters only PL(b), whose Steps 4-5 need only g beta^- - beta^- = sum m_beta beta over orthogonal walls (op
+  H6); it does not enter lem:E8Inorm, which is per (ray, wall).
+
+6. THE SIGN CONVENTION (N-6; decision D5)
+  The convention is E7's (plan-decisions D5, agreed 13 Oct 2026): T_b is normalised by the positive tail coefficient dim b/30, and R = op's R as it
+  stands.  The stage-1 class thimbles of S1.14 are normalised by the orientation of their own wall, the cluster-point wall beta_cl(b) (tail
+  coefficient <beta_cl(b), v>/30, signed; SURVEY lem.txt 3.6).  <beta_cl(b), v> < 0 for b = 1, 2, 2', 4, 6 (the "rootV" -1, -2, -2, -4, -6 of
+  P/work/route2e8/s114/logs/e8-s114-4.log:196-212; op REPORT.txt:133-136), so the class thimbles carry a sign per label,
+      T_trk(b, V) = sign<beta_cl(b), v> q^(V - k0(b)) T_b    (a column sign -1 for 1, 2, 2', 4, 6),
+  and the S1.14 ratio is s = T_ray/T_trk = Sign[rootV] Sign<beta, v> (P/work/route2e8/s114/README.txt:54-57: ten classes at about 60 digits, |s -+ 1|
+  between 1.3e-44 and 3.8e-41, and the seven translates).  This is a NUMERICAL confirmation only [NUM], not an input of the proof: lem:E8Inorm uses
+  only the tail coefficients (PL(a)) and the positive-tail normalisation of T_b.
+
+7. HYPOTHESES AND TRUST (N-7)
+  - H-READ (P/work/route2e8/s210/reports/synth-FINAL-REPORT-2.txt:259-267): the e8s2 reader evaluates nothing on a printable-ASCII text without an
+    unescaped backslash (other than the named characters FormalZ, FormalV); an argument about the Wolfram parser supported by tests, not a
+    proof (O8, :342-343).
+    Every data file of O2 is read through it (the S0 reader checks of each script); op's file with the whitelist extended by exactly Global`qQ.
+  - H-TRUST (:253-258): every result file is the pinned code's output on Stanage; a consistently forged data file is undetectable by any assembler
+    or replay (section 4); the defence is provenance (the Stanage logs, the whole-directory copy-back, the anchor, the final mode).  Pinned code
+    and pinned data with Global symbols (the group data, the orbits) are read by Get after their SHA-256 check (V-6, :143-144); N-CK (:147-150):
+    each job read its own checkpoint by Get on Stanage.
+  - The W-transport hand statement used for orb's labels (build-s213-orb O-1; combined-s213-orb NOTE-4): u is W_aff-invariant, so a w with
+    w x0 = X'_k (modulo the lattice) maps the wall of beta at x0 to the wall of w beta at X'_k with the same critical value, and the label moves with
+    w.  [HAND]  Three methods agree at all 270 walls: W-transport (e8-orb (T)), op's exact gradients (e8-s213 E3) and an invariant of (X, beta)
+    (combined-s213-orb rev-orb O6/O7).
+  - The meaning of the labels (review-start H3, review-start-REPORT.txt:290-291): the critical value whose gradient at xi is (Lambda0/2) M^T w^(alpha)
+    is the one the paper labels alpha (cor:E8crit, op F6); the theory proves the gradient identity exactly, not its meaning.  [HAND]
+  - The start review's arguments a human must confirm (review-start-REPORT.txt:283-302), on which the certified start and start theory, and so
+    every CERT statement of the start piece used here, rest.  [HAND (human)]
+      H1 the local model at x0: T/W_x0 -> T/W a local isomorphism, the (zeta_l = z_l^2, w) coordinates, the edge polynomial; the root with slope
+         s_l is the critical value on the wall beta_l (:285-287; used by I4);
+      H2 (A3): Bourbaki Lie V sec. 3 no. 3 for W_aff, Stab_W(x0 in T) ~ Stab_W_aff(q), and the short proof (-1 in W(E8), -x0 in the closed
+         alcove, the walls pairwise non-adjacent) (:288-289);
+      H3 the labels (the item above; :290-291);
+      H4 counting: the nine enclosed roots are distinct on (0, 1/10000] and, D having degree 9 with a_9 = -337500, all its roots (:292-293);
+      H5 the branch: the logs principal on (0, 1/10000], and nStart (:294-296; used by H-b);
+      H6 the exclusion arguments: the parity of c_n and the division by s (Schwarz, F(0) = 0); non-collinearity for the straight strings;
+         same-level obstacles only within a cluster; the bound for |n - nStart| > 3 (15 < 6 pi); |L0| = 2 in both clusters (:297-298).  The
+         start's checks (3) and (4), and so I6, H-e, H-j and section 3, Step 10, rest on them;
+      H7 the Taylor tail and the TM remainder of Q_j for |s| <= 1, and tmLog1p's condition ||x|| <= 15/16 (0.4705 here) (:299; used by N3 and
+         every Taylor model of section 3);
+      H8 the exact consequences of (C): e_{j,i} = 0 for i + j < k, and D(Lambda; xi) = -337500 (Lambda - 2)^5 (Lambda + 2)^4 (:300; section 1);
+      H9 the level shift between the classes (level V) and the basis level k0: the classes translated by (V - k0)/2 periods, the obstacle set
+         being invariant under 2 pi i (:301-302).
+  - The string-event arguments of the S2.10 synthesis used by lem:E8IRcert(a) (section 4), kept among the items a human must confirm
+    (synth-FINAL-REPORT-2.txt:250-251; stated in synth-FINAL-REPORT.txt section 5, :263-281, and review-events-REPORT.txt:291-300).  [HAND (human)]
+      H-rT rule T: (1) the identity, (2) ONE INSTANT, (3) locality of different edges, coincident strands pushed from one physical side, and the
+           hairpin case A, H, A -> A, O, H, O, A (the 8 G1 groups), (4) T4 and H-E5 (synth-FINAL-REPORT.txt:270-274; review-events-REPORT.txt:
+           291-295);
+      H-E3 the k-group insertion for k = 10, 12 (the 8 two-label groups at the far switch, as lem:E7Itaut(b) with p = 10, 12)
+           (synth-FINAL-REPORT.txt:267-268; review-events-REPORT.txt:296-297);
+      H-HP the hairpin-forming rule (E7) for the single inserts that form a hairpin (synth-FINAL-REPORT.txt:269; review-events-REPORT.txt:298);
+      H-E5 taut-string uniqueness (synth-FINAL-REPORT.txt:280-281; review-events-REPORT.txt:300);
+      H-E2 far-end independence of the classes: the half-plane Re l > max_c Re l_c is obstacle-free and convex, and the thin triangle at 0+
+           (synth-FINAL-REPORT.txt:266; review-events-REPORT.txt:299).  For E8 its triangle part is written out by hand in section 3, Steps 7-10
+           (every far-end constant K >= 50 at t <= 1/10000, then uniqueness of continuation); it is listed here because the synthesis keeps it as
+           a human item.
+    The other items of that list (H-LR, H-R, H-F7, H-A1 .. H-A3, H-C0, H-CHAIN, H-S1 .. H-S5, H-E1, H-E4, H-far, H-ref, H-C1 .. H-C8) stand as
+    written there.
+  - One ball implementation: every BALL statement rests on the pinned vt-arith.wl (and vt-core.wl's Taylor-model routines); there is no second ball
+    implementation (build-s213-orb O-4; verify-s214 NOTE-8).  The reviewers' independent checks in exact rational interval arithmetic (verify-s214
+    V1, at s = 1/2) and numerically (V2, on [0, 1/2]) agree.
+  - Mathematica 13.0 (desktop) against 13.2.1 (Stanage): bit-identical here.  The desktop rerun of the pinned start construction reproduced all 18
+    balls of the Stanage start.m bit for bit (e8-s214b R3: nine end balls and nine V_b(0) "identical"); the reruns of the start theory and of the
+    assembler reproduced start-theory.m (key by key; its only differing field is the path "start"; its slope balls are exact dyadic rationals) and
+    assembly.m (key by key, and its LF text byte-identical to F's) (s212-compare S2, S3; build-s212 finding 2; combined-s212 N6).  H-d (P3) rests on
+    the desktop rerun's Taylor models (start.m stores none), whose evaluated balls are bit-identical to Stanage's (verify-s214 NOTE-4).
+  - Unchanged and outside O2: H-C3 (the T_l data, checked by Schwartz-Zippel only; synth-FINAL-REPORT-2.txt:336), and the curve as the
+    characteristic polynomial by construction [INPUT].
+
+8. WHAT IS NOT CLAIMED (N-8)
+  - t > 6 and the large-radius link (O1; synth-FINAL-REPORT-2.txt:327-328; F/results/VERDICT.txt:1 "link None"): stage 3.
+  - PL(b), the E8 forced-coefficient Picard-Lefschetz lemma Pi_m = sum m_beta T^(m)_beta (with the m = 0 row and the tacnodes), and an explicit
+    t_PL; PL(a) is used as a HAND transfer (section 2, I10) whose E8 write-up does not exist yet; nor do the E8 counterparts of lem:E7Iorb,
+    lem:E7IPL, lem:E7Icont and prop:E7Idecomp.
+  - The E8 analogue of lem:E7Irays(c) / Lemma P1 (the ray period continued along the path on a tube; for E7, R-E7-proof.txt:186-188): OPEN; it is
+    needed only where Pi is used as a solution on a tube.
+  - Anything about S1.13 (e8-verify), WAIVED by the user on 13 Oct 2026 (status log, "S1.13 WAIVED"): the stage-1 thimble numerics are numerical
+    confirmations only.
+  - The content of the certified events beyond the consistency of section 4 (H-TRUST); anything for a far-end constant K < 50.
+
+9. STATUS TABLE (N-9)
+  step                                                           mark                 source
+  1   labels, clusters, k0, walls at the cluster points          EXACT                defdata; start-theory.log:28-35, 70, 77; e8-s214 I6
+  1   sigma + 2 nStart = k0                                      CERT                 assemble.log:580; e8-s215 (1); e8-s214 I7; e8-s214b I4
+  1   start piece: root TMs, principal logs, R = 1/5000          CERT                 start.log:9, 13-55, 123; vtrack-start.wls:126-161
+  2   I1 orbifold data at 60 line points, rays, m_beta           EXACT                e8-orb (L), (P), (R); op F5, F7
+  2   I2 labels at all 60 points, |<beta, v>| = dim b            EXACT + HAND         start-theory.log:70, 77; e8-orb (T); e8-s213 E3; N-7
+  2   I4 V_c(0) = s_c exactly, s_c inside V_c(0)                 EXACT + BALL         start-theory.log:71, 78, 82, 85; e8-s213 E1-E3, B1, B2
+  2   I5 distinct Im within clusters, s = 0 / all of (0, 1e-4]   EXACT / BALL         e8-s213 E4, E5 / e8-s214b P3
+  2   I6 S_b valid on (0, 1/10000]                                CERT                 vtrack-start.wls:181-200; start.log:95-120
+  2   I10 PL(a) (landing; tail <beta, v>/30)                     HAND (transfer)      sec17-04:707-718; op F6; start-theory.log:67, 74; write-up OPEN
+  2   lem:E8Inorm, height indices                                HAND + CERT          section 2; section 3 Step 1; e8-s214b P1
+  2   lem:E8Inorm, the class [P_b] = [S_b]                        HAND + BALL + CERT   section 3 (all of (0, 1/10000])
+  2   lem:E8Inorm, the sign                                      HAND + EXACT         I10, lem:E7Ithimble(a); e8-orb (T) TAIL COEFFICIENT
+  2   certified check at t = 1/10000                             BALL                 e8-s214 C1-C5
+  2   purely imaginary slopes (remark)                           EXACT                e8-s213 E4; start-theory.log:52
+  3   hand step Steps 1-6 ([P_b] = [S_b] on (0, 1/10000])        HAND                 section 3; verify-s214 6; attack-s214 5
+  3   H-a, H-b, H-e, H-j                                         CERT                 assemble.log:580; start.log:8, 95-120; vtrack-start.wls:161, 181-200
+  3   H-c, H-d, H-f, H-g, H-h                                    BALL                 e8-s214b P1, P3, T2, S3, T1
+  3   H-i with the tail extension (FIX (ii), graph hypothesis)   HAND                 lem:E7Ithimble(a), lem:E7Icont(a) (sec17-04:374-378, 807-810)
+  3   Steps 7-9 (K = 1000; triangle; far-end homotopy)           HAND + BALL          e8-s214b S3, T1, T2; e8-notes-k A2
+  3   Step 10, every K >= 50 (FIX (iii))                         HAND + CERT + EXACT  vtrack-start.wls:169-180; start.log:59-94; e8-notes-k A1-A3, B1-B3
+  4   integrity, RA2-M1                                          EXACT (checks)       e8-s215 (0)
+  4   kStart = k0                                                CERT + EXACT         assemble.log:580; e8-s215 (1)
+  4   replay = consistency of the records (not content)          EXACT (checks)       e8-s215 (2); attack-s215 N1, N2
+  4   RA2-M2 (two-label groups only in the full chain, tied)     EXACT (checks)       e8-s215 (2); assemble.log:324, 326
+  4   RA2-N1 (integer lifts; no pre-split group)                 EXACT (checks)       e8-s215 (2), R2-C32 .. R2-C35
+  4   event content (times, sides, lifts)                        CERT + H-TRUST       the S2.11 run; section 7
+  4   single inserts, releases, far switch keep the class        HAND (H-HP: human)   lem:E7Itaut(b) (p = 1), (c), its last sentence; H-HP
+  4   two-label groups (10/12 on one edge) keep the class        HAND (human)         lem:E7Itaut(b) with H-E3; assemble.log:326
+  4   rule-T groups (incl. 8 hairpin crossings) keep the class   HAND (human)         H-rT with H-E5 (S2.10); assemble.log:329-330
+  4   R's entries do not depend on (a)                           EXACT + HAND         e8-s215 (3); e8-orb (R) (R from kStart, labels, table)
+  4   R = op's R(q), det R = -4 q^210, m = 0 row, support        EXACT                e8-s215 (3); e8-orb (R)
+  4   lem:E8IRcert (b) the decomposition on (0, 6]               conditional on PL(b) section 8
+  5   m = 0 row: m_beta = 2 sign<beta, v>, entry 2 (K1)          EXACT                e8-orb (R); e8-s215 (3)
+  6   D5 sign remark (s = Sign[rootV] Sign<beta, v>)             NUM                  s114/README.txt:54-57; e8-s114-4.log:196-243
+  7   H-READ, H-TRUST, W-transport, label meaning                HAND (human)         synth-FINAL-REPORT-2.txt:253-267; section 7
+  7   start review H1-H9; S2.10 H-rT, H-E3, H-HP, H-E5, H-E2     HAND (human)         review-start-REPORT.txt:283-302; synth-FINAL-REPORT.txt:263-281
+  7   13.0 vs 13.2.1                                             EXACT (bit-identity) e8-s214b R3; s212-compare S2, S3
+  8   t > 6, link; PL(b); explicit t_PL; Lemma P1 analogue       OPEN / not claimed   section 8

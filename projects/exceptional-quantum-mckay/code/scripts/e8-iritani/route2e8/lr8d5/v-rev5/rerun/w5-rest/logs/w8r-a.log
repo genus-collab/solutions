@@ -1,0 +1,118 @@
+[tc-launch] running w8r-a.wls with args {} under a hard limit of 400 s
+w8r-a.wls   Sun 18 Oct 2026 13:44:01   (tails of the E8 local models; exact)   lib 8cb9a1e91bd282b5c0bcf2a8757694e8c1262cc3edfcb45767218bc82576de79   self 54cf21a3b7b744d2c14108a24127110dcbf428dc30ab9daa52e646b2ccbe067a
+
+=== T0  constants and inputs   [2.2 s, 111 MB]
+PASS  T0: eB = 18317/10^6 >= e^{-4} (partial sum of e^4 exceeds 1/eB, all terms positive); dB = eB^2 >= e^{-8} >= delta for t >= 8
+PASS  CONTROL detected: T0: 18315/10^6 is not certified as an upper bound of e^{-4}
+  pin corners    05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8/a1/e8-corners.m
+  pin p7         1fc590898df9a48e0de721a484696bdac0182fffc37ee4a6f794d365479d4d88  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a4/data/local-p7.m
+  pin p7top      acc8a8b39221740603ca5085b87d152bab1c3e6b6aa8d9a07e4305b7d0ad40b7  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a4/data/local-p7-top.m
+  pin C          e16101a3ac9203dc36d2c323f150d335013f529ac99c4ea9afbf937d2d64905a  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-node/data/local-C.m
+  pin e67c.log   f3b19d52d062bec7387193487543f3dd7043ceeae6b1b04cc71883cb2d8647e4  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a3/logs/e67-c.log
+  pin e67c.wls   5bcf866ba8320004ba96251787ef6958c76c1f7c54c023c21cb8fa5f8475aa65  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a3/scripts/e67-c.wls
+  pin d3a4c.wls  8efd9ef5745916c56ae9d2e38dbd2ce78cf7f1a926868bd595e6f66f4217e9b8  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a4/scripts/d3a4-c.wls
+  pin d3a4e.wls  d9759b672c160599bc047c193e896b2e8b2ddf50bb9c79b8f9c4026e47db4e9a  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a4/scripts/d3a4-e.wls
+  pin d3a4c.log  2f0b693c394eab46e2f865b6c96b754992efafa6954f7fc6d259e17ee120244d  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a4/logs/d3a4-c.log
+  pin d3a4e.log  2025e640dc851fd6deb2753a75ef9e1cea0d1a7c1434205053f2cef2b6f8ec9b  ok   G:/My Drive/Projects/TypeECRC/work/route2e8/lr8d4/d3-a4/logs/d3a4-e.log
+PASS  T0: the inputs read here have their pinned sha256 (corner table, p7 data files, node chart, d3-a3/d3-a4 logs and frozen scripts of record)
+
+=== T1  the A1 model v^2 - v = lambda   [2.3 s, 111 MB]
+PASS  T1: implicit differentiation: dlog v/dlog lambda = (v - 1)/(2v - 1), dlog(1 - v)/dlog lambda = v/(2v - 1), their sum is 1
+PASS  T1: the form dlog(v/(1 - v)) has density w = -1/(2v - 1), (2v - 1)^2 = 1 + 4 lambda, and per root W1 = (1 + w)/2, W2 = (1 - w)/2
+PASS  T1: |binom(-1/2, k)| = C(2k, k)/4^k for k = 1..60, ratio (2k + 1)/(2k + 2) < 1, value 1/2 at k = 1: |binom(-1/2, k)| <= 1/2 for all k >= 1
+PASS  T1: |(1 + x)^(-1/2) - 1| <= |x|/(2 (1 - |x|)); with x = 4 lambda: the form |w -+ 1| <= 2|lambda|/(1 - 4|lambda|), per root |W - s| <= |lambda|/(1 - 4|lambda|) (bottom, |lambda| < 1/4)
+  T1 top (hand): |1 + 4 lambda| >= 4|lambda| - 1, so |w| <= (4|lambda| - 1)^(-1/2) and |W - 1/2| = |w|/2 <= (1/2)(4|lambda| - 1)^(-1/2) per root, for |lambda| > 1/4
+PASS  T1: orders: bottom y^(-1) (y/(1 - 4y)) = 1/(1 - 4y) non-decreasing on [0, 1/4) (order 1); top y^(1/2) (4y - 1)^(-1/2) = (4 - 1/y)^(-1/2) non-increasing on (1/4, oo) (order 1/2)
+PASS  T1 WIDE bottom: for |lambda| <= 7/50 the per-root bound is <= (25/11)|lambda| (1/(1 - 28/50) = 25/11), the form <= (50/11)|lambda|
+PASS  CONTROL detected: T1: order 1 at the top is false: y (4y - 1)^(-1/2) increases (value at y = 4 exceeds the value at y = 1)
+
+=== T2  the A2 model v^3 - v^2 + lambda = 0   [2.4 s, 116 MB]
+PASS  T2: implicit differentiation: dlog v/dlog lambda = (1 - v)/(2 - 3v); w - 1/3 = 1/(3 (2 - 3v)); w - 1/2 = v/(2 (2 - 3v))
+PASS  T2 top: (R + 1/3)^3 - R^2 (R + 1) = R/3 + 1/27 >= 0, so |v| >= |lambda|^(1/3) - 1/3 and |w - 1/3| <= 1/(9 (|lambda|^(1/3) - 1)) for |lambda| > 1; order 1/3
+PASS  T2 bottom (|lambda| <= 1/16): radii 1.235 (root near 1), 1.2248 (small roots): self-maps, contractions, disjoint discs
+PASS  T2 bottom: |w_1| <= 3952/2459 (1.60715738) |lambda| <= 1.7 |lambda|;  |w - 1/2| <= 3062/5407 (0.566302941) |lambda|^(1/2) <= 0.57 |lambda|^(1/2) (the E6 constants)
+PASS  T2 WIDE bottom (|lambda| <= 1/8): radii 8/5, 3/2: self-maps, contractions, disjoint discs
+PASS  T2 WIDE bottom: |w_1| <= C21w |lambda|, |w - 1/2| <= C22w |lambda|^(1/2), C21w = 4 (4.00000000), C22w = 18337/10000 (1.83370000)
+PASS  CONTROL detected: T2 WIDE bottom: the small-root radius 13/10 fails the self-map at |lambda| = 1/8
+PASS  T2 WIDE2 bottom (|lambda| <= 7/50 < 4/27): radii 9/5, 17/10: self-maps, contractions, disjoint discs
+PASS  T2 WIDE2 bottom: |w_1| <= C21w2 |lambda|, |w - 1/2| <= C22w2 |lambda|^(1/2), C21w2 = 147541/20000 (7.37705000), C22w2 = 926383/100000 (9.26383000)
+PASS  CONTROL detected: T2 WIDE2 bottom: the big-root radius 17/10 fails the self-map at |lambda| = 7/50
+PASS  T2 WIDE top: lambda - 4/27 = -(v - 2/3)^2 (v + 1/3) for lambda = v^2 - v^3; w - 1/3 = -1/(9 (v - 2/3)); (1 + Y)^2 Y - Y^3 = Y + 2Y^2 > 0: |w - 1/3| <= D2tw(y) := (1/9)((4/3 + y^(1/3))/(y - 4/27))^(1/2) for every root, |lambda| = y > 4/27
+PASS  T2 WIDE top: order 1/3: y^(1/3) D2tw(y) = (1/9) f(y)^(1/2), f = ((4/3) y^(2/3) + y)/(y - 4/27), f'(y) = -((4/9) y^(2/3) + (32/243) y^(-1/3) + 4/27)/(y - 4/27)^2 < 0; D2tw(1/2) = 0.273190
+PASS  CONTROL detected: T2: the small-root radius 1.19 is too small at |lambda| = 1/16 (threshold about 1.198)
+
+=== T3  the A3 model v^4 - v^3 - lambda = 0 (LR8D4/d3-a3 e67-c re-checked; WIDE ranges new)   [2.4 s, 116 MB]
+PASS  T3: implicit differentiation: dlog v/dlog lambda = (v - 1)/(4v - 3); w - 1/4 = -1/(4 (4v - 3)) = -1/(16 (v - 3/4)); w - 1/3 = -v/(3 (4v - 3))
+PASS  T3 top: (R + 1/4)^4 - R^3 (R + 1) = (3/8) R^2 + R/16 + 1/256 >= 0, so |v| >= |lambda|^(1/4) - 1/4 and |w - 1/4| <= 1/(16 (|lambda|^(1/4) - 1)) for |lambda| > 1; order 1/4
+PASS  T3 WIDE top: lambda + 27/256 = (v - 3/4)^2 (v^2 + v/2 + 3/16) for lambda = v^4 - v^3; (1 + Y)^3 Y - Y^4 = Y + 3Y^2 + 3Y^3 > 0, so |v| < 1 + |lambda|^(1/4) =: R; hence |v - 3/4|^2 >= (y - 27/256)/(R^2 + R/2 + 3/16) and |w - 1/4| <= D3tw(y) := (1/16)((R^2 + R/2 + 3/16)/(y - 27/256))^(1/2) for every root, y = |lambda| > 27/256
+PASS  T3 WIDE top: order 1/4: y^(1/4) D3tw(y) = (1/16) g(Y)^(1/2), Y = y^(1/4), g = (Y^4 + (5/2) Y^3 + (27/16) Y^2)/(Y^4 - 27/256); the numerator of g' is -(5/2) Y^6 - (27/8) Y^5 - (27/256)(4 Y^3 + (15/2) Y^2 + (27/8) Y) < 0: non-increasing on Y > (27/256)^(1/4); D3tw(1/2) = 0.211005, D3tw(1) = 0.150509
+PASS  T3 bottom (|lambda| <= 1/64): 1 + lambda/v^3 contracts |v - 1| <= (11/10)|lambda| into itself; for each cube root z of -lambda, z (1 - v)^(-1/3) contracts |v| <= (6/5)|lambda|^(1/3) into itself; the small roots lie in disjoint sectors |arg v - arg z| < pi/6 (|v| < 1 gives |arg(1 - v)| < pi/2)
+PASS  T3 bottom: |w_1| <= (11/10)|lambda|/(1 - (44/10)|lambda|) <= (176/149)|lambda|, |w_k - 1/3| <= (2/9)|lambda|^(1/3): the d3-a3 (e67-c) constants are reproduced EXACTLY
+PASS  CONTROL detected: T3 bottom: the small-root radius 11/10 fails the self-map
+PASS  T3 WIDE bottom (|lambda| <= 1/12 < 27/256, mu0 = 8735804647363/20000000000000 (0.436790232) >= 12^(-1/3)): radii 3/2 (root near 1), 3/2 (small roots): self-maps, contractions, disjoint discs and sectors, |4v - 3| > 0
+PASS  T3 WIDE bottom: |w_1| <= C1w3 |lambda|, |w_k - 1/3| <= C3w3 |lambda|^(1/3) with C1w3 = 3 (3.00000000), C3w3 = 131837/100000 (1.31837000)
+PASS  CONTROL detected: T3 WIDE bottom: the small-root radius 13/10 fails the self-map at |lambda| = 1/12
+PASS  CONTROL detected: T3 WIDE bottom: |lambda| <= 1/10 is too large for the big-root radius 3/2
+PASS  T3: a fixed point of v = z (1 - v)^(-1/3) (z^3 = -lambda) or of v = 1 + lambda/v^3 is a root of v^4 - v^3 = lambda
+PASS  T3: slopes of the corner form sum_i kappa_i dlog u_i, sum kappa_i = 0: top (all w -> 1/4) 0; bottom (one w -> 0, three -> 1/3) -kappa_big/3
+
+=== T4  the A4 model v^5 - v^4 + lambda = 0 (LR8D4/d3-a4 d3a4-c, d3a4-e re-checked; WIDE top new)   [2.4 s, 116 MB]
+PASS  T4: implicit differentiation: dlog v/dlog lambda = (1 - v)/(4 - 5v); w - 1/5 = 1/(5 (4 - 5v)) = -1/(25 (v - 4/5)); w - 1/4 = -v/(4 (5v - 4))
+PASS  T4 top: (R + 1/5)^5 - R^4 (R + 1) = (2/5) R^3 + (2/25) R^2 + R/125 + 1/3125 >= 0: |v| >= y^(1/5) - 1/5, |w - 1/5| <= Dtop(y) = 1/(25 (y^(1/5) - 1)) for y > 1; y^(1/5) Dtop non-increasing; Dtop <= 2/(25 y^(1/5)) for y >= 32 (X/(X - 1) <= 2 for X = y^(1/5) >= 2)
+PASS  T4 WIDE top: 256/3125 - lambda = (v - 4/5)^2 (v^3 + (3/5) v^2 + (8/25) v + 16/125) for lambda = v^4 - v^5; (1 + Y)^4 Y - Y^5 > 0 (every term of the difference positive), so |v| < 1 + |lambda|^(1/5) =: R; hence |w - 1/5| = 1/(25 |v - 4/5|) <= D4tw(y) := (1/25)((R^3 + (3/5)R^2 + (8/25)R + 16/125)/(y - 256/3125))^(1/2) for every root, y > 256/3125
+PASS  T4 WIDE top: order 1/5: y^(1/5) D4tw(y) = (1/25) g(Y)^(1/2), Y = y^(1/5), g = Y^2 (R^3 + (3/5) R^2 + (8/25) R + 16/125)/(Y^5 - 256/3125), R = 1 + Y; the numerator of g' has only negative coefficients: non-increasing on Y > (256/3125)^(1/5); D4tw(1/2) = 0.189375, D4tw(1) = 0.139511
+PASS  T4 bottom (|lambda| <= 1/64, q0 = 9/25 >= (1/64)^(1/4)): 1 - lambda/v^4 contracts |v - 1| <= (11/10)|lambda| into itself; each omega L (1 - v)^(-1/4) (L^4 = lambda) contracts |v| <= (6/5)|lambda|^(1/4) into itself; four disjoint sectors |arg v - arg(omega L)| < pi/8; with the big root all five roots
+PASS  T4 bottom: |w_B| <= (11/10)|lambda|/(1 - (11/2)|lambda|) <= (1408/1170)|lambda| (order 1) and |w_k - 1/4| <= (6/5)|lambda|^(1/4)/(4 (4 - 6 q0)) = (15/92)|lambda|^(1/4) (order 1/4): the d3a4-c constants are reproduced EXACTLY
+PASS  CONTROL detected: T4 bottom: the big-root radius 1 (= 10/10) fails the self-map
+PASS  CONTROL detected: T4 bottom: |lambda| <= 1/8 breaks the small-root self-map for radius 6/5
+PASS  T4: fixed points of v = omega L (1 - v)^(-1/4) (L^4 = lambda) and of v = 1 - lambda/v^4 are roots of v^5 - v^4 + lambda = 0
+PASS  T4 critical: v^5 - v^4 + lambda = hDev(v - 4/5) + (lambda - 256/3125), hDev(d) = d^2 (32/25 + (16/5) d + 3d^2 + d^3); gLo(r) <= |hDev(d)| <= gHi(r) for |d| = r
+PASS  T4 critical: for |mu| <= 1/400: Rouche on |d| = 3/50 (gLo(3/50) = 0.00387714 > 1/400, and the cubic factor of hDev has no zero in |d| < 3/50) gives exactly two roots with |d| < 3/50, both with |d| < 1/20 (gLo(1/20) = 0.00278094 > 1/400, gLo increasing on [0, 1/5]); Rouche on |d| = 1/10 (gLo(1/10) > 1/400): the other three have |d| >= 1/10
+PASS  T4 critical: gLo'(r) = r (64/25 - (48/5) r - 12 r^2 - 5 r^3) (identity); the bracket has a derivative with only non-positive coefficients (decreasing for r >= 0) and equals 3/25 > 0 at r = 1/5: gLo is increasing on [0, 1/5]
+PASS  T4 off-critical: gHi(419/10000) <= 1/400 and gHi increasing: for |lambda - 256/3125| >= 1/400 every root has |v - 4/5| >= 419/10000, so |w - 1/5| = 1/(25 |v - 4/5|) <= 400/419 (d3a4-e E5)
+PASS  CONTROL detected: T4 off-critical: the radius 420/10000 does not satisfy gHi <= 1/400
+PASS  T4 near-critical: for |mu| <= 1/400 the pair (|d| < 1/20) has |mu| = |hDev(d)| <= khi |d|^2, khi = 32/25 + (16/5)/20 + 3/400 + 1/8000, so |w - 1/5| = 1/(25|d|) <= (khi^(1/2)/25) |mu|^(-1/2) <= 1203172888657321/25000000000000000 (0.0481269155) |mu|^(-1/2) (integrable along every ray); the other three have |d| >= 1/10: |w - 1/5| <= 2/5
+
+=== T5  the C model, the upper root of lambda = (1 - w)(1 - Q3/w) (re-check of LR8D4/d3-node N6)   [2.4 s, 116 MB]
+PASS  T5: lambda = 1 + Q3 - w - Q3/w; roots w and Q3/w; w dlambda/dw = D = -w + Q3/w; lambda - D = 1 + Q3 - 2 Q3/w; w + lambda = 1 + Q3 - Q3/w
+PASS  T5: f(u, d)/2 = (1 + d) + (a x + b)/(x^2 - d), x = u - num, a = 2d + num(1 + d), b = 2 d num + d(1 + d); d/dx of (a x + b)/(x^2 - d) = -(a x^2 + a d + 2 b x)/(x^2 - d)^2 < 0: f non-increasing in u
+PASS  T5: f is non-decreasing in d on [0, 1] (num' = 1 + 6/(3 - d)^2 > 0, a', b' > 0): sup over |lambda| >= 4, |Q3| <= dB is f(4, dB)
+  num = 1.00055921249971579486100180937536567749`10.;  sup |lambda| |w_C - 2| <= f(4, dB) = 2.6687549190302789685602913272289448058`10.
+PASS  T5: for |lambda| >= 4 and |Q3| <= e^{-8}: |w + lambda| <= 1.0005592 and |w_C - 2| <= f(4, dB)/|lambda| <= (67/25)/|lambda| (d3-node N6: 2.66876)
+PASS  CONTROL detected: T5: the constant 13/5 is too small: at w = -3, Q3 = 10^-4, |lambda| |w_C - 2| = 2.6672297 > 13/5
+
+=== T6  the consequence along horizontal rays; the strip; the top decay used by the last run   [2.4 s, 116 MB]
+PASS  T6: y^r D(y) non-increasing => D(y e^x) <= D(y) e^{-r x} (x >= 0); y^(-r) D(y) non-decreasing => D(y e^x) <= D(y) e^{r x} (x <= 0); then int_0^oo e^{(a - r) x} dx = 1/(r - a) (a < r), int_{-oo}^0 e^{(a + r) x} dx = 1/(r + a) (a > -r), a = Re h
+  Puiseux orders (bottom, top) from LR8/a1 e8-corners.m: <|C- -> {1, 1}, C+ -> {1, 1}, E2&E1 -> {1, 1/2}, p1 -> {1/2, 1/3}, E4&E5 -> {1, 1/2}, E5&E6 -> {1/2, 1/3}, E6&E7 -> {1/3, 1/4}, p7 -> {1/4, 1/5}, p8 -> {1, 1/2}|>;  models <|C- -> C, C+ -> C, E2&E1 -> A1, p1 -> A2, E4&E5 -> A1, E5&E6 -> A2, E6&E7 -> A3, p7 -> A4, p8 -> A1|>
+PASS  T6: the corner table gives the orders: C (1, 1); A1 (1, 1/2) at E2&E1, E4&E5, p8; A2 (1/2, 1/3) at E5&E6, p1; A3 (1/3, 1/4) at E6&E7; A4 (1/4, 1/5) at p7
+PASS  T6: the orders of T1-T5 match the table: A1 bottom 1 (both roots; the root near 1 at order 1, its partner 1), top 1/2; A2 bottom 1 (root near 1) and 1/2, top 1/3; A3 bottom 1 and 1/3, top 1/4; A4 bottom 1 and 1/4, top 1/5; C top 1
+  min top order 1/5, min bottom order 1/4: every tail integral converges for -1/4 < Re h < 1/5
+PASS  T6: the strip of convergence of all E8 tail integrals is -1/4 < Re h < 1/5 (min bottom order 1/4 and min top order 1/5, both from A4 at p7); the splitting strip is -1/4 < Re h < 0, and it lies in Omega (max P_J n {Re h < 0} = -1/4 is not in the open strip)
+PASS  CONTROL detected: T6: with the E7 orders (no A4 corner: A1, A2, A3, C) the strip would be -1/3 < Re h < 1/4, different from E8's
+PASS  T6 last run: data/local-p7-top.m (status CERTIFIED-LOCAL) stores PhiTop(y, delta) = Ktop delta y^(-1/5), Ktop = 738103515422061448932955346743/1000000000000000000000000000000 (0.738103515) <= 0.73810352, valid for y >= 32 (Y0 = 32)
+PASS  T6 last run: y >= 32 contains every level >= 210 + 1/2 for every t >= 8 (e^{t/2} >= e^4 > 32); on it the A4 top density deviation is <= 2/(25 y^(1/5)) (T4) and |Phi_gamma| <= N(gamma) Ktop delta y^(-1/5): both decay at the order 1/5, so int_0^oo e^{(Re h - 1/5) x} dx = 1/(1/5 - Re h) <= 5 for Re h <= 0 (no factor 1/|Re h| in the by-parts step)
+
+=== T7  re-check against the agents' data files and logs of record (LR8D4/d3-a3 e67-c; d3-a4 d3a4-c, d3a4-e; d3-node N6)   [3. s, 151 MB]
+  e67-c.log: PASS lines 18, controls 3
+PASS  T7 d3-a3: the e67-c log of record passes (ALL CHECKS PASSED, 18 PASS lines = 15 checks + 3 controls, no FAIL line) and states C1 = 176/149, C3 = 2/9 (bottom |lam| <= 1/64), the top bound 1/(16 (|lam|^(1/4) - 1)) and the strip -1/3 < Re hbar < 1/4 of the A3 corner alone: = T3
+  d3a4-c.log: PASS lines 16, controls 3
+PASS  T7 d3-a4: the d3a4-c log of record passes (16 PASS lines = 13 + 3 controls) and states 1408/1170, 15/92, Dtop = 1/(25 (y^{1/5} - 1)), 2/(25 y^{1/5}) for y >= 32 and the strip -1/4 < Re hbar < 1/5: = T4 and T6
+  d3a4-e.log: PASS lines 22, controls 7
+PASS  T7 d3-a4: the d3a4-e log of record passes (22 PASS lines = 15 + 7 controls) and prints the sha256 acc8a8b3... of data/local-p7-top.m, which is the pinned file
+PASS  T7 d3-a4: the stored densities of local-p7-top.m equal T4's: offCritical = 400/419 (region |lam - lamS| >= 1/400), nearCriticalOthers = 2/5, nearCriticalPairCoef = 240634577731464020785675340199/5000000000000000000000000000000 (0.0481269155) >= khi^(1/2)/25
+PASS  T7 d3-node: local-C.m (status CERTIFIED-LOCAL) states the C model tail |w_C - 2| <= (67/25)/|lambda| for |lambda| >= 4; its certified constant Kt = 2.6687549 agrees with T5's f(4, dB) = 2.6687549 to 10^-4 (both <= 67/25)
+  (the frozen scripts of record behind these logs, e67-c.wls 5bcf866b, d3a4-c.wls 8efd9ef5, d3a4-e.wls d9759b67, are pinned in T0)
+PASS  CONTROL detected: T7: a wrong constant is detected: the e67-c log does not state 176/150
+
+=== T8  numerical sanity (NOT part of the proof): the bounds at sample points   [3.1 s, 152 MB]
+  max ratio observed/bound: <|A1 bottom -> 0.999998999997999995`4., A1 top -> 1.`4., A2 bottom big -> 0.9196194907638868063`4., A2 bottom small -> 0.9481825873120593342`4., A2 top wide -> 0.9967104632539324155`4., A2 top -> 0.9932999386037103756`4., A3 bottom big -> 0.9522503563354792004`4., A3 bottom small -> 0.8873793510247587247`4., A3 wide bottom big -> 0.9832271380478565792`4., A3 wide bottom small -> 0.5175173046786236098`4., A3 top wide -> 0.9772784673215590326`4., A3 top -> 0.9838398833844647562`4., A4 off-critical -> 0.361644502184307651`4., A4 bottom big -> 0.9699915196853183396`4., A4 bottom small -> 0.8763633399267884707`4., A4 top wide -> 0.9309245485425764876`4., A4 top -> 0.9734381150180003894`4., A4 near-critical pair -> 0.9902879822692002413`4., C top -> 0.9957305088763250355`4.|>
+PASS  T8 (sanity): every bound holds at every sample point
+PASS  T8 (sanity): non-vacuity: every bound is reached to within a factor 4 somewhere (max ratio >= 1/4 for each)
+
+=== T9  data/tails.m (written only if every check so far passed; otherwise a file marked FAILED)   [6. s, 157 MB]
+  written data/tails.m with status CERTIFIED   sha256 607d479864fe32b4ae41b94af129cd42a342f100ff0b87db560bbf912ef3785e
+PASS  T9: data/tails.m written and re-read (status CERTIFIED, strip {-1/4, 1/5})
+
+=== SUMMARY   [6. s, 157 MB]
+  PASS lines: 72 (= 58 checks + 14 detected controls), FAIL lines: 0;  controls: 14 of 14 detected;  run time 6. s;  max memory 157 MB
+ALL CHECKS PASSED

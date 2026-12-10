@@ -1,0 +1,42 @@
+[tc-launch] running g5-c.wls with args {} under a hard limit of 600 s
+g5-c.wls  Tue 29 Sep 2026 20:08:53  (POST HOC)
+  precision of the period values: {59, 60, 100, 140};  |delta_c(t)| at t = 4, 8, 12, 16, 20:
+    E1^E2    {2.76e-2, 5.03e-4, 9.21e-6, 1.69e-7, 3.09e-9}
+    p1       {2.48e-2, 4.47e-4, 8.18e-6, 1.50e-7, 2.74e-9}
+    E4^E5    {4.76e-4, 1.58e-7, 5.29e-11, 1.77e-14, 5.95e-18}
+    p5       {8.18e-6, 5.03e-11, 3.09e-16, 1.90e-21, 1.17e-26}
+    p6       {1.60e-7, 1.77e-14, 2.00e-21, 2.25e-28, 2.09e-33}
+    delta_C  {1.85e-2, 3.36e-4, 6.15e-6, 1.13e-7, 2.06e-9}
+    delta'_C {2.49e-2, 4.56e-4, 8.36e-6, 1.53e-7, 2.80e-9}
+
+=== 1. local order of each correction on sliding windows [t0, t0 + 4]   [5.6 s]
+  windows: {{4, 8}, {6, 10}, {8, 12}, {10, 14}, {12, 16}, {14, 18}, {16, 20}}
+  E1^E2     local order: {1.001, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000}   (geometric reading 1)
+  p1        local order: {1.003, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000}   (geometric reading 1)
+  E4^E5     local order: {2.003, 2.000, 2.000, 2.000, 2.000, 2.000, 2.000}   (geometric reading 2)
+  p5        local order: {3.000, 3.000, 3.000, 3.000, 3.000, 3.000, 3.000}   (geometric reading 3)
+  p6        local order: {4.003, 4.000, 4.000, 4.000, 4.000, 3.987, 3.021}   (geometric reading 4)
+  delta_C   local order: {1.002, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000}   (geometric reading 1)
+  delta'_C  local order: {1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000}   (geometric reading 1)
+PASS  POST HOC: on the window [6, 10] every column's local order is within 0.1 of the geometric reading (1, 1, 2, 3, 4, 1, 1)
+  E1^E2     first window off the order by > 0.1: none
+  p1        first window off the order by > 0.1: none
+  E4^E5     first window off the order by > 0.1: none
+  p5        first window off the order by > 0.1: none
+  p6        first window off the order by > 0.1: {16, 20}
+  delta_C   first window off the order by > 0.1: none
+  delta'_C  first window off the order by > 0.1: none
+
+=== 2. e^{n t} delta = K + K' e^{-t} + K'' e^{-2t} on [6, 12]   [5.6 s]
+  E1^E2    : K = -1.2405318076543622549`8.06814198146271 + 0.8425780900353759601`7.900144239023279*I, K' = -2.0175041462116970115`4.977228197791337 - 2.2294361693351623155`5.020608804510406*I;  residual / max = 1.05e-9
+  p1       : K = -0.8590315300211446164`7.960229403006153 + 1.0171419303710328058`8.033601856387156*I, K' = -2.1122838806065505628`5.149162498688653 - 0.1669629951505344583`4.047030440792962*I;  residual / max = 1.71e-9
+  E4^E5    : K = -1.3414541827963470475`8.13174482057597 + 0.403074720352051234`7.609554537938235*I, K' = -1.1326465563266182498`5.142181973308886 - 0.2240259962377062745`4.438385981698698*I;  residual / max = 9.13e-10
+  p5       : K = -0.8590315310355562103`7.960229403277647 + 1.0171419304827613837`8.033601856193506*I, K' = 5.45380239848956721864387076979406`5.088475941122876*^-6 + 3.13626235135595391557735481547796`4.848188927219705*^-6*I;  residual / max = 1.17e-9
+  p6       : K = -1.341454183077566318`8.131744820594232 + 0.4030747202318691951`7.609554537735961*I, K' = -1.2335652114952970289`5.095332895328076 - 0.6635277758541598835`4.826029889773523*I;  residual / max = 1.30e-9
+  delta_C  : K = -0.7351082096790828959`8.016692587805952 - 0.6785396670670563193`7.981916556195729*I, K' = 0.2120388853980073605`4.473369352772784 - 0.9856847681856373937`5.140691885562975*I;  residual / max = 5.39e-10
+  delta'_C : K = 1.296209936599437486`8.129586914899964 - 0.4122977727721455639`7.632122557271337*I, K' = -0.0936715422532773898`4.837248668766378 + 0.1683971879617241984`5.091975833053068*I;  residual / max = 1.31e-9
+PASS  POST HOC: on [6, 12] every column correction is e^{-n_c t}(K + K' e^{-t} + K'' e^{-2t}) to 1e-6 (n_c the geometric reading)
+
+=== SUMMARY   [5.7 s]
+  checks: 2 passed, 0 failed;  controls: 0 of 0 detected;  run time 5.7 s
+ALL CHECKS PASSED

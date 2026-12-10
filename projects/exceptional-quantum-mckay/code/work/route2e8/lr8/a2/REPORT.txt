@@ -1,0 +1,376 @@
+REPORT a2 -- E8 LARGE RADIUS (STAGE 3), WORKFLOW lr8, STAGE A2: THE CORNER INTEGRALS EXACTLY IN h          (agent a2, 15 Oct 2026)
+=====================================================================================================================================
+Folder: LR8/a2 = <scratch>/scratchpad/lr8/a2.
+Nothing was written under P or <user home>/tc-local; no E8 root input was opened.  Every kernel run went through P/work/e6i/run-wl-par.sh
+(limit <= 540 s), one kernel at a time.  No plan mode, no Monitor, no SendMessage.
+Throughout: nu = 1, h = 2/z, q = e^{i pi h}; G1 = Gamma(h)Gamma(-2h)/Gamma(-h), G2 = Gamma(2h)Gamma(-3h)/Gamma(-h), G3 = Gamma(3h)Gamma(-4h)/Gamma(-h),
+G4 = Gamma(4h)Gamma(-5h)/Gamma(-h); B(x,y) = Gamma(x)Gamma(y)/Gamma(x+y).  FP = the finite part of lem:E6IFP (top: continued from Re h < 0, bottom:
+from Re h > 0).  Kinds: HAND (proved here by hand), EXACT (machine identity), NUM (confirmation only, never an input), INPUT (from elsewhere), OPEN.
+
+0. VERDICT AND SUMMARY
+----------------------
+DONE.  All four items of the task are established; the by-hand proofs are in sections 3, 5; the exact identities and the numerical confirmations
+in section 6 (9 scripts + the library, 12 final runs, 188 checks, every log ALL CHECKS PASSED, 0 FAIL lines; 60 negative controls, all detected).  Deliverable for the
+bookkeeping agents: LR8/a2/e8-corner-integrals.m (sha256 in section 10; closed forms as expressions in hh, q, with a "note"; every entry
+cross-checked against the verified library by e8a2-out.wls).  An early version (node per-label data "pending") was written at 08:35, the final
+one after e8a2-plateau.
+
+ (i)  A1, A2 (E6's lem:E6Icorner) and A3 (E7's Lemma A3.2) are the model integrals of the E8 corners E2&E1, E4&E5, p8 (A1), p1, E5&E6 (A2) and
+      E6&E7 (A3, inside the quintic arm, on (f2, f3, f4, f5)).  RE-VERIFIED: the leading-order local models of all seven isolated corners from
+      the E8 arm polynomials (exact identities, corrections of degree >= 1 along d) [EXACT + HAND, hypotheses of a1 stated]; the one-forms of
+      all 120 positive roots at the nine corners [EXACT]; the 15 closed forms (FullSimplify) [EXACT]; the quadrature of the definitions at six h
+      (E7's scripts rerun unchanged) [NUM]; the relabelling rules by root tracking [NUM]; the passage of every E8 positive root [NUM vs EXACT].
+ (ii) NEW, the A4 corner p7 (model v^5 - v^4 + lambda = 0, lambda* = 256/3125, canonical log real, lift 0) -- Lemma A4 (section 3):
+        K_A4    = (q^-1 - q) B(-5h, 1+h) = (q^4 - q^-4) G4          (converges for Re h < 1/5),
+        K_A4^in = B(4h, 1+h)            = (q^4 + q^2 + 1 + q^-2 + q^-4) G4,
+        P_0[v1] = q B(-5h, 1+h) = -(q^4 + q^2 + 1 + q^-2) G4,  P_0[v2] = q^4 G4,  P_0[v3] = q^2 G4,  P_0[v4] = G4,  P_0[v5] = q^-2 G4,
+        P_n[v1] = q^{2n} P_0[v1],  P_n[v_{j+2}] = q^{2n} P_0[v_{Mod[j+n,4]+2}] = q^{2n + 4 - 2 Mod[j+n,4]} G4   (j = 0..3),
+        relabelling along the passage in the gap n:  v1 -> v^(Mod[-n-1,5]),  v_{j+2} -> v^(Mod[Mod[j+n,4] - n, 5]), period exactly 20 = lcm(4,5),
+        relations  sum_i P_0[v_i] = 0,  P_0[v1] - P_0[v2] = -(K + K^in),  P_0[v1] - P_0[v5] = q^2 (K - K^in),  P_{n+4} = q^8 P_n,
+        hairpins around o_k:  (P_k - P_{k-1})[v1] = -q^{2k} K,  (P_k - P_{k-1})[v_{j+2}] = +q^{2k} K for j = Mod[-k,4], 0 for the other three,
+        passage of a root:  -q^{2n} G4 sum_{j=0}^{3} m_{j+1} q^{4 - 2 Mod[j+n,4]},  m = (a, a+b, a+b+c, a+b+c+d),
+        (a, b, c, d) = (<gamma,alpha7>, <gamma,alpha6>, <gamma,alpha5>, <gamma,alpha4>), one-form coefficients
+        c = ((4a+3b+2c+d)/5, (-a+3b+2c+d)/5, (-a-2b+2c+d)/5, (-a-2b-3c+d)/5, -(a+2b+3c+4d)/5).
+      All as identities of meromorphic functions of h [HAND + EXACT]; every closed form is an integer Laurent polynomial in q times G4, and G4/z
+      is the p7 column factor of A^{-1}_pred (e8lg-k2.m) [EXACT].  The canonical half-thimble at lift 0 joins the top labels (v^(0), v^(4)) and,
+      inward, the bottom labels (v1, v2) [HAND + NUM].
+ (iii) The node plateau lem:E6Iplateau holds for E8 with the E8 node data x3 = t - i pi/10, r = e^{i pi/20} e^{-t/2}, s3: w3 -> Q3 w2 w4 w8/w3,
+      t >= 5 (section 5) [HAND; NUM check by quadrature at 4 h x 3 t].  The J-basis statement (d) needs P3's E8 J^Z leading terms [INPUT].
+      By-product [EXACT, conditional only in the meaning of R]: with O2's R_E8, K_C- enters only T_6 (coefficient q^16), K_C+ enters T_1 with
+      coefficient 1 (section 5.3).
+ (iv) A2b: 60-digit quadrature of all A4 definitions at six h (two real negative, four complex; Re h < 0) and at three further h outside
+      -1 < Re h < 0, observed agreement 4e-37 .. 1e-62 against the tolerance 1e-30 fixed in advance; 7 + 7 + 1 controls (wrong Gamma factor,
+      wrong lift, inward prefactor, wrong power of q, swapped labels v2 <-> v5 and v3 <-> v4) all miss by > 1e-20; relabelling controls in
+      e8a2-gapn [NUM].  MEASURED cost: section 8 (the A4 sets 240 + 242 + 25 s; all A2b quadrature 1.0e3 s = 17 min of kernel time,
+      against the plan's ~40 min estimate).
+
+1. SOURCES READ
+---------------
+BRIEF-LR8.txt (all); S3S/plan.txt (all), critic-plan.txt (A, and the plan copy), e8-lr.txt (the A2 rows), e7-lr-a.txt (a2 section, section 8),
+e7-lr-b.txt (plateau rows).  P/work/route2e8/s0/lr/REPORT.txt (all), lr-a4.wls (all), data/e8-a4-model.m.  The E7 precedent P/work/route2e7/lr7/a2:
+REPORT.txt (all), a2-lib.wl, a2-sym.wls, a2-quad-a3.wls, a2-quad-a12.wls, a2-gapn.wls, a2-plateau.wls, a2-out.wls (all read; copied and adapted
+into LR8/a2; none run in place).  P/work/writeup/parts/sec16-06-corners.tex lines 1-400 (lem:E6IFP, lem:E6Icorner, lem:E6Iplateau and their
+proofs, rmk:E6Iplateauother).  P/work/route2e8/o2/README.txt section 1 (R_E8 and its status).  Inputs with sha256: section 9.
+
+2. CONVENTIONS (as E6 sec16-06 and E7 a2 section 2, with the E8 data)
+--------------------------------------------------------------------
+* Path X = xi + t d, <alpha_j, xi> = -2 pi i n_j/120, n = marks = (2,4,6,5,4,3,2,3), d = (2,1,1,2,1,1,1,3); Q_k = e^{-<alpha_k, X>}; w_j = e^{<omega_j, X'-X>};
+  Lambda = Y_3(X) - Y_3(X'); lambda_C = Lambda/kappa_C, kappa_C = e^{<omega3,X>}.  Corner p: varpi_p = lamP/2 (e8lg-fix.m), kappa_p = e^{<varpi_p, X>},
+  lambda = Lambda/kappa_p; the only branch rule Lambda^h = kappa_p^h e^{h ell_p}, ell_p = ell - <varpi_p, X>; obstacles o_k = log lambda*_can + 2 pi i k
+  carry q^{2k}.  Levels (199 C+-, 200 E2&E1, 204 p1, 201 E4&E5, 203 E5&E6, 206 E6&E7, 210 p7, 202 p8) and phases are stage 0's, re-checked [EXACT, S1g].
+* Arms: e1 = w1, e2 = Q1 w2/w1, e3 = Q1 Q2 w3/w2;  f1 = w7, f2 = Q7 w6/w7, f3 = Q7 Q6 w5/w6, f4 = Q7 Q6 Q5 w4/w5, f5 = Q7 Q6 Q5 Q4 w3/w4;  g1 = w8, g2 = Q8 w3/w8.
+* A4 gaps (lambda* > 0, as A2): gap n = the strip between o_n and o_{n+1}, centre line Im ell_p = pi (2n+1), lambda = -sigma < 0 there,
+  lambda^h = q^{2n+1} sigma^h.  Hairpin around o_k = (passage just above o_k) - (just below) = P_k - P_{k-1} (E7: P_{k+1} - P_k with its A3 gap
+  convention; the same geometric meaning).
+* A4 labels.  Bottom (|lambda| < 256/3125): v1 = 1 - lambda - 4 lambda^2 + O(lambda^3) (a function of lambda); v_{j+2} = y(mu_j), mu_j = e^{(ell_p + 2 pi i j)/4},
+  j = 0..3, y(mu) = mu (1 - y)^{-1/4} = mu + mu^2/4 + (7/32) mu^3 + .. (convergent for |mu| < (256/3125)^{1/4} = 0.535; functions of ell_p).  On the
+  gap-0 line: v1 > 1 real, v2 in the open first quadrant (arg -> pi/4 at the bottom), v3 second, v4 third, v5 fourth quadrant.
+  Top (|lambda| > 256/3125): v^(k) = 1/5 + nu_k (1 + O(nu_k^-2)), nu_k = e^{(ell_p + i pi (2k+1))/5}, k in Z/5.  Puiseux orders: bottom 1 (v1) and 1/4
+  (small), top 1/5.  End slopes of dlog v_i: 1/5 at the top; 0 (v1) and 1/4 (small) at the bottom; dlog(va/vb) has slope 0 at the top.
+
+3. THE A4 CORNER p7: LEMMA A4 AND ITS PROOF (HAND; the identities EXACT in e8a2-sym S3-S4; NUM in e8a2-quad-a4, e8a2-gapn)
+-----------------------------------------------------------------------------------------------------------------------------
+Model (stage 0, lr-a4 S1; re-derived at leading order in e8a2-sym S1h): v^5 - v^4 + lambda = 0, lambda = v^4 (1 - v).  Facts used [EXACT, S1i-S1l]:
+ (F1) disc = c lambda^3 (3125 lambda - 256): critical values 0 and lambda* = 256/3125; v^5 - v^4 + lambda* = (v - 4/5)^2 (v^3 + 3/5 v^2 + 8/25 v + 16/125),
+      the other three roots of modulus < 4/5; lambda - lambda* = -(32/25)(v - 4/5)^2 + O((v - 4/5)^3).
+ (F2) For real lambda != 0 no non-real root lies on Re v = 0: for v = iy, Im(v^4 (1 - v)) = -y^5 != 0.
+ (F3) Real roots: lambda = -sigma < 0: exactly one, in (1, oo) (v^4 (v - 1) = sigma forces v > 1, increasing there); 0 < lambda < lambda*: three, in
+      (-oo, 0), (0, 4/5), (4/5, 1); lambda > lambda*: exactly one, in (-oo, 0) (max of v^4 (1 - v) on (0, 1) is lambda*).
+Definitions.
+  K_A4    := int_{s=1}^{oo} lambda^h dlog(va/vb), lambda = 256 s/3125, log lambda = log(256 s/3125) REAL (lift 0), va = the root continued from 4/5
+             with Im va > 0, vb = conj(va).  Selection rule: va is the unique root with Im > 0 and Re > 0 (by F2 and F3 the two non-real pairs never
+             meet Re v = 0; at lambda* the other pair has Re = (-3/5 + 0.4853..)/2 < 0).
+  K_A4^in := FP int_{s=1}^{0} lambda^h dlog(va/vb), same lambda and branch, va in (4/5, 1) (-> v1 as s -> 0), vb in (0, 4/5) (-> the small root that
+             is real positive on Im ell_p = 0, i.e. mu_0: v2).  K^in is reached from K by rotating lambda - lambda* clockwise through pi
+             (v - 4/5 ~ (-(25/32)(lambda - lambda*))^{1/2}).
+  P_n[x]  := FP int lambda^h dlog x along the centre line of the gap n, from the bottom to the top, on the sheet with bottom label x in {v1, .., v5}.
+LEMMA A4.  As meromorphic functions of h:
+ (a) K_A4 = (q^-1 - q) B(-5h, 1+h) = (q^4 - q^-4) G4 (the integral converges for Re h < 1/5);  K_A4^in = B(4h, 1+h) = (q^4 + q^2 + 1 + q^-2 + q^-4) G4.
+ (b) P_0[v1] = q B(-5h, 1+h) = -(q^4 + q^2 + 1 + q^-2) G4;  P_0[v_{j+2}] = q^{4-2j} B(4h, -5h) = q^{4-2j} G4 (j = 0, 1, 2, 3).
+ (c) Gap n: P_n[v1] = q^{2n} P_0[v1]; the bottom label v_{j+2} of the gap n lies on the gap-0 sheet v_{Mod[j+n,4]+2}, so
+     P_n[v_{j+2}] = q^{2n} P_0[v_{Mod[j+n,4]+2}] = q^{2n + 4 - 2 Mod[j+n,4]} G4.  Along the passage the bottom labels continue to the top labels
+     v1 -> v^(Mod[-n-1,5]), v_{j+2} -> v^(Mod[Mod[j+n,4] - n, 5]); this is a bijection onto Z/5 for every n and has period exactly 20 in n:
+       n:  0           1           2           3           4           5           6           7           8           9
+       k: (4,0,1,2,3) (3,0,1,2,4) (2,0,1,3,4) (1,0,2,3,4) (0,1,2,3,4) (4,1,2,3,0) (3,1,2,4,0) (2,1,3,4,0) (1,2,3,4,0) (0,2,3,4,1)
+       n:  10          11          12          13          14          15          16          17          18          19
+       k: (4,2,3,0,1) (3,2,4,0,1) (2,3,4,0,1) (1,3,4,0,2) (0,3,4,1,2) (4,3,0,1,2) (3,4,0,1,2) (2,4,0,1,3) (1,4,0,2,3) (0,4,1,2,3)
+     (k = the top label reached by (v1, .., v5); the same table is printed in logs/e8a2-sym.log and found by tracking in logs/e8a2-gapn.log).
+     The gap-0 sheet map (v2..v5 of the gap n -> v_{Mod[j+n,4]+2}) has period 4.
+ (d) Relations: sum_{i=1}^{5} P_0[v_i] = 0;  P_0[v1] - P_0[v2] = -(K_A4 + K_A4^in) (slide the gap-0 line down to o_0);  P_0[v1] - P_0[v5] = q^2 (K_A4 - K_A4^in)
+     (slide it up to o_1);  hairpins around o_k: (P_k - P_{k-1})[v1] = -q^{2k} K_A4, (P_k - P_{k-1})[v_{j+2}] = +q^{2k} K_A4 for j = Mod[-k,4] and 0 for
+     the other three small labels (in particular (q^2 - 1) P_0[v1] = -q^2 K_A4).
+ (e) Passage of a root.  The model one-form of gamma at p7 is sum_i c_i dlog v_i with v_i <-> f_i and c(gamma) as in section 0 (ii) (c1 - c2 = a, .., c4 - c5 = d,
+     sum 0; for gamma = alpha7 it is dlog(v1/v2)).  On the sheet whose bottom labels (v1, .., v5) carry (c1, .., c5), the passage in the gap n is
+     -q^{2n} G4 sum_{j=0}^{3} m_{j+1} q^{4 - 2 Mod[j+n,4]}, m = (a, a+b, a+b+c, a+b+c+d) = (c1-c2, c1-c3, c1-c4, c1-c5); from the top to the bottom on the sheet
+     arriving at these labels: minus this.  For another assignment of (f2, .., f5) to the small labels use (c) directly: sum_i c_i P_n[v_sigma(i)].
+Proof.  (a) On the outward ray lambda = v^4 (1 - v) with v = va.  At v = 4/5 the canonical real log lambda equals 4 Log v + Log(1 - v).  Along va (open
+upper half-plane by F3) put G(v) = 4 Arg v + Arg(1 - v); it is continuous and = Im log lambda = 0 mod 2 pi, hence constant = 0 (its value at 4/5).  So
+lambda^h = v^{4h} (1 - v)^h with principal powers along va, and likewise along vb.  Hence K_A4 = int v^{4h-1}(1 - v)^h dv along the path from
+oo e^{-i pi/5} to 4/5 (vb reversed) and on to oo e^{i pi/5} (va; at the top v ~ (-lambda)^{1/5}, the direction with G = 0 is pi/5).  For -1 < Re h < 0 deform
+it onto the two banks of the cut [1, oo) of (1 - v)^h: the integrand is holomorphic between the path and the cut and O(|v|^{5 Re h - 1}) at infinity, the
+two copies of [4/5, 1] cancel; arg(1 - v) = -pi on the upper bank, +pi on the lower bank, so K_A4 = (q^-1 - q) int_1^oo x^{4h-1}(x - 1)^h dx
+= (q^-1 - q) B(-5h, 1 + h) (x = 1/u).  K_A4 is holomorphic for Re h < 1/5 (dlog(va/vb) = O(|lambda|^{-1/5}) dell at the top, slope 0), and so is the right
+side off its poles; they agree on -1 < Re h < 0.  With Gamma(1+h)Gamma(-h) = -pi/sin(pi h), Gamma(1-4h)Gamma(4h) = pi/sin(4 pi h):
+B(-5h, 1+h)/G4 = -sin(4 pi h)/sin(pi h) = -(q^3 + q + q^-1 + q^-3), and (q^-1 - q)(-(q^3 + q + q^-1 + q^-3)) = q^4 - q^-4.  On the inward ray va runs over
+(4/5, 1) and vb over (4/5, 0) as s decreases, with lambda^h = (v^4 (1 - v))^h positive, so K^in = int_0^1 v^{4h-1} (1 - v)^h dv = B(4h, 1 + h) for Re h > 0
+(the bottom FP otherwise, lem:E6IFP); B(4h, 1+h)/G4 = sin(5 pi h)/sin(pi h) = q^4 + q^2 + 1 + q^-2 + q^-4.
+(b) On the gap-0 line lambda = -sigma, log lambda = log sigma + i pi, lambda^h = q sigma^h, sigma = v^4 (v - 1).  v1 runs over (1, oo), so
+P_0[v1] = q int_1^oo v^{4h-1}(v - 1)^h dv = q B(-5h, 1+h) = -(q^4 + q^2 + 1 + q^-2) G4 (by (a)).  The sheet v2 runs in the open first quadrant (it cannot
+cross the real axis by F3 nor the imaginary axis by F2) from 0 (arg pi/4) to oo (arg 2 pi/5).  On it F(v) := 4 Arg v + Arg(v - 1) is continuous and
+= 0 mod 2 pi, hence constant; at the bottom Arg v = pi/4, Arg(v - 1) -> pi, so F = 2 pi and log sigma = 4 Log v + Log(v - 1) - 2 pi i.  The integrand
+q e^{h(4 Log v + Log(v-1) - 2 pi i)} dv/v is holomorphic in the open upper half-plane; split the path at |v| = 1 and rotate the inner part (Re h > 0) and the
+outer part (Re h < 0) onto the negative axis v = -x + i0 (the arcs of the unit circle cancel; the small arc at 0 is O(|v|^{4 Re h}), the arc at infinity
+O(|v|^{5 Re h})).  There 4 Log v + Log(v - 1) = log(x^4 (1 + x)) + 5 pi i, so lambda^h = q . q^3 x^{4h}(1 + x)^h, dlog v = dx/x, and
+P_0[v2] = q^4 FP int_0^oo x^{4h-1}(1 + x)^h dx = q^4 B(4h, -5h) = q^4 G4 (the continuations of int_0^1 in 4h and of int_1^oo in 5h add up to the continuation of
+int_0^oo x^{a-1}(1+x)^c dx = B(a, -a-c), a = 4h, c = h, as in E6's proof).  The same argument with F = 4 pi on v3 (second quadrant; at -x + i0: 5 pi - 4 pi = pi,
+factor q . q), F = -4 pi on v4 (third quadrant; at -x - i0: -5 pi + 4 pi = -pi, factor q . q^-1) and F = -2 pi on v5 (fourth quadrant; -5 pi + 2 pi = -3 pi,
+factor q . q^-3) gives P_0[v3] = q^2 G4, P_0[v4] = G4, P_0[v5] = q^-2 G4.
+(c) The centre line of the gap n is the gap-0 line translated by 2 pi i n in ell_p: the same lambda-path, lambda^h multiplied by q^{2n}.  v1 is a function
+of lambda.  v_{j+2} = y(mu_j), mu_j = e^{(log sigma + i pi (2n+1) + 2 pi i j)/4} = e^{(log sigma + i pi + 2 pi i (j+n))/4} = the gap-0 value of mu_{j+n}, so the
+bottom label v_{j+2} of the gap n is the gap-0 sheet v_{Mod[j+n,4]+2}.  Top: by F2 and F3 each gap-0 sheet stays in its quadrant class (v1 real > 1, v2..v5 in
+the quadrants I..IV), and the five top directions e^{2 pi i d/5}, d = 0..4, lie one in each class (d = 0 on the positive axis, d = 1, 2, 3, 4 in the
+quadrants I, II, III, IV); so the gap-0 sheet of class d ends in the direction e^{2 pi i d/5}.  On the gap-n line nu_k = sigma^{1/5} e^{2 pi i (n+k+1)/5}, hence the
+sheet of class d is the top label k = d - n - 1 (mod 5): v1 (d = 0) -> Mod[-n-1, 5], v_{j+2} (d = Mod[j+n,4] + 1) -> Mod[Mod[j+n,4] - n, 5].  Period: the
+map depends on n through Mod[n, 4] and Mod[n, 5], so 20 is a period; no proper divisor of 20 is one (checked, S4f).
+(d) v1 v2 v3 v4 v5 = -lambda (constant term of the model), so sum_i dlog v_i = dell, whose FP over a full line vanishes (lem:E6IFP).  The other relations and
+the hairpins follow from (a)-(c) as identities in q (S4a, S4b; e.g. (P_k - P_{k-1})[v_{j+2}] = q^{2k}(q^{4 - 2 Mod[j+k,4]} - q^{-2 + 4 - 2 Mod[j+k-1,4]}) G4,
+which is 0 unless Mod[j+k,4] = 0, and then q^{2k}(q^4 - q^-4) G4).  They are also the Picard-Lefschetz pictures: sliding the gap-0 line down to o_0
+(Im ell_p -> 0+), the sheets v1 and v2 (= mu_0, real positive at Im ell_p = 0) meet at 4/5; with lambda - lambda* = -(32/25)(v - 4/5)^2 the root continued from
+v1 passes below the double point, i.e. v1 continues to vb, which is P_0[v1] - P_0[v2] = -K^in - K; sliding up to o_1 (factor q^2) the small label that is
+real positive at Im ell_p = 2 pi is mu_3, i.e. v5.
+(e) The part of <gamma, dX'> anti-invariant under W_p = <s7, s6, s5, s4> (= S5 permuting f1..f5) is sum c_i dlog f_i with c as stated (EXACT for all 120
+positive roots from the root monomials, S2b).  The passage is sum_i c_i P_n[v_i]; by (b) P_0[v1] = -sum_{j} P_0[v_{j+2}], so by (c)
+sum_i c_i P_n[v_i] = q^{2n} G4 sum_{j=0}^{3} (c_{j+2} - c1) q^{4 - 2 Mod[j+n,4]} = -q^{2n} G4 sum_j m_{j+1} q^{4 - 2 Mod[j+n,4]}.                            QED
+Remark (uniformity; a check).  For lambda = (-1)^n v^n (1 - v) with the canonical lift i pi (n mod 2): K = q^eps (q^-1 - q) B(-(n+1)h, 1+h),
+K^in = q^eps B(nh, 1+h), P_0[v1] = q^{1-eps} B(-(n+1)h, 1+h), eps = n mod 2; n = 4 gives (a), (b) for v1 (S3c, FullSimplify, with n = 1, 2, 3 = E6, E7).
+Remark (canonical half-thimble ends; HAND + NUM).  At lift 0 the outward half joins the top labels v^(0) (va, direction pi/5: nu_0 = e^{(ell + i pi)/5} with
+ell real) and v^(4) (vb, direction -pi/5); the inward half ends on the bottom labels v1 (va) and v2 (vb).  Root tracking confirms both (e8a2-gapn G1d).
+
+4. THE OTHER CORNERS OF E8 (re-verification of the A1, A2, A3 models and integrals)
+----------------------------------------------------------------------------------
+4.1 Leading-order local models (e8a2-sym S1d-S1h; EXACT identities, HAND reading).  The grade-zero orbit sums give the arm polynomials
+      cubic {2,1}:  Ae(mu) = mu^3 - a1 mu^2 + Q1 a2 mu - Q1^2 Q2 w3   (a1 = e1(e) = grade 0 of S_1, a2 = e2(e)/Q1 = grade 0 of S_2),
+      quintic {4,5,6,7}: Af(mu) = mu^5 - b1 mu^4 + Q7 b2 mu^3 - Q7^2 Q6 b3 mu^2 + Q7^3 Q6^2 Q5 b4 mu - Q7^4 Q6^3 Q5^2 Q4 w3 (b1..b4 = grade 0 of S_7, S_6, S_5, S_4),
+      {8}: Ag(mu) = mu^2 - g mu + Q8 w3 (g = grade 0 of S_8)  [EXACT: orbit sizes 3, 3; 5, 10, 10, 5; 2; products of the arm roots].
+    STATEMENT [EXACT].  With w3 = -lambda_C theta (theta := w3/(-lambda_C)) and lambda = rho_p lambda_C, rho_p = Q^{varpi_p - omega_3} (i.e. lambda = Lambda/kappa_p),
+    A(s_p v)/N_p = model_p(v, m_p lambda) + corrections, every correction coefficient a Q-monomial of degree >= 1 along d:
+      corner  type  A    s_p               N_p                    m_p                 corrections (exact)                                              min degree
+      E2&E1   A1    Ae   Q1 a2/a1          -a1 s^2                theta a1/a2^2       -(a2 Q1/a1^2) v^3                                                2
+      p1      A2    Ae   a1                s^3                    theta/a1^3          (a2 Q1/a1^2) v                                                   2
+      E4&E5   A1    Af   Q7 Q6 Q5 b4/b3    -Q7^2 Q6 b3 s^2        theta b3/b4^2       -(b2 b4/b3^2) Q5 v^3 + (b1 b4^2/b3^3) Q5^2 Q6 v^4 - (b4^3/b3^4) Q5^3 Q6^2 Q7 v^5   1
+      E5&E6   A2    Af   Q7 Q6 b3/b2       Q7 b2 s^3              theta b2^2/b3^3     (b2 b4/b3^2) Q5 v - (b1 b3/b2^2) Q6 v^4 + (b3^2/b2^3) Q6^2 Q7 v^5                1
+      E6&E7   A3    Af   Q7 b2/b1          -b1 s^4                theta b1^3/b2^4     (b1 b3/b2^2) Q6 v^2 - (b1^2 b4/b2^3) Q5 Q6^2 v - (b2/b1^2) Q7 v^5                  1
+      p7      A4    Af   b1                s^5                    theta/b1^5          (b2/b1^2) Q7 v^3 - (b3/b1^3) Q6 Q7^2 v^2 + (b4/b1^4) Q5 Q6^2 Q7^3 v                 1
+      p8      A1    Ag   g                 s^2                    theta/g^2           none (exact)                                                      oo
+    with model_A1 = v^2 - v - lambda, model_A2 = v^3 - v^2 + lambda, model_A3 = v^4 - v^3 - lambda, model_A4 = v^5 - v^4 + lambda.
+    READING [HAND, conditional]: under the hypotheses H-b (the normalised symbols a1, a2, b1..b4, g tend to 1 at the corner, the base-system values of a1)
+    and H-theta (theta -> 1 at the corner level, i.e. lambda_C = -w3 (1 + o(1)) there), the local equation of each corner tends to its model, with the
+    critical values -1/4, 4/27, -27/256, 256/3125.  H-b and H-theta are NOT established here (stage A1 / a1); the remainders, charts and regions of
+    validity are stage C/D.  OBSERVATION (EXACT degrees) for a1/a4d: along the E8 direction d the leading corrections on the quintic arm are of degree 1
+    (Q5, Q6, Q7 have degree 1), not of the E7 size (E7's p6 chart residual eps v = O(delta^8) after the affine chart); e.g. at p7 the term (b2/b1^2) Q7 v^3 is
+    O(delta) before any chart.  Whether an affine chart removes it and what remains is a1's/a4d's question.
+4.2 One-forms (e8a2-sym S2; EXACT for all 120 positive roots, from the root monomials).
+      corner  model  arm      variables         one-form of gamma                                           (a, b, ..)
+      C-, C+  C      node 3   w3 (= +-r)        (1/2)<g,a3> dlog(w^2/Q3)   [s3: w3 -> Q3 w2 w4 w8/w3]
+      E2&E1   A1     {2,1}    (e2, e3)          (1/2)<g,a2> dlog(v/(1-v))
+      p1      A2     {2,1}    (e1, e2, e3)      sum c_i dlog v_i, c = cA2(a, b)                                (<g,a1>, <g,a2>)
+      E4&E5   A1     {4..7}   (f4, f5)          (1/2)<g,a4> dlog(v/(1-v))
+      E5&E6   A2     {4..7}   (f3, f4, f5)      cA2(a, b)                                                      (<g,a5>, <g,a4>)
+      E6&E7   A3     {4..7}   (f2, f3, f4, f5)  cA3(a, b, c) (E7's p6 coefficients)                            (<g,a6>, <g,a5>, <g,a4>)
+      p7      A4     {4..7}   (f1, .., f5)      cA4(a, b, c, d)                                                (<g,a7>, <g,a6>, <g,a5>, <g,a4>)
+      p8      A1     {8}      (g1, g2)          (1/2)<g,a8> dlog(v/(1-v))
+    (41 distinct (a, b, c, d) occur at p7 among the 120 positive roots.)  Control: E7's p6 coefficients applied to (f1..f4) instead of (f2..f5) fail.
+4.3 Integrals (unchanged as model integrals; re-verified).  A1: K = (q^2 - 1) G1, K^in = (q^2 + 1) G1, P_0[vL] = -2 G1, P_0[vs] = 2 G1; A2: K = (q^2 - q^-2) G2,
+    K^in = (q^2 + 1 + q^-2) G2, P_0 = (-(1 + q^2), q^2, 1) G2; A3: K = (q^4 - q^-2) G3, K^in = (q^4 + q^2 + 1 + q^-2) G3, P_0 = (-(q^2 + 1 + q^-2), q^2, 1, q^-2) G3,
+    with lem:E6Icorner (c)-(e) and E7's Lemma A3.2 (c)-(e) [HAND there; EXACT S3a, S4h, S4i here].  Column factors: the A^{-1}_pred column of each isolated
+    corner is LP x G_m/z with G1, G2, G1, G2, G3, G4, G1 for E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8 [EXACT, S3e].  Passages of all 120 positive roots
+    at E6&E7 (n = 0..11) and at the five A1/A2 corners (n = 0..5) agree with the closed forms to 6.5e-54 [NUM, gapn G4b, G4c].
+
+5. THE NODE PLATEAU FOR E8 (lem:E6Iplateau with the E8 node data)
+-----------------------------------------------------------------
+E8 node data: C = E3 (u_3), neighbours 2, 4, 8; x3 = <alpha3, X> = t - i pi/10 (marks_3 = 6, phase -2 pi i 6/120, d_3 = 1); Q3 = e^{-x3} = e^{i pi/10} e^{-t};
+r = e^{-x3/2} = e^{i pi/20} e^{-t/2}; s3: w3 -> Q3 w2 w4 w8/w3 (e^{<alpha3,X'>} = w3^2/(Q3 w2 w4 w8), EXACT S1b); kappa_C = e^{<omega3, X>} (level 199, phase
+-113 pi/12).  Model lambda = (1 - w)(1 - Q3/w) (the E8 node model of stage 0; its comparison with the true integrand is stage C/D).
+LEMMA E8-plateau.  Let X = X(t), t >= 5, Re h < 0.  Then (a) K_C+ = int_0^oo y^{-h-1}(1+y)^h(y+Q3)^h dy = sum_k ((-h)_k/k!)^2 Q3^k [x3 + 2 psi(k+1) - 2 psi(k-h)]
+= x3 - 2 H_{-1-h} + rho_+, rho_+ = O(|Q3|(1 + |x3|)); (b) K_C- = K_C+ + 2 pi i F, F = 2F1(-h,-h;1;Q3); (c) the C-turn at lambda*_+ at the lift k on the upper
+root carrying omega^C_gamma has the value -<gamma, alpha3> q^{2k} K_C+ and ends on the lower root carrying omega^C_{s3 gamma}; (d) with J_1C = z kappa_C^h,
+J_omegaC = -x3 kappa_C^h [INPUT P3]: kappa_C^h K_C+ = -J_omegaC - (2H_{-1-h}/z) J_1C + kappa_C^h rho_+, kappa_C^h K_C- = -J_omegaC + ((2 pi i - 2H_{-1-h})/z) J_1C + kappa_C^h rho_-.
+Also rmk:E6Iplateauother: loop = 4 pi i q^{2k} F = 2 q^{2k}(K_C- - K_C+); passage through the C level in the gap k = 2 q^{2k+1} Gamma(-h)Gamma(1+h) F (not Laurent x F).
+Proof [HAND].  E6's proof (sec16-06-corners.tex) verbatim, with these E8 inputs:
+ (a) uses only r in D_0 = {Re r > 0, 0 < |r| < 1/10} (r = e^{i pi/20} e^{-t/2} with t >= 5: |r| <= e^{-5/2} = 0.0821), Q3 = r^2 not on (-oo, 0], and the
+     principal log -log Q3 = x3, valid since |Im x3| = pi/10 < pi.
+ (b) the geometry, now with theta = arg r = pi/20 and rho = |r| <= e^{-5/2}.  tan arg(1 + r) = rho sin theta/(1 + rho cos theta) in (0, rho sin theta], so Sigma_+
+     leaves lambda*_+ in the direction 2 arg(1 + r) in (0, 2 rho sin theta] subset (0, 0.0257] and 0.0257 < pi/20 = 0.157 (the direction of I);
+     tan(-arg(1 - r)) = rho sin theta/(1 - rho cos theta) in (0, rho sin theta/(1 - rho)], so Sigma_- leaves lambda*_- in a direction in [-0.0280, 0).  Both
+     directions lie in (theta - pi, theta), so Sigma_+- lie strictly on the clockwise (right) side of the line through I = [lambda*_-, lambda*_+ = lambda*_- + 4r]
+     except at their end points; Sigma_- meets I only at lambda*_-, Sigma_+ only at lambda*_+; Sigma_- and Sigma_+ are disjoint (the signed distance of
+     lambda*_+ + s e^{i phi_+} from the line of Sigma_- is Im(4r e^{-i phi_-}) + s sin(phi_+ - phi_-) > 0, both terms positive); and 0 lies strictly on the
+     counterclockwise side: Im((0 - lambda*_-) e^{-i theta}) = (1 - rho^2) sin theta > 0.  So the region D bounded by Sigma_-, I, Sigma_+ lies on the clockwise
+     side of I and does not contain 0; the boundary-value computation on I (w = r e^{i vartheta}, vartheta in (0, pi), clockwise side iff sin vartheta > 0) is
+     independent of arg r, and the residue computation gives 2 pi i F.  [The numbers: P3a checks the hand bounds at rho = e^{-5/2} and the four
+     geometric conditions on 400 radii in (0, e^{-5/2}].]
+ (c) the exchange of the node roots is w3 -> Q3 w2 w4 w8/w3 = the action of s3 in E8 (neighbours 2, 4, 8); the model drops w2 w4 w8 - 1; the rest of E6's
+     argument (single-valuedness of w_up off I, folding) is unchanged.  (d) is (a), (b) times kappa_C^h, given P3's J^Z leading terms.          QED
+5.3 By-product [EXACT given its inputs; e8a2-plateau P5].  A^{-1}_pred (e8lg-k2.m) columns (omega_C, 1_C) per ray k = c_-(k) K_C- + c_+(k) K_C+ in the
+    J-basis, c_- = LR/(2i) = (0,0,0,0,0,0, q^50, 0,0) (only the ray {30,35}), c_+ = -LW - c_- (all nine rays nonzero).  Per label, T = R(q)^{-1} Pi with
+    R = O2's R (e8-s215.m 83a5311a, consumer checks passed: verdict ALL CHECKS PASSED, script 999da24d, orb b76d0fc5 recorded, no FAILED file; det R = -4 q^210):
+      c_-(T_b) = q^16 for b = 6, 0 for the other eight labels;
+      c_+(T_b) = 1, q^2 + q^12, q^8 + q^14, q^2 + q^10 + q^12, q^6 + q^10 + q^14, q^4 + q^10 + q^12 + q^14, q^6 + q^8 + q^12 + q^14, q^4 + q^8 + q^10 + q^12 + q^14,
+                 q^6 + q^8 + q^10 + q^12 + q^14  for b = 1, 2, 2', 3, 3', 4, 4', 5, 6.
+    So the bookkeeping must produce K_C- only in T_6 (coefficient q^16) and K_C+ with coefficient 1 in T_1 (E7: K_C- only in T_4 with q^10, K_C+ in T_1 with 1);
+    the other c_+ come from C-turns and starts.  This is consistent with stage 0's PREDICTED labels C- = 6 (E3), C+ = 1 (affine).  STATUS: the identity
+    T = R^{-1} Pi uses O2's R; "R is the ray matrix R_E8" is CONDITIONAL on lem:E8Inorm and PL(b) (O2/README.txt section 1).
+
+6. VERIFICATION (Mathematica 13.0, P/work/e6i/run-wl-par.sh, one kernel at a time; logs in LR8/a2/logs; each script prints PASS/FAIL per check and per
+   control, the controls count among the passed checks, and ends with ALL CHECKS PASSED)
+---------------------------------------------------------------------------------------------------------------------------------------------------
+  run                         checks (controls)   kernel s   kind     content
+  e8a2-sym                    45 (10)               5        EXACT    S0 input hashes; S1 arms, orbit sums, varpi, levels/phases, the seven leading-order models
+                                                                      (S1h), A4 facts F1-F3, Puiseux; S2 one-forms 120 roots x 9 corners; S3 FullSimplify of all 22
+                                                                      Beta = Laurent x G identities, 12 random complex h (< 1e-45), uniform A_n (n = 1..4), Laurent
+                                                                      integrality, column factors of A^{-1}_pred; S4 A4 relations, hairpins k = -3..22, passages
+                                                                      n = 0..19 (symbolic a,b,c,d), relabelling bijective with period exactly 20, A3/A1/A2 relations.
+                                                                      Controls: wrong Gamma ratio (3, not 2-periodic: 0.39, 0.86, ..), three wrong relabellings break
+                                                                      the hairpins, wrong coefficients (A3 pattern) for alpha_4, the sign of lambda* (-256/3125), the
+                                                                      wrong-sign p7 model leaves a degree-0 residual, the A3 one-form on (f1..f4) fails.
+  e8a2-quad-a4 1              15 (7)              240        NUM      K_A4, K^in, P_0[v1..v5] at h = -1/50 - i, -3/10 + i/5, -3/20: worst 1.1e-41 (P_0[v5] at -1/50 - i,
+                                                                      |q^-2| small), others 1e-44 .. 1e-59; seven contour relations to < 2e-44.
+  e8a2-quad-a4 2              15 (7)              242        NUM      at h = -2/5 + 7i/10, -1/8 - 3i/2, -9/20: worst 4.0e-37 (P_0[v5] at -1/8 - 3i/2, |q^-2| = e^{-3 pi}),
+                                                                      others 1e-41 .. 1e-58; relations < 2.5e-41.  Tolerance 1e-30 in both sets, fixed in advance.
+                                                                      Controls (each misses by > 1e-20 at every h): K vs (q^4 - q^-4) G3; P_0[v4] vs Gamma(4h)Gamma(-5h)/
+                                                                      Gamma(-2h); the lift log + 2 pi i (misses 5e2, 1.1); the inward prefactor for K; P_0[v2] vs q^2 G4;
+                                                                      P_0[v5] vs q^4 G4 (v2 <-> v5); P_0[v3] vs G4 (v3 <-> v4).
+  e8a2-quad-a4 3               4 (1)               25        NUM      K_A4 at h = -13/10 + 2i/5 (1.3e-56) and 1/10 + i/3 (1.1e-52, Re h < 1/5); K^in at 1/5 + i/2 by the FP
+                                                                      engine (1.2e-60) and as a plain convergent integral (8.7e-63); the derivation steps: bank integral
+                                                                      = (q^-1 - q) B(-5h,1+h) (1.5e-60), FP int_0^oo x^{4h-1}(1+x)^h = B(4h,-5h) (2.4e-62).
+  e8a2-quad-a12 1, 2          15 (5), 15 (5)      75, 80     NUM      E7's a2-quad-a12 unchanged (the A1/A2 model integrals of E6) at the same six h.
+  e8a2-quad-a3 1, 2, 3        13 (6), 13 (6), 4 (1) 130, 139, 18 NUM  E7's a2-quad-a3 unchanged (the A3 model integrals) at six h and SET 3 (worst over the
+                                                                      A1/A2/A3 re-runs 5.8e-41, tolerance 1e-30).
+  e8a2-gapn                   18 (6)               17        NUM      root tracking along the gap-n lines (1800 log steps, max step/separation 5.0e-3): the A4 relabelling
+                                                                      and gap-0 sheet map for n = 0..19 = Lemma A4 (c), every root keeps its quadrant class; the canonical
+                                                                      half-thimble ends (v^(0), v^(4)) and (v1, v2); A3 (n = 0..11), A1, A2 (n = 0..5) re-checked; P_n[v_i]
+                                                                      n = 0..19 from the quadrature values to 4.0e-37; hairpins k = 1..19 to 2.5e-49; the passage of
+                                                                      every positive root of E8 at p7 (n = 0..19) to 7.0e-41, at E6&E7 (n = 0..11) to 4.8e-54, at the
+                                                                      five A1/A2 corners (n = 0..5) to 6.5e-54.  Controls: identity relabelling, reversed shift, an
+                                                                      A3-like rule, A2 without the swap, the unshifted P_n, the n -> n+1 passage formula.
+  e8a2-plateau                21 (5)               33        NUM+EXACT  E8 node data: Euler and DLMF 15.6.5 forms = log series; K_C-, K_C+, loop, C-level passage at 4 h x
+                                                                      t in {20, 8, 5} (|Q3| = 2e-9, 3e-4, 7e-3) to < 4e-52 (tolerance 1e-30), and at t = 6/5 (|Q3| = 0.30,
+                                                                      informational); geometry P3a (hand bounds + 400 radii); leading terms at t = 20 to < 3e-9; the
+                                                                      C-turn (one turn exchanges the roots; folded leg = -K_C+ to 1e-73); P5 (EXACT).  Controls: dropping
+                                                                      the loop; H_h for H_{-1-h}; the other half gives -K_C-; the other lift; E7's node data
+                                                                      (x3 = t - i pi/6) in place of E8's.
+  e8a2-out                    10 (1)                2        EXACT    writes e8-corner-integrals.m; every entry = the verified library (O3-O8); read-back identical.
+Non-vacuity.  Every closed form has a control that misses by many orders (wrong Gamma ratio, lift, prefactor, power of q, label swap, relabelling).
+The FP truncations are far below the tolerance: A4 top series in eps = sigma^{-1/5} with ratio to the radius <= 0.33 (K, s2 = 1025) and <= 0.26 (gap lines,
+s2 = 64), bottom series in mu = sigma^{1/4} with ratio <= 0.19 (s1 = 1e-4), 80 terms each (<= 1e-38); the observed agreements (4e-37 .. 1e-63) are at
+least 7 orders below the tolerance 1e-30.  The worst values (P_0[v5] at |q^-2| << 1) have tracked precision >= 46.
+
+7. INCIDENTS (reported as they were; no check was weakened)
+-----------------------------------------------------------
+ * e8a2-sym run 1 (logs/e8a2-sym-run1.log, 43 passed, 2 failed): (1) S1l FAILED because the check itself was wrong: I wrote the third Puiseux coefficient
+   of y = mu (1 - y)^{-1/4} as 5/32 (correct: 1/16 + 5/32 = 7/32) and expanded the residual to order 7 although a cubic truncation leaves an O(mu^7) term;
+   fixed to 7/32 and order 6 (the claim is the same; the statement text now says 7/32).  (2) The control "A3 pattern padded by 0 for gamma = alpha_7"
+   was NOT detected: it was vacuous, since for gamma = alpha_7 both patterns give dlog(v1/v2); replaced by gamma = alpha_4 = (0,0,-1,2), where the A3
+   pattern gives dlog(f3/f4) instead of dlog(f4/f5), plus a positive check that the A4 pattern reproduces passA4.  Run 2: 45/45, 10/10.
+ * e8a2-quad-a4 SET 3 run 1 (logs/e8a2-quad-a4-set3-run1-timelimit.log): HARD TIME LIMIT 540 s in the derivation-step check.  Cause: I had copied E7's
+   finite-part formula FP int_0^1 x^{a-1}(1+x)^h = int_0^1 x^{a-1}((1+x)^h - 1) + 1/a, valid only for Re a > -1; here a = 4h, Re a = -6/5, so the
+   remaining integrand ~ h x^a is not integrable at 0 and NIntegrate did not return.  Fixed the method (subtract h x as well: + h/(a+1), valid for
+   Re a > -2); the tolerance is unchanged; run 2 passes (2.4e-62).  The checks of run 1 before the limit (K at two h, K^in) had passed.
+ * e8a2-gapn run 1 (logs/e8a2-gapn-run1-messages.log): ALL CHECKS PASSED, but N::meprec, Power::infy and Infinity::indet messages were printed in G4.
+   Cause: the exact closed forms (with (-1)^{2 n h} and Gamma factors) were subtracted from 50-digit numbers inside the maxima, and Mathematica's
+   automatic numericisation of the exact parts misbehaved for the large |q|^{2n} at h = -1/8 - 3i/2.  Run 2 evaluates every exact closed form at 100
+   digits first and makes every maximum Infinity (so the check FAILS) if any entry is not a finite non-negative real number (finiteMax); no messages;
+   identical maxima (7.01e-41, 4.80e-54, 6.50e-54).
+ * The A4 sets 1 and 2 first ran with the version of e8a2-quad-a4.wls before the SET 3 fix (that fix touched only the SET 3 branch; logs kept in
+   logs/pre-fix/).  To bind every log to the final script, sets 1 and 2 were rerun with the final script (240 s, 242 s), then e8a2-gapn and e8a2-out:
+   every relative error identical to the first runs, the data files byte-identical (same sha256), the deliverable byte-identical.
+
+8. MEASURED COSTS (desktop, one kernel, run times from the logs)
+----------------------------------------------------------------
+  e8a2-sym 5 s; e8a2-quad-a4 SET 1 240 s, SET 2 242 s (final reruns; the first runs took 282 s and 303 s), SET 3 25 s (+ 540 s lost in run 1); e8a2-quad-a12 SET 1 75 s, SET 2 80 s; e8a2-quad-a3 SET 1 130 s,
+  SET 2 139 s, SET 3 18 s; e8a2-gapn 17 s; e8a2-plateau 33 s; e8a2-out 2-14 s.  A4 set at 60 digits (7 integrals x 3 h): 240-300 s, i.e. 11-14 s per
+  (integral, h) (stage 0's 30-digit set: 16 s for 7 integrals with fewer h and PrecisionGoal 18).  The plan's estimate "~40 min in sets <= 9 min" for A2b:
+  MEASURED about 17 min of kernel time for everything quadrature (A4 3 sets 507 s + the A1/A2/A3 re-runs 442 s + gapn 18 s + plateau 33 s), no set over 5.1 min.  Nothing needs Stanage.
+
+9. INPUTS (read only; sha256)
+----------------------------
+  P/scripts/data/e8/e8-group-data.m                      4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550  (Cart, marks, posRoots)
+  P/work/eki/data/e8lg-fix.m                             e7a607f613e6d80d3f9bde170ac273e8daec4d2b699a2e4eb4629f6826bd6306  (pts, lamP, lamC, Cinv)
+  P/work/eki/data/e8lg-k2.m                              75efd75d0c87c94edefad320f3075e7e16192d63ad1601a652b5b133e57e801f  (AinvClosed, LP, LW, LR, rays)
+  P/work/route2e8/o2/s215/data/e8-s215.m                 83a5311a94052cc4d750bbe153c7c63e7610e29f492ed44adfa67fcdb8a5836a  (R; consumer checks in P5b)
+  P/work/route2e8/o2/s215/e8-s215.wls (hash only)        999da24dbbc6b1380ca66a1fa70baf83338b6bbd46ae50299115ae6ee5e37034
+  P/work/route2e8/s0/lr/lr-a4.wls, data/e8-a4-model.m    259f8467..., e0f6d11a...  (stage 0, read; the A4 model and K, K^in, P_0[v1])
+  P/work/route2e7/lr7/a2/a2-lib.wl 3d63a869..., a2-quad-a12.wls 440a8542..., a2-quad-a3.wls b806ac1a..., a2-plateau.wls 8875893a..., a2-gapn.wls 85957abf...,
+  a2-sym.wls 3f98b701..., a2-out.wls c8986141... (copied/adapted; not run in place).  P/work/writeup/parts/sec16-06-corners.tex (read).
+  Runner: P/work/e6i/run-wl-par.sh (the only project script run).
+
+10. FILES (LR8/a2) -- see the hash list at the end of this report
+------------------------------------------------------------------
+  e8-corner-integrals.m   THE DELIVERABLE (Association: note, symbols, Gamma (G1..G4), corners (9 rows: model, arm, tangentWeights, gammaFactor, varpi,
+                          varpiMinusOmega3, kappaOverKappaC, level, phaseOverPi, betaP, collidingPair, cornerRoots, lambdaStar, logLambdaStarCan,
+                          labelPredictedStage0), A1, A2, A3 (E6&E7), A4 (p7: model, gaps, labels, oneForm, K, Kin, Kdef, KBeta, canonicalThimbleEnds, P0,
+                          P0Beta, Pn, PnExpr, gapSheet, relabelTop, relabelTopExpr, hairpin, hairpinExpr, relations, passRoot, passRootNote, coeffs, source),
+                          C (node data, KCpTerm, F, leading, turn, loop, passage, Jbasis, closedFormPerRay, closedFormPerLabel), verification).
+                          Symbols: hh = h, q = e^{i pi hh}, zz = 2/hh, aa, bb, cc, dd = <gamma, .>, n = gap, i = label index, k = lift, Q3, x3, rr, Qsym[k], kk.
+  e8a2-lib.wl             E7's a2-lib.wl (E7 part unchanged; header extended) + the E8 block (G4, A4 closed forms, PA4gapn, cA4, passA4, topLabelA4,
+                          hairpinA4, rootsA4, dlA4).
+  e8a2-sym.wls, e8a2-quad-a4.wls (SET 1, 2, 3), e8a2-quad-a12.wls, e8a2-quad-a3.wls (copies of E7's, changed only in the library, output names and note),
+  e8a2-gapn.wls, e8a2-plateau.wls (built by scripts/mk-plateau.py from E7's), e8a2-out.wls; scripts/mk-plateau.py, scripts/fix-gapn.py (the literal
+  edits of the E7 copy and of gapn run 2); data/*.m (quadrature values, tracked maps, plateau results; each with a "note"); logs/*.log (final runs and
+  the kept failed runs e8a2-sym-run1.log, e8a2-quad-a4-set3-run1-timelimit.log, e8a2-gapn-run1-messages.log).
+
+11. NOT ESTABLISHED HERE / OPEN / HAND-OFFS
+-------------------------------------------
+ 1. [OPEN, a1] H-b and H-theta of 4.1 (the base-system values and lambda_C = -w3 (1 + o(1)) at each corner level): the models are leading-order local
+    equations; the exact charts (in particular the A4 chart, which has no Moebius-exact form), theta_p, c_p, g_p, own rates and the regions of validity
+    are a1's and stage C/D.  The degree-1 corrections on the quintic arm (4.1 OBSERVATION) are an input for a1/a4d.
+ 2. [OPEN, C2] The label <-> corner dictionary (which E8 label sits at which corner, eps_b, N_b) is not established here; the stage-0 predictions are
+    carried in the file as labelPredictedStage0 [p].
+ 3. [OPEN, b] Which integrals the nine strings use (hairpins, passages, the inward start K^in at p7, possible passages through the C level), and the
+    identification of p7's four small bottom labels with E6&E7's four top labels (the A4 analogue of E7's (I3)): the bookkeeping.
+ 4. [INPUT, p3] The J-basis statement (d) of the plateau lemma assumes J_1C = z kappa_C^h, J_omegaC = -x3 kappa_C^h for E8.
+ 5. [CONDITIONAL] The per-label by-product 5.3 uses O2's R; R as the ray matrix R_E8 is conditional on lem:E8Inorm and PL(b).
+ 6. [NUM only] All quadratures (A2b) and root trackings are confirmations; none is an input of a proof.  The relabelling rules and the canonical
+    thimble ends are proved by hand (Lemma A4 (c), section 3 remarks).
+
+12. HASHES (sha256 of the final files in LR8/a2)
+-------------------------------------------------
+50b7501377020c3383458885ccd3e29f33998bd8246ae508cb342065fb12d8f2  e8-corner-integrals.m
+56c671a254d36b009d91c8aad340f24e06b3c8a2bda2cdaae7331bdee5440e49  e8a2-lib.wl
+f62da9ede50c39ee988448f3b3cff67b575628e36b865e5ddf125fadaaf0ee00  e8a2-gapn.wls
+e2bba3f00ab17dca86c5d9ec86bf0b6fdc0d6aab2b27e747b616301ca6cc3e8a  e8a2-out.wls
+a2459092eb48b8f2784f1eb9a4a5dec41e58ed556ac2cb89da613e9218e44680  e8a2-plateau.wls
+d5a0f72ca638ddd13064b8d5c0ea4f8814eae8e26c15d64c8fa296a672a2c24e  e8a2-quad-a12.wls
+52a8bd8815c6239d1b6c741862af745e5f04451070a9b043e1c56152239648d5  e8a2-quad-a3.wls
+6167d4fd796d57857a7e7b8f5e38adc717dc78832909b6217e95c72d4cb89089  e8a2-quad-a4.wls
+1c7f4ab1f6e0d43ddb33315c1175a2600c61a83ee973030a5a3769d17ead66f0  e8a2-sym.wls
+8a8c5ec401c9855384a396856d473dc42753e66f65ddba19d4aa61d31c337e06  scripts/fix-gapn.py
+1ac4b5b09e20bc80e5d3e1ae01932383b11c2802c056e6de3094404a547195a7  scripts/mk-plateau.py
+df65a4ffc70f9145dffea01f283f17661354773fa9f12e49945115c6a509df51  data/e8a2-gapn.m
+6d322460beaba7b73357ac3d0236299d2cfa1ed380f10e4be34d48f1ead31049  data/e8a2-plateau.m
+e5806c7c512944b3063ebf25583b4d3120a5391d5f5b1ce68a2c78741062fcb2  data/e8a2-quad-a12-set1.m
+74756c9c01a0c6c5bd4fce182ae6bcca66fe25c1bb2303310e8bb52a2b0c018c  data/e8a2-quad-a12-set2.m
+7f86215e58abde22a54d25b6e91833738e28416f873db3cefa66c3a6c334de28  data/e8a2-quad-a3-set1.m
+90b7f9cf0fcfa19d5ef1d8af4cd3bdd238ee93056580c4496e6192d1757ea21f  data/e8a2-quad-a3-set2.m
+3667cd900d6f00fd6c04ac157d4e989598ef14c398b60b8b387588215a0c16d4  data/e8a2-quad-a3-set3.m
+af9af1c84f17d7b6d3057c161ceda3fda3ae2a9c4f8a6870dcc6051638a238a0  data/e8a2-quad-a4-set1.m
+9adbb0ba290a4d4387eef8fb04a97a87da48720bf36295e230d333a0de7dad75  data/e8a2-quad-a4-set2.m
+f2bbb4a5ffaaf1af552479c28b2e39e29146c832146a75f27425815a28e38b8a  data/e8a2-quad-a4-set3.m
+38a1b1d7ffb095db2bc901f47da16d7c4de85453c3d70b1c1dbdc65df85959a5  logs/e8a2-gapn-run1-messages.log
+867db6f161f310c9f425bc191162e1b08ef12f09fbbdb33672f4816035676d17  logs/e8a2-gapn.log
+a6cac091cc8a371b3e95baad1f934f935a59206607aa2a27969d8626ae4692f1  logs/e8a2-out-early.log
+4989b9c7d6c56743b708d4f4d6c770e125fbc4ffdf291f673aedb6fd7938ed32  logs/e8a2-out.log
+c88cd7808ffc3937878c8951a9ce435e9ac440e2eb1aaf44bbfdfb73c279e7fd  logs/e8a2-plateau.log
+c0d9262da062e21833ea7fca557a37922fef575081c4f077cd660258d502fb52  logs/e8a2-quad-a12-set1.log
+d72b9dac816bc370b915ce44710bd4896750aeb9dd26f3c960f4382bb7453e00  logs/e8a2-quad-a12-set2.log
+d2e5fa08cc2b3b029368a6be883ad14b2ee50641e09c3e416e79df9a2ddfee0d  logs/e8a2-quad-a3-set1.log
+ecbd7dbee8b9efdbf658060dd5ffe73701dad95402751bf8822ec8d4e0e4669e  logs/e8a2-quad-a3-set2.log
+790293630f520c0aeb05dcffed60affba8f23c8966f1588141432ae38119c159  logs/e8a2-quad-a3-set3.log
+aee9f5a20551ef1ae32d4dd6817151ce0977470f31182830a950f48b8ce07f5a  logs/e8a2-quad-a4-set1.log
+71044367a64e8c417d63f22b22df1281a97472e99775f6a325eb91cf676a0f91  logs/e8a2-quad-a4-set2.log
+876987990a2224ab3ddde53360f510cccd541055e3c6a542af127ad249394bba  logs/e8a2-quad-a4-set3-run1-timelimit.log
+da93e42da8b642675e7b9b9cc22d68a75362d783c9a10fbc4890cfb7aaa103cf  logs/e8a2-quad-a4-set3.log
+0f2ad85df29dc6005b86379b1c8e566825c42b2899f1784981dd57b4fdf8e463  logs/e8a2-sym-run1.log
+ae64595d44ee60c2e87eaf23a5b35943fd510148c7976f2fb7c6781832b0415e  logs/e8a2-sym.log
+726dae2165c6009e11c045465111bff8174f66813dd0ceb9139c5866cefabe12  logs/pre-fix/e8a2-quad-a4-set1.log
+c6c9531e7dec90c239f780c1accfd5f00ef40bff6b333e8974fc328454541757  logs/pre-fix/e8a2-quad-a4-set2.log

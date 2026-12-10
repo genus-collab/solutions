@@ -1,0 +1,82 @@
+[tc-launch] running c1a3-b.wls with args {5} under a hard limit of 600 s
+[pkg] e7-iritani package: script <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7c1/c1-a3/c1a3-b.wls; inputs <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/data; outputs <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7/a1/data/e7-levi.m
+c1a3-b.wls   Thu 8 Oct 2026 18:47:48   t0 = 5
+
+=== B0  s0   [1.6 s]
+  s0 = 41043/500000 >= e^{-t0/2} = 0.08208499862389879516952867446715980784`12.  (certified: sum_{k<=60} (t0/2)^k/k! > 1/s0, all terms positive)
+PASS  B0: e^{-t0/2} < s0 (exact rational certificate: a partial sum of e^{t0/2} exceeds 1/s0)
+
+=== B1  the quantitative region D6 of the A3 chart at p6   [1.6 s]
+  D6: |al2| <= 1/100, |al3| <= 1/100, |bf - 27/256| <= 1/20;  rho = 1.250e-2, m = 69/100, |iota| <= 4.522e-2, |jota| <= 2.907e-2
+PASS  B1 (D6): J != 0: |J + 27 bf| <= 72 A |bf| + 9 A B + 27 B^2 + 2 A^3 < 27 |bf|
+PASS  B1 (D6): no root of P in |v| <= 1/4: |bf| - r^4 - r^3 - A r^2 - B r > 0 at r = 1/4 (the subtracted terms increase with r)
+PASS  B1 (D6): no root of P in |v| >= 2: 1 - 1/r - A/r^2 - B/r^3 - |bf|/r^4 > 0 at r = 2 (increasing in r)
+PASS  B1 (D6): multiple root: |v* - 3/4| <= rho with 3/4 - rho > 1/4
+PASS  B1 (D6): double, not triple: |P''(v*) - 9/4| <= 12 rho + 12 rho^2 + 2A < 9/4
+PASS  B1 (D6): the other two roots are distinct: |p^2/4 - q + 1/8| <= Dd < 1/8
+PASS  B1 (D6): the other two roots have modulus <= |p|/2 + |p^2/4 - q|^(1/2) <= m (certified by squaring)
+PASS  B1 (D6): top pair: m < 3/4 - rho <= |v*|
+PASS  B1 (D6): |iota| <= (A^2 + 3B)/(12 |bf|) <= 1/10 and |jota| <= (8/3) A + (9AB + 27B^2 + 2A^3)/(27 |bf|) <= 1/10
+PASS  CONTROL detected: B1: the region with C = 27/256 - 1/1000 (bf down to 1/1000, towards the lower collisions at bf -> 0) is NOT certified (root localisation fails)
+
+=== B2  the wall map: self-map of a polydisc for every s in (0, s0]   [1.6 s]
+  |sigma - 1| leading orders (A1, A2, B3, B2, B1, G): {2, 2, 4, 6, 8, 10};  at s0: {6.784e-3, 6.829e-3, 4.571e-5, 3.059e-7, 2.061e-9, 1.398e-11}
+PASS  B2: the majorants of sigma_j - 1 are s-polys with non-negative rational coefficients
+  radii of base - sigma {K_j, n_j} (A1, A2, B3, B2, B1, G): {{37927661/2000000, 46}, {1400000429/100000000, 24}, {1409497351/100000000, 30}, {402713529/25000000, 44}, {954623303/50000000, 60}, {400000147/25000000, 46}}
+  |v - 3/4| <= 133333377/100000000 s^8;  |nu - 256/27| <= 3539754297/20000000 s^8;  |1/w3| <= 9.481 s^40;  |al2| <= 1.000 s^8;  |al3| <= 1.000 s^22
+  udev at s0: {6.784e-3, 6.829e-3, 4.571e-5, 3.059e-7, 2.061e-9, 1.398e-11};  |bfv - 27/256| <= 1.160e-9 at s0
+PASS  B2 (self-map): base: epMin[M_j] >= n_j and M_j(s) <= K_j s^n_j for all s <= s0, j = 1..6
+PASS  B2 (self-map): v: |F_v - 3/4| <= Kv s^8 for all s <= s0
+PASS  B2 (self-map): nu: |F_nu - 256/27| <= Knu s^8 for all s <= s0
+PASS  B2 (self-map): domain: |B1 - 1| < 1/10 (B1 != 0: al2, al3 and F_nu divide by powers of B1; the other base variables enter only polynomially)
+PASS  B2 (self-map): domain: |v - 3/4| <= Kv s0^8 < 1/4 (v != 0)
+PASS  B2 (self-map): domain: |nu - 256/27| <= Knu s0^8 < 256/27 (nu != 0, w3 = 1/(M_p nu) defined)
+PASS  B2 (self-map): domain: |bfv(v)| >= 27/256 - bfdev(s0) > 0 and |B1^4 bfv(v)| >= denNu > 0 (F_nu finite)
+PASS  B2: F is continuous on the polydisc (its components are polynomials and quotients by v^2, B1^2, B1^3, B1^4 bfv(v), all bounded away from 0 there); with the self-map, Brouwer's theorem gives a fixed point for every s in (0, s0]
+PASS  B2: the fixed point lies in D6: |al2| <= Kal2 s0^8 <= A, |al3| <= Kal3 s0^22 <= B, |bf - 27/256| <= bfdev(s0) <= C (bf = bfv(v) at a fixed point)
+PASS  B2: at the fixed point the double root v satisfies |v - 3/4| <= Kv s^8 <= rho of D6 (by the region lemma B1 it is the top double root)
+
+=== B2b  contraction of the wall map on the polydisc (uniqueness of the fixed point, continuity in t; NOT needed for Brouwer)   [4.5 s]
+  weighted Lipschitz bound of F on P(s): min exponent 8, max_i L_i(s0) = 1.924e-8;  rows at s0: {1.924e-8, 5.062e-30, 1.107e-25, 4.701e-17, 1.924e-8, 7.024e-15, 1.832e-9, 6.282e-9}
+PASS  B2b: every L_i(s) is an s-poly with all exponents >= 0 and max_i L_i(s0) < 1: F is a contraction of P(s) for every s in (0, s0]; so the fixed point x*(t) is UNIQUE in P(s(t)), and (I - DF invertible) by the implicit function theorem and uniqueness it depends continuously (analytically) on t >= t0
+
+=== B3  the value: graded Taylor model of (1 + c)(rho - 1) to s-order 14 = 2 g_p6   [5.2 s]
+  |T3| = |M_p (sigma_3 - R_3)| <= 1.007 s^40;  |R_3| <= 6.041 s^20
+PASS  B3: every graded symbol has a non-negative rational bound K and an integer order n (|symbol| <= K s^n on (0, s0])
+  exact part of (1 + c)(rho - 1) up to s-order 14: InputForm[(-4*Qv[5]*Qv[6])/3];  remainder min order 16
+PASS  B3: all terms of (1 + c)(rho - 1) of s-order < 14 cancel EXACTLY (the first correction c_p6 = -4 Q6/3 is right)
+PASS  B3: the exact order-14 part is -(4/3) Q5 Q6 (= LR7/a1 remainderLeading of p6)
+PASS  B3: the bound of (1 + c)(rho - 1) is an s-poly with non-negative rational coefficients
+PASS  B3: epsBar(s0) < 1/2 (so |rho - 1| <= epsBar(s) <= epsBar(s0) < 1/2 and |Log rho| <= |rho - 1|/(1 - |rho - 1|) <= epsBar(s)/(1 - epsBar(s0)))
+  |rho - 1| <= epsBar(s) = 1.574 s^14 (bound valid on (0, s0]);  E(t) <= 1.574 e^{-7 t} (t >= 5);  E(t0) = 9.925e-16;  s^14-coefficient of E: 1.333
+PASS  B3: E(s) = epsBar(s)/(1 - epsBar(s0)) has non-negative rational coefficients and all exponents >= 14 = 2 g_p6
+
+=== B4  the compact E polynomial and the data file   [6.4 s]
+PASS  B4: dominance on (0, s0]: E(s) = E_14 s^14 + rest(s) <= c14 s^14 + c16 s^16, since E_14 <= c14, every exponent of rest is >= 16 and rest(s) <= rest(s0)/s0^16 s^16 <= c16 s^16
+  E_1'(t) <= 66666667/50000000 s^14 + 1784648611/50000000 s^16  (s = e^{-t/2}, t >= 5);  E_1'(t0) <= 9.925e-16
+PASS  B4: E_1'(t0) < 10^-3 (the E6 criterion; in particular E <= E(t0) < 1/2 < pi for t >= t0)
+[pkg] write -> <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7c1/c1-a3/data/enc-p6.m
+[pkg] write -> <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7c1/c1-a3/data/enc-p6-fullmajorant.m
+  written <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7c1/c1-a3/data/enc-p6.m  (3378 bytes)
+PASS  B4: the data file reads back identically
+
+=== B6  the p6 part of Step 5: D_1'(t) is far from the other seven sets in Re log Lambda (conditional on their E_b)   [10.2 s]
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7/a1/e7-corners.m
+PASS  B6: e^3 > 256/27, e^2 > 27/4 > 4 (partial sums of the exponential series)
+PASS  B6: the corner table (files rule): p6 has level 122, lambda* = -27/256, c = -4 Q6/3, g = 7, label 1'
+  cbar = 1.685e-2;  lower bounds of Re(ell1_1' - ell1_b) for t >= t0: {C- -> 96.786878835622760168`5., C+ -> 96.786878835622760168`5., E2&E1 -> 89.9657321922552987283`5., p1 -> 79.9657321922552987283`5., E4&E5 -> 84.9657321922552987283`5., E5&E6 -> 54.9657321922552987283`5., p7 -> 69.9657321922552987283`5.}
+PASS  B6: all levels of the other corners are <= 110 (so 122 - L_b >= 12 > 0)
+PASS  B6: for every other label b and every t >= t0, Re(ell1_1'(t) - ell1_b(t)) >= 54; hence D_1'(t) and D_b(t) are disjoint whenever E_1'(t) + E_b(t) is smaller (e.g. E_b(t0) <= 1)
+
+=== B5  controls   [10.2 s]
+PASS  CONTROL detected: B5: the wrong first correction c = -Q6: the terms of order < 14 do NOT cancel (order 8)
+PASS  CONTROL detected: B5: c = -4 Q6/3 + Q5 Q6 (wrong at order 14 only): the exact order-14 part is NOT -(4/3) Q5 Q6
+PASS  CONTROL detected: B5: the wrong lambda* = -1/4: the terms of order < 14 do NOT cancel (order 0)
+PASS  CONTROL detected: B5: the v-radius halved below the bound of F_v (Kv -> bound/2): the self-map inequality for v FAILS
+PASS  CONTROL detected: B5: the nu-radius halved below the bound of F_nu: the self-map inequality for nu FAILS
+PASS  CONTROL detected: B5: a base radius with too high an order (A2: s^(n+2)): the base self-map inequality FAILS
+
+=== SUMMARY   [14. s]
+  checks: 42 passed, 0 failed;  controls: 7 of 7 detected;  run time 14. s
+ALL CHECKS PASSED

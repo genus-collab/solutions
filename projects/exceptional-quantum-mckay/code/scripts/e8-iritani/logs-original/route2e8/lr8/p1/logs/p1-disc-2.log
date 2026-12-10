@@ -1,0 +1,29 @@
+[tc-launch] running p1-disc.wls with args {} under a hard limit of 300 s
+p1-disc.wls   Thu 15 Oct 2026 14:35:28
+
+=== S0  input   [0.9 s]
+PASS  sha256 of e8-sheet.m = 666a6ef0cc4619fc11eeae2f4c056a8d6b9fa7b13875546b50cf4bb9bc691fb4 (D-12)
+PASS  the certificate: certified -> True, mode FULL, checks {35, 0, 8, 8}, no missing and no bad block
+
+=== S1  what the certificate gives on the half-disc H_m of the clean rays (exact rationals, both constant sets)   [2.3 s]
+  ray 17: r = 1/75, boxes 14520 (tube 14471, half-disc 49);  set 1: r(half-disc) = 1.36e-32, r_* = 2.247e-33, C(half-disc) = 6.721e30, C(tube) = 9.264e30, C_* = 9.264e30;  set 2: r(half-disc) = 9.935e-15, C(half-disc) = 9.2e12, C_* = 1.278e13
+  ray 49: r = 1/75, boxes 25561 (tube 25347, half-disc 214);  set 1: r(half-disc) = 1.507e-33, r_* = 6.342e-34, C(half-disc) = 3.112e31, C(tube) = 3.54e31, C_* = 3.54e31;  set 2: r(half-disc) = 1.129e-15, C(half-disc) = 4.031e13, C_* = 5.032e13
+PASS  D1 the clean rays are 17 and 49, both with path radius r_c = 1/75, half-disc boxes (49 and 214) and boxes = tube boxes + half-disc boxes
+PASS  D2 r(half-disc) > 0 in both sets, it is one of the parts of r_*(ray) and r_*(ray) = min(parts) <= r(half-disc) (so for |y - y0| < r_* the Rouche part (a) holds on every half-disc box)
+PASS  D3 C_*(ray) = max(C(tube), C_end) in both sets (C_* is built from the tube and the ends, not from C(half-disc))
+PASS  D4 C(half-disc) <= C_* in both sets for both clean rays: the per-box bound |Lambda/Lambda_B - 1| <= C(half-disc) |y - y0| on H_m is also <= C_* |y - y0| (not used by Lemma P1)
+PASS  CONTROL detected: D4 on altered input: C(half-disc) of ray 17 replaced by 2 C_* (set 1) fails the comparison
+
+=== S2  the hand bound on H_m (HAND, exact rational Taylor bounds)   [2.3 s]
+  r_c = 1/75 (read from e8-sheet.m): |w| <= 2/5;  cos(2/5) >= 0.9210609777777777,  cosh(2/5) <= 1.0810723860589813;  Re((-1)^m Lambda) > 1.409693001131963
+PASS  H1 the Taylor bounds are valid at x = 30 r_c = 2/5 (x^2 < 30, x < 3/2 < pi/2) and give cos(2/5) >= 921/1000 > 0, cosh(2/5) <= 1082/1000
+PASS  H2 on H_m: Re((-1)^m Lambda) > 2 cos(2/5) - (1/5) 2 cosh(2/5) > 7/5 > 1/4 (so (-1)^m Lambda stays in Re > 1/4 and Part B's branch is holomorphic on H_m)
+PASS  H3 also |Lambda/Lambda_B - 1| < 1/5 on H_m (from rho0 <= |Lambda_B|/5), and |Lambda_B| < 2 cosh(2/5) <= 2164/1000
+  control input r = 1/25: |w| <= 6/5, bound 0.00020307899159663866
+PASS  CONTROL detected: H2 on altered input: Part B's radius 1/25 instead of r_c gives |w| <= 6/5 and the bound drops below 1/4 (no margin for the branch; the 1/25 half-disc also contains double-root points)
+  control input fraction 1: bound -0.3200228165624069
+PASS  CONTROL detected: H2 on altered input: with only |Lambda - Lambda_B| < |Lambda_B| (fraction 1 instead of 1/5) the bound is negative
+
+=== SUMMARY   [2.3 s]
+  checks: 12 passed, 0 failed;  controls: 3 of 3 detected   [2.3 s]
+ALL CHECKS PASSED

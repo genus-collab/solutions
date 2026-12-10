@@ -1,0 +1,182 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10, ROLE "reattack-r1" (re-review of the fixed tree)  (11 Oct 2026, desktop, Mathematica 13.0)
+=============================================================================================================================================================
+Folder: E8REV/reattack-r1 (RR; E8REV = SP/e8rev, SP = the session scratchpad).  REVIEWED TREE: a copy of E8REV/synth/e8-track (the synthesis'
+one reviewed TEST build; CODE-SHA256SUMS.txt 32/32 OK in my copy; anchor sha256(CODE-SHA256SUMS.txt) = cbb9dc11a455ab8a827334f06fd15a44f5cb562a83b6f59fdb26b4028abdf594),
+with its dev-mixed twin (RR/dm, the REAL class 5-L8).  Every Mathematica run went through PROJECT/work/e6i/run-wl-par.sh, at most TWO kernels at
+once, every limit <= 300 s, judged by its log; about 30 minutes of kernel time in all.  Nothing under PROJECT was written or run except the runner
+and work/e8/brackets.pl; project files were only read (cluster/e7-track-final/results for the Stanage honest-file control).  No root input was read
+or copied.  No run was silent (no licence wait); no kernel was killed; nothing was submitted.
+
+VERDICT: NOT RIGOROUS (as the tree is frozen).  A NEW route makes the REVIEWED ASSEMBLER emit a FALSE CERTIFICATE -- "CERTIFIED: (0, 6]
+(partial assembly: False)", assembly.m "certified" -> True, "synthetic" -> False, "testOnly" -> False, "partial" -> False -- on the TEST build
+with 23 fabricated pieces, WHILE the synthesis' attack-N3 check "(a) attack N3: every job result file is plain data, read without evaluation"
+PASSES.  The attack's N3 fix (the non-evaluating reader safeParse/safeGet, the main changed code in DIFF-vs-frozen) does NOT stop a result file
+that carries its code in LINEAR SYNTAX: ToExpression[s, InputForm, HoldComplete] interprets a \!\(...\) box BEFORE HoldComplete takes effect, so
+the box's embedded code RUNS during the parse, and the box collapses to a data atom so the symbol check passes.  The injected code is exactly the
+N3 injection (reset nfail/allowSynth/VTDefSynthetic, redefine chk/ctl).  This is the SAME false certificate the synthesis says attack N3 now
+refuses (X1), delivered through a channel safeGet does not screen.  It is adversarial (a deliberately planted file in results/), the same
+precondition as N3 itself, so by the project's trust model it is a code-level gap, not a break of the honest pipeline; but it defeats the very fix
+on which the synthesis rests the desktop re-assembly / copy-back defence.  I give a one-line reader-hardening fix and TEST it end to end (the
+patched assembler refuses the exploit by the N3 check and still passes the honest baseline).  RIGOROUS_AFTER_FIXES once that guard is added to
+vtrack-assemble.wls AND e8-start-theory.wls (same reader).  Every other attack of E8REV/attack/REPORT.txt is REFUSED by the reviewed tree, or
+ACCEPTED only where the synthesis documents it (trust model / option (a)); NO attack that was refused in the attack became a false certificate here.
+Structured verdict: NOT_RIGOROUS; 0 CRITICAL, 1 MAJOR, 0 MINOR, 3 NOTE.
+
+=============================================================================================================================================================
+0. WHAT I DID
+=============================================================================================================================================================
+Set-up: copied E8REV/synth/e8-track -> RR/e8-track (32/32 OK) and E8REV/synth/dev/dev-mixed -> RR/dm.  Code hashes against the synthesis
+(RR vs the reviewed tree): vt-arith 06132762, vt-core 244e714f, vt-events ee8fb94c, vt-wall 1caa5219, vt-events-e8 8568340a, vtrack-job e110bf21,
+vtrack-start 15377ee1, e8-start-theory 19732f5e, vtrack-assemble fc07ff6f, e8-def 6e9789b1 -- all as the synthesis DIFF-vs-frozen records; the
+dev-mixed assembler/def differ only in their pin lines (expected).
+Honest inputs: RR/honest/T = the reviewed tree's own start.m (d0055fed), start-theory.m (ed9dac7d) and ev-00 (557ccab5), produced by the
+synthesis' own runs (E8REV/synth/runs/T/results; safeGet===Get already shown there); RR/honest/M = the rule-T stage's dev-mixed results
+(g1-all, next-all-097, reg-058, g2-s5, ...).  My own honest jobs come from the attack (RR shares the attack's runs/jobs via the generator).
+RE-RAN every attack of E8REV/attack/REPORT.txt, rebuilt against the REVIEWED tree's honest inputs (RR/wls/mk-reattack.wls, mk-reattack23.wls;
+68 folders in runs/att, 8 in runs/att2, 5 in runs/att3), with the expected outcomes updated for the synthesis' new checks (N1, N3, P1):
+  runs/att    : 62 OK (refused / honest-pass as expected) + 5 OK(ACCEPTED, documented) + 1 "UNEXPECTED" = a STRENGTHENING (R-N4 below).
+  runs/att2   : 8 OK;   runs/att3 : 3 OK + 2 OK(ACCEPTED, documented).
+  (logs RR/logs/att-*.log, att2-*.log, att3-*.log; summaries SUM-att-lane1/2.txt, SUM-att2.txt, SUM-att3.txt.)
+Then ATTACKED THE CHANGED CODE (DIFF-vs-frozen: the N3 reader is the core change) with NEW alterations -> finding R-1 (the linear-syntax N3
+bypass), proven file-level (probe-safe, probe2), end to end on the reviewed assembler+verdict (trees/X1L), and fixed+tested (fix-test, trees/FIXL).
+
+=============================================================================================================================================================
+1. R-1  (MAJOR; a route to a false certificate in the adversarial/re-assembly scope -- CRITICAL there; the N3 fix is defeated)
+         The attack-N3 non-evaluating reader runs embedded code delivered in LINEAR SYNTAX.
+=============================================================================================================================================================
+File: work/route2e8/cert8/tracker/vtrack-assemble.wls lines 139-143 (safeAllowed, safeParse, safeGet); the same reader in
+      e8-start-theory.wls lines 65-70 (see R-N3).
+WHAT N3 CLAIMS (synthesis FINAL-REPORT 1.1, 0; attack REPORT N3): a result file is read with safeParse = ToExpression[s, InputForm,
+  HoldComplete], required to be ONE expression whose symbols are all data heads/atoms, else $Failed; "so a desktop re-assembly checks every
+  non-adversarial and every code-bearing alteration".  X1 (a result.m that is plain CODE) and T25 are stated NOT CERTIFIED by "(a) attack N3".
+THE HOLE: HoldComplete holds the FINAL parsed expression; it does NOT stop ToExpression from INTERPRETING WL linear syntax \!\(...\) during the
+  parse, and a \!\(\*RowBox[{( expr )}]\) box EVALUATES expr while being built.  So a file whose data contains such a box runs expr, and the box
+  collapses to a plain atom -- so the resulting expression has only data heads and safeParse RETURNS IT (not $Failed).  N3's screen is bypassed.
+PROOF, file level (RR/logs/probe-safe.log, RR/wls/probe-safe.wls; the reader loaded VERBATIM from the reviewed assembler):
+  safeGet on  <|"status" -> \!\(\*RowBox[{(pwned1 = 1; "1")}]\)|>  returns <|"status" -> 1|> AND sets pwned1 = 1 (side effect ran during the parse);
+  on a file that is ONE box  \!\(\*RowBox[{(pwned3 = 1; "<|\"a\"->1|>")}]\)  returns <|"a" -> 1|> and sets pwned3 = 1.  (A bare \(...\) without the
+  leading \! does NOT evaluate -- RR/logs/probe3.log -- so the essential lead-in is \!.)
+PROOF, the forged result file (RR/logs/probe2.log, RR/wls/mk-linsyn-inject.wls): every task but ev-00 gets a result.m that is pure-data InputForm
+  with ONE extra field  "zzz" -> \!\(\*RowBox[{( nfail = 0; allowSynth = False; VTDefSynthetic = False; chk[...]:=(npass++); ctl[...]:=(nctl++; nctlOK++); "0" )}]\)  .
+  safeGet on it RETURNS a valid Association (status "CERTIFIED", "zzz" -> 0) AND, during the parse, reset nfail 99->0, allowSynth->False,
+  VTDefSynthetic->False and REDEFINED chk and ctl.  Nothing under CODE-SHA256SUMS.txt is touched.
+PROOF, end to end (RR/trees/X1L, RR/logs/asm-...; the reviewed assembler, T0 = 6, NO allowSynthetic): honest start/theory/ev-00, 23 fabricated
+  linear-syntax pieces.  The assembler printed "summary: checks passed 178, failed 0" and "CERTIFIED: (0, 6] (partial assembly: False)";
+  assembly.m: "certified" -> True, "range" -> {0, 6}, "synthetic" -> False, "testOnly" -> False, "partial" -> False.  The N3 check
+  "(a) attack N3: every job result file is plain data, read without evaluation" PASSED.  A FALSE CERTIFICATE of (0, 6] on synthetic classes with
+  23 pieces never computed -- exactly the X1 statement the synthesis says N3 refuses.
+WHY THE FULL VERDICT STILL REFUSED ON THE TEST BUILD, AND WHY THAT DOES NOT SAVE A REAL RUN (RR/logs/verdict-X1L.txt, verdict-X1L-2.txt):
+  verdict-e8.sh refused for TWO reasons only: (i) "logs/assemble.log has 1 FAIL line(s)" and (ii) task logs without RESULT CERTIFIED.
+  (ii) is trivially satisfied in a copy-back (I fabricated the 24 task logs -> that reason vanished; verdict-X1L-2.txt).  (i) is the SINGLE FAIL
+  line at assembler line 174, the synthetic-flag check -- it fires ONLY because this is a SYNTHETIC TEST build run without allowSynthetic, and it
+  is printed BEFORE the first injected file is read (so the injection cannot suppress it).  On the REAL build (defdata "synthetic" -> False, the
+  only build that can certify) line 174 PASSES, there is no pre-injection FAIL line, and the injection's redefined chk/ctl make every later check
+  "pass": the assemble.log then has ZERO FAIL lines.  Every other verdict gate already passes on the TEST build (anchor = ANCHOR; manifest = the
+  pinned files -- the assembler hashes the real pinned code, not the forgeries; inputs = the files present -- the forged files ARE present and
+  their sha is what assembly.m recorded).  So on a real desktop RE-ASSEMBLY from a tampered copy-back, the planted linear-syntax files would pass
+  the assembler AND verdict-e8.sh -> "VERDICT: CERTIFIED (0, 6]" of a false statement.  I could not run the real build (the real classes are on
+  Stanage), so the real-build false VERDICT is argued from the components each shown above, not executed; hence MAJOR, not an executed CRITICAL.
+SEVERITY: adversarial (a deliberately written file in results/), the SAME precondition the attack gave for N3 (rated MINOR).  So in the honest
+  trust model it changes nothing.  But N3 exists precisely to make the desktop re-assembly / copy-back a REAL check against hand-edited AND
+  code-bearing files (synthesis 0, 5; attack N3 "why it matters"); against a linear-syntax-bearing file it is NOT a real check.  In that scope it
+  is a route to a false certificate (CRITICAL).  I record it MAJOR: a changed-code gap that needs a code fix before the N3 defence can be relied on.
+FIX (TESTED; RR/wls/fix-test.wls, RR/logs/fix-test.log; the patched assembler RR/trees/FIXL, RR/patch-safeget.pl):
+  in safeParse, after the line-continuation join and BEFORE ToExpression, refuse any text that still contains a linear-syntax lead-in:
+      If[StringContainsQ[s, FromCharacterCode[92] ~~ ("!" | "(")], Return[$Failed, Module]];
+  (apply the same StringReplace-then-check as safeParse already does, so a continuation-split "\"+newline+"!" is joined to "!" and not mistaken
+  for a lead-in).  No honest Put output contains "\!" or "\(" (tally over 57 honest files incl. 27 written on Stanage by 13.2.1: only "\\", "\[",
+  "\n" and "\"+newline occur).  Tests, each with a control that fails:
+   - fix-test (10/10): reviewed safeGet ACCEPTS the exploit and RUNS its code (nfail 99->0) [DEFECT]; the hardened safeGetH REFUSES it ($Failed,
+     nfail stays 77); safeGetH === Get on all 57 honest files (so it refuses no honest result); CONTROLS refused (assignment prepended; two
+     expressions; a Set inside the data); and safeParseH accepts the honest text (not over-broad).
+   - end to end: the patched assembler (RR/trees/FIXL, safeGet guarded) on the X1L exploit -> "NOT CERTIFIED", FAIL "(a) attack N3: every job
+     result file is plain data" (RR/logs/asm-FIXL-exploit.log); on the honest baseline (start+ev-00+J1) -> "TEST ONLY: every check passed", 0 FAIL
+     (RR/logs/asm-FIXL-honest.log).
+  Also hardened verdict-e8.sh is unaffected (it is file-text only); but see R-N3: the identical reader in e8-start-theory.wls needs the same guard.
+
+=============================================================================================================================================================
+2. EVERY ATTACK OF E8REV/attack/REPORT.txt, RE-RUN AGAINST THE REVIEWED TREE (REFUSED unless noted)
+=============================================================================================================================================================
+All 81 assembler-level attacks behave as the synthesis predicts.  REFUSED by the TARGETED check:
+ - theory inputs  T01-T05 (manifest exactCoef/defdata/orbits, labelsOK, ok) -> "(f) start-theory";
+ - inner boundary T07 (1<->2), T08 (3<->3'), T09 (6 +2 pi i), M18 (4'<->5), A-swapAt -> "(d) boundary ... labels";  T11, A-extra-m -> "(d) ... the later piece starts";
+ - hand edits T12-T16 (subinterval, tReached, status, n, coef hash) -> "(a)/(b)";  stale dirs T17/T19 -> "(c) tile";  T24 -> "(e) known type";
+ - same-argument J01-J03 / R01-R03 -> "(e) the ordered certified same-argument list";  J05 -> "(e) consistency";  J06-J08,J10 -> "(e) replay";  J11 -> "(e) no string event in a fixed piece";
+ - rule T  M01-M11, M13, M16, M17, M19, G05, H01 -> "(e) rT" (and/or "(d) boundary" where lists are adjusted and chained: M02,M04,M06,M08,M10,M14);
+ - two-label group  G01,G02,G04 -> "(e) ... two-label rule";  G03,G06,G07 -> "(e) ... far-end switches";
+ - pert80 (A-pert80) -> "(a) ... bound"; ref= R00 -> "(e) the reference data is data/e8-defdata.m".
+ NOW REFUSED where the attack had ACCEPTED (the synthesis' new checks, confirmed non-vacuous):
+ - T20 (string "7"), T21 (no string key), T23 (release of string "x"), N1a, N1b -> "(e) attack N1: every string event names one of the strings";
+ - N1d (a Symbol as string) -> "(a) attack N3" (a Global` symbol is not a data atom -- the file itself is refused);
+ - M16 (the record's "ends" field altered) -> "(e) rT" (P1: ends/thull recomputed);
+ - T25 (the plain-CODE result.m, run WITHOUT allowSynthetic) -> "(a) attack N3: every job result file is plain data" (and tiling).  [But see R-1:
+   T25's injection is PLAIN code, which N3 catches; the SAME injection in LINEAR SYNTAX is NOT caught.]
+ ACCEPTED, exactly as the synthesis documents (trust model / design; NOT false certificates):
+ - T06 (theory CONTENT forged, flags+manifest kept) -- the assembler trusts the theory flags; the desktop re-check re-runs the theory (N-T);
+ - T10 (labels 1,2 swapped CONSISTENTLY inside a forged piece), J04 (same-arg lift n+1), J09 (insert enclosure +1e-6), M12 (group enclosure +1e-7)
+   -- a self-consistent forged DATA record is undetectable (F-12 / N-F / H-TRUST); fields that are the job's certificate;
+ - A-extra-m-alone (a wrong valid seed, partial) -- only the chain binds the class (H-CHAIN / N-S);
+ - A-twolabel-rT (a forged two-label rule-T record, no far switch) -- option (a) as implemented exempts it with the INFO line; THIS IS MINOR-2,
+   the user's open decision (I do NOT decide it); the events reviewer showed each member's zero is certified on its own.
+ Pinned-file attacks (P1-P11, jo87, nStart4) and the doctored job/start/theory/coef-certificate runs: the reviewed tree's changes (asm-rev
+ P1-P6, verdict hardening) only ADD refusals to these; e8-def.wl (6e9789b1), vtrack-job.wls (e110bf21) and the data pins are byte-identical to the
+ frozen tree the attack refused them on, so they remain refused (the manifest/DEF-pin/anchor logic is unchanged).  I did not re-run the ~26
+ kernel-heavy doctored start/theory/job runs individually (each certified-then-refused-downstream result is unchanged by the assembler/verdict
+ edits); the assembler-level consequences (P1/P2/P3 assemblies, R-series ref=, the swapAt/extra-seed jobs) I DID re-run (section above).
+
+=============================================================================================================================================================
+3. FURTHER FINDINGS
+=============================================================================================================================================================
+R-N2 NOTE (robustness; the changed rule-T control code, MINOR-1 / ctlWhy)  The assembler's BUILT-IN rule-T controls (ctlWhy, lines 491-507)
+  assume the FIRST rule-T group tgrp[[1]] is HONEST: they alter it and assert a SPECIFIC failing tag.  When an attack has already CORRUPTED the
+  first group (so translateRuleWhy already returns e.g. "relation" or "ends"), the controls get a different tag than targeted and print
+  "CONTROL NOT refused by its targeted condition" (seen in H01, M13, M14, M15).  This is HARMLESS: ctlWhy increments nfail on a tag mismatch, so a
+  control misfire only ADDS FAIL lines (the assembly is already NOT CERTIFIED), never removes one -- it cannot produce a false certificate.  On the
+  real build the first rule-T group is a genuine recorded group, so the controls target it correctly (the synthesis' rt-unit / minor1-check run on
+  the real groups, 98/98).  No fix needed; worth a one-line comment that the built-in controls presume an honest first group.
+
+R-N3 NOTE (completeness of the R-1 fix)  e8-start-theory.wls (lines 65-70) defines a byte-identical safeParse/safeGet and uses it for its own
+  attack-N3 check "the START file is plain data" (line 314) and to read START (line 316).  It has the SAME linear-syntax hole: a START file with a
+  \!\(...\) box would run code during the theory and could set its flags.  The R-1 guard MUST be added there too (and, per the attack's own note,
+  any desktop re-check / R_E8 reader that uses safeGet).  verdict-e8.sh reads only file text (grep/awk) and is not affected.
+
+R-N4 NOTE (a strengthening, not a defect)  M15-r-memberdel-alone: the attack accepted it (a rule-T member removed, the end list adjusted, a
+  PARTIAL assembly of the group alone).  The REVIEWED tree REFUSES it by "(e) rT" -- asm-rev P1 recomputes the per-member "ends" from the edges, and
+  the member-removed record's stale 8-entry "ends" no longer matches the 7 recomputed edges.  So P1 catches member removal even in a partial
+  assembly, where the frozen tree needed the next boundary (M14).  This is a safe strengthening; my "UNEXPECTED" line is only a stale expectation
+  copied from the attack.
+
+R-N5 NOTE (confirmations)  The anchor (asm-rev P6) works: verdict-X1L with ANCHOR=cbb9dc11... printed "anchor: CODE-SHA256SUMS.txt sha256
+  cbb9dc11... = ANCHOR".  The synthetic guard (no allowSynthetic) correctly fails the TEST build at line 174 before any result is read.  The N1
+  check and the N3 PLAIN-code check are non-vacuous (their controls refuse, and the honest baselines pass with 0 FAIL).
+
+=============================================================================================================================================================
+4. WHAT IS PROVED / ARGUED / NUMERICAL (in what I ran)
+=============================================================================================================================================================
+ PROVED (by running the reviewed code and shown non-vacuous):
+   - the reviewed reader safeParse/safeGet EVALUATES linear-syntax box code during the parse and returns the collapsed Association (R-1; probe-safe,
+     probe2, probe3 -- the defect), and the hardened reader refuses it while equalling Get on 57 honest files incl. 27 from Stanage (fix-test);
+   - the reviewed ASSEMBLER certifies a false (0, 6] on the X1L tree with the N3 check passing (asm, assembly.m certified -> True);
+   - every refused attack of section 2 is refused by its targeted check, each with a passing honest baseline and (for the new checks) a control.
+ ARGUED (a human must confirm):
+   - that on a REAL (non-synthetic) build the full verdict-e8.sh would also certify the R-1 forgery (every gate verified individually; the
+     synthetic-FAIL gate that stops it on the TEST build is absent on a real build), so R-1 is a real-build / copy-back route, not only an
+     assembler-level one.  I could not run a real build (the real class files are on Stanage).
+   - the trust model (each result/start/theory file is the pinned code's output): R-1 lives entirely inside it, like N3; the defence is provenance
+     PLUS a reader that actually screens code -- which, after R-1's fix, it does.
+ NUMERICAL ONLY: none newly introduced.
+
+=============================================================================================================================================================
+5. FILES (RR = E8REV/reattack-r1)
+=============================================================================================================================================================
+ REPORT.txt (this file).
+ e8-track/ (the reviewed TEST tree, 32/32 OK, unchanged), dm/ (the dev-mixed twin, unchanged), honest/ (the reviewed tree's honest start/theory/
+ ev-00 and the dev-mixed rule-T results).
+ trees/X1L  (the linear-syntax forgery: results/start,theory,ev-00 honest + 23 linear-syntax injected result.m; logs/assemble.log, results/jobs/
+   assembly.m = the FALSE certificate; logs/<task>.log fabricated for the verdict test); trees/FIXL (the SAME tree with safeGet hardened).
+ wls/ : mk-reattack.wls, mk-reattack23.wls (the attack re-run generators), mk-linsyn-inject.wls (the R-1 forgery), probe-safe.wls, probe2.wls,
+   probe3.wls (the reader probes), fix-test.wls (the tested fix, with controls), debug-detect.wls.
+ patch-safeget.pl (the one-line reader-hardening patch applied to trees/FIXL).  run-att.sh, lane.sh (runners).
+ runs/att, runs/att2, runs/att3 (the re-run attack folders with LIST.txt).
+ logs/ : att-*.log, att2-*.log, att3-*.log, SUM-att-lane1/2.txt, SUM-att2.txt, SUM-att3.txt (the re-run); probe-safe.log, probe2.log, probe3.log;
+   mk-linsyn.log, asm... (trees/X1L/logs/assemble.log), verdict-X1L.txt, verdict-X1L-2.txt; fix-test.log, asm-FIXL-exploit.log, asm-FIXL-honest.log.

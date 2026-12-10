@@ -1,0 +1,69 @@
+E8 LARGE-RADIUS ANALYSIS (STAGE 3) -- WORKFLOW 1 = lr8 (P1, P3, A1, A2, the A4 design, PL(b); then B with the GO test; then verification)
+COMMON BRIEF, 15 Oct 2026.  The plan was AGREED with the user on 14 Oct 2026 ("plan agreed -- all D-1 to D-12").
+
+NAMES
+  P    = G:/My Drive/Projects/TypeECRC  (READ ONLY for you; see RULES)
+  SP   = <scratch>/scratchpad
+  LR8  = SP/lr8   (this workflow; your folder is LR8/<role>/, write only there)
+  S3S  = SP/s3s/main  (the read-only stage-3 survey of 14 Oct: plan.txt = THE AGREED PLAN; critic-plan.txt = corrections K1-K15 and checked
+         citations; e8-lr.txt = the E8 stage-3 starting point with citations; e8-deps.txt = dependencies outside lr; e7-lr-a.txt and
+         e7-lr-b.txt = the E7 precedent (workflows lr7 ... lr7m6) with file paths, script hashes, timings and lessons)
+  LR   = P/work/route2e8/s0/lr  (E8 stage 0: Levi data, corner skeleton, A4 model, lr-lib.wl; REPORT.txt)
+  F    = P/cluster/e8-track-final/e8-track-survey  (the certified validated-tracker run on (0, 6], S2.11; pinned files, tasks.tsv, anchor 0e43a0cc)
+  O2   = P/work/route2e8/o2  (R_E8 and lem:E8Inorm, archived 14 Oct; README.txt section 1 = results with their status)
+  E7W1 = P/work/route2e7/lr7  (the E7 workflow 1: BRIEF.txt, README.txt, a1 a2 b p1 p2 p3 v; the template for this workflow)
+  E7   = P/work/route2e7 (lr7c1, lr7c23, lr7d4, lr7d5, lr7m6, rE7, cert7, ...);  E6 Section 16 sources: P/work/writeup/parts/sec16-*.tex
+  LOG  = P/context/plans/zippy-conjuring-pnueli.md (the status log; LOG:n = line n)
+
+0. THE PROGRAMME AND THE STRUCTURAL READING (agreed; read S3S/plan.txt sections 0-5 in full, and critic-plan.txt)
+Goal: A^-1(h) = R(q) M(h) = A^-1_pred(h) on Omega, q = e^{i pi h}, as meromorphic functions of h (the E8 analogue of P/work/route2e7/lr7d5/
+README.txt:7-10), then U_K = M_K (M6, workflow 6).  Kinds: HAND (proved by hand), EXACT (machine identity), BALL (certified), NUM (confirmation
+only, never an input).  Plan section 0: (A) transfers from E7 by hand with E8 substitutions; (B) readings to confirm then check; (C) E8-new and
+OPEN (A4 corner p7, A3 deflation at E6&E7, handover overlaps, node plateau at arg r = pi/20, exact Gamma reductions, PL(b) and the E8 PL lemmas);
+(D) GO is a necessary test of the bookkeeping, not the proof of N = M; C1-C3, D3, D4 are later certified inputs.  Mark every statement with its
+kind and every open step as OPEN.  Present no speculative mechanism as an expectation.
+Decisions in force (plan section 4): D-1 development here, archived into P/work/route2e8/lr8 by the main session afterwards (not by you); D-2
+WF1 scope as below, V-b (thimbles on the Levi fibre) OUT; D-3 C1 at p7 by the wall-map fixed point P = P-prime = 0, the D3 majorant decided at
+check-in 1; D-4 bands only where the exact overlap test fails; d stays; D-5 exact K1 is DONE (10 Oct, P/cluster/e8-pilots/e8-k1x, e8k1x-result.m
+00f05639; completeness of the clusters by the hand Lemma A, P/work/route2e8/d0/LEMMA-A-E8.txt, CONFIRMED by the user): nothing to run;
+D-6 V-b, V-d, B9 deferred; D-10 PL(b) and the E8 PL lemmas written in this workflow; D-11 "the E8 curve is the characteristic polynomial" (H-C3)
+is an INPUT; D-12 M_K and the sheet lemma bound in place by sha256.
+Stage-3 consumers of O2 must check, before using R: P/work/route2e8/o2/s215/data/e8-s215.m has verdict ALL CHECKS PASSED, script sha256
+999da24dbbc6b1380ca66a1fa70baf83338b6bbd46ae50299115ae6ee5e37034, records orb sha256 b76d0fc5d471d2841ad869e4aae3459e375ef58d7a38401e17a3c5c273320280,
+file sha256 83a5311a94052cc4d750bbe153c7c63e7610e29f492ed44adfa67fcdb8a5836a, and no e8-s215.FAILED.m beside it.  R's status: R = op's R(q) in all
+81 entries (det R = -4 q^210) is EXACT; "R is the ray matrix R_E8" is CONDITIONAL on lem:E8Inorm and PL(b) (O2/README.txt section 1).
+Costs: give every time estimate from a MEASURED rate and say what it assumes; LM = 23.3 (E8/E7 Levi monomial ratio) scaling is an extrapolation;
+stage-0 estimates were off by about 2x both ways.
+
+1. RULES (all agents)
+- NEVER write, move or delete anything under P or under <user home>/tc-local; never run a script that lives under P except the runner
+  P/work/e6i/run-wl-par.sh (project scripts have a location block and write into the project: copy and adapt them into your folder, reading
+  project files by absolute path).  E8 inputs in P's root (E8SpecCurve.nb, DictFileRed.bin, SolFileE8Red.bin, E8v5.nb, ade.dat, roots/) are
+  read only and never copied; ignore roots/Delta.bin.
+- Mathematica ONLY through: bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args] > <log> 2>&1, with
+  LIMIT_SECONDS <= 540 and the Bash tool timeout 600000 (foreground).  Never call wolframscript directly.  At most ONE kernel at a time for you
+  (the workflow keeps the desktop at <= 5 kernels).  A run you would need longer than 10 minutes: do NOT run it; pilot it at reduced size, measure,
+  and describe the full run, its measured cost and how it splits (labels, corners, t-pieces) in your report: it becomes a Stanage task.
+- Scripts read their arguments from $ScriptCommandLine (the launcher evaluates a temporary copy; locate yourself from First[$ScriptCommandLine]);
+  arguments must not start with "-".  ASCII only in .wls files.  Check brackets before a run: perl "G:/My Drive/Projects/TypeECRC/work/e8/brackets.pl"
+  FILE.wls.  Mathematica 13.0 pitfalls: And@@/Or@@ over a nested Table stays unevaluated (Flatten first); a Module initialiser cannot refer to an
+  earlier local; a Module local captures every occurrence of its symbol; Dt is protected; IntegerSqrt does not evaluate; 13.0 mis-decodes UTF-8;
+  NIntegrate over (0, oo) can mishandle an oscillatory essential singularity (split the range).  The launcher can exit 0 on failure: judge every run
+  by its log (one PASS or FAIL line per check, ALL CHECKS PASSED / SOME CHECKS FAILED, the SUMMARY line, HARD TIME LIMIT).
+- Every check has a control that must fail (show it fails for its stated reason); prove truncations exact; never weaken a check; beware comparing
+  two quantities derived from the same suspect intermediate.  Rule 3: finite-degree checks at degree 4 are enough.  "Work out" means an exact
+  all-degree expression; finite-order or numerical agreement is a check, not the result.  Discrete inputs of a proof need certified or exact
+  justification; if you can support one only numerically, say so and mark it as an input for stage C.
+- Use the user's expressions (main_E_backup.tex, Part B/K data) as given.  No unrequested machinery (no higher genus, no R-matrices).
+- A run silent for more than a minute may be waiting for the MathLM licence: test PowerShell Test-NetConnection MathLM.shef.ac.uk -Port 16286;
+  report it if unreachable.  NEVER kill kernels.
+- Python only for file handling (call py, with PYTHONIOENCODING=utf-8); checks are in Mathematica.  Bash heredocs break on apostrophes: create
+  files with the Write tool.
+- You cannot write .md files: use .txt.  Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save your progress into your
+  folder and return verdict PARTIAL.  No Monitor tools, no chained background jobs, no SendMessage.
+
+2. OUTPUT
+Your folder LR8/<role>/ with scripts/, logs/, data/ as you need.  Write LR8/<role>/REPORT.txt: the statements established (precise, with
+hypotheses and kind), their proofs or the exact/certified checks behind them (script, sha256, log, check and control counts, kernel seconds),
+what you could not establish and why (OPEN), the inputs you used (path and sha256), and measured costs.  Data files for other agents carry a
+"note" field and their sha256 in the report.  Then return the structured result.

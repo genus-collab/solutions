@@ -1,0 +1,58 @@
+[tc-launch] running vr3-a.wls with args {} under a hard limit of 600 s
+[pkg] e7-iritani package: script <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/route2e7/lr7c23/v-rev3/vr3-a.wls; inputs <scratch>/scratchpad/e7pk/stage/scripts/e7-iritani/data; outputs <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani
+vr3-a.wls  Thu 8 Oct 2026 19:13:26  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+
+=== V0 inputs
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7c1/c1-asm/data/e7-enclosures-t5.m
+PASS  C1 file sha256 01c527bf...
+PASS  defdata sha256 371b13bb...
+[pkg] read <- <scratch>/scratchpad/e7pk/stage/scripts/out/e7-iritani/route2e7/lr7c1/c1-asm/data/steps156-c-truth.m
+PASS  truth file sha256 625be662...
+PASS  the agents' data files have the hashes of their final runs (and of my re-runs)
+PASS  link N = (5,4,4,0,4,4,4,4) in tracker order
+
+=== V1 positions
+PASS  the leading part ell1_b(t) - L_b t (t-dependent Logs dropped) is t-free for every label, and each dropped Log has an argument 1 + (terms -> 0)
+  L = {105, 102, 110, 102, 122, 107, 104, 103}  l = {-Log[27/4], 0, -Log[27/4], 0, -Log[256/27], -Log[4], -Log[4], -Log[4]}  y = {33/8, 29/12, 17/8, -67/12, 3, 10/3, 79/24, 79/24}
+PASS  y_b from the limit of ell1_b - L_b t (exact) + 2 N_b equals the link's y
+PASS  l_b from the same limit equals the link's l_p (exact)
+  sample times: 241 in [5, 20], 10 tail points up to 160
+  positions computed  [5.300000000000001 s]
+
+=== V2 c3-one: every piece of both covers (T1 = 20, 12) and the tails
+  tests 942188;  violations 0;  smallest relative slack (F - lb)/|lb| 0``12.  [98.30000000000001 s]
+PASS  c3-one: at every sample time of every piece (both covers) and of the tails, the explicit-model normalised margin >= the certified lower bound (942188 tests)
+
+=== V3 c3-two: every condition, cover [5,12] + tail >= 12 and cover [5,20] + tail >= 20, and the [5,6] minimum
+  tests 1049346;  violations 0;  smallest relative slack 1.6060188227657944905`4.*^-19  [146.3 s]
+PASS  c3-two: at every sample time the explicit-model normalised margin >= the certified per-condition lower bound (pieces of [5,T1], tails, [5,6]) (1049346 tests)
+  smallest explicit-model sign*F on [5, 20] by class (c3-two classes) and the certified minimum (certifiedMinMargin):
+    {B1, same-level@A}                  254   grid min 4.3284401415761254434`6.   certified min 4.32666931`6.
+    {B1, far-behind}                    267   grid min 0.0123632965190125807`6.   certified min 0.00781567`6.
+    {B1, far-beyond}                    111   grid min 1.6221462673159356424`6.   certified min 1.62202182`6.
+    {B1, same-level@B}                  238   grid min 4.2155943764242606761`6.   certified min 4.19266129`6.
+    {B1, crossing}                      670   grid min 2.7073721148502442597`6.   certified min 2.70179948`6.
+    {B1, plateau@B}                      29   grid min 3.2410763343353865103`6.   certified min 3.20048999`6.
+    {B1, plateau@A}                      31   grid min 3.183998513743544333`6.   certified min 3.10576044`6.
+    {B2, turn}                           62   grid min 3.4465239491850647823`6.   certified min 3.41838926`6.
+    {A, bounded}                         25   grid min 0.1308996938995747215`6.   certified min 0.13089969`6.
+    {A, bounded (2pi side)}              25   grid min 3.356911696650852316`6.   certified min 3.35689417`6.
+    {A, exp-small}                        3   grid min 0.3882285688131800579`6.   certified min 0.38134232`6.
+    {A, exp-small (2pi side)}             3   grid min 6.1970023864850158946`6.   certified min 6.19625562`6.
+    {B0, levels}                         27   grid min 0.6888926444092236353`6.   certified min 0.6886108`6.
+    {B0, C pair}                          1   grid min 3.8637033103699936484`6.   certified min 3.85553141`6.
+
+=== V4 truth-root containment (C1's 400-digit roots at t = 5, 6, 8, 10, 15, 20): |ell_true - ell1 - 2 pi i N| <= E_b(t)
+  largest |theta|/E: 0.9999999998131040051`8.
+PASS  at the six truth times every root satisfies |Log(u_b e^{-ell1_b})| <= E_b(t) (numerical sanity of C1 and of the corner map)
+
+=== V5 controls (the test must be able to fail)
+  binding condition {B1, 3, 1, {3, 0}, {1, 4}, {3', -1}}: certified minLB56 0.00781567`8., explicit-model min on the grid of [5,6] 0.01236329651901258065002531343467789555`8. at t = 5.`6.
+PASS  CONTROL detected: (K1) the binding lower bound raised to (grid minimum)(1 + 10^-6) is flagged; the certified one is not
+PASS  CONTROL detected: (K1b) a crossing condition with its expected sign flipped violates its certified lower bound
+PASS  CONTROL detected: (K2) with N_2'' + 1 the explicit model violates the certified bounds of 101 crossing conditions at t = 10
+PASS  CONTROL detected: (K3) with psi omitted all 64 degenerate conditions violate their certified bounds at t = 10 (64)
+
+=== SUMMARY   [177.20000000000002 s]
+  checks: 11 passed, 0 failed;  controls: 4 of 4 detected
+ALL CHECKS PASSED

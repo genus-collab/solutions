@@ -1,0 +1,148 @@
+# tools/expected-diffs-e8i.txt -- the differences a regeneration of scripts/e8-iritani is EXPECTED to show, file by file, and nothing else
+# (read by tools/compare-e8i.pl; written by pkg-fix on 20 Oct 2026 after the static review, MAJOR-5, as the user decided).  A file whose only
+# differences are covered by its rows is reported EXPECTED DIFFERENCES ONLY (not counted); anything else is DIFFERENT (counted) and every
+# differing line or item is shown.  Columns are separated by ONE TAB.  <file> = a log rel (as in logs-original/) or an output rel (as in
+# out/e8-iritani/); '*' matches any characters except '/'.
+#   LOG-ADD    <log>  <the exact start of a check line>          the regenerated log has this check line once, the original has none
+#   LOG-MASK   <log>  <the exact start of a check line>  <regex>  in that check line (both sides) the matches of the Perl regex may differ
+#   LOG-HASH   <log>                                              the hash-consistency rule on its check lines (see compare-e8i.pl)
+#   OUT-KEY    <out>  <key> [last | <regex>]                    the value of "key" -> ... may differ; with "last" only its last
+#                                                                 occurrence, with a Perl regex only the matches inside the value (round 5)
+#   OUT-RENAMED <out>  <rel>                                      a file a run makes by renaming the shipped original of <rel>: byte-identical
+#                                                                 to that shipped original (round 5)
+#   OUT-MASK   <out>  <regex>                                     matches of the Perl regex (in canonical items or lines) may differ
+#   OUT-HASH   <out>                                              the hash-consistency rule
+#   OUT-TIME   <out>                                              its "time" -> <number> fields are run times (normalised)
+#   OUT-CRLF   <out>                                              only CRLF against LF differs: byte for byte once the carriage
+#                                                                 returns are removed, no other normalisation (round 4)
+#   PIN        <out>  <sha256>                                    the sha256 of the regenerated file without carriage returns
+#   PKG-MISSING-OK  <regex>                                       a "[pkg] MISSING <rel>" whose rel matches is absent by design
+# Extend this file only with a reason (a comment line above the row): every row hides a difference.
+#
+# ---- D5 (tools/pairs/rays-pin-e8.txt): the pin's check lines at the end of all ten ray logs (rays3-closed and rays4-1..9)
+LOG-ADD	eki/logs/e8lg-rays3-closed.log	PASS  [pkg] the pinned rays are a greedy choice up to exact ties
+LOG-ADD	eki/logs/e8lg-rays3-closed.log	PASS  CONTROL detected: [pkg] the ray 1 in place of the ninth pinned ray
+LOG-ADD	eki/logs/e8lg-rays3-closed.log	PASS  CONTROL detected: [pkg] the ray 4, the best ray outside the tie class
+LOG-ADD	eki/logs/e8lg-rays3-closed.log	PASS  [pkg] chosen is the sorted pinned list
+LOG-ADD	eki/logs/e8lg-rays4-*.log	PASS  [pkg] the pinned rays are a greedy choice up to exact ties
+LOG-ADD	eki/logs/e8lg-rays4-*.log	PASS  CONTROL detected: [pkg] the ray 1 in place of the ninth pinned ray
+LOG-ADD	eki/logs/e8lg-rays4-*.log	PASS  CONTROL detected: [pkg] the ray 4, the best ray outside the tie class
+LOG-ADD	eki/logs/e8lg-rays4-*.log	PASS  [pkg] chosen is the sorted pinned list
+# ---- the O2 driver s212 (O2 README section 6 EXPECT): F0 sees the shipped originals before the copy-on-write deletion; the run manifest
+# hashes the regenerated logs (S0, by the hash rule); run times inside longer brackets (S2, S3); the backslash control's byte offset moves
+# with the length of the path written in the theory output (S5)
+LOG-MASK	route2e8/o2/s212/logs/s212-compare.log	PASS  F0-1: 	\[\d+ deleted\]
+LOG-HASH	route2e8/o2/s212/logs/s212-compare.log
+LOG-MASK	route2e8/o2/s212/logs/s212-compare.log	PASS  S2 log: 	;\s+\d+(?:\.\d+)? s\]
+LOG-MASK	route2e8/o2/s212/logs/s212-compare.log	PASS  S3 log: 	;\s+\d+(?:\.\d+)? s\]
+LOG-MASK	route2e8/o2/s212/logs/s212-compare.log	PASS  S5: 	\{\{\d+, 32, 92\}\}
+OUT-HASH	route2e8/o2/s212/data/s212-compare.m
+OUT-MASK	route2e8/o2/s212/logs/s212-run.log	F0: removed the stale files of an earlier run: .*
+OUT-MASK	route2e8/o2/s212/logs/s212-run.log	;\s+\d+(?:\.\d+)? s$
+# (the driver prints the path of each file it writes cut at a fixed width, so a longer tree path shortens the line; the backslash
+# control's byte offset moves with the length of the path stored in the theory output -- pkg-fix smoke run, round 3)
+OUT-MASK	route2e8/o2/s212/logs/s212-run.log	^\s+written \S.*$
+OUT-MASK	route2e8/o2/s212/logs/s212-run.log	tamper bs offset \d+
+# ---- the s214b rerun of the certified start: its run times and the sha256 of its working copies (start-rerun.m, vtrack-start-output.txt)
+OUT-KEY	route2e8/o2/s214/data/e8-s214b.m	seconds
+OUT-KEY	route2e8/o2/s214/data/e8-s214b.m	timing
+OUT-HASH	route2e8/o2/s214/data/e8-s214b.m
+# ---- the a1 corner series store their run times under "time" (only these two files; normalised, see OUT-TIME)
+OUT-TIME	route2e8/lr8/a1/data/e8-corner-series-E5nE6_E6nE7_p7_p8.m
+OUT-TIME	route2e8/lr8/a1/data/e8-corner-series-Cminus_Cplus_E2nE1_p1_E4nE5.m
+# ---- Q4: the k1x build stores per-degree run times; the result is bound by the D-12 pin (the Stanage original is LF, the desktop CRLF)
+OUT-KEY	bundles/e8-k1x/work/route2e8/k1x/data/e8k1x-build.m	degTimes
+PIN	bundles/e8-k1x/work/route2e8/k1x/data/e8k1x-result.m	00f05639ee24fe523d21d14a54be79ce2fe1de81d8705d4b246da98410300100
+# ---- outputs that store the sha256 of regenerated logs or path-bearing files (the hash rule; their own paths are normalised); round 5:
+# only the two the regeneration uses (the other nine are V rows whose readers now read the originals, or no output)
+OUT-HASH	route2e8/lr8c1/v-kraw/data/kraw-squares.m
+OUT-HASH	route2e8/lr8d5/w5-rep/data/rep.m
+# ---- [pkg] MISSING lines of files absent by design (the scripts test that they do not exist)
+PKG-MISSING-OK	FAILED\.m$
+# (round 3) only the two folders that the k1x bundle's location block walks through before it finds bundles/e8-k1x/work/TCWORK-ROOT.txt
+# (the broader row (^|/)TCWORK-ROOT.txt hid the regeneration failure F3 of e8-s214b: its marker MISSING at the work/ root)
+PKG-MISSING-OK	^bundles/e8-k1x/work/route2e8(/k1x)?/TCWORK-ROOT\.txt$
+PKG-MISSING-OK	^route2e8/run1-checks/rd2/e8-coef/work/route2e8/coef/data/(e8-crit-check\.m|e8-coef\.m\.prev)$
+PKG-MISSING-OK	^route2e8/lr8d4/d3-a[34]/[^/]+\.wls?$
+# ---- round 5 (stage C, MINOR-2): the CRT check renames an earlier e8-coef.m to .prev (e8coef-crt.wls l.418); the package's copy-on-write
+# shows it the shipped original, so the regenerated .prev must be that original, byte for byte
+OUT-RENAMED	route2e8/run1-checks/rd2/e8-coef/work/route2e8/coef/data/e8-coef.m.prev	route2e8/run1-checks/rd2/e8-coef/work/route2e8/coef/data/e8-coef.m
+# ---- round 3 (the first regeneration, 20 Oct 2026, tc-e8r; pkg-fix/round3/compare-regen.txt): the m6-jet chain stores its run times
+# ("seconds", and "secMonomials", "secDots", "secTotal" per ray block of curve-pts.m) and the sha256 of its inputs jop.m, curve-pts.m,
+# upts.m (which change with those run times: the hash rule); nothing else differed in the five files
+OUT-KEY	route2e8/lr8m6/m6-jet/data/jop.m	seconds
+OUT-KEY	route2e8/lr8m6/m6-jet/data/num0.m	seconds
+OUT-KEY	route2e8/lr8m6/m6-jet/data/upts.m	seconds
+OUT-HASH	route2e8/lr8m6/m6-jet/data/upts.m
+OUT-KEY	route2e8/lr8m6/m6-jet/data/curve-pts.m	seconds
+OUT-KEY	route2e8/lr8m6/m6-jet/data/curve-pts.m	secMonomials
+OUT-KEY	route2e8/lr8m6/m6-jet/data/curve-pts.m	secDots
+OUT-KEY	route2e8/lr8m6/m6-jet/data/curve-pts.m	secTotal
+OUT-HASH	route2e8/lr8m6/m6-jet/data/curve-pts.m
+OUT-KEY	route2e8/lr8m6/m6-jet/data/jet-r*.m	seconds
+OUT-HASH	route2e8/lr8m6/m6-jet/data/jet-r*.m
+# ---- round 3: the logs that the O2 driver s212 writes beside its log of record (not declared outputs): the run times at the end of the
+# summary lines and the wall times of s212-runs.txt; the tamper offset of s212-tamper.txt moves with the path length (as in s212-run.log);
+# s212-run-manifest.txt lists the sha256 of the regenerated logs (the hash rule)
+OUT-MASK	route2e8/o2/s212/logs/assemble-*.log	;\s+\d+(?:\.\d+)? s$
+OUT-MASK	route2e8/o2/s212/logs/theory-rerun.log	;\s+\d+(?:\.\d+)? s$
+OUT-MASK	route2e8/o2/s212/logs/s212-runs.txt	wall \d+(?:\.\d+)? s
+OUT-MASK	route2e8/o2/s212/logs/s212-tamper.txt	tamper bs offset \d+
+OUT-HASH	route2e8/o2/s212/logs/s212-run-manifest.txt
+# ---- round 3 (smoke run of e8i-s0-lr-levi-orbits, pkg-fix/smoke/round6-levi.txt): e8-levi-summary.m stores the run times per orbit
+# ("secondsOrbit", "secondsGroups", 16 items); the eight e8-levi-groups-<i>.m and the log are byte-identical
+OUT-KEY	route2e8/s0/lr/data/e8-levi-summary.m	secondsOrbit
+OUT-KEY	route2e8/s0/lr/data/e8-levi-summary.m	secondsGroups
+# ---- round 3 (smoke run of e8i-o2-e8-s214b, pkg-fix/smoke/round7-compare-all.txt): the output file of the pinned vtrack-start.wls ends its
+# summary line with the run time; everything else in it is identical
+OUT-MASK	route2e8/o2/s214/data/startcopy/vtrack-start-output.txt	;\s+\d+(?:\.\d+)? s$
+# ---- round 4 (the second regeneration, tc-e8r2; pkg-fix/round4/compare-r2-all.txt).  G2: the a1 Levi proof files store run times, memory
+# and the expansion rates derived from them (now V rows: every reader reads the shipped original; the regenerated copies must equal the
+# originals in everything else)
+OUT-KEY	route2e8/lr8/a1/data/a1-levi-*.m	tExpand
+OUT-KEY	route2e8/lr8/a1/data/a1-levi-*.m	tCompare
+OUT-KEY	route2e8/lr8/a1/data/a1-levi-*.m	tOrbitSum
+OUT-KEY	route2e8/lr8/a1/data/a1-levi-*.m	maxMemMB
+OUT-KEY	route2e8/lr8/a1/data/a1-levi-*.m	rates
+OUT-KEY	route2e8/lr8/a1/data/a1-levi-*.m	secondsAtLargestPilotRate
+OUT-KEY	route2e8/lr8/a1/data/a1-levi-*.m	secondsAtMaxRate
+# ---- round 4, G3: the cluster VERDICT.txt (now a V row): the Stanage original is LF, check-c1 on Windows writes CRLF -- nothing else may differ
+OUT-CRLF	project/cluster/e8-lr-c1/results/VERDICT.txt
+# ---- round 4: the six s8-cert parts (now V rows) store their certification time
+OUT-KEY	route2e8/lr8c23/c3-one/data/s8-cert-*.m	certTime
+# ---- round 4: the platform and run times of the cluster records regenerated on the desktop (check-c1.m is a V row; levi-S4-result.m is
+# read by bind-s3, which checks its identity and counts, not these fields; "checkpoints" lists {block, seconds, terms, MB}): Stanage 13.2.1 /
+# node14x against Windows 13.0.0
+OUT-KEY	project/cluster/e8-lr-c1/results/check-c1.m	version
+OUT-KEY	project/cluster/e8-lr-c1/results/check-c1.m	machine	last
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	secondsThisRun
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	expansionSecondsThisRun
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	orbitSumSeconds
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	compareSeconds
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	maxMemMB
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	version
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	machine
+OUT-KEY	project/cluster/e8-lr-c1/results/levi-S4/out/levi-S4-result.m	checkpoints	(?<=\{\d{1,3},\s{0,3})\d+(?:\.\d*)?
+# ---- round 4: run times of the a1 symmetry-norm files, the memory of the two corner series (V rows), the levi-reduce summary ("keyTable", "symRedTime": its reduction-time tables), the m6-jet
+# assembly (its "costs" are run times; its "inputs" the sha256 of the regenerated jet files: the hash rule)
+OUT-KEY	route2e8/lr8/a1/data/a1-sym-norm-*.m	seconds
+OUT-KEY	route2e8/lr8/a1/data/e8-corner-series-*.m	maxMemMB
+OUT-KEY	route2e8/s0/lr/data/e8-levi-reduce-summary.m	seconds
+OUT-KEY	route2e8/s0/lr/data/e8-levi-reduce-summary.m	secondsReduction
+OUT-KEY	route2e8/s0/lr/data/e8-levi-reduce-summary.m	keyTable	\d+(?:\.\d*)?`{1,2}[0-9.]+
+OUT-KEY	route2e8/s0/lr/data/e8-levi-reduce-summary.m	symRedTime	\d+(?:\.\d*)?`{1,2}[0-9.]+
+OUT-KEY	route2e8/lr8m6/m6-jet/data/jet.m	costs
+OUT-HASH	route2e8/lr8m6/m6-jet/data/jet.m
+# ---- round 4: the levi-reduce logs print the run time of each orbit sum inside the check line ("...; 5.1 s)")
+LOG-MASK	route2e8/s0/lr/logs/lr-levi-reduce-*.log	PASS  E8 orbit 	;\s+\d+(?:\.\d*)? s\)
+# ---- round 4: the s212 driver's compare log quotes the first line of its rerun logs cut at a fixed width, so the length of the tree path
+# moves the cut (the quoted text, not the provenance check, differs)
+LOG-MASK	route2e8/o2/s212/logs/s212-compare.log	PASS  S2 [M2-1]: 	\s+\[\[tc-launch\] running .*$
+LOG-MASK	route2e8/o2/s212/logs/s212-compare.log	PASS  S3 [M2-2]: 	\s+\[\[tc-launch\] running .*$
+# ---- round 4 (the private rerun of the 57 entries, pkg-fix/round4/compare-r4-57.txt): bind-s3's control K21 feeds the real levi-S4 log and
+# result to every test and prints which tests reject them; the regenerated levi-S4 (Windows 13.0 on the desktop, not Stanage 13.2.1) is
+# also rejected by T5-T7, so the list in the bracket grows (the control is detected either way)
+LOG-MASK	route2e8/lr8c1/post-s3/bind/logs/bind-s3.log	PASS  CONTROL detected: K21: 	T4(?:, T5, T6, T7)?, T8
+# ---- round 4: ident-a abbreviates the folder of the logs it audits by the name of its run-of-record tree (LR8D5/); in the package that
+# folder is the virtual route2e8/lr8d5, printed ROUTE/lr8d5/
+LOG-MASK	route2e8/lr8d5/w5-ident/logs/ident-a.log	PASS  CONTROL detected: A1: the superseded development log 	(LR8D5|ROUTE/lr8d5)/

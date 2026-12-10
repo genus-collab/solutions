@@ -1,0 +1,417 @@
+REPORT lr -- E8 IRITANI FORM, STAGE 0: THE LARGE-RADIUS DATA AND THE PATH                                        (agent lr, 9 Oct 2026)
+=====================================================================================================================================
+Folder: E8S0/lr (E8S0 = <scratch>/scratchpad/e8s0).
+Scripts lr-lib.wl, lr-nodes.wls, lr-levi-orbits.wls, lr-levi-reduce.wls, lr-a4.wls; logs in logs/; data in data/.  Nothing was written under
+the project; the E8 root inputs were not touched.  Every kernel run went through work/e6i/run-wl-par.sh (limit <= 540 s, one kernel at a time).
+Conventions: project labelling (chain u_1-..-u_7, u_8 on u_3; trivalent node 3; arms {2,1} (A2), {4,5,6,7} (A4), {8} (A1)); weights and roots in
+root coordinates; X(t) = xi + t d, <alpha_k, xi> = -2 pi i n_k/120, n = marks = (2,4,6,5,4,3,2,3); Q_k = e^{-<alpha_k, X>}; w_j = e^{<omega_j, X' - X>};
+varpi_p = lambda_p/2 (e8lg-fix.m), kappa_p = e^{<varpi_p, X>}, lambda = Lambda/kappa_p; h = 2/z, q = e^{i pi h}, G_m = Gamma(m h) Gamma(-(m+1) h)/Gamma(-h).
+
+0. VERDICT
+----------
+DONE (items (1)-(5) of the brief), with these results and one structural warning:
+ (1) Node structure: u_3 (dimension 6899079264, Bourbaki omega_4) is the trivalent node; arms {2,1} (A2), {4,5,6,7} (A4, ending at the adjoint
+     u_7 = 248, where the affine node attaches), {8} (A1): E8 = T_{2,3,5}.  Verified exactly from scripts/data/e8/e8-group-data.m (lr-nodes.wls N1).
+ (2) Levels: L_p = <varpi_p, d> with the nine corner vectors varpi_p = omega_3 + (0, 0, a2, 2a1+a2, a4, a4+2a5, a4+2a5+3a6, a4+2a5+3a6+4a7, a8)
+     (= 2om2-om1, 3om1, 2om4-om5, 3om5-2om6, 4om6-3om7, 5om7, 2om8), which equal lamP/2 of e8lg-fix.m and add up to 2 rho, so sum of levels =
+     <2 rho, d>.  CHOICE OF d: the minimum of <2 rho, d> over integer d with the levels pairwise distinct (except the node pair) and d regular is
+     1824, attained by exactly two directions (exhaustive search with a proof of global optimality): d = (2,1,1,2,1,1,1,3) [RECOMMENDED] with
+     levels (C-, C+, E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8) = (199, 199, 200, 204, 201, 203, 206, 210, 202), and d = (1,3,1,2,1,1,1,1) with
+     (199, 199, 202, 204, 201, 203, 206, 210, 200).  The E7-style d = (1,1,1,2,3,4,5,6) costs 3050 (levels 330..370, spread 40 against 11).
+     Consequence for coef: K_m = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0), 18400 coefficients, DFT size 4 K_0 + 1 = 7297 per embedding
+     (E7: 3421 of the 3456 used); the E7-style d would need 12201.
+ (3) Corner table: nine corners C-, C+ (node), E2&E1 (A1), p1 (A2) on the cubic arm, E4&E5 (A1), E5&E6 (A2), E6&E7 (A3), p7 (A4) on the quintic
+     arm, p8 (A1).  NEW A4 MODEL, derived from the E8 weights and the a2 derivation: v^5 - v^4 + lambda = 0, lambda = v^4 (1 - v), lambda* = +256/3125
+     at the double root v = 4/5 (the pair f1 = f2 of largest modulus, the wall of alpha_7), Puiseux orders (1/4, 1/5), canonical log real (lift 0),
+     predicted Gamma ratio G4 = Gamma(4h) Gamma(-5h)/Gamma(-h): K_A4 = (q^4 - q^-4) G4, K_A4^in = (q^4 + q^2 + 1 + q^-2 + q^-4) G4,
+     P_0[v1] = -(q^4 + q^2 + 1 + q^-2) G4; the closed forms are proved as identities and confirmed by quadrature of the definitions.  A PREDICTION
+     to be proved in the large-radius stage (the local equation holds at leading order; the chart, the remainder and the labels are stage A/C).
+     WARNING: the E7 A3 chart (Moebius-exact through the binary-quartic invariants) has NO A4 analogue (the binary quintic has two moduli);
+     stage C for p7 must use the fixed-point wall map P = P' = 0 directly (as lr7c1/c1-a3 did for p6).
+ (4) e8lg-k2.m: every isolated column of A^{-1}_pred is L(q) G_m/z with m = the position of the point on its arm (weights (-2m, 2m+2)); the p7
+     column carries exactly G4/z; no column is degenerate; the C columns have the node-plateau form.  So the Part K prediction shows the corner
+     types A1, A2, A1, A2, A3, A4, A1 of the table, with the predicted A4 ratio (lr-a4.wls S4, exact symbolic comparison of all 63 entries).
+ (5) Parallelisation: section 4.  MEASURED here: the combinatorial layer of the E8 Levi form (the eight Weyl orbits, 881760 weights = 50.0 x E7,
+     3366 W_L-groups against E7's 358, 183 distinct A4-arm reductions of degree <= 24) takes 31 s in all; the symbolic layer (all eight EXACT
+     Levi forms S_i = s_i + R_i, checked against the orbit sums at random rational points) takes 7 s of symbolic work plus 60 s of exact point
+     checks: R_1..R_8 have 61, 1312, 12133, 3854, 944, 158, 15, 311 monomials, 18788 in all = 23.3 x E7's 807 (data/e8-levi-1..8.m, 2.4 MB).
+     So the E8 Levi form is NOT a cluster item; the ratio 23.3 ("LM") is the measured factor for every downstream step that evaluates it.
+     The large-radius chain for E8 is dominated by the thimble verification (section 4, row V-b) and the stage C/D certifications of the quintic
+     arm; the rest stays local in runs of minutes.
+
+1. SOURCES READ
+---------------
+BRIEF-S0.txt (all sections).  PROJECT = G:/My Drive/Projects/TypeECRC:
+- work/writeup/pristine/main_E_backup.tex, Section 15: ssec:E8defs (lines 7274-7397: the group, the characters, McKay data and the labelling
+  u_1..u_8 = Bourbaki omega_1, omega_3, omega_4, omega_5, omega_6, omega_7, omega_8, omega_2; marks; eq:E8w), ssec:E8curve (eq:E8red, eq:E8P,
+  eq:E8A9, eq:E8cfpt, xi), lem:E8OP (eq:E8P0 and the census (a)-(d)); the list of labels of the section.
+- scripts/data/e8/e8-group-data.m (keys; Cart, marks, posRoots, bourbakiOf, uDims, nodeChar, irrNames), scripts/data/e8/e8-orbits.m (keys; fw, Cart,
+  dominant, nWeights: no full orbits in the file), e8-torus-points.m (head), scripts/data/e7/e7-orbits.m (the seven E7 orbits, for the control).
+- work/eki/data/e8lg-fix.m (pts, weights, lamP, lamC, Cinv, arms, cN), e7lg-fix.m, e8lg-k2.m (rays, LP, LW, LR, AinvClosed, wts, ptNames), e8lg-frame.m
+  (wts, ptNames, kAt, kC, Nw), work/eki/logs/e8lg-k2.log, work/eki/eklg-k2.wls (S1-S4: how the prediction and its closed form are built),
+  work/eki/eklg-lr.wls lines 13, 45, 81 (the E7 default d = (1,1,1,2,3,4,5): "the large-radius exponents <lambda_p, d> distinct" is the only
+  recorded reason).
+- The E7 model: work/route2e7/lr7/README.txt, a1/REPORT.txt (whole: Lemma 0, (a)-(f), the table, the run history), a1/e7lr-levi.wls, a1/e7lr-lib.wl,
+  a1/e7-corners.m (head), a2/REPORT.txt (whole: the A3 derivation sections 3, 4, 7, the uniform remark, section 8), b/REPORT.txt (sections 0-2),
+  v/REPORT.txt (sections 0-2), v/v-fib.wl and v/v-thim.wl (heads: the thimble integrator evaluates the fibre through a1's Levi form R_i and Newton);
+  lr7c1, lr7c23, lr7d4, lr7d5, lr7m6 README.txt (whole); work/route2e7/track7/track7-lib.wl line 19 (xi, dd), op7/route2e7-op.wls line 34;
+  work/route2e7/rE7/notes/R-E7-proof.txt lines 13, 117-122 (walls, wall avoidance); work/route2e7/cert7/e7-size.wls and logs/e7-size.log (K_m,
+  <2 rho, d> = 855, 7897 coefficients), cert7/e7coef-lib.wl lines 7, 26, 62 and cert7/cluster/e7-coef/README (3456 sample points, 32 embeddings,
+  107 s per task), thim7/cluster/e7-thim7-trk/README (task structure, cost table).
+- scripts/logs/SUMMARY.tsv (all e7i-* rows: seconds per run; per-folder totals computed: lr7 47 runs 3637 s (max 262), lr7c1 25 runs 926 s
+  (max 157), lr7c23 17 runs 1337 s (max 352), lr7d4 44 runs 3870 s (max 305), lr7d5 21 runs 569 s (max 146), lr7m6 8 runs 397 s (max 185);
+  eki 13 runs 1430 s (max 393, eklg-k2 for E7), rE7 14 runs 1952 s (max 1512, e7-sheet)).
+- context/plans/zippy-conjuring-pnueli.md lines 895-912 and 1007 (the E7 track to t = 20, the levels as slopes, the sum 855), work/writeup/parts/
+  sec16-05-local.tex lines 137-215 (the definitions of varpi_p, kappa_p, level, phase).
+
+2. FINDINGS (evidence: logs/lr-nodes.log, logs/lr-levi-orbits.log, logs/lr-a4.log, logs/lr-levi-reduce*.log)
+------------------------------------------------------------------------------------------------------------
+2.1 THE NODE STRUCTURE (lr-nodes.wls N1, 10 checks + 1 control, all passed)
+  - Cartan matrix of e8-group-data.m: edges {1,2},{2,3},{3,4},{3,8},{4,5},{5,6},{6,7}: the chain 1-2-3-4-5-6-7 with 8 on 3; node 3 is the only
+    node of degree 3; removing it leaves components {2,1}, {4,5,6,7}, {8} of lengths 2, 4, 1: E8 = T_{2,3,5}, arms of types A2, A4, A1, listed
+    from the node outwards as in e8lg-fix.m ("arms" -> {{2,1},{4,5,6,7},{8}}, cN = 3).
+  - u_3 = the 6899079264-dimensional representation (uDims[[3]]), bourbakiOf = (1,3,4,5,6,7,8,2) so node 3 = Bourbaki 4; u_7 = 248 (the adjoint,
+    Bourbaki omega_8), u_8 = 147250 (Bourbaki omega_2); the McKay characters at the nodes are (2', 4', 6, 5, 4, 3, 2, 3') with degrees = marks
+    (2,4,6,5,4,3,2,3); theta = sum n_k alpha_k = omega_7 (Dynkin labels e_7): the affine node attaches to the end node 7 of the A4 arm
+    (Section 15 ssec:E8defs says the same).  Cinv of e8lg-fix.m = Inverse[Cart] (integer; det 1); omega_3 = (10,20,30,24,18,12,6,15);
+    2 rho = (92,182,270,220,168,114,58,136) = twice the column sums of Cinv, Dynkin labels (2,..,2).
+  - Node data on the path: x_3 = <alpha_3, X> = d_3 t - i pi/10 (E7: - i pi/6; E6: - i pi/4), r = e^{-x_3/2} = e^{i pi/20} e^{-d_3 t/2},
+    Q_3 = e^{i pi/10} e^{-d_3 t}; the node model lambda_C = (1 - w3)(1 - Q3/w3) + Delta_C as E6/E7 (the Levi form of S_3 has the grade-0 part w3:
+    lr-levi-orbits, the grade-0 group of orbit 3 has size 1).
+2.2 CORNER VECTORS, LEVELS, THE CHOICE OF d (lr-nodes.wls N2-N3, 18 checks + 4 controls, all passed)
+  - The nine corners and their vectors (root coordinates varpi = omega_3 + ...; Dynkin form; position m on the arm; model A_m):
+      C-, C+ : node 3, varpi = omega_3, kappa/kappa_C = 1
+      E2&E1  : arm {2,1}, m = 1, A1, varpi - om3 = a2,                      varpi = 2om2 - om1, kappa/kappa_C = 1/Q2
+      p1     : arm {2,1}, m = 2, A2, varpi - om3 = 2a1 + a2,                varpi = 3om1,       1/(Q1^2 Q2)
+      E4&E5  : arm {4,5,6,7}, m = 1, A1, a4,                                2om4 - om5,         1/Q4
+      E5&E6  : m = 2, A2, a4 + 2a5,                                         3om5 - 2om6,        1/(Q4 Q5^2)
+      E6&E7  : m = 3, A3, a4 + 2a5 + 3a6,                                   4om6 - 3om7,        1/(Q4 Q5^2 Q6^3)
+      p7     : m = 4, A4, a4 + 2a5 + 3a6 + 4a7,                             5om7,               1/(Q4 Q5^2 Q6^3 Q7^4)
+      p8     : arm {8}, m = 1, A1, a8,                                      2om8,               1/Q8
+    Checks: lamP of e8lg-fix.m = 2 varpi_p for the seven isolated points and lamC = 2 omega_3; the tangent weights of e8lg-fix.m are (-2m, 2m+2)
+    (= "wts" of e8lg-k2.m); the nine vectors add up to 2 rho; the product relations of the arm variables follow from the weight identities
+    omega_7 + (omega_7 - a7) + .. + (omega_7 - a7 - a6 - a5 - a4) = omega_3 (f1 f2 f3 f4 f5 = Q4 Q5^2 Q6^3 Q7^4 w3), omega_1 + (omega_1 - a1) +
+    (omega_1 - a1 - a2) = omega_3 (e1 e2 e3 = Q1^2 Q2 w3), omega_8 + (omega_8 - a8) = omega_3 (g1 g2 = Q8 w3); the arm strings are the W(A4)-,
+    W(A2)-, W(A1)-orbits of the end weights, and the grade-0 W(A4)-orbits of omega_6, omega_5, omega_4 have sizes 10, 10, 5.
+  - How the levels arise (as E6 sec16-05 / E7 a1): u_p = kappa_p lambda*_p (1 + c_p + O(delta^{g_p})) with kappa_p = e^{<varpi_p, X>} and
+    <varpi_p, X> = L_p t + i phi_p exactly, L_p = <varpi_p, d> = varpi_p . d (root coordinates against the Dynkin labels d_k = <alpha_k, d>),
+    phi_p = -pi (varpi_p . n)/60.  Since the varpi_p add up to 2 rho, sum of levels = <2 rho, d> = the exponent range K_0 of a_0 (e7-size: K_m = the
+    sum of the 9 - m largest levels), which fixes the DFT size of coef.  E7 control reproduced exactly: levels (102,102,103,105,104,110,122,107),
+    sum 855 = <2 rho, d> along (1,1,1,2,3,4,5) (a1 REPORT, e7-size.log).
+  - CANDIDATES AND THE CHOICE.  Constraints used: (i) the seven offsets (d2, 2d1+d2, d4, d4+2d5, d4+2d5+3d6, d4+2d5+3d6+4d7, d8) pairwise distinct
+    and >= 1 (levels pairwise distinct except C-+); (ii) d regular, i.e. d_k >= 1 (then <beta, d> >= 1 for all 120 positive roots, so X(t) lies on
+    no wall e^{<beta, X>} = 1 for t > 0: the only recorded E7 requirement besides distinctness, R-E7-proof.txt / eklg-lr.wls); (iii) <2 rho, d>
+    minimal.  Exhaustive search: with the incumbent (2,1,1,2,1,1,1,3) of cost 1824 = 1240 (all ones) + 584, every d with some d_k > 1 +
+    floor(584/(2 rho)_k) costs more, so the global minimum lies in the box d_k <= (7,4,3,3,4,6,11,5) (332640 directions, 109929 admissible):
+      cost 1824: (1,3,1,2,1,1,1,1) levels 199,199 | 202,204,201,203,206,210,200;  (2,1,1,2,1,1,1,3) levels 199,199 | 200,204,201,203,206,210,202
+      cost 1862: (1,2,1,1,2,1,1,3), (1,2,1,3,1,1,1,1);  1882: (1,3,1,2,1,1,2,1), (2,1,1,2,1,1,2,3);  1920, 1938, 1940: see the log.
+      E7-style (1,1,1,2,3,4,5,6): cost 3050, levels 330,330 | 331,333,332,338,350,370,336 (spread 40).  All ones: levels coincide (rejected).
+    RECOMMENDED: d = (2,1,1,2,1,1,1,3): levels C-+ 199, E2&E1 200, E4&E5 201, p8 202, E5&E6 203, p1 204, E6&E7 206, p7 210; <2 rho, d> = 1824;
+    spread 11 (E7: 20, E6: 8), minimal gap 1 (as E6 and E7); phases/pi = (-113/12, -113/12, -569/60, -191/20, -19/2, -289/30, -587/60, -119/12,
+    -142/15); min <beta, d> = 1.  It keeps the E6/E7 pattern (the first corner of the cubic arm one level above C); the co-optimal
+    (1,3,1,2,1,1,1,1) puts p8 at C + 1 instead.  THE CHOICE IS THE USER'S: the two optima differ only in the order of the levels of E2&E1 and p8;
+    the E7-style direction is admissible but costs 3050 (1.67 x the samples of coef, 3.6 x the spread for the identification strips).
+    A gap-2 alternative (all level gaps >= 2, E7's t0 = 5 was "near the limit" of the gap-1 margins, lr7c1 F4): the cheapest found with d3 = 1 and
+    the other d_k <= 6 costs 3282 (e.g. (3,2,1,4,3,1,1,6)); a bounded search, no optimality proof.  Not recommended unless stage C needs it.
+  - For the certificate (coef): K_m = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0), sum (2 K_m + 1) = 18400 coefficients (E7: 7897),
+    DFT size 4 K_0 + 1 = 7297 (E7: 3421, 3456 used); E7-style d: K_0 = 3050, 30986 coefficients, 12201 points.
+2.3 THE CORNER TABLE AND THE NEW A4 MODEL (lr-nodes.wls N4; lr-a4.wls S1-S3; data/e8-corners-skeleton.m, data/e8-a4-model.m)
+    corner       C-            C+            E2&E1        p1            E4&E5        E5&E6         E6&E7           p7                 p8
+    model        C             C             A1           A2            A1           A2            A3              A4                 A1
+    arm          node 3        node 3        {2,1}        {2,1}         {4,5,6,7}    {4,5,6,7}     {4,5,6,7}       {4,5,6,7}          {8}
+    fixed point  C = E3        C = E3        (-2,4)       (-4,6)        (-2,4)       (-4,6)        (-6,8)          (-8,10)            (-2,4)
+    varpi        om3           om3           2om2-om1     3om1          2om4-om5     3om5-2om6     4om6-3om7       5om7               2om8
+    varpi-om3    0             0             a2           2a1+a2        a4           a4+2a5        a4+2a5+3a6      a4+2a5+3a6+4a7     a8
+    kappa/kappaC 1             1             1/Q2         1/(Q1^2Q2)    1/Q4         1/(Q4Q5^2)    1/(Q4Q5^2Q6^3)  1/(Q4Q5^2Q6^3Q7^4) 1/Q8
+    level (rec.) 199           199           200          204           201          203           206             210                202
+    level (E7st) 330           330           331          333           332          338           350             370                336
+    phase/pi     -113/12       -113/12       -569/60      -191/20       -19/2        -289/30       -587/60         -119/12            -142/15
+    corner arm   w3 = r        w3 = -r       e2 = e3      e1 = e2       f4 = f5      f3 = f4       f2 = f3         f1 = f2            g1 = g2
+    root beta_p  a3            a3            a2           a1            a4           a5            a6              a7                 a8
+    model roots  a3            a3            a2           (a1,a2)       a4           (a5,a4)       (a6,a5,a4)      (a7,a6,a5,a4)      a8
+    lambda*_p    (1-r)^2       (1+r)^2       -1/4         4/27          -1/4         4/27          -27/256         256/3125           -1/4
+    log lam*_can 2Log(1-r)     2Log(1+r)     -log4+i pi   log(4/27)     -log4+i pi   log(4/27)     log(27/256)+i pi log(256/3125)     -log4+i pi
+    Gamma ratio  K_C-          K_C+          G1           G2            G1           G2            G3              G4                 G1
+    Puiseux      (1,1)         (1,1)         (1,1/2)      (1/2,1/3)     (1,1/2)      (1/2,1/3)     (1/3,1/4)       (1/4,1/5)          (1,1/2)
+    c_p          [stage A]     [stage A]     [stage A]    -(3/2)Q1 [p]  [stage A]    [stage A]     [stage A]       -(5/4)Q7 [p]       -2Q8 [p]
+    McKay label  6 (E3) [p]    1 (affine)[p] 4' (E2) [p]  2' (E1) [p]   5 (E4) [p]   4 (E5) [p]    3 (E6) [p]      2 (E7) [p]         3' (E8) [p]
+    lift N_b     [track]       [track]       [track]      [track]       [track]      [track]       [track]         [track]            [track]
+    r = e^{i pi/20} e^{-t/2} (d3 = 1).  [p] = the E6/E7 pattern (c = -((n+1)/n) Q_end at the top corner of an A_n arm; each isolated corner carries
+    the label of its curve nearer to node 3), a PREDICTION; [stage A] = from the E8 corner series; [track] = from the E8 track (stage 1).
+    The arm variables: e1 = w1, e2 = Q1 w2/w1, e3 = Q1 Q2 w3/w2; f1 = w7, f2 = Q7 w6/w7, f3 = Q7 Q6 w5/w6, f4 = Q7 Q6 Q5 w4/w5, f5 = Q7 Q6 Q5 Q4 w3/w4
+    (e^{<a7,X'>} = f1/f2, e^{<a6,X'>} = f2/f3, e^{<a5,X'>} = f3/f4, e^{<a4,X'>} = f4/f5); g1 = w8, g2 = Q8 w3/w8; e^{<a3,X'>} = w3^2/(Q3 w2 w4 w8).
+  THE A4 MODEL, DERIVED (lr-a4.wls S1; the E7 A3 derivation of a2 section 3 with the quintic arm):
+   (a) From the E8 weights, exactly: the grade-0 W(A4)-orbit sums of S_7, S_6, S_5, S_4 are e_1(f), e_2(f)/Q7, e_3(f)/(Q7^2 Q6), e_4(f)/(Q7^3 Q6^2 Q5)
+       of the five arm variables, and f1 f2 f3 f4 f5 = Q7^4 Q6^3 Q5^2 Q4 w3.  So f1..f5 are the roots of the ARM QUINTIC
+         mu^5 - b1 mu^4 + Q7 b2 mu^3 - Q7^2 Q6 b3 mu^2 + Q7^3 Q6^2 Q5 b4 mu - Q7^4 Q6^3 Q5^2 Q4 w3,
+       (b1, b2, b3, b4) the normalised symmetric functions = the grade-0 Levi coordinates of S_7, S_6, S_5, S_4 (their base-system values are
+       stage A's).  In v = mu/b1: v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - bf5, al2 = Q7 b2/b1^2, al3 = Q7^2 Q6 b3/b1^3, al4 = Q7^3 Q6^2 Q5 b4/b1^4,
+       bf5 = Q7^4 Q6^3 Q5^2 Q4 w3/b1^5.  [Checked exactly as identities of exponentials of <., X>, <., X'>; control: the wrong normalisation 1/Q6
+       is detected.  First run: my sign convention for the weight monomial was wrong (the four grade-0 checks failed); fixed and rerun.]
+   (b) With lambda := Lambda/kappa_p7 = Q4 Q5^2 Q6^3 Q7^4 lambda_C and lambda_C = sigma_3 - w3 - R_3 = -w3 (1 + O(delta^{>0})) at the p7 level
+       (|lambda_C| ~ delta^{-(L_p7 - L_C)} = delta^{-11} along the recommended d; the Levi form of S_3 is w3 + R_3 with R_3 of positive grade,
+       lr-levi-orbits), bf5 = -(w3/(-lambda_C)) lambda/b1^5 -> -lambda; with al2, al3, al4 -> 0 and b1 -> 1 the MODEL is
+         v^5 - v^4 + lambda = 0,   lambda = v^4 (1 - v).
+       The sign is that of the arm polynomial of A_n, (-1)^{n+1} prod(roots): lambda = (-1)^n v^n (1 - v), n = 4 (A1: -v(1-v), A2: +v^2(1-v),
+       A3: -v^3(1-v) as E6/E7).  HYPOTHESES of this leading-order statement (to be made quantitative in stage A/C): the base-system values
+       b_k -> 1 + O(delta), w3/(-lambda_C) -> 1 at the p7 level, the al's small: all of the E7 kind (a2 S1, a1 (d5)); none is proved for E8 here.
+   (c) Critical values: the discriminant of the model in v is c lambda^3 (3125 lambda - 256): the only critical values are 0 (the bottom, triple
+       root v = 0, where the corner E6&E7 enters) and lambda* = 256/3125 = (4/5)^4/5 at the double root v = 4/5; v^5 - v^4 + 256/3125 =
+       (v - 4/5)^2 (v^3 + 3/5 v^2 + 8/25 v + 16/125), the other three roots have moduli 0.485, 0.514, 0.514 < 4/5, so at lambda* the two arm roots
+       of LARGEST modulus collide: on the canonical sheet f1 = f2, X' on the wall of alpha_7 = beta_p7 (as E7's p6: f1 = f2, alpha_6).
+       Uniform formula lambda*(A_n) = (-1)^n n^n/(n+1)^{n+1}: -1/4, 4/27, -27/256, 256/3125.  lambda* > 0: the canonical log is real (lift 0, as A2).
+   (d) Puiseux orders: bottom v1 = 1 - lambda - 4 lambda^2 + O(lambda^3) (order 1) and four small roots v = w + w^2/4 + .. with w^4 = lambda
+       (order 1/4; on the gap-0 line lambda < 0 they sit at the angles +-pi/4, +-3pi/4, none real); top v^5 ~ -lambda (order 1/5).  The A4 corner
+       therefore has FOUR bottom labels and a relabelling of period lcm(4,5) = 20 in the gap index (A3: period 12), to be derived in stage A2.
+   (e) The predicted integrals (a2's uniform derivation with n = 4, eps = n mod 2 = 0: outward thimble lambda real > lambda*, va, vb the conjugate
+       pair leaving 4/5 (Re > 0; no root ever crosses the imaginary axis), lambda^h = v^{4h} (1 - v)^h with principal powers, the path deformed
+       onto the two banks of the cut [1, oo) of (1 - v)^h for -1 < Re h < 0):
+         K_A4   = (q^-1 - q) B(-5h, 1+h)  = (q^4 - q^-4) G4,
+         K_A4^in = B(4h, 1+h)              = (q^4 + q^2 + 1 + q^-2 + q^-4) G4,
+         P_0[v1] = q B(-5h, 1+h)            = -(q^4 + q^2 + 1 + q^-2) G4        (gap-0 line lambda < 0, lambda^h = q |lambda|^h),
+       G4 = Gamma(4h) Gamma(-5h)/Gamma(-h).  Proved as identities of meromorphic functions (FullSimplify; and numerically at five h to the
+       working precision); K_A4beta/G4 is 2-periodic in h (a Laurent polynomial in q), K_A4beta/G3 and K_A4beta/(Gamma(4h)Gamma(-5h)/Gamma(-2h))
+       are not (controls); the same formulas with n = 3 give a2's A3 values (regression).  Quadrature of the DEFINITIONS (root tracking of the
+       quintic along the lambda-rays, 30 digits): K_A4 at h = -1/4 - i/3, -3/10, -2/5 + 7i/10 and K_A4^in at h = 1/5 + i/2, 3/10 agree with the
+       closed forms to the working precision (K_A4: deviation 0 at accuracy 30 at all three h; K_A4^in: 2e-29, 1e-29); P_0[v1] at h = -1/4 - i/3,
+       -3/10: 7.1e-20, 7.9e-19 (finite range s = log|lambda| in [-60, 200], truncation below e^{-42} of the scale, PrecisionGoal 18).  Controls (at
+       the real h = -3/10, where |q| = 1): the wrong ratio G3, the wrong lift q^2, a wrong sign (q^4 + q^-4), and for P_0 the other lift (q^-1)
+       all miss by more than 1e-3.  [At h = -1/4 - i/3, |q| = e^{pi/3}, the sign control was too weak (4.6e-4): run2 of the log; moved to -3/10.]
+   (f) The Gamma ratio is the p7 column factor of A^{-1}_pred (e8lg-k2.m): G4/z (section 2.4), exactly as a2 found G3/z for p6.
+   STATUS: a prediction for the E8 large-radius stage A2 (the model and its integrals), with the chart, the region of validity, the remainder
+   c_p7, g_p7, the own rate, the labels and N_b open (stage A/C), as in a2 section 9 for A3.
+   OBSTACLE FOR STAGE C (new): the E7 A3 chart matched the quartic to the one-parameter model by a Moebius map, because the binary quartic has
+   one modulus (lamEx = -(27/64) I^3/J^2, a1 (d5)).  The binary quintic has two moduli, so no Moebius-exact A4 chart exists (4 parameters
+   s, c1, c2, lambda against 5 coefficients); the quintic also has no affine chart that kills more than one lower coefficient.  Stage C for p7
+   must therefore work directly with the fixed-point form of the wall map P = P' = 0 (as lr7c1/c1-a3 did for p6, which already avoided the
+   chart), and stage D's local bound for p7 needs its own majorant construction (the E7 d3-a3 bounds used the quartic chart).
+2.4 THE PART K PREDICTION e8lg-k2.m (lr-a4.wls S4; e8lg-k2.log)
+  - Rays {30, m}, m in {0, 8, 10, 17, 18, 26, 35, 49, 51} on C_30 (nine rays); points E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8 with "wts"
+    (-2,4), (-4,6), (-2,4), (-4,6), (-6,8), (-8,10), (-2,4) = (-2m, 2m+2) for the positions m = 1,2,1,2,3,4,1 of the corner table (checked).
+  - AinvClosed: every isolated entry is LP[[p,k]](q) Gamma(-a1 h/2) Gamma(-a2 h/2)/(z Gamma(-h)) = LP x G_m/z, i.e. G1 for E2&E1, E4&E5, p8,
+    G2 for p1, E5&E6, G3 for E6&E7 and G4 = Gamma(4h) Gamma(-5h)/Gamma(-h) for p7 (all 63 entries, exactly); the omega_C column is
+    LW(q), the 1_C column (2 LW H_{-1-h} + pi LR)/z with LR = (0,0,0,0,0,0, 2i q^50, 0,0) (one ray carries the pi R term, as E7's tacnode rays).
+    p7 column: 2, q^12 - q^14 + q^16 + q^20 - q^22 + q^24, q^12 - q^18 + 2q^20 - q^22 + q^28, q^24 + q^30, q^20 - q^22 + q^24 + q^32 - q^34 + q^36,
+    -q^26 + q^32 + q^36 + q^40, -q^38 + q^40 + q^42 + q^48 + q^50 - q^52, q^50 + q^68, q^54 - q^58 + q^60 + q^62 - q^64 + q^68: nonzero in every ray.
+    Observation: the A3 column (E6&E7) has the same Laurent polynomials as the A4 column in eight of the nine rays; they differ only in the ray
+    {30, 49} (q^50 + q^60 against q^50 + q^68), i.e. the two top corners of the quintic arm are separated by one ray of the nine.
+    So the prediction has the corner-integral form with the corner types of the table (A1, A2, A1, A2, A3, A4, A1 + the node), and each A4 entry
+    is an integer Laurent polynomial in q times G4, which is what the bookkeeping must produce from K_A4, K_A4^in, P_n[.] (as a2 (ii) for A3).
+  - e8lg-k2.log: eklg-k2.wls 8 ran 2236 s (DFT structure 2188 s of it), 11 checks, 2/2 controls; the exact identity over Q(zeta_120) in 81 entries.
+2.5 THE E8 LEVI FORM: THE COMBINATORIAL LAYER MEASURED (lr-levi-orbits.wls, 35 checks + 2 controls, 30.7 s)
+  - The eight Weyl orbits generated by a descending BFS on Dynkin labels (minimal coset representatives): sizes 2160, 69120, 483840, 241920,
+    60480, 6720, 240, 17280 (= |W|/|W_J| by the parabolic formula; closed under the eight reflections), 881760 weights in all = 50.0 x E7's 17642;
+    13.1 s for the 483840-orbit of omega_3, 23.5 s for all eight.  E7 control: the same code reproduces the seven orbits of e7-orbits.m as sets.
+  - W_L-groups (W_L = W(A2) x W(A4) x W(A1), order 1440; the groups are the full arm-permutation sets of their sorted exponent vectors, sizes
+    adding up to the orbits): S_1 46, S_2 387, S_3 1437, S_4 870, S_5 359, S_6 97, S_7 15, S_8 155: 3366 in all (E7: 11, 54, 149, 82, 30, 7, 25 =
+    358, reproduced exactly as the control).  One grade-0 group each (the W_L-orbit of omega_i: sizes 3, 3, 1, 5, 10, 10, 5, 2: s_i = a1, a2, w3,
+    b4, b3, b2, b1, g), maximal alpha_3-grades 2 (omega_i)_3 = 20, 40, 60, 48, 36, 24, 12, 30 (E7: 8..24), w3-powers of the groups in [-6, 1].
+  - Maximal arm degrees (arms {2,1}, {4,5,6,7}, {8}): S_3 (12, 24, 6), S_4 (10, 20, 5), S_2 (8, 16, 4), S_5 (8, 15, 4), S_8 (6, 12, 3), S_6 (6, 10, 3),
+    S_1 (4, 8, 2), S_7 (3, 5, 2) (E7: largest 12 on the A3 arm in S_3, reproduced).  Distinct symmetric reductions needed: A4 arm 183 keys
+    (degree <= 24 in five variables; by degree 1,1,2,3,5,6,9,10,12,13,15,15,15,13,13,11,9,7,7,5,4,3,2,1,1 for degrees 0..24), A2 arm 28, A1 arm 7.
+  - Data: data/e8-levi-groups-<i>.m (prefactor exponents, w3 powers, sorted arm exponents, grade, size per group: the E8 Levi skeleton) and
+    data/e8-levi-summary.m.
+2.6 THE E8 LEVI FORM: THE SYMBOLIC LAYER MEASURED (lr-levi-reduce.wls, runs A (orbits 7,1,6,8,5: 12.6 s) and B (orbits 2,4,3: 75.1 s);
+    23 + 17 checks, 3/3 + 3/3 controls, all passed)
+  - Method (a1's, generalised to the three arms of E8): each W_L-group sum is Q^pref w3^k m_lambda(e) m_mu(f) m_nu(g); the monomial symmetric
+    functions are reduced to elementary symmetric functions (SymmetricReduction, memoised per key: 183 A4-arm keys of degree <= 24 in five
+    variables take 0.7-53 ms each, mean 17-22 ms at degrees 16-21; 28 A2-arm and 7 A1-arm keys) and the elementary functions are replaced by
+    the normalised symbols a1, a2 (/Q1), b1, b2 (/Q7), b3 (/(Q7^2 Q6)), b4 (/(Q7^3 Q6^2 Q5)), g, with e_3(e) -> Q1^2 Q2 w3, e_5(f) -> Q7^4 Q6^3 Q5^2 Q4 w3,
+    e_2(g) -> Q8 w3.  E7 CONTROL: the seven E7 forms recomputed by this code have a1's monomial counts 11, 95, 462, 161, 41, 6, 31, a1's grade-one
+    parts, grade-0 parts (a1, a2, w3, b3, b2, b1, g), and equal S_i(Q, w) exactly at a random rational point (controls: a shifted a2 and a dropped
+    grade-2 part are detected).
+  - E8 RESULT (exact): S_i = s_i + R_i with s = (a1, a2, w3, b4, b3, b2, b1, g) for i = 1..8;  R_i monomials 61, 1312, 12133, 3854, 944, 158, 15, 311
+    (total 18788; E7 807; ratio LM = 23.3; R_3 alone 12133 = 26 x E7's 462); every monomial has Q3-exponent = its alpha_3-grade >= 1, an integer
+    coefficient and non-negative Q-exponents; w3-exponents of R_i in {0, .., -2} (R_1, R_7), {0..-3} (R_6, R_8), {0..-4} (R_2, R_5), {0..-5} (R_4),
+    {0..-6} (R_3) (E7: down to -4); maximal grades 20, 40, 60, 48, 36, 24, 12, 30.  The grade-one parts (the E8 analogue of eq:E6Igrade1):
+      R_1^(1) = Q1 Q2 Q3 b4 g/w3,   R_2^(1) = Q2 Q3 a1 b4 g/w3,   R_3^(1) = Q3 a2 b4 g/w3,   R_4^(1) = Q3 Q4 a2 b3 g/w3,
+      R_5^(1) = Q3 Q4 Q5 a2 b2 g/w3,   R_6^(1) = Q3 Q4 Q5 Q6 a2 b1 g/w3,   R_7^(1) = Q3 Q4 Q5 Q6 Q7 a2 g/w3,   R_8^(1) = Q3 Q8 a2 b4/w3
+    (the same shape as E7's, with b4 = e_4(f)/(Q7^3 Q6^2 Q5) in the role of E7's b3).  Each S_i equals the orbit sum over its 240..483840 weights
+    exactly at a random rational point (0.2-37 s per orbit; the control with b1 shifted by 1/1000 is detected).
+  - Timing: all eight forms assembled in 7.0 s of symbolic work (S_3: 4.5 s, of which 1.8 s reductions); the assembled files total 2.4 MB
+    (e8-levi-3.m 1.6 MB).  Not checked here (a one-minute addition for stage A): the C-corner condition 2 grade + (w3-exponent) >= 1 on every
+    monomial (a1 (a); it makes every R_i term O(r) at |w3| ~ |r|), and the W_L-orbit closure of the groups under the seven arm reflections
+    (a1 L1; implied here by the group sizes equalling the permutation counts).
+2.7 WHAT CHANGES AGAINST E7 FOR THE CHAIN (from the above and the E7 READMEs)
+  - Nine labels and corners instead of eight; the quintic arm carries four corners (A1, A2, A3, A4) with THREE chart gaps between consecutive
+    corners (E7's quartic arm had one, closed by the band [113,116] of lr7d5); with the recommended d the quintic-arm levels are 201, 203, 206,
+    210 (differences 2, 3, 4; E7: 104, 110, 122) and the cubic arm 200, 204 (E7: 103, 105); the gap-1 pairs are (199,200), (200,201), (201,202),
+    (202,203), (203,204) (E7: 102/103, 103/104, 104/105).  The band construction (big-root deflation, cube-root localisation) must be redone for
+    four small roots (quartic-root localisation of the deflated quartic).
+  - The field Q(zeta_120) (32 embeddings, as Q(zeta_96)); 240 roots and 120 positive roots in every "passage of a root" rule and every wall
+    condition (E7: 126/63); the one-forms of all 120 positive roots at the nine corners (a2 S2: 63 x 8 -> 120 x 9).
+  - x3 = t - i pi/10: the node plateau lemma (a2 section 7) needs |Im x3| < pi and |r| < 1/10, arg r = pi/20: the geometric part of its proof
+    (the angles of Sigma_+-) has to be re-verified with arg r = pi/20 (E7: pi/12).
+  - The exact R(q) of E8 (rE8, bk/op) is an input of the bookkeeping identity and of P3's J-basis statement; the certified large-t combinatorial
+    type of the nine strings is an input of B and C3 (from the E8 track of stage 1).
+
+3. MEASUREMENTS (script, log, precision, seconds; all on this desktop, Mathematica 13.0, one kernel)
+---------------------------------------------------------------------------------------------------
+  lr-nodes.wls          logs/lr-nodes.log (final; run1, run2 kept: run1 had a vacuous admissibility filter, caught by the control that rejects
+                        d = (1,..,1); run2 had a wrong 'only' claim, two optima exist)   exact integers   6.8 s; 30 checks, 5/5 controls, ALL PASSED
+  lr-levi-orbits.wls    logs/lr-levi-orbits.log   exact integers   30.7 s (E7 control 1.1 s; E8 orbits 23.5 s of which omega_3 13.1 s, omega_4 6.3 s;
+                        W_L-groups 2.4 s of which S_3 1.3 s); 35 checks, 2/2 controls, ALL PASSED
+  lr-a4.wls             logs/lr-a4.log (final: 19.3 s; 36 checks, 9/9 controls, ALL PASSED).  Kept: run1 (the sign convention of the weight
+                        monomial in S1 was wrong, four checks failed; the numerical identity test subtracted exact expressions before N (meprec
+                        warnings); the P_0[v1] quadrature over the whole real line hit the 540 s limit, exit 124) and run2 (35/1: the sign control
+                        at h = -1/4 - i/3 was too weak, 4.6e-4; moved to the real h = -3/10).   Symbolic identities (FullSimplify) + 50-digit
+                        numerical identities at five h + 30-digit quadrature of the definitions (16 s for the seven integrals: K_A4 at 3 h 5.9 s,
+                        K_A4^in at 2 h 4.7 s, P_0[v1] at 2 h 5.0 s).
+  lr-levi-reduce.wls    logs/lr-levi-reduce-A.log (args 7,1,6,8,5 420: 12.6 s; E7 control 1.6 s; 23 checks, 3/3 controls, ALL PASSED) and
+                        logs/lr-levi-reduce-B.log (args 2,4,3 480: 75.1 s; 17 checks, 3/3 controls, ALL PASSED)   exact (integer polynomial
+                        arithmetic; the point checks in exact rationals)   symbolic assembly 0.8 s (A) + 6.2 s (B); exact point checks 7 s (A) +
+                        57 s (B); the key timings in data/e8-levi-reduce-summary.m
+  Rates for the estimates of section 4 (E7, from scripts/logs/SUMMARY.tsv, desktop; the E8 factors stated per row):
+    E7 a1: e7lr-levi 32 s (Levi form, 358 groups, 807 monomials), e7lr-fibre 28 s, e7lr-charts 5 s, e7lr-corners-a 31 s (series to s^16),
+           e7lr-corners-b 32 s;  a2: a2-sym 6 s, a2-quad-a3 139/147/27 s, a2-quad-a12 100/105 s, a2-gapn 18 s, a2-plateau 41 s;
+           p1: 22/71/35 s exact, 208/231 s numerical;  p3: 15/37/51/122 s;  b: 84/18/8/8/4 s;  v: v-levi 17, v-a3 40, v-book 10, v-thim-run
+           187/217/207/231/213/241 s (per t and four labels, four h each), v-val 115/262 s, v-compare 101 s.
+    E7 c1: 926 s in 25 runs, max 157 s (vr-sample), steps156-a 116 s (Levi identities by full expansion), c1n-b 104 s, c1a3-a 106 s.
+    E7 c23: 1337 s in 17 runs: s1-a 164, s1-b 209/122, s1-c 352, st2-a 66/99, vr3-a 181 s.   E7 d4: 3870 s in 44 runs: d12-a 62 (WDVV via 336 A2
+           planes), d3q-b 238, d3q-c 148, d3a3-d 242, v4-scan 85-305 s (9075 fibre points), v4-misc <= 223 s.   E7 d5: 569 s in 21 runs, max 146 s
+           (band-c).   E7 m6: 397 s in 8 runs: m6B-jet 185, m6B-num 73, k-main 73 s.
+    Scaling factors used: weights 881760/17642 = 50.0; W_L-groups 3366/358 = 9.4; Levi monomials 18788/807 = 23.3 (= LM); labels 9/8; label pairs 36/28;
+    corners 9/8; positive roots 120/63 = 1.9; A2 subsystems 1120/336 = 3.3; DFT points 7297/3421 = 2.13.
+
+4. PARALLELISATION (one row per computational step of the E8 large-radius chain; the fixed form of brief section 1)
+-------------------------------------------------------------------------------------------------------------------
+Columns: STEP | what is computed | split dimension(s) | number of tasks | kernel time per task (MEASURED / ESTIMATED: from what) | memory per task
+| checkpoint unit | where | depends on | data to ship (sizes) | risks.   E7 times are the SUMMARY.tsv rows (desktop, one kernel); "LM" = the
+measured E8/E7 ratio of Levi-form monomials = 18788/807 = 23.3 (section 2.6); "x" = multiplied by.  Memory: the E7 runs were not metered; the E7 cluster bundles
+measured 250 MB (thimbles) and 1.9 GB (coef tasks); values below are these with the stated factors.
+
+A0  | node structure, corner vectors, levels, choice of d | - | 1 | MEASURED 6.8 s (lr-nodes.wls) | 0.3 GB | - | local, DONE | - | - | none
+A1a | the eight Weyl orbits (881760 weights) and the W_L-group skeleton of the Levi form | by orbit (8) if ever needed | 1 | MEASURED 30.7 s for all
+    eight (omega_3: 13.1 s orbit + 1.3 s groups) | 0.6 GB (483840 x 8 packed + keys) | per-orbit group file | local, DONE | - | - | none
+A1b | the exact Levi forms S_i = s_i + R_i (reduction of the 3366 group sums to the normalised symmetric functions) | by orbit (8); inside S_3, S_4
+    by W_L-group blocks sharing the memoised key cache (183 A4 keys, degree <= 24) | 8 | MEASURED: all eight in 7.0 s symbolic + 60 s exact
+    point checks (S_3: 4.5 s + 37 s); no split needed | 0.7 GB | per-orbit form file (data/e8-levi-i.m, 2.4 MB in all) | local, DONE | A1a |
+    - | none (the feared expression swell did not occur: R_3 has 12133 monomials)
+A1c | the Levi identities by full expansion (E8 lem:E6Isamedisc; E7 steps156-a 116 s) and the exact fibre/Lambda-equation checks (E7 c1-pre)
+    | by orbit (8) | 8 | ESTIMATED 116 s x LM = 45 min if linear in the monomial count, 116 s x LM^2 = 17 h if quadratic (E7's single run
+    expanded products of the Levi forms; the true exponent is between): S_3 carries 65 % of the monomials, so one task dominates | 1-4 GB |
+    per orbit | Stanage (8 tasks, 8 h limits) or local overnight; ALTERNATIVE: prove the identities by exact evaluation at enough rational points
+    (degree bound + interpolation argument), which lr-levi-reduce did at one point in 60 s for all eight | A1b | Levi forms 2.4 MB, group files
+    310 KB | expansion of products of R_i (R_3 x R_3 ~ 1.5e8 terms before collection)
+A1d | fibre/base-system verification at the track's critical points (E7 e7lr-fibre 28 s at 40 digits, 17642 weights) and the numerical corner
+    table (E7 e7lr-corners-b 32 s at 120 digits) | by t (3: t = 10, 15, 20) | 3 | ESTIMATED (28 + 32) s x 50 (weights) x 1.1 (nine corners) /3
+    = 18 min per t | 1 GB | per t | local (3 runs) or Stanage 3 tasks | the E8 TRACK of stage 1 (trk: state at t = 10, 15, 20, >= 40 digits) |
+    the track state (E7: 8.4 MB), group files | the precision of the orbit sums at 120 digits over 881760 terms (condition up to 1e100 as E7)
+A1e | the exact charts (A1, A2 as E6; A3 as E7 (d5) for E6&E7; A4 for p7: NEW, no Moebius-exact chart) + theta_p formulas (E7 e7lr-charts 5 s) |
+    by corner | 1-9 | ESTIMATED <= 2 min symbolic; the A4 chart is a DERIVATION, not a run | 0.5 GB | - | local | A1b | - | the A4 chart cannot
+    be built as the A3 one (two moduli of the binary quintic): stage C must use the fixed-point wall map (design decision, section 2.3)
+A1f | the corner series to s^16 (u_p = kappa_p lambda* (1 + c_p + O(delta^g)); E7 e7lr-corners-a 31 s for 8 corners) | by corner (9) | 9 |
+    ESTIMATED 31/8 s x LM x 1.3 (quintic: five arm roots, eight base unknowns) per corner = 2 min per corner, 18 min for the nine | 1 GB | per corner | local if
+    < 10 min per corner, else Stanage 9 tasks | A1b, A1e | Levi forms, lr-lib | the fixed-point iteration with the A4 wall map; a higher order
+    may be needed if g_p7 > 16 - no: g grows with the level distance to the next corner (E7: g_p6 = 7 at distance 12); here distances 2-4, so
+    g_p <= 5 and order 16 suffices (observation from E7, not a proof)
+A2a | corner integrals, symbolic: A1/A2/A3 re-verified for the E8 roots (120 x 9 one-forms), A4 new (K_A4, K_A4^in, P_0[v1] DONE here; P_0[v2..v5],
+    gap-n relabelling of period 20, passages, hairpins) | - | 1 | MEASURED 3 s (lr-a4 S2, the three A4 identities); ESTIMATED <= 2 min for the
+    full set (E7 a2-sym 6 s x 1.9 roots x 1.3) | 0.3 GB | - | local | A0 (corner table) | - | the A4 bottom with four labels: the relabelling and
+    sheet map need the a2-gapn style tracking (period 20 instead of 12)
+A2b | quadrature of the definitions at 60 digits (E7 a2-quad-a3 139/147/27 s, a12 100/105 s, gapn 18 s) | by (model, h-set, gap range) | ~8 |
+    MEASURED 30-digit A4 set: 16 s (K_A4 at 3 h, K^in at 2 h, P_0[v1] at 2 h); ESTIMATED 60-digit a2 protocol with P_0[v2..v5]
+    and 20 gaps: 3-4 x the A3 set = 8-10 min per set | 0.5 GB | per set | local sequential (~40 min) or a Stanage array of ~8 tasks | A2a | - |
+    root tracking near the A4 collision (double root of a quintic), the slow tails (decay e^{h s})
+A2c | the node plateau for E8 (x3 = t - i pi/10, arg r = pi/20; E7 a2-plateau 41 s) | - | 1 | ESTIMATED 1 min | 0.3 GB | - | local | A1b (node
+    model) | - | the geometric lemma (directions of Sigma_+-) must be re-proved for arg r = pi/20
+P1  | twisted-period property of the nine Part B rays in all eight directions and the continuation to the wall-free tube (E7 p1-exact-a/b/c
+    22/71/35 s; p1-num/num2 208/231 s) | by ray (9) x direction (8) | 9 (exact) + 9-72 (numerical) | ESTIMATED exact: 128 s x 4.3 (degree 240 vs
+    56) x 1.3 (9x8 vs 8x7) = 12 min total; numerical: 440 s x 4.3 x 1.3 / 8 = 5 min per ray | 1 GB | per ray | exact local; numerical Stanage
+    array (9-72 tasks) or local overnight | bk (sheet lemma, Taylor data of P at xi), op (family line, labels over +-2) | e8lg-rays.m 31 KB,
+    e8lg-ins.m 1.5 KB, e8-prep.m 3.4 MB, e8lg-frame.m | the degree-240 coefficients lose ~30 of 60 digits by cancellation (e8lg-rays experience):
+    hp >= 100
+P3  | J^Z for E8: leading terms J_e = z kappa_e^h, J_omega = -x3 kappa_C^h, instanton corrections (E7 e7-jz-a/b/c/d 15/37/51/122 s) | by sector |
+    1-9 | ESTIMATED 2-5 min per run (x1.9 roots, x9/8) | 0.5 GB | per run | local | A0 (kappa_p, levels), the E8 structure constants (eq:E8cres,
+    Section 15) | - | the convergence lemma (E7 P3.2) must be re-proved with the E8 data
+B   | the bookkeeping along the nine canonical strings and the GO identity R(q) M(h) = A^{-1}_pred (E7 b-geom 84 s, b-book-a/b 18/8 s, 365 events)
+    | - (two independent implementations) | 2 | ESTIMATED <= 5 min per run (x2 events, nine strings) | 0.5 GB | - | local | A1 (table, labels), A2
+    (integrals incl. the A4 rules), P3, the exact R(q) of E8 (rE8: bk/op), e8lg-k2.m, the large-t combinatorial type from the E8 track (stage 1)
+    | - | the A4 transport/passage/start rules with four bottom labels are new; the identity needs R_E8 exact
+V-a | the A4 integrals by an independent method (E7 v-a3 40 s) | - | 1 | ESTIMATED 2 min | 0.3 GB | - | local | A2 | - | none
+V-b | thimbles of all nine labels at t = 8, 10, 12 and four h, integrated on the exact fibre in the Levi chart (E7 v-thim-run 187-241 s per
+    (t, four labels, four h), i.e. ~55 s per (label, t); the cost is the evaluation of the Levi form (807 monomials for E7) and the Newton
+    on the base system) | by (label, t) (27) [x h inside] | 27 + 27 (refine/flip validation) | ESTIMATED 55 s x LM x 1.5 (eight unknowns, ten
+    arm roots) = 32 min per task; 27 tasks = 14 kernel-hours, about 1.5 h of wall time at 20 kernels (54 tasks: 3 h) | 1 GB | per task result
+    file | STANAGE array (27-54 tasks, %20; in-kernel limit 2 h, --time 2 h 20) | A1b, B (strings), P3 (exact J^Z), R_E8 | Levi forms 2.4 MB,
+    strings, e8lg-k2.m, e8lg-fix.m, group data | the integrator must continue
+    ten arm roots (five on the quintic) through the A4 corner; the C-turn reflection rule unchanged
+V-c | an independent bookkeeping engine, the altered-matrix attack (E7 v-book 10 s, v-flipcheck 11 s) | - | 1 | ESTIMATED 1 min | 0.3 GB | - |
+    local | B | - | none
+V-d | thimbles against the EXACT J^Z (E7 v-compare 101 s) | by t (3) | 1-3 | ESTIMATED 4 min (x2) | 0.5 GB | - | local | V-b, P3 | - | none
+C1  | certified enclosures of the nine critical values for t >= t0 (E7 lr7c1: 25 runs, 926 s, max 157 s; node c1n-b 104 s, A3 c1a3-a 106 s,
+    pre steps156-a 116 s) | by corner (node pair, E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8) + assembly | 8 + 1 | ESTIMATED node 104 s x LM; A1/A2
+    corners 2 min x LM; A3 (quartic-in-a-quintic) and A4 (wall map P = P' = 0 of the quintic, no chart) 4-20 min x LM: i.e. 40 min (node),
+    45 min (each A1/A2 corner), 1.5-8 h (A3, A4) if the majorant work is linear in the monomial count; the E7 corner runs were 2-157 s | 1-2 GB |
+    per corner (frozen files with sha256, as E7) | local if < 10 min per corner, else Stanage 8 tasks | A1b, A1c, A1f (series), the coefficient
+    certificate's leading coefficient (coef) | Levi forms, corner series | the contraction constant of the A4 wall map; t0 (E7: 5 near the limit
+    of gap-1 margins; E8 has five gap-1 pairs): if t0 must grow, the certified tracker run (coef's item) must reach it
+C2  | the link at t1 in [t0, t0 + 1] on the certified tracker balls (E7 link-a 15 s, 163 checks) | - | 1 | ESTIMATED 1 min | 0.3 GB | - | local
+    | C1, the certified E8 tracker run (coef's item: balls of the continued logarithms at t1) | the balls file | the lift margin (E7 >= 3.14)
+C3  | stability of the nine strings for t >= t0: all pairs, edge-obstacle windows, turns, on two covers of [t0, oo) (E7 s1-a 164, s1-b 209/122,
+    s1-c 352, st2-a 66/99 s; 1746 conditions) | by (cover piece, condition class) | ~20 (+ the second implementation) | ESTIMATED E7 piece x 2.5
+    (36 pairs, ~2x crossings, quintic-arm turns): 5-15 min per piece | 1 GB | per piece | local sequential (~1-2 h) or a Stanage array of 20 |
+    B (skeleton, expected signs), C1 (enclosures) | enclosure files, skeleton | the number of crossings (E7 261) is unknown until the E8 track
+    exists; regularity of all crossings (E7: all regular)
+C4  | adversarial review re-runs and a third certification (E7 vr3-a/b/c 181/36/13 s) | - | 3 | as the originals | 1 GB | - | local | C1-C3 | - | -
+D1/2| the QDE lemma and the exactness proposition incl. the WDVV proof (E7 d12-a 62 s via 336 A2 planes, d12-b 62 s, d12-c 7 s) | - | 3 |
+    ESTIMATED 62 s x 3.3 (1120 A2 subsystems) = 4 min; 2 min; 1 min | 0.5 GB | - | local | P3, the E8 structure constants | - | none
+D3  | the local bounds by corner for t >= t_D (E7 23 scripts, 764 checks; d3q-b 238 s, d3q-c 148 s, d3a3-d 242 s) | by corner (9) | 9 |
+    ESTIMATED node/A1/A2 corners: E7 x LM (2-8 min); A3 on the quintic: 242 s x 2; A4: NEW majorant construction without a chart, 10-30 min |
+    ~ LM x 0.5 GB | per corner | local (sequential ~2 h) or Stanage 9 tasks | A1b, A1e, C1 (ranges) | Levi forms, charts | the A4 bound; the
+    four-small-root tails of the quintic arm
+D3s | the numerical stress scans of the stored bounds (E7 v4-scan 85-305 s per region, 9075 fibre points at t = 8, 12) | by (t, region) | ~12 |
+    ESTIMATED 305 s x LM / 2 (the E7 scans evaluated the fibre through orbit sums) = 1 h per region, 12 kernel-hours | 1 GB | per region | STANAGE array (12 tasks) if
+    > 10 min each | D3 | bounds files, Levi forms | none (diagnostic)
+D4  | the corner-free bands on the quintic arm (E7 one band [113,116]: band-a/b/c 6/94/146 s) | by gap (E4&E5-E5&E6 at 201-203, E5&E6-E6&E7 at
+    203-206, E6&E7-p7 at 206-210; the cubic arm 200-204 if its charts do not overlap) | 3-4 | ESTIMATED 4 min per gap (x1.5: four small roots) |
+    0.5 GB | per gap | local | D3 (certified ranges) | - | the localisation of FOUR small roots of a deflated quartic (E7: three, cube roots); the
+    identification (I3)-type steps at the band ends for the A3 and A4 labels
+D5  | splitting, rate function and located bound, peeling and identification (E7 split-a 35, loc-a/b/c 38/7/7, ident-a/b/c 10/11/28, rep-a/b/c
+    9/8/47, w5r-a..e <= 48 s) | by label / by piece | ~15 runs | ESTIMATED <= 2 min per run (x2) | 0.5 GB | - | local | D3, D4, C3 | - | the
+    strip widths: with spread 11 (E7: 20) the located bound needs c_S(a) > 11 a; the E7 rate 1/4 at the gap-1 splits gives a* = 1/34 if the
+    same tails bind (an extrapolation, not a result)
+M6  | the main theorem: B matrix (nine rays), Gamma-reflection reductions over Q(zeta_120) (81 entries), U = A B, symplecticity, the jet check
+    (E7 m6B-exact/num/jet 12/73/185 s, k-main 73 s, asm 23 s; eklg-k2 8: 2236 s of which the exact identity 31 s) | by entry block | 5 |
+    ESTIMATED 5-15 min per run (x1.5 entries, the E8 structure constants in the jet check x3) | 1 GB | - | local | all of the above, M_K exact
+    (bk's P2 analogue), the E8 Part B rays (exist) | - | the labelling freedom of E8 (every class self-inverse: none, as E7)
+
+Sequencing: A0 -> A1a -> A1b -> (A1c, A1e, A1f, A2*, P3) -> (A1d, A1g: need the E8 track) -> B (needs R_E8 and the track's combinatorial type)
+-> V -> C1 -> C2 (needs the certified tracker balls) -> C3 -> C4 -> D1-D5 -> M6.  The E7 chain ran as six workflows of 3.6, 2.1, 3.1, 4.5, 6.3
+and 3.0 hours of wall time (4-9 agents each, all runs local and <= 352 s); the E8 chain keeps that shape, with the Stanage arrays V-b, C3,
+D3s (and P1 numerical) replacing the long local runs, and with the new derivations (A4 chart-free stage C, the quintic-arm bands, the A4 rules
+of the bookkeeping) as the critical path rather than kernel time.
+
+5. OPEN
+-------
+Decisions for the user:
+ 1. THE DIRECTION d.  Two co-optimal choices, (2,1,1,2,1,1,1,3) [recommended: keeps the E6/E7 pattern E2&E1 = C + 1] and (1,3,1,2,1,1,1,1) [p8 = C + 1],
+    both with <2 rho, d> = 1824; the E7-style (1,1,1,2,3,4,5,6) costs 3050 (coef: 12201 instead of 7297 DFT points per embedding; spread 40
+    instead of 11); a gap-2 direction costs >= 3282 in the bounded search.  trk and coef should take the recommended d unless the user prefers
+    the E7 pattern; the levels and K_m for both are in data/e8-corners-skeleton.m.
+ 2. Stage C for the A4 corner p7 must be designed without the E7 chart (no Moebius-exact chart for a quintic): the wall-map fixed-point form
+    P = P' = 0 (as c1-a3) for the enclosure, and a new majorant construction for the local bound D3 and the four-small-root tails.
+Open (stage 1 and later; none is a gap in items (1)-(5)):
+ 3. Everything that needs the E8 TRACK (trk's item): the labels of the nine corners, the lift integers N_b, the numerical identification of the
+    corner values (A1d, A1g), the large-t combinatorial type of the nine strings (B, C3), the event/crossing counts (C3's size).
+ 4. The A4 model is a PREDICTION: the leading-order local equation holds under the E7-type hypotheses (b_k -> 1, w3/(-lambda_C) -> 1, al's -> 0
+    at the p7 level), none made quantitative here; c_p7 (pattern -(5/4) Q7), g_p7, the own rate, the region of validity are stage A/C.
+ 5. The A4 integrals beyond K_A4, K_A4^in, P_0[v1]: P_0[v2..v5] (four bottom labels at angles pi/2 apart on the lambda > 0 line, pi/4 + k pi/2 on
+    the gap-0 line), the gap-n sheet map and relabelling (period lcm(4,5) = 20), the passage of a root with four coefficients, the hairpins:
+    stage A2 (the a2 protocol, 60-digit quadrature, a2-gapn tracking).
+ 6. The corner series (a1 (f): c_p, g_p, own rates) and the exact charts for E8: stage A, now cheap (the Levi forms exist: 18 min estimated).
+ 7. The node plateau lemma with arg r = pi/20 (the directions of Sigma_+-): to re-prove; the Levi condition 2 grade + w3-exponent >= 1 for E8:
+    a one-minute check not run here.
+ 8. Costs NOT measured, only scaled from E7 by LM = 23.3: the thimble verification V-b (32 min per (label, t) estimated), C1/D3 per corner,
+    the stress scans D3s, the full-expansion identities A1c (45 min to 17 h; an exact-point alternative exists).  A direct E8 measurement of
+    V-b needs the integrator port (v-thim.wl with ten arm roots): about a day of work before the number can be measured.
+ 9. Whether t0 = 5 suffices for the E8 enclosures (five gap-1 pairs; E7's gap-1 margin bound t0 = 4.906): decided in C1; if t0 grows, the
+    certified tracker run (coef's item) must extend accordingly.
+10. The quintic-arm bands (three gaps) and the located bound's rate function for E8 (the strip a* with spread 11): stage D.
+
+6. FILES
+--------
+  lr-lib.wl, lr-nodes.wls, lr-levi-orbits.wls, lr-levi-reduce.wls, lr-a4.wls; logs/*.log (final runs and the kept failed runs run1, run2);
+  data/e8-corners-skeleton.m (the corner table with both level lists, the candidates, K_m), data/e8-levi-groups-1..8.m and e8-levi-summary.m
+  (the W_L-group skeleton of the E8 Levi form), data/e8-levi-<i>.m (the exact Levi forms assembled), data/e8-levi-reduce-summary.m,
+  data/e8-a4-model.m (the A4 model and its predicted integrals).

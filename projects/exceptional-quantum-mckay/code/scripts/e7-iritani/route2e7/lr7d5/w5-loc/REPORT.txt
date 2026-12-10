@@ -1,0 +1,402 @@
+REPORT w5-loc -- E7 LARGE RADIUS, WORKFLOW 5 (STAGE D PART 2), TASK D5: THE RATE FUNCTION rho_S, c_S(a), THE SPLIT SET, a* AND THE
+LOCATED BOUND (the E7 analogues of eq:E6Irate, eq:E6Ica and lem:E6Ilocated of sec16-08-bounds.tex, with the band [113, 116])
+                                                                                                             agent w5-loc, 8 Oct 2026
+==========================================================================================================================================
+Folder: E7D5/w5-loc, E7D5 = <scratch>/
+scratchpad/e7lr5.  Nothing was written, moved or deleted under the project folder.  The only program run under it is the runner
+work/e6i/run-wl-par.sh (limits 120-540 s, one kernel at a time; the longest run took 29 s).  Notation as BRIEF.txt, LR7D4, w5-rep, w5-rest,
+w5-band: t >= 8, delta = e^{-t}, ep = e^{-t/2}, h = hbar, a := -Re h, L = Re ell/t the level, lambda_p = Lambda/kappa_p, y = |lambda_p| =
+e^{(L - L_p) t}; levels C 102, E2&E1 103, E4&E5 104, p1 105, p7 107, E5&E6 110, p6 122; arms: base (node 3), cubic {2,1} (E2&E1, p1),
+quartic {4,5,6} (E4&E5, E5&E6, p6), quadratic {7} (p7).  "Rate r at level L" means a bound K e^{-r t} with K independent of t >= 8.
+
+==========================================================================================================================================
+0. VERDICT: DONE (under the inputs of section 1; the exact splitting itself is w5-split's, running in parallel, and is used as the brief
+   prescribes: Rem_b = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b)
+==========================================================================================================================================
+ (1) THE E7 RATE FUNCTION (section 3).  rho_S is defined as in eq:E6Irate with the E7 terms: in the region B_p of a corner, the minimum
+     of the tail rates of the base and of the arms other than arm(p), the own rate of p, the rates of the FULL stored majorants Theta_p
+     and PhiBar_p of the corner chart, and the rates of the chart terms of the other arms read outside their corner regions (w5-rest's 37
+     extra terms; all dominated, re-verified); in B_C the C-piece terms (own rate 1, the L-term LBar, the Delta-term DeltaBar) and the arm
+     tails; in the band the band rate of w5-band and the other arms; on a split line the minimum over both sides, all four tail rates,
+     the model tails of the crossing terms at that level, and on S0 the label-3 connector of w5-rest.  The rates of the stored majorants
+     are computed by a STRUCTURAL RATE ENGINE (section 2) from the exact majorant expressions of LR7D4 (not from their leading forms); they
+     coincide with the leading-form rates on every region (11 majorants, exact PL equality).  c_S(a) and a*(S) are exact PL computations
+     with all break points.
+ (2) THE OPTIMUM (sections 3-4).  For S_opt = (S0, .., S4) = (205/2, 311/3, 209/2, 213/2, 217/2) (each split at the maximum of its own
+     ratio; S_opt lies in W* and every region in the usable range of its corner chart):
+        a*(S_opt) = 1/70, attained ONLY at L = S2 = 209/2;   min rho_S = 1/4, attained only at 209/2;
+        rho_S at (S0, S1, S2, S3, S4, 113, 116) = (1/2, 1/3, 1/4, 1/2, 3/4, 1, 2); at the levels (102, 103, 104, 105, 107, 110, 122) =
+        (1, 1, 1/2, 1/2, 2/3, 3/2, 4);  c_S(a) = 1/4 + 5a/2 on [0, 1/10], 1/3 + 5a/3 on [1/10, 1/7], 1/2 + a/2 on [1/7, 1/3].
+     The binding terms at 209/2 are the crossing tails there: the top tail of the A1 corner E4&E5 (order 1/2) and the bottom tail of the A2
+     corner p1 (order 1/2), each at rate 1/4 (equivalently the cubic and quartic tail rates of the two adjacent rests).  NO split set in
+     W* does better: a*(S) <= min((S2 - 104)/2, (105 - S2)/2)/(122 - S2) <= 1/70 for every S in W*, with equality iff S2 = 209/2.
+     a*(S) = 1/70 holds exactly on the box  B* = [7262/71, 1231/12] x [3727/36, 1659/16] x {209/2} x [7716/73, 427/4] x [1289/12, 1864/17]
+     (= [102.2817, 102.5833] x [103.5278, 103.6875] x {104.5} x [105.6986, 106.75] x [107.4167, 109.6471]).  The halfway splits
+     (205/2, 207/2, 209/2, 106, 217/2) give only 1/74 (S1 binds).  (d3-asm's orientation value 1/70 is thereby confirmed and shown optimal.)
+ (3) THE LOCATED BOUND (section 5): the E7 lem:E6Ilocated is stated and proved for S in B* (in particular S_opt): for every row b and
+     every h with -1/70 < Re h < 0 (= -min(a*, 1/3) < Re h < 0),
+        |Rem_b(t; h)| <= K_b(h) t sup_{L >= 102} e^{-(a L + rho_S(L)) t}  for all t >= 8,   equivalently   <= K'_b(h) t e^{-c_S(a) t} |kappa_C^h|,
+     K'_b = K_b e^{phi_C Im h}, phi_C = -67 pi/12, and c_S(a) > 20 a iff a < a* = 1/70 (so c_S(a) = 1/4 + 5a/2 > 20a on the strip).  Every
+     term of the splitting is bounded: the crossings by the model tails (Lemma TAILS of w5-rest), the rest parts by Lemma REST (w5-rest),
+     the corner parts by the LR7D4 bounds (Theta_p, Cauchy bounds for theta_p, |Phi|, integration by parts for the Phi term), the last runs
+     at p6 by a new certified top-decay bound, the band pieces by Lemma BAND (w5-band), the C pieces by MAJOR-2 (w5-rest) and the d3-node
+     bounds, r^J by the E7 plateau lemma (LR7/a2).  The factors of K_b(h) are listed; K_b is finite, independent of t, and locally bounded
+     on the strip.  Consequently the hypothesis of the E7 lem:E6Iident (b) holds on E = {-1/70 < Re h < 0} with m = 1 (D6, another task).
+ CERTIFICATES (final logs, all ALL CHECKS PASSED):
+     loc-a.wls (rates, rho_S, a*, c_S, optimality, box, tail ranges and condition (D) on the box)  65 passed = 41 checks + 24 controls
+     loc-b.wls (the exact inequalities of the proof: p6 top decay, C pieces, tail constants, strip)  35 passed = 23 checks + 12 controls
+     loc-c.wls (NUMERICAL SANITY of the rate engine, not proof)  4 passed = 2 checks + 2 controls
+
+==========================================================================================================================================
+1. INPUTS AND HYPOTHESES (read only; sha256 checked by the scripts against the agents' quoted values)
+==========================================================================================================================================
+ LR7D4 chart data (certified in workflow 4, re-run byte-identically by v-rev4): d3-a12/data/local-E2E1.m (31fc2ab7), local-p1.m (05034f89),
+ local-p7.m (66727919); d3-quart/data/local-E4E5.m (573d9c9c), local-E5E6.m (5ac30cd1); d3-a3/data/local-p6.m (4591d587); d3-node/data/
+ local-C.m (955bbaa5), local-base.m (a2c3de09); LR7/a1/e7-corners.m (4c84fc01).  Workflow 5: w5-rest/data/rest.m (eda05297), w5-band/
+ data/band.m (175e41c7), w5-rep/data/rep.m (4aca1076).  For the method: sec16-08-bounds.tex (eq:E6Irate, eq:E6Ica, lem:E6Ilocated and its
+ proof, lem:E6Isplit, lem:E6Itails, lem:E6Irest), the REPORTs of LR7D4 (d3-asm, d3-a12, d3-quart, d3-a3, d3-node), w5-rep, w5-rest, w5-band,
+ LR7/b (the matrix, r^J), LR7/a2 (Lemma E7-plateau).
+ HYPOTHESES (supplied by other agents; not re-proved here):
+ (H-split) the exact splitting (E7 lem:E6Isplit; w5-split, in progress): for t >= 8, S in W*, -1/3 < Re h < 0,
+           Rem_b = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b, with E_P, tau_sigma as in eq:E6IEP and lem:E6Isplit (the band pieces
+           with the pure-slope model form, V_P = 0; tau_sigma at 113 and 116 reduced to the E5&E6 top tail resp. the p6 bottom tail,
+           w5-rep R2), r^J_b = kappa_C^h (c+_b rho_+ + c-_b rho_-) (LR7/b (d)).
+ (H-rep)   w5-rep: the canonical representatives for every S in W* (380 pieces, 372 crossings, independent of t >= 8 and of S), Step 1 of
+           the splitting, the facts F1-F11 (vertical moves <= 2 pi, heights (Im ell - phi_C)/pi in [-1/8 - 0.012, 257/24 + 0.012]), the
+           obstacle distance formulas, the vertical clearance >= pi - 0.0374 of the runs, MAJOR-1 (|w3| >= (7/10) e^{-t/2}).
+ (H-rest)  w5-rest: Lemma TAILS (densities, ranges, the ray-integral consequence, convergence on -1/3 < Re h < 1/4); Lemma REST (the rest
+           deviation |eps| <= K(gamma) K0 sum_A e^{-r_A(L) t} on every region of every S in W*, the 37 extra terms, the vanishing/cancellation
+           on the C pieces and the label-3 connector on S0); MAJOR-2 (M1-M5: zeta_c, |zeta| >= 3/4, the Joukowski proximity, the log-length).
+ (H-band)  w5-band Lemma BAND (e), (f): on [113 - 1/16, 116 + 1/16], all t >= 8, all phases: the quartic-arm part of <gamma, dX'> is
+           -(c_1/3) d ell + eps d ell with |eps| <= K(gamma) rho, rho = e^{-(L - 110) t/3} + e^{-(122 - L) t/3} <= 2 e^{-(L - 110) t/3} on [113, 116].
+ (H-LR7D4) Lemma D3 (a)-(c) with Table D3 and Lemma D3-L: the exact reductions (corner part = model form at lamEx_p = lambda e^{theta_p}
+           plus d Phi_gamma at p1, E5&E6, p6), |theta_p| <= Theta_p (pointwise ranges), Cauchy bounds for theta_p of radius 1/2 in log lambda
+           (usable ranges), |Phi| <= N(gamma) PhiBar_p, the certified validity conditions (every Ups/inv1m argument < 1 on every box), the
+           node chart (DeltaBar, LBar, N1, N2 (b): |w3 + lambda_C| <= 1.000682 for |lambda_C| >= 2), the A3 model tails and root bounds (d3a3-c).
+ (H-plateau) LR7/a2 Lemma E7-plateau (a), (b): rho_+- = O(|Q3| (1 + |x3|)) locally uniformly in h off the poles (none in Re h < 0).
+ Inherited, not used in the bounds: the label identifications (I1), (I2) of w5-rep O1 are inputs of the bookkeeping and of the splitting
+ (values, root transport); the located bound uses the corner charts only through label-independent magnitudes (|theta_p|, |Phi_ij| for
+ every pair, root moduli).  (I3) is certified by w5-band.
+
+==========================================================================================================================================
+2. THE RATES OF THE STORED MAJORANTS (the structural rate engine; loc-lib.wl, loc-a A2)
+==========================================================================================================================================
+LEMMA RATE.  Let M be one of the stored majorants of LR7D4, written (as stored) with non-negative rationals, +, x, powers, monomials
+delta^a y^b (also ep = delta^(1/2), yP = y, yM = 1/y, yy = y, dl = delta; at C zz = |w3|), the bounded heads 1/(1 - X), 1/sqrt(1 - X),
+1/(1 + sqrt(1 - X)), exp X, the heads X/(1 - X), -log(1 - X) (Ups, phiF, nlog1m), sqrt, cube root, Max, Min, denominators (c0 - X)^(-n)
+(c0 > 0) and products (prod_i (1 + X_i)) - 1.  Define r(M), a PL function of L on an interval I, by: r(delta^a y^b) = a - b (L - L_p);
+r(sum) = min; r(product) = sum; r(E^k) = k r(E) (k > 0); r(Ups(X)) = r(-log(1 - X)) = r(X); r(bounded head) = r(denominator) = 0;
+r(sqrt E) = r(E)/2, r(cbrt E) = r(E)/3; r(Max) = min, r(Min) = max; r(prod(1 + X_i) - 1) = min_i r(X_i).  At C, r(zz^b) = b (102 - L) for
+b > 0 and b/2 for b < 0.  If every bounded head and denominator has an argument X with sup X < 1 over I and all t >= 8 (certified by the
+source agent's box evaluation: an argument reaching its singularity makes its certification fail), then M <= K e^{-r(M)(L) t} for all
+t >= 8 and L in I, with K independent of t and L.
+PROOF.  Induction on the expression.  A monomial equals e^{-(a - b (L - L_p)) t} (K = 1).  Sums: K1 e^{-r1 t} + K2 e^{-r2 t} <= (K1 + K2)
+e^{-min(r1, r2) t} (t > 0).  Products: multiply.  Powers: k-th power.  Ups(X) = X/(1 - X) <= X/(1 - sup X), likewise -log(1 - X); bounded
+heads and denominators are <= a constant; Max <= sum; Min <= each argument, hence <= max(K) e^{-max(r) t}; prod(1 + X_i) - 1 =
+sum_i X_i prod_{j < i}(1 + X_j) with bounded (1 + X_j).  At C: on every C piece (3/4) e^{-t/2} <= |w3| <= (34/10) e^{(L - 102) t}
+(w5-rest M4; loc-b B4), so zz^b <= (34/10)^b e^{b (L - 102) t} (b > 0) and zz^b <= (4/3)^{|b|} e^{|b| t/2} (b < 0).  The constant K
+depends only on the coefficients and the certified sup X; it does not depend on L (a monomial bound is exact for every L).          QED
+The engine refuses negative coefficients outside denominators and denominators whose terms grow (controls); it also checks that the
+argument of every bounded head has rate >= 0 on I (150 heads/denominators, minimum rate of their arguments 7/128 > 0).
+RESULTS (loc-a A2; exact; on the regions of S_opt, and on the usable ranges):
+   corner   majorant  rate on its region of S_opt                                   rate on the usable range                        leading form
+   E2&E1    Theta     min(L - 102, 104 - L) on [205/2, 311/3]                      same on [102.25, 103.6875]                      delta (343/81 + 1/y + 2y)
+   E4&E5    Theta(S)  min(L - 102, 2) on [311/3, 209/2]                            min(L - 102, 2, 107 - L) on [102.33, 106.67]     delta^2 (2 + nuBar/y) + (200/99) delta^3 y
+   p1       Theta     1 on [209/2, 213/2]                                           min(L - 103, 1) on [103.11, oo)                  (3/2) delta [+ delta^2/(4y)]
+   p1       PhiBar    min((L - 103)/2, 1)                                           same on [103.11, oo)                             2 Ups(C (1/2 + K6 y^{-1/2})/(1 - 3A))
+   p7       Theta     min(L - 102, 5) on [213/2, 217/2]                             same on [102.25, oo)                             delta^5 (2 + 1/y)
+   E5&E6    Theta     min(3, 114 - L) on [217/2, 113]                               min(L - 104, 3, 114 - L) on [104.16, 113.53]     (3/2) delta^3 + (9/2) delta^4 y + delta^6/(4y)
+   E5&E6    PhiBar    (L - 104)/2 to 110, (L - 101)/3 on [110, 111], (232 - 2L)/3 above  same                                        nlog1m(xPhi), Kc ~ delta^3 + delta^4 y
+   p6       Theta     min(L - 114, 4) on [116, oo)                                  same on [114.06, oo)                             (28/3) delta^4 + (3/11) delta^8/y
+   p6       PhiBar    min((L - 110)/3, 4) on [116, oo)                              min(L - 114, (L - 110)/3, 4) on [114.06, oo)     0.722 delta^4 + 0.997 delta^4 y^{-1/3} + ...
+   C        DeltaBar  3/2 on [102, 205/2]                                           3/2 on [102, 102 + 7/12]                         delta^2 (1 + 1/|w3|)
+   C        LBar      103 - L on [102, 205/2]                                       103 - L on [102, 102 + 7/12]                     1.107 delta |w3| + ...
+ Each equals the rate read off the leading form (exact PL equality, 11 checks).  Numerical sanity (loc-c, not proof): at 59 sample levels
+ and t = 16, 32, 64 the normalised majorants M e^{r(L) t} are finite and change by a factor in [0.879, 1.000] from t = 32 to 64 (valid and
+ sharp rates); with the rate lowered (raised) by 1/16 the factor is < 0.8 (> 1.25) at every point.
+
+==========================================================================================================================================
+3. THE E7 RATE FUNCTION rho_S, a*(S), c_S(a) (loc-a A1, A3-A5)
+==========================================================================================================================================
+3.1 SPLIT SETS, REGIONS.  S = (S0, .., S4) in W* = {S0 in [102 + 1/4, 102 + 7/12], S1 in (103, 103 + 11/16], S2 in (104, 105 - 1/4],
+ S3 in (105, 107 - 1/4], S4 in (107, 110 - 1/4]} (w5-rep, w5-rest), the band [113, 116].  Regions B_C = [102, S0] (with the C pieces, whose
+ points have Re ell >= 102 t - 0.112, loc-b B4), B_E2&E1 = [S0, S1], B_E4&E5 = [S1, S2], B_p1 = [S2, S3], B_p7 = [S3, S4], B_E5&E6 = [S4, 113],
+ band = [113, 116], B_p6 = [116, oo).  Lines: S0, .., S4, 113, 116.
+3.2 DEFINITION (the E7 eq:E6Irate).  Tail rates (w5-rest; re-derived, loc-a A3): r_base = L - 102; r_cubic = 103 - L | min((L - 103)/2,
+ (105 - L)/2) | (L - 105)/3 (breaks 103, 105); r_quart = 104 - L | min((L - 104)/2, (110 - L)/2) | min((L - 110)/3, (122 - L)/3) | (L - 122)/4
+ (breaks 104, 110, 122); r_quad = 107 - L | (L - 107)/2.  Own rates gamma_p: C 1, E2&E1 1, E4&E5 2, p1 1, p7 5, E5&E6 3, p6 4.
+ For L in the interior of a region:
+   B_p, p != C:  rho_S(L) = min( {r_A(L) : A = base and the arms other than arm(p)} u {gamma_p} u {r(Theta_p)(L)} u {r(PhiBar_p)(L) at p1,
+                 E5&E6, p6} u {the extra terms of w5-rest in B_p} );
+   B_C:          rho_S(L) = min( 1 (the critical-point shift and r^J), r(LBar)(L) (the L-term), r(DeltaBar)(L) (the Delta-term),
+                 r_cubic, r_quart, r_quad );
+   band:         rho_S(L) = min( the band rate min((L - 110)/3, (122 - L)/3) of w5-band, the big root 122 - L, r_base, r_cubic, r_quad, the
+                 extra terms of w5-rest in the band ).
+ On a line S_i (i = 0..4, and 113, 116): the minimum of the terms of both adjacent regions at S_i, of all four tail rates at S_i, of the
+ crossing tails r_top(p)(S_i - L_p) and r_bot(p+)(L_{p+} - S_i) (Puiseux orders (bottom, top): C (1,1), A1 (1, 1/2), A2 (1/2, 1/3),
+ A3 (1/3, 1/4); at 113 the E5&E6 top tail alone, at 116 the p6 bottom tails (122 - 116)/3 and 122 - 116), and on S0 the label-3 connector
+ rate min(103 - S0, S0 - 101.5) (w5-rest 3.7).  [The crossing tails coincide with tail rates of the corner arms; they are listed
+ because they are separate terms of the splitting.]  rho_S is PL on each closed region, not larger on a line than on either side (lower
+ semicontinuous; checked), positive, and constant (= 4) on its unbounded last piece; so the minima below exist.
+   c_S(a) := min_{L >= 102} (rho_S(L) + a (L - 102)),      a*(S) := min_{102 <= L < 122} rho_S(L)/(122 - L).
+ Both are computed exactly: on each linear piece of rho_S, rho_S + a (L - 102) is linear and rho_S/(122 - L) is monotone, so both minima are
+ attained at the break points (interior break points of the region functions, the lines, and L = 102).
+3.3 rho_S FOR S_opt = (205/2, 311/3, 209/2, 213/2, 217/2) (loc-a A4; all region terms, all break points; binding terms in brackets):
+   [102, 102.5]     103 - L          [C L-term (LBar ~ delta |w3|) = cubic tail; = 1 = own rate at 102]
+   L = 102.5        1/2              [C top tail, E2&E1 bottom tail, label-3 connector, base and cubic tails, LBar, Theta_E2&E1 (delta/y)]
+   [102.5, 103]     L - 102          [base tail; Theta_E2&E1 delta/y]
+   [103, 311/3]     104 - L          [quartic tail; Theta_E2&E1 2 delta y]
+   L = 311/3        1/3              [E2&E1 top tail (S1 - 103)/2, E4&E5 bottom tail 104 - S1, cubic and quartic tails, Theta_E2&E1]
+   [311/3, 104]     (L - 103)/2      [cubic tail]
+   [104, 104.5]     (105 - L)/2      [cubic tail]
+   L = 104.5        1/4              [E4&E5 top tail (S2 - 104)/2, p1 bottom tail (105 - S2)/2, cubic and quartic tails]   <- binding for a*
+   [104.5, 106]     (L - 104)/2      [quartic tail]
+   [106, 106.5]     107 - L          [quadratic tail]
+   L = 106.5        1/2              [p1 top tail (S3 - 105)/3, p7 bottom tail 107 - S3, cubic and quadratic tails]
+   [106.5, 108]     (L - 105)/3      [cubic tail]
+   [108, 108.5]     (110 - L)/2      [quartic tail]
+   L = 108.5        3/4              [p7 top tail (S4 - 107)/2, E5&E6 bottom tail (110 - S4)/2, quartic and quadratic tails]
+   [108.5, 111]     (L - 107)/2      [quadratic tail]
+   [111, 111.75]    (L - 105)/3      [cubic tail]
+   [111.75, 113]    114 - L          [Theta_E5&E6 term (9/2) delta^4 y]
+   L = 113          1                [Theta_E5&E6, E5&E6 top tail, the band rate (true quartic arm), quartic tail]
+   [113, 116]       (L - 110)/3      [band: true quartic arm (w5-band) = quartic tail]
+   L = 116          2                [band rate, Theta_p6 (delta^8/y), PhiBar_p6 (delta^4 y^{-1/3}), p6 bottom tail, quartic tail]
+   [116, 122]       (L - 110)/3      [PhiBar_p6 (delta^4 y^{-1/3})]
+   [122, oo)        4                [own rate of p6: Theta_p6, PhiBar_p6]
+ rho_{S_opt} is continuous (each split balances its two sides).  Values: rho_S(S0..S4, 113, 116) = (1/2, 1/3, 1/4, 1/2, 3/4, 1, 2);
+ rho_S(102, 103, 104, 105, 107, 110, 122) = (1, 1, 1/2, 1/2, 2/3, 3/2, 4); min rho_S = 1/4 (only at 209/2).
+3.4 a* AND c_S.  The candidate ratios rho_S(L)/(122 - L): 1/20 (102), 1/39 (S0), 1/19 (103), 1/55 (S1), 1/36 (104), 1/70 (S2), 1/16 (106),
+ 1/31 (S3), 1/14 (108), 1/18 (S4), 2/11 (111), 9/41 (111.75), 1/9 (113), 1/3 (116).
+   a*(S_opt) = 1/70, attained only at L = 209/2.
+   c_S(a) = min(1/4 + 5a/2, 1/3 + 5a/3, 1/2 + a/2) on [0, 1/3]  (= 1/4 + 5a/2 for 0 <= a <= 1/10, attained at 209/2);
+   c_S(0) = 1/4, c_S(1/200) = 21/80, c_S(1/100) = 11/40, c_S(1/70) = 2/7 = 20/70.
+ c_S(a) > 20 a iff a < a*: c_S(a) - 20 a = min_{L >= 102}(rho_S(L) - a (122 - L)); for L >= 122 the bracket is >= rho_S > 0, for L < 122 it is
+ positive exactly when a < rho_S(L)/(122 - L); the minimum defining a* is attained.  (Machine: c_S(a) - 20a is an exact PL function of a,
+ positive on [0, 1/70) and 0 at 1/70.)  On the strip -1/70 < Re h < 0: c_S(a) = 1/4 + 5a/2 > 20 a and c_S(a) >= 1/4.
+
+==========================================================================================================================================
+4. OPTIMALITY OF THE SPLIT SET (loc-a A6)
+==========================================================================================================================================
+ PROPOSITION OPT.  (a) For every S in W*: a*(S) <= 1/70.  (b) a*(S) = 1/70 iff S lies in the box B* of section 0 (2); in particular for S_opt.
+ PROOF.  (a) The crossing terms at S2 have rates (S2 - 104)/2 (E4&E5 top) and (105 - S2)/2 (p1 bottom), so rho_S(S2) <= min((S2 - 104)/2,
+ (105 - S2)/2) and a*(S) <= rho_S(S2)/(122 - S2).  Exactly: (x - 104)/2 <= (122 - x)/70 iff x <= 209/2, and (105 - x)/2 <= (122 - x)/70 iff
+ x >= 209/2; so the bound is <= 1/70 with equality only at S2 = 209/2.  (b) The region functions do not depend on S (only the region
+ ends do); their interior break points have ratios >= 1/70 on the maximal intervals (checked), so a*(S) >= 1/70 iff every split value
+ satisfies rho_S(S_i) >= (122 - S_i)/70.  For i = 2 this forces S2 = 209/2; for i = 0, 1, 3, 4 the split-value function x -> rho(x) is an
+ exact PL function on the window of S_i, and {x : rho(x) - (122 - x)/70 >= 0} is computed exactly from its break points and zeros: the
+ intervals [7262/71, 1231/12], [3727/36, 1659/16], [7716/73, 427/4], [1289/12, 1864/17].  a*(S) = 1/70 is re-computed at the two extreme
+ corners of B*; points just outside B* give a*(S) < 1/70 (controls).                                                               QED
+ Remarks.  The lower ends come from (S0 - 102) >= (122 - S0)/70, (S1 - 103)/2 >= .., (S3 - 105)/3 >= .., (S4 - 107)/2 >= ..; the upper
+ ends are the W* ends except for S4 ((110 - S4)/2 >= (122 - S4)/70).  The binding pair is the analogue of E6's (p45, p1) pair at 81/2:
+ the adjacent A1 corner E4&E5 and A2 corner p1, one level apart, with orders 1/2 and 1/2 and the gap 122 - 104.5 = 17.5 to the top column.
+
+==========================================================================================================================================
+5. THE LOCATED BOUND (the E7 lem:E6Ilocated)
+==========================================================================================================================================
+LEMMA LOC.  Let S in B* (e.g. S_opt), the band [113, 116], t_D = 8, and assume the inputs of section 1.
+ (a) For every row b in {1, 1', 2, 2', 2'', 3, 3', 4} and every h with -1/70 < Re h < 0 there is K_b(h) < oo, independent of t, locally
+     bounded on the strip, such that for all t >= 8
+        |Rem_b(t; h)| <= K_b(h) t sup_{L >= 102} e^{-(a L + rho_S(L)) t},      a = -Re h.
+ (b) Equivalently |Rem_b(t; h)| <= K'_b(h) t e^{-c_S(a) t} |kappa_C^h(X(t))|, K'_b = K_b e^{phi_C Im h}, phi_C = -67 pi/12; and c_S(a) > 20 a
+     iff a < a*(S) = 1/70.
+ (c) rho_S, a*(S), c_S(a) are those of sections 3-4; min rho_S = 1/4; c_S(a) = 1/4 + 5a/2 on the strip; no S in W* has a*(S) > 1/70.
+ In particular, for -1/70 < Re h < 0: |Rem_b| <= K'_b t e^{-c t} |kappa_C^h| with c = c_S(a) >= 1/4 and c > 20 |Re h|.
+
+PROOF OF (a).  By (H-split), Rem_b = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b, a sum of at most 380 + 372 + 1 terms over all rows,
+their number independent of t >= 8 and of S in W* (H-rep).  For S in B* (a subset of W*) every region lies in the usable range of its corner
+chart (w5-rep B2b on W*; re-checked at S_opt, loc-a A1), Lemma REST holds (W*), and the chart handovers of the rest are compatible
+(S1 >= 3727/36 > 103 + 1/4, S2 = 104 + 1/2).  It suffices to bound each term by a constant (depending on h, not on t) times
+t sup_L e^{-(aL + rho_S(L)) t}.  Throughout:
+ (F1) |e^{h ell}| = e^{-a Re ell} e^{-Im h Im ell} <= Lambda(h) e^{-a Re ell} on Gamma*_b, with the LIFT FACTOR
+      Lambda(h) := e^{|Im h| (|phi_C| + (257/24 + 0.012) pi)}   (heights of w5-rep F6; E6: |phi_C| + 47 pi/6).
+ (F2) A term located at points of level L with integrand bounded by K e^{-r(L) t}, r >= rho_S on the levels it occupies, integrated along a
+      path of length l contributes at most K Lambda(h) l sup e^{-(aL + rho_S(L)) t}.  Lengths: a run lies in one region, of width <= 11 t
+      (all regions but B_p6 are bounded; the band is 3t wide); vertical moves <= 2 pi (F5); so every piece except the runs to +oo has length
+      <= 12 t for t >= 8.  Points of the C pieces below level 102 (Re ell >= 102 t - 0.112, loc-b B4) are charged to L = 102 with the extra
+      factor e^{0.112 a}.
+ (T1) CROSSINGS.  By Lemma TAILS (w5-rest; the ray-integral consequence), |tau_sigma| <= |e^{h ell_sigma}| (N D_top(y_p)/(r_top - Re h) +
+      N' D_bot(y_{p+})/(r_bot + Re h)), y at the level S_i.  The model variables lie in the ranges of the bounds for all t >= 8: at S_opt
+      (loc-a A7: tops y >= 1/2 (A1), y >= 2 (A2), |lambda_C| >= 4 (C); bottoms y <= 7/50 (A1), 1/16 (A2), 1/64 (A3)) and on the whole box B*
+      (loc-a A7, with the wider certified ranges A1 bottom y <= 1/5, A2 bottom y <= 1/8; the worst case is p7 at S3 = 427/4, y <= e^{-2}),
+      where D_top <= K y^{-r_top} and D_bot <= K y^{r_bot} (loc-b B5: A1 top (2y)^{-1/2}; A2 top y^{-1/3}/(9 (1 - 2^{-1/3})); C top 2.68/y;
+      A1 bottom (50/11) y on y <= 7/50, 10 y on y <= 1/5; A2 bottom (0.425 + 0.57) y^{1/2} on y <= 1/16, (3/2 + 1.8337) y^{1/2} on y <= 1/8;
+      A3 bottom (0.074 + 2/9) y^{1/3}).  So |tau_sigma| <= K Lambda(h) (1/(r_top - Re h) + 1/(r_bot + Re h))
+      e^{-(a S_i + r_sigma) t} with r_sigma the crossing-tail rates, which are terms of rho_S(S_i).  On the strip r_top - Re h >= 1/3 and
+      r_bot + Re h >= 1/3 - 1/70 = 67/210 (loc-b B6).  At 113 and 116 only the E5&E6 top and p6 bottom tails occur (the band side is the pure
+      slope, (H-split)).
+ (T2) REST PARTS (pieces in B_p, p != C, and band pieces): E_P^rest = int_P Lambda^h (omega^rest_p(gamma) - s_p d ell) = int_P Lambda^h eps d ell,
+      |eps| <= K(gamma) K0 sum_{A} e^{-r_A(L) t} (Lemma REST; vertical segments on split lines included), i.e. rate = the rest rate of the
+      region, a term of rho_S; (F2).  The last runs (and the U-turn runs to +oo) in B_p6: the rest rate there is (L - 105)/3 (cubic; the
+      quadratic, base and extra-term rates are larger), increasing, so int_{116 t}^{oo} e^{-a x} e^{-((x/t) - 105) t/3} dx <=
+      3 e^{-(116 a + 11/3) t} <= 3 e^{-(116 a + rho_S(116)) t}, uniformly in a >= 0.  B_C: the rest vanishes on the start runs (root alpha_3)
+      and cancels on the 28 paired C-turns; the label-3 connector on S0 (length <= 2 pi) has rate min(103 - S0, S0 - 101.5) >= rho_S(S0).
+ (T3) CORNER PARTS (pieces in B_p, p in {E2&E1, E4&E5, p1, p7, E5&E6, p6}).  In the exact chart the corner part is omega^mod_p(gamma) at
+      lamEx_p = lambda e^{theta_p} plus d Phi_gamma (Phi = 0 at the A1 corners) (H-LR7D4).  With P^ex the image of P (log lamEx = ell -
+      log kappa_p + theta_p(ell)), P^natural = P^ex plus the connectors at its split ends, and lambda^h = lamEx^h e^{-h theta},
+        E_P^cor = kappa_p^h [ int_{P^ex} lamEx^h (e^{-h theta} - 1) omega^mod(lamEx) - sum_conn int_conn lambda^h omega^mod + int_P lambda^h d Phi_gamma ].
+      (i) theta-term: |e^{-h theta} - 1| <= |h| Theta_p e^{|h|/3} and |lamEx^h| <= |lambda^h| e^{|h|/3} (Tier S: Theta_p <= 0.3151, 0.2571,
+          0.2097, 0.2883, 0.1855, 0.2727 < 1/3 on the usable ranges); omega^mod = w(lamEx) dlog lamEx, dlog lamEx = (1 + theta') d ell with
+          |theta'| <= 2 ThetaC_p <= 2/3 (Cauchy, usable ranges).  The model density w is bounded by a constant C_mod(m) on every point at
+          log-distance >= m > 0 from the model critical values (a holomorphic function of log lamEx off them, periodic in Im, tending to the
+          slopes at both ends by Lemma TAILS; near a critical value |w| ~ (distance)^{-1/2}).  CONDITION (D): the true obstacle of p sits at log lamEx* - theta_p(obstacle), so a point at
+          distance d from all obstacles of p is, in the model plane, at distance >= d - 2 thetaBound_p from the model critical values.  The
+          runs are at distance >= 3.10 from the obstacles (w5-rep B3), and the split lines bounding B_p at distance > 2 thetaBound_p for all
+          t >= 8: certified on the whole box B* (loc-a A7: minimum 0.6137 for p7 against S3 = 427/4, > 2 x 0.2883 = 0.5766; at S_opt the
+          minimum margin is 1.2804 - 0.5142 = 0.766, E4&E5 against S1; all distances increase in t).  So on all runs and vertical segments
+          the density is bounded by C_mod := C_mod(m), m = the margin of (D) (>= 0.037 on B*, >= 0.766 at S_opt; the runs: >= 3.10 - 2/3),
+          independent of t.  On a start run the image starts at the model critical value (exactly: D3 (a)) and
+          |w| <= C |lamEx - lamEx*|^{-1/2} there (simple critical point; ell -> log lamEx is biholomorphic as |theta'| < 1), which is
+          integrable.  Hence the theta-term is <= (5/3) |h| e^{2|h|/3} C_mod Lambda(h) (12 t + C_start) sup_P e^{-(a L + r(Theta_p)(L)) t}, and
+          r(Theta_p) >= rho_S on the region.
+      (ii) connectors (split ends): the segment from log lambda(end) to log lamEx(end) = log lambda(end) + theta(end) has log-length
+          <= thetaBound_p and, by (D), stays at distance >= d - 2 thetaBound_p > 0 from the model critical values (bounded density):
+          <= C Theta_p(end) e^{|h|/3} Lambda(h) e^{-a S_i t}, rate r(Theta_p)(S_i) >= rho_S(S_i).  There is no connector at a start.
+      (iii) Phi-term (p1, E5&E6, p6), by parts: int_P lambda^h d Phi = [lambda^h Phi]_{ends} - h int_P lambda^h Phi d ell (Phi single-valued
+          along P), so |kappa_p^h int_P lambda^h d Phi| <= (2 + 12 |h| t) N(gamma) Lambda(h) sup_P e^{-(a L + r(PhiBar_p)(L)) t}, and
+          r(PhiBar_p) >= rho_S on the region.  (Only |Phi| is used; Cauchy bounds for Phi near the critical values are not needed.)
+      (iv) THE LAST RUNS at p6 (and the U-turn runs to +oo): split at L_1 = 122 + 1/2.  On [116 t, L_1 t] as in (i)-(iii) (length 6.5 t).
+          Beyond L_1 (y >= e^{t/2}): the corner form has slope 0 at the A3 top and |w(lamEx)| <= (sum|c_i|) Kw y^{-1/4}, Kw <= 0.1104
+          (loc-b B2, from d3a3-c (a)); Theta_p6 <= 10 delta^4 (B3); so the theta-term integrand is <= K(h) e^{-a x} delta^4 e^{-(x - 122 t)/4}
+          and contributes <= 4 K(h) Lambda e^{-(a L_1 + 4 + 1/8) t} <= 4 K(h) Lambda e^{-(a L_1 + rho_S(L_1)) t} (rho_S(122.5) = 4).  The
+          Phi-term by parts: the stored PhiBar_p6 has a non-decaying term 0.722 delta^4 (from min|u| >= 1), which would give |h|/a; instead
+          the certified decaying bound |Phi_ij| <= KPhi delta^4 y^{-1/4}, KPhi = 0.8576 <= 1, for y >= e^{t/2} (loc-b B1: from |c1| <=
+          0.36111 delta^4, |c2| <= 0.0909 delta^8/y + .., thetaBound 0.27273 and the A3 root bounds |u| >= |lam|^{1/4} - 1/4, |u| <=
+          1 + |lam|^{1/4} of d3a3-c) gives |h| int_{L_1 t}^{oo} |e^{h ell}| |Phi| d ell <= 4 |h| N(gamma) Lambda e^{-(a L_1 + 4 + 1/8) t}, and the
+          boundary term at +oo vanishes (Re h < 0).  All constants are uniform in a in (0, 1/70): no factor 1/a or 1/|h| arises.
+ (T4) C PIECES (the starts at C+- and the 29 C-turns: folded runs from S0 to the critical value and back, the small loops, the
+      connectors on S0).  The corner part is (1/2)<gamma, alpha_3> <alpha_3, dX'>, <alpha_3, dX'> = dlog(w3^2/Q3) - dL; in the chart zeta =
+      w3/r the true dlog(w3^2/Q3) is the model form at lamEx = 1 + r^2 - r (zeta + 1/zeta) = lambda_C - Delta_C(w3) (exact).  So E_P^cor/
+      ((1/2)<gamma, alpha_3>) is the sum of:
+      (i) the Delta-term int lamEx^h ((1 + Delta/lamEx)^h - 1) 2 dzeta/zeta: |(1 + x)^h - 1| <= 1.01 |h| |x|, |x| <= DeltaBar/0.89 (|lamEx| >=
+          0.89, loc-b B4); the log-length of the lift is <= 36.52 + 2.17 log(s/77.04) + 1/4 + 2 e^{-t} <= 7 t (w5-rest M5; s <= e^{(S0 - 102 +
+          1/2) t + 1}); so <= 16 |h| t Lambda sup e^{-(a L + r(DeltaBar)) t}, r(DeltaBar) = 3/2 >= rho_S on B_C;
+      (ii) the L-term, by parts: int_P Lambda^h dL = [Lambda^h (L - L0)]_{ends} - h int_P Lambda^h (L - L0) d ell, |L - L0| <= LBar(|w3|)
+          (d3-node, on the chart), L0 = log(sigma2 sigma4 sigma7) constant; length of the piece in ell <= (S0 - 102) t + 1 <= t; so
+          <= (2 + |h| t) Lambda sup e^{-(a L + r(LBar)(L)) t}, r(LBar) = 103 - L >= rho_S on B_C and on S0;
+      (iii) the critical-point shift: P^natural starts at the model critical point zeta = +-1, the true lift at zeta_c, |zeta_c -+ 1| <=
+          2 e^{-t} (w5-rest M1); the model form 2 dzeta/zeta is regular there: <= (16/3) e^{-t} Lambda e^{0.112 a} e^{-102 a t}: level 102, rate 1;
+      (iv) the end connector on S0: |lambda - lamEx| = |Delta_C|: <= 3 DeltaBar Lambda e^{-a S0 t}, rate >= 3/2.
+      The rest on the C pieces: (T2).  (These pieces need |zeta| >= 3/4 along the lifts and the identification with the upper root above
+      |lambda_C| = 2: MAJOR-2, w5-rest M1-M5; MAJOR-1, w5-rep.)
+ (T5) BAND PIECES (a run across [113, 116] at the E5&E6 run's height and a vertical segment on 116, no event, V_P = 0): E_P = int_P Lambda^h
+      (<gamma, dX'> - s_band d ell) = int_P Lambda^h (eps_q + eps_rest) d ell with |eps_q| <= K_band(gamma) 2 e^{-(L - 110) t/3} (H-band) and
+      eps_rest the other arms (Lemma REST, band); length <= 3 t + 2 pi: <= K Lambda (3 t + 2 pi) sup_{[113, 116]} e^{-(a L + (L - 110)/3) t}.
+ (T6) r^J_b = kappa_C^h (c+_b rho_+ + c-_b rho_-): |rho_+| <= C_rho(h) |Q3| (1 + |x3|), rho_- = rho_+ + 2 pi i (F - 1), |F - 1| <= C_F(h) |Q3|
+      (LR7/a2 Lemma E7-plateau; |Q3| = delta, |x3| <= t + 1): |r^J_b| <= (|c+_b| + |c-_b|)(C_rho + 2 pi C_F)(t + 2) e^{-t} |kappa_C^h|, level 102,
+      rate 1 (|kappa_C^h| = e^{-phi_C Im h} e^{-102 a t} <= Lambda(h) e^{-102 a t}).
+ Summing the finitely many terms gives (a), with
+   K_b(h) = Lambda(h) e^{0.112 a} x [ sum_sigma C_sigma (1/(r_top - Re h) + 1/(r_bot + Re h)) + sum_P ( C_rest,P (12 + 3) + (5/3) |h| e^{2|h|/3}
+            C_mod,P (12 + C_start) + C e^{|h|/3} + N_P (2 + 12 |h|) + (last runs) 4 (5/3) |h| e^{2|h|/3} N_P Kw 10 + 4 |h| N_P KPhi
+            + (C pieces) (16 |h| + 2 + |h| + 16/3 + 3) C_C,P ) + C_band (3 + 2 pi) + (|c+_b| + |c-_b|)(C_rho(h) + 2 pi C_F(h)) 3 ],
+ where the C_* are constants independent of t and h (coefficient norms N(gamma), K(gamma) K0 of Lemma REST, K_band, the tail constants of
+ loc-b B5, C_mod, C_start, the d3-node and MAJOR-2 constants).  LOCAL BOUNDEDNESS: Lambda(h), |h|, e^{2|h|/3} are continuous; 1/(r_top - Re h)
+ <= 3 and 1/(r_bot + Re h) <= 210/67 on the strip; C_rho(h) and C_F(h) are locally bounded on {Re h <= 0}: with |Q3| <= e^{-8},
+ |(-h)_k/k!| <= prod_{j < k} (|h| + j)/(j + 1) and psi(k - h) holomorphic for Re(k - h) >= k >= 1, the series sum_{k >= 1}
+ |(-h)_k/k!|^2 |Q3|^{k - 1} (|x3| + 2|psi(k + 1)| + 2|psi(k - h)|)/(1 + |x3|) converge uniformly on compact sets.  So K_b is finite,
+ independent of t, and locally bounded on {-1/70 < Re h < 0}.  (As in E6, the constants are not evaluated; only finiteness and
+ t-independence are used.)
+PROOF OF (b).  e^{-a L t} = e^{-102 a t} e^{-a (L - 102) t} and sup_{L >= 102} e^{-(a (L - 102) + rho_S(L)) t} = e^{-c_S(a) t} (the infimum is
+attained, section 3.4); |kappa_C^h| = e^{-phi_C Im h} e^{-102 a t} (<varpi_C, X(t)> = 102 t + i phi_C, e7-corners.m).  The second statement:
+section 3.4.  (c): sections 3-4.                                                                                                         QED
+ FOR THE IDENTIFICATION (D6, not this task): the hypothesis of the E7 lem:E6Iident (b) holds on E = {-1/70 < Re h < 0} with m = 1 and
+ c = c_S(a) = 1/4 + 5a/2 > 20 a; also min(c, 1) > 20 a (a < 1/70 < 1/20), and E lies in Omega (min |h| over P_J = 1/3, D2 (e)).
+
+==========================================================================================================================================
+6. CERTIFIED CHECKS (scripts, logs, counts, controls) AND RUN HISTORY
+==========================================================================================================================================
+ loc-lib.wl (0c5431b4)  check framework; exact PL arithmetic (break points, Min/Max/Plus, restriction, concatenation, conversion from
+                        expressions with Min, Max, Piecewise); the structural rate engine of section 2 (with the P - 1 rule and the records).
+ loc-a.wls (66d285c8)   logs/loc-a.log (4f854cd5): 65 passed = 41 checks + 24 controls, ALL CHECKS PASSED (28 s).
+   A0 the 11 input hashes; A1 corner data (levels, own rates, Puiseux orders) against e7-corners.m, rep.m, tails; S_opt in W*; every region
+   in the usable range of its chart, B_C in the node chart; the band; the chart handovers of the rest; A2 the 11 majorant rates = leading-
+   form rates (exact PL), bounded heads with arguments of rate >= 0; A3 the tail rates (order x distance), w5-rest's rest rates = min of
+   the tail rates of the other arms (every region), the 32 extra terms meeting the regions of S_opt dominated; A4 rho_S per region, the
+   split values with their binding terms, lower semicontinuity, positivity, the last slope; A5 a* = 1/70 only at 209/2, min rho = 1/4,
+   the values at the lines and levels, c_S(a) as a PL function, c_S(a) > 20a on [0, 1/70) and = at 1/70, c_S >= 1/4; A6 a*(S) <= 1/70 on
+   W* (exact algebra), the box B* (exact intervals, h >= 0 on them), a* = 1/70 at its extreme corners; A7 the twelve crossing-tail ranges at
+   S_opt and on the whole box B* for all t >= 8, the obstacle distances at S_opt (>= 1.280 at t = 8, increasing in t), condition (D) on the
+   whole box (distance > 2 thetaBound_p at the corners of B*, t-coefficients >= 1/4); A9 data/loc.m written and re-read.
+   CONTROLS (each a false claim, refuted): a majorant term delta y^2 added changes the E2&E1 rate; a negative coefficient and an unbounded
+   denominator are refused by the engine; S2 = 104.6 and the halfway S1 = 103.5 give a* < 1/70; c_S(1/70) > 20/70 is false; a cubic top
+   order 1/2 is not the rest rate of B_p7; plGeq refutes a decreasing last piece; a slope -1 term on [116, oo) gives infimum -oo; S2 = 105
+   and S0 = 102.2 are outside W*; ep^2 zz^2 added to LBar changes the L-term rate; with the S2 value replaced by 1, a* > 1/70; a wrong hash
+   prefix; a wrong own rate of p6; B_E2&E1 up to 103.7 outside the E2&E1 chart; S0 = 7262/71 - 1/1000 and S4 = 1864/17 + 1/1000 give
+   a* < 1/70; the p1 bottom range fails at S2 = 104.9; the obstacle distance is < 1 at S2 = 104.8; the term 104 - L on [103 + 2/3, 104.5]
+   is not dominated by the rest; a split value above a side limit is detected; the crude distance bound 1 fails on the box (p7, 0.6137);
+   the A1 bottom range 7/50 does not suffice on the box (p7 at S3 = 427/4).
+ loc-b.wls (980ab5f4)   logs/loc-b.log (93e844ef): 35 passed = 23 checks + 12 controls, ALL CHECKS PASSED (2 s).
+   B0 18317/10^6 >= e^{-4}, 36788/10^5 >= e^{-1}; B1 the p6 top-decay bound (c1 = c1max delta^4, c2 = sum C delta^a y^{-b} with a >= 8,
+   b >= 1 reconstructed exactly; m0 >= 2.539, e^{thetaBound/4} <= 1.0706, A1c = 0.4288, X1, X2 <= 1/2, KPhi = 0.8576 <= 1, monotonicity);
+   B2 Kw = 0.1104 <= 1/8; B3 Theta_p6 <= 10 delta^4 (y >= 1); B4 nu at |lambda_C| = 2 <= 1.000682 (d3-node nuAtLam0), |w3| <= 3.0248
+   (|lambda_C| <= 2), <= 1.51 |lambda_C| (>= 2), the lowest level 102 t - 0.112, |w3| <= 3.4 e^{(L - 102) t}, |lamEx| >= 0.89; B5 the tail
+   constants (also on the wider ranges A1 bottom y <= 1/5, A2 bottom y <= 1/8 used on the box); B6 the strip factors.
+   CONTROLS: 18315/10^6 >= e^{-4} refuted; the root bound does not apply from level 122 (m0 < 2); A1 top 4y - 1 >= 3y fails; sharpness: KPhi <= 0.85, Kw <= 1/10, |w3| <= 3.02, shift <= 0.1, |lamEx| >= 0.9, 2/(1 - 28/50) <= 4.5,
+   Theta_p6 <= 9 delta^4, m0 >= 3 all refuted; the A3 bottom tail does not converge at Re h = -1/2.
+ loc-c.wls (0221bcb0)   logs/loc-c.log (3a4cb9c2): NUMERICAL SANITY, not proof: 4 passed = 2 checks + 2 controls (section 2).
+ data/loc.m (4dda062a)  S_opt, regions, the region terms (PL), rho_S per region, the split values with all terms, the candidates, a*,
+                        c_S (lines, PL), the majorant rates (regions, usable ranges), the optimal box, a* of the halfway splits, the input hashes.
+ Exploration and inspection (no checks): insp1-6.wls, loc-x.wls (logs/insp*.log, logs/loc-x-run*.log).
+ RUN HISTORY (failed runs kept; no check weakened):
+  - loc-x run1 aborted on the C chart: DeltaBar contains a factor (prod(1 + X_i) - 1) written as -1 + (...); the engine refused the -1
+    (correct behaviour); the rule r(prod(1 + X_i) - 1) = min_i r(X_i) was added (proof in section 2), run2 complete.
+  - loc-a run1 (logs/loc-a-run1-before-extra-controls.log): passed 52 = 39 checks + 13 controls; then nine controls were added (run2,
+    logs/loc-a-run2-before-condition-D.log: 61 = 39 + 22).  Re-reading the report I found that my first connector argument needed
+    distance > 1 = 3 x 1/3, which holds at S_opt (1.280) but not on all of B* (p7 against S3 = 427/4: 0.6137); the correct requirement
+    is distance > 2 thetaBound_p (condition (D), section 5 (T3)), now certified on the whole box (run3, logs/loc-a-run3-before-box-tails.log:
+    63 = 40 + 23); the crossing-tail ranges were then also certified on the whole box with the wider ranges of Lemma TAILS (final
+    logs/loc-a.log: 65 = 41 + 24).  data/loc.m is byte-identical in all runs (4dda062a).
+  - loc-b run1 (logs/loc-b-run1-FAIL-c2-exponent-sign.log): 2 FAILED, correctly: my extraction of the y-exponent of the c2 majorant had the
+    wrong sign (a script bug, caught by the exact reconstruction check); with the wrong sign the X2 part of KPhi came out larger (KPhi =
+    0.8576 either way to 4 digits).  Fixed (comment in the script); run2 (logs/loc-b-run2-before-box-tails.log: 33 = 21 + 12) added the
+    sharpness controls; the final logs/loc-b.log adds the constants of the wider tail ranges (35 = 23 + 12).
+  - loc-c run1 (logs/loc-c-run1-printing.log): passed 3 = 2 + 1; only the printing of numbers and the second control were changed.
+ RE-RUNNING (Git Bash, from this folder): bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 loc-a.wls > logs/loc-a.log 2>&1
+   (argument nowrite suppresses data/loc.m); ... 300 loc-b.wls > logs/loc-b.log 2>&1; ... 540 loc-c.wls > logs/loc-c.log 2>&1.  The scripts read
+   the project and the other agents' folders by absolute path and locate this folder from First[$ScriptCommandLine].
+
+==========================================================================================================================================
+7. NOT ESTABLISHED HERE / OPEN
+==========================================================================================================================================
+ - (H-split) is w5-split's (in progress when this report was written; its scripts use the same structure).  The located bound is stated
+   for the splitting in the form prescribed by the brief.
+ - The constants K_b(h) (and C_mod, C_start, K0) are not evaluated, as in E6; finiteness and t-independence are proved.
+ - The label identifications (I1), (I2) (w5-rep O1) remain inputs of the bookkeeping/splitting; the bound itself uses only label-free
+   magnitudes (section 1).
+ - The optimal box is computed for the bookkeeping of this rate function (as E6's "no split set does better in this bookkeeping"); a
+   different decomposition (e.g. moving a crossing term into an adjacent region's chart) is not considered.
+ - The identification and continuation (D6, lem:E6Iident for E7) is another task; section 5 states what it receives.
+
+==========================================================================================================================================
+8. FINDINGS
+==========================================================================================================================================
+ F1 (E7) a* = 1/70 is optimal and binds at the E4&E5/p1 split (the analogue of E6's 1/22 at the p45/p1 split); the gap of 20 levels to
+    the p6 column makes the E7 strip narrower than E6's.  The band [113, 116] keeps rho_S >= 1 near 114 (rate 1 at 113, 2 at 116), far from
+    binding.
+ F2 (E7) The rates of the FULL stored majorants equal the leading-form rates on every region (11 majorants); the engine makes the step
+    "every term of the leading forms decays at a rate at least rho_S" of E6's proof (which used leading forms) rigorous for E7.
+ F3 (E7) On the last runs at p6 the stored PhiBar_p6 does not decay as y -> oo (its term 0.722 delta^4 comes from min|u| >= 1); a decaying
+    bound KPhi delta^4 y^{-1/4} (KPhi <= 1, y >= e^{t/2}) is certified here (loc-b B1) and used for the Phi term; the theta term uses the A3
+    top decay of the model density.  So no factor (1 + |h|)/|h| is needed.
+ F4 (E6 text, lem:E6Ilocated proof, last run) "integrate by parts ... for f with f' integrable": the integrability of f' on the infinite
+    run is not shown by the stored bounds.  For the theta-term it follows from the decay of the model density at the top (y^{-1/3} for
+    A2), which the text does not mention; with that decay the direct estimate already converges uniformly in a (factor 1/(r_top + a)).
+    For the Phi-term at p5 the stated bound PhiBar_p5 = delta^3/min(1/2, (2y/3)^{1/2})(1 + O(delta)) tends to the constant 2 delta^3 as
+    y -> oo, so neither |Phi| nor (via Cauchy) Phi', Phi'' is shown to decay; the true Phi_gamma = sum c_i log(1 + c/(s v_i)) does decay
+    (v_i ~ y^{1/3}), but a bound saying so is needed (the E7 analogue is loc-b B1).  E6's conclusions are expected to stand; the step needs
+    the decaying bound.
+ F5 (E6 text, lem:E6Ilocated proof, "The pieces at C ... |E_P| <= K |kappa_C^h| delta, the location 38 with rate 1") is imprecise: LBar ~
+    delta |w3| grows along the folded runs, and the boundary term of the L-term at the S0 end is |Lambda^h| LBar(S0) ~ e^{-38.5 a t - t/2},
+    not O(delta |kappa_C^h|).  It is located at S0 with rate 39 - S0 = 1/2, which E6's rho_S(S0) = 1/2 already contains (the tail rate of the
+    arm 12), so E6's located bound and a* = 1/22 stand.  For E7 the C-piece terms are charged at their levels with r(LBar) = 103 - L.
+ F6 (E7) w5-rest's chart handovers (cubic at 103 + 1/4, quartic at 104 + 1/2) are compatible with every S in B* (S1 >= 103.528, S2 = 104.5);
+    the extra term 104 - L would NOT be dominated on [S1, S2] without the handover (control in loc-a).
+
+==========================================================================================================================================
+9. FILES (E7D5/w5-loc; sha256 prefixes)
+==========================================================================================================================================
+ REPORT.txt (this file); SHA256SUMS.txt (full hashes); loc-lib.wl 0c5431b4; loc-a.wls 66d285c8; loc-b.wls 980ab5f4; loc-c.wls 0221bcb0; data/loc.m 4dda062a;
+ logs/loc-a.log 4f854cd5, logs/loc-b.log 93e844ef, logs/loc-c.log 3a4cb9c2; development logs logs/loc-a-run1-before-extra-controls.log,
+ logs/loc-a-run2-before-condition-D.log, logs/loc-a-run3-before-box-tails.log, logs/loc-b-run1-FAIL-c2-exponent-sign.log,
+ logs/loc-b-run2-before-box-tails.log, logs/loc-c-run1-printing.log, logs/loc-x-run1.log, logs/loc-x-run2.log; inspection insp1-6.wls,
+ loc-x.wls, logs/insp1-6.log.

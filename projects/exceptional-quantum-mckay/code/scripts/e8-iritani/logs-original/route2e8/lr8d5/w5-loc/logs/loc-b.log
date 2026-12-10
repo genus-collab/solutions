@@ -1,0 +1,87 @@
+[tc-launch] running loc-b.wls with args {} under a hard limit of 300 s
+loc-b.wls  Sun 18 Oct 2026 11:48:08  (w5-loc, D5: the exact inequalities of the located bound)
+
+=== B0. inputs (full sha256) and certified constants   [0.9 s, 90 MB]
+  local-p7.m     1fc590898df9a48e0de721a484696bdac0182fffc37ee4a6f794d365479d4d88  ok
+  local-p7-top.m acc8a8b39221740603ca5085b87d152bab1c3e6b6aa8d9a07e4305b7d0ad40b7  ok
+  local-C.m      e16101a3ac9203dc36d2c323f150d335013f529ac99c4ea9afbf937d2d64905a  ok
+  local-base.m   6d54d185f96071458a0524b869cadf168a1a16faa46a8c5377d10ab2997801f8  ok
+  d12.m          0c72a3bdd17c198e8f2b45af1eeee22a2efa195a6ee81da479e79b73e9f8d305  ok
+  tails.m        607d479864fe32b4ae41b94af129cd42a342f100ff0b87db560bbf912ef3785e  ok
+  major2.m       da0e47f87ffe863f9d7813beea08b979f7eabe5a9bb318872eaad293bae2e3c5  ok
+  rep.m          5e4485c1bf45a3cdd4583ee044d79bb3814d32c98fef37d015221c7dbd6ebb40  ok
+PASS  every input has its full sha256 of record
+PASS  the records are certified (LR8D4 chart files CERTIFIED-LOCAL; tails.m, major2.m CERTIFIED; rep.m CERTIFIED)
+PASS  eB = 18317/10^6 >= e^{-4} (eB times a lower partial sum of e^4 is >= 1), hence e^{-t/2} <= eB and delta = e^{-t} <= eB^2 for t >= 8
+PASS  CONTROL detected: 18315/10^6 >= e^{-4} is refuted (18315/10^6 times an upper bound of e^4 is < 1)
+PASS  the log enclosures are consistent: logLo(4) <= log 4 <= logHi(4) brackets the interval of rep.m (width < 1e-12)
+
+=== B1. the last runs at p7 (levels L >= L1 = 210 + 1/2, y = |lambda_p7| >= e^{t/2}), all t >= 8   [2.5 s, 129 MB]
+  Theta_p7 = (125052463009701534065183298219*delta)/100000000000000000000000000000 + (13000911*delta^2)/10000000 + (57754189*delta^3)/10000000
+PASS  Theta_p7 does not depend on y (theta_p7 = log(lambdaS/lambda_c(t)) is constant along the fibre) and is A1 delta + A2 delta^2 + A3 delta^3 with A_i > 0
+  Kth = 1.25096 (Theta_p7 <= Kth delta for t >= 8);  stored thetaBound = 0.000419851
+PASS  Theta_p7 <= Kth delta with Kth <= 1.2510 for all t >= 8, and Kth eB^2 <= thetaBound (the stored t-independent bound is the value at t = 8)
+PASS  CONTROL detected: claim 'Kth <= 1.2509' fails (sharpness: Kth = 1.25096)
+PASS  on the last runs y >= e^{t/2} >= e^4 >= 54 and the model variable |lam| = y e^{Re theta} >= y (1 - thetaBound) >= 32, so |lam|^{1/5} >= 2: the A4 top tail of Lemma TAILS applies
+PASS  Lemma TAILS (tails.m): A4 top |w - 1/5| <= 1/(25 (y^{1/5} - 1)) and, for y >= 32, <= 2/(25 y^{1/5})
+  Kw = 0.0800067:  |w(lamEx) - 1/5| <= 2/(25 |lam|^{1/5}) <= Kw y^{-1/5}
+PASS  Kw = (2/25) e^{thetaBound/5} <= 801/10000: on the last runs the model density of the corner form (slope 0 at the A4 top, traceless coefficients) is <= (sum |c'_i|) Kw y^{-1/5}
+PASS  PhiTop (local-p7-top.m): |phi_i - c| <= Ktop delta y^{-1/5} for y >= Y0 = 32, Ktop <= 0.73810352; Y0 <= e^4 <= y on the last runs, so the traceless Phi term obeys |Phi_gamma| <= N(gamma) Ktop delta y^{-1/5} there
+PASS  the integral identity int_{L1 t}^oo e^{-a x} e^{-(x - 210 t)/5} dx = e^{-(a L1 + 1/10) t}/(a + 1/5) (L1 = 421/2), hence <= 5 e^{-(a L1 + 1/10) t} uniformly in a >= 0
+PASS  CONTROL detected: claim 'the A4 top root bound applies from the level 210 (y >= 1)' fails: there |lam| >= e^{-thetaBound} < 32
+PASS  CONTROL detected: claim 'Kw <= 2/25' fails (sharpness: the factor e^{thetaBound/5} > 1)
+PASS  CONTROL detected: claim 'Theta_p7 <= (5/4) delta' fails (A1 = 1.2505.. > 5/4)
+
+=== B2. the C pieces (the starts of labels 1, 6 and the 56 C-turns)   [3.4 s, 155 MB]
+  KDelta = 4.32307 (|Delta_C| <= KDelta e^{-3t/2}, local-C.m);  nu(2) = 1.00068;  kap0 = 0.0369759 (|lambda*_t - 1| <= kap0, major2.m)
+PASS  the node constants: KDelta = 432307/10^5, nu(|lambda_C| = 2) <= 1.000682 (N2 (b), Lam0 = 2), |zeta| >= 3/4 on every C piece (major2.m rhoMin), Kc = 2 (|zeta_c -+ 1| <= 2 e^{-t})
+  |w3| <= 3.02478 where |lambda_C| <= 2
+PASS  |w3| <= 3.025 on the C pieces where |lambda_C| <= 2, and |w3| <= |lambda_C| + nu <= (151/100) |lambda_C| where |lambda_C| >= 2
+PASS  |lambda_C| >= (1 - kap0)(1 - eB/100) >= e^{-1/25} on every C piece, so Re ell >= 199 t - 1/25 (the lowest level of the C pieces)
+PASS  hence |w3| <= (16/5) e^{(L - 199) t} on every C piece (3.025 e^{1/25} <= 16/5 and 151/100 <= 16/5) and |w3| >= (3/4) e^{-t/2} (w5-rest M4)
+PASS  |lambda^ex| = |lambda_C - Delta_C| >= 24/25 on every C piece
+  |Delta_C/lambda^ex| <= 0.0000275937,  X = x/(1 - x) <= 0.0000275944
+PASS  X := |x|/(1 - |x|) <= 3/10^5 for x = Delta_C/lambda^ex, so |(1 + x)^h - 1| <= |h| X e^{|h| X} with X <= 3/10^5 (E7 m3)
+  log Send >= 4.34429 (exact lower bound; log Send = 4.34429)
+  boxes = 39.8294, Kt = 2.16657, Send = 77.0372;  leg log-length bound at t = 8: 49.6941 (slope 2.34711)
+PASS  the log-length in zeta of each leg of a C piece is <= boxes + 1/2 + Kt ((13/12) t - log Send) <= 7 t for all t >= 8 (linear in t: true at t = 8, slope Kt 13/12 <= 7)
+PASS  the length in ell of every C piece is <= 3 t for all t >= 8 (true at t = 8: bound 21.98 <= 24; slope 7/6 <= 3)
+PASS  the critical-point shift: the model form 2 dzeta/zeta on the segment from +-1 to zeta_c (|zeta| >= 3/4) has integral <= 2 Kc e^{-t}/(3/4) = (16/3) e^{-t}
+PASS  CONTROL detected: claim '|w3| <= 3.02 where |lambda_C| <= 2' fails (bound 3.0247)
+PASS  CONTROL detected: claim '|lambda^ex| >= 0.963 on the C pieces' fails (bound 0.96282)
+PASS  CONTROL detected: claim 'the leg log-length is <= 6 t at t = 8' fails (sharpness of the 7 t)
+
+=== B3. the tail constants at the crossings (Lemma TAILS, tails.m): D(y) <= K y^{-r} at the tops, <= K y^{r} at the bottoms   [3.4 s, 155 MB]
+PASS  the stored tail functions are the ones used: C top (67/25)/y; A1 top (1/2)(4y - 1)^{-1/2}, bottom y/(1 - 4y); A2 top 1/(9 (y^{1/3} - 1)), bottom (1/16) 17y/10 and 57 y^{1/2}/100; A3 top 1/(16 (y^{1/4} - 1)), WIDE bottom (1/12) 3y and 131837 y^{1/3}/100000; A4 bottom (1/64) (1408/1170) y and (15/92) y^{1/4}
+PASS  C top: the certified C constant 2.66875 <= 67/25, range |lambda| >= 4
+PASS  A1 top: 4y - 1 >= 2y for y >= 1/2, so (1/2)(4y - 1)^{-1/2} <= 2^{-3/2} y^{-1/2}
+PASS  A2 top: 2^{1/3} >= 5/4, so for y >= 2, y^{1/3} - 1 >= y^{1/3}/5 and 1/(9 (y^{1/3} - 1)) <= (5/9) y^{-1/3}
+PASS  A3 top: for y >= 16, y^{1/4} - 1 >= y^{1/4}/2, so 1/(16 (y^{1/4} - 1)) <= (1/8) y^{-1/4}
+PASS  A1 bottom: y/(1 - 4y) <= (25/11) y for 0 <= y <= 7/50 (per root; the form twice that)
+PASS  A2 bottom (y <= 1/16): 17y/10 <= (17/40) y^{1/2} and the small roots (57/100) y^{1/2}: D <= (17/40 + 57/100) y^{1/2}
+PASS  A3 WIDE bottom (y <= 1/12): y^{2/3} <= 1/5 (12^2 >= 5^3), so 3y <= (3/5) y^{1/3}: D <= (3/5 + 1.31837) y^{1/3}
+PASS  A4 bottom (y <= 1/64): y^{3/4} <= 2^{-9/2} <= 1/16, so (1408/1170) y <= (1408/1170)/16 y^{1/4}: D <= ((1408/1170)/16 + 15/92) y^{1/4}
+  top constants (K, range): {C -> {2.68`6., 4}, A1 -> {0.3535533905932737309`6., 1/2}, A2 -> {0.5555555555555555556`6., 2}, A3 -> {0.125`6., 16}}
+  bottom constants (K, range): {A1 -> {2.2727272727272727273`6., 7/50}, A2 -> {0.995`6., 1/16}, A3 -> {1.91837`6., 1/12}, A4 -> {0.2382571534745447789`6., 1/64}}
+PASS  CONTROL detected: claim 'A1 top: 4y - 1 >= 3y for y >= 1/2' fails
+PASS  CONTROL detected: claim '2^{1/3} >= 13/10' fails
+PASS  CONTROL detected: claim 'y^{2/3} <= 1/6 for y <= 1/12' fails (12^2 < 6^3)
+
+=== B4. the strip factors and the strip   [3.4 s, 155 MB]
+PASS  Puiseux orders at the lines S0..S6 (top of the lower corner, bottom of the upper corner) are those of rep.m's crossings (C 1/1; A1 1/2 / 1; A2 1/3 / 1/2; A3 1/4 / 1/3; A4 -/1/4): min r_top = min r_bot = 1/4
+PASS  on the splitting strip -1/4 < Re h < 0: r_top - Re h >= 1/4 and r_bot + Re h > 0 at every crossing (factor 1/(1/4 - a), locally bounded on the open strip); on the identification strip a < 17/621: r_bot + Re h >= 1/4 - 17/621 = 553/2484
+PASS  the strip -1/4 < Re h < 0 lies in Omega: max of P_J = (Z/3 u Z/4) minus 0 on Re h < 0 is -1/4 (d12 D2 (e))
+PASS  the last run's A4 top order 1/5: 1/(1/5 + a) <= 5 for a >= 0 (no factor 1/a)
+PASS  CONTROL detected: claim 'the A4 bottom tail converges at Re h = -3/10' fails (r_bot + Re h = -1/20 < 0)
+
+=== B5. the lift factor   [3.4 s, 155 MB]
+  heights (Im ell - phi_C)/pi in {-11/30, 1007/60} + dbar/pi;  phi_C/pi = -113/12;  max dbar = 0.0373237;  H/pi = 6553/250 = 26.2120
+PASS  |Im ell| <= H := (113/12 + 1007/60 + 12/1000) pi on every representative (heights of w5-rep F6, every deviation dbar/pi + the C-turn circles e^{-t/2}/100 <= 12/1000 pi); lift factor Lambda(h) = e^{|Im h| H}
+
+=== B6. data file data/loc-b.m   [3.4 s, 155 MB]
+  written data/loc-b.m (status CERTIFIED), sha256 ec5ef1364ebb10bf93cca6e5963cecedfc585fffe3f97d3c216557970e6f0efc
+PASS  data/loc-b.m re-read: status and constants
+
+=== SUMMARY   [3.4 s, 155 MB]
+  PASS lines: 47 (= 35 checks + 12 detected controls), FAIL lines: 0;  controls: 12 of 12 detected;  run time 3.4000000000000004 s;  max memory 155 MB
+ALL CHECKS PASSED

@@ -1,0 +1,281 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 with rule T) -- RIGOUR REVIEW S2.10, ROLE "core"  (11 Oct 2026, desktop)
+Folder: E8REV/core  (E8REV = <scratch>/scratchpad/e8rev)
+Code reviewed: my copy core/e8-track of E8REV/frozen/e8-track (hashes checked against frozen/SHA256SUMS-e8-track.txt: all OK; the bundle's
+CODE-SHA256SUMS.txt: 32/32 OK).  vt-arith.wl 06132762, vt-core.wl 244e714f, vt-events.wl ee8fb94c, vt-wall.wl 1caa5219 as the brief says.
+All Mathematica runs: through work/e6i/run-wl-par.sh, one kernel at a time, each < 9 min (limit 540 s), judged by its log.  Nothing under
+PROJECT was written; nothing was submitted.  MathLM: no stalls (several other agents' kernels were running; my runs were slower but never silent).
+
+==================================================================================================================================================
+VERDICT: RIGOROUS for the core scope.  No route to a false certificate, no gap needing a code fix.  The unchanged core (vt-arith.wl,
+vt-core.wl) is sound on E8 data: the remainder bound re-derived below for step 1, |M| <= 1824 is exactly the one coded, every rounding goes
+into a radius (a loss of precision shows up as a wider enclosure or a refused Krawczyk test, never as a silent acceptance: tested at 64-100
+bits), and no module on the E8 path uses the exponents, K or the degree outside the coefficient Taylor models, the start's Taylor sums
+(both re-derived, both with the step) and the non-rigorous predictors.  The "all roots" step needs nLab = formal degree = 9; the e7r guard that checks it is present in the
+job and the start and refuses a deg-10 file and a K_9 = 1 file (tested).  Seven findings, all NOTE level (one with a tested one-line
+robustness fix; one on the cost of the radius schedule near t = 0.002-0.004); arguments H1-H6 must be confirmed by a human for the write-up.  Every PASS below is paired with a control that fails.
+==================================================================================================================================================
+
+1. THE CORE ON E8 DATA: THE REMAINDER BOUND, PRECISION (question 1)
+ 1.1 The bound (written argument; the code matches it line by line).
+   E8 data: a_m(t) = sum_{k=-K_m..K_m} B_{m,k} e^{k t}, step st = 1 ("step" -> 1 in data/e8-coef.m), K = (1824, 1625, 1426, 1226, 1025, 823,
+   620, 416, 210, 0), B_{m,-k} = conj B_{m,k}.  Subinterval disc t = tm + rho s, |s| <= 1 (rho = the subinterval length = the disc radius;
+   the decided segment is s in [-1/2, 1/2]).  Then a_m(tm + rho s) = sum_k w_k e^{x_k s}, w_k = B_k e^{k tm}, x_k = k rho.  For complex z:
+     |e^z - sum_{j<=n} z^j/j!| <= sum_{j>n} |z|^j/j! = |z|^{n+1} sum_{i>=0} |z|^i/(n+1+i)! <= |z|^{n+1}/(n+1)! e^{|z|}   ((n+1+i)! >= (n+1)! i!).
+   With z = k rho s, |z| <= |k| rho <= K_m rho:
+     coefficient j of P_m = (rho^j/j!) sum_k k^j w_k  (j = 0..n),   remainder r_m <= sum_k |w_k| (|k| rho)^{n+1}/(n+1)! * e^{K_m rho}.
+   Code (vt-core.wl): line 83 Ms = st Range[-Km, Km] (= the integers -K_m..K_m for E8); lines 86-90 w_k = B_k e^{k tm} as a fixed-point
+   vector: the powers E^0..E^Km of E = e^{-tm} (powFgv, 66-68), times the ball e^{Km tm} (88) and reversed, joined with the negative powers
+   (89), in the order of bFgv = (conj B_Km .. B_0 .. B_Km) (70-72); line 91 coefficient j = bScale[fgvDotInt[Ms^j, wf], rho^j/j!] (fgvDotInt,
+   vt-arith 241: exact centre, radius Total[|w|] r); line 92 absw_k = (|mr_k| + |mi_k|) 2^e + r >= |w_k|; line 93 r_m = Total[absw (|Ms| rho)^61
+   /61!] expUpR[Km st rho]: exactly the bound (n = 60); line 94 tmFromBalls adds (n+1) x (max coefficient radius).  m = 9 (K_9 = 0): the
+   exact constant -337500 with only an alignment allowance (relative 1.7e-118).  Preconditions checked in the code: tm, rho exact, rho > 0,
+   n >= 1 (78), st exact positive rational (80); bExpR needs |x| <= 10^6 (vt-arith 155): the largest argument is K_0 tm <= 1824 x 6.002
+   = 10948.  The bound holds for any rho > 0; the factors (K_0 rho)^61/61! e^{K_0 rho} for K_0 = 1824 (logs/core-inv.log):
+     rho = 1/100: 14 (useless) | 1/200: 6.5e-22 | 1/250: 1.3e-28 | 1/300: 5.7e-34 | 1/400: 3.0e-42 | 1/500: 1.5e-48 | 1/2000: 1.8e-86 |
+     1/20000: 7.8e-148.   These multiply sum_k |w_k|, NOT |a_m|: the relevant figure is that times the cancellation factor (section 1.2).
+   MUTATION TEST (logs/core-mut.log; a copy of lines 76-95 with one change, the unmodified copy reproduces VTCCoefTMs EXACTLY (===)):
+     remainder with exponents read as k/2 (under-estimate by ~2^61): the true a_m leave the TMs (64 resp. 72 of 170 point-coefficient pairs,
+     max |a - P|/r = 1.5e13 / 2.2e16) on [1/100, 3/250] and [1/2, 63/125] -- REFUSED, so the containment test can see a wrong bound;
+     INFO: the factor e^{K rho} dropped: still contained (it is the loose factor: r_0 shrinks to 2.6e-2 / 6.8e-4 of itself); (n+2) in place
+     of (n+1): contained at t = 1/100, NOT at t = 1/2 (7 of 170, ratio 3.8).  Over all 19 subintervals of section 5 the true error
+     reaches 3e-3 (t = 1/100) to 0.36 (t = 6) of the coded r_m: the bound over-estimates by a factor of about 3 to 300, no more.
+ 1.2 Sizes of the E8 coefficients (logs/core-inv.log, from the exact file at 220 digits; the balls contain them: 9205/9205, max |b - c|/r 0.72,
+   radii <= 8.5e-103, relative <= 1.1e-116; controls: the ball of b_{0,1824} against b_{0,1823}, and moved by 1e-100: refused):
+     max_k |b_{m,k}| = 2.0e9, 1.3e10, 1.0e12, 9.6e12, 4.5e13, 3.5e14, 2.9e14, 7.7e14, 3.5e15, 3.4e5 (m = 0..9; at most 2^51.7); the integer
+     coordinates are below 1.6e16 = 2^53.8 (the Stage-0 bound 2^314.72 was only the a-priori bound that sized the CRT);
+     |b_{m,K_m}| (the dominant terms at large t) = 1, 2, 1, 4, 16, 64, 432, 2.9e3, 2.8e4, 337500.
+   CANCELLATION sum_k |b_{m,k}| e^{k t} / |a_m(t)| (max over m; logs/core-inv.log, 150 points of [1/10000, 6]): 4.9e11 at t = 1e-4,
+   1.9e9 at 0.01, 3.0e19 at 0.1, MAXIMUM 7.3e19 at t = 0.15, 1.9e9 at 0.5, 8.9e3 at 1, 16 at 2, 1.1 at 6.  This, not |B| alone, sets both the
+   relative Taylor remainder and the relative rounding error of a_m.
+ 1.3 Precision (bits = 400, pinned by the assembler: jobParamsOK, vtrack-assemble 156).  The fixed-point vector w has ONE exponent for all
+   k (vt-arith fgv): its absolute rounding error is about 2^-400 x max_k |B_k| x e^{K_m tm} x 2^17 (the 17 squarings in bExpR at K_0 tm ~ 1e4),
+   so entries below that are absorbed in the radius (at t = 6 the powers e^{-k tm} underflow to radius for k > ~45); what matters is the error
+   relative to |a_m|, i.e. 2^-400 x (cancellation) x (max|B|/|B_top| at large t) x 2^17 x 3649 x 61 x e^{K rho}.  My estimate of that floor,
+   carried to the roots (dL = sum_m (floor_m) |u_b|^m / |u_b D'(u_b)|): <= 2.7e-85 everywhere (max at t = 0.15), against the Taylor remainder's
+   dL <= 1.3e-19 (max at t = 0.5).  Measured on the code (logs/core-contain-*.log, "Taylor part / r_m"): wherever r_m matters the Taylor
+   remainder is 71-82% of r_m, the rest is rounding and ball radii; at t = 1e-4 r_m is pure rounding (1e-112..1e-104 relative) and the
+   tubes are 1e-44..1e-49.  So 400 bits is NOT the binding parameter (my estimate: about 170 bits would start to bind at t = 0.15).
+   IS A LOSS OF PRECISION DETECTED?  Yes, by construction (vt-arith header: every rounding Floor/Round/Ceiling on exact rationals with the
+   discarded part added to the radius; no floating-point number enters a bound; the Krawczyk decision eta + kappa eps0 < eps0 is in exact
+   rationals, vt-core 136; the predictors at 130 digits only choose P and C, which the test then verifies).  TEST (logs/core-bits.log, the
+   unchanged core with too few bits): t = 0.15 (cancellation 7.3e19) at 100 and 64 bits, t = 6 (dynamic range e^{+-10944}) at 80 and 64 bits:
+     (P1) the TRUE a_m still lie in the low-bit coefficient TMs (max |a - P|/r 1e-6 .. 4e-9): the lost digits went into r_m (r_0/|a_0| =
+          1.5e4 at 100 bits, 2.6e15 at 64 bits, t = 0.15; 1.9e-4 .. 9e-2 at 80 bits, t = 6);
+     (P2) the root TMs then FAIL (1 of 9 certified at 100 bits, t = 0.15, eps 4.6e-12, its tube contains the true root at all 17 points;
+          0 of 9 otherwise): wider enclosures or refusals, never a wrong enclosure;
+     (P3) CONTROL: the same low-bit TMs with the 400-bit remainders (lost precision not accounted for): the true a_m LEAVE them (135 of 170,
+          ratios 1e74 .. 1e92) -- refused.  12 PASS 0 FAIL.
+
+2. SEARCH FOR BYPASSES OF THE STEP AND HARD-CODED E6/E7 SIZES (question 2)
+   Read in full: vt-core.wl, vt-arith.wl (the parts used by vt-core), vtrack-job.wls, vtrack-start.wls (coefficient part), e8-def.wl; grep of
+   every file on the path (vt-core, vt-events, vt-events-e8, vt-wall, vtrack-job, vtrack-start, vtrack-assemble, e8-def, e8-start-theory) for
+   "K", "B", "deg", "step", coef[...], VTCData, VTCCoefTMs/Num, VTCRootsNum, Ks/Bc, VTDefDegree/Km/Lead and for the literals 7, 8, 9, 21, 28, 36,
+   2916, 27648, 337500.
+   - The coefficient data (B, K, step, deg) are read ONLY in: vt-core (bFgv 70-72, VTCCoefTMs 76-95, VTCCoefNum 96-97 and VTCRootsNum 98: the
+     non-rigorous predictors, with the step), vtrack-job (VTCInit 111, the e7r guard 114-117), vtrack-start (Smi 99-103: S_{m,i} = (1/i!)
+     sum_k B_k (st k)^i; tailB 105: sum_{i >= i0} |S-part| r^i <= 2 sum_{k>=1} |B_k| (st k r)^{i0}/i0! e^{st k r}; both re-derived, both
+     with the step; for E8 st = 1), e8-start-theory (C) (the EXACT file, exponents k: Range[-km, km]^i, line 198: correct for E8, q = e^t),
+     and as sha256 in the manifests and the assembler's pins (certCoef 126, certExact 129).
+   - No other Taylor sum, no d/dt of a_m, no bound on |a_m'|, no time scaling on the path: event functions and their derivatives are taken
+     on the ROOT TMs in s (vt-core 156-161: exact polynomial derivative + Cauchy r/(1 - |s|)); event times are tm + rho s (vtrack-job 197,
+     204, 230, 260); the start uses s = t/R.  vt-events.wl and vt-events-e8.wl never touch the coefficients (grep: no match).
+   - vt-wall.wl: loaded and hashed, no VTW* function called on the path (unchanged from E7).
+   - Hard-coded sizes in CODE: none that E8 violates.  nLab = Length[VTDefLabels] everywhere (job 112, start 78, assembler 122); VTDefPairs =
+     the 36 pairs of 9 labels (e8-def.wl 40, E8-specific by design); e8-start-theory uses the E8 sizes (9 labels, rank 8, -337500) by design.
+     The non-rigorous lift window of quickEvolve (job 127, n = -8..11) only seeds guesses.  Constants that E8 data must respect and does:
+     |Re L| <= 10^4 (VTCRootTM 124, bExp 197; E8: Re L <= about 1300 at t = 6), |x| <= 10^6 in bExpR (K_0 tm <= 10948), eps0 < 1/16.
+   - Stale TEXT (not code): vt-core.wl comment (2) lines 20-27 states the counting lemma for E6 (seven, a_7 = 2916) and E7 (eight, a_8 =
+     -27648); the E8 reading ("nine for eight", nLab = deg = 9) is only in vtrack-job.wls lines 6-7; vtrack-assemble.wls line 71 still says
+     "eight roots (E7: D has degree 8)".  F2 below.
+
+3. ROOT ENCLOSURES, "ALL ROOTS", NO LABEL SWAP, HALVING AND THE e8r1 STOP (question 3)
+ 3.1 TM-Krawczyk per root (vt-core 120-138, unchanged).  g(L, s) = sum_{m=0..9} A_m(s) e^{m L} (deg = Length[A] - 1 = 9, from the 10 TMs).
+   P, C = the non-rigorous series-Newton predictor and preconditioner, rounded to exact polynomials; EP = tmExp[P] encloses e^{P(s)};
+   G0 = Horner of the A_m with EP encloses g(P(s), s); eta = ||C G0||; eps0 = 4 eta + 2^-340; EU = EP x ball(1, e^{eps0} - 1) encloses e^L for
+   EVERY L in the tube |L - P(s)| <= eps0 (pointwise TM products are valid for any member, analytic or not); GL = sum m A_m EU^m encloses g_L
+   on the tube; kappa = ||1 - C GL||.  If eta + kappa eps0 < eps0 (exact rationals) and eps0 < 1/16: for every s of the closed disc
+   N(L) = L - C(s) g(L, s) maps the closed tube disc into itself (|N(L) - P| <= eta + kappa eps0) and is a kappa-contraction, so g(., s) has
+   exactly one zero there; kappa < 1 gives C g_L != 0 on the tube, so the zero is SIMPLE (g_L = u D'(u), u = e^L != 0) and L_b(s) is
+   analytic (holomorphic IFT).  Containment of the TRUE roots in these tubes: section 5.
+ 3.2 "The nine certified roots are ALL the roots" (written argument; vt-core comment (2), job 182-192):
+   (i) The job certifies nLab = 9 branches and checks exp(L_b(-1/2)) pairwise disjoint (job 191, exact ball test).  For b != c the set
+       {s : u_b(s) = u_c(s)} is closed (continuity) and open (a common value is a SIMPLE root of D(., t(s)); by the IFT there is one continuous
+       root branch near it, and u_b, u_c are both such branches, so they agree nearby); the closed disc is connected and the set misses
+       s = -1/2, so it is empty: the nine roots are pairwise distinct on the WHOLE disc.
+   (ii) D(., t) has the 10 coefficient functions a_0..a_9 (formal degree <= 9) and is not identically zero (D'(u_b) != 0), so it has at most
+       9 roots: the nine branches are ALL the roots, and deg D(., t) = 9 exactly (a_9(t) != 0 FOLLOWS; it is -337500 anyway, the exact ball
+       {-337500, 0} with K_9 = 0, core-inv I1).  The roots are nonzero (u = e^L).
+   REQUIREMENT nLab = formal degree: checked BEFORE any computation by the e7r guard (job 114-117: integer deg, nLab === deg, deg + 1 lists,
+   deg + 1 K's, K_deg === 0, one string per label; start 89-96: the same plus the clusters partition the labels with multiplicities summing to
+   deg).  TESTED (logs/job-deg10.log, job-K9.log, start-deg10.log, start-K9.log): a file with an 11th list a_10 = 1e-20 (deg 10) and a file
+   with K_9 = 1: the job exits 2 ("e7r: STOP"), the start stops (ok -> False); the true file passes (fx-true.log: RESULT CERTIFIED).  So E7's
+   core F1 is closed for E8.  NOT checked: Length[B_m] = K_m + 1 per m -- a mismatched file makes the job ABORT (Thread::tdlen, then the
+   vt-arith contract "rUp: invalid radius", no result.m; logs/job-len.log): fail-safe; a one-line check is proposed and tested (F1).
+   (iii) No label swap inside a subinterval: label b IS the branch L_b(s), one analytic function on the disc, and by (i) two branches never
+       meet.  Across subintervals (job 186-189): left_b overlaps prevEnd_b with radii summing to < 1 and exp(left_c) misses exp(prevEnd_b)
+       for c != b; by (ii) the old root u_b(T) is one of the new roots, it lies in exp(prevEnd_b), so it is u'_b(T); the logs then differ by
+       an element of 2 pi i Z of modulus < 2, hence agree.  Across pieces the assembler repeats the same test (okLFun, vtrack-assemble 185-187).
+ 3.3 Halving and the e8r1 STOP (job 288-325; argument + tests).  A subinterval enters the record only if doSub returned ok (316-325);
+   a failed attempt changes no state (doSub0 only reads st; the swap control aside) and is retried at rho/2 up to maxHalve = 6 times
+   (310-311), after which the job ends FAILED with the certified prefix; after a success rho grows back by doubling (322).  The e8r1 STOP
+   (296-309) only ends the halving loop EARLIER (a "noRule" refusal that recurs with an overlapping enclosure after the prefix advanced, or at
+   rho < noRuleFloor): the result is FAILED (313-315), nothing is added.  The assembler accepts only status CERTIFIED with an exact chain of
+   subintervals T1 -> T2 = tReached (vtrack-assemble 158-159, 174-177).  So neither mechanism can certify anything that a single successful
+   subinterval did not certify.  TESTS: logs/job-halve.log (fixed [5/4, 63/50], rho = 1/50: first rho = 1/100 refused, all nine root TMs
+   kappa >= 4942 or infinite, halved to 1/200, two subintervals CERTIFIED, one sameArg event); control logs/job-halve0.log (rho = 1/100,
+   maxHalve = 0): RESULT FAILED, 0 subintervals.  (The noRule path itself was exercised by the day-1 and rule-T reviews; not repeated.)
+
+4. TM DEGREE n = 60 AND THE RADII rho (question 4)
+ 4.1 The remainder against the coefficients over [1/10000, 6] (logs/core-inv.log PROFILE: 150 points, the job's nominal rho(t) = min(task
+   rho, t/2) with task rho 1/500 for t < 1/10, 1/400 for t < 1/2, 1/250 after, as tasks.tsv; tm = t + rho/2; "dL_T" = the effect of the Taylor
+   remainder on the logs of the roots, sum_m T_m |u_b|^m / |u_b D'(u_b)|, max over b):
+     t       rho        T_m/|a_m| (max m)   dL_T          | t      rho     T/|a|     dL_T
+     1e-4    1/20000    8.6e-150            1.9e-143      | 0.5    1/250   2.1e-19   1.3e-19   <- the maximum over [1e-4, 6]
+     1e-3    1/2000     3.6e-88             1.7e-85       | 0.588  1/250   6.7e-21   4.0e-21
+     0.01    1/500      5.4e-47             2.5e-46       | 0.968  1/250   1.6e-24   9.7e-25
+     0.075   1/500      2.0e-31             2.4e-31       | 1.335  1/250   4.2e-26   2.8e-26
+     0.1     1/400      3.3e-23             4.1e-23       | 2      1/250   1.9e-27   1.8e-27
+     0.15    1/400      1.1e-22             1.3e-22       | 6      1/250   1.4e-28   7.4e-28
+     0.45    1/400      5.3e-32             3.4e-32       |
+   The code's own r_m (core-contain logs, the same subintervals) agree with these estimates (r_m/|a_m(tm)| = 2.6e-19 at t = 1/2, 1.4e-22 at
+   0.15, 4.3e-23 at 0.1, 1.8e-28 at 6).  The tightest place is the start of ev-03 (t = 1/2, where rho jumps from 1/400 to 1/250): measured
+   eps <= 3.8e-16, kappa <= 2.6e-8 there (core-contain-B2.log), comfortably certified; rho = 1/200 FAILS there (day 1, reviews r1-r3; my reading, not
+   verified: kappa is the coefficient remainder amplified by ||C|| and the variation over the disc, about 1e11 here); it is the degree-60
+   truncation, not bits (section 4.3); rho = 1/200 passes at t = 1.25 (job-halve.log).
+ 4.2 Is the per-task rho safe?  For SOUNDNESS, any rho is safe: the enclosures hold for every exact rho > 0 (validated in (0, 1], job 96;
+   rhoRel in (0, 1]) and the decision is exact.  The disc never reaches t <= 0 (rho <= rhoRel t <= t, tm - rho >= t/2 > 0), though that would
+   only make the root TMs fail.  For SUCCESS: the schedule of tasks.tsv keeps dL_T <= 1.3e-19 everywhere; the measured margins at the
+   subintervals of section 5 with t >= 0.01 are kappa <= 2.6e-8 and eps <= 3.8e-16; on [0.002, 0.004] the first try rho = t/2 is refused for label 1 and halved (F7).  If a task's rho is too large the subinterval is REFUSED and HALVED
+   (up to 6 times, i.e. to rho/64), then the job ends FAILED; it never certifies a refused subinterval (tested, 3.3).  Using the default 1/250
+   on [0.1, 0.5) would raise dL_T by about 4e13 (to ~5e-9 at t = 0.15) and fail or halve, as day 1 observed at t = 1/10: the per-task
+   1/400 there is needed for cost, not for soundness.
+ 4.3 Degree n = 60 (pinned by the assembler, nPlan = 60): the mutation test (1.1) shows the (n+1)-th power is the right one; day 1's n = 40
+   at 1/300 fails and n = 80/120 at 1/150 / 1/100 pass, i.e. the failure at (1/200, 60) is the truncation, cured by a larger n, so no root
+   branch point lies within 1/100 of t = 1/2.
+
+5. TESTS (question 5) -- numerical consistency with the EXACT coefficients at 330 digits; every check paired with a control that fails
+   Script core-contain.wls SET.  True values a_m(t) = sum_{k=-K_m..K_m} b_{m,k} e^{k t}, b_{m,k} = coords[[m+1, k+K_m+1]] . zeta120^(0..31)
+   from work/route2e8/cert8/data/e8-coef.m (sha 6d98e6c6), indexing written here (independent of the ball file, of vt-core and of the
+   conjugation symmetry); guard: 330- and 250-digit values agree to 1e-6 of every r_m (PASS everywhere).  17 points s per subinterval (7 real
+   in [-1/2, 1/2] incl. -1/2, 0, 1/2; 7 on |s| = 1; 3 interior complex).  TMs built exactly as the job (VTCCoefTMs[tm, rho, 60], bits 400; root
+   TMs from VTDefLGuess at tm, as a job's first subinterval).  (1) = |a_m - P_m(s)| <= r_m for all 10 m and 17 s; (2) = at every s each tube
+   holds exactly one true root mod 2 pi i and the nine tubes hold nine different roots, plus the job's distinctness test at s = -1/2.
+     subinterval (rho)                         purpose                          (1) max |a-P|/r   root TMs  (2) max dist/eps; sep/eps   max eps / kappa
+     [1/10000, 3/20000]  (1/20000)   A   ev-00 first, rho = t/2               2.5e-5            9/9      2.9e-40; 1.6e41               1.2e-44 / 8.8e-20
+     [1/1000, 3/2000]    (1/2000)    A   ev-01 first, rho = t/2               7.8e-5            9/9      3.4e-4;  9.8e27               3.8e-29 / 3.1e-4
+     [1/100, 3/250]      (1/500)     A   ev-01                                3.0e-3            9/9      8.8e-4;  1.6e36               2.1e-36 / 1.9e-15
+     [1/20, 13/250]      (1/500)     A   ev-01                                2.4e-3            9/9      6.3e-42; 2.9e32               1.1e-33 / 7.0e-29
+     [1/10, 41/400]      (1/400)     B1  ev-02 first                          1.7e-1            9/9      8.9e-54; 7.0e19               5.3e-21 / 1.1e-14
+     [3/20, 61/400]      (1/400)     B1  the largest cancellation (7.3e19)    1.2e-1            9/9      1.1e-64; 1.8e19               2.4e-20 / 1.4e-13
+     [1/2, 63/125]       (1/250)     B2  ev-03 first, the smallest margin     5.2e-2            9/9      2.5e-77; 3.5e15               3.8e-16 / 2.6e-8
+     [147/250, 74/125]   (1/250)     B2  contains the far switch 0.5880053    6.8e-2            9/9      2.0e-79; 1.5e17               1.0e-17 / 7.2e-10
+     [241/250, 121/125]  (1/250)     C1  contains G1 t* = 0.96770             1.4e-1            9/9      6.1e-66; 7.6e20               2.5e-21 / 1.4e-13
+     [333/250, 167/125]  (1/250)     C1  contains G2 t* = 1.33490             1.9e-1            9/9      1.7e-64; 4.7e22               5.6e-23 / 1.1e-15
+     [59/10, 738/125]    (1/250)     C2  contains 5.9                         3.6e-1            9/9      1.5e-65; 1.1e23               1.9e-24 / 4.0e-16
+     [1499/250, 6]       (1/250)     C2  the last fixed subinterval           3.6e-1            9/9      1.5e-65; 1.0e23               1.9e-24 / 4.4e-16
+     -- extra points (sets D1-D3) --
+     [1/4, 101/400]      (1/400)     D1  ev-02                                2.4e-2            9/9      1.6e-64; 4.9e22               1.0e-23 / 2.2e-17
+     [3/4, 377/500]      (1/250)     D2  ev-03                                9.7e-2            9/9      5.9e-73; 1.3e19               1.1e-19 / 1.0e-11
+     [3, 751/250]        (1/250)     D2  fx                                   3.2e-1            9/9      7.1e-67; 7.1e23               1.3e-24 / 5.5e-17
+     [1/500, 1/400]      (1/2000)    D3  ev-01 after one halving at 1/500     6.4e-5            9/9      1.1e-3;  3.3e31               2.5e-32 / 7.9e-13
+     [1/500, 3/1000]     (1/1000)    D1  ev-01, rho = t/2                     4.6e-5            8/9 *    --                            label 1: kappa 1.2e4
+     [3/1000, 9/2000]    (3/2000)    D3  ev-01, rho = t/2                     1.5e-3            8/9 *    --                            label 1: kappa 3.1e5
+     [1/250, 3/500]      (1/500)     D3  ev-01, rho = 1/500 = t/2             2.8e-3            8/9 *    --                            label 1: kappa 2.8e7
+   * = the three FAIL lines of my logs (core-contain-D1.log: 14 PASS 1 FAIL; core-contain-D3.log: 19 PASS 2 FAIL): MEASUREMENTS of the radius
+   schedule, not of soundness.  With rho = t/2 on [0.002, 0.004] (and 1/500 = t/2 at 0.004) the TM-Krawczyk of label 1 (the fastest root,
+   slope -4087 i) is REFUSED, so the job would halve there; one halving (rho = t/4) certifies all nine at t = 1/500, and the coefficient
+   containment holds at all three.  At t = 1/1000 rho = t/2 passes (label 1 kappa 3.1e-4, already close).  See F7.
+   CONTROLS, refused at EVERY subinterval (19 subintervals): (K1) exponent step 1/2 instead of 1 with the same balls (this represents a_m(t/2): the E8 file has
+   nonzero b at every k, so no parity redundancy as E7 had): the true coefficients leave the TMs at 153 of 153 pairs (m = 0..8), and the
+   step-1/2 root TMs, which certify 8 or 9 of 9 roots of THEIR polynomial, hold no true root at any point/label (153 of 153, resp. 136 of
+   136); (K2) the ball of b_{0,1824}
+   moved by 1e-20: a_0 leaves its TM at 17 of 17 points; (K3, harness) every tube moved by 3 eps: refused.  INFO: a 1e-60 move of the same
+   ball is caught by containment at t = 1e-4, 1e-3, 2e-3 (ratios 2.9e43, 1.3e20, 65) but NOT at t >= 0.003 (below the TM remainder
+   there): containment is no
+   substitute for the pins.
+   PERTURBED COEFFICIENT FILE, BY THE JOB AND BY THE MANIFEST (core-jobs.sh parts 2-3; control files ctl/, sha256 in logs/make-ctl-files.log):
+     the JOB does not see it: fixed [5/4, 1001/800] with b_{0,1824} + 1e-20 (e8-coef-pert.m, sha f839a079...) -> RESULT CERTIFIED (fx-pert.log),
+     like the true file (fx-true.log); the step-1/2 file -> RESULT FAILED "two labels on one root (predictor)" (fx-step2.log; by luck of the
+     guesses, not by design).  The ASSEMBLER refuses: partial assembly (START none, T1 = 5/4, T0 = 1001/800, allowSynthetic=1) of the true job:
+     26 PASS 0 FAIL, "TEST ONLY ... every check passed" (asm-fx-true.log; the synthetic defdata never certifies); of the perturbed job: the
+     job's manifest check FAILS -> NOT CERTIFIED (asm-fx-pert.log); of the step-1/2 job: NOT CERTIFIED (asm-fx-step2.log); with the perturbed
+     file INSTALLED as data/e8-coef.m in a copy of the tree (e8-track-pert): the job certifies with a matching manifest (fxP-pert-installed.log)
+     and the assembler's pin certCoef FAILS -> NOT CERTIFIED (asmP-pert-installed.log); the true jobs assembled in that tree: pin and manifest
+     FAIL (asmP-true-jobs.log).  (sourceHash alone would not catch an edited ball file -- my perturbed file kept the true sourceHash and that
+     check PASSED; the certCoef pin does.)
+
+==================================================================================================================================================
+FINDINGS (no CRITICAL, no MAJOR, no MINOR)
+F1  NOTE  vtrack-job.wls lines 114-115 (also vtrack-start.wls line 90): the e7r guard does not check that each coefficient list B_m has K_m + 1
+    balls.  A mismatched file is not a route to a false certificate: the job aborts in VTCCoefTMs (Thread::tdlen, then the vt-arith contract
+    "rUp: invalid radius", no result.m; logs/job-len.log), and the assembler pins the file (certCoef).  Fix (TESTED; copy
+    e8-track/work/route2e8/cert8/tracker/vtrack-job-fix.wls): append to the guard's And
+        && AllTrue[Range[0, coef["deg"]], Length[coef["B"][[# + 1]]] === coef["K"][[# + 1]] + 1 &]
+    positive control: the true file -> RESULT CERTIFIED (logs/jobfix-true.log); controls: the length-mismatch, deg-10 and K_9 = 1 files ->
+    exit 2 "e7r: STOP" (logs/jobfix-len.log, jobfix-deg10.log, jobfix-K9.log).  The same line would go into vtrack-start.wls (not tested).
+    Optional: it changes a CODE-SHA256SUMS file and the assembler's code pins; not needed for soundness.
+F2  NOTE  documentation of the counting lemma: vt-core.wl comment (2) lines 20-27 (E6: seven, a_7 = 2916; E7 note: eight, a_8 = -27648) and
+    vtrack-assemble.wls line 71 ("eight roots ... E7: D has degree 8"); the E8 statement is only in vtrack-job.wls lines 6-7.  vt-core.wl must
+    stay byte-identical (hash), so the fix is the write-up: state the E8 lemma as H3 below (nine branches, formal degree 9, ten coefficient
+    lists, a_9 = -337500 exactly with K_9 = 0, nLab = 9 checked by the guard).  Documentation only, not tested.
+F3  NOTE  the job and the start do not check WHICH coefficient file they read (by design, as E7): a perturbed or re-stepped file is caught
+    only by the manifest/pin of the assembler (tested, section 5).  The final run must keep certCoef = 28904148... and certExact = 6d98e6c6...
+    in the assembler and the verdict reading assembly.m; note that the balls' "sourceHash" key alone does not bind the BALLS (a hand-edited
+    ball file keeps it).
+F4  NOTE  E7's core F4 does not carry over: the E8 file has nonzero b_{m,k} at every k (1825 even / 1824 odd for m = 0; core-inv), so step 1 is
+    not redundant; the step-1/2 control represents D(.; t/2) (K1).  Sizes: max |b| = 3.5e15, cancellation up to 7.3e19 at t = 0.15
+    (section 1.2): far inside 400 bits (floor <= 2.7e-85 in L, an estimate; tested by core-bits).
+F5  NOTE  dead code / unused definitions, unchanged from E7 (core F5): Kmax and Ep in VTCCoefTMs (vt-core 79, 81); VTDefLead, VTDefKm,
+    VTDefDegree (e8-def.wl 33-36) are never used, so defdata's "lead", "deg", "Km" are not cross-checked by tracker code -- they agree with
+    the coefficient file (core-inv I4: -337500, 9, K); vt-wall.wl loaded and hashed but unused.
+F6  NOTE  precision and tube floors (E7 core F6 for E8): the coefficient TMs' rounding floor is about 1e-104 relative at small t, 1e-98 at
+    t = 6; root tubes at t = 1e-4 are 1e-44..1e-49 (eta floor of the exp series, $VTTailBits = 160); neither binds.  The tightest certified
+    margin among the task radii at t >= 0.01 is at t = 1/2 (kappa 2.6e-8, eps 3.8e-16, rho 1/250): a failure there would only halve.
+F7  NOTE  (cost, the analogue of E7 core F3) vtrack-job.wls line 291 with tasks.tsv ev-01 (rho = 1/500, rhoRel = 1/2): for t in about
+    [0.002, 0.004+] the job's first try rho = min(1/500, t/2) is REFUSED for label 1 (kappa 1.2e4 at t = 0.002, 3.1e5 at 0.003, 2.8e7 at 0.004;
+    core-contain-D1/D3.log) and the job halves; rho = t/4 certifies at t = 0.002 (D3).  Because rho doubles back after every success, each
+    step in that zone costs one refused subinterval: a few dozen extra subintervals (minutes), far inside BUDGET.  The README / day-1 phrase
+    "rho = t/2 near 1/1000 (passes)" holds at 1/1000 and 3/2000 only.  Optional: rhoRel=1/4 in ev-01's opts (NOT tested beyond t = 0.002;
+    it would change tasks.tsv, not the code).  No soundness consequence.
+
+==================================================================================================================================================
+ARGUMENTS A HUMAN MUST CONFIRM FOR THE WRITE-UP (E8 versions of E7's H1-H5)
+H1  Remainder bound: |e^z - sum_{j<=n} z^j/j!| <= |z|^{n+1}/(n+1)! e^{|z|} for complex z, applied with z = k rho s, |k| <= K_m (step 1, K_0 =
+    1824), n = 60: coefficients (rho^j/j!) sum_k k^j B_k e^{k tm}, remainder sum_k |B_k e^{k tm}| (|k| rho)^61/61! e^{K_m rho} (section 1.1).
+H2  Start Taylor sums (step 1): S_{m,i} = (1/i!) sum_k B_k k^i and the tail 2 sum_{k>=1} |B_k| (k r)^{i0}/i0! e^{k r} (section 2); the vanishing
+    below the Newton line is the start theory's exact (C) on the exact file with exponents k.
+H3  All-roots lemma (section 3.2): nine certified simple branches, pairwise distinct at s = -1/2, are pairwise distinct on the closed disc
+    (open-closed argument); with the formal degree 9 of the pinned coefficient file (ten lists, K_9 = 0; nLab = deg = 9 checked by the job
+    and the start) they are all the roots of D(., t), deg D(., t) = 9 and the roots are nonzero, for every t of the disc.
+H4  No label swap inside a subinterval (each label one analytic branch, branches never meet) and continuity across subintervals and pieces
+    (overlapping balls with radii summing to < 1, exp of other labels disjoint, plus H3) (section 3.2 (iii)).
+H5  The coefficient balls are the file pinned by certCoef (28904148), made by e8-coefballs.wls from the exact file certExact (6d98e6c6), with
+    b_{m,-k} = conj b_{m,k} EXACTLY (the core uses bConj of the k >= 0 balls; my numerical check agrees to 1e-180); its correctness as
+    D(Lambda; t) is the coefficient reviewer's item.  A different file is refused by the assembler, not by the job (tested).
+H6  The parameters rho, rhoRel, n, bits and the halving schedule affect only whether and how fast subintervals certify, never what a certified
+    subinterval means (section 4.2); the assembler pins n = 60 and bits = 400 and requires an exact chain of certified subintervals.
+
+WHAT IS PROVED, ARGUED, CHECKED
+- Proved by exact/outward-rounded arithmetic in a run: each TM enclosure and Krawczyk decision (vt-arith/vt-core, unchanged), the hashes,
+  the e7r guard's refusals.
+- Rests on written arguments: H1-H4, H6 (re-derived here and matched to the code line by line); H5 partly on the coefficient review.
+- Numerical consistency (this review; evidence, not proof): containment of the true D and its roots in the TMs at 17 points of each of 19
+  subintervals (16 with all nine roots certified), the cancellation/remainder/precision profile over [1e-4, 6], the mutation and low-bit
+  tests; every check paired with a failing control.
+
+E7 CORE FINDINGS CHECKED FOR E8: F1 (nLab = deg not checked) -> CLOSED, the guard exists and refuses (tested); F2 (stale E6 text) -> remains
+in comments (F2 here); F3 (halving claims in the summary) -> nothing to check (no survey has run; the day-1 statements on rho agree with my
+profile); F4 (odd-index zeros) -> does not hold for E8 (F4 here); F5 (dead code) -> unchanged (F5 here); F6 (precision floors) -> re-measured
+(F6 here); the E7 side observation (a_9 = 1e-330 exhausting memory) cannot occur (the guard stops first).
+
+FILES (E8REV/core)
+scripts: core-inv.wls, core-contain.wls (SET A, B1, B2, C1, C2, D1, D2, D3), core-mut.wls, core-bits.wls, make-ctl-files.wls, core-jobs.sh (parts 1-4);
+  fix copy e8-track/work/route2e8/cert8/tracker/vtrack-job-fix.wls.
+logs/: core-inv.log (13 PASS 0 FAIL; core-inv-v1-misspecified-check.log = my first run, whose check "rounding floor < Taylor dL at every point"
+  was mis-specified -- false and irrelevant at t < 6e-4 where the Taylor remainder is < 1e-100; restated as "floor < 1e-80", rerun),
+  core-contain-A.log (36/0), core-contain-B1.log (18/0), core-contain-B2.log (18/0), core-contain-C1.log (18/0), core-contain-C2.log (18/0),
+  core-contain-D1.log (14/1: the measurement F7), core-contain-D2.log (18/0), core-contain-D3.log (19/2: F7), core-mut.log (6/0), core-bits.log (12/0), make-ctl-files.log, job-deg10/K9/len.log,
+  start-deg10/K9.log, fx-true/pert/step2.log, asm-fx-true/pert/step2.log, fxP-pert-installed.log, asmP-pert-installed.log, asmP-true-jobs.log,
+  job-halve.log, job-halve0.log, jobfix-len/deg10/K9/true.log.
+data: ctl/ (the control coefficient files), runs/ (job outputs), e8-track/ (copy of the frozen tree, hashes verified; plus vtrack-job-fix.wls),
+  e8-track-pert/ (the same with the perturbed ball file installed).

@@ -1,0 +1,181 @@
+\section{The Gromov--Witten theory of $B2D_4$}\label{sec:gwbg}
+
+The identification \eqref{eq:twistedidentification} expresses the invariants of $\cX$ as
+$\eu^{-1}$-twisted invariants of $BG$, and \Cref{sec:qrr} produced the modification factor $\Delta$
+relating the twisted theory to the untwisted one. To turn this into a formula we need the
+\emph{untwisted} genus-zero theory of $BG$, which for an arbitrary finite group was computed in closed
+form by Jarvis and Kimura \cite{MR1950944}. We recall what is needed and specialise to $G = 2D_4$.
+
+\subsection{The state space}
+
+Since $BG$ is $0$-dimensional, every element of $G$ acts trivially on the tangent space, so all sectors
+have age $0$ and
+\beq\label{eq:statespace}
+\hhh := H^\bullet_{\mathrm{orb}}(BG;\bbC) = H^\bullet(\cI BG;\bbC) = \bigoplus_{i=0}^{4}\bbC\,\unit_i
+\eeq
+is concentrated in degree $0$, with $\unit_i$ the fundamental class of the $i$th sector as in
+\Cref{sec:qrr}. The Poincar\'e pairing is \cite{MR1950944}
+\beq\label{eq:pairing}
+\eta(\unit_i,\unit_j) = \frac{\delta_{[\gamma_j],[\gamma_i^{-1}]}}{|C(\gamma_i)|}.
+\eeq
+Every conjugacy class of $2D_4$ is self-inverse, since $\alpha^{-1} = -\alpha$, $\beta^{-1} = -\beta$
+and $(\alpha\beta)^{-1} = -\alpha\beta$, so \eqref{eq:pairing} is diagonal:
+\beq\label{eq:etadiag}
+\eta = \mathrm{diag}\l(\tfrac18,\ \tfrac18,\ \tfrac14,\ \tfrac14,\ \tfrac14\r).
+\eeq
+
+\subsection{The class algebra}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:classalgebra}
+Write $K_i = \sum_{\sigma\in\gamma_i}\sigma \in \bbC[G]$ for the class sums, and let
+$\theta\colon Z\bbC[G]\to\bbC$ be $\theta\l(\sum_g c_g\,g\r) = c_1/|G|$. Then
+\beq
+\unit_i \longmapsto K_i
+\eeq
+is an isomorphism of Frobenius algebras $(\hhh,\star,\eta) \to (Z\bbC[G],\cdot\,,\theta)$, where
+$\star$ denotes the Chen--Ruan product.
+\end{lem}
+
+\begin{proof}
+By \cite[Cor.~3.3]{MR1950944} the orbifold product is
+\beq\label{eq:jkproduct}
+\unit_i \star \unit_j = \sum_{\substack{\sigma_1\in\gamma_i\\ \sigma_2\in\gamma_j}}
+\frac{|C(\sigma_1\sigma_2)|}{|G|}\,\unit_{[\sigma_1\sigma_2]}.
+\eeq
+For $\delta\in G$ set $m_\delta = \#\{(\sigma_1,\sigma_2)\in\gamma_i\times\gamma_j :
+\sigma_1\sigma_2 = \delta\}$. This is constant on conjugacy classes; write $m_k$ for its value on
+$\gamma_k$. On the one hand
+\beq
+K_iK_j = \sum_{\delta\in G} m_\delta\,\delta = \sum_{k} m_k K_k .
+\eeq
+On the other, grouping \eqref{eq:jkproduct} by the class of $\sigma_1\sigma_2$, the number of pairs
+landing in $\gamma_k$ is $m_k|\gamma_k|$, and $|C(\gamma_k)|/|G| = 1/|\gamma_k|$, so
+\beq
+\unit_i\star\unit_j = \sum_k \frac{m_k|\gamma_k|}{|\gamma_k|}\,\unit_k = \sum_k m_k\,\unit_k .
+\eeq
+Hence the map is multiplicative; it is a bijection on the class-sum basis and sends
+$\unit_0$ to $K_0 = 1$. Finally
+\beq
+\theta(K_iK_j) = \frac{1}{|G|}\,\#\{(\sigma_1,\sigma_2)\in\gamma_i\times\gamma_j : \sigma_1\sigma_2 = 1\}
+= \frac{|\gamma_i|}{|G|}\,\delta_{[\gamma_j],[\gamma_i^{-1}]}
+= \eta(\unit_i,\unit_j)
+\eeq
+by \eqref{eq:pairing}.
+\end{proof}
+
+\subsection{Characters and idempotents}
+
+The group $2D_4$ has five irreducible representations: four of dimension $1$, factoring through
+$G/[G,G] = G/\{\pm1\} \cong (\bbZ/2)^2$, and the faithful $2$-dimensional representation $\rho_E$ of
+\Cref{sec:concavity}. Writing $d_\alpha = \dim V_\alpha$, the character table and the numerical data
+attached to each sector are
+
+\begin{center}
+\begin{tabular}{r|ccccc}
+& $\gamma_0$ & $\gamma_1$ & $\gamma_2$ & $\gamma_3$ & $\gamma_4$ \\
+& $1$ & $-1$ & $\pm\alpha$ & $\pm\beta$ & $\pm\alpha\beta$ \\
+\hline
+$\chi_1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+$\chi_2$ & $1$ & $1$ & $1$ & $-1$ & $-1$ \\
+$\chi_3$ & $1$ & $1$ & $-1$ & $1$ & $-1$ \\
+$\chi_4$ & $1$ & $1$ & $-1$ & $-1$ & $1$ \\
+$\chi_5 = \chi_{\rho_E}$ & $2$ & $-2$ & $0$ & $0$ & $0$ \\
+\hline
+$|\gamma_i|$ & $1$ & $1$ & $2$ & $2$ & $2$ \\
+$|C(\gamma_i)|$ & $8$ & $8$ & $4$ & $4$ & $4$ \\
+$r_i$ & $1$ & $2$ & $4$ & $4$ & $4$
+\end{tabular}
+\end{center}
+
+All characters are real and all classes self-inverse, so $\chi_\alpha(\gamma_i^{-1}) = \chi_\alpha(\gamma_i)$
+throughout. Under \Cref{lem:classalgebra} the central idempotents of $\bbC[G]$ become
+\beq\label{eq:idempotents}
+f_\alpha \;=\; \frac{d_\alpha}{|G|}\sum_{g\in G}\chi_\alpha(g^{-1})\,g
+\;=\; \frac{d_\alpha}{|G|}\sum_{i=0}^{4}\chi_\alpha(\gamma_i)\,\unit_i ,
+\eeq
+a complete set of orthogonal idempotents for $\star$ with $\sum_\alpha f_\alpha = \unit_0$ and
+\beq\label{eq:nu}
+\eta(f_\alpha,f_\beta) = \delta_{\alpha\beta}\,\nu_\alpha ,
+\qquad
+\nu_\alpha = \l(\frac{d_\alpha}{|G|}\r)^{\!2},
+\eeq
+so that for $2D_4$ we have
+$(\nu_1,\dots,\nu_5) = \l(\tfrac1{64},\tfrac1{64},\tfrac1{64},\tfrac1{64},\tfrac1{16}\r)$.
+Conversely $K_i$ acts on $V_\alpha$ by the central character $|\gamma_i|\chi_\alpha(\gamma_i)/d_\alpha$, so
+\beq\label{eq:sectortoidem}
+\unit_i = \sum_{\alpha}\frac{|\gamma_i|\,\chi_\alpha(\gamma_i)}{d_\alpha}\,f_\alpha .
+\eeq
+In particular $\hhh$ is semisimple; note that \eqref{eq:nu} says the $f_\alpha$ are not normalised.
+
+\subsection{The $J$-function of $BG$}
+
+\begin{thm}[{\cite[Props.~4.1 and 4.2]{MR1950944}}]\label{thm:jk}
+A descendant invariant of $BG$ vanishes unless all of its insertions lie in the same idempotent block,
+and
+\beq\label{eq:jksplit}
+\bra f_\alpha\psi^{a_1},\dots,f_\alpha\psi^{a_n}\ket^{BG}_{g}
+= \nu_\alpha^{1-g}\int_{\Mbar_{g,n}}\psi_1^{a_1}\cdots\psi_n^{a_n} .
+\eeq
+\end{thm}
+
+Thus the Gromov--Witten theory of $BG$ is $\#\Irr(G)$ rescaled copies of the theory of a point. Note
+also that $\Mbar_{0,n}(BG)$ has virtual dimension $n-3$, so a genus-zero invariant with no descendants
+vanishes for $n>3$: the genus-zero potential of $BG$ is a cubic polynomial and the quantum product
+carries no corrections.
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:Jfunction}
+Write $t = \sum_\alpha t^{(\alpha)} f_\alpha \in \hhh$. The genus-zero $J$-function of $BG$ is
+\beq\label{eq:Jidem}
+J_{BG}(t,z) = z\sum_{\alpha}\re^{t^{(\alpha)}/z}\,f_\alpha .
+\eeq
+\end{prop}
+
+\begin{proof}
+By \eqref{eq:nu} the basis dual to $\{f_\alpha\}$ under $\eta$ is $\{f_\alpha/\nu_\alpha\}$, and by
+\Cref{thm:jk} only same-block correlators contribute, so
+\beq
+J_{BG}(t,z) = z + t + \sum_{n\ge0}\frac{1}{n!}\sum_\alpha
+\bra t,\dots,t,\frac{f_\alpha}{z-\psi}\ket^{BG}_{0,n+1}\frac{f_\alpha}{\nu_\alpha} .
+\eeq
+Expand $(z-\psi)^{-1} = \sum_{k\ge0}\psi^kz^{-k-1}$. By \eqref{eq:jksplit},
+$\bra f_\alpha,\dots,f_\alpha,f_\alpha\psi^k\ket_{0,n+1} = \nu_\alpha\int_{\Mbar_{0,n+1}}\psi_{n+1}^k$, which
+vanishes unless $k = n-2$ and equals $\nu_\alpha\,(n-2)!/(n-2)! = \nu_\alpha$ in that case. Hence
+\beq
+J_{BG} = z + \sum_\alpha t^{(\alpha)} f_\alpha
++ \sum_\alpha\sum_{n\ge2}\frac{(t^{(\alpha)})^n}{n!\,z^{n-1}}\,f_\alpha
+= \sum_\alpha\l(z + t^{(\alpha)} + \sum_{n\ge2}\frac{(t^{(\alpha)})^n}{n!\,z^{n-1}}\r)f_\alpha ,
+\eeq
+where $\sum_\alpha f_\alpha = \unit_0$ was used to distribute the leading $z$. The bracket is
+$z\,\re^{t^{(\alpha)}/z}$.
+\end{proof}
+
+Expanding \eqref{eq:Jidem} in the sector basis by means of \eqref{eq:idempotents} gives the form we
+shall use.
+
+\begin{cor}\genusstatus{AI-verified, awaiting human check}\label{cor:Jsector}
+With $t = \sum_i t_i\unit_i$ and
+\beq\label{eq:umap}
+t^{(\alpha)} = \sum_{i=0}^{4} t_i\,\frac{|\gamma_i|\,\chi_\alpha(\gamma_i)}{d_\alpha},
+\eeq
+we have
+\beq\label{eq:Jsector}
+J_{BG}(t,z) = z\sum_{i=0}^{4}
+\l[\frac{1}{|G|}\sum_{\alpha} d_\alpha\,\chi_\alpha(\gamma_i)\,\re^{t^{(\alpha)}/z}\r]\unit_i .
+\eeq
+\end{cor}
+
+For $2D_4$ the map \eqref{eq:umap} reads, from the table above,
+\beq\label{eq:uexplicit}
+\begin{aligned}
+t^{(1)} &= t_0 + t_1 + 2t_2 + 2t_3 + 2t_4, &\qquad t^{(2)} &= t_0 + t_1 + 2t_2 - 2t_3 - 2t_4,\\
+t^{(3)} &= t_0 + t_1 - 2t_2 + 2t_3 - 2t_4, &\qquad t^{(4)} &= t_0 + t_1 - 2t_2 - 2t_3 + 2t_4,\\
+t^{(5)} &= t_0 - t_1 . & &
+\end{aligned}
+\eeq
+The sign patterns occurring in $t^{(1)},\dots,t^{(4)}$ are exactly those with an even number of minus signs,
+that is, the Klein four-group
+\beq\label{eq:kleingroup}
+V = \l\{\epsilon\in\{\pm1\}^{3} : \epsilon_2\epsilon_3\epsilon_4 = 1\r\}.
+\eeq
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

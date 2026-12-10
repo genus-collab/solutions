@@ -1,0 +1,315 @@
+P2 REPORT -- E7 (G = 2O, binary octahedral, |G| = 48), Part K1 over the EXACT field
+Agent p2, E7 large-radius workflow 1, 6 Oct 2026.
+Folder: E7LR/p2 = <scratch>/scratchpad/e7lr/p2
+Nothing was written under the project folder.
+
+==========================================================================================================================================
+0. SUMMARY
+==========================================================================================================================================
+(a) Part K1 for E7 is now exact.  The homogeneous 2O-clusters, their fixed-point data, the classes [R_rho] in K_{C*}(Z) and the McKay matrix
+    M_K were recomputed over K = Q(zeta_8) = Q(i, sqrt2), a subfield of Q(zeta_48) (the field of the group data).  All eight irreducible
+    representations of 2O are realised over K (checked exactly).  The arithmetic uses a canonical form: polynomials in zeta_8 of degree <= 3
+    over Q, reduced by zeta_8^4 = -1.  There is no numerics and no reduction mod p.
+(b) Result: M_K from the exact clusters = the candidate of eklg-mkformula.wls (e7lg-mkformula.m) = the F_p result of eklg-clustersp.wls
+    (e7lg-clustersp.m, p = 1008001).  The three agree EXACTLY in all 64 entries; det M_K = -q^43.  The fixed-point data (fibre characters at
+    the six points, rank and degree parts on C) also agree exactly with the F_p data.
+(c) Completeness of the fixed clusters is proved twice, independently:
+    (i) by hand: the fixed locus of Z is C = E_3 together with six isolated points (Lemma A).  The six distinct clusters found off C are
+        therefore all of them.
+    (ii) by an exhaustive exact search over all 1013 admissible quotient patterns, i.e. 15161 Schubert charts.  15153 charts are empty: the
+        Groebner basis over Q of (chart equations, zeta^4 + 1) is {1}.  The 8 non-empty charts are each certified to contain exactly the
+        solution found.  The search returns the same 7 points + 1 family as the F_p search.
+(d) With (b), Part K2's exact identity  B Gamma_X ch_X = A^{-1}_closed Gamma_Z ch_Z M_K  (64/64 entries, rational functions of
+    v = e^{i pi h/2} over Q(zeta_48)) rests only on exact inputs.  I re-verified it with the exact-cluster M_K: 64 of 64 entries.  The steps
+    that are not machine-certified are the elementary reductions of the Gamma-function matrices to rational functions of v (reflection
+    formula).  They are stated in section 5 and confirmed to about 1e-59 at three values of h.
+(e) No lifting argument from F_p was needed: the exact computation replaces it.  The F_p run is now an independent cross-check, and all of
+    its discrete outputs agree.  The final pipeline takes about 2 minutes of kernel time; every final run was well inside the 540 s
+    limit.
+
+==========================================================================================================================================
+1. SETTING, CONVENTIONS, HYPOTHESES
+==========================================================================================================================================
+- 2O = <i, (1+i+j+k)/2, (1+i)/sqrt2> as unit quaternions.  It is embedded in SU(2) by a + bi + cj + dk -> {{a+ib, c+id}, {-c+id, a-ib}}, as in
+  the project (verify-E6-group.wls, eklg-clustersp.wls).  R = C[x,y] carries the DIRECT action T_g x = g11 x + g21 y,
+  T_g y = g12 x + g22 y, so R_1 = V = "2".  C* acts with weights (nu, nu) on T_0 C^2, and the C*-weight -d nu is written q^{-d}.
+- Irreducible representations: labels and character table of PROJECT/scripts/data/e7/e7-group-data.m: 1, 1', 2, 2', 2'', 3, 3', 4.
+  Curves: E_k <-> nodeChar = (2, 3, 4, 3', 2', 1', 2'') for k = 1..7.  C = E_3 (node 4) is the trivalent node, and the arms are {E2, E1},
+  {E4, E5, E6}, {E7}.
+  All irreducible characters of 2O are real (rho* = rho), so, unlike E6, there is a single labelling: M_K = M_K^A.
+- K_{C*}(Z) basis (O(phi_1..7), O_Z) and the fixed-point data (kAt, kC, weights) of the K0 frame (eklg-frame.wls, data e7lg-fix.m,
+  e7lg-frame.m).
+- Hypotheses (standard theorems, used as in the E6 section prop:E6IMK):
+  (H1) Z = 2O-Hilb(C^2) is the minimal resolution of C^2/2O [Ito-Nakamura; Bridgeland-King-Reid, MR1824990].  Its C*-fixed points are the
+       homogeneous 2O-clusters, i.e. graded G-stable ideals I with R/I = C[G].
+  (H2) Ito-Nakamura: for I in pi^{-1}(0) and rho nontrivial, I lies on E_rho iff rho is a summand of V(I) = I/(mI + n), where n is the ideal
+       of the invariants of positive degree.  E_k := E_{nodeChar(k)}, and the McKay graph of V equals the E7 Cartan data (checked exactly).
+  (H3) Localisation in C*-equivariant K-theory (Thomason).  A class in K_{C*}(Z) is determined by its restrictions to the six points and
+       its class in K_{C*}(C) = Z[q^+-1] + Z[q^+-1]([O_C(1)] - 1).
+  (H4) For the tangent-weight CHECK only: T_I Hilb^n(C^2) = chi(O,O) - chi(I,I) as G x C* characters, since Hom(I, R/I) = Ext^1(I,I),
+       Ext^0(I,I) = R and Ext^2(I,I) = 0.  Hence T_I Z = [H + q^2 Hbar - q^2 Hbar H Lambda]^G, with H = sum_d [(R/I)_d] q^-d and
+       Lambda = 1 - [V] q^-1 + q^-2.
+
+==========================================================================================================================================
+2. STATEMENTS ESTABLISHED
+==========================================================================================================================================
+LEMMA A (fixed locus of Z; by hand, the E7 transcription of the proof of lem:E6Ifixed).  The C*-fixed locus of Z is
+the curve C = E_3, fixed pointwise with normal bundle O(-2) of weight 2 nu, and six isolated points:
+    E2&E1 = E_2 n E_1    weights/nu (-2 along E2, 4 along E1)
+    p1 in E_1 \ E_2      (-4 along E1, 6 normal)
+    E4&E5 = E_4 n E_5    (-2 along E4, 4 along E5)
+    E5&E6 = E_5 n E_6    (-4 along E5, 6 along E6)
+    p6 in E_6 \ E_5      (-6 along E6, 8 normal)
+    p7 in E_7 \ E_3      (-2 along E7, 4 normal)
+  Proof.  (W1) The two tangent weights at a fixed point add up to 2 nu, because the symplectic form induced by dx ^ dy has weight -2 nu and
+  is nondegenerate.  (W2) On an invariant P^1 with two fixed points, the tangent weights of the curve at these points are opposite.
+  There are no fixed points off the exceptional divisor, and every E_k is invariant (C* is connected).  E_3 contains the three distinct
+  fixed points E3nE2, E3nE4, E3nE7.  An action on P^1 with three fixed points is trivial, so E_3 is fixed pointwise, and its normal weight
+  is 2 nu by (W1).  The fixed locus is smooth, so E2, E4 and E7 are not fixed pointwise.  Each has tangent weight 2 nu at its point on C
+  and, by (W2), -2 nu at its other fixed point, where the transverse weight is 4 nu by (W1).
+  Going along the arms: at E2&E1 the curve E1 has tangent weight 4 nu, so it is not pointwise fixed; its other fixed point p1 has -4 nu along
+  E1 and 6 nu normal.  At E4&E5 the curve E5 has tangent weight 4 nu, its other fixed point E5&E6 has -4 nu along E5 and 6 nu along E6, and
+  the other fixed point p6 of E6 has (-6, 8).  The point p7 of E7 has (-2, 4).  Every fixed point lies on some E_k, and a non-pointwise-fixed
+  E_k has exactly two fixed points, so this is the whole fixed locus.
+  Count: the Euler characteristic of the fixed locus is 6 + chi(C) = 8 = chi(Z) = number of irreducible representations; the frame checks
+  "rank + 1 = (isolated points) + 2".  Consistency: the equivariant volume sum_p 1/(w1 w2) + 1/(2 nu^2) = 1/(48 nu^2) (eklg-frame.wls).
+  These are exactly the data of e7lg-fix.m.
+
+PROPOSITION B (the homogeneous 2O-clusters; machine-certified, exact over K; the clusters are in fact defined over Q).
+  The homogeneous 2O-clusters are the six clusters of Table B1, one at each isolated fixed point, and the clusters I_t, t in P^1, of one
+  family filling C.  In R_9 the multiplicity space U_4(R_9) of 4 is 2-dimensional, with basis u_1, u_2.  I_t contains 4 (x) span(-t u_1 + u_2)
+  in degree 9, and all its other isotypic pieces are independent of t.  So C = P(U_4(R_9)) = P^1.  The cluster I_inf is the point of the
+  other Schubert cell.  Each cluster has a 2-dimensional tangent space, whose weights equal those of Lemma A.
+  Table B1: f8 = x^8 + 14 x^4 y^4 + y^8; generators are normalised to leading coefficient 1.
+  - p6:    V(I) = 1' (deg 6); weights {-6, 8};
+           I = (x^5 y - x y^5, f8)
+  - p1:    V(I) = 2 (deg 7); weights {-4, 6};
+           I = (x^4 y^3 + y^7/7, x^7 + 7 x^3 y^4, x^10 y^2 - 2 x^6 y^6 + x^2 y^10)
+  - E5&E6: V(I) = 2' (deg 7) + 1' (deg 12); weights {-4, 6};
+           I = (x^6 y - x^2 y^5, x^5 y^2 - x y^6, f8, x^12 - 33 x^8 y^4 - 33 x^4 y^8 + y^12)
+  - p7:    V(I) = 2'' (deg 8); weights {-2, 4};
+           I = (f8, x^8 + 4 x^6 y^2 - 10 x^4 y^4 + 4 x^2 y^6 + y^8, x^6 y^2 + x^2 y^6)
+  - E2&E1: V(I) = 3 (deg 8) + 2 (deg 11); weights {-2, 4};
+           I = (f8, x^5 y^3 + x y^7/7, x^8 - y^8, x^7 y + 7 x^3 y^5, x^10 y - 6 x^6 y^5 + 5 x^2 y^9,
+                x^9 y^2 - (6/5) x^5 y^6 + (1/5) x y^10)
+  - E4&E5: V(I) = 3' (deg 8) + 2' (deg 11); weights {-2, 4};
+           I = (f8, x^7 y - x^3 y^5, x^6 y^2 - x^2 y^6, x^5 y^3 - x y^7, x^8 y^3 + 2 x^4 y^7 - y^11/11, x^11 - 22 x^7 y^4 - 11 x^3 y^8)
+  - C, I_t (t in A^1): V(I) = 4 (deg 9) for generic t; weights {0, 2};
+           I_t = (f8, -t x^9 + x^7 y^2 + (6t-1) x^5 y^4 - (1+8t) x^3 y^6 + (1+3t) x y^8, -2 x^7 y^2 + 2(1+8t) x^3 y^6,
+                  (1+3t) x^8 y - (1+8t) x^6 y^3 + (6t-1) x^4 y^5 + x^2 y^7 - t y^9, 2(1+8t) x^6 y^3 - 2 x^2 y^7)
+  - C, I_inf (t = inf): V(I) = 4 (deg 9), a generic point of C, not an intersection point (unlike E6's I_inf);
+           I = (f8, x^9 - 6 x^5 y^4 + 8 x^3 y^6 - 3 x y^8, x^3 y^6, x^8 y - (8/3) x^6 y^3 + 2 x^4 y^5 - y^9/3, x^6 y^3)
+  - The three special points of C: V(I_t) acquires a second summand exactly at
+        t = -1    V = 4 (9) + 3 (10)    C n E_2
+        t = 0     V = 4 (9) + 3' (10)   C n E_4
+        t = -1/4  V = 4 (9) + 2'' (10)  C n E_7
+    They are found exactly as the zeros of the gcd over K[t] of the maximal minors of E_11(m I_9(t) + n_10).
+  Table B2: degrees in which rho occurs in R/I.
+    on C (every point) : 1: 0 | 1': 6 | 2: 1,7 | 2': 5,7 | 2'': 4,8 | 3: 2,6,8 | 3': 4,6,8 | 4: 3,5,7,9
+    exceptions         : E2&E1: 3: 2,6,10
+                         p1:    2: 1,11;  3: 2,6,10
+                         E4&E5: 3': 4,6,10
+                         E5&E6: 2': 5,11;  3': 4,6,10
+                         p6:    1': 12;  2': 5,11;  3': 4,6,10
+                         p7:    2'': 4,10
+                         (4 is 3,5,7,9 everywhere)
+
+PROPOSITION C (R_rho along C).  Every isotypic weight piece of R_rho|_C is trivial, except the degree-9 piece of R_4, which is O_C(1):
+  R_4|_C = O_C (x) chi_{-3nu} + O_C (x) chi_{-5nu} + O_C (x) chi_{-7nu} + O_C(1) (x) chi_{-9nu}, and R_rho|_C is trivial for rho != 4.
+  Proof: machine (the Pluecker degree of every slot) and by hand.  Only the slot (9, 4) varies along C, as the line span(-t u_1 + u_2) in
+  K^2; the quotient bundle K^2/O(-1) is O(1).  t is a cell coordinate, so t -> I_t is injective, and A^1 u {I_inf} = P^1 = C.
+  Consistent with Gonzalez-Sprinberg-Verdier: total degree delta_{rho,4}.
+
+PROPOSITION D (the classes [R_rho] and the McKay matrix; localisation, exact).
+  [R_1]   = [O_Z]                       [R_1']  = [O(phi_6)]
+  [R_2]   = q [O(phi_1)] + q^-1 [O_Z]      [R_2']  = q^5 [O(phi_5)] + q^-5 [O_Z]
+  [R_2''] = q^4 [O(phi_7)] + q^-4 [O_Z]    [R_3]   = q^8 [O(phi_2)] + (q^-2 + q^-6) [O_Z]
+  [R_3']  = q^10 [O(phi_4)] + (q^-4 + q^-6) [O_Z]
+  [R_4]   = q^15 [O(phi_3)] + (q^-3 + q^-5 + q^-7) [O_Z]
+  This is the candidate formula [R_rho] = q^{s_rho} [O(phi_k(rho))] + sum_{j < dim rho} q^{-d_j(rho)} [O_Z].
+  M_K (rows O(phi_1..7), O_Z; columns 1, 1', 2, 2', 2'', 3, 3', 4) lies in GL_8(Z[q^+-1]) with det M_K = -q^43.  Its classical limit is
+  GSV.  The McKay isometry M_K(1/q)^T chi_Z M_K(q) = chi_X holds exactly, with chi_Z and chi_X from eklg-frame.wls.
+  M_K = candidate = F_p result, all 64 entries.
+  By-hand spot check: O(phi_1) has (lambda_p)_1 = 8, 12, 8, 8, 8, 8 at the points and 8 on C, so q O(phi_1) + q^-1 O_Z has weights
+  {-7, -1}, and {-11, -1} at p1, as R_2 does (Table B2).  (lambda)_3 = 24 everywhere, and phi_3 has degree 1 on C, so
+  q^15 O(phi_3) gives the O_C(1) (x) chi_{-9nu} of Proposition C.
+
+COROLLARY E (Part K2).  With M_K certified, the identity B Gamma_X ch_X = A^{-1}_closed Gamma_Z ch_Z M_K of eklg-k2.wls holds with the
+  true McKay matrix.  As an identity of rational functions of v over Q(zeta_48) it was re-verified here: 64/64 entries, exact.  It rests only
+  on exact inputs (section 5).  Since det M_K = -q^43 is a unit, A^{-1}_pred := B Gamma_X ch_X M_K^{-1} (Gamma_Z ch_Z)^{-1} equals the
+  closed corner form A^{-1}_closed of e7lg-k2.m, given the hand reductions of section 5.
+
+REMARK F.  All eight clusters, and the family over Q(t), are defined over Q: the reduced echelon bases of all I_d are rational (exact
+  check).  This is consistent with Galois descent.  Gal(K/Q) maps the matrix group 2O to itself, fixes the natural representation's label
+  and the McKay graph, hence fixes every V(I); and each isolated cluster is the unique one with its V(I).
+
+==========================================================================================================================================
+3. PROOFS AND CERTIFICATES (scripts in E7LR/p2; Mathematica 13.0 through work/e6i/run-wl-par.sh, one kernel, limit 540 s)
+==========================================================================================================================================
+e7k1x-lib.wl  Field K = Q(zet), zet = e^{i pi/4}.  Reduction rd (zet^4 = -1) gives a canonical form; the zero test is structural.
+              The inverse is the extended gcd with zet^4 + 1.  K(t) zero test: numerator mod zet^4 + 1.  Also: own row reduction, K4 format
+              (four rational matrices) for fast group sums, incremental echelon, gcd over K[t], Pluecker degree.  The routines are checked
+              in e7k1x-build.wls: field identities, finv on 20 random elements, and a control that a nonzero element within 1e-16 of zero is
+              detected.
+
+e7k1x-build.wls  (log logs/e7k1x-build.log: 28 checks passed, 0 failed; 4 of 4 controls detected; 15.6 s)
+  Controls: the zero test; 2 vs 2' (Galois conjugate); without f18 the quotient does not vanish in degree 18; the McKay graph of 2'
+  differs from the Cartan data.
+  S0  |G| = 48 unit quaternions.  mat is a homomorphism into SU(2) (all 2304 pairs).  8 classes of the right sizes.  The eight
+      representations (1, sign, mat, sign mat, the S3 standard via the axis permutation, Sym^2 mat, sign Sym^2, mat (x) S3-standard) are
+      homomorphisms (checked on all 48 g times the 3 generators, which suffices).  The class bijection is unique.  The characters EQUAL
+      the group data exactly in Q(zeta_48) (zet -> w^6, reduction mod Phi_48).  Element orders agree.  The data table is orthonormal
+      (exact).  Control: the Galois conjugate sqrt2 -> -sqrt2 of 2 has the character of 2', so 2 and 2' are distinguished exactly.
+  S1  T_g on R_d for d <= 18, by products along the Cayley graph; checked against Sym^d(mat g) directly and against T_gh = T_g T_h.
+      Invariants in degrees 8, 12, 16, 18 (one each).  The Hilbert function of R/n is (1,2,...,8,8,8,8,8,7,6,5,4,3,2,0), so I_d = R_d
+      for d >= 18.  This degree truncation is EXACT: every cluster contains n, because R/I = C[G] has its only invariant in degree 0.
+  S2  Multiplicities ms(d, rho), d <= 18.  The McKay graph of V is affine E7 (2 - adj = Cart on the nodes).  Matrix units
+      E_ij = (dim/48) sum rho(g^-1)_ji T_g satisfy the relations on R_9 and R_13; dim U_rho(R_d) = ms.  Transfer data: the projections
+      E_1k(x u), E_1k(y u) (u in U_beta(R_d)) onto irreps alpha not adjacent to beta all vanish (370 projections tested); 244 projections
+      onto adjacent alpha are nonzero.  So the chart equations need only adjacent pairs.  The central idempotents sum to 1 with ranks
+      dim rho ms.
+
+e7k1x-charts.wls pred  (log logs/e7k1x-charts-pred.log: 7/0, controls 3/3, 1.1 s)
+e7k1x-charts.wls all   (log logs/e7k1x-charts-all.log: 8/0, controls 3/3, 70.4 s)
+  Patterns: q(d, rho) = multiplicity of rho in (R/I)_d, subject to three necessary conditions.  (1) sum_d q = dim rho, because R/I = C[G].
+  (2) q <= ms(d, rho).  (3) q(d) <= the multiplicity in V (x) (R/I)_{d-1}, because (R/I)_d = R_1 (R/I)_{d-1}.  Also d <= 17, q(0, 1) = 1,
+  and no gaps.  The exhaustive enumeration gives 1013 patterns (as mod p).  The 7 predicted patterns (from the candidate M_K at the six
+  points and on C) are among them.
+  Charts: the Schubert cells of the Grassmannians of the multiplicity spaces partition them, so each cluster with a given pattern lies in
+  exactly one chart.  m I_d in I_{d+1} is, via the transfer data, a polynomial system in the cell coordinates with coefficients in K.  This
+  is necessary and sufficient: the a-isotypic weight-1 part of R_1 (G s) is spanned by the E_1k(x s), E_1k(y s).  G-stability and
+  R/I = C[G] are built into the parametrisation.
+  Emptiness certificate: Groebner basis over Q of (equations, zet^4 + 1) in Q[u, zet] = {1}.  Since zet^4 + 1 is irreducible,
+  Q[u,zet]/(..) = K[u]/(eqs), so the system has no solution over Q-bar.
+  Solving the rest: Solve over Q-bar (zet -> (1+i)/sqrt2), conversion back to reduced form, then exact substitution into the equations.
+  Uniqueness certificate per non-empty chart: for an isolated solution, every u_i - p_i(zet) lies in the ideal (PolynomialReduce by the lex
+  Groebner basis gives remainder 0).  For the family, the chart has no equations at all, so the family is the whole cell A^1.
+  Result ("all"): 15161 charts, 15153 empty, 8 non-empty, giving 7 isolated solutions and 1 one-parameter family.  These lie in the pattern
+  indices 886, 990, 998, 1009, 1011, 1012, 1013 (twice: the cell A^1 and the cell point I_inf).  "pred" mode gives the same 8 solutions
+  from 18 charts.
+  Controls: a shifted coordinate violates the equations; an added equation u_1 = value + 1 makes the chart empty (Groebner basis {1}); the
+  uniqueness certificate fails for a wrong point.
+
+e7k1x-analyse.wls  (log logs/e7k1x-analyse.log: 38 checks passed, 0 failed; 12 of 12 controls detected; 39.6 s)
+  S5  The two searches give identical solutions.  Each isolated solution, rebuilt as I_d in R_d, is verified EXACTLY: an ideal for all d,
+      G-stable under the generators, containing n, with R/I of the character of the regular representation and dimension 48.
+      The family passes the same checks at t = 3, 0, -1, 1/2 and zet, and over K(t): its generic ranks equal the pattern, and the ideal
+      condition holds identically in t.  It is a cluster for EVERY t in A^1, for three reasons:
+        - G-stability and R/I = C[G] hold for all t by construction (isotypic pieces rho (x) S, constant pattern, and the cell rows have an
+          identity block, so the dimensions are constant);
+        - n is contained in I_t, because R/I_t has its only invariant in degree 0;
+        - the ideal condition (rank of [I_(d+1); m I_d] <= dim I_(d+1)) is Zariski-closed and holds generically; the family's chart also
+          has no equations at all.
+      The 7 isolated clusters are distinct.
+      V(I) and the Ito-Nakamura identification give one cluster at each of the six points of e7lg-fix.m; the seventh lies on C only.  The
+      three special points of C are as in Prop. B.  Remark F holds.
+      Controls: a non-G-stable I_1; a cluster with its top piece removed (idealQ); the family with its degree-9 piece removed (charQ); a
+      cluster with the invariant f8 removed (containsNQ); another point of the same Schubert cell (clusterQ); a non-rational subspace.
+  S6  Tangent weights from (H4): (-6,8), (-4,6), (-4,6), (-2,4), (-2,4), (-2,4) at p6, p1, E5&E6, p7, E2&E1, E4&E5, and {0, 2} on C.
+      These equal e7lg-fix.m.
+      Regression: the same formula on the E6 cluster patterns of e6lg-clusters.m reproduces the five E6 weights, which e6lg-clusters.wls
+      computed DIRECTLY from Hom_R(I, R/I)^G, and {0, 2} on C.
+      Control: a wrong pattern gives wrong weights.  (diag-tw.wls / logs/diag-tw.log: the hand-coded E6 p6 pattern gives
+      q^-2 + q^4, and the trivial-group test I = (x^2, y) gives 1 + 2q + q^2, the arm-leg value.)
+  S7  Pluecker degree of every slot along C (gcd over K[t]): only {9, 4, 1} is nonzero.  Control: t -> t^2 gives degree 2.
+  S8  Localisation solve: the 8 x 8 localisation matrix is invertible over Q(q), and M_K has Laurent integer entries.  M_K = candidate and
+      M_K = F_p result exactly.  chAt, chRankC and chDegC equal the F_p data exactly.  det = -q^43.  GSV.  McKay isometry exact.
+      Controls: a perturbed fibre character changes M_K; exchanging the clusters at p1 and p6 does not give the candidate; deg R_4|_C = 0
+      does not give the candidate; a perturbed M_K fails the isometry.
+  S9  Minimal generators (Table B1) by incremental elimination.  Consistency check: the degrees of V(I) are degrees of minimal generators.
+
+e7k2x-identity.wls  (log logs/e7k2x-identity.log: 6 checks passed, 0 failed; 3 of 3 controls detected; 3.5 s)
+  This is the S3 identity of eklg-k2.wls, with M_K read from data/e7k1x-result.m (the exact clusters).  It holds EXACTLY in 64 of 64
+  entries.
+  Controls: the exponent of [R_4] -> O(phi_3) raised by 1 makes it fail; exchanging the columns 2 <-> 2' (the Galois-conjugate
+  labelling) makes it fail.
+  Numerical confirmation of the hand reductions, at three h and 60 digits: residuals about 1e-59; dropping D makes it fail.
+
+==========================================================================================================================================
+4. COMPARISON WITH THE F_p RESULT AND THE CANDIDATE
+==========================================================================================================================================
+- The exact and F_p (eklg-clustersp-7.log) results agree.
+  Exhaustive search: 1013 patterns, 8 raw solutions (7 isolated + 1 family).
+  V(I) of the six off C: {1'}, {2}, {1',2'}, {2''}, {2,3}, {2',3'}.
+  Nonzero Pluecker degrees along C: {9, 4, 1}.
+  M_K and the fixed-point data are equal exactly.
+- About the "8-9 patterns" estimate of 1 Oct: there are 7 distinct patterns (six points + C), and C's pattern has 2 non-empty cells, so 8
+  non-empty charts.
+- Lifting: not needed.  A lifting argument would have required an a priori bound on the bad primes.  These are the primes dividing the
+  denominators of the cluster coordinates (2, 3, 5, 7, 11 occur), the primes where a rank drops, and the primes where a Groebner
+  certificate fails.  The exact computation avoids this.  For the record, p = 1008001 gave the same discrete output in every respect.
+
+==========================================================================================================================================
+5. PART K2: WHAT THE 64/64 IDENTITY RESTS ON
+==========================================================================================================================================
+The identity checked (eklg-k2.wls S3 and e7k2x-identity.wls) is
+    BGratOP(v) . chXw = LRrat(v) . chZrat(v) . M_K(v^2)      (8 x 8, rational functions of v over Q(zeta_48)).
+Exact inputs:
+  - Part B data (e7lg-rays.m: the eight rays {k,m} and the integer insertion lists iotaB): exact integers.  That B is the orbifold-side
+    matrix is Part B's statement (P1's domain), not part of K.
+  - Group data: ages and characters, exact.
+  - K0 frame data (kAt, kC, weights): exact.  They follow from Lemma A by hand, and the exact clusters now confirm the weights and the
+    identification of the points.
+  - M_K: certified exactly by this work (it was the candidate formula, supported mod p only).
+  - LP, LW, LR (e7lg-k2.m): exact Gaussian-integer Laurent polynomials.  They were found by a DFT, but they are outputs that the exact
+    identity verifies; they are not assumptions.
+By-hand steps (elementary; numerically confirmed by eklg-k2.wls and e7k2x-identity.wls):
+    B Gamma_X = F BGratOP(v),   A^{-1}_closed Gamma_Z D = F LRrat(v),   ch_Z = D chZrat(v),
+    with F = pi^2/(z Gamma(-h)) and D = diag(1, ..., 1, pi/z) (omega_C column/row).
+  These use Gamma(-x) Gamma(1+x) = -pi/sin(pi x), sin(pi a h/2) = (v^a - v^-a)/(2i), and psi(-h) - psi(1+h) = pi cot(pi h) (the 1_C
+  column: H_{-1-h} - H_h).
+  Answer: YES.  After P2, Part K's exact identity for A^{-1}_pred (64/64) rests only on exact inputs.  The remaining items are these
+  reductions, which should be written out as in E6's prop:E6Iidentity (eq:E6IOPside, eq:E6ILRside), and Part B's own derivation of B.
+
+==========================================================================================================================================
+6. NOT ESTABLISHED / OPEN / CAVEATS
+==========================================================================================================================================
+- The tangent weights were obtained from the quotient patterns with (H4), a standard identity; that formula was regression-tested on E6.
+  E6's direct computation of Hom_R(I, R/I)^G from generators and syzygies (830 s for E6) was not repeated for E7.  It is only a
+  consistency check: the weights enter M_K through the K0 data, which Lemma A proves by hand.
+- The weights confirm the MULTISET at each point.  Which weight lies along which curve (needed for lambda_p) comes from Lemma A by hand.
+- Software trust: the main line needs only exact linear algebra over K (own code, canonical forms) and Lemma A + (H1)-(H3).  This main line
+  is: the clusters found, verified exactly, are distinct; there are six of them off C; Lemma A says there are six points.
+  The independent exhaustive completeness proof additionally trusts Mathematica's exact GroebnerBasis / PolynomialReduce over Q.  The
+  Groebner certificates were not independently re-derived (e.g. by cofactors).
+- Not packaged into the project (agents may not write there).  To keep: copy E7LR/p2/{e7k1x-lib.wl, e7k1x-*.wls, e7k2x-identity.wls,
+  data/, logs/} into work/ (e.g. work/route2e7/lr7/p2, as planned), and add the archive location block.  The scripts locate their folder
+  from $ScriptCommandLine and read the project by the absolute path PROJ in e7k1x-lib.wl, so PROJ must be adjusted if the project moves.
+- Write-up: a draft E7 analogue of prop:E6IMK, tab:E6Iclusters and tab:E6Ifibres is not written.  Tables B1/B2, Lemma A and Prop. C, D
+  above contain its content.
+
+==========================================================================================================================================
+7. RUN RECORD
+==========================================================================================================================================
+Order: build -> charts pred -> charts all -> analyse -> identity, each as
+  bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 <script> [arg] > logs/<name>.log 2>&1
+Final logs (all ALL CHECKS PASSED):
+  e7k1x-build.log (28/0, 4/4), e7k1x-charts-pred.log (7/0, 3/3), e7k1x-charts-all.log (8/0, 3/3), e7k1x-analyse.log (38/0, 12/12),
+  e7k2x-identity.log (6/0, 3/3).
+Earlier logs, kept and superseded:
+  - e7k1x-build-run1.log: all pass (26/0, 2/2), before the library gained echAdd and before two build controls were added.
+  - e7k1x-charts-*-run1.log: all pass, before the uniqueness certificates were added.
+  - e7k1x-analyse-run1.log: SOME CHECKS FAILED (4 FAIL), 513 s.  The four failures, as they are:
+    (1)-(2) Two checks encoded a wrong expectation of mine, taken from E6: that the cell point I_inf is an intersection point of C with
+            another curve, and that V(I_t) = 4 at all sampled t.  In E7, I_inf is a generic point of C, and t = 0, -1 are special points.
+            The checks were replaced by the exact determination of the three special points (Prop. B).
+    (3)-(4) A bug in the weight extraction: PolynomialQ was applied to an unexpanded product, giving $Failed for all non-trivial patterns,
+            in E7 and in the E6 regression.  The formula itself was correct (diag-tw.log); the fix was to expand first.
+    The minimal-generator section was also slow (rank recomputation); it was replaced by incremental elimination (513 s -> 42 s).
+  - e7k1x-analyse-run2.log: all pass (36/0, 11/11), before the rationality remark was added.
+Kernel time: the final pipeline takes about 130 s (15.6 + 1.1 + 70.4 + 39.6 + 3.5).  All runs, including the superseded ones and the
+diagnostic, took about 15 minutes.  The only run close to the 540 s limit was analyse-run1 (513 s).
+
+==========================================================================================================================================
+8. INPUTS USED (read only)
+==========================================================================================================================================
+PROJECT/scripts/data/e7/e7-group-data.m (irrNames, clSize, dims, chi, nodeChar, Cart, cyclotomic, classNames, orders, ages);
+PROJECT/scripts/data/e6/e6-group-data.m (E6 regression);
+PROJECT/work/eki/data/e7lg-fix.m (pts, weights, cN, arms);
+PROJECT/work/eki/data/e7lg-frame.m (kAt, kC, chiZ, chiX, ptNames, GammaX, chXw, GammaZ, chZ, wts, Nw);
+PROJECT/work/eki/data/e7lg-mkformula.m (candidate M_K); e7lg-clustersp.m (F_p result); e7lg-rays.m (chosen, iotaB);
+e7lg-k2.m (LP, LW, LR, AinvClosed, rays);
+PROJECT/work/e6i/data/e6lg-clusters.m and e6lg-fix.m (E6 regression of the tangent formula).
+Methods followed: PROJECT/work/eki/eklg-clustersp.wls (S0-S6) and PROJECT/work/e6i/e6lg-clusters.wls (exact E6 version);
+work/writeup/parts/sec16-03-partK.tex (lem:E6Ifixed, prop:E6IMK, prop:E6IMcKay); eklg-frame.wls (fixed locus, chi_Z, chi_X);
+eklg-k2.wls (S3 identity).

@@ -1,0 +1,81 @@
+[tc-launch] running c1n-b.wls with args {5, 11/10, out} under a hard limit of 540 s
+c1n-b.wls   Wed 7 Oct 2026 09:12:01   t0 = 5   slack = 11/10   write data files: True
+
+=== B0  ep0   [1.4 s]
+  ep0 = 41043/500000 >= e^{-t0/2} = 0.08208499862389879516952867446715980784`12.  (certified: sum_{k<=60} (t0/2)^k/k! > 1/ep0, all terms positive)
+PASS  B0: e^{-t0/2} < ep0 (exact rational certificate by a partial sum of the exponential series)
+PASS  CONTROL detected: B0: a candidate ep0 - 2/10^6 is NOT certified (the certificate can fail)
+PASS  B0: the sigma-deviation majorants are ep-polys with non-negative rational coefficients and positive exponents
+  |sigma - 1| (a1, a2, b3, b2, b1, g): leading orders {2, 2, 4, 6, 8, 10};  at ep0: {6.784e-3, 6.829e-3, 4.571e-5, 3.059e-7, 2.061e-9, 1.398e-11}
+
+=== B1  the self-map of the node wall map (Step 3)   [1.7 s]
+  radii {K, ep-order}:  v (a1, a2, b3, b2, b1, g) {{27772539/25000000, 5}, {111844231/100000000, 3}, {111911989/100000000, 5}, {22382391/20000000, 11}, {22382391/20000000, 19}, {55958769/50000000, 11}};  |w2-1| {130847577/100000000, 2}, |w4-1| {129969467/100000000, 4}, |w7-1| {129969427/100000000, 10}, |om - sg| {36226119/25000000, 2}
+  at ep0: |v_j| <= {4.140e-6, 6.186e-4, 4.171e-6, 1.276e-12, 2.630e-21, 1.276e-12};  |w2-1|, |w4-1|, |w7-1|, |om-sg| <= {8.817e-3, 5.901e-5, 1.805e-11, 9.764e-3}
+  margins (image bound/radius at ep0): {0.9090908739988069055`4., 0.9090908780710101865`4., 0.9090908806349045854`4., 0.9090908805727607745`4., 0.9090908786988013665`4., 0.9090908746975058243`4., 0.9090909015646991656`4., 0.9090908965919739239`4., 0.9090908980186002505`4., 0.9090888758468571594`4.}
+PASS  B1: the node wall map sends the polydisc P(ep) into itself for every ep in (0, ep0] (10 inequalities, monotone majorants; the same radii serve C- and C+, the map depends on sg only through om -> sg sqrt(.))
+PASS  B1: continuity and branch: the radii of w2, w4, w7, om at ep0 are < 1/10 (divisors w2, w4, w7, om, w3 = r om nonzero), |u_j - 1| < 1/10, and |w2 w4 w7 - 1| <= Mw(ep0) < 1/10 (principal sqrt analytic)
+PASS  B1: all majorants used are ep-polys with non-negative rational coefficients and integer exponents (monotonicity applies)
+PASS  CONTROL detected: B1: with the om-radius divided by 4 the self-map check FAILS
+PASS  CONTROL detected: B1: with the a2-radius divided by 4 the self-map check FAILS
+PASS  CONTROL detected: B1: with the a2-radius of one order higher (K ep^4 instead of K ep^3) the self-map check FAILS
+
+=== B2  the value (Step 4)   [4. s]
+  |x| = |w2 w4 w7 - 1| <= 1.317e0 ep^2;  |y| = |a2 b3 g - 1| <= 1.113e0 ep^2;  |R3rest| <= 1.017e0 ep^9
+PASS  B2: |x| <= xK ep^2 with xK ep0^2 < 1 (so T1, T2 series converge: |T1| <= (1/8)|x|^2/(1-|x|), |T2| <= (3/8)|x|^2/(1-|x|)), and R3rest is O(ep^9) (order > 5: a bounded symbol suffices)
+PASS  B2: den0 = (1 - ep0)^2 (1 - ep0 (ep0^2 + ep0^4 + ep0^10)) > 0 bounds |lambda*(1 + c)| from below on (0, ep0] (|r| = ep, |y1| <= ep^2 + ep^4 + ep^10)
+  C- (label 4, sg = 1): lambda* = (1 - rr)^2, c = -(rr*Qv[2]) - rr*Qv[4] - rr*Qv[7]
+    N: exact part up to ep-order 5 = -(rr*T1s) - rr*T2s + (rr*xs*ys)/2 - rr*Subscript[Q, 1]*Subscript[Q, 2];  remainder min order 6
+PASS  B2 C-: all terms of N of ep-order < 5 cancel EXACTLY (certifies c = -(r*Qv[2]) - r*Qv[4] - r*Qv[7] and lambda* = (1 - r)^2 to this order)
+PASS  B2 C-: the exact order-5 part contains -sg r Q1 Q2 (the Q1 Q2 part of LR7's leading remainder -+(r Q1 Q2 - r Q2^2/4)); the bound is not vacuous: N is not O(ep^6)
+PASS  B2 C-: the exact part of N is exactly -sg r (T1 + T2 - x y/2 + Q1 Q2) (order 5; in particular no r Q4 term survives, so the r Q4 term of c is confirmed at order 5 as well; r Q7 is of order 11)
+    |rho - 1| <= epsBar(ep) <= 3.801e0 ep^5;  epsBar(ep0) = 1.417e-5;  exact E_b: 1900 terms, exponents 5..1970, 20757392 bytes;  E_b(t0) = 1.417e-5
+PASS  B2 C-: epsBar(ep0) < 1/2, and the exact E_b is an ep-poly with non-negative rational coefficients and all exponents >= 5 = 2 g_C
+PASS  B2 C-: the compact E_b (11 terms, exponents 5..15) dominates the exact E_b on (0, ep0]: coefficientwise for n <= 14, and its s^15 coefficient >= the tail bound sum_{n>14} E_n ep0^(n-15) (exact)
+    compact E_b(s) = InputForm[(15487557*s^5)/5000000 + (16097603*s^6)/2000000 + (56177479*s^7)/10000000 + (76409661*s^8)/10000000 + (1538719*s^9)/125000 + (14096883*s^10)/1000000 + (3193067*s^11)/200000 + (11579161*s^12)/500000 + (1660421*s^13)/62500 + (4155131*s^14)/100000 + (23478473*s^15)/500000]
+    E_b(t) <= 3.801e0 e^{-5 t/2}  (t >= 5);  E_b(t0) = 1.417e-5 (exact E_b(t0) = 1.417e-5)
+PASS  B2 C-: E_b(t0) < 10^-3 (compact E_b)
+  C+ (label 1, sg = -1): lambda* = (1 + rr)^2, c = rr*Qv[2] + rr*Qv[4] + rr*Qv[7]
+    N: exact part up to ep-order 5 = rr*T1s + rr*T2s - (rr*xs*ys)/2 + rr*Subscript[Q, 1]*Subscript[Q, 2];  remainder min order 6
+PASS  B2 C+: all terms of N of ep-order < 5 cancel EXACTLY (certifies c = r*Qv[2] + r*Qv[4] + r*Qv[7] and lambda* = (1 + r)^2 to this order)
+PASS  B2 C+: the exact order-5 part contains -sg r Q1 Q2 (the Q1 Q2 part of LR7's leading remainder -+(r Q1 Q2 - r Q2^2/4)); the bound is not vacuous: N is not O(ep^6)
+PASS  B2 C+: the exact part of N is exactly -sg r (T1 + T2 - x y/2 + Q1 Q2) (order 5; in particular no r Q4 term survives, so the r Q4 term of c is confirmed at order 5 as well; r Q7 is of order 11)
+    |rho - 1| <= epsBar(ep) <= 3.801e0 ep^5;  epsBar(ep0) = 1.417e-5;  exact E_b: 1900 terms, exponents 5..1970, 20757392 bytes;  E_b(t0) = 1.417e-5
+PASS  B2 C+: epsBar(ep0) < 1/2, and the exact E_b is an ep-poly with non-negative rational coefficients and all exponents >= 5 = 2 g_C
+PASS  B2 C+: the compact E_b (11 terms, exponents 5..15) dominates the exact E_b on (0, ep0]: coefficientwise for n <= 14, and its s^15 coefficient >= the tail bound sum_{n>14} E_n ep0^(n-15) (exact)
+    compact E_b(s) = InputForm[(15487557*s^5)/5000000 + (16097603*s^6)/2000000 + (56177479*s^7)/10000000 + (76409661*s^8)/10000000 + (1538719*s^9)/125000 + (14096883*s^10)/1000000 + (3193067*s^11)/200000 + (11579161*s^12)/500000 + (1660421*s^13)/62500 + (4155131*s^14)/100000 + (23478473*s^15)/500000]
+    E_b(t) <= 3.801e0 e^{-5 t/2}  (t >= 5);  E_b(t0) = 1.417e-5 (exact E_b(t0) = 1.417e-5)
+PASS  B2 C+: E_b(t0) < 10^-3 (compact E_b)
+PASS  CONTROL detected: B2: a compact polynomial whose s^5 coefficient is rounded DOWN (3.097e0 < exact 3.098e0) fails the dominance check
+PASS  CONTROL detected: B2: a compact polynomial whose tail coefficient is halved fails the dominance check
+    control C-: c with the wrong sign (+r (Q2 + Q4 + Q7)): min order of N = 3;  lowest terms Short[{4*rr^2*Qv[2], -2*rr*Qv[2], rr*(-T1s - T2s + (xs*ys)/2)}, 3]
+PASS  CONTROL detected: B2: C-: c with the wrong sign (+r (Q2 + Q4 + Q7)): the exact cancellation below order 5 FAILS
+    control C-: c with the wrong Q2 coefficient (-r (Q2/2 + Q4 + Q7)): min order of N = 3;  lowest terms Short[{rr^2*Qv[2], -1/2*(rr*Qv[2]), rr*(-T1s - T2s + (xs*ys)/2)}, 3]
+PASS  CONTROL detected: B2: C-: c with the wrong Q2 coefficient (-r (Q2/2 + Q4 + Q7)): the exact cancellation below order 5 FAILS
+    control C-: no first correction (c = 0): min order of N = 3;  lowest terms Short[{2*rr^2*Qv[2], -(rr*Qv[2]), rr*(-T1s - T2s + (xs*ys)/2)}, 3]
+PASS  CONTROL detected: B2: C-: no first correction (c = 0): the exact cancellation below order 5 FAILS
+    control C-: wrong lambda* (1 - 2 r, the r^2 dropped): min order of N = 2;  lowest terms Short[{rr^2, rr*(-T1s - T2s + (xs*ys)/2)}, 3]
+PASS  CONTROL detected: B2: C-: wrong lambda* (1 - 2 r, the r^2 dropped): the exact cancellation below order 5 FAILS
+    control C-: wrong branch (the C+ fixed point, om = -sqrt(P), against the C- value (1 - r)^2 (1 - r y1)): min order of N = 1;  lowest terms Short[{2*rr*Qv[2], rr*(4 + T1s + T2s - (xs*ys)/2)}, 3]
+PASS  CONTROL detected: B2: C-: wrong branch (the C+ fixed point, om = -sqrt(P), against the C- value (1 - r)^2 (1 - r y1)): the exact cancellation below order 5 FAILS
+    control C+: c with the wrong sign (-r (Q2 + Q4 + Q7)): min order of N = 3;  lowest terms Short[{4*rr^2*Qv[2], 2*rr*Qv[2], rr*(T1s + T2s - (xs*ys)/2)}, 3]
+PASS  CONTROL detected: B2: C+: c with the wrong sign (-r (Q2 + Q4 + Q7)): the exact cancellation below order 5 FAILS
+
+=== B3  the separation of the C pair   [94.6 s]
+PASS  B3: cos(pi/12) > 9659/10000 (exact: 4 k^2 - 2 > 0 and (4 k^2 - 2)^2 < 3, cos^2(pi/12) = (2 + sqrt 3)/4)
+PASS  CONTROL detected: B3: the false bound cos(pi/12) > 97/100 is rejected by the same certificate
+  (Re(ell1_1 - ell1_4) - E_1 - E_4)/ep >= 3.8406351805775616203`8. >= c = 96/25  for all t >= t0
+PASS  B3: the C pair is separated: Re(ell1_1 - ell1_4) - E_1 - E_4 >= c ep with c = 96/25 > 0, for all t >= t0 (real parts: all lifts by 2 pi i at once)
+PASS  B3: E_b(t) <= E_b(t0) < pi for t >= t0 (non-negative coefficients, positive exponents)
+  |Re ell1_b(t) - 102 t| <= offC = 0.1794104983602808604`8.  (C-+, all t >= t0);  with E_b: |Re log u_b - 102 t| <= 0.1794246638660711311`8.
+PASS  B3: |Re ell1_b(t) - 102 t| <= offC = 2 s0/(1 - s0) + cb0/(1 - cb0) < 1/5 for C- and C+ and all t >= t0 (exact rational; for the level separation of Step 5)
+
+=== B4  the enclosure data   [94.6 s]
+  label  corner  E_b(t0)       K (E_b <= K s^5)   E_b(6)        E_b(10)
+  4      C-      1.417e-5     3.801e0          1.075e-6     4.377e-11
+  1      C+      1.417e-5     3.801e0          1.075e-6     4.377e-11
+  written data/enc-Cminus.m
+  written data/enc-Cplus.m
+
+=== SUMMARY   [94.6 s]
+  checks: 36 passed, 0 failed;  controls: 13 of 13 detected;  run time 94.60000000000001 s
+ALL CHECKS PASSED

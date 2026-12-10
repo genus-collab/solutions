@@ -1,0 +1,253 @@
+REPORT v-rev5 -- E7 LARGE RADIUS, WORKFLOW 5 (STAGE D PART 2): ADVERSARIAL RIGOUR REVIEW OF THE BAND, THE REPRESENTATIVES, THE TAILS
+AND THE REST, THE SPLITTING, THE LOCATED BOUND AND THE IDENTIFICATION                                     agent v-rev5, 8 Oct 2026
+==========================================================================================================================================
+Folder: E7D5/v-rev5, E7D5 = <scratch>/
+scratchpad/e7lr5.  Nothing was written, moved or deleted under the project folder or in the other agents' folders.  The only program run
+under the project is the runner work/e6i/run-wl-par.sh (limits 300 and 540 s, one kernel at a time; the longest run took 105 s).
+Read: every REPORT, script, library and final log of w5-band, w5-rep, w5-rest, w5-split, w5-loc, w5-ident (and the development logs that
+the reports cite); sec16-08-bounds.tex (lines 620-881) and sec16-06-corners.tex (lem:E6Icorner, lines 95-224) for the E6 model; LR7/b REPORT
+section 2 (the canonical chart and (I1)-(I3)); LR7/v REPORT and logs/v-compare.log; LR7D4/README.txt; rE7/notes/R-E7-proof.txt;
+work/route2e7/WRITEUP-NOTES.txt.
+
+==========================================================================================================================================
+0. VERDICT: DONE.  NO CRITICAL AND NO MAJOR FINDING.  EIGHT MINOR FINDINGS (section 5), NONE OF WHICH AFFECTS A RATE, a* = 1/70, THE
+   STRIP, OR THE CONCLUSION A^{-1} = R(q) M = A^{-1}_pred ON Omega.
+==========================================================================================================================================
+ (a) RE-RUN.  All 20 final scripts of workflow 5 (14 certificates and 6 numerical-sanity scripts) were re-run from byte copies in
+     v-rev5/rerun/<agent>/, in the dependency order, with the four absolute scratchpad paths pointed at the copies (so the chain was
+     regenerated from scratch, each script reading the data written by the copies before it).  Every run: ALL CHECKS PASSED with the same
+     counts; every log is line-for-line identical to the original after normalising dates, run times and the folder prefix (the only other
+     difference is the limit I passed to the runner); every data file is byte-identical (sha256), except split.m, which differs ONLY in the
+     three absolute input paths it records (identical after removing them).  Table: rerun-compare.txt (section 1).
+ (b) INDEPENDENT RE-COMPUTATION of the rate function (vr5-rate.wls, my own code written from the reports' STATEMENTS, not from w5-loc's
+     code; exact rationals; 13 checks + 2 controls, ALL CHECKS PASSED): rho_{S_opt} at the lines and levels, the 14-piece profile, a* = 1/70
+     attained only at 209/2, min rho_S = 1/4, c_S(a) = min(1/4 + 5a/2, 1/3 + 5a/3, 1/2 + a/2) at 14 values of a, c_S(a) > 20a iff a < 1/70,
+     a*(halfway) = 1/74, a* = 1/70 at all 32 corners of the box B* and < 1/70 just outside its 7 non-window faces, by two independent
+     minimisations (all pairwise intersections of the elementary lines; a brute-force grid of step 1/1680 with 47041 points).  Control:
+     without the band (the E5&E6 and p6 charts meeting at 114) a* = 0.
+ (c) NUMERICAL SANITY (not proof).  LR7/v (v-compare D1) measured the decay rate of |Rem_b|/|kappa_C^h| = |T_b - sum_c M_bc J_c|/|kappa_C^h|
+     over t = 8, 10, 12 for all 8 labels: at h = -1/30, -1/50 + i/20, -1/25 - i/10 the rates are 0.9349 .. 1.0017 (minimum 0.9349); the
+     certified exponents there are c_S(1/30) = 1/3, c_S(1/50) = 3/10, c_S(1/25) = 7/20 (computed in vr5-rate).  Observed >= certified by
+     0.58 .. 0.70 in every one of the 24 cases (and 0.917 >= 3/10 at h = -1/50 - i).  These three a lie above a* = 1/70, i.e. outside the
+     strip on which w5-loc STATES Lemma LOC; its proof holds verbatim on -1/3 < Re h < 0 (finding m1), so the comparison is a valid test of
+     the certified exponent function.
+ (d) THE ADVERSARIAL READING (section 4) found every step of items (1)-(7) of the task proved as stated, on the inputs listed by w5-ident
+     (section 5 of its REPORT, which I find complete and honest; section 4.7 below).  I re-derived by hand: the (I1), (I2) normal forms and
+     the disc separation of ident-b, the band majorants (deflation, cube-root map, W1p, KE, K(gamma)), the box evaluator's monotonicity rule,
+     the Rouche argument of MAJOR-1, the distance formula, the KPhi and Kw bounds of loc-b, the WIDE2 A2 bottom constants of Lemma TAILS,
+     the peeling ratios, the identity theorem step and the box B*.
+
+==========================================================================================================================================
+1. RE-RUN OF THE FINAL SCRIPTS (v-rev5/rerun; table in rerun-compare.txt)
+==========================================================================================================================================
+ Copies: w5-band (band-a, band-b, band-c, band-maj.wl, d3q-lib.wl, d3q-maj.wl), w5-rep (rep-lib.wl, rep-a, rep-b, rep-table, rep-c),
+ w5-rest (w5r-lib.wl, w5r-a, w5r-c, w5r-b, w5r-e, w5r-d), w5-split (split-lib.wl, split-a, split-b), w5-loc (loc-lib.wl, loc-a, loc-b, loc-c),
+ w5-ident (ident-lib.wl, d3q-lib.wl, d3q-maj.wl, ident-a, ident-b, ident-c), plus the two development logs that ident-a uses as controls.
+ Path changes (the only edits): the line e7d5 = ".../e7lr5" in loc-a.wls, loc-b.wls, split-lib.wl and idE7D5 = ".../e7lr5" in ident-lib.wl
+ now end in /e7lr5/v-rev5/rerun.  Everything else, including the hash checks of the inputs, is unchanged.
+   script        rerun result (passed = checks + controls)       original
+   band-a        50 = 38 + 12, ALL CHECKS PASSED                 identical lines
+   band-b        35 = 20 + 15                                    identical; data/band.m 175e41c7 byte-identical
+   band-c        14 = 9 + 5 (numerical)                          identical
+   rep-a         43 = 33 + 10                                    identical; data/rep-paths.m 0388a8f8 byte-identical
+   rep-b         27 = 19 + 8                                     identical; data/rep.m 4aca1076 byte-identical
+   rep-table     1                                               identical; data/rep-table.txt bf8c5318 byte-identical
+   rep-c         5 = 3 + 2 (numerical)                           identical
+   w5r-a         44 = 34 + 10                                    identical; data/tails.m 9ecea812 byte-identical
+   w5r-c         27 = 22 + 5                                     identical; data/major2.m 936bacd4 byte-identical
+   w5r-b         51 = 43 + 8                                     identical; data/rest.m eda05297 byte-identical
+   w5r-e         2 = 1 + 1 (read the REGENERATED rep.m)          identical
+   w5r-d         9 = 7 + 2 (numerical)                           identical
+   split-a       100 = 77 + 23                                   identical; data/split.m: only the 3 stored input paths differ
+   split-b       10 = 7 + 3                                      identical
+   loc-a         65 = 41 + 24                                    identical; data/loc.m 4dda062a byte-identical
+   loc-b         35 = 23 + 12                                    identical
+   loc-c         4 = 2 + 2 (numerical)                           identical
+   ident-a       52 = 39 + 13 (audit of the 75 REGENERATED logs) identical
+   ident-b       39 = 32 + 7                                     identical
+   ident-c       10 = 6 + 4 (numerical)                          identical
+ For ident-a's hash check the original split.m was put back in place (the regenerated one is kept as split-regenerated-rerunpaths.m).
+ Normaliser: normlog.pl (dates, run times, the folder prefix).  Brackets of my own script: brk.pl (copy of w5-rep/brk.pl).
+
+==========================================================================================================================================
+2. INDEPENDENT RE-COMPUTATION OF rho_S, a*, c_S AND B* (vr5-rate.wls, logs/vr5-rate.log: 13 checks + 2 controls, ALL CHECKS PASSED, 3 s)
+==========================================================================================================================================
+ Inputs typed from the STATEMENTS: tail rates (w5-rest 3.2), own rates (e7-corners.m), the leading-form rates of Theta_p, PhiBar_p, LBar,
+ DeltaBar (w5-loc section 2, which proves the full stored majorants have exactly these rates), the band rate (L - 110)/3 and the big root
+ 122 - L (w5-band), the crossing tails (Puiseux order x distance, w5-split 4 (e)), the label-3 connector min(103 - S0, S0 - 101.5) (w5-rest
+ 3.7); rest = min of the tail rates of the base and the other arms; on a line the minimum over both regions, all four tail rates and the
+ crossing tails.  Results (all exact):
+   rho_{S_opt}(S0..S4, 113, 116) = (1/2, 1/3, 1/4, 1/2, 3/4, 1, 2); at 102, 103, 104, 105, 107, 110, 122: (1, 1, 1/2, 1/2, 2/3, 3/2, 4);
+   the 14-piece profile of w5-loc REPORT 3.3 holds at 25 points of every piece (so rho_{S_opt} is continuous);
+   a*(S_opt) = 1/70 only at 209/2 and min rho = 1/4, by (M1) 88 candidate points and by (M2) the 1/1680-grid (47041 points);
+   c_S(a) at a = 0, 1/1000, 1/200, 1/100, 1/71, 1/70, 1/50, 1/30, 1/25, 1/10, 1/8, 1/7, 1/5, 1/3 equals w5-loc's formula; c_S(1/70) = 2/7 = 20/70;
+   a*(S) <= min((S2 - 104)/2, (105 - S2)/2)/(122 - S2) <= 1/70 with equality only at 209/2 (Reduce);
+   a* = 1/70 at all 32 corners of B* and at 8 diagonal points; a* < 1/70 at 7 points 1/1000 outside the faces of B* that are not ends of W*
+   (values 0.014234 .. 0.014264); a*(halfway splits) = 1/74.
+ Controls: c_S(1/50) > 20/50 refuted; without the band a* = 0 (the LR7D4 gap at 114 would bind).
+
+==========================================================================================================================================
+3. NUMERICAL SANITY AGAINST LR7/v (marked: numerical, not part of any proof)
+==========================================================================================================================================
+ LR7/v/logs/v-compare.log, diagnostic D1: |T_b - sum_c M_bc J_c|/|kappa_C^h| at t = 8, 10, 12 (thimbles integrated on the exact fibre to
+ ~5e-28; M = LR7/b's table C7; J_c the leading terms), least-squares rate over t:
+   h = -1/30          (a = 1/30):  rates 0.9349 .. 0.9388 over the 8 labels;   certified c_S(1/30) = 1/3
+   h = -1/50 + i/20   (a = 1/50):  rates 0.9417 .. 0.9420;                     certified c_S(1/50) = 3/10
+   h = -1/25 - i/10   (a = 1/25):  rates 0.9609 .. 1.0017;                     certified c_S(1/25) = 7/20
+   (h = -1/50 - i: rates 0.917 .. 1.084 against c_S(1/50) = 3/10.)
+ |Rem_b|/(t e^{-t}|kappa_C^h|) varies by a factor <= 2.1 over t (LR7/v): the true remainder is t e^{-t}|kappa_C^h| times a constant, as the
+ theorem predicts (T_b = sum_c M_bc J^Z_c exactly, so Rem_b = sum_c M_bc (J^Z_c - J_c)).  The certified bound (rate c_S(a) <= 0.35 at these
+ h) is consistent: observed decay >= certified decay in all 32 (b, h).  The individual splitting terms at the binding level 209/2 (rate
+ 1/4 + 5a/2 relative to kappa_C^h) cancel in the sum, as in E6.  Remark: all four LR7/v values of h have a > a* = 1/70; they test the
+ exponent function c_S(a), whose inequality Lemma LOC (a) w5-loc states only for a < 1/70 although its proof gives it for a < 1/3
+ (finding m1).
+
+==========================================================================================================================================
+4. THE REVIEW, ITEM BY ITEM (what I tried to break and what I found)
+==========================================================================================================================================
+4.1 THE BAND (w5-band).
+ - Coverage of the LR7D4 gap: the uncovered quartic levels are (113.703, 114.0625) (E5&E6 Tier X ends at 113.703, p6 starts at 114.0625).
+   The band [113, 116] is certified pointwise on [113 - 1/16, 116 + 1/16] for all t >= 8 and all phases; it overlaps E5&E6's Tier-S range
+   (to 113.53125) by 0.53 and p6's range by 1.94; the E5&E6 region [S4, 113] lies in Tier S and B_p6 = [116, oo) in p6's Cauchy range.
+ - Majorants: I re-derived Pmu, Lmu (from P(vB) = al2 vB^3 (F1(mu) - mu)), the mu-map fixed point, G0 (from |bh| >= y(1 - q)(1 - e5)^2/(1 + e4)^3),
+   H1 and Hs (from |h| = (|k5| + |al2||bh|/|vB|) |vB|^{-1/3} |bh|^{-2/3}, the cube-root bound (a + b)^{1/3} <= a^{1/3} + b^{1/3}), Z0, R0 (cube-root
+   map T(r) = (1 + g(1 + r)^2 - h(1 + r))^{1/3} - 1), W1p (term by term: base variation, al2 - al2^0, the mu comparison through the linear
+   dependence of F1 on bh and the partials Fa, Fk at bh = 0), KE, and K(gamma) = 2 e^{1/6}(|c_1| W1r + N_s KE) (correct with e^{1/6}: the
+   c_1-part is bounded by W1r rho at every point of the Cauchy disc).  All agree with band-maj.wl.
+ - Monotonicity: the evaluator monoSup of d3q-lib.wl bounds dl^al yy^be = e^{-(al - be s) t} on {t >= 8, s in [lo, hi]} only if al - be s >= 0 at
+   both ends (linear in s), by its value at t = 8 at the worse end; otherwise it refuses.  Correct.  53 pieces cover the widened band.
+ - Labels at the ends: the angle sums Alo <= 0.0746 and Ahi <= 0.2910 against 2 pi/3 - 3.2e-4 (band-b B3, B4) and |M(u_1)| >= 0.83332 > 1.47e-7:
+   (I3) t_k (E5&E6) = sector k = v_{k+2} (p6), f1 = B1 vB; consistent with LR7/b's canonical chart (f1, f2, f3, f4) = (v1, v4, v2, v3) of p6.
+ Nothing found.
+
+4.2 THE REPRESENTATIVES, STEP 1, MAJOR-1 (w5-rep).
+ - Distances: spot check p1 against S2 = 105 - 1/4 at t = 8: 2 - log(27/4) - dbar = 2 - 1.909543 - 0.000504 = 0.08995 (rep-b: 0.0899538);
+   condition (D) minimum on B* (p7 against S3 = 427/4): 2 - log 4 = 0.6137 > 2 x 0.2883 (loc-a A7).  Linear in t with positive slope.
+ - Step 1: the region-by-region homotopy (crossing in the certified gap, pass, U-turn incl. the downward-first one and the 16 joined at +oo,
+   C-turn with the loop radius < 4 e^{-t/2}(1 - 0.0057), start wedge, band, far end in H(X)); the winding argument (a vertical ray from an
+   obstacle meets the closed curve only in the gap of the event, in opposite orientations) is correct.  No edge crosses B_C entirely.
+ - MAJOR-1: Part 1 (Rouche on 1 < |zeta| < R against the model with exactly one exterior zero, identification with N2(b)'s unique chart root
+   at |lambda_C| = 2) and Part 2 (every chart root in B_sigma because (u - 1)^2/u >= 1/2 for u <= 1/2 and u >= 2; exactly two roots in
+   B_sigma; F' has exactly one zero there) are correct; |w3| >= (7/10) e^{-t/2}.  Independent second certificate w5r-c (M1-M5) agrees.
+ Nothing found (count wording: finding m5).
+
+4.3 THE TAILS AND THE REST, MAJOR-2 (w5-rest).
+ - Lemma TAILS: re-derived the A2 bottom constants on |lambda| <= 1/8 (|v - 1| <= (8/5)|lambda|, |2 - 3v| >= 2/5 gives |w_1| <= 4|lambda|;
+   |v| <= (3/2)|lambda|^{1/2}, |2 - 3v| >= 0.409 gives 1.834|lambda|^{1/2}); the ray consequence needs y^{-r} D(y) monotone, satisfied by every
+   bound used (A1 bottom D/y = 1/(1 - 4y) increasing; A2 WIDE top y^{1/3} D2tw decreasing, proved in w5r-a).
+ - Lemma REST: the rates are the Puiseux order times the distance (B1, and my vr5-rate uses them); the 37 extra terms are dominated on their
+   own intervals, hence on every region of every S in W*, in particular on B* (B4); the margins m1-m4 are certified at the window ends; the
+   B_C cancellation and the label-3 connector (rate min(103 - S0, S0 - 101.5) >= rho_S(S0) on B*) are right.  Lemma DENS is a hand proof on
+   certified chart constants (as E6's lem:E6Irest), confirmed numerically and sharply (w5r-d, rerun identical); two quoted magnitudes are
+   not certified (finding m4).
+ - MAJOR-2: read; consistent with MAJOR-1; the length bound M5 holds for all s >= s1 (the contraction M3 holds up to S0, where |w3| <=
+   e^{7t/12} <= e^t/16), as w5-loc uses it.
+ Nothing else found.
+
+4.4 THE SPLITTING (w5-split).
+ - Every term: E_P (corner error and rest; band pieces with the pure slope; C pieces with the shift and the label-3 connectors), tau_sigma
+   (both halves relative to s_sigma), r^J_b; the telescoping sign conventions verified by exact integration (split-b) and the identity
+   symbolically for all 8 rows with the actual pieces (split-a E4; controls: missing crossing, wrong eps, wrong slope, wrong value).
+ - Slopes: the four-way identity at all 372 crossings (82 on the band lines) is checked against an independent tropical engine; the reason
+   (one corner level per corner region, none in the band, rest slopes constant across L_p) is correct for every S in W*.
+ - Event values incl. A3: recomputed from LR7/a2's closed forms by an engine independent of LR7/b (C7), = rep.m; and LR7/v's thimbles agree
+   with M J^Z to 1.3e-24 (numerical).  r^J_b: V_b = sum M J + r^J exactly (D).
+ - Vertical segments: 340 on the upper line of their region, where the model plane of the corner has no obstacle at any S (the model
+   critical values lie at Re log lambda = log|lambda*| < 0 < the upper line); the downward-first U-turn (alpha6 at p1) has zero corner part.
+ - Superseded: (H1) is called OPEN in this report; it is now discharged by Lemma ID12 (finding m7).
+ Nothing found.
+
+4.5 THE RATE FUNCTION AND a* (w5-loc).
+ - The structural rate engine: monomial rate a - b(L - L_p); sums min, products sum, Max -> min, Min -> max, sqrt/cbrt divide, bounded heads 0
+   (their sup < 1 being certified by the source agents' box evaluation over the same ranges), denominators only with a positive constant;
+   negative coefficients abort; zz = |w3| via (3/4) e^{-t/2} <= |w3| <= 3.4 e^{(L - 102) t}.  Sound.
+ - Independently recomputed (section 2): every number of w5-loc sections 3-4 is confirmed, including the binding pair at 209/2 and the box.
+ Nothing found.
+
+4.6 THE LOCATED BOUND (w5-loc Lemma LOC).
+ - Coverage: (T1) all 372 crossings, (T2) rest parts incl. vertical segments, the last runs and B_C, (T3) the theta-, connector- and
+   Phi-terms incl. start pieces (integrable square-root singularity), the last runs at p6 (KPhi = 0.8576 and Kw = 0.1104 re-derived from
+   the A3 root bounds |lam|^{1/4} - 1/4 <= |u| <= 1 + |lam|^{1/4}), (T4) the C pieces, (T5) the band pieces, (T6) r^J.  Every term of the
+   splitting is covered; each carries at most one power of t (m = 1).
+ - Constants: K_b(h) is locally bounded on the strip.  Two length factors of (T4) are those of ONE leg (finding m2) and one constant of
+   (T4)(i) holds only for |h| <= ~330 (finding m3); both only change t-independent, locally bounded factors.
+ - The strip: (a) holds on -1/3 < Re h < 0, not only -1/70 < Re h < 0 (finding m1); (b) c_S(a) > 20a iff a < 1/70 (verified).
+ - The C model density near its critical points grows with t (r = e^{i pi/12 - t/2} in the model), but the proof never uses a model density
+   bound at C (the C pieces are bounded in the zeta-chart, (T4)); C_mod is used only at the six arm corners, whose models are t-independent.
+ Nothing else found.
+
+4.7 THE IDENTIFICATION AND THE INPUT LIST (w5-ident).
+ - Peeling: J_c/J_c' and |J_p6/kappa_C^h| = |z| e^{(5 pi/12) Im h} e^{-20 a t} are right (phi_p6 - phi_C = -5 pi/12); the cases L* = 102 (the
+   x3 = t - i pi/6 growth of J_omega kills D_omega, then D_1C) and L* > 102 (unique column, |J_p6/J_c*| bounded) are correct.
+ - Identification: (N - M)_b J = Rem_b - N_b (J^Z - J); |J^Z - J| <= C' t e^{-t}|kappa_C^h| (P3.2 (c), K = {h}); min(c, 1) > 20a on E; E =
+   {-1/70 < Re h < 0} lies in Omega (P_J n {Re h < 0} has maximum -1/3); Omega = {Re h < 0} minus a closed discrete subset of the negative
+   real axis is connected; N, M holomorphic there (D2): identity theorem.  Continuation to C and the fixed-X statement: correct.
+ - Lemma ID12 ((I1), (I2)): re-derived e2/U = kappa (e^{theta/2} S + e^{-ell/2}/2), 1 - vB = Q1 kappa from vB^2 (vB - 1) = -al vB + be,
+   rho/U = sA e^{theta'/2}(1 - v2)^{-1/2} + c e^{-ell_p1/2} (with e^{ell_p1/2} = Q1 e^{ell_E2E1/2} exactly on the path), the bounds
+   |XYZ - 1| <= (1 + x)(1 + y)(1 + z) - 1 and |S - 1| <= |1/(4 lamEx)|; the label conventions match lem:E6Icorner (v_{2,3} = +-e^{ell_p/2} + ..,
+   v+- = 1/2 +- e^{ell_p/2}(..)) and LR7/b's statement of (I1), (I2); the disc separation (rA + rB = 0.187, 0.0184 < 2), the exclusion of
+   e1 and of the big pair, and the open-closed argument on the overlap strips are correct.  (I1)-(I3) are certified for t >= 8, where the
+   splitting needs them.
+ - The input list (w5-ident section 5): complete as far as I can see and honest about the hand proofs (Step 1, Steps 2-4, Lemma DENS, the
+   assembly of Lemma LOC, D1/D2, P3.2, a2's integrals), the cited theorems, (U1)-(U4), CERT's code and the unevaluated constants.  The
+   only omission I found is minor (finding m4).  Scope: this is eq:E6Iident for E7; the E7 thm:E6Imain also needs lem:E6Iconn,
+   prop:E6IB, prop:E6Ipred with the framings, and the K2 Gamma-reflection reductions are still to be written (WRITEUP-NOTES item 3).
+
+==========================================================================================================================================
+5. FINDINGS (severity; what would fix it)
+==========================================================================================================================================
+ m1 MINOR (w5-loc, Lemma LOC (a), REPORT section 5): (a) is stated only for -1/70 < Re h < 0 ("= -min(a*, 1/3)"), but the proof uses a
+    only through 1/(r_bot + Re h) <= 1/(1/3 - a), the lift factor and |h| ((T1)-(T6); the last-run integrals are uniform in a >= 0), so (a)
+    holds on the whole splitting strip -1/3 < Re h < 0, as E6's lem:E6Ilocated (a) is stated on its splitting strip; only (b)'s comparison
+    c_S(a) > 20a needs a < 1/70.  FIX: state (a) on -1/3 < Re h < 0 with the factor 1/(1/3 - a) in K_b(h).  (Needed to read LR7/v's
+    measurements at a = 1/50, 1/30, 1/25 as a test of the certified exponent, section 3.)
+ m2 MINOR (w5-loc, (T4) the C pieces): the lengths are those of one leg: "length of the piece in ell <= (S0 - 102) t + 1 <= t" and "the
+    log-length of the lift <= 7t".  A C-turn piece is the folded run there and back (two legs), a loop and two vertical connectors on S0 of
+    length <= 2 pi each; correct bounds: <= 2((S0 - 102) t + 0.112) + 4 pi + 8 pi e^{-t/2} <= 3t (t >= 8) in ell, and about twice 7t plus
+    4 pi in log zeta.  Only t-independent factors of K_b change (e.g. (2 + 3|h| t) for (2 + |h| t), 32 |h| t for 16 |h| t); the rate
+    and m = 1 are unaffected.  FIX: correct the two lengths.
+ m3 MINOR (w5-loc, (T4)(i)): |(1 + x)^h - 1| <= 1.01 |h||x| holds only while |h||x| <= ~0.0098, i.e. |h| <= ~330 at t = 8 (|x| <=
+    DeltaBar/0.89 <= 2.98e-5).  For all h: |(1 + x)^h - 1| <= |h| X e^{|h| X}, X = |x|/(1 - |x|), which is locally bounded in h, so K_b(h)
+    remains locally bounded.  FIX: replace the constant.
+ m4 MINOR (w5-rest, Lemma DENS (D-E45); not listed in w5-ident's inputs): the magnitudes |4 PP/SS^2| ~ 4 delta^4 and |Sp| ~ delta^7, used for
+    the big-pair densities in B_E4&E5 (the extra terms of f1, f2), are quoted as "magnitudes only, not certified here".  They follow from
+    certified d3-quart data (|al2| <= delta^4 Ka2n, |ph - 1| <= Pp, |z - 1| <= Pz, |k5| <= delta^3 K5n, and the certified root-scale bound
+    r = |v2/v1| <= ratio12 with 4 PP/SS^2 = 4 r/(1 + r)^2).  More generally Lemma DENS is a hand proof whose derivative majorants are not
+    built and evaluated by machine (its rates are certified and sharp numerically; only finiteness of the constants is used, as in E6).
+    FIX: one supB evaluation of the two majorants on the Tier-S/X ranges used; optionally a machine DAG for the DENS derivative bounds.
+ m5 MINOR (w5-rep REPORT and structured summary): "rep-a: 43 checks, 10/10 controls", "rep-b 27/0, 8/8": in rep-lib.wl a detected control
+    counts as a pass, so these are 43 = 33 checks + 10 controls and 27 = 19 + 8 (rep-c 5 = 3 + 2); w5-ident 5.8 repeats the notation.
+    FIX: state "passed = checks + controls" as the other agents do.
+ m6 MINOR (w5-rest REPORT 3.1): "the band owns its segments on 113 and 116": by w5-rep's construction the band has vertical segments only on
+    116; the U-turn segments of E5&E6 on 113 belong to B_E5&E6.  Harmless (Lemma REST holds on the closed regions on both sides of 113).
+    FIX: wording.
+ m7 MINOR (status texts): w5-split (H1) and section 7, w5-rep O1, w5-loc section 1 still describe (I1), (I2) as OPEN; they are discharged by
+    w5-ident's Lemma ID12 (ident-b, re-run here).  FIX: update when packaging (README of the project copy).
+ m8 MINOR (packaging/reproducibility): loc-a.wls, loc-b.wls, split-lib.wl and ident-lib.wl hard-code the scratchpad path .../e7lr5; ident-a
+    audits logs and hashes data by these absolute paths; split.m records absolute input paths, so a regeneration elsewhere is byte-identical
+    only up to these strings (observed: 7189ccff.. against 5248b958.., identical after removing the paths).  The folder is temporary.
+    FIX: copy e7lr5 into the project (e.g. work/route2e7/lr7d5, with this review), convert the four path lines to the location block
+    (work/README.md), and either drop the paths from split.m or re-record its hash after the move.
+ E6 TEXT (reported by the agents; not E7 gaps; no E6 conclusion changes): w5-loc F4 (lem:E6Ilocated, last run: "for f with f' integrable"
+    is not supported by the stored bounds) and F5 (the C-piece L-term boundary term at S0 has rate 1/2, covered by rho_S(S0) = 1/2) read
+    correctly against sec16-08-bounds.tex lines 765-773; w5-rest F2, F3 and w5-ident F2 I did not re-check against the E6 data.
+
+==========================================================================================================================================
+6. NOT ESTABLISHED HERE / CAVEATS
+==========================================================================================================================================
+ - I did not re-run the LR7D4, LR7C23, LR7C1, LR7, R_E7 or CERT scripts (inputs of the chain; v-rev, v-rev3, v-rev4 reviewed them); ident-a's
+   audit of their 58 final logs was re-run and passes.
+ - No new thimble integration was made: the numerical sanity uses LR7/v's existing measurements, as the task specifies; no value of h inside
+   the identification strip E is among them (they test the exponent function c_S(a) at a > 1/70, finding m1).
+ - The hand proofs of the chain (as listed by w5-ident) were read, not formalised; the unevaluated constants (K_b(h), K0, C_mod, C_start,
+   the Lemma DENS constants, C' of P3.2 (c)) were checked for finiteness and t-independence only.
+ - Beyond this workflow (scope, not gaps of it): the E7 thm:E6Imain (U_K = M_K, symplecticity: lem:E6Iconn, prop:E6IB, prop:E6Ipred with
+   the framings; the K2 Gamma-reflection reductions still to be written), the write-up, and packaging into the project.
+
+==========================================================================================================================================
+7. FILES (E7D5/v-rev5)
+==========================================================================================================================================
+ REPORT.txt (this file); rerun-compare.txt (the re-run table); normlog.pl (log normaliser); brk.pl (bracket checker, copy of w5-rep/brk.pl);
+ vr5-rate.wls + logs/vr5-rate.log (independent rate-function computation, 13 checks + 2 controls, ALL CHECKS PASSED);
+ rerun/<agent>/ (the byte copies, their regenerated data/ and logs/; rerun/w5-split/data/split-regenerated-rerunpaths.m is the regenerated
+ split.m).

@@ -1,0 +1,83 @@
+[tc-launch] running d12-c.wls with args {} under a hard limit of 540 s
+d12-c.wls   Sat 17 Oct 2026 15:31:40   folder <scratch>\scratchpad\lr8d4\d12\
+  script sha256 7e019ab906017ffc4791b21e1b9c599b59dc6d0bc078f4371023c282e5106db0  (<scratch>/scratchpad/lr8d4/d12/d12-c.wls)
+  input <scratch>\scratchpad\lr8d4\d12\data\d12-a.m  sha256 5647335da5f2f020104bd851393e3f35a935fa9e5573aec46ad4ef8bd417efd9
+  input <scratch>\scratchpad\lr8d4\d12\logs\FROZEN-SHA256.txt  sha256 a9357932c4cffc0c2839f7452bdefa5fccae6fdc82b36a6a9b8dcf0836909535
+  input <scratch>\scratchpad\lr8d4\d12\logs\d12-a-3.log  sha256 60ba7eeb0fa3591b661eaf969832de41d73c60541d032b2b01a4894daeaf6b8e
+  input <scratch>\scratchpad\lr8d4\d12\logs\d12-b-3.log  sha256 bb2daf123b31458033c249ac7b4f82f45857286139966c9266d05dc55ba4c182
+  input <scratch>\scratchpad\lr8d4\d12\logs\d12-a-2.log  sha256 8934f1f780b49743d102ad1963d42bd4714336e79752ce160ba7e64ffa9257a8
+  input <scratch>\scratchpad\lr8d4\d12\logs\d12-b-1.log  sha256 4ad9fc556d446b4ecd98b634bdad3807ad781c84321f388fe5fdae88bd3c822f
+  input G:/My Drive/Projects/TypeECRC/work/route2e8/lr8/p3/e8-JZ-leading.m  sha256 3f1f791a3864972c77c4b57f8305c9cbc29526a623df06932ecd42219c52554a
+PASS  e8-JZ-leading.m has the pinned sha256 3f1f791a...
+
+=== C0  the frozen scripts and the runs of record   [2.4 s]
+PASS  logs/FROZEN-SHA256.txt lists exactly d12-a.wls, d12-b.wls, d12-c.wls, each with a 64-hex sha256
+  d12-a.wls  frozen 426149feeefdf803b5f5fab011816c2f42320ef41833fde6ab4c1144db92d29a  now 426149feeefdf803b5f5fab011816c2f42320ef41833fde6ab4c1144db92d29a
+  d12-b.wls  frozen 930bbb8631980cdbd139c1ffb7f5d20f0f87d0fdae9be429551c67b61352521b  now 930bbb8631980cdbd139c1ffb7f5d20f0f87d0fdae9be429551c67b61352521b
+  d12-c.wls  frozen 7e019ab906017ffc4791b21e1b9c599b59dc6d0bc078f4371023c282e5106db0  now 7e019ab906017ffc4791b21e1b9c599b59dc6d0bc078f4371023c282e5106db0
+PASS  the three scripts are the frozen ones (sha256 of the files now = FROZEN-SHA256.txt; d12-c.wls is this script)
+PASS  the run of record logs/d12-a-3.log prints the frozen sha256 of d12-a.wls (once)
+PASS  the run of record logs/d12-b-3.log prints the frozen sha256 of d12-b.wls (once)
+PASS  CONTROL detected: the earlier attempt's passing log logs/d12-a-2.log prints no script sha256: it is not accepted as a run of record of the frozen d12-a.wls
+PASS  CONTROL detected: a frozen hash with its first hex digit altered is rejected by the comparison of C0
+PASS  data/d12-a.m is the file the run of record wrote (the sha256 printed in logs/d12-a-3.log)
+
+=== C1  the runs of record   [2.4 s]
+PASS  logs/d12-a-3.log: ALL CHECKS PASSED, 0 failed, no FAIL line, no kernel message, no time or memory limit
+PASS  logs/d12-b-3.log: ALL CHECKS PASSED, 0 failed, no FAIL line, no kernel message, no time or memory limit
+PASS  CONTROL detected: the development log logs/d12-b-1.log (three failed checks, Part::pkspec1 messages) is not accepted
+  d12-a: {{84, 0, 23, 23}};  d12-b: {{45, 0, 9, 9}}
+PASS  the counts: d12-a 84 passed incl. 23/23 controls, d12-b 45 passed incl. 9/9 controls; d12-a's equal those stored in data/d12-a.m
+PASS  logs/d12-b-3.log ran the two seeds 8101, 20261016 and reached the order-4 identity at both points
+
+=== C2  the leading terms against lr8/p3   [2.5 s]
+PASS  leadingTermsPath of data/d12-a.m equals leadingTermPath of e8-JZ-leading.m in all 9 columns (exact)
+PASS  CONTROL detected: the columns E2&E1 and E4&E5 exchanged: the comparison fails
+PASS  x_3 on the path: data/d12-a.m and e8-JZ-leading.m (key path -> x3OnPath) agree (t - i pi/10); the same path data marks, dd
+
+=== C3  read back: R M = A^{-1}_pred, det R, R^{-1}   [2.5 s]
+PASS  det R = -4 q^210
+PASS  R . R^{-1} = 1 exactly (R^{-1} as stored)
+PASS  R(q) M(h) - A^{-1}_pred(h) = 0 in all 81 entries (as read back from data/d12-a.m)
+PASS  CONTROL detected: M with the rows of the labels 4 and 4' exchanged: R M != A^{-1}_pred
+
+=== C4  the pole structure in h at sample points (exact evaluation); numerical sanity   [2.5 s]
+PASS  h = -1/5 (in Omega): every entry of M(h) and A^{-1}_pred(h) is finite (exact Gamma values)
+PASS  h = -2/5 (in Omega): every entry of M(h) and A^{-1}_pred(h) is finite (exact Gamma values)
+PASS  h = -1/7 (in Omega): every entry of M(h) and A^{-1}_pred(h) is finite (exact Gamma values)
+PASS  CONTROL detected: h = -1/4 (in P_J): A^{-1}_pred(h) has an infinite entry (a pole of a Gamma factor), so the finiteness test is sensitive
+PASS  CONTROL detected: h = -1/3 (in P_J): A^{-1}_pred(h) has an infinite entry (a pole of a Gamma factor), so the finiteness test is sensitive
+PASS  NUMERICAL SANITY h = -1/50 - I: M(h), A^{-1}_pred(h) and the leading terms at t = 10 are finite complex numbers
+  h = -1/50 - I:  max |M_bc| = 8.549324133668604*^21,  max |R M - A^{-1}_pred| = 0. (accuracy -60 digits; 30-digit arithmetic)
+PASS  NUMERICAL SANITY h = -3/10 + I/5: M(h), A^{-1}_pred(h) and the leading terms at t = 10 are finite complex numbers
+  h = -3/10 + I/5:  max |M_bc| = 1.,  max |R M - A^{-1}_pred| = 0. (accuracy 29 digits; 30-digit arithmetic)
+
+=== C5  the certified and cited inputs of D1 and D2, bound by sha256 (read only)   [2.7 s]
+  F-VERDICT  G:/My Drive/Projects/TypeECRC/cluster/e8-track-final/e8-track-survey/results/VERDICT.txt  sha256 cbe5ce7ecb49eb1a1a93626a7fbaea111e0aaee2307e081d1c781c8cc9f85c55
+  F-ANCHOR  G:/My Drive/Projects/TypeECRC/cluster/e8-track-final/e8-track-survey/CODE-SHA256SUMS.txt  sha256 0e43a0cc9d0b36a7469fb20c6d1e14a5a8f02d64b91b33226ed6e266bd290557
+  C1-RECORD  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8c1/post-s3/bind/asm/out/e8-enclosures-t5.m  sha256 6afcd0bb6a1936ba3a907bb094117388057c874da121ed03a1429066fa0dca1d
+  C3-ASM  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8c23/c3-asm/data/asm8.m  sha256 df918f192b544166d11f0eec3a6df17972d0c44c6c2c30c10a11c965e16c5661
+  C3-REPORT  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8c23/c3-asm/REPORT.txt  sha256 4e1a56869fc011e709282ca3f6babb6f537114286e8f56ed38f036546dea05b2
+  PL-NOTES  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8/pl/PL-E8-notes.txt  sha256 7448dfcc86b84e8f5e13830e540e68ed13509e04a6acb48bf037b109167645ea
+  V-REV  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8/v-rev/REPORT.txt  sha256 9c84d3b1c116f4de6b37747250f8662adf5911f853c7f3d351e2cd6e053c8d1f
+  O2-NOTES  G:/My Drive/Projects/TypeECRC/work/route2e8/o2/notes/R-E8-proof.txt  sha256 4257cd284a57d1a2036fd3cf96d95a959a12cca24f2b17ff13da22cec9f7a665
+  P1-REPORT  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8/p1/REPORT.txt  sha256 80328faeea59476ef7dbe99071a3a5c05086938224bb25e44d4786a28ecb619c
+  P3-REPORT  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8/p3/REPORT.txt  sha256 323a9c93e3b119a4c6b1582a4ad42cc63a3d2b2dc5c6f428b714a271e5f169f6
+  C1-PRE  G:/My Drive/Projects/TypeECRC/work/route2e8/lr8c1/c1-pre/REPORT.txt  sha256 e485c597ab94ceffc19af3bf3dc88bd9b92b355c696ce87d3a85003ff60701fb
+  COEF-EXACT  G:/My Drive/Projects/TypeECRC/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/data/e8-coef.m  sha256 6d98e6c668c6761d21fb77a3dff5fe8a29e399de6c943934b5247480f4ea7dd1
+  COEF-BALLS  G:/My Drive/Projects/TypeECRC/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/data/e8-coef.m  sha256 28904148a9ab99eb275b8da979e90cc535f95e17c3bbf702c2a4e0a3341d7738
+PASS  all thirteen cited files have their pinned sha256, and the text files contain the cited statements
+PASS  F/results/VERDICT.txt, line 1: VERDICT: CERTIFIED (0, 6] (the nine roots simple on (0, 6]: the certified tracker run, anchor 0e43a0cc)
+PASS  CONTROL detected: the same line-1 test with (0, 7] in place of (0, 6] fails
+PASS  C1's file of record: t0 = 5; for every t >= 5 the nine roots of D(.; t) = Disc(u(X(t)) - Lambda e_3) are all the roots and simple, D = -337500 prod (Lambda - u_b); UNCONDITIONAL given I1-I4
+PASS  CONTROL detected: the same statement test with "double" in place of "simple" fails
+PASS  C3's assembly data asm8.m: status CERTIFIED-LOCAL (its report, bound above, states the classes canonical for every t >= 3/2)
+PASS  CONTROL detected: a pin with its first hex digit altered (the PL notes) is rejected
+
+=== write data/d12.m   [3.3 s]
+  written <scratch>\scratchpad\lr8d4\d12\data\d12.m  sha256 0c72a3bdd17c198e8f2b45af1eeee22a2efa195a6ee81da479e79b73e9f8d305
+PASS  data/d12.m reads back as an Association with the statements, R, M, A^{-1}_pred, the column data and the bound inputs
+
+=== SUMMARY   [3.4 s]
+  checks: 35 passed, 0 failed;  controls: 10 of 10 detected   [3.4 s]   max memory used 122360608
+ALL CHECKS PASSED

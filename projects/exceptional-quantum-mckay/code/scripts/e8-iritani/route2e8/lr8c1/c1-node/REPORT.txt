@@ -1,0 +1,298 @@
+E8 LARGE RADIUS (STAGE 3), STAGE C1 (WORKFLOW lr8c1) -- AGENT c1-node: CERTIFIED ENCLOSURES OF THE NODE CORNERS C- (LABEL 6) AND C+ (LABEL 1)
+==================================================================================================================================
+Folder: LR8C1/c1-node, LR8C1 = <scratch>/scratchpad/lr8c1
+15 Oct 2026, desktop.  Nothing was written under P or under <user home>/tc-local.  Every Mathematica run went through
+P/work/e6i/run-wl-par.sh, with a limit of 540 s or less, one kernel at a time; the longest run took 315 s (the numerical sanity run).
+The E7 template is P/work/route2e7/lr7c1/c1-node (REPORT, c1n-*.wls).  Kinds: HAND (proved by hand here), EXACT (a symbolic machine identity),
+CERT (exact rational inequalities), NUM (numerical; a confirmation, never an input), INPUT (proved elsewhere and used here).  OPEN = not done.
+
+VERDICT.  DONE at t0 = 5, certified locally (no Stanage task).  Steps 2-4 of the proof of lem:E6Iencl are adapted to the two node corners of E8,
+with three arms: cubic {2,1}, quintic {4,5,6,7} (the quintic recursion for w4), and quadratic {8}.  The separation bound of the C pair, needed in
+Step 5, is also proved.  Every proof inequality is in exact rational arithmetic.
+  c8n-a.wls (exact identities):                          55 checks passed, 0 failed, 15 of 15 controls detected   logs/c8n-a.log   134.6 s
+  c8n-b.wls 5 11/10 out (certified, final, frozen):      47 checks passed, 0 failed, 17 of 17 controls detected   logs/c8n-b.log    52.5 s
+  c8n-c.wls (numerical sanity only):                      8 checks passed, 0 failed                               logs/c8n-c.log   315.1 s
+Data: data/enc-Cminus.m (C-, label 6) and data/enc-Cplus.m (C+, label 1); status CERTIFIED-LOCAL.  They rest on the inputs listed in section 1,
+one of which is still pending: the Levi identity S_3, whose full expansion is c1-pre's Stanage task.
+
+----------------------------------------------------------------------------------------------------------------------------------
+0. THE RESULT
+----------------------------------------------------------------------------------------------------------------------------------
+Notation (LR8/a1/e8-corners.m 05571af1; every entry was checked against the file in c8n-a A0, A5).  s = e^{-t/2}.  Along the path
+X(t) = xi + t d, with d = (2,1,1,2,1,1,1,3) and marks (2,4,6,5,4,3,2,3), Q_k = e^{pi i marks_k/60} s^(2 d_k).  So |Q1| = |Q4| = s^4,
+|Q2| = |Q3| = |Q5| = |Q6| = |Q7| = s^2 and |Q8| = s^6.  Here r = e^{-x_3/2} = e^{i pi/20} s with x_3 = t - i pi/10, so r^2 = Q3.  Along the path
+Q2 = e^{i pi/15} s^2, Q4 = e^{i pi/12} s^4, Q8 = e^{i pi/20} s^6.  sg = +1 at C- (label 6), sg = -1 at C+ (label 1).  t0 = 5.  s0 = 41043/500000,
+which is larger than e^{-5/2} = 0.0820849986...  This is certified by sum_{k<=60} (5/2)^k/k! > 1/s0 (exact; all terms are positive, so the
+partial sum is a lower bound for e^{5/2}).
+
+STATEMENT (b = 6 and b = 1, every t >= 5; hypotheses H1-H3 of section 1).
+ (i)   [Step 3, CERT] The node wall map F_sg of section 2 has a fixed point in the polydisc P(s) of section 3.
+ (ii)  [Step 2, HAND + EXACT, given H1-H3] For any such fixed point, Lambda := kappa_C lambda_C is a root of D(.; t).  Here
+       kappa_C = e^{<omega_3, X(t)>} = e^{199 t - 113 i pi/12} and lambda_C = sigma_3 - w3 - R_3.  Call this root u_b(t).
+ (iii) [Step 4, CERT] u_b(t) = exp(ell1_b(t) + theta_b(t)) with theta_b = Log rho_b (principal) and |theta_b(t)| <= E_b(t).  Here
+         ell1_b(t) = 199 t - 113 i pi/12 + 2 Log(1 - sg r) + Log(1 + c_b),   c_b = -sg r (Q2 + Q4 + Q8),
+       with the principal Log.  Since |r| < 1 and |c_b| < 1, ell1_b is continuous on [5, oo).  rho_b = u_b/(kappa_C lambda*_b (1 + c_b)), and
+         E_b(t) = 9425221/5000000 s^5 + 28387343/5000000 s^6 + 45816749/5000000 s^7 + 1412393/100000 s^8 + 8476959/500000 s^9
+                  + 9030329/500000 s^10 + 386377/15625 s^11 + 34456747/1000000 s^12 + 8174529/200000 s^13 + 16221493/250000 s^14
+                  + 24853867/250000 s^15
+       (approximately 1.8850 s^5 + 5.6775 s^6 + 9.1633 s^7 + 14.124 s^8 + 16.954 s^9 + 18.061 s^10 + 24.728 s^11 + 34.457 s^12 + 40.873 s^13
+       + 64.886 s^14 + 99.415 s^15).  The polynomial is the same for both labels.  Its coefficients are non-negative rationals and all its exponents
+       are >= 5 = 2 g_C.  E_b(5) = 9.0246e-6 (stored exactly; rounded up it is 902459/10^11).  For t >= 5, E_b(t) <= Kb e^{-5t/2} with
+       Kb <= 242149/100000 = 2.42149.  E_b(6) = 6.71e-7, E_b(10) = 2.67e-11, and E_b(t) <= E_b(5) < pi.
+       Hence u_b(t) lies in D_b(t) = exp(ell1_b(t) + closed disc(0, E_b(t))).
+ (iv)  [for Step 5, CERT] Re(ell1_1(t) - ell1_6(t)) - E_1(t) - E_6(t) >= (98/25) s for all t >= 5, so
+       |Re(ell1_6 - ell1_1)| - E_6 - E_1 >= (98/25) s.  The bound uses real parts, so it covers all lifts by 2 pi i at once, and D_1(t), D_6(t) are
+       disjoint.  (E7 had 96/25, E6 3.63.)
+ (v)   [for Step 5, a helper, CERT] |Re ell1_b(t) - 199 t| <= offC = 2 s0/(1 - s0) + cb0/(1 - cb0) = 0.1794105... < 179411/10^6 < 1/5 for
+       b = 1, 6 and all t >= 5, with cb0 = s0 (s0^2 + s0^4 + s0^6).  Adding E_b gives |Re log u_b - 199 t| <= 0.17942.
+The table's data are confirmed: lambda* = (1 -+ r)^2, and the r Q2 and r Q4 terms of c = -+ r (Q2 + Q4 + Q8), with the signs of the table
+(C-: minus, C+: plus).  Wrong signs or coefficients make the exact cancellation or the exact order-5 identity fail (controls, section 4).
+The r Q8 term has order 7 > 2 g_C = 5.  Step 4 does not determine it: any value gives a valid enclosure, and a wrong r Q8 coefficient leaves
+the order-5 identity intact (printed in the log as information).  Its value is EXACT from LR8/a1's s^16 series, not from this certificate.
+
+What this does NOT prove (Steps 5 and 6, which need all nine corners; c1-asm): that D_b(t) contains only this root, that the root is simple,
+that the nine sets are pairwise disjoint, and that u_b is continuous in t.  Nor does it prove the labels (6 <-> C-, 1 <-> C+) or the integers
+N_b: those are stage C2.
+
+----------------------------------------------------------------------------------------------------------------------------------
+1. INPUTS (read only, sha256) AND HYPOTHESES
+----------------------------------------------------------------------------------------------------------------------------------
+  P/work/route2e8/s0/lr/data/e8-levi-1..8.m (agent lr's Levi form):
+     9afc349f0624d80fe586c5bf4f26ed1968f008c524a84936ffe7032d73eba805, 4cd6d009abc4143835ddf7b4f41dc58dc4dc79cfbd3b9524446749bdb3f04707,
+     f28d8e189a2640ede54dff45b9e213516ae9da2763606775d0782687deab6b5a, f87586e3db6732733f0c684eae81b338a5b8ae9046eade1cb6199e21aeab15c0,
+     0c188f6c15069551cadd260b6dee7c4005a249dfea2757f347a3be5441f38930, 3eb2101cdb893f9bfb6d33b540f21230da2add709a3d3ec5e1ca8f1b1d09c9c7,
+     e791ad6ff8bed7598fa5a425a9ddefa7c834fe4b64cb39d58de6ed7f0ad793d2, 886e6e24a14db5aa55451c48bd449df256b10c036e04da22531cf5172ea0ebea
+     (the same files as LR8/a1 section 1)
+  P/scripts/data/e8/e8-group-data.m          4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550 (Cart, marks)
+  P/work/route2e8/lr8/a1/e8-corners.m        05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896 (THE corner table; checked in c8n-b B4)
+  P/cluster/e8-run1/e8-track/results/state-B.m  9a6a63d45fedee4a8649edbc9b934ab58800fa0b752f8c74888448cf7c21cc36 (sanity only, c8n-c)
+  The Weyl orbits are generated in c8n-lib.wl by orbitRoot, copied verbatim from LR8/a1's a1-lib.wl.  Their sizes, closure under the eight
+  simple reflections and absence of duplicates are checked in c8n-a A0.
+Conventions: base unknowns (a1, a2, b4, b3, b2, b1, g) <- S-index (1, 2, 4, 5, 6, 7, 8).  Arm variables are those of LR8/a1: e = (w1, Q1 w2/w1,
+Q1 Q2 w3/w2), f = (w7, Q7 w6/w7, Q7 Q6 w5/w6, Q7 Q6 Q5 w4/w5, Q7 Q6 Q5 Q4 w3/w4), g = (w8, Q8 w3/w8).  R_i := S_i(gradeTag -> 1) - s_i.
+The counts are 61, 1312, 12133, 3854, 944, 158, 15, 311 monomials.  Every monomial has 2 m3 - k >= 1 (k = power of 1/w3).  At the node, with
+|1/w3| ~ s^-1, the minimal orders of R_1, R_2, R_4..R_8 are 7, 3, 5, 7, 9, 11, 7 (c8n-a A0).
+HYPOTHESES (inputs, not proved here):
+ H1 [INPUT] The Levi identities S_i(Q, w) = s_i + R_i.  For i != 3 they are EXACT by full expansion (LR8/a1 a1-levi).  S_3 = w3 + R_3 by full
+    expansion is PENDING: it is the Stanage task of c1-pre.  Here c8n-a A0 only spot-checks all eight identities at two random points modulo the
+    prime 2^61 - 1; this is a transcription and conventions check, not a proof.  Its two controls (a perturbed R_3; the E7-type normalisation
+    of b4) are detected.  S_3 enters (ii) through Lambda = kappa_C (sigma_3 - S_3(Q, w(X'))) = kappa_C (sigma_3 - w3 - R_3).
+ H2 [INPUT, LR8/a1 F0, HAND + EXACT data] Lemma 0 of E7 a1 for E8: the character family {u_i(X') = u_i(X), i != 3} is the orbit-sum family,
+    and on it Lambda = Y_3(X) - Y_3(X').
+ H3 [INPUT, c1-pre: the E8 lem:E6Isamedisc] D(Lambda; t) = Disc(u(X(t)) - Lambda e_3), with Disc(u(X')) = Delta(X') = prod over the 240 roots
+    of (1 - e^{<beta, X'>}); D is the polynomial whose roots the certificate F tracks (degree 9, a_9 = -337500).
+
+----------------------------------------------------------------------------------------------------------------------------------
+2. STEP 2: THE NODE WALL MAP, AND WHY A FIXED POINT GIVES A ROOT OF D   [HAND proof; its identities EXACT in c8n-a A1, A2]
+----------------------------------------------------------------------------------------------------------------------------------
+Unknowns x = (a1, a2, b4, b3, b2, b1, g, w2, w4, w8, om); put w3 := r om and y := w3/w4.  The map F_sg is the map stepC of LR8/a1's
+a1-corner-lib.wl:
+   (a1, a2, b4, b3, b2, b1, g) -> (sigma_1, sigma_2, sigma_4, .., sigma_8) - (R_1, R_2, R_4, .., R_8)(a1, .., g, 1/w3)
+   w2 -> Phi2 := a2 - Q2 w3 a1/w2 + Q1 Q2^2 w3^2/w2^2
+   w4 -> Phi4 := b4 - Q4 b3 y + Q4^2 Q5 b2 y^2 - Q4^3 Q5^2 Q6 b1 y^3 + Q4^4 Q5^3 Q6^2 Q7 y^4      (LR8/a1 2.3, the quintic recursion)
+   w8 -> Phi8 := g - Q8 w3/w8
+   om -> sg sqrt(w2 w4 w8)     (principal square root)
+Justification.  Let x be a fixed point with w2, w4, w8, om nonzero (true on P(s), section 3).
+ (1) Cubic arm mu^3 - a1 mu^2 + Q1 a2 mu - Q1^2 Q2 w3, as in E7.  Put e3 := Q1 Q2 w3/w2.  Exactly, cubic(e3) = Q1 e3 (Phi2 - w2), and
+     cubic(mu) = (mu - e3)(mu^2 - (a1 - e3) mu + Q1 w2) + Q1 (Phi2 - w2) mu.  At the fixed point e3 is a root, and the other two roots e1, e2
+     (in either order) satisfy e1 e2 = Q1 w2.
+ (2) Quintic arm mu^5 - b1 mu^4 + Q7 b2 mu^3 - Q7^2 Q6 b3 mu^2 + Q7^3 Q6^2 Q5 b4 mu - Q7^4 Q6^3 Q5^2 Q4 w3 (its roots are f1..f5: A2).  Put
+     f5 := Q7 Q6 Q5 Q4 w3/w4.  Exactly, quintic(f5) = Q7^3 Q6^2 Q5 f5 (Phi4 - w4).  The quotient q of quintic(mu) by (mu - f5) is a monic quartic
+     with q(0) = quintic(f5)/f5 + Q7^3 Q6^2 Q5 w4.  So at the fixed point the other four roots f1..f4 (in any order) satisfy
+     f1 f2 f3 f4 = Q7^3 Q6^2 Q5 w4.
+ (3) Quadratic arm mu^2 - g mu + Q8 w3.  quad(w8) = w8 (w8 - Phi8), so g1 := w8 is a root and g2 = g - g1 = Q8 w3/w8.
+ (4) Define X' by w_j(X') := (e1, e1 e2/Q1, w3, f1 f2 f3 f4/(Q7^3 Q6^2 Q5), f1 f2 f3/(Q7^2 Q6), f1 f2/Q7, f1, g1).  These are nonzero, because the
+     products of the roots are nonzero, so X' exists: x' - x = Cart . log w.  Given the products of all roots, the arm variables of X' are
+     exactly the chosen roots (exact check).  By Vieta their normalised symmetric functions are the base unknowns.  Moreover w2(X') = w2,
+     w4(X') = w4 and w8(X') = w8.
+ (5) Base system: by H1 for i != 3, S_i(Q, w(X')) = s_i + R_i(a1, .., g, w3) = sigma_i, so Y_i(X') = Y_i(X) for i != 3.  By H2 and H1 (i = 3),
+     Lambda := Y_3(X) - Y_3(X') = e^{<omega_3, X>} (sigma_3 - w3 - R_3) = kappa_C lambda_C.
+ (6) Wall.  From row 3 of the Cartan matrix, (0,-1,2,-1,0,0,0,-1), e^{<alpha_3, X'>} = w3^2/(Q3 w2 w4 w8).  The E7-type monomial with w7 is
+     rejected (control).  This equals (r om)^2/(r^2 w2 w4 w8) = 1, because om^2 = w2 w4 w8.  So X' lies on the wall of alpha_3, Delta(X') = 0,
+     and by H3, D(Lambda; t) = Disc(u(X')) = Delta(X') = 0.
+Controls (c8n-a): a wrong w4 map (the sign of the y^4 term flipped), the E7-type w4 map (the quartic-arm recursion) and a wrong w2 map (last term
+dropped) do not make f5, resp. e3, a root; om^2 = w2 w4 without w8 is not on the wall; the other branch of r is rejected, and so is E7's phase
+pi/12.
+
+----------------------------------------------------------------------------------------------------------------------------------
+3. STEP 3: EXISTENCE   [CERT: c8n-b B1, exact rational]
+----------------------------------------------------------------------------------------------------------------------------------
+Polydisc P(s).  With v = base - sigma, the bounds are |v_j| <= K_j s^n_j, |w2 - 1| <= Ke s^2, |w4 - 1| <= Kf s^4, |w8 - 1| <= Kg s^6 and
+|om - sg| <= Kw s^2.  The radii ({K, n}; the same radii serve both signs):
+   v_a1 {55541537/50000000, 7}    v_a2 {55544077/50000000, 3}    v_b4 {56329209/50000000, 5}    v_b3 {112663461/100000000, 7}
+   v_b2 {5632919/5000000, 9}      v_b1 {4475971/4000000, 11}     v_g  {111904857/100000000, 7}
+   w2-1 {64987467/50000000, 2}    w4-1 {1635617/1250000, 4}      w8-1 {32491919/25000000, 6}    om-sg {71978817/50000000, 2}
+At s0 these give |om - sg| <= 9.700e-3, |w2 - 1| <= 8.758e-3, |w4 - 1| <= 5.94e-5, |w8 - 1| <= 3.98e-7 and |v_a2| <= 6.14e-4; the other |v_j|
+are at most 4.2e-6.  The orders (7, 3, 5, 7, 9, 11, 7; 2, 4, 6, 2) are those of the R_i at the node (checked).
+Majorants, valid on P(s) for each s in (0, s0]:
+ - Size bounds.  |Q_k| = s^(2 d_k), |r| = s, |w3| <= s (1 + rw0) and |1/w3| <= s^-1/(1 - rw0) (rounded up: 1.00979503787 s^-1), with
+   rw0 = Kw s0^2.  Also |u_j| <= 1 + udev_j, where udev_j = |sigma - 1|(s0) + K_j s0^n_j is rounded up to 12 digits (udev at most 7.40e-3).
+ - The deviation |sigma_i - 1| is bounded by the TALLY of the orbit W(omega_i): the number of weights at each order 2 (omega_i - omega).d.
+   These are exact non-negative integers.  Exponents >= nCap = 40 are lumped into s^40, with the coefficient
+   sum_{n>=40} K_n s0^(n-40) rounded up; dominance is checked exactly, and a cap lowered by 10% fails it (control).
+ - base: |R_i(u, 1/w3)| is at most the majorant of R_i.  Every monomial is Q3^m3 w3^-k with 2 m3 - k >= 1, so all exponents are positive.
+ - w2: |a2 - 1| + |Q2||w3||a1|/|w2| + |Q1||Q2|^2|w3|^2/|w2|^2, of orders 2, 3, 10.
+ - w4: |b4 - 1| + |Q4||b3||y| + |Q4|^2|Q5||b2||y|^2 + |Q4|^3|Q5|^2|Q6||b1||y|^3 + |Q4|^4|Q5|^3|Q6|^2|Q7||y|^4 with |y| <= |w3|/|w4|, of orders
+   4, 5, 12, 21, 32.
+ - w8: |g - 1| + |Q8||w3|/|w8|, of orders 6, 7.
+ - om: |sg sqrt(P) - sg| = |P - 1|/|1 + sqrt(P)| <= |P - 1| <= (1 + |w2-1|)(1 + |w4-1|)(1 + |w8-1|) - 1, where P = w2 w4 w8, because
+   Re sqrt(P) > 0 for the principal root.
+Monotonicity: a majorant M with non-negative coefficients and all exponents >= n satisfies M(s) <= (M(s0)/s0^n) s^n on (0, s0].  The check is
+M_j(s0)/s0^n_j <= K_j with min exponent >= n_j, for all 11 components.  The image/radius ratio at s0 is 0.90909 for every component (slack 11/10).
+Continuity: at s0 the radii of w2, w4, w8 and om are < 1/10, |u_j - 1| < 1/10, and |w2 w4 w8 - 1| <= Mw(s0) = 8.82e-3 < 1/10.  So the divisors
+w2, w4, w8, om and w3 = r om are nonzero, and the principal square root is analytic on a neighbourhood of the values taken.
+Brouwer: P(s) is a product of closed discs (compact and convex) and F_sg: P(s) -> P(s) is continuous, so F_sg has a fixed point.
+Construction: 8 iterations of the majorant map from radius 1/100 with slack 11/10 (E7's choice).  The proof is the final exact verification only.
+Controls (each must fail, and does): the om-radius / 4; the a2-radius / 4; the a2-radius one order higher (s^4); the w4-radius / 4 (quintic arm).
+
+----------------------------------------------------------------------------------------------------------------------------------
+4. STEP 4: THE VALUE   [identity EXACT: c8n-a A3; bounds CERT: c8n-b B2]
+----------------------------------------------------------------------------------------------------------------------------------
+Exact identity (c8n-a A3, both signs).  Write R_3 = Q3 P0/w3 + R3rest with P0 := a2 b4 g; R3rest consists of the monomials with m3 >= 2, all of
+order >= 9 at the node (EXACT; one monomial of order 9).  Put w3 = r om, om = sg sq, sq = sqrt(P), P = 1 + x, y := P0 - 1 and y1 := Q2 + Q4 + Q8.
+Then
+   N := lambda_C - lambda*(1 + c) = (sigma_3 - 1 - Q3) - sg r (F + y - y1) - R3rest - 2 Q3 y1 + sg r Q3 y1,
+   F := sq + P0/sq - 2 - y = T1 + (1 + y) T2 - x y/2,   sqrt(1+x) = 1 + x/2 + T1,   (1+x)^(-1/2) = 1 - x/2 + T2,   1/w3 = sg (1 - x/2 + T2)/r.
+   |T1| <= (1/8)|x|^2/(1 - |x|) and |T2| <= (3/8)|x|^2/(1 - |x|), because |binom(1/2,k)| <= 1/8 and |binom(-1/2,k)| <= 3/8 for k >= 2.  This
+   follows from the ratios |(1/2 - k)/(k + 1)| < 1 and |(-1/2 - k)/(k + 1)| < 1 for k >= 2 [HAND; the recursion is checked exactly for
+   k <= 200, the ratio inequalities by Reduce, c8n-a A4].
+Graded Taylor model (c8n-b B2), exact to s-order 5 = 2 g_C.  The symbols and their bounds, each valid for all s in (0, s0]:
+   Q_k (k != 3; Q3 = r^2 exactly) s^(2 d_k);  r: s;  v_j: the polydisc;  x: 1.309 s^2;  y: 1.106 s^2;  T1, T2: as above, order 4;
+   R3rest: 1.024 s^9.
+ - sigma_i are split EXACTLY: the monomials of order <= 5, plus the tally of the others (orbit counts checked: low + high = |orbit|).
+   sigma_2 = 1 + Q2 + Q2 Q3 + .., sigma_3 = 1 + Q3 + Q2 Q3 + .., sigma_4 = 1 + Q4 + .., sigma_8 = 1 + O(s^6).
+ - a2 is kept EXACT as sigma_2 - R_2(u, 1/w3) in its monomials of order <= 5, with 1/w3 = sg (1 - x/2 + T2)/r, so that every monomial
+   Q3^m3 w3^-k becomes sg^k r^(2 m3 - k)(..).  Only one monomial of R_2 has order <= 5: Q2 Q3 a1 b4 g/w3, of order 3.  The other 1311 have
+   order >= 15 and are majorised directly on the polydisc (2.048 s^15).  b4 = sigma_4 + v_b4 and g = sigma_8 + v_g enter through bounded
+   symbols.
+Result, for both signs: every term of N of s-order < 5 cancels EXACTLY, and the exact part is exactly
+   N_5 = -sg r (T1 + T2 - x y/2)    (order 5; all remaining terms are in the majorant, min order 6).
+This certifies lambda* = (1 -+ r)^2 and the order-3 term -+ r Q2 of c.  No r Q4 monomial is left at order 5, so the r Q4 coefficient of c is
+confirmed by the exact order-5 identity.  r Q8 has order 7.  E7's extra term -sg r Q1 Q2 is of order 7 in E8 and does not appear.
+Consistency with the corner table [EXACT check]: at the leading values x -> Q2, y -> Q2, T1 -> -x^2/8, T2 -> 3x^2/8, N_5 becomes
+sg r Q2^2/4, the table's remainderLead (C-: +r Q2^2/4, C+: -r Q2^2/4).  N is not O(s^6) (checked), so the bound is not vacuous.
+Bounds: |lambda*(1 + c)| >= den0 := (1 - s0)^2 (1 - s0 (s0^2 + s0^4 + s0^6)) > 0 on (0, s0].  Hence
+|rho - 1| <= epsBar(s) := epN(s)/den0 <= 2.421 s^5, and epsBar(s0) = 9.025e-6 < 1/2.  Then |Log rho| <= |rho-1|/(1 - |rho-1|)
+<= epsBar(s)/(1 - epsBar(s0)), which is the exact E_b: 596 terms, exponents 5..610, 2.6 MB in memory.
+Compact E_b (stored): the coefficients of s^5..s^14 are rounded UP to 8 significant digits, and the tail sum_{n>14} E_n s^n
+<= s^15 sum_{n>14} E_n s0^(n-15) is folded into the s^15 coefficient, rounded up.  Its dominance over the exact E_b on (0, s0] is checked
+exactly, coefficient by coefficient.  Controls: an s^5 coefficient rounded down and a halved tail coefficient both fail the dominance check.
+Controls of Step 4.  Each must fail the cancellation below order 5, and does (the min order of N is given):
+   C-, c with the wrong sign: 3;  C-, wrong Q2 coefficient (-r (Q2/2 + Q4 + Q8)): 3;  C-, c = 0: 3;  C-, lambda* = 1 - 2r: 2;
+   C-, wrong branch (the C+ fixed point against the C- value): 1;  C+, c with the wrong sign: 3.
+ The r Q4 term sits at order 5 = 2 g_C itself.  So its controls are on the exact order-5 identity, which fails, as it must: with
+ -r (Q2 + 2 Q4 + Q8) at C-, and with +r (Q2 + Q8) at C+, an extra r Q4 monomial remains.
+ Information, not a control: a wrong r Q8 coefficient leaves the order-5 identity intact (r Q8 = O(s^7)).
+
+----------------------------------------------------------------------------------------------------------------------------------
+5. THE SEPARATION OF THE C PAIR AND THE OFFSET HELPER   [CERT: c8n-b B3]
+----------------------------------------------------------------------------------------------------------------------------------
+Both corners have level 199 and phase -113 pi/12, so Re(ell1_1 - ell1_6) = 2 Re(Log(1 + r) - Log(1 - r)) + Re(Log(1 + r y1) - Log(1 - r y1)).
+ - [HAND] 2 (Log(1+r) - Log(1-r)) = 4 artanh r = 4 sum r^(2k+1)/(2k+1) for |r| < 1, with principal logs (both sides are analytic on the unit disc
+   and agree near 0), and Re r = s cos(pi/20).  So 4 Re artanh r >= 4 s cos(pi/20) - (4/3) s^3/(1 - s^2).
+ - [HAND] |Log(1 +- r y1)| <= cb/(1 - cb), with cb = s (s^2 + s^4 + s^6) >= |r y1|.
+ - [CERT] cos(pi/20) > k := 98768/100000, certified exactly by squaring.  With u = 2 k^2 - 1 > 0 and v = 8 u^2 - 5 > 0, the test is v^2 < 5.
+   It rests on cos^2(pi/20) = (1 + cos(pi/10))/2 and cos^2(pi/10) = (5 + sqrt 5)/8 (EXACT, c8n-a A6), with cos(pi/20), cos(pi/10) > 0.
+   The false bound 98770/100000 (cos(pi/20) = 0.9876883) is rejected by the same test (control).
+Hence (Re(ell1_1 - ell1_6) - E_1 - E_6)/s >= 4 k - (4/3) s^2/(1 - s^2) - 2 (s^2 + s^4 + s^6)/(1 - cb) - (E_1 + E_6)(s)/s.  Every subtracted
+term is non-decreasing in s (E_b has non-negative coefficients and exponents >= 5).  So the bound holds at its value at s0, which is
+3.92788 >= c = 98/25.
+Offset helper (v): Re 2 Log(1 -+ r) = 2 log|1 -+ r| lies in [2 log(1 - s), 2 log(1 + s)], and -log(1 - s) <= s/(1 - s); also
+|Re Log(1 + c)| <= cb/(1 - cb).  Both are increasing in s, which gives offC <= 0.1794106.
+Numerically (sanity only): the left side divided by s is 3.9712 at t = 5 and 3.9508 at t = 20.  The tracked Re(log u_1 - log u_6)/s is
+3.9714 at t = 5.
+
+----------------------------------------------------------------------------------------------------------------------------------
+6. NUMERICAL SANITY   (c8n-c.wls; NOT part of the proof)
+----------------------------------------------------------------------------------------------------------------------------------
+At the state-B sample times t = 5, 11021/2000, 6, 7, 8, 10, 12, 15, 20 the node wall map was iterated at 60 digits, with sigma_i from the
+full orbits and R_i from the Levi form.  It took 13 to 50 iterations, to a residual below 1e-59.
+ - The fixed point lies in the certified polydisc; the largest ratio |unknown|/radius is 0.9002 (v_a1, nearly saturated by its leading term,
+   as in E7).
+ - e3, f5 and g1 are roots of the arm polynomials, and w3^2/(Q3 w2 w4 w8) = 1: the check threshold is 1e-40, and the largest relative
+   residual is 1.06e-49.
+ - |Log rho|/E_b(t) lies between 0.081 and 0.133.  The bound is 7.5 to 12 times the true size.
+ - (rho - 1)/s^5 -> 0.20967 + 0.13616 i at C-, which is r Q2^2/(4 s^5) = e^{11 i pi/60}/4 (arg r + 2 arg Q2 = pi/20 + 2 pi/15).
+   C+ gives the negative.
+ - u = kappa_C lambda_C agrees with the run-1 tracker's root of the same label (state-B.m 9a6a63d4; tracker order 1, 2, 2', 3, 3', 4, 4', 5, 6:
+   label 1 at index 1, label 6 at index 9) to a relative 3.3e-53 or better at every sample time.  At some times the difference printed is an
+   inexact zero (significance arithmetic), i.e. below the working precision.  So the labels of the table (C- = 6, C+ = 1) are confirmed
+   numerically.
+ - The stored ell1 satisfies exp(ell1 + Log rho) = u.
+
+----------------------------------------------------------------------------------------------------------------------------------
+7. t0
+----------------------------------------------------------------------------------------------------------------------------------
+t0 = 5 holds, with comfortable margins.  At s0 the largest polydisc radius is 9.7e-3 against the threshold 1/10, epsBar(s0) = 9.0e-6, and the
+separation constant is 3.93.  Diagnostics with the final frozen script, no data written:
+ - t0 = 4 (logs/c8n-b-t4-diag.log, 46 passed, 1 failed, 17/17 controls): the self-map, the continuity margins, the exact cancellation, the
+   order-5 identity and the C-pair separation (97/25) all pass, and E_b(4) = 1.734e-4.  The only failure is the helper bound offC < 1/5
+   (offC = 0.316), which is not a proof requirement: the assembly uses the number offC itself.  So for E8 the node corners hold at t0 = 4,
+   as for E7.
+ - t0 = 3 (logs/c8n-b-t3-diag.log, 43 passed, 4 failed): the 1/10 continuity margin fails (the om-radius is 0.102 at s0), E_b(3) = 4.7e-3 misses
+   the 1e-3 target, and offC = 0.586.
+So the node corners do not limit t0.  Whether t0 = 5 holds for all nine corners is decided by the other corners and by Step 5 (five gap-1
+level pairs), not here.
+
+----------------------------------------------------------------------------------------------------------------------------------
+8. FILES, LOGS, RUN HISTORY, COSTS
+----------------------------------------------------------------------------------------------------------------------------------
+Scripts (ASCII; they locate themselves from First[$ScriptCommandLine] and read project files by absolute path).  sha256 (frozen):
+  scripts/c8n-lib.wl    b3ddaa0a79fccc21487a9e293efbea3cc69a90348d33bffb3c967e7183030bd2  library: checks; E8 group data; orbits (verbatim
+                        orbitRoot); sigma tallies and exact low parts; the Levi form; ep-poly majorants and graded Taylor models (from E7
+                        c1n-lib.wl); the s0 certificate; the node wall maps and the arm polynomials
+  scripts/c8n-a.wls     051a442e3498f963ea57f714182beb60d635fc2ffc95e6561c16707a6ec63fac  the exact identities (A0 inputs and the mod-p spot check,
+                        A1 frame, A2 wall maps and torus point, A3 node identity, A4 binomial constants, A5 level/phase/branch, A6 trigonometry)
+  scripts/c8n-b.wls     bd03e40539190ead648740415cc4c354bfdc0e415f2ba24023eea8bb2ff11ffb  [t0] [slack] [out] [nmax] [nCap]: the certified
+                        enclosures (B0 s0 and sigma majorants, B1 self-map, B2 value and compact E_b, B3 separation and offC, B4 output with
+                        sha256).  The final run is "c8n-b.wls 5 11/10 out".
+  scripts/c8n-c.wls     df51464052db2f087790f2378292e28ae69f9fa339a949e5197ffe1c5de37a4c  numerical sanity (reads the data files and state-B.m)
+  scripts/c8n-probe.wls b2ef43aadc1114c3669f7481e900bc6e61806b9520c948d6e790070dc3e93aa9  diagnostic without checks (orbit timings, R_i orders,
+                        grade-one parts, the format of state-B.m)
+Data (written by the final c8n-b run):
+  data/enc-Cminus.m     95fa41bf4938942bd1a2dc630a6ffeb13576943356c7bfda19950a472496095c
+  data/enc-Cplus.m      630d44705df20a434e3b12950c8d0829390228bd1290c8f17d0258cadd23bd33
+  Each is an Association with "corner", "label", "t0" (5), "s0" (41043/500000), "s0certificate", "Epoly" (E_b in the symbol s), "EpolyAssoc",
+  "Et0" (exact), "Et0up" (rounded up), "Kb"/"Kbup" (E_b <= Kb s^5 on (0, s0]), "EpolyNote", "gb" (5/2), "cb" (in Global`r, Qv), "lamstar",
+  "logLamStarCan", "level" (199), "phaseOverPi" (-113/12), "ell1" (Function of t, exact), "QalongPath", "rAlongPath", "polydisc" (the radii,
+  with sg), "separationC" (98/25), "separationNote", "ReOffsetBound"/"ReOffsetBoundUp" (179411/10^6), "ReOffsetNote", "slack", "nCap",
+  "status" ("CERTIFIED-LOCAL"), "dependsOn" (H1 S_3 and H3, as above), "scripts" (sha256 of c8n-lib, c8n-a, c8n-b), "inputs" (sha256 of
+  the ten input files), "note".
+  data/superseded/enc-C*-run1.m: the first final-run output (edc8eb69..., a52495ed...).  It is identical except for a 2-D formatting glitch in
+  the EpolyNote string (see the run history); NOT to be used.
+Logs (logs/; final logs are judged by their SUMMARY lines; 0 FAIL lines in each final log):
+  FINAL  c8n-a.log (55/0, 15/15, 134.6 s, 460 MB)   c8n-b.log (47/0, 17/17, 52.5 s, 307 MB)   c8n-c.log (8/0 NUM, 315.1 s, 675 MB)
+  DIAG   c8n-b-t4-diag.log (46/1, 17/17, 56.6 s), c8n-b-t3-diag.log (43/4, 17/17, 40.0 s): section 7
+  PILOT  c8n-b-pilot-n3.log: "c8n-b.wls 5 11/10 noout 3" (reduced GTM order 3), 40.9 s, 307 MB.  It ran an earlier script version, and had
+         5 FAILs, all understood.  (a) One structural check compared CoefficientRules output (rules) with pairs, a bug in the check's
+         expected form; it was fixed, and passes in the final run.  (b) The four c-controls cannot fail at nmax = 3, because a wrong r Q2 term
+         lies AT order 3 = nmax.  They are designed for nmax = 5 and are detected there.  The pilot proves nothing at the required order and
+         wrote nothing.
+  PROBE  c8n-probe.log (26.6 s): orbit timings (orbit 3: 9.8 s), the R_i orders, R3rest min order 9.  It was TRUNCATED by hand after the
+         state-B key list; the 15 MB Short[] dump of state-B.m that followed was removed (a note in the file gives the original sha256).
+  superseded/: c8n-b-run1-notefmt.log (47/0, 17/17, 45.0 s).  This was the first final run, with c8n-b f03dd894.  Its data note printed the
+         exact value at s0 in 2-D form; the fix (sci[] instead of ToString) changed only that string.  A line-by-line diff of the two logs
+         differs only in the date, the run time and the script sha.  The other files are c8n-b-t4-diag-run1.log and c8n-b-t3-diag-run1.log
+         (the same diagnostics, with f03dd894) and c8n-c-run1.log (8/0, the same sanity run on the run-1 data).
+No check was weakened.  The only check edited after it failed is the structural CoefficientRules comparison in (a) above: its expected
+value was written in the wrong form, and the mathematical content is unchanged.
+Measured costs (desktop, one kernel): all runs together about 1100 kernel s (18 min).  The final certified run takes 52.5 s and 307 MB, of which
+B1 (the self-map, with majorants of R_4's 3854 monomials) takes 12 s and B2 22 s.  The sanity run is dominated by the 60-digit orbit sums
+(483840 terms for sigma_3) at 9 times x 2 corners.  The pilot at order 3 took 41 s, and the full order took 45-53 s: everything fits locally.
+NO STANAGE TASK for this role (the stanage/ folder was not created).
+
+----------------------------------------------------------------------------------------------------------------------------------
+9. NOT ESTABLISHED HERE / OPEN
+----------------------------------------------------------------------------------------------------------------------------------
+- H1 for i = 3: the Levi identity S_3 = w3 + R_3 by full expansion (c1-pre's Stanage task; PENDING).  Statement (ii) uses it, so the node
+  enclosures, like the isolated ones, are final only once that task passes.  The mod-p spot check here is evidence only.
+- H3 (D = Disc(u - Lambda e_3), Disc(u(X')) = Delta(X'), the E8 lem:E6Isamedisc) and the degree count are c1-pre's.
+- Steps 5 and 6 for all nine corners belong to the assembly (c1-asm): separation of different levels (this folder gives the C-pair separation
+  (iv) and the offset helper (v)), the degree count (deg D = 9, a_9 = -337500), simplicity, continuity in t and the constancy of the lift
+  integers.
+- The labels (C- <-> 6, C+ <-> 1) and the integers N_b are stage C2.  Here they are those of the corner table, numerical in LR8/a1 and
+  confirmed numerically against the run-1 tracker (section 6).
+- The r Q8 coefficient of c is not certified by Step 4 (order 7 > 2 g_C), and does not need to be (section 4).
+- Sharpening, not needed: E_b is 7.5 to 12 times the true size.  Keeping x and y exact to order 4 (x = w2 w4 w8 - 1 with the w2 map expanded
+  once) would bring the s^5 coefficient from 1.885 toward the true |r Q2^2/4|/s^5 = 0.25.  Not done; E_b(5) = 9.0e-6 is far below the C-pair
+  gap of about 3.9 s0 = 0.32.

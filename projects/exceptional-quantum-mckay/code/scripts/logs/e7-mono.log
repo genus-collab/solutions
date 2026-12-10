@@ -1,0 +1,67 @@
+[tc-launch] running e7lg-mono.wls with args {} under a hard limit of 900 s
+=== e7lg-mono.wls
+
+===== SET A: the eight zeros in eps at V/V_0 = 1/4, d = (3,1,1/4) =====
+    |eps| = InputForm[0.0193846524066030909`6.]   k = 1, r = 1, alpha = InputForm[0.610134687151328607`4.], in-cluster = InputForm[1.299033220910451416116`3.*^-17]   algebraic: YES   continuation: NO    <-- DISAGREE
+    |eps| = InputForm[0.0194010718220668494`6.]   k = 1, r = 1, alpha = InputForm[0.4930424116355595034`4.], in-cluster = InputForm[3.613319184177602153737`3.*^-17]   algebraic: YES   continuation: NO    <-- DISAGREE
+    |eps| = InputForm[0.0775937316727368703`6.]   k = 1, r = 1, alpha = InputForm[0.4820614155308659001`4.], in-cluster = InputForm[5.30128608305468319750892`3.*^-15]   algebraic: YES   continuation: YES
+    |eps| = InputForm[0.0790372287722880584`6.]   k = 1, r = 1, alpha = InputForm[0.4828340637890263193`4.], in-cluster = InputForm[5.88511744096325863498809`3.*^-15]   algebraic: YES   continuation: YES
+    |eps| = InputForm[0.0881216339313532094`6.]   k = 1, r = 1, alpha = InputForm[-9.2076823372309639856573749381049`4.*^-7], in-cluster = InputForm[0.9999999999999985664`3.]   algebraic: NO    continuation: YES   <-- DISAGREE
+    |eps| = InputForm[0.0897226671652785909`6.]   k = 1, r = 1, alpha = InputForm[1.0671979459312300500264750029491`4.*^-6], in-cluster = InputForm[0.9999999999999976435`3.]   algebraic: NO    continuation: YES   <-- DISAGREE
+    |eps| = InputForm[0.130856736686626306`6.]   k = 1, r = 1, alpha = InputForm[0.5008268509061071408`4.], in-cluster = InputForm[1.532464947079748485430597`3.*^-14]   algebraic: YES   continuation: YES
+    |eps| = InputForm[0.1312161799088106162`6.]   k = 1, r = 1, alpha = InputForm[0.4929503688338089288`4.], in-cluster = InputForm[4.12330405678162854309302`3.*^-15]   algebraic: YES   continuation: YES
+    disagreements: 4;  at each, in-cluster = InputForm[{1.299033220910451416116`4.*^-17, 3.613319184177602153737`4.*^-17, 0.9999999999999985664`4., 0.9999999999999976435`4.}]
+PASS  SET A: at every disagreement the in-cluster number is UNAMBIGUOUS -- either < 10^-10 (our root is exactly one of the colliding pair) or > 1/2 (it is a full root-spread away) -- so the algebraic rule returns a definite verdict at each, and the disagreement is a real conflict, not a borderline call
+    *** CONFLICT, reported rather than resolved: at |eps| = 0.0193847 and 0.0194011 the algebra gives
+        k = 1 (a SIMPLE discriminant zero, hence always a genuine branch point), r = 1, our root AT
+        Lambda* to 10^-17, and alpha ~ 1/2 -- so MONODROMY.  The continuation gave NO there, and that NO
+        is what e7lg-radius run 3 and e7lg-cross run 3 called a 'transversal crossing'.  A simple zero of
+        the discriminant cannot be transversal, so the algebra contradicts the earlier reading.  Note the
+        two zeros are only 1.6*10^-5 apart while the continuation path steps by 1.3*10^-4, so the
+        continuation is the less trustworthy of the two here.
+    timing: algebraic InputForm[0.257218`4.] s   vs continuation InputForm[8.9960715`4.] s
+PASS  SET A: EVERY zero here has k = 1, a SIMPLE zero of the discriminant.  So none of them is a transversal crossing: k even is what transversality requires, and it does not occur at any of the eight
+[10.9 s] SET A done
+
+===== SET B: the zeros in V at eps = 1/10, d = (3,1,-1/4) =====
+    27 zeros;  algebraic YES: 17, continuation YES: 21;  disagreements: 4
+      DISAGREE at |V| = InputForm[0.7329499545151776583`6.]:  k = 1, r = 1, alpha = InputForm[-1.1080312607065068005`4.], algebraic False vs continuation True
+      DISAGREE at |V| = InputForm[0.773052559174433693`6.]:  k = 1, r = 1, alpha = InputForm[-0.00006849205483414`4.], algebraic False vs continuation True
+      DISAGREE at |V| = InputForm[0.775787745575126185`6.]:  k = 1, r = 1, alpha = InputForm[0.0000185813456628462`4.], algebraic False vs continuation True
+      DISAGREE at |V| = InputForm[0.7785356728073895076`6.]:  k = 1, r = 1, alpha = InputForm[-0.0004138881224842879`4.], algebraic False vs continuation True
+    at each disagreement, in-cluster = InputForm[{0.9999999999267584203`4., 0.9999999999845519454`4., 0.9999999998856599472`4., 0.9999999998268031173`4.}]
+PASS  SET B: at every disagreement the in-cluster distance is > 1/2, so the algebraic verdict is the correct one
+    timing: algebraic InputForm[1.0241268`4.] s   vs continuation InputForm[35.7264125`4.] s
+PASS  SET B: both verdicts occur, so the comparison is not vacuous
+[52. s] SET B done
+
+===== controls =====
+    Lambda^3 = eps at eps -> 0:  k = 2, r = 2, alpha = InputForm[0.3333333333333333334`4.]  -> monodromy YES
+
+                                                                                        1    Log[2]
+N::meprec: Internal precision limit $MaxExtraPrecision = 50. reached while evaluating -(-) + ------.
+                                                                                        3    Log[8]
+PASS  CONTROL: the Lambda^3 = eps example is handled correctly -- D = -27 eps^2 has k = 2, EVEN, so the naive 'k odd' rule would say NO, but r = 2 and alpha = 1/3 is non-integral, so the rule says YES, which is right (the three roots form a 3-cycle)
+PASS  CONTROL: that is exactly the case where 'k odd => monodromy' FAILS, so the rule is not the naive one
+    wrong-branch assignment (C4's leading value used as 'ours'), first three zeros: {True, True, False}
+PASS  CONTROL: a deliberately WRONG branch assignment MIS-classifies -- feeding the C4 leading value as 'ours' changes the verdict at the transversal zeros, since alpha is measured from OUR root
+[53.7 s] controls done
+
+===== does D factor by colliding pair? =====
+
+Part::partw: Part 3 of {-1.07214146030420363141998405331 + 2.17459972923760901468146758997 I, 0.12210412462581597982609544893 - 3.33338972222773254066470972562 I} does not exist.
+
+Part::partw: Part 3 of {-1.07214146030420363141998405331 + 2.17459972923760901468146758997 I, 0.12210412462581597982609544893 - 3.33338972222773254066470972562 I} does not exist.
+
+Part::partw: Part 3 of {-1.22703135544527095475233096164 + 2.22667873511977960307781212890 I, -0.67892330975918352588382884857 - 4.01915374755100188640259728667 I} does not exist.
+
+General::stop: Further output of Part::partw will be suppressed during this calculation.
+    28 zeros in eps; the repeated root Lambda* at each, by |Lambda*|:
+      InputForm[{0.0752015075577948987`5., 0.749227132957179406`5., 0.9946435366561672408`5., 1.3082077296825736389`5., 1.6908737829479395982`5., 2.5413404966936533119`5., 3.1227759370191633064`5., 4.1384389535103510867`5., 4.7830175899616703137`5., 9.3944425376615207312`5., 9.8660780566684313106`5., 10.4915321496861111259`5., 12.7630206229621189498`5., 23.5412600777929893726`5., 169.2414146168917029449`5., 169.2427513337891984341`5., 271.4734355898532646499`5., 271.6986207474171135467`5., 292.3779512314401897027`5., 297.044224731149141908`5., 316.727186791735731045`5., 317.4787009080094404565`5., 380.8434826931379113846`5., 383.2768799935318754349`5., 433.7825108799125290033`5., 438.0269589380328209966`5., 589.2486110033494390212`5., 595.8238905926841412804`5.}]
+    C12 leading value = InputForm[216.84375`6.], C4 leading value = InputForm[130.7604166666666666667`6.], C6 sits at |Lambda| ~ 4/eps^2
+PASS  the repeated roots do NOT cluster into three well-separated groups: |Lambda*| ranges over 0.07520 to 595.8, a spread of 7923., so D does not visibly split by colliding pair at fixed V; the pair label is a property of the individual zero, not of a polynomial factor
+
+    TIMING SUMMARY: algebraic InputForm[1.2813448`4.] s for 35 zeros;  continuation InputForm[44.722484`4.] s for the same, a factor InputForm[34.9027709013217987849`4.]
+
+done in 55.6 s.   8 checks passed, 0 failed.
+ALL CHECKS PASSED

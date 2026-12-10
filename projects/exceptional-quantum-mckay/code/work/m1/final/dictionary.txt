@@ -1,0 +1,216 @@
+M1 DICTIONARY: Zong 1604.07270v2 Section 6.1 against eq:hgDX of Section 19 (sec19-02-orbifold.tex)
+=======================================================================================================
+Written 9 Nov 2026 in scratchpad m1/build; revised by the fixer after the two reviews (sections 2, 4, 5 changed, section 7
+added; the changes are marked [FIX]).  Sources read (read only):
+  work/writeup/parts/sec19-02-orbifold.tex lines 8-22 (eq:hgDX), 24-51 (lem:hgages), 57-95 (prop:hgorbifold), 97-112
+    (rmk:hgorbifoldcheck); sec19-05-status.tex lines 19-30 (rmk:hgstatus (b), (c) M1); sec19-01-statement.tex lines 98-110
+    (def:hgStirling), 134-143 (rmk:hgconventions); sec16-01-framework.tex lines 77-97 (eq:E6Ibases, the pairing eta_X,
+    eq:E6IJX); main_E_backup.tex lines 1053-1075 (eq:sk, eq:Deltafinal), 1100-1200 (eq:statespace, eq:pairing,
+    lem:classalgebra, eq:idempotents, eq:nu, eq:sectortoidem), 4325-4352 (the 2T idempotents f_alpha with the complex
+    conjugate, eq:E6cres), 1838-1846 (eq:cres), 1860 (eq:Mdict);
+  type-D source: G:/My Drive/Projects/Old/TypeDCRC/main.tex lines 2396-2460 (subsec:DX_from_B, lem:rcal_nonabelian,
+    prop:DX_closed, cor:hX).  NOTE: the TypeDCRC folder is now under Projects/Old, not Projects/TypeDCRC as CLAUDE.md says.
+    The type-D paper gives NO proof of lem:rcal_nonabelian: one sentence says that BCR's argument "translates verbatim to the
+    non-abelian setting with group elements being replaced by conjugacy classes throughout (see also [Zong, 6.1])";
+  Brini-Cavalieri-Ross (TypeDCRC/bcr.pdf): Lemma 6.5 and its proof, eqs. (151)-(156); App. A.2.1 (definition of R, Psi);
+  Zong 1604.07270v2 (the PDF of the main session, read as data): Sections 3.3, 5.1 (Psi, Thm 5.1, Thm 5.4), 6.1 (Thm 6.1,
+    display (10)).
+
+Notation of this file: n = number of conjugacy classes = number of irreps; classes c (c = 0 the identity, "untwisted";
+gamma_c a representative, |c| the class size, |C(gamma_c)| = |G|/|c|, cbar the class of gamma_c^-1); irreps b with
+characters chi_b, dim b = chi_b(1), b* the dual irrep (chi_b* = conj chi_b).  The scalar torus has weight nu on both
+coordinates of T_0 C^2 (the draft: "weights (nu, nu) on T_0 C^2", eu(V^(0)) = nu^2 on the untwisted sector).
+Ages: G < SU(2), so a nontrivial h has the eigenvalue pair (e^{2 pi i f}, e^{-2 pi i f}), ages c_1(h) = f, c_2(h) = 1 - f,
+f in (0,1), age(h) = c_1 + c_2 = 1; h = 1 has ages (0,0), age 0.  Every nontrivial h has no fixed vector, so the fixed
+locus of a twisted sector is the origin, e_h = 1, and e_1 = nu^2.  The multiset of ages of h^-1 equals that of h.
+
+1. THE OBJECTS, SIDE BY SIDE
+-----------------------------
+Zong (6.1)                                    | the draft (Section 19 and its sources)
+----------------------------------------------+---------------------------------------------------------------------
+1_(h), fundamental class of the sector (h)     | 1_c (unit_c), eq:E6Ibases: the same classes, same labelling by class
+<1_(h),1_(h')> = delta_{(h^-1),(h')}/(|C(h)|e_h) | eta_X(1_0,1_0) = 1/(|G| nu^2); eta_X(1_g,1_k) = delta_{[g_k],[g_g^-1]}/|C(g_g)|
+  e_h = prod_i w_i^{delta_{c_i(h),0}}         |   (text after eq:E6Ibases): the same, with w_1 = w_2 = nu, e_1 = nu^2, e_h = 1
+1bar_(h) = 1_(h)/prod_i w_i^{c_i(h)}          | 1bar_c := nu^{-age_c} 1_c, i.e. 1bar_0 = 1_0, 1bar_c = 1_c/nu (twisted)
+<1bar_(h),1bar_(h')> = delta/(|C(h)| prod w)  | eta_X(1bar_a,1bar_c) = delta_{c,abar}/(|C(gamma_a)| nu^2) for EVERY sector (twisted:
+                                              |   (1/nu^2) delta/|C|; untwisted: 1/(|G| nu^2) = 1/(|C(1)| nu^2))
+class algebra (Jarvis-Kimura)                 | lem:classalgebra (main_E_backup 1120-1160): 1_c -> K_c (class sum) is an
+                                              |   isomorphism of Frobenius algebras (H(BG), *, eta) -> (Z C[G], ., theta);
+                                              |   the proof there is written for 2D_4 but uses nothing about it
+product of X at t = Q = 0                     | 1bar_c -> K_c is a ring isomorphism QH(X)|_OP -> Z C[G] and
+                                              |   eta_X(x, y) = theta(x y)/nu^2 (section 3 below); equivalently, by the
+                                              |   homogeneity of rmk:E6Ihomog, C^m_gk = nu mm_gk^m, C^0_gk = nu^2 mm_gk^0
+idempotent phibar_alpha =                     | f_b = (dim b/|G|) sum_c chi_b(gamma_c^-1) 1bar_c   (eq:idempotents; for 2T
+  (dim V_a/|G|) sum_(h) chi_a(h^-1) 1bar_(h)  |   main_E_backup 4325: f_alpha = (d_alpha/24) sum conj chi_alpha(gamma_i) 1_i at
+                                              |   lambda = 1).  This is the image of the central idempotent e_b of C[G], which
+                                              |   acts as 1 on V_b.  Same object.
+nu_alpha = (dim V_a/|G|)^2 (no torus)         | eq:nu: eta(f_b,f_b) = (dim b/|G|)^2 at lambda = 1; at lambda = nu:
+Delta_alpha = prod w / nu_alpha               |   eta_X(f_b,f_b) = (dim b/|G|)^2/nu^2 =: 1/Delta_b.  ZONG'S "Delta_alpha" IS THE
+                                              |   INVERSE NORM (Delta_alpha = (|G| nu/dim b)^2), as in phit*phit = sqrt(Delta) phit
+phitilde_a = sqrt(prod w) sum_(h)             | phit_b := f_b/sqrt(eta(f_b,f_b)) = (|G| nu/dim b) f_b = nu sum_c chi_b(gamma_c^-1) 1bar_c
+  chi_a(h^-1) 1bar_(h), orthonormal           |   with the square root chosen as +dim b/(|G| nu) (a column sign convention).
+                                              |   In the basis 1_c: phit_b = sum_c nu^{1-age_c} chi_b(gamma_c^-1) 1_c.
+phit_a * phit_b = delta |G| sqrt(prod w)/dim  | the same: phit_b * phit_b = (|G| nu/dim b) phit_b
+Psi (Sec. 3.3): Delta_i^{-1/2} du^i =         | Psi_X[c,b] = d u~_b(d/d tau_c) = eta_X(1_c, phit_b): COVECTOR components (BCR
+  sum_alpha Psi_alpha^i dt^alpha; Zong's flat |   App. A.2.1: "Psi the differential of u~", (R)_ij e^{u_j/z} du~_i horizontal
+  basis is phit itself at t = 0, so Psi = 1   |   1-forms).  The draft reads the entries as d_{tau_c} Omega_b (prop:hgorbifold,
+  there                                       |   eq:hgthimble): the gradient of a scalar solution of eq:QDEtau.  Covector.
+R~(z), S~ = R~ e^{U/z} (Thm 5.1, 5.4): the     | R_X in the normalised idempotent frame; (Psi_X R_X)[c,b] at OP = the component
+  matrix of the fundamental solution in the    |   on 1_c of the gradient of the b-th asymptotic solution
+  frame phit                                  |
+P(z) = exp(sum_i sum_m (-1)^m A^i_{m+1}       | D_X (Tseng's operator in the Gamma-class convention), diagonal on the sectors:
+  (z/w_i)^m/(m(m+1))), eigenvalue F_z(h) on   |   log D_X|_c = -2 sum_j B_2j(f_c)/(2j(2j-1)) (z/nu)^{2j-1} (lem:hgages,
+  1bar_(h)                                    |   prop:DX_closed); D_X|_0 = exp(-2 S(nu/z)) = Givental's D_(nu,nu)
+F_z(h) with w_1 = w_2 = nu                    | = D_X|_c EXACTLY (section 2), = 1/Delta_c (series part, eq:sk sign) [FIX]
+chi_G (not named by Zong)                     | chi_G = the character table, rows irreps b, columns classes c: (chi_G)_{bc} = chi_b(gamma_c)
+                                              |   (only possible reading of "D_X chi_G^-1" with D_X diagonal on sectors)
+                                              |   (chi_G^-1)_{cb} = chi_b(gamma_c^-1)/|C(gamma_c)|; (chibar_G^-1)_{cb} = chi_b(gamma_c)/|C(gamma_c)|
+                                              |   where chibar_G = complex conjugate table.  Both by column orthogonality.
+
+2. TSENG'S SERIES: F_z = D_X, AND WHICH WEIGHT SIGN
+----------------------------------------------------
+Zong's eigenvalue with w_1 = w_2 = nu on a twisted sector with ages (f, 1-f):
+  log F = sum_{m>=1} (-1)^m [B_{m+1}(f) + B_{m+1}(1-f)] (z/nu)^m/(m(m+1)).
+B_{m+1}(1-f) = (-1)^{m+1} B_{m+1}(f), so the bracket is 0 for m even and 2 B_{m+1}(f) for m odd, where (-1)^m = -1:
+  log F = -2 sum_{j>=1} B_{2j}(f)/(2j(2j-1)) (z/nu)^{2j-1} = log D_X|_c   (lem:hgages / prop:DX_closed).
+Untwisted, ages (0,0): log F = sum_m (-1)^m 2 B_{m+1} (z/nu)^m/(m(m+1)); the odd Bernoulli numbers B_{m+1}, m >= 2 even,
+vanish, so log F = -2 sum_j B_2j/(2j(2j-1)) (z/nu)^{2j-1} = -2 S(nu/z) = log D_(nu,nu) = log D_X|_0, the case f = 0 of the same
+formula.  With the draft's s_k of eq:sk (lambda = nu): log Delta_c (series part) = sum_k (B_{k+1}(f)+B_{k+1}(1-f))/(k(k+1)) (z/nu)^k
+= -log F.  [FIX] eq:sk prints s_k = (k-1)!/lambda^k; the coefficients of log e^{-1}(L) = -log(nu + x) for a line of weight
+nu are s_k = (-1)^k (k-1)!/nu^k (as BCR (152): s_{i,k} = (-w_i)^{-k}(k-1)!).  With the standard s_k the series part of
+Tseng's Delta IS F = D_X (Delta_{>0} = P, the direction Z_X = Delta^ Z_BG of Tseng and of Zong Thm 6.1); with the sign of
+eq:sk it is 1/F, which is why lem:hgages writes D_X = exp(-log Delta_c).  hg-m1 B checks both.  The sign of the weight
+matters: with w_i = -nu one would get P = D_X^{-1}.  The identification
+w_i = +nu (the tangent weights of T_0 C^2) is the one under which Zong's P on the untwisted sector is Givental's factor
+D_(w_1,w_2) at the fixed point with tangent weights w_i (P for trivial G is exp(-sum_i S(w_i/z))), which is the draft's
+convention rmk:hgconventions; it is also the one forced by the sector independence in prop:hgorbifold.
+The z^0 term: Zong's P has none (m >= 1).  Tseng's full Delta (eq:Deltafinal) has the prefactor
+lambda^{sum (1/2 - l/r) rk}: nu^{(1/2)*2} = nu on the untwisted sector, nu^{(1/2-f)+(1/2-(1-f))} = 1 on a twisted one.
+[FIX] The builder's sentence here ("(eu V^(0))^{-1/2} D_X is exactly Tseng's full Delta^{-1}, prefactor included") holds
+only with the sign of eq:sk and is a coincidence of conventions (review 1, optional finding): with the standard s_k,
+Delta = Delta_0 . P with Delta_0 = nu on the untwisted sector.  The correct statement: Delta_0 = (eu V^(0))^{1/2}, it is the
+isometry (H, eta_BG) -> (H, eta_X), and (eu V^(0))^{-1/2} in eq:hgDX is Delta_0^{-1}, produced by lowering the index with
+eta_X (section 4, Step 2b; hg-m1 P0).
+
+3. THE FROBENIUS ALGEBRA AT THE ORBIFOLD POINT (the class sum done correctly)
+------------------------------------------------------------------------------
+At tau = 0 there are no Novikov variables and the quantum product is the equivariant Chen-Ruan product.  Its 3-point
+invariants: for g1 g2 g3 = 1, H = <g1,g2>, the degree-0 3-pointed maps form [V^H / ...] with obstruction bundle
+Ob = (H^1(C,O_C) (x) V)^H of rank age(g1)+age(g2)+age(g3) - codim V^H (Chen-Ruan), on which the torus acts by the weight nu
+of V, so e(Ob) = nu^rank; equivariant integration over V^H gives 1/e(V^H) = nu^{-dim V^H}.  Hence
+  <1_a, 1_b, 1_c>^X = nu^{age_a+age_b+age_c - 2} N_abc/|G|,  N_abc = #{(g1,g2,g3) in a x b x c : g1 g2 g3 = 1},
+  <1bar_a, 1bar_b, 1bar_c>^X = nu^{-2} N_abc/|G| = nu^{-2} theta(K_a K_b K_c)
+(cases: three trivial: 1/(|G| nu^2); g, g^-1, 1: rank 0, V^H = 0, 1/|C(g)|; three nontrivial: rank 1, V^H = 0, nu N/|G|).
+So 1bar_c -> K_c is an isomorphism of algebras QH(X)|_OP -> Z C[G] with eta_X = theta/nu^2.  The structure constants
+in the class-sum basis are mm_ij^k = #{(s1,s2) in c_i x c_j : s1 s2 = gamma_k} (lem:classalgebra), integers; by Burnside
+mm_ij^k = (|c_i||c_j|/|G|) sum_b chi_b(gamma_i) chi_b(gamma_j) conj chi_b(gamma_k)/dim b.  In the draft's coordinates this
+is C^m_gk = nu mm_gk^m, C^0_gk = nu^2 mm_gk^0 = nu^2 |G| eta_gk|_{nu=1} (eq:E6cres at tau = 0 and rmk:E6Ihomog; checked
+exactly by hg-m1 A2 against the draft's resolution-side constants transported by eq:Mdict, which uses the proved
+genus-zero CRC).  The ring isomorphism carries the central idempotents e_b = (dim b/|G|) sum_{g in G} chi_b(g^-1) g =
+(dim b/|G|) sum_c chi_b(gamma_c^-1) K_c to f_b.  THE CLASS SUM: the coefficient of K_c is (1/|G|) times a sum over the
+|c| ELEMENTS of the class, each with the same chi_b(g^-1); written over classes, the weight of class c is |c|/|G| =
+1/|C(gamma_c)|, not 1/|G|.  Norms: theta(e_b) = (dim b/|G|)^2, so eta_X(f_b,f_b) = (dim b/|G|)^2/nu^2.
+Note: inversion g -> g^-1 is an automorphism of Z C[G] and of theta, exchanging e_b and e_b*.  So the algebra alone does
+not tell f_b from f_b*: the label "idempotent of b" is fixed only by the choice 1bar_c -> K_c (and not K_cbar).  The draft
+fixes it by eq:idempotents (and, for 2T, main_E_backup 4325: "the complex conjugate replacing chi_alpha"), i.e. by
+1bar_c -> K_c.  This file uses that choice.
+
+4. THE DERIVATION OF eq:hgDX FROM ZONG'S THREE STEPS
+-----------------------------------------------------
+Step 1 (Jarvis-Kimura + section 3): the Frobenius algebra A0 = QH(X)|_OP is semisimple with orthonormal idempotent frame
+  phit_b = nu sum_c chi_b(gamma_c^-1) 1bar_c, phit_b * phit_b = (|G| nu/dim b) phit_b.  The trivial CohFT I_A0 has, on
+  phit_b, the correlators of a point times (|G| nu/dim b)^{2g-2+k} (Zong's I_A0; Zong prints (|G| sqrt(prod w)/dim V)).
+  For BG: Z_BG = chi_G^{-1}-change of variables of prod Z_pt (JK Props 4.1, 4.2; any finite G).
+Step 2 [FIX: rewritten] (Tseng's QRR; the non-abelian analogue of Zong Thm 6.1, which itself is proved only for G acting
+  diagonally, see section 7).
+  2a. Virtual localisation (MR1666787): the only fixed locus of the scalar action is BG and X has no compact curves, so the
+  equivariant theory of X is the e_T^{-1}(R pi_* f^*V)-twisted theory of BG in all genera and sectors (eq:twistedidentification
+  is the non-equivariant concave special case; it fails e.g. for <1_0,1_0,1_0>, where H^0 = V).  Tseng [MR2578300, Thm 1]
+  (any orbifold, any bundle, any invertible multiplicative class) gives Z_X = Delta^ Z_BG, Delta diagonal on the sectors,
+  through the eigenbundles of the restriction of V to each sector: each h acts diagonalisably on V with ages (f, 1-f), both
+  lines of weight nu.  With the standard s_k (section 2): Delta = Delta_0 . Delta_{>0}, Delta_0 = nu^{sum (1/2 - age)} = nu
+  (untwisted), 1 (twisted) = (eu V^(0))^{1/2}; Delta_{>0} = F = D_X = P.
+  2b. Delta_0 is an isometry (H, eta_BG) -> (H, eta_X) (eta_BG(1_a,1_c) = delta_{c,abar}/|C(a)| = etaJK of the group data;
+  eta_X differs only by the untwisted entry 1/(|G| nu^2)), and maps the BG orthonormal frame e_b = sum_c chi_b(gamma_c^-1) 1_c
+  to phit_b.  Its quantisation q -> Delta_0^{-1} q sends the dilaton shift -z 1_0 to -z nu^{-1} 1_0; by the dilaton equation
+  (F_g homogeneous of degree 2-2g in the shifted coordinates) Delta_0^ Z_BG has, in the basis 1bar_c, the BG correlators of
+  1_c times nu^{2g-2}, hence (|G| nu/dim b)^{2g-2+k} on phit_b: it is Z_I.  So Z_X = P^ Z_I.  (Naively, without the dilaton
+  equation, one would get nu^{-1} per insertion: the reviewer's "unit nu 1_0, (|G|/d_b)^{2g-2+k}".)  hg-m1 P0 and E check the
+  isometry, Delta_0 e_b = phit_b, and the genus-0 three-point form (nu^-2, with the nu^-3 variant as a control).
+Step 3 (Givental-Teleman, Zong Thm 5.4, with Thm 5.1(2)): at t = Q = 0 the descendant and ancestor potentials agree
+  (S_0 = 1: no Novikov variables, the 2-point degree-0 invariants are unstable), Psi is the identity in Zong's flat frame
+  phit, and A_X = R~^ D_{I_A0}.  With Step 2: R~^ D_{I_A0} = P^ D_{I_A0}, so R~|_OP = P, the matrix of P in the frame phit
+  (uniqueness of the R-matrix of a semisimple CohFT, Teleman; this fixes the ambiguity exp(a1 z + a3 z^3 + ...) of Thm 5.1(2)).
+The matrix of P in the frame phit, corrected.  Write Phi[c,b] for the coefficient of 1bar_c in phit_b, Phi = nu chibar^T.
+  R~[a,b] := coefficient of phit_a in P phit_b = eta_X(phit_a, P phit_b)
+         = nu^2 sum_{c,c'} chi_a(gamma_c'^-1) chi_b(gamma_c^-1) F_c eta_X(1bar_c', 1bar_c)
+         = nu^2 sum_c chi_a(gamma_c) chi_b(gamma_c^-1) F_c / (|C(gamma_c)| nu^2)        (c' = cbar)
+         = sum_c chi_a(gamma_c) chi_b(gamma_c^-1) F_c/|C(gamma_c)| = (1/|G|) sum_{g in G} chi_a(g) chi_b(g^-1) F(g).
+  ZONG'S DISPLAY (10) prints (1/|G|) sum_{(h) in Conj(G)} chi_{alpha_j}(h) chi_{alpha_i}(h^-1) F_z(h): the sum over CLASSES
+  with the weight 1/|G| instead of |class|/|G|.  It is correct only when every class is a single element, i.e. G abelian.
+  Example: S_3, F = 1, a = b = trivial: printed 3/6 = 1/2, correct (1 + 3 + 2)/6 = 1.  For G < SU(2) with the scalar torus
+  F(g) = F(g^-1) (complementary ages), so R~ is symmetric and the order of the two indices in (10) does not matter; in
+  general it does (R~ is then not symmetric).
+The translation to the flat basis 1_c.  (Psi_X R_X)|_OP[c,b] = eta_X(1_c, P phit_b) (covector components of the b-th
+  horizontal section, section 1).  P phit_b = nu sum_c' chi_b(gamma_c'^-1) F_c' 1bar_c', and eta_X(1_c, 1bar_c') =
+  nu^{age_c} eta_X(1bar_c, 1bar_c') = nu^{age_c} delta_{c',cbar}/(|C(gamma_c)| nu^2).  With F_cbar = F_c:
+    (Psi_X R_X)|_OP[c,b] = nu^{age_c - 1} F_c chi_b(gamma_c)/|C(gamma_c)|
+                       = nu^{-delta_c0} D_X|_c chi_b(gamma_c)/|C(gamma_c)|          (age_c = 1 - delta_c0)
+                       = [ (eu V^(0))^{-1/2} D_X chibar_G^{-1} ]_{cb}.                                         (*)
+  Vector components instead (the coefficient of 1_c in P phit_b): nu^{1-age_c} F_c chi_b(gamma_c^-1) = nu^{+delta_c0} D_X|_c
+  chi_b(gamma_c^-1): this is the "naive translation" of the task, nu on the untwisted sector, 1 on the twisted ones, and no
+  1/|C|.  The two are related by eta_X (the untwisted eta_X(1_0,1_0) = 1/(|G| nu^2) turns nu into nu^-1 and supplies
+  dim b/|G|; the twisted eta_X turns chi_b(gamma_c^-1) on 1_c into chi_b(gamma_c)/|C| on 1_cbar).
+
+5. THE nu^{+-1} QUESTION, SETTLED
+---------------------------------
+eq:hgDX is a statement about covector components (the draft uses its entries as d_{tau_c} Omega_b|_OP, the 1-jets of the
+thimble integrals, prop:hgorbifold and rmk:hgorbifoldcheck; BCR define Psi as the differential of the normalised canonical
+coordinates).  In covector components the untwisted sector carries nu^{-1} = (eu V^(0))^{-1/2}, as eq:hgDX states.  The nu^{+1}
+of the naive translation is the vector form.  In terms of Step 2b: Psi|_{z=0} = eta_X Delta_0 E_BG = Delta_0^{-1} eta_BG E_BG and
+eta_BG E_BG = chibar_G^{-1}, so the nu^{-1} is Delta_0^{-1}.
+[FIX] The builder's "independent confirmation from the shipped data" is withdrawn (review 2, MUST): the hg-op data are at
+nu = 1 (hg-op-e6.log line 22, hg-op.wls line 104), where nu^{-1} = nu^{+1}; the elementary factor -1/nu was typed, not derived,
+so the comparison tested a typed constant.  hg-m1 D now repeats only O3's sign and character convention.
+The convention-free confirmation is hg-m1 E, from the draft's own QDE at lambda = nu: eq:QDEtau is a scalar equation, so its
+asymptotic solutions Phi_b = e^{L_b/z}(A_b + ...) have gradients whose leading components are d_c L_b (d_0 L = 1 by the string
+equation); the eikonal system eq:eikonal with the constants eq:E6cres/eq:E7Icres/eq:E8cres at lambda = nu (scaled as in
+rmk:E6Ihomog) is solved by d_c L_b = nu^{age_c} w^(b)_c, w^(b)_c = |c| chi_b(gamma_c)/dim b (eq:sectortoidem, the data's wch),
+and the draft's f_b (conjugate character for 2T, main_E_backup 4325) is the eigenvector of that solution.  Normalised by
+sqrt(eta_X(f_b,f_b)) = dim b/(|G| nu): (dim b/(|G| nu)) nu^{age_c} |c| chi_b(gamma_c)/dim b = nu^{-delta_c0} chi_b(gamma_c)/|C(gamma_c)|,
+which is (*) at z = 0; the nu^{+1} form and (for 2T) chi_G^{-1} are controls that must fail.
+
+6. THE CHARACTER CONVENTION: chi_G^{-1} OR chibar_G^{-1}
+---------------------------------------------------------
+(*) has chi_b(gamma_c)/|C(gamma_c)| = (chibar_G^{-1})_{cb}; eq:hgDX as printed has chi_G^{-1}, entry chi_b(gamma_c^-1)/|C(gamma_c)|.
+  - 2O and 2I: all characters are real (every class is self-inverse), chibar_G = chi_G, and eq:hgDX holds as printed.
+  - 2T: the classes [3], [3'] and [6], [6'] are exchanged by inversion and chi_1', chi_1'', chi_2', chi_2'' are not real.
+    eq:hgDX as printed holds only if its column b is read as the idempotent f_{b*} of the dual irrep (b <-> b* exchanges
+    1' <-> 1'' and 2' <-> 2''); with column b = f_b (eq:idempotents, main_E_backup 4325) the correct matrix is chibar_G^{-1}.
+  - The draft itself, rmk:hgorbifoldcheck (sec19-02 lines 103-108) and hg-op O3 (log: "consistent convention: chi_b(gamma_c)
+    [the thimble b matches the idempotent of b]"; the chi_b(gamma_c^-1) reading "not constant" for 1', 1'', 2', 2''), found
+    "the character chi_b(gamma_c) itself rather than that of the dual representation": that is (*), i.e. chibar_G^{-1}, and is
+    inconsistent with eq:hgDX read literally with chi_G^{-1} and column b = f_b.  (Whether the same point matters in the
+    type-D paper, whose binary dihedral groups have non-real characters for some n, was not examined.)
+  - Nothing in the proof of prop:hgorbifold depends on this: it uses (chi_G^{-1})_{0b} = dim b/|G| (real) and the fact that
+    the h_b do not depend on b.  The fix is notational: write chibar_G^{-1} (equivalently (chi_G^{-1})^*, the matrix with
+    entries chi_b(gamma_c)/|C(gamma_c)|) in eq:hgDX and in the proof of prop:hgorbifold (sec19-02 lines 74 and 76); or keep
+    chi_G^{-1} and say that its column b is the idempotent of the dual irrep b*.
+VERDICT: the conventions reconcile exactly, with two precisions: (i) eq:hgDX is in covector components (nu^{-1} on the
+untwisted sector is right; nu^{+1} belongs to the vector form); (ii) with the draft's labelling of idempotents (f_b of
+eq:idempotents) the matrix is chibar_G^{-1}, which equals chi_G^{-1} for 2O and 2I but differs for 2T by the column
+permutation b <-> b*.  The generality supported by the proof: every finite G < SU(2) (equivalently < SL(2,C)) with the
+scalar C^* action; for non-abelian G the scalar torus is the only one commuting with G.  The proof uses Teleman's
+uniqueness over C(nu), i.e. it depends on flag M2 as the rest of Section 19 does.
+
+7. [FIX] THE SCOPE OF ZONG'S SECTION 6.1
+-----------------------------------------
+Zong's setting (Sec. 2.1, ref/zong.txt lines 455-467): at each fixed point T_p X = [C^r/G], and because the torus weights
+on the r axes are linearly independent, the representation G -> GL(r,C) lands in the maximal torus and splits into r
+characters chi_j; the ages of Sec. 6.1 are defined through these global characters (eq. (6), zong.txt line ~599).  So G
+acts diagonally, and an effective such G is abelian (Zong line ~286 points to BCR for abelian G).  Zong's Thm 6.1 and
+display (10) are therefore results for abelian G; display (10), a class sum with weight 1/|G|, is right there (every class
+is one element).  For G = 2T, 2O, 2I (non-abelian, scalar torus, not GKM) Zong's Section 6.1 is a template only: the
+lemma proves each of its three steps directly (localisation at the single fixed point, Tseng on each sector through the
+eigenbundles of the element of the sector, the class algebra of an arbitrary finite group with the weight 1/|C(h)|).
+The builder's claim that Zong's hypotheses "enter only in Section 6.2" was wrong and has been removed from the lemma.

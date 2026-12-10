@@ -1,0 +1,30 @@
+[tc-launch] running fv-b2.wls with args {@scratchpad/lr8/fix-verify/copies/b2} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8/fix-verify/scripts/fv-b2.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8/fix-verify/scripts/fv-b2.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; arguments {"<user home>/tc-e8r2/scripts/e8-iritani/@scratchpad/lr8/fix-verify/copies/b2"}; run-list tag e8i-lr8-fv-b2
+fv-b2.wls  Wed 21 Oct 2026 11:26:42  b2 copy <user home>/tc-e8r2/scripts/e8-iritani/@scratchpad/lr8/fix-verify/copies/b2
+
+=== S0  inputs   [1.6 s]
+PASS  b2-lib.wl (r2) sha256 66efd80f..., b2-geom.m 3b232e18..., b2-book.m 9f9edb98...
+[pkg] load (not rewritten) <- <user home>/tc-e8r2/scripts/e8-iritani/data/route2e8/lr8/fix-verify/copies/b2/scripts/b2-lib.wl
+PASS  E0 the engine copy with the default switches reproduces b2-book.m's rows C, c+, c- for all nine strings (eps_b = +1)
+  per string: number of U-turn events, pass events, crossing events: {1 -> {0, 2, 5}, 2 -> {12, 15, 70}, 2' -> {14, 15, 71}, 3 -> {12, 14, 70}, 3' -> {14, 14, 72}, 4 -> {14, 15, 72}, 4' -> {14, 15, 73}, 5 -> {14, 14, 73}, 6 -> {14, 15, 76}}
+
+=== E1  uSwapU   [4.4 s]
+  U-turn events in all: 108;  U-turn events whose gap changes under uSwapU: 108
+PASS  E1 uSwapU acts at EVERY U-turn (108 U-turn events, the gap changes in each), leaves every other event unchanged, and at every U-turn the root after the pair and the sum of the two values are unchanged
+PASS  E1 hence every row is unchanged under uSwapU (B6a)
+
+=== E2  uSwapP   [4.9 s]
+  first changed event per string (index, type): {1 -> {7, pass}, 2 -> {2, pass}, 2' -> {5, pass}, 3 -> {12, pass}, 3' -> {16, pass}, 4 -> {6, pass}, 4' -> {2, pass}, 5 -> {17, pass}, 6 -> {10, pass}}
+PASS  E2 uSwapP: in every changed string the first changed event is a pass; strings without passes are unchanged; some string changes
+
+=== E3  uLift = 1   [5.3 s]
+  first changed event per string (index, type): {1 -> None, 2 -> {15, Uturn}, 2' -> {3, Uturn}, 3 -> {14, Uturn}, 3' -> {4, Uturn}, 4 -> {4, Uturn}, 4' -> {6, Uturn}, 5 -> {5, Uturn}, 6 -> {8, Uturn}}
+PASS  E3 uLift = 1: in every changed string the first changed event is a U-turn; strings without U-turns are unchanged; some string changes
+
+=== controls (the same test code on the other switch)   [5.7 s]
+PASS  CONTROL detected: the E3 test (first change is a U-turn) applied to uSwapP fails
+PASS  CONTROL detected: the E1 local-symmetry test applied to uLift fails
+
+=== SUMMARY   [5.7 s]
+  checks: 8 passed, 0 failed;  controls: 2 of 2 detected   [5.7 s]
+ALL CHECKS PASSED

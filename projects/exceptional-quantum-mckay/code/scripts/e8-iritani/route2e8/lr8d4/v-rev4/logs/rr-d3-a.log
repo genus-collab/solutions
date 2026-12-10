@@ -1,0 +1,82 @@
+[tc-launch] running d3-a.wls with args {} under a hard limit of 540 s
+d3-a.wls  Sat 17 Oct 2026 20:29:18
+
+=== A0  corner data   [2.4 s, 138 MB]
+  E2&E1: level 200, kappa/kappaC Qv[2]^(-1), lambda* -1/4, model A1, corner arm e2 = e3, c -1/2*Qv[1] - 2*Qv[2], own rate 1
+  p1: level 204, kappa/kappaC 1/(Qv[1]^2*Qv[2]), lambda* 4/27, model A2, corner arm e1 = e2, c (-3*Qv[1])/2, own rate 2
+  p8: level 202, kappa/kappaC Qv[8]^(-1), lambda* -1/4, model A1, corner arm g1 = g2, c -2*Qv[8], own rate 3
+PASS  A0: lambda = Lambda/kappa_p = M_p lambda_C with M_p = Q2, Q1^2 Q2, Q8; levels 200, 204, 202 over L_C = 199; lambda* = -1/4, 4/27, -1/4; models A1, A2, A1; corner arms e2 = e3, e1 = e2, g1 = g2 (LR8/a1 corner table)
+PASS  A0: k = level offset from C equals the delta-degree of M_p (dd = (2,1,1,2,1,1,1,3)): k = 1, 5, 3
+PASS  A0: the first corrections of the table: c = -Q1/2 - 2 Q2 (E2&E1), -3 Q1/2 (p1), -2 Q8 (p8); own rates 1, 2, 3
+PASS  A0: the Cartan matrix is E8 in the project labelling (chain 1-..-7, node 8 on 3), omega_3 = (10,20,30,24,18,12,6,15) in root coordinates
+
+=== A1  inputs, orbits, Levi structure and consistency   [2.4 s, 138 MB]
+PASS  A1: every input file has the recorded sha256 (group data, the eight Levi forms, the corner table, the C1 enclosure file of record)
+PASS  A1 orbits: the eight BFS orbits have the sizes |W(E8)|/|W_stab| (2160, 69120, 483840, 241920, 60480, 6720, 240, 17280), distinct elements, and are closed under the eight simple reflections
+PASS  A1 orbits: every exponent vector omega_i - omega is >= 0 and only omega_i itself gives 0; so sigma_i - 1 = sum over the other weights of Q^(omega_i - omega) with coefficient 1, and |sigma_i - 1| <= sum delta^((omega_i - omega).dd) exactly (the histogram majorant)
+PASS  CONTROL detected: A1 orbits: the omega_3 orbit with one weight removed is not closed under the reflections
+PASS  A1 Levi structure: the grade-0 part of S_i is s_i = (a1, a2, w3, b4, b3, b2, b1, g)_i
+PASS  A1 Levi structure: every R_i is a polynomial in (a1, a2, b4, b3, b2, b1, g, 1/w3, Q1..Q8) with integer coefficients and non-negative exponents
+PASS  A1 Levi structure: every monomial of every R_i contains Q3 (alpha_3-grade >= 1)
+  monomials of R_1..R_8: {61, 1312, 12133, 3854, 944, 158, 15, 311}
+  modular test (p = 2^61 - 1): S_i(Q, w) = (s_i + R_i)(arm variables) for i = 1..8: {True, True, True, True, True, True, True, True}
+PASS  A1 consistency: s_i + R_i, with a1 = e_1(e), a2 = e_2(e)/Q1, b_k = e_k(f)/N_k, g = g1 + g2, Ww = 1/w3, equals the orbit sum S_i(Q, w) at a random point modulo 2^61 - 1, i = 1..8 (the conventions of the PROVED identities; consistency, not the proof)
+PASS  CONTROL detected: A1 consistency: a perturbed Levi term (Q2 Q3/w3^2 added to R_3) is detected modulo p
+
+=== A2  the arm polynomials, the walls, the charts and the theta formulas   [31.1 s, 412 MB]
+PASS  A2: the cubic arm: prod (mu - e_j) = mu^3 - a1 mu^2 + Q1 a2 mu - Q1^2 Q2 w3 (a1 = e1 + e2 + e3, a2 = e_2(e)/Q1); the quadratic arm: (mu - g1)(mu - g2) = mu^2 - g mu + Q8 w3
+PASS  A2: walls: e1/e2 = w^(Cart_1)/Q1, e2/e3 = w^(Cart_2)/Q2, g1/g2 = w^(Cart_8)/Q8, i.e. e^{<alpha_1, X'>}, e^{<alpha_2, X'>}, e^{<alpha_8, X'>} (w_j = e^{<omega_j, X' - X>}, Q_k = e^{-<alpha_k, X>}): a double root e2 = e3, e1 = e2 or g1 = g2 puts X' on a reflection wall
+PASS  A2: with mu = a1 v the cubic arm is a1^3 C(v), C(v) = v^3 - v^2 + al v - be, al = Q1 a2/a1^2, be = Q1^2 Q2 w3/a1^3
+PASS  (d1): C(v) = (v - vB)(v^2 - (1 - vB) v + be/vB) on the curve C(vB) = 0; the quadratic at v = (1 - vB) x is (1 - vB)^2 (x^2 - x - lamEx), lamEx = -be/(vB (1 - vB)^2)
+PASS  (d1): lamEx = -be vB^3/(al vB - be)^2 on the curve (the form used, free of the factor 1 - vB)
+PASS  (d1): e2 = a1 (1 - vB) v, e3 = a1 (1 - vB)(1 - v) with v^2 - v = lamEx give e2 + e3 = a1 (1 - vB), e2 e3 = a1^2 be/vB, lamEx = -e2 e3/(e2 + e3)^2, e2/e3 = v/(1 - v)
+PASS  (e) E2&E1: lamEx/lambda = (-w3/lC) a1 vB a2^-2 (1 - be/(al vB))^-2 for lambda = Q2 lC, al = Q1 a2/a1^2, be = Q1^2 Q2 w3/a1^3 (theta = log(-w3/lC) + log a1 - 2 log a2 + log vB - 2 log(1 - be/(al vB)))
+PASS  CONTROL detected: (e) E2&E1: with lambda = Q1 lC (a wrong scale) the theta identity fails
+PASS  (d1) root map: C(v) = v^2 (v - G(v)) with G(v) = 1 - al/v + be/v^2, and C'(v) = 2 v (v - G(v)) + v^2 (1 - G'(v)); so at a root C'(vB) = vB^2 (1 - G'(vB)) != 0 when |G'| < 1 (vB simple)
+PASS  (d1) root map: at a fixed point vB = G(vB): vB - 1 + al = G(vB) - 1 + al = al (vB - 1)/vB + be/vB^2 (the second-order bound of log vB)
+PASS  CONTROL detected: (d1) root map: the same identity with be/vB (in place of be/vB^2) fails
+PASS  (d1) root map bounds: for |v - 1| <= 1/10, |G(v) - 1| <= (10/9)|al| + (100/81)|be| <= (100/81)(|al| + |be|) and |G'(v)| = |al/v^2 - 2 be/v^3| <= (100/81)|al| + 2 (1000/729)|be|
+PASS  (d2): C(s v + c) = s^3 (v^3 - v^2 + lamEx), s^2 = 1 - 3 al, c = (1 - s)/3, lamEx = (c^2 (1 - 2c) - be)/s^3 (c^3 - c^2 + al c = c^2 (1 - 2c))
+PASS  (d2): c = al/(1 + s) and c (2 - 3c) = al (so c = al/2 + 3c^2/2)
+PASS  (e) p1: lamEx/lambda = ((-w3/lC) + c^2 (1 - 2c) a1^3/lambda)/(a1 s)^3 for lambda = Q1^2 Q2 lC (theta = log(-w3/lC + c^2 (1 - 2c) a1^3/lambda) - 3 log(a1 s))
+PASS  CONTROL detected: (e) p1: with lambda = Q1 Q2 lC (the E7-type scale with one Q1, wrong for E8's p1 at level 204) the identity fails
+PASS  (e) p1: (a1 s)^2 = a1^2 - 3 Q1 a2 (so -3 log(a1 s) = -(3/2) log(1 + W), W = a1^2 - 3 Q1 a2 - 1, principal branches near 1)
+PASS  (d2): e_i/e_j = (s v_i + c)/(s v_j + c) = (v_i/v_j)(1 + c/(s v_i))/(1 + c/(s v_j))
+PASS  CONTROL detected: (d2): c = (1 + s)/3 does not give s^3 (v^3 - v^2 + .)
+PASS  p8: v = g1/g satisfies v^2 - v = -g1 g2/(g1 + g2)^2 = -Q8 w3/g^2 (g1 g2 = Q8 w3), g1/g2 = v/(1 - v); lamEx/lambda = (-w3/lC) g^-2 for lambda = Q8 lC
+PASS  A1 model v^2 - v = lam: discriminant 1 + 4 lam; double root only at lam = -1/4, v = 1/2 (so e2 = e3 iff lamEx = -1/4 in (d1), g1 = g2 iff lamEx = -1/4 at p8)
+PASS  A2 model v^3 - v^2 + lam: discriminant -lam (27 lam - 4); at lam = 4/27 it is (v - 2/3)^2 (v + 1/3), at lam = 0 it is v^2 (v - 1)
+PASS  A2: at lam = 4/27 the double root 2/3 has the larger modulus: with e = a1 (s v + c), |2s/3 + c| >= 2|s|/3 - |c| > |s|/3 + |c| >= |-s/3 + c| when |s| > 6 |c| (sa = |s|, cc = |c|)
+PASS  CONTROL detected: A2 model: lam = -4/27 is not a critical value (the discriminant is non-zero there)
+PASS  A2 model: for 0 < lam < 4/27 the three roots are real and v1 in (2/3, 1), v2 in (0, 2/3), v3 in (-1/3, 0): P = v^3 - v^2 + lam has P(-1/3) = P(2/3) = lam - 4/27 < 0 and P(0) = P(1) = lam > 0 (signs for all such lam), and the discriminant lam (4 - 27 lam) > 0 there; at lam = 4/27 the merging pair is v1, v2 (at 2/3) and v3 = -1/3
+PASS  root bound: with r0 = sqrt(L)/(1 + sqrt(L)/2) (x = sqrt L > 0): (1 + x/2)^2 - (1 + r0) = x^2 (6 + x)/(8 (1 + x/2)) > 0, hence r0^2 (1 + r0) <= L, rs(L) >= r0, 1/rs(L) <= L^(-1/2) + 1/2
+PASS  root bound: |lamEx| = |v|^2 |1 - v| <= |v|^2 (1 + |v|) for a root v (since lamEx = v^2 - v^3 = v^2 (1 - v)) and r -> r^2 (1 + r) is increasing on r >= 0
+
+=== A3  the split form, the Phi terms, N(gamma) (120 positive roots of E8)   [31.2 s, 412 MB]
+PASS  A3: the A2 Levi part of a root gamma on the arm {2,1}: gamma = a12 alpha_1 + b12 alpha_2 + (orthogonal), a12 = <gamma, (2 alpha_1 + alpha_2)/3>, b12 = <gamma, (alpha_1 + 2 alpha_2)/3>; (a12, b12) = (1, 0), (0, 1) for alpha_1, alpha_2, (-1/3, -2/3) for alpha_3, (0, 0) for alpha_4..alpha_8; c8(alpha_8) = 1
+PASS  A3: e1/e2 = (v1/v2) (1 + c/(s v1))/(1 + c/(s v2)) and e2/e3 = (v2/v3) (1 + c/(s v2))/(1 + c/(s v3)) for e_i = a1 (s v_i + c)
+  N(gamma) over the 120 positive roots: values {0, 2/3, 1} (counts {{0, 36}, {2/3, 81}, {1, 3}});  N(alpha_1) = 1, N(alpha_2) = 1
+PASS  A3: Phi_gamma = a12 phi1 + (b12 - a12) phi2 - b12 phi3, so |Phi_gamma| <= N(gamma) PhiBar with N = (|a12| + |b12 - a12| + |b12|)/2 and PhiBar = 2 Ups(xPhi); N(alpha_1) = N(alpha_2) = 1; N <= 1 on all 120 positive roots
+PASS  A3: the A1 corner part at E2&E1: a12 log(e1/e2) + b12 log(e2/e3) = (b12 - a12/2) log(e2/e3) + (3 a12/2) log e1 - (a12/2) log(e1 e2 e3) (anti-invariant part under e2 <-> e3: (b12 - a12/2) log(v/(1 - v)))
+
+=== A4  the first-order parts and the identities behind the second-order majorants   [31.2 s, 412 MB]
+PASS  A4 E2&E1: -be/(al vB) - Q1 lambda = Q1 Q2 lC ((-w3/lC)/(a1 a2 vB) - 1) for lambda = Q2 lC (|Q1 Q2 lC| = delta^3 y/delta = delta^2 y)
+PASS  A4 E2&E1: (1 + x)/((1 + a)(1 + b)(1 + c)) - 1 = (x - a - b - c - ab - ac - bc - abc)/((1 + a)(1 + b)(1 + c)) (the bound of (-w3/lC)/(a1 a2 vB) - 1)
+PASS  A4 E2&E1: al - Q1 = Q1 (a2 - a1^2)/a1^2 and a2 - a1^2 = (a2 - 1) - (2 (a1 - 1) + (a1 - 1)^2)
+PASS  A4 E2&E1: x1 = -w3/lC - 1 = -(sigma_3 - R_3)/lC, so x1 - (-1/lC) = -(sigma_3 - 1 - R_3)/lC, and -1/lC = -Q2/lambda (lambda = Q2 lC)
+PASS  A4 p1: with a1 = 1 + Q1 + z: W = a1^2 - 3 Q1 a2 - 1 = -Q1 + 2 z + (Q1 + z)^2 - 3 Q1 (a2 - 1)
+PASS  A4 p1: with c = Q1/2 + eta and F = (1 - 2c) a1^3: c^2 (1 - 2c) a1^3 - Q1^2/4 = (Q1^2/4)(F - 1) + (Q1 eta + eta^2) F; and c - Q1/2 = (al - Q1)/2 + (3/2) c^2 when c (2 - 3c) = al
+PASS  A4 p1: (1 + 2C)(1 + e)^3 - 1 = 2C + (1 + 2C)(3 e + 3 e^2 + e^3) (the bound of |F - 1|)
+PASS  A4 p1: X^(1) = Q1^2/(4 lambda): the leading part of c^2 (1 - 2c) a1^3/lambda (c = al/2 + O(al^2), al = Q1 + O(Q1 delta))
+PASS  A4 p8: x1 = -w3/lC - 1 -> -1/lC = -Q8/lambda (lambda = Q8 lC); g - 1 -> Q8 (the Q8 term of sigma_8; S8' bounds |sigma_8 - 1 - Q8|)
+  E2&E1: thetaLead(lambda*) + c_p = InputForm[0];  to the own order 0
+  p1: thetaLead(lambda*) + c_p = InputForm[(27*Qv[1]^2)/16];  to the own order 0
+  p8: thetaLead(lambda*) + c_p = InputForm[0];  to the own order 0
+PASS  A4: the leading forms thetaLead used here satisfy thetaLead(lambda*) = -c_p to the own order (c_p of the corner table, certified by C1 c1-cub (iv))
+PASS  CONTROL detected: A4: a wrong leading form at E2&E1 (2 Q2 -> Q2) is detected against c_p
+PASS  A4: log(1 + z) - z = sum_{n >= 2} (-1)^(n+1) z^n/n (so |log(1 + z) - z| <= |z|^2/(2(1 - |z|)), |log(1 + z)| <= |z|/(1 - |z|) for |z| < 1)
+PASS  A4: sqrt(1 - z) = 1 - sum_{k >= 1} c_k z^k with c_k > 0 (k = 1..30), hence Re sqrt(1 - z) >= sqrt(1 - |z|) >= 1 - |z| for |z| < 1
+
+=== SUMMARY   [31.2 s, 412 MB]
+  checks: 57 passed, 0 failed;  controls: 8 of 8 detected;  run time 31.200000000000003 s;  max memory 412 MB
+ALL CHECKS PASSED

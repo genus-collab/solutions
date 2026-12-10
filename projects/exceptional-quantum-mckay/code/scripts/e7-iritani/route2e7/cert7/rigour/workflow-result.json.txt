@@ -1,0 +1,1186 @@
+{
+  "summary": "Rigour review of the E7 port of the validated tracker: five reviewers, an attack, a synthesis with fixes and the final-run design",
+  "agentCount": 7,
+  "logs": [
+    "Five reviewers; the workflow runs at most four agents at once, so the fifth starts when a slot frees"
+  ],
+  "result": {
+    "reviews": [
+      {
+        "role": "coef",
+        "verdict": "RIGOROUS_AFTER_FIXES",
+        "summary": "The exact file PROJECT/work/route2e7/cert7/data/e7-coef.m (sha256 359e0408...) is correct, and the tracker's ball file (sha256 2e660f55...) encloses it. The ball containment is now verified rigorously and independently: exact rational enclosures from IsolatingInterval, every one of the 7897 balls and every conjugate ball for k<0, with controls.\n\nWhat is proved:\n- The m=0 row is proved outright by the exact closed-form product (rerun).\n- Rows m=1..8 are proved by the modular reconstruction, given standard written arguments, the trust base of Mathematica's modular arithmetic and the logs (704 task logs and 22 combination logs, all PASS), and one input identity: the user's curve P(mu,0;u) is the characteristic polynomial of the 56 in track7's characters.\n- That identity is not proved anywhere in the pipeline. I checked it at 4 random F_p points (p ~ 2^62); Schwartz-Zippel gives a failure probability of at most 2^-201, so the check is probabilistic, not deterministic.\n\nThe written arguments (Bourbaki/Steinberg, dominance, Rouche, Cauchy, Fourier, CRT uniqueness, family-route specialisation) are correct; I read the family-route code line by line.\n\nGaps in the pipeline's own checks, closed here by exact checks with controls:\n- (F1) Integrality and |u_i| <= dim_i rested on the unitriangularity and positivity of the recipe's u_i; only dimensions had been checked. Now verified exactly.\n- (F3) The 2^477.73 bound used floating-point and numerical-comparison steps. Re-derived in exact rationals: Rouche at |Lambda|=3/10, |mu|=9, and ||V^-1||_inf <= 2 from the Ramanujan-sum Gram matrix, give 2^478.42 < (prod p - 1)/2 = 2^570.9.\n\nOpen (F4): nothing downstream binds the ball file to the exact file. The assembler pins only 2e660f55, theoryOK ignores exactCoef, and the generation log is corrupted (1.37 MB of NUL bytes and a trailing MEMORY LIMIT line from a concurrent run). The assembly reviewer has drafted the hash pins; I did not test that patch.\n\nConsistency evidence (not proof):\n- The original e7coef-crt.wls, rerun in my tree, regenerates the file byte for byte.\n- Two per-prime combinations and one embedding task reproduce exactly.\n- Full-length inverse DFTs show no residue beyond 2Kb_m for any m.\n- A fresh-prime random-point test agrees at 6 points against the family route.\n- An independent Newton-on-characters cross-check, written from scratch, agrees at 16 comparisons to 1e-131 or better with normalisation constant 1. At compact points (|q|=1) all nine a_m(t) agree to 1e-141 or better.\n\nNo CRITICAL or MAJOR findings.",
+        "findings": [
+          {
+            "id": "F1",
+            "severity": "MINOR",
+            "summary": "Integrality of b_{m,k} (Disc in Z[u] needs Z[P]^W=Z[u]), the bound step |u_i(X)|<=dim_i on the compact torus, and the u_i exponent supports all rest on track7's u_i being Z-unitriangular with coefficient 1 at omega_i and nonnegative multiplicities. The pipeline checked only dimensions at X=0 (e7-size.wls line 29). Now verified exactly (rev-ustruct (A)): every u_i = S(omega_i) + positive integer lower orbit sums, coefficients summing to dim_i, q-exponents in +-2<omega_i,d>.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/cert7/e7-bound.wls (lines 5, 9-10); e7-size.wls line 29",
+            "fix": "Add the exact unitriangularity/positivity check (rev-ustruct.wls part A) to e7-bound.wls or package it with the certificate; cite Bourbaki VI.3.4 Thm 1 in the write-up. Controls detected: u_3 tested against omega_4 fails; e1-e2 has a negative coefficient.",
+            "fixTested": true
+          },
+          {
+            "id": "F2",
+            "severity": "MINOR",
+            "summary": "The coordinate bound uses the input identity P(mu,0;u(X)) = prod_56(mu - e^{w(X)}) (the user's curve curveE7-raw.m as the characteristic polynomial of the 56 in track7's u). It is not proved as an identity: exact at u(xi) and numerical (1e-40) at one point in op7. Now checked at 4 random F_p torus points (p ~ 2^62, all 57 coefficients); Schwartz-Zippel failure probability <= 2^-201.75. Probabilistic, not deterministic.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/cert7/e7-bound.wls (lines 8, 47)",
+            "fix": "State the identity in the write-up as the paper's definition of the curve (user input, CurveE7.nb) plus lem:E7shift (exact), and cite the Schwartz-Zippel check. A deterministic brute-force proof is out of reach (Z[P]^W expansions of Lambda^k(56) for k<=28, or a 7-dim torsion grid of side ~3000). Controls detected: u3<->u4 exchanged fails; eigenvalues of another point fail.",
+            "fixTested": true
+          },
+          {
+            "id": "F3",
+            "severity": "MINOR",
+            "summary": "e7-bound.wls derives 2^477.73 with non-exact steps: Max/Min/Greater on exact algebraic numbers through numerical comparison, log2 at 30 digits, and ||V^-1||_inf from a 60-digit numerical inverse. The 93-bit margin makes this harmless in practice, but the bound is not exact. Re-derived exactly: Rouche at |Lambda|=3/10, |mu|=9 in rationals; ||V^-1||_inf <= 2 from the integer Gram matrix of Ramanujan sums; coordinate bound 2^478.42; 2*bound+1 < prod of the 22 primes (2^571.90), checked in exact integers.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/cert7/e7-bound.wls (lines 59-79)",
+            "fix": "Use the exact version (R=3/10, rho=9, Gram bound <= 2) in e7-bound.wls, or add it as an exact confirmation; quote 2^478.42. Control: Rouche at rho=2 fails (detected).",
+            "fixTested": true
+          },
+          {
+            "id": "F4",
+            "severity": "MINOR",
+            "summary": "Nothing in the certificate binds the ball file to the exact file. vtrack-assemble.wls pins only the ball file hash 2e660f55 (line 62). theoryOK (lines 161-162) ignores the start theory's manifest exactCoef (and orbits, defdata). vt-core VTCInit ignores sourceHash. The generation log frozen/dev/e7-coefballs.log is corrupted: about 1.37 MB of NUL bytes and a trailing '[tc-launch] MEMORY LIMIT reached' from a concurrent second run writing the same log. The ball file mtime (21:41:19.447) matches the end of the clean run. The containment is now verified rigorously and independently: all 7897 balls and their conjugates contain the exact values (rev-file (f)), and sourceHash equals the exact file's sha.",
+            "file": "<scratch>/scratchpad/e7rev/frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls (lines 62, 161-162); frozen/dev/e7-coefballs.log",
+            "fix": "(1) Apply the pins drafted by the assembly reviewer (E7REV/assembly/DIFF-asm-rev-proposal.txt: certExact=359e0408, sourceHash check, exact-file hash, theoryOK on exactCoef/defdata/orbits, with a control). (2) Regenerate the ball file in a clean run with its own log (~45 s) and confirm sha 2e660f55. (3) Ship rev-file.wls part (f) as the enclosure certificate. I tested the containment (controls detected); I did not test the assembler patch (the assembly reviewer covers it).",
+            "fixTested": false
+          },
+          {
+            "id": "F5",
+            "severity": "NOTE",
+            "summary": "The check at e7-bound.wls line 39 is labelled 'n_3 <= 8 on S', but its test (Kb_m finite for m<=8) shows max n_3 >= 8. n_3 <= 8 does hold, by the label box (nmax_3 = 8, Cinv > 0), and is verified independently (rev-ustruct B: max n_3 over P' = 8). Not a gap in the mathematics.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/cert7/e7-bound.wls (line 39)",
+            "fix": "Test Max[a_3] == 8 over P' directly.",
+            "fixTested": false
+          },
+          {
+            "id": "F6",
+            "severity": "NOTE",
+            "summary": "Scope of e7coef-crt.wls checks (3)-(7). Only (4) proves a row (m=0, the exact product). (3) fixes m=8 given c8; (5) gives one linear relation per m given D(Lambda;xi); (6) shows the exponent bounds are attained, not that they are upper bounds; (7) is numerical and, at large t, sees only the top coefficients. Rows m=1..7 rest on the modular argument plus the bound. The evidence added here (fresh-prime test, full DFTs, Newton cross-checks) is consistency, not proof.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/cert7/e7coef-crt.wls (lines 42-70)",
+            "fix": "State this scope in the write-up.",
+            "fixTested": false
+          },
+          {
+            "id": "F7",
+            "severity": "NOTE",
+            "summary": "The no-aliasing control in e7coef-task.wls covers a_0 only. For m >= 1 the rigorous basis is the dominance argument (F1 and step 1). rev-task-full confirms it for p=67091329, j=29: 0 nonzero residues with 2Kb_m < |k| <= 1727 for every m.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/cert7/e7coef-task.wls (line 41)",
+            "fix": "Optional: run the full-DFT test for all m in each task (negligible cost).",
+            "fixTested": true
+          },
+          {
+            "id": "F8",
+            "severity": "NOTE",
+            "summary": "Trust base: Mathematica's exact modular routines (Det/LinearSolve with Modulus, PowerMod, Dot) and the 704 task logs plus 22 combination logs, all PASS. J z_n = rhs is not re-verified at each sample, but the order-8/9 checks, a_8 (the mean over all samples) and the 22-prime redundancy (actual size 2^37 against a 2^572 product) exercise it. Reproduced here: one task, two per-prime combinations, the CRT. The Stanage CRT output (sha 7a9b5a93) differs from the pinned desktop file only in line endings.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/cert7/e7coef-lib.wl (lines 46-60)",
+            "fix": "Always pin the CRLF desktop file (359e0408); hashes are line-ending sensitive.",
+            "fixTested": false
+          }
+        ],
+        "humanArguments": [
+          "H1 Z[P]^W = Z[u_1..u_7] (Bourbaki VI.3.4 Thm 1) for generators of the form S(omega_i) + lower terms. The unitriangularity of track7's u_i is checked exactly (rev-ustruct A). Hence Disc lies in Z[u], b_{m,k} lies in Z[zeta96] (e^{<w,xi>} = zeta96^{-(2r).marks}), and u: T -> C^7 is onto (Steinberg).",
+          "H2 Dominance: the monomials u^n of Disc satisfy n.omega <= 2 rho (Delta's dominant weights are <= 2 rho; triangular expansion). With the exact q-exponent ranges of u_i and w0 = -1, this gives deg_Lambda D <= 8 (max n_3 = 8) and |k| <= 2 Kb_m, Kb = {855,753,651,548,444,339,232,122,0}. Sharpness: b_{m,+-2Kb_m} != 0.",
+          "H3 Input: the user's curve P(mu,0;u) is the characteristic polynomial of the 56 in these u (definition), and lem:E7shift holds exactly. The identification with track7's recipe is confirmed by Schwartz-Zippel at 4 random F_p points (failure probability <= 2^-201), not deterministically.",
+          "H4 Coordinate bound: Rouche at |Lambda| = 3/10, |mu| = 9 (|e^w| = 1 on the compact torus; |u_i| <= dim_i by positivity of multiplicities); every root is w - w' and the 56 is self-dual; Cauchy in Lambda; Fourier on |q| = 1 per embedding; ||V^-1||_inf <= 2 via the Gram matrix of Ramanujan sums. Coordinate bound 2*164^63*(10/3)^8 = 2^478.42 < (prod p - 1)/2 = 2^570.9.",
+          "H5 Family-route specialisation: at each sample, e^c -> E0_c exp(<c,z(Lambda)>) is a ring homomorphism Z[P] -> F_p[Lambda]/(Lambda^10) with u(X') = u(X) - Lambda e3, so the computed series is the image of D(Lambda;X) under zeta96 -> zp96^j, q -> c omega^i. Divisions are only by 2, 6, 24, n <= 9, 3456, c^k and det J (nonzero at every sample of all 704 tasks); p > 3456. No sample lies on a wall since (p-1)/3456 >= 19262 > 70 >= |b|. No aliasing since 3456 >= 3421.",
+          "H6 CRT uniqueness: the file's integer coordinates are congruent to every prime's residues (22 primes = 1 mod 3456, below 2^26) and |coords| < 2^37 < (prod p)/2, so the file is the unique symmetric solution.",
+          "H7 Balls: every ball (7897, k >= 0) and every conjugate ball (k < 0) contains the exact b_{m,k}, verified rigorously with exact rational enclosures. The core's B_{-k} = conj B_k is justified by the exact symmetry b_{m,-k} = conj b_{m,k}, which follows from w0 = -1 and integer coefficients. The ball file must be bound to the exact file by pinned hashes (F4).",
+          "H8 Trust base: Mathematica's exact modular arithmetic (Det/LinearSolve with Modulus, PowerMod) and the logs of 704 embedding tasks and 22 combinations (all PASS). Partly reproduced in this review: one task, two combinations, and the CRT byte for byte."
+        ],
+        "testsRun": [
+          "E7REV/coef/logs/rev-ustruct.log: 42 PASS 0 FAIL, controls 6/6. Parts: u-structure (unitriangular, positive, exponent ranges); independent S/Kb enumeration; lem:E7shift and the curve identity at 4 random F_p points; exact ||V^-1||_inf <= 2; exact rational coordinate bound 2^478.42 < product of the 22 primes",
+          "E7REV/coef/logs/rev-file.log: 30 PASS 0 FAIL, controls 9/9. Parts: hashes; CRT consistency for all 22 primes; e7coef-crt checks (3)-(7) rerun on the file; exact conjugation symmetry; fresh-prime (p'=1099511649793) random-point test at 6 points; RIGOROUS ball containment (7897 balls plus conjugates)",
+          "E7REV/coef/logs/rev-task-full-p67091329-j29.log: 6 PASS 0 FAIL, controls 2/2. One task rerun with full inverse DFTs: no residue beyond 2Kb_m for any m; stored task file reproduced exactly",
+          "E7REV/coef/logs/rev-newton.log: 6 PASS 0 FAIL, controls 3/3. Independent Newton-on-characters cross-check, 16 comparisons (real, complex and compact t; j = 1, 5, 95, 29): ratio 1, max deviation 4.9e-131",
+          "E7REV/coef/logs/rev-newton9.log: 3 PASS 0 FAIL, controls 1/1. All nine a_m(t) from 9 Newton values at t = 2.2i (j=1), 0.9i (j=7), 1.7: agreement <= 6.9e-141 at the compact points",
+          "E7REV/coef/logs/e7coef-crt-rerun.log: original e7coef-crt.wls in the review tree, 13 PASS, control 1/1; output byte-identical to sha256 359e0408",
+          "E7REV/coef/logs/e7coef-prime-rerun-p67091329.log and -p66704257.log: 4 PASS each; coordinate files reproduced (identical up to line endings)",
+          "bash provenance: 672 Stanage + 32 desktop task logs all ALL CHECKS PASSED; 22 combination logs PASS; bundle scripts byte-identical to cert7; Stanage and desktop CRT outputs equal up to CRLF"
+        ],
+        "reportPath": "<scratch>/scratchpad/e7rev/coef/REPORT.txt"
+      },
+      {
+        "role": "start",
+        "verdict": "RIGOROUS_AFTER_FIXES",
+        "summary": "The E7 start regime (0, 1/10000] is rigorous, and e7-start-theory.wls proves what the start needs; the required fix concerns how the assembly checks its inputs, not the mathematics.\n\nReruns on the desktop reproduce the Stanage survey exactly:\n- vtrack-start: 60 PASS, 0 FAIL. start.m is identical except for CRLF line endings and the recorded coefficient path.\n- e7-start-theory: 29 PASS, 0 FAIL. Slopes, leading coefficients and manifest are identical.\n\nvtrack-start, checked against the code and the exact data:\n- The exponent step 1/2 in S_{m,i} is right: 162 ball coefficients e_{j,i} contain the exact values, and the same test with step 1 is refused. The tail bound tailB also holds, and with step 1/4 it is refused.\n- The coefficients it drops are exactly the set part (C) proves zero (15 and 6 pairs), checked on line 81 evaluated verbatim.\n- With R = 1/5000 and n = 60, ||x|| <= 0.14. R = 1/500 stops at \"log series for 1\", as it must.\n- The log branch, the same-argument exclusion and the straight-string check are sound, and each can fail: without the division by s the same-argument test is refused, a far end turned towards an obstacle is refused, and the low-coefficient test is sharp.\n\ne7-start-theory:\n- Part (C) is an exact proof of the vanishing. Six perturbations of the exact coefficients give exactly the predicted pass/fail pattern, including the boundary i + j = k, which is correctly not flagged.\n- Part (B): every coefficient of the exact edge polynomial matches (-1)^k P0 prod(a_l v + b_l) to about 1e-105. The Hessian term drops because dS[Cart.beta_l](x0) = 0, checked exactly. The match between wall slopes and certified V_b(0) is the label permutation across both clusters.\n- I re-derived the local model for u = F(S) (the report gives the steps). The E6 argument transfers; the only new step is the chain rule, which needs dS[Cart.beta_l](x0) = 0.\n\nBranch convention: the start ends exactly at track7's and thim7's t0 = 1e-4. The end balls are strictly principal, equal track7's reference logs, and coincide with thim7's start vertices after the level shift. E6's defect cannot recur.\n\nMAJOR finding F1 (binding): the assembly's theoryOK does not compare the theory's exactCoef, orbits or defdata hashes (gap demonstrated). The start and job manifests also do not hash e7-defdata.m, which since the port holds all the definitions. The survey itself is bound correctly (exactCoef 359e0408 is the ball file's sourceHash, defdata 371b13bb is certTrack), so nothing needs recomputing; after the code fix only the assembly needs rerunning.\n\nOther findings are minor or notes: the stale E6 header in vtrack-start, the regular-point calibration of A3 that the port dropped, checks I recommend adding, the unstated assumption |L0| = 2 in both clusters, and the thimble-path link, which is only numerical in thim7.",
+        "findings": [
+          {
+            "id": "F1",
+            "severity": "MAJOR",
+            "summary": "Binding gap in the certificate's input checks (the survey's own data are correctly bound).\n(a) theoryOK (lines 161-162) compares only the theory's e7-start-theory.wls, vt-arith.wl and groupData hashes. It ignores exactCoef, orbits and defdata, so a part (C) run on another exact-coefficient file is accepted (GAP demonstrated in logs/rev-start-checks.log). Part (C) is the only proof that the dropped coefficients vanish.\n(b) The start manifest (vtrack-start.wls lines 42-43; vtrack-job.wls likewise) hashes e7-def.wl but not data/e7-defdata.m, which since the port holds all the definitions; startKeys (assembly line 76) cannot see it.\nSurvey status: its theory manifest records exactCoef 359e0408 (= the ball file's sourceHash), defdata 371b13bb (= certTrack) and orbits 80b1a3ad (verified).",
+            "file": "<scratch>/scratchpad/e7rev/frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls",
+            "fix": "Tested (accepts the survey's result, refuses an altered manifest): extend theoryOK with thr[manifest][exactCoef] === Get[data/e7-coef.m][sourceHash], thr[manifest][defdata] === man[trackEvents], and thr[manifest][orbits] === 80b1a3ad...; then rerun only the assembly.\nUntested (needs reruns of start, theory and jobs): add defdata -> sha[data/e7-defdata.m] to manifestNow in vtrack-start.wls and vtrack-job.wls, and add defdata to startKeys/jobKeys.",
+            "fixTested": true
+          },
+          {
+            "id": "F2",
+            "severity": "MINOR",
+            "summary": "Stale E6 text in the vtrack-start.wls header (lines 3, 6-11, 14-17): E6 walls, 'principal at t0 = 1/1000 ... R >= 1/500', usage 'e.g. 1/500' with n = 30, and 'vanishing checked only as a necessary condition'. For E7: t0 = 1e-4, R = 1/5000 meets R/2 >= 1e-4 with equality, R = 1/500 fails, n = 60, and the vanishing is proved exactly by part (C).",
+            "file": "<scratch>/scratchpad/e7rev/frozen/e7-track/work/route2e7/cert7/tracker/vtrack-start.wls",
+            "fix": "Rewrite the header for E7 (no code change).",
+            "fixTested": false
+          },
+          {
+            "id": "F3",
+            "severity": "MINOR",
+            "summary": "The A3 orbit enumeration lost its calibration in the port. E6 checked |W.xi| = |W| on a regular point; E7 keeps only the trivially false control |W.0| = |W|/32. A3 itself follows from A2 and Steinberg's theorem.",
+            "file": "<scratch>/scratchpad/e7rev/frozen/e7-track/work/route2e7/cert7/tracker/e7-start-theory.wls",
+            "fix": "Add orbitT[omega_j^vee/100] == the orbit sizes of e7-orbits.m (126, 2016, 10080, 4032, 756, 56, 576), about 15 s; tested with a control.",
+            "fixTested": true
+          },
+          {
+            "id": "F4",
+            "severity": "MINOR",
+            "summary": "Part (B) compares only the leading coefficient of (-1)^k P0 prod(a_l v + b_l) with e_{k,0} (lines 144-148). All k+1 coefficients can be compared with the exact e_{j,k-j} that part (C) already computes.",
+            "file": "<scratch>/scratchpad/e7rev/frozen/e7-track/work/route2e7/cert7/tracker/e7-start-theory.wls",
+            "fix": "Add the full-coefficient comparison and an evaluation of the exact edge polynomial on the slope balls. Tested: agreement to relative 2e-106 and 4.8e-105; controls (sign, P0 := 1, sigma + 1e-30) refused.",
+            "fixTested": true
+          },
+          {
+            "id": "F5",
+            "severity": "NOTE",
+            "summary": "The claim that the Hessian term drops because dS[Cart.beta_l](x0) = 0 (lines 19 and 131) is correct by evenness in z_l, but the script does not check it.",
+            "file": "<scratch>/scratchpad/e7rev/frozen/e7-track/work/route2e7/cert7/tracker/e7-start-theory.wls",
+            "fix": "Add the exact check dSexact[x0, Cart.beta_l] === 0 for every wall; tested, a non-wall direction is refused.",
+            "fixTested": true
+          },
+          {
+            "id": "F6",
+            "severity": "MINOR",
+            "summary": "Unstated assumption in the straight-string check (vtrack-start lines 145-151, 156-157): B - A and O - A omit the log|L0| differences between labels. This is valid only because |L0| = 2 in both E7 clusters.",
+            "file": "<scratch>/scratchpad/e7rev/frozen/e7-track/work/route2e7/cert7/tracker/vtrack-start.wls",
+            "fix": "Stop unless all |Lambda0| are equal, or add the exact bLogR differences.",
+            "fixTested": false
+          },
+          {
+            "id": "F7",
+            "severity": "NOTE",
+            "summary": "Outside the tracker's claims, needed for R_E7: that the straight ell-string at t -> 0+ is the class of the small-t thimble path (thim7's straight Lambda-ray) is checked only numerically in thim7 (winding numbers at 1e-4). The start certifies only that the straight ell-string is obstacle-free.",
+            "file": "G:/My Drive/Projects/TypeECRC/work/route2e7/thim7/thim7-taut-body.wls",
+            "fix": "Certify the thin sliver between the ray image and the segment with the start's TMs: same-level obstacles approach the start vertex vertically, since the slopes are purely imaginary.",
+            "fixTested": false
+          },
+          {
+            "id": "F8",
+            "severity": "NOTE",
+            "summary": "The start depends on two inputs from other areas: that the exact file (sha 359e0408) holds the coefficients of Disc(u(X(t)) - Lambda e3) (coefficient pipeline), and that the ball file encloses it (my step check confirms 162 aggregated coefficients). Separately, frozen/dev/e7-coefballs.log ends with a MEMORY LIMIT abort after ALL CHECKS PASSED and after the ball file was written; the coefficient reviewer should explain it.",
+            "file": "<scratch>/scratchpad/e7rev/frozen/dev/e7-coefballs.log",
+            "fix": "Coefficient reviewer to confirm.",
+            "fixTested": false
+          }
+        ],
+        "humanArguments": [
+          "Local model at x0, which gives the labels their meaning. T/W_x0 -> T/W is a local isomorphism (A3, or Steinberg for simply connected E7). (zeta_l = z_l^2, w) are coordinates on T/W_x0. Delta = (-1)^k P0 prod zeta_l times a unit. Hence D(L0 + tv; t) = O(t^k) and Q(v; 0) = (-1)^k P0 prod(a_l v + b_l), and the root with slope -b_l/a_l is the critical value at which the wall beta_l (with its m) vanishes. This assumes D = Disc(u(X(t)) - Lambda e3) with Disc(u) = Delta.",
+          "dG/dzeta_l = (1/8) grad F(S(x0)) . d^2S[Cart.beta_l] by the first-order chain rule. The Hessian term drops because dS[Cart.beta_l](x0) = 0 by evenness in z_l (also checked exactly).",
+          "Counting: the certified exclusions make the 8 enclosed roots distinct on (0, 1/10000]. D has degree 8 with a_8 = c8 = -27648, so these are all its roots; the labels are continuous.",
+          "Branch: for L0 = -2, ell = log 2 + i pi sigma + log(1 + x) with x = -tV/2 and sign Im x = -sigma for t > 0; for L0 = 2, |x| < 1. So the logs are principal on (0, 1e-4], the same as track7's and thim7's convention at 1e-4 = R/2.",
+          "Exclusions. Same argument: c_n parity, and division by s via Schwarz with F(0) = 0. Straight strings: non-collinearity is sufficient; same-level obstacles are handled by division by s; the bound for |n - nStart| > 3 uses |const| >= 6 > 5 and 15 < 5 pi; and |L0| = 2 in both clusters.",
+          "Taylor tail bound with |M| = index/2 (remainder of e^x), and the TM remainder of Q_j on |s| <= 1.",
+          "Exact consequences of part (C) with a_8 = c8: e_{j,i} = 0 for i + j < k, and D(Lambda; 0) = c8 (Lambda - 2)^5 (Lambda + 2)^3.",
+          "Level shift: thim7's classes at level LEV are translated by (LEV - k0)/2 periods to the basis level (the obstacle set is invariant under 2 pi i translation), and thim7's start vertex i pi LEV + Log((-1)^LEV u_b) equals ell_b + 2 pi i nStart after the shift."
+        ],
+        "reportPath": "<scratch>/scratchpad/e7rev/start/REPORT.txt",
+        "testsRun": [
+          "vtrack-start.wls e7-def.wl 1/5000 n=60 rerun on a copy of the frozen tree: 60 PASS, 0 FAIL, 155 s. start.m identical to the survey's except CRLF line endings and the recorded coefficient path (logs/start-rerun.log).",
+          "e7-start-theory.wls rerun: 29 PASS, 0 FAIL, 388 s; slopes, leading coefficients and manifest identical to the survey's (logs/theory-rerun.log).",
+          "rev-start-checks.wls, run on code extracted verbatim from the frozen files: 70 PASS, 0 FAIL, 1 GAP confirmed, 94 s (logs/rev-start-checks.log). Covers: six part (C) perturbation controls; the dropped index set against part (C); the exponent step against the exact coefficients and the tail bound, each with a control; wrong cluster points and wrong lifts for A1/A2; the exact Hessian-term check; the full edge-polynomial identity and the label meet matrix; the A3 orbit calibration; the theoryOK gap and the proposed fix; rerun-versus-survey comparison and the three branch-convention checks.",
+          "vtrack-start-ctl.wls (frozen vtrack-start lines 1-162 verbatim plus a control block): 67 PASS, 0 FAIL. Each control was refused as required: same-cluster pairs without the division by s; a far end turned towards an obstacle; a low coefficient shifted by 1e-80 (logs/start-controls.log).",
+          "vtrack-start.wls with R = 1/500 as a control: STOP at 'log series for 1', exit 1, ok -> False, as required (logs/start-1_500-control.log)."
+        ]
+      },
+      {
+        "role": "events",
+        "verdict": "RIGOROUS_AFTER_FIXES",
+        "summary": "On E7 data the event mathematics is sound, but the certificate needs one fix before the final run.\n\n- **Two-label group rule at t* = 0.28628135910912 is exact for k = 4.** Recomputed independently from the ids:\n  - k_i = m2 e1 - m1 e2 gives {1,-1} for the 2-groups and {2,-1,1,-2} for the 4-groups.\n  - Each side_i equals sign(k_i) times the sign of x before t*.\n  - The turn at each new bend is 2 pi K_i Re(ell_b - ell_a) with K_i = -/+1, so the inserted lists are exactly taut after t*.\n  - Numerically, each group is all the lifts of labels 1 and 1' strictly between the edge ends.\n  - The code assumes nothing about k = 2.\n  - Correction to the brief: the 2-group occurs in 5 strings, not 6, and the 4-group in 2 strings: 7 groups, 61 events, 72 when expanded.\n- **t* job reproduces the survey exactly.** A real-code job on [7/25, 3/10] is CERTIFIED and identical to the survey's ev-02 on that range in every key.\n- **Every control was refused with the expected reason:**\n  - a fifth obstacle of a third label;\n  - a lift of the right labels lying outside the edge;\n  - a flipped side inside a group;\n  - a dropped group member (the re-check finds 4:3 crossing the new edge);\n  - a flipped side in a start file;\n  - an altered canonical list (assembler check (d) refuses at 5/4 through 23/4).\n  - The wrapper with no alteration CERTIFIED, so the refusals come from the alterations.\n- **Far-end constant 50.** The classes do not depend on it. The bend lists and event times do: 15 of the 61 certified events lie on the last edge, and with c = 10^6 the canonical lists would not be taut at 48 (sample, string) cases.\n- **Completeness holds:** all lifts of all 8 labels, all 28 pairs, the own start, and no E6 sizes in the code.\n- **Independent cross-checks from the raw track7/thim7 files:**\n  - the 38 same-argument events match track7 in order;\n  - the 72 expanded string events match thim7 one-to-one (thim7 time = first sample at or after the enclosure);\n  - all 51 thim7 class files, at every level, agree with the canonical lists and nStart;\n  - a replay of the certified events reaches the canonical lists at 5/4;\n  - nStart is certified by the start rule k0 - sigma - 2 nStart = 0.\n- **MAJOR, port regression:** data/e7-defdata.m holds the strings, labels and clusters, but no job or start manifest records it. In E6 these were inline in the hashed DEF. A one-file fix to e7-def.wl was tested with a control.",
+        "findings": [
+          {
+            "id": "F1",
+            "severity": "MAJOR",
+            "summary": "Port regression: data/e7-defdata.m (strings jo/nStart/k0/canon, labels, clusters, slopes, CanonFrom) is bound to no certified piece. Job and start manifests hash e7-def.wl but not the data it reads at load time. The assembler pins only the defdata next to itself, and theoryOK ignores the theory's recorded defdata, exactCoef and orbits hashes. In E6 the strings were inline in e6-def.wl, so the DEF hash bound them. Demonstrated: the unpatched e7-def.wl silently loads an altered defdata (nStart changed) under the same DEF hash. The survey itself looks unaffected: the bundle's hash list has defdata 371b13bb, the t* rerun is identical, and the replay and thim7 checks are consistent. But the certificate does not prove this.",
+            "file": "work/route2e7/cert7/tracker/vtrack-job.wls:45 (also vtrack-start.wls:42, vtrack-assemble.wls:75-76 and 161-162, e7-def.wl:15)",
+            "fix": "Insert after line 14 of e7-def.wl: $VTDefDataSha = \"371b13bba8e72a6203bb413d71cd13dd907ed57434aef8f1b88810c5417d65f0\"; If[FileHash[$VTDefDir <> \"data/e7-defdata.m\", \"SHA256\", All, \"HexString\"] =!= $VTDefDataSha, Print[\"FAIL ...\"]; Exit[3]]. Then update certDEF in vtrack-assemble.wls. Alternative: add a defdata hash to the job and start manifests, jobKeys/startKeys, and theoryOK. The final certified run must use the fixed code.",
+            "fixTested": true
+          },
+          {
+            "id": "F2",
+            "severity": "NOTE",
+            "summary": "Far-end constant 50: the classes are independent of it (argument confirmed: the half-plane Re > max Re ell is free of obstacles and convex). The bend lists and string-event times depend on it: 15 of 61 events are on the last edge (8 inserts into straight strings, 7 hairpin inserts at the last bend). At c = 10^6 the canonical lists are not taut at 48 sample/string cases in [5/4, 6]; at c = 2, 10 and 1000 they are.",
+            "file": "work/route2e7/cert7/tracker/vt-events.wl:154-158",
+            "fix": "Write-up: state the certificate as the classes plus their taut representatives for ef = log 50 + max Re ell + i pi k0. R_E7 must be computed as a class invariant (check: recompute R with c = 1000).",
+            "fixTested": false
+          },
+          {
+            "id": "F3",
+            "severity": "MINOR",
+            "summary": "The fixed pieces alone do not pin the class. A fixed job with string 1's canonical list replaced by the straight string (a different class) CERTIFIES [5/4, 13/10]. Only assembler check (d) at 5/4 refuses it: on a copy of the survey results the assembly is NOT CERTIFIED, and with the real DEF it is CERTIFIED with 167/0 checks and 10/10 controls. The assembler's built-in control (h) tests a side flip only at the first boundary, where the lists are empty.",
+            "file": "work/route2e7/cert7/tracker/vtrack-assemble.wls:111",
+            "fix": "The write-up of (C3) must cite (d) at 5/4. Add a canonical-list control at 5/4 to the assembler controls (h).",
+            "fixTested": false
+          },
+          {
+            "id": "F4",
+            "severity": "MINOR",
+            "summary": "No code assertion that the number of labels equals deg D. The counting argument (the 8 certified branches are all the roots, so the obstacle set is complete) needs it. It holds for E7: deg 8 = 8 labels, a_8 = -27648 exactly, K_8 = 0.",
+            "file": "work/route2e7/cert7/tracker/vtrack-job.wls:73-74",
+            "fix": "After VTCInit, and in vtrack-start.wls: exit 3 unless Length[VTDefLabels] == deg and the leading coefficient ball is exact with K_deg = 0.",
+            "fixTested": false
+          },
+          {
+            "id": "F5",
+            "severity": "MINOR",
+            "summary": "Stale E6 text on the E7 path. vtrack-job.wls header says n=40, data/e6-coef.m, 'seven continued logs', 'all 21 pairs', 'seven canonical strings'. vt-core.wl counting note says 'degree exactly 7 (a_7 = 2916)' and 'seven tube values'. vtrack-assemble.wls says 'seven roots'. The code itself is generic.",
+            "file": "work/route2e7/cert7/tracker/vt-core.wl:20-24 (also vtrack-job.wls:3-8, vtrack-assemble.wls:11)",
+            "fix": "Update the comments. Write-up counting for E7: deg 8, a_8 = -27648 exactly, 8 labels.",
+            "fixTested": false
+          },
+          {
+            "id": "F6",
+            "severity": "NOTE",
+            "summary": "make-e7-defdata assigns clusters and k0 by label NAME, not from data. Harmless: confirmed from track7 (nearer cluster point at t = 1e-4) and certified through the start rule k0 - sigma - 2 nStart = 0 with the certified sigma.",
+            "file": "frozen/dev/make-e7-defdata-body.wls:14",
+            "fix": "None needed; optionally derive from the data.",
+            "fixTested": false
+          },
+          {
+            "id": "F7",
+            "severity": "NOTE",
+            "summary": "Correction to the brief: the {4:2, 5:-2} group is in five strings (2, 2'', 3', 3, 1'), not six. The 4-group is in strings 4 and 2'. 7 groups in all; 61 events become 72 when expanded.",
+            "file": "BRIEF.txt section 2",
+            "fix": "Correct the count in the write-up.",
+            "fixTested": false
+          },
+          {
+            "id": "F8",
+            "severity": "NOTE",
+            "summary": "Process deviation: PROJECT/work/e8/brackets.pl, a read-only bracket counter, was run once from the project folder before being copied into my folder. Nothing was written under the project.",
+            "file": "events/runs.txt",
+            "fix": "None.",
+            "fixTested": false
+          }
+        ],
+        "reportPath": "<scratch>/scratchpad/e7rev/events/REPORT.txt",
+        "testsRun": [
+          "check-e7-events.wls run 1: 39 PASS, 10 FAIL. The failures were my own: a 0.1 cluster threshold misclassified label 1, which sits 0.134 from +2 at t0. Run 2: 48 PASS, 0 FAIL. Run 3: 49 PASS, 0 FAIL, 12/12 controls detected (logs/check-e7-events-run*.log).",
+          "make-test-starts.wls: 3 PASS. The lists at 7/25 from certified ev-02 equal start-thim7-1_4.m.",
+          "T1-pos, vtrack-job [7/25, 3/10], real code: CERTIFIED, 2 subintervals (180 s + 47 s). Identical to ev-02 in every key (compare-T1.wls: 14 PASS).",
+          "C1 third label (6:0) added to the 4-group: FAILED, 'not lifts of exactly two labels {4, 5, 6}'.",
+          "C2 lift 4:4 outside the edge added: FAILED, 'foot not inside (0, q)'.",
+          "C3 side of 5:-1 flipped: FAILED, 'sides differ'.",
+          "C4 and C4b, 4:3 dropped from the group: FAILED, 'event overlaps'. The re-check finds insert 4:3 on edge 3.",
+          "C5 wrapper with no alteration: CERTIFIED [7/25, 29/100].",
+          "C6 start file with a flipped side: FAILED, 'bend list invalid'.",
+          "A1 assembler with the real DEF on a copy of the survey results: CERTIFIED (0, 6], 167/0 checks, 10/10 controls.",
+          "A2 assembler with string 1's canonical list made straight: NOT CERTIFIED, (d) FAIL at every boundary 5/4 to 23/4.",
+          "F1 fixed job [5/4, 13/10] with string 1 made straight: CERTIFIED. The fixed mode alone does not pin the class.",
+          "F2 fixed job with string 1's side flipped: FAILED.",
+          "fixtest of the e7-def.wl patch: reviewed data loads; altered data stops with exit 3; the unpatched DEF loads the altered data silently."
+        ],
+        "humanArguments": [
+          "H1 Convention: as t -> 0+ the path of u_b is the radial ray outward from its cluster point. In the log plane this is the straight horizontal string from the start lift level with the far end (k0 - sigma - 2 nStart = 0) to the far end at height pi k0, with k0 = 0 over +2 and 1 over -2. Any other level of the same parity is a deck translate. Confirm this is the basis that R_E7 and the Iritani form use.",
+          "H2 Far-end independence: the half-plane Re > max_j Re ell_j contains no obstacle and is convex, so far ends log c + max + i pi k0 for different c > 1 give canonically identified classes. At t -> 0+ the thin triangles between straight strings to different far ends contain no obstacle. Bend lists and event times are those of the c = 50 representatives. R must be computed as a class invariant.",
+          "H3 Group insertion for any k >= 2: c_i = 2 pi k_i Re delta and T_i = 2 pi K_i Re delta exactly, with integers from the ids. Re delta has one certified simple zero s*, and the feet are distinct and in (0, q). Near s* the continued class is A -> O_(1) .. O_(k) -> B in foot order, with sides sign(k_i) times the sign of Re delta before s*. The re-check certifies this polyline taut. For E7, K_i = -/+1 and sign(K_i) dirX = side_i.",
+          "H4 (C3) as certified: the strings are straight at 0+, change only at the certified events, the chain's lists at 5/4 equal the canonical lists (assembler check (d)), and the canonical lists are valid with no event on [5/4, 6]. The fixed pieces alone do not identify the class.",
+          "H5 Taut-string uniqueness: a polyline that bends only at obstacles, has no obstacle on an edge, and whose every non-hairpin turn has the sign of its side (hairpins are structural) is the unique shortest path in its class, as for E6.",
+          "H6 Counting for E7: deg D = 8, a_8 = -27648 exactly with K_8 = 0, and 8 distinct certified branches, so these are all the roots and the obstacle set is complete."
+        ]
+      },
+      {
+        "role": "core",
+        "verdict": "RIGOROUS",
+        "summary": "The E7 changes to the validated core are sound. I re-derived the coefficient remainder bound for exponents M = st k with complex disc parameter s: |e^z - T_n(z)| <= |z|^(n+1)/(n+1)! e^|z|, with |z| <= st|k| rho <= st K_m rho. vt-core.wl lines 73-92 implement exactly this: Ms = st Range[-Km, Km]; E = e^(st tm); the remainder uses expUpR[Km st rho]; fgvDotInt is exact for rational weights. The step is validated as an exact positive rational and is read from the hash-pinned coefficient file. The vtrack-start Taylor sums S_{m,i} and the tail bound tailB are also correct with the step. Searching the whole E7 path found nothing that bypasses the step: no d/dt of a_m, no |a_m'| bound, no other Taylor sum or time scaling. It also found no hard-coded E6 size in code; E6 sizes remain only in comments, which are the written argument. The all-roots and no-swap argument works for E7, but it needs the number of certified branches (nLab = 8) to equal the formal degree (deg = 8). The job does not check this; it holds only through the pinned DEF and coefficient files (F1, MINOR). A demonstration and a tested fix are in REPORT.txt. Tests compared against exact coefficients at 330 digits on 8 certified subintervals near t = 1/1000, 0.28628, 1.0041 and 5.9, plus the worst-kappa subinterval and one just after a halving. At 17 points each, including |s| = 1, the true D and its 8 roots lie in the TMs, which are tight (max |a-P|/r up to 0.37). The start regime's slope and end balls contain the true slopes and roots. Every check has a control that fails: step 1, a 1e-20 coefficient perturbation, shifted tubes and a mutated remainder. The job does not detect a perturbed coefficient file; the assembler does (partial and full re-assembly; the full survey assembly was reproduced, CERTIFIED with 167 PASS). One correction to the brief: ev-01 halved 8 times. Precision is adequate: at rho = 1/100 the Taylor part makes up 73-100% of each remainder.",
+        "findings": [
+          {
+            "id": "F1",
+            "severity": "MINOR",
+            "summary": "vtrack-job.wls (line 74) and vtrack-start.wls (line 56) do not check that the number of certified branches nLab equals the formal degree coef[\"deg\"]. The 'all roots' step needs it. It holds only because the assembler pins DEF (8 labels) and the coefficient file (deg 8, 9 lists). Demonstration: the unchanged job printed RESULT CERTIFIED on [1/1000, 3/2000] for a deg-9 file with a_9 = 1e-20, whose D has a ninth root near -2.8e24 (logs/joborig-deg9e.log). Not a route to a false certificate in the certified configuration (hash pins).",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-job.wls:74",
+            "fix": "After line 74 insert: If[! (IntegerQ[coef[\"deg\"]] && nLab === coef[\"deg\"] && Length[coef[\"B\"]] === coef[\"deg\"] + 1 && Length[coef[\"K\"]] === coef[\"deg\"] + 1 && coef[\"K\"][[-1]] === 0), Print[...]; Exit[2]]. In vtrack-start add the same test plus Total[cluster sizes] == deg == nLab. Tested in core/e7-track/.../vtrack-job-fix.wls: the true file gives CERTIFIED; deg-9 controls (a_9 = 0, 1e-30, 1e-2000) give exit 2. The vtrack-start part is not tested.",
+            "fixTested": true
+          },
+          {
+            "id": "F2",
+            "severity": "MINOR",
+            "summary": "The written argument and documentation in the code are still E6's. vt-core.wl 20-24 says 'seven tube values' and 'D has degree exactly 7 (a_7 = 2916 exactly, K_7 = 0; rigour/coef exact-cert)'; vt-core.wl 4-9 describes integer exponents and 121 says e^(7 Re L). vtrack-job.wls 3-8 gives n=40, default data/e6-coef.m, seven logs, 21 pairs and seven strings. vtrack-assemble.wls 5 has usage n=40/nStart=30 (code 60/60); line 11 says seven roots; 15-17 cite 894ab358, e6-def.wl and e6-trackevents; 8 and 30-32 describe the item-4 link. vtrack-start.wls 47 defaults to n = 30 (the assembler requires 60), line 7 cites E6 walls, and stopFail (61) writes version tracker-v2.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vt-core.wl:20",
+            "fix": "Restate the E7 versions: formal degree 8 (nine coefficient lists; a_8 = -27648 exactly with K_8 = 0 from the exact file); nLab = 8; 28 pairs; exponents k/2 with K in steps; n = 60. Documentation only.",
+            "fixTested": false
+          },
+          {
+            "id": "F3",
+            "severity": "NOTE",
+            "summary": "The brief's 'every survey task certified with no halving' is inaccurate. Job ev-01 halved 8 times, each recovered after one halving. Label 1 failed at t = 0.0034-0.0226 (rho = t/2 and below); labels 2 and 1' failed at t = 0.046-0.056 (rho = 1/100). Soundness is unaffected: the assembler checks the chain of certified subintervals.",
+            "file": "frozen/survey/logs/ev-01.log:9",
+            "fix": "Correct the summary text.",
+            "fixTested": false
+          },
+          {
+            "id": "F4",
+            "severity": "NOTE",
+            "summary": "Every odd step index of data/e7-coef.m holds an exactly zero ball, so a_m(t) has integer exponents |M| <= (855,...,122,0). The step-1/2 representation is correct but redundant. As a result, the step-1 control represents D(.; 2t).",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/data/e7-coef.m",
+            "fix": "None needed. Optionally re-index to step 1.",
+            "fixTested": false
+          },
+          {
+            "id": "F5",
+            "severity": "NOTE",
+            "summary": "Dead code: Kmax and Ep in VTCCoefTMs (vt-core 76, 78) are computed and never used. VTDefLead, VTDefKm and VTDefDegree (e7-def.wl 20-23) are never used, so no tracker code cross-checks defdata's lead/deg/Km against the coefficient file (checked here: they are equal). vt-wall.wl (E6-specific) is loaded and hashed but never called.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vt-core.wl:76",
+            "fix": "Remove the dead code, or use VTDefDegree in the F1 check; consider dropping vt-wall.wl from the E7 manifests.",
+            "fixTested": false
+          },
+          {
+            "id": "F6",
+            "severity": "NOTE",
+            "summary": "Precision floors: at small t the root tubes are limited by $VTTailBits = 160 (tmExp), and the coefficient TMs by about 1e-110 relative (ball radii <= 7e-109; max |B| = 7.7e10). At rho = 1/100 the Taylor part is 73-100% of each remainder. Neither floor binds the survey; bits = 400 is adequate.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vt-arith.wl:293",
+            "fix": "None.",
+            "fixTested": false
+          }
+        ],
+        "humanArguments": [
+          "H1 Coefficient remainder: |e^z - sum_{j<=n} z^j/j!| <= |z|^(n+1)/(n+1)! e^|z| for complex z, applied with |z| <= st|k| rho <= st K_m rho (K_m in steps, st = 1/2). Polynomial coefficients are (rho^j/j!) sum_k (st k)^j w_k with w_k = B_k e^(st k tm). This matches vt-core.wl lines 80-90 line by line.",
+          "H2 Start Taylor sums: S_{m,i} = (1/i!) sum_k B_k (st k)^i, with tail bound sum_{i>=i0} |S_{m,i}| r^i <= 2 sum_{k>=1} |B_k| (st k r)^i0/i0! e^(st k r). Implemented at vtrack-start.wls 65-71.",
+          "H3 All-roots lemma. The 8 certified simple branches are pairwise distinct at s = -1/2, hence on the whole closed disc (the coincidence set is open by the IFT at a simple root, closed by continuity, and the disc is connected). D has 9 coefficients and is not identically zero, so these are all its roots, deg D = 8 and a_8 != 0. This REQUIRES nLab = deg = 8, which holds for the pinned DEF and coefficient file but is not checked by the job (F1).",
+          "H4 No label swap inside a subinterval: each label is one analytic branch, and branches never meet by H3. Across subintervals and pieces: the balls overlap with radii summing to < 1 and are label-disjoint after exp. The new roots are all the roots, so u'_b = u_b and the logs agree. This is the unchanged E6 lemma.",
+          "H5 The coefficient TMs enclose the true D only if data/e7-coef.m (pinned sha 2e660f55) encloses the exact file (sha 359e0408). The e7-coefballs log shows ALL CHECKS PASSED and records sourceHash, and this review checked containment numerically. That the exact file is D itself is the coef reviewer's item. A different coefficient file is refused by the assembler manifest, not by the job (tested)."
+        ],
+        "reportPath": "<scratch>/scratchpad/e7rev/core/REPORT.txt",
+        "testsRun": [
+          "core-inv.wls -> logs/core-inv.log: 8 PASS 0 FAIL. File structure; a_8 = -27648 exact with K_8 = 0; sourceHash; defdata; survey inventory (8 halvings in ev-01, max kappa 0.187, max eps 2.1e-12).",
+          "core-contain.wls A -> logs/core-contain-A.log: 28 PASS 0 FAIL. Subintervals [1/1000,3/2000], [243/320000,1/1000], [7/25,29/100]: true D and roots in the TMs; controls K1 (step 1), K2 (1e-20 perturbation) and K3 (shifted tubes) all refused.",
+          "core-contain.wls B -> logs/core-contain-B.log: 26 PASS 0 FAIL. Subintervals [1,101/100], [59/10,591/100], [599/100,6]; same checks and controls.",
+          "core-contain.wls C -> logs/core-contain-C.log: 19 PASS 0 FAIL. Worst-kappa subinterval [27/6400,189/32000] and [11821/256000,+1/200].",
+          "core-start-mut.wls -> logs/core-start-mut.log: 10 PASS 0 FAIL. Start slopes from the exact edge polynomial lie in the slope balls; true roots at t = 1/10000 lie in the end balls; step-1 control refused; remainder mutation (k/4) refused; E6-form remainder passes.",
+          "vtrack-job.wls on [599/100,6] with the perturbed coefficient file -> logs/job-pert.log: CERTIFIED (the job does not detect it). With the true file -> logs/job-true.log: CERTIFIED.",
+          "vtrack-assemble.wls partial assembly: true job -> logs/asm-true.log CERTIFIED; perturbed job -> logs/asm-pert.log NOT CERTIFIED (manifest check fails).",
+          "vtrack-assemble.wls full assembly on a copy of the survey results -> logs/asm-full-true.log: CERTIFIED (0,6], 167/0, 10/10. With the perturbed file installed -> logs/asm-full-pert.log: NOT CERTIFIED, 27 FAIL.",
+          "F1 fix: vtrack-job-fix.wls -> logs/jobfix-true.log CERTIFIED; logs/jobfix-deg9.log, jobfix-deg9b.log and jobfix-deg9c.log exit 2. Unchanged job: logs/joborig-deg9e.log CERTIFIED although the file has 9 roots; logs/joborig-deg9.log CERTIFIED (a_9 = 0); joborig-deg9b.log stopped with 'two labels on one root'; joborig-deg9c.log and joborig-deg9d.log hit the memory limit (fail-safe)."
+        ]
+      },
+      {
+        "role": "assembly",
+        "verdict": "NOT_RIGOROUS",
+        "summary": "The E7 assembler is not rigorous as it stands, and the bundle is not yet fit for the final certified run. I have proposed fixes and tested them on copies.\n\n**What works.** The assembler does what its checks (a)-(h) say. Rerunning the frozen assembler on a copy of the survey gives CERTIFIED (0, 6] with 167 PASS and 10/10 controls, and assembly.m is identical to the survey's apart from line endings. Every control the brief asked for, run on altered copies of the real results, gives NOT CERTIFIED for the right reason:\n- a changed same-argument event;\n- a missing piece, and a duplicated piece;\n- another code hash;\n- labels swapped, or a 2 pi i lift shift, at INNER boundaries (t = 1/2, 3/4, 1, 3, 13/4, 4, 17/4);\n- a fixed piece starting from non-canonical lists that equal the previous piece's end lists (t = 23/4, and the switch at 5/4);\n- a theory result for another start.\n\n**Two routes to a false certificate.**\n- A1 (CRITICAL, shown with a real job run): the job and start manifests do not bind data/e7-defdata.m, which holds the string geometry (jo, nStart, k0, canon), the labels, clusters and CanonFrom. In E6 these were inline in e6-def.wl and so bound by the DEF hash. I reran task ev-00 with string 3 pointed at label 3' (jo 8 -> 7). Its result is identical to the honest one except for timings, and the unchanged assembler certified (0, 6] although string 3 was never checked on [1/10000, 1/1000].\n- A2 (CRITICAL by definition, not triggered by the survey): the theory binding ignores the theory's own records of its inputs: exactCoef (the file on which the exact start vanishing was computed), defdata and orbits. Theory results with other hashes are certified.\n\n**Gaps in what is certified (MAJOR).**\n- A3: string-event records are never replayed against the bend lists. Altered event records with unchanged lists are certified, and those records are what R_E7 will be derived from.\n- A4: code hashes are never pinned; there is no pinned code list, VERDICT or whole-bundle manifest for a certification run.\n\n**Minor.**\n- The ball file is never checked against the exact file: its sourceHash is not read and the exact file is not hashed. Its only run log mixes two runs.\n- Far-end switches and unknown event types are ignored.\n- No check that event enclosures lie inside their piece.\n- The built-in controls act only at the first boundary.\n- assembly.m does not record the hashes of the files it assembled.\n- The start job plus the array at %20 makes 21 concurrent kernels.\n- A non-empty results/ is not refused.\n- Partial assemblies print \"CERTIFIED:\" lines.\n\n**Fixes tested on copies.**\n- e7-def.wl pins sha256(e7-defdata.m): the honest data loads, the doctored data stops at load with exit 3, and the doctored job writes no result.\n- A patched assembler (additions only): 175 PASS and 19/19 controls on the real data; every gap probe except G7 is now refused. G7 (the doctored defdata) cannot be caught by the assembler alone and is stopped by the DEF pin.\n- verdict-e7.sh: accepts the real survey and refuses 6 altered variants.\n- A thim7 report with group inserts expanded, matched at the first track7 sample at or after each certified enclosure with exact times: 72/72 matched both ways, against 42/72 for the old rule; a control with one altered event is flagged.\n\nResource requests are within Stanage's limits with large margins (worst task 667 s against 6 h), and checkpoint/resume is sound. After the fixes every piece must be rerun, because the survey results carry the old DEF hash: about 2.8 kernel-hours and 15-20 minutes of wall clock at Stanage rates.\n\n**Still open after the final run.** The large-radius link (lost with block (g): label and lift identification at t1, the asymMatch acceptance, marks/dd checked exactly against the bounds file); R_E7 derived exactly from the certified data, as E6's f6-R.wls did; and the human arguments F4, F6, F7.",
+        "findings": [
+          {
+            "id": "A1",
+            "severity": "CRITICAL",
+            "summary": "Job and start manifests do not bind data/e7-defdata.m (jo, nStart, k0, canon, labels, clusters, CanonFrom; E6 had them inline in e6-def.wl). Demonstrated: ev-00 rerun with string 3 pointed at label 3' (jo 8->7) has a result identical to the honest one except for timings, and the unchanged assembler certifies (0, 6] (logs/ctl-G7.log, logs/cmp-ev00.log).",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/e7-def.wl:15; vtrack-job.wls:45-46; vtrack-start.wls:42-43; vtrack-assemble.wls:75-76",
+            "fix": "e7-def.wl refuses to load unless sha256(data/e7-defdata.m)=371b13bb... (patch-def.pl, one line) and certDEF is updated; alternatively add defdata to the job/start manifestNow and to jobKeys/startKeys. Then rerun all pieces.",
+            "fixTested": true
+          },
+          {
+            "id": "A2",
+            "severity": "CRITICAL",
+            "summary": "theoryOK ignores the theory's records exactCoef, defdata and orbits, so the exact start vanishing (C), the labels/walls/clusters and the orbits are not bound to the certified D. G1-G3 (altered records) are CERTIFIED. Not triggered by the survey: its records are the pinned values.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:161-162",
+            "fix": "Require exactCoef=359e0408..., defdata=man[trackEvents], orbits=80b1a3ad...; plus 2 controls (patch-assemble.pl). G1-G3 are then refused; real data passes.",
+            "fixTested": true
+          },
+          {
+            "id": "A3",
+            "severity": "MAJOR",
+            "summary": "No replay of the string events against the bend lists: altered event records (obstacle, side, owning string) with unchanged lists are certified (K1c, K1d, K1i), and these records are the input of R_E7.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:125-136",
+            "fix": "Replay per piece and string in certified order: bendsBefore must equal the current list; apply the insert, group insert or release (the released bend must be the event's obstacle and side); the final list must equal endBends. Real data: all 25 pieces replay; K1c/d/i refused; 2 new controls refused.",
+            "fixTested": true
+          },
+          {
+            "id": "A4",
+            "severity": "MAJOR",
+            "summary": "Code hashes (vt-*, vtrack-job/start, e7-start-theory, the assembler itself, tc-launch) are never pinned; only equality across pieces is checked. The bundle has no CODE-SHA256SUMS, preflight, VERDICT or MANIFEST (E6's final bundle had install-code.sh and verdict.sh).",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:62-64; frozen/e7-track/submit.sh, asm.sbatch",
+            "fix": "CODE-SHA256SUMS.txt checked by submit.sh before submitting; verdict-e7.sh (files only: certified, range {0,6}, link None, not partial, pinned files, the 12 manifest hashes inside assembly.m, theory inputs) writes results/VERDICT.txt. The verdict was tested on V1-V7; the submit.sh preflight was not implemented.",
+            "fixTested": true
+          },
+          {
+            "id": "A5",
+            "severity": "MINOR",
+            "summary": "The ball file's sourceHash is never read and the exact file never hashed by the assembler. The provenance log frozen/dev/e7-coefballs.log mixes two runs (line 15 = 1,372,861 NUL bytes, then a stray MEMORY LIMIT line).",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:62; frozen/dev/e7-coefballs.log:15",
+            "fix": "Two tested checks: sourceHash=359e0408 and sha256(../data/e7-coef.m)=359e0408. Also regenerate the balls in the final run with a clean log and check sha256=2e660f55 (not run; coef reviewer).",
+            "fixTested": true
+          },
+          {
+            "id": "A6",
+            "severity": "MINOR",
+            "summary": "Far-end switches (type farSwitch) are not read, listed or recorded, and events of unknown types are dropped silently (K1e, K1f CERTIFIED).",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:125-127",
+            "fix": "Known-type check; far switches must be disjoint and equal the reference (one, 1 -> 1'); every group insert must carry the switch's exact enclosure and its two labels (7 of 7 do); record farSwitch in assembly.m.",
+            "fixTested": true
+          },
+          {
+            "id": "A7",
+            "severity": "MINOR",
+            "summary": "No check that each event enclosure lies inside its piece.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:125",
+            "fix": "Check T1 <= tlo <= thi <= T2 exactly; passes on the real data.",
+            "fixTested": true
+          },
+          {
+            "id": "A8",
+            "severity": "MINOR",
+            "summary": "The built-in controls act only at the first boundary, first job and first event; there is no control for inner boundaries, the canonical-list rule, the replay or the theory inputs.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:170-188",
+            "fix": "9 new controls (inner boundary 5/4: label swap, lift shift, non-canonical lists equal on both sides; replay x2; far switch; unknown type; theory exactCoef/defdata), all refused on the real data.",
+            "fixTested": true
+          },
+          {
+            "id": "A9",
+            "severity": "MINOR",
+            "summary": "assembly.m does not record the sha256 of the start, theory and 25 job results it assembled, nor the far switch, so the certificate is not bound to specific result files.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:192-195",
+            "fix": "Add inputs and farSwitch to assembly.m (tested); store names with '/' (on Windows FileNameTake gives a backslash).",
+            "fixTested": true
+          },
+          {
+            "id": "A10",
+            "severity": "MINOR",
+            "summary": "Straight start lists and kStart = sigma_jo + 2 nStart = k0 are not checked explicitly; they hold only through vtrack-start's code and ev-00 starting straight.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:159-166",
+            "fix": "Two explicit checks; both pass on the real data (sigma=(1,-1,-1,0,0,0,0,0)).",
+            "fixTested": true
+          },
+          {
+            "id": "A11",
+            "severity": "MINOR",
+            "summary": "The start job plus the array throttled at %20 run 21 kernels at once for about 8 minutes (rule: 20, counting every bundle).",
+            "file": "frozen/e7-track/submit.sh:43-50",
+            "fix": "THROTTLE 19 when the start job is submitted, or make the array afterok:start.",
+            "fixTested": false
+          },
+          {
+            "id": "A12",
+            "severity": "MINOR",
+            "summary": "A final run in a non-empty results/ would resume stale checkpoints with matching signatures and would assemble stale result.m files of other task names.",
+            "file": "frozen/e7-track/submit.sh",
+            "fix": "Final-mode submit.sh refuses a non-empty results/; a final-mode README; copy-back of the whole bundle directory with one tar command and an unpack line.",
+            "fixTested": false
+          },
+          {
+            "id": "A13",
+            "severity": "MINOR",
+            "summary": "Partial assemblies (START none; T0 < 6) print 'CERTIFIED: ...' lines (G5, G6).",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:84,103,197",
+            "fix": "Consumers must require range {0,6} and partial False; verdict-e7.sh does (V2, V3 refused).",
+            "fixTested": true
+          },
+          {
+            "id": "N1",
+            "severity": "NOTE",
+            "summary": "Stale comments in vtrack-assemble.wls: 'seven roots' (line 11), the link block and its controls (lines 30-36), usage defaults n=40/nStart=30 (line 5), E6 hashes in the v2 notes (lines 15-18). The README is the survey's.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:5-36"
+          },
+          {
+            "id": "N2",
+            "severity": "NOTE",
+            "summary": "The thim7 report (task 3) misses because thim7 events lag the certified enclosures by up to 0.0194 > 1/100 and group inserts are compared obstacle by obstacle. Proposed report (report-thim7.wls): 72/72 matched both ways; a control with one altered event gives 71/72.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:146-158",
+            "fix": "Expand the groups; tau = first track7 sample at or after the enclosure; compare times exactly, both directions.",
+            "fixTested": true
+          },
+          {
+            "id": "N3",
+            "severity": "NOTE",
+            "summary": "The 1e-11 comparison with track7's times is the only guard against a shifted event enclosure (K1j). It is a numerical consistency check, not rigour.",
+            "file": "frozen/e7-track/work/route2e7/cert7/tracker/vtrack-assemble.wls:144-145"
+          },
+          {
+            "id": "N4",
+            "severity": "NOTE",
+            "summary": "Item 4: the bundle's resource requests are within Stanage's limits with large margins (worst task 667 s against 6 h), and checkpoint/resume is sound (signature-checked, budget timeout, todo resubmission).",
+            "file": "frozen/e7-track/job.sbatch, start.sbatch, asm.sbatch"
+          }
+        ],
+        "humanArguments": [
+          "H1 Boundary lemma for 8 labels: the later piece certifies its 8 roots distinct at T (vtrack-job.wls line 148), so they are all the roots of D(.;T). exp(E_c) and exp(S_b) are disjoint for c != b, which forces each label onto its own root. E_b and S_b are not disjoint and their radii sum to < 1, so the two logs differ by less than 2 + eps < 2 pi and are equal. Rests on bDisjoint and bExp being sound (vt-arith, unchanged from E6).",
+          "H2 The roots are distinct for every t in (0, 6], not only at subinterval ends: TM-Krawczyk with kappa < 1 makes each label's root simple throughout its region, so a meeting of two labels would be a multiple root (core reviewer).",
+          "H3 The proposed replay proves only that the event records and bend lists agree; that each event is correct and that the counts 38 / 61 are exact is the job's certificate (events reviewer).",
+          "H4 The start's 'principal as t -> 0+' equals track7/thim7's 'principal at 1e-4' because R/2 = 1/10000 exactly and the start certifies the principal branch on (0, R/2] (start reviewer).",
+          "H5 kStart = sigma_jo + 2 nStart = k0 for all 8 strings, so the straight string at 0+ is horizontal (E6 F6 A2/E); checked exactly on the survey data.",
+          "H6 For R_E7 (E6 F4, F6, F7): the large-radius discriminant is the tracker's D (same family, q = e^{t/2}, c8 = -27648, marks/48, dd); string events re-represent the same homotopy class while same-argument events are not string events; the level shift and thimble normalisation sign<beta, v>; the class does not depend on the far end log 50 + max Re ell + i pi k0 once it lies right of all obstacles."
+        ],
+        "testsRun": [
+          "Baseline rerun of the frozen vtrack-assemble.wls on a copy of frozen/survey: CERTIFIED (0, 6], 167 PASS, 10/10 controls; log identical modulo paths, assembly.m identical modulo CR (logs/asm-baseline.log)",
+          "36 controls on altered copies of the real results (make-ctl.wls, run-ctl.sh; logs/ctl-summary.txt): every brief control NOT CERTIFIED for the right reason; gap probes K1c, K1d, K1i, K1e, K1f, G1, G2, G3 CERTIFIED",
+          "Real job run from a doctored defdata (ev-00, string 3 jo 8->7): RESULT CERTIFIED, result identical to the honest one apart from timings; the assembler then CERTIFIED (0, 6] (logs/G7-doctored-ev00.log, cmp-ev00.log, ctl-G7.log)",
+          "DEF pin fix: honest data loads, doctored data exits 3, the doctored job writes no result (logs/load-def-*.log, G7pin-doctored-ev00.log)",
+          "Patched assembler on the real data: CERTIFIED, 175 PASS, 19/19 controls (logs/asm-fix-baseline.log); all 36 controls rerun: every gap probe except G7 refused, no regressions (logs/ctl-summary-fix.txt)",
+          "Proposed thim7 report: 72/72 matched both ways against 42/72 for the old rule; control with one altered event gives 71/72 (logs/report-thim7*.log)",
+          "verdict-e7.sh on 7 bundle-shaped copies: V1 (real survey) CERTIFIED; V2-V7 NOT CERTIFIED for the intended reasons",
+          "sha256sum -c of the frozen tree against frozen/SHA256SUMS-e7-track.txt: 31/31 OK"
+        ],
+        "reportPath": "<scratch>/scratchpad/e7rev/assembly/REPORT.txt"
+      }
+    ],
+    "attack": {
+      "verdict": "FALSE_CERTIFICATE_FOUND",
+      "summary": "The FROZEN E7 tracker certifies false statements by six independent routes, each confirming a gap the reviewers flagged. (A1) data/e7-defdata.m is bound to no job: two doctored definitions files -- jo87 (string 3 anchored at label 3' root, jo 8->7) and nStart4 (string 4 start-vertex lift 1->2) -- were run through a REAL ev-00 job and the honest assembler, giving CERTIFIED (0,6]; each job result is byte-identical to the honest ev-00 in all 15 material fields and carries NO defdata hash, so the certificate cannot tell. (A2) theoryOK ignores the start theory's exactCoef/defdata/orbits records: theory_exactcoef (set to the ball-file hash), theory_defdata0, theory_orbits0 all CERTIFY. (A3) string-event records are never replayed against the bend lists: flipside (side flipped), obstacle (lift changed), delstringev (one event removed), and group3label (a t* group given a third-label obstacle {6,0}) all CERTIFY with bend lists untouched. (A6) farSwitch and unknown-type events are dropped silently: delfar (the single far-end switch deleted) and unknowntype CERTIFY. The positive control (honest survey) certifies, so each result is caused by the alteration. The genuinely-working guards all refused their attacks: the coefficient-ball hash pin (pert80 job certifies but assembler refuses), the step and two-labels rules at the job (step1, c1third FAIL), inner-boundary continuity (innerswap, lift2pi), the 5/4 canonical rule (canon_noncanon, canon46), the same-argument reference comparison (sameargdir, saminner, delsameev, dupsame), the chain/status checks (delsub, treached, status_timeout), the evolve-seed validation (flipstart), and the theory's own controls (theory_walls78). I then verified the reviewers' proposed fixes close every accepted route: the DEF-pin (patch-def.pl) refuses the doctored defdata at job load (exit 3) while honest loads and certifies; the patched assembler (patch-assemble.pl) refuses all of theory_*/flipside/obstacle/delstringev/group3label/delfar/unknowntype while the honest survey still certifies. No new class of hole beyond the flagged A1/A2/A3/A6. Report: E7REV/attack/REPORT.txt.",
+      "reportPath": "<scratch>/scratchpad/e7rev/attack/REPORT.txt",
+      "attacks": [
+        {
+          "id": "jo87",
+          "target": "A1 defdata not bound (brief 3): job vtrack-job + honest assembler; string 3 jo 8->7",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/job-jo87-ev00.log RESULT CERTIFIED; logs/asm-A_jo87.log CERTIFIED (0,6] 167/0; logs/cmp.log identical in all 15 fields, manifest has no defdata key"
+        },
+        {
+          "id": "nStart4",
+          "target": "A1 defdata not bound: string 4 nStart 1->2 (start-vertex lift); feeds kStart/R_E7",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/job-nStart4-ev00.log RESULT CERTIFIED; logs/asm-A_nStart4.log CERTIFIED (0,6]; logs/cmp.log identical in all 15 fields"
+        },
+        {
+          "id": "theory_exactcoef",
+          "target": "A2 theoryOK ignores exactCoef (brief 9, forged theory): set to ball hash 2e660f55",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-theory_exactcoef.log CERTIFIED (0,6] 167/0"
+        },
+        {
+          "id": "theory_defdata0",
+          "target": "A2 theoryOK ignores defdata: set to 000..0",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-theory_defdata0.log CERTIFIED (0,6]"
+        },
+        {
+          "id": "theory_orbits0",
+          "target": "A2 theoryOK ignores orbits: set to 000..0",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-theory_orbits0.log CERTIFIED (0,6]"
+        },
+        {
+          "id": "flipside",
+          "target": "A3 events not replayed (brief 6): ev-01 string-insert side 1->-1, bends kept",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-flipside.log CERTIFIED (0,6]"
+        },
+        {
+          "id": "obstacle",
+          "target": "A3 events not replayed: ev-01 string-insert obstacle {4,1}->{4,2}, bends kept",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-obstacle.log CERTIFIED (0,6]"
+        },
+        {
+          "id": "delstringev",
+          "target": "A3 events not replayed (brief 8): ev-01 one string insert removed, bends kept",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-delstringev.log CERTIFIED (0,6]; certificate reports 60 string events"
+        },
+        {
+          "id": "group3label",
+          "target": "A3 + brief 10: ev-02 t* group insert given a THIRD-label obstacle {6,0} (label 2''), bends kept",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-group3label.log CERTIFIED (0,6]"
+        },
+        {
+          "id": "delfar",
+          "target": "A6 far switch dropped (brief 6/10): ev-02 farSwitch 1->1' deleted",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-delfar.log CERTIFIED (0,6]"
+        },
+        {
+          "id": "unknowntype",
+          "target": "A6 unknown type dropped: ev-03 event of type bogus appended",
+          "outcome": "ACCEPTED",
+          "evidence": "logs/asm-unknowntype.log CERTIFIED (0,6]"
+        },
+        {
+          "id": "pert80",
+          "target": "brief 1: coef ball b_{0,0} centre +1e-80 (~3e32 radii), keys intact",
+          "outcome": "REFUSED",
+          "evidence": "logs/job-pert80-ev00.log job CERTIFIES; logs/asm-A_pert80.log NOT CERTIFIED (a) coef hash 14accfbe != pin 2e660f55"
+        },
+        {
+          "id": "step1",
+          "target": "brief 2: coef step 1/2 -> 1",
+          "outcome": "REFUSED",
+          "evidence": "logs/job-step1-ev00.log RESULT FAILED 'two labels on one root (predictor)'"
+        },
+        {
+          "id": "canon46",
+          "target": "brief 3: two canonical lists (strings 1,2'') exchanged in defdata; fixed job",
+          "outcome": "REFUSED",
+          "evidence": "logs/job-canon46-fx00.log string 1 'undecided', no certificate (hard time limit); clean guard is assembler (d) 5/4 via canon_noncanon"
+        },
+        {
+          "id": "canon_noncanon",
+          "target": "brief 3: non-canonical lists equal on both sides of 5/4",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-canon_noncanon.log NOT CERTIFIED '(d) boundary t=5/4 fixed = canonical lists'"
+        },
+        {
+          "id": "flipstart",
+          "target": "brief 4: evolve start file with a flipped bend side",
+          "outcome": "REFUSED",
+          "evidence": "logs/job-flipstart.log RESULT FAILED on first subinterval (seed validated)"
+        },
+        {
+          "id": "innerswap",
+          "target": "brief 5: two start balls swapped at INNER boundary t=1",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-innerswap.log NOT CERTIFIED '(d) boundary t=1'"
+        },
+        {
+          "id": "lift2pi",
+          "target": "brief 5: a start ball moved by ~2 pi i at INNER boundary t=1 (rational 2pi)",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-lift2pi_num.log NOT CERTIFIED '(d) boundary t=1'; symbolic 2 Pi I instead aborts via vt-arith contract (asm-lift2pi.log)"
+        },
+        {
+          "id": "sameargdir",
+          "target": "brief 6: a job same-argument event direction flipped",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-sameargdir.log NOT CERTIFIED '(e) EQUALS the stage-1 list'"
+        },
+        {
+          "id": "saminner",
+          "target": "brief 6: a job same-argument event inner label changed",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-saminner.log NOT CERTIFIED '(e)'"
+        },
+        {
+          "id": "delsameev",
+          "target": "brief 6: a same-argument event removed (37/38)",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-delsameev.log NOT CERTIFIED '(e)'"
+        },
+        {
+          "id": "dupsame",
+          "target": "a same-argument event duplicated",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-dupsame.log NOT CERTIFIED '(e) disjoint + list'"
+        },
+        {
+          "id": "delsub",
+          "target": "brief 8: a certified subinterval removed from a job (manifest kept)",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-delsub.log NOT CERTIFIED '(b) chain exactly T1->T2'"
+        },
+        {
+          "id": "treached",
+          "target": "brief 8: tReached changed (fx-05 11/4->21/8)",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-treached.log NOT CERTIFIED (b),(c),(d)"
+        },
+        {
+          "id": "status_timeout",
+          "target": "brief 8: a job status CERTIFIED->TIMEOUT",
+          "outcome": "REFUSED",
+          "evidence": "logs/asm-status_timeout.log NOT CERTIFIED '(a) job CERTIFIED'"
+        },
+        {
+          "id": "theory_walls78",
+          "target": "brief 7: e7-start-theory run with swapped wall labels (3',3) in defdata",
+          "outcome": "REFUSED",
+          "evidence": "logs/theory-walls78.log ok->False, labelsOK->False, (B) LABELS fails; a theory ok->False is rejected by assembler (f)"
+        },
+        {
+          "id": "c1third",
+          "target": "brief 10: computation-time injection of a third-label obstacle into the t* group of string 4",
+          "outcome": "REFUSED",
+          "evidence": "logs/job-c1third.log RESULT FAILED VTESimulInsert 'not lifts of exactly two labels'"
+        },
+        {
+          "id": "FIX-def-pin",
+          "target": "verify DEF-pin (patch-def.pl) closes A1: pinned e7-def.wl + jo87 defdata vs honest",
+          "outcome": "REFUSED",
+          "evidence": "logs/job-jo87pin.log exit 3 'data/e7-defdata.m is not the pinned file ...: stop', no result; logs/job-honestpin.log RESULT CERTIFIED"
+        },
+        {
+          "id": "FIX-asm-patch",
+          "target": "verify patched assembler (patch-assemble.pl) closes A2/A3/A6; honest still certifies",
+          "outcome": "REFUSED",
+          "evidence": "logs/asmfix-{theory_exactcoef,theory_defdata0,theory_orbits0,flipside,obstacle,delstringev,group3label,delfar,unknowntype}.log NOT CERTIFIED; asmfix-baseline.log CERTIFIED; asmfix-A_jo87.log still CERTIFIED (A1 needs the DEF-pin)"
+        }
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "CRITICAL",
+          "summary": "A1: data/e7-defdata.m is bound to no job/start, so a job run with doctored definitions (jo, nStart, k0, clusters, slopes, canon, CanonFrom) carries a byte-identical manifest and assembles to CERTIFIED (0,6]. Demonstrated end-to-end with jo87 (string 3 anchored at label 3' root) and nStart4 (string 4 start-vertex lift 1->2); each ev-00 result is identical to honest in all 15 material fields and records no defdata hash.",
+          "file": "work/route2e7/cert7/tracker/vtrack-job.wls:45-46; vtrack-start.wls:42-43; vtrack-assemble.wls:75-76; e7-def.wl:15",
+          "fix": "DEF-pin in e7-def.wl (reviewers' patch-def.pl): refuse to load unless sha256(data/e7-defdata.m)=371b13bb; update certDEF; rerun all pieces. Alternative: add a defdata hash to the job/start manifests, jobKeys/startKeys and theoryOK.",
+          "fixTested": true
+        },
+        {
+          "id": "F2",
+          "severity": "CRITICAL",
+          "summary": "A2: theoryOK ignores the start theory's recorded exactCoef, defdata and orbits, so a theory result computed on another exact-coefficient file / other definitions / other orbits is certified. theory_exactcoef (=ball hash), theory_defdata0, theory_orbits0 all CERTIFY. Part (C), the exact start vanishing, is thus not bound to its source.",
+          "file": "work/route2e7/cert7/tracker/vtrack-assemble.wls:161-162",
+          "fix": "Extend theoryOK (reviewers' patch-assemble.pl): require exactCoef=359e0408, defdata=man[trackEvents], orbits=80b1a3ad.",
+          "fixTested": true
+        },
+        {
+          "id": "F3",
+          "severity": "CRITICAL",
+          "summary": "A3: the string-event records are never replayed against the bend lists, so altered or removed event records with unchanged bend lists are certified -- flipside (side), obstacle (lift), delstringev (removed), group3label (a t* group given a third-label obstacle {6,0}). These records are the input to the later R_E7. The t* third-label injection that the job refuses at computation time (c1third) is accepted when inserted at the result-file level.",
+          "file": "work/route2e7/cert7/tracker/vtrack-assemble.wls:125-136",
+          "fix": "Per-piece, per-string replay (reviewers' patch-assemble.pl): bendsBefore must equal the running list, apply each insert/group-insert/release, and the final list must equal endBends.",
+          "fixTested": true
+        },
+        {
+          "id": "F4",
+          "severity": "MAJOR",
+          "summary": "A6: the assembler reads only sameArg and insert/release events; farSwitch and any other type are dropped silently, so delfar (the single far-end switch 1->1' deleted) and unknowntype certify. The far switch is part of claim C3 and the far-end record is not enforced.",
+          "file": "work/route2e7/cert7/tracker/vtrack-assemble.wls:125-127",
+          "fix": "Reviewers' patch-assemble.pl: a known-type check, and far-switch events listed, disjoint, equal to the reference (one, 1->1'), each group insert tied to a switch's enclosure and labels; record farSwitch in assembly.m.",
+          "fixTested": true
+        },
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "summary": "Non-vacuous working guards confirmed by refused attacks: the coefficient-ball hash pin (pert80 job certifies but assembler refuses), the job-level step and two-labels rules (step1, c1third FAIL), inner-boundary continuity (innerswap, lift2pi), the 5/4 canonical-list rule (canon_noncanon, canon46), the same-argument reference comparison (sameargdir, saminner, delsameev, dupsame), the chain/status checks (delsub, treached, status_timeout), the evolve-seed validation (flipstart), and the theory's own controls (theory_walls78). The positive control (honest survey) certifies under both frozen and patched assemblers.",
+          "file": "work/route2e7/cert7/tracker/vtrack-assemble.wls",
+          "fix": "None; these guards are sound. Only A1/A2/A3/A6 need the fixes above, all of which were attacker-tested here.",
+          "fixTested": true
+        }
+      ]
+    },
+    "synth": {
+      "verdict": "RIGOROUS_AFTER_FIXES",
+      "summary": "The frozen E7 port was not rigorous. The attack found false certificates by six routes, and I re-confirmed four of them on a copy of the frozen assembler (flipside, theory_exactcoef, delfar, group3label all gave CERTIFIED (0, 6]):\n- the definitions data were not bound to the pieces (A1);\n- the theory inputs were not bound (A2);\n- the string-event records were not replayed (A3);\n- far switches and unknown event types were dropped (A6).\n\nAll the reviewers' fixes, including the ones they left untested, are now in ONE reviewed tree (synth/e7-track; 13 files changed or added; every code change marked \"e7r\"; certDEF updated to 1e299a85...). Every fix has a control that fails.\n\nRegression on the final tree:\n- start: 62 PASS;\n- theory: 51 PASS, 18 controls;\n- jobs [1/10000, 1/1000], [1/4, 3/10], [1, 21/20] and [3/2, 38/25]: all CERTIFIED;\n- assembly over the start and ev-00: CERTIFIED (0, 1/1000], 33 PASS, 15/15 controls;\n- comparison with the survey: 45 PASS. Every computed quantity is identical to the survey's (balls, slopes, events, subinterval statistics, bend lists); only the manifests and versions differ.\n\nAssembler sweep, using a compat variant that differs from the reviewed assembler only in the manifest pins:\n- honest survey: CERTIFIED (0, 6], 178 PASS, 25/25 controls;\n- all 60 reviewer and attack alterations refused, with three exceptions. The two partial assemblies state true partial results and are refused by the verdict. The three doctored-definitions jobs are closed by the DEF pin at load time (job, start and assembler exit 3), which the compat variant cannot see by construction.\n- four extra controls refused.\n\nOther tests:\n- verdict: 12/12;\n- submit layer with stub sbatch: 9/9;\n- ball file regenerated in a clean run: byte-identical (2e660f55), with a clean log;\n- coef certificates rerun: 42/0 and 30/0, all controls detected.\n\nWhat remains:\n- The final certified run on Stanage with the reviewed tree. The survey results cannot be reused: they carry the port's hashes.\n- The written arguments must be confirmed, including one probabilistically checked input: the user's curve is the characteristic polynomial of the 56 in track7's characters (Schwartz-Zippel, failure probability <= 2^-201.75).\n- C4 is still open: the large-radius link and R_E7.",
+      "areaVerdicts": [
+        {
+          "area": "coef (exact coefficient file 359e0408 and tracker balls 2e660f55)",
+          "verdict": "RIGOROUS_AFTER_FIXES",
+          "note": "Row m=0 proved outright. Rows 1-8 rest on the modular reconstruction, the written arguments H-C1..H-C8 and one input identity checked only probabilistically (open item O3). Ball containment proved rigorously (rev-file (f), rerun: 30 PASS, 9/9 controls). Exact unitriangularity and the bound 2^478.42 rerun: 42 PASS, 6/6. Fixed: balls bound to the exact file in the assembler (sourceHash, the bundle's exact file, the theory's exactCoef); ball file regenerated in a clean run, byte-identical, with a clean log."
+        },
+        {
+          "area": "core (vt-core.wl, exponent step 1/2)",
+          "verdict": "RIGOROUS",
+          "note": "Remainder bound re-derived and equal to the coded one. nLab = deg is now checked by the job and the start (defence in depth: under the hash pins it was not exploitable). E6 comments corrected, comment-only; the regression is identical."
+        },
+        {
+          "area": "start (vtrack-start.wls and e7-start-theory.wls)",
+          "verdict": "RIGOROUS_AFTER_FIXES",
+          "note": "Fixed: binding (theoryOK now checks exactCoef, defdata and orbits; defdata in manifests); A3 orbit calibration; all k+1 edge coefficients compared; exact dS[Cart.beta_l](x0) = 0; |L0| equal across clusters checked; E7 header; default n = 60. R/2 = 1/10000 equals track7's and thim7's t0. Theory 51/0 with 18 controls."
+        },
+        {
+          "area": "events (e7-def.wl, data/e7-defdata.m, vt-events rules on E7 data)",
+          "verdict": "RIGOROUS_AFTER_FIXES",
+          "note": "Two-label rule exact for k = 2 and 4. Fixed: defdata bound by the DEF pin and the manifest key; group records re-checked exactly in the assembler (k_i and sides recomputed from the ids). The far-end constant 50 fixes the representatives, not the classes: R_E7 must be computed as a class invariant."
+        },
+        {
+          "area": "assembly (vtrack-assemble.wls)",
+          "verdict": "RIGOROUS_AFTER_FIXES (frozen: NOT_RIGOROUS)",
+          "note": "A1 and A2 were routes to false certificates; A3 and A4 were gaps; A5-A13 minor. All integrated: theoryOK inputs, replay, far switch against track7's table (range-aware), known types, enclosures inside pieces, group rule, pins (exact file, sourceHash, group data, certDEF), straight start and kStart, inputs and farSwitch recorded, 15 new controls, thim7 report (72/72). Compat sweep: honest 178/0, 25/25; every alteration refused."
+        },
+        {
+          "area": "attack",
+          "verdict": "all accepted routes refused by the reviewed tree (frozen: FALSE_CERTIFICATE_FOUND)",
+          "note": "A1: jobs with jo87 or nStart4 defdata now stop at load (exit 3: job, start, assembler), and the manifest key is required. A2, A3 and A6 (theory_*, flipside, obstacle, delstringev, group3label, delfar, unknowntype) are refused by the reviewed assembler."
+        },
+        {
+          "area": "Stanage bundle",
+          "verdict": "RIGOROUS_AFTER_FIXES (fit for the final run)",
+          "note": "CODE-SHA256SUMS.txt (31 files) checked by submit.sh before submitting. 'final' refuses stale results or logs. THROTTLE 19 (start + 19 = 20 kernels). verdict-e7.sh runs at the end of asm.sbatch. Tested with stubs: submit 9/9, verdict 12/12. README-final.txt to be renamed README.md."
+        }
+      ],
+      "fixes": [
+        {
+          "id": "e7r-1",
+          "description": "e7-def.wl refuses to load (exit 3) unless data/e7-defdata.m has sha256 371b13bb..., so the pinned DEF hash binds the definitions (findings events F1, assembly A1, attack F1, start F1b)",
+          "files": "tracker/e7-def.wl",
+          "control": "C1 job, C1b start, C1c assembler with the attack's jo87 defdata: exit 3 at load, no output",
+          "tested": true
+        },
+        {
+          "id": "e7r-2",
+          "description": "Job and start manifests record 'defdata'; the assembler requires it (jobKeys/startKeys) and pins certDEF = 1e299a85... (the reviewed e7-def.wl)",
+          "files": "vtrack-job.wls, vtrack-start.wls, vtrack-assemble.wls",
+          "control": "Assembler (h) refuses a job with another defdata, a job without the key, and a start with another defdata",
+          "tested": true
+        },
+        {
+          "id": "e7r-3",
+          "description": "The job stops (exit 2) unless nLab = deg, deg+1 coefficient lists, K_deg = 0 and one string per label (core F1, events F4)",
+          "files": "vtrack-job.wls",
+          "control": "Deg-9 coefficient files (a_9 = 0 and a_9 = 1e-20): exit 2",
+          "tested": true
+        },
+        {
+          "id": "e7r-4",
+          "description": "Start pre-checks (stop with ok -> False): the same counting, the clusters partition the labels with multiplicities summing to deg, and |Lambda0| equal in all clusters (core F1, events F4, start F6)",
+          "files": "vtrack-start.wls",
+          "control": "C3 (deg-9 file): stop. C4 (defdata with L0 = -3 under a harness DEF): stop at the |L0| check",
+          "tested": true
+        },
+        {
+          "id": "e7r-5",
+          "description": "Start: default n = 60, E7 header, stop-record version (core F2, start F2)",
+          "files": "vtrack-start.wls",
+          "control": "Regression: start 62/0",
+          "tested": true
+        },
+        {
+          "id": "e7r-6",
+          "description": "Theory (A3) calibration: the orbits of omega_j^vee/100 have the sizes of the independent list e7-orbits.m (start F3)",
+          "files": "e7-start-theory.wls",
+          "control": "Wrong orbit size refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-7",
+          "description": "Theory (B): dS[Cart.beta_l](x0) = 0 exactly, both clusters, the reason the Hessian term drops (start F5)",
+          "files": "e7-start-theory.wls",
+          "control": "A simple root that is not a wall is refused (both clusters)",
+          "tested": true
+        },
+        {
+          "id": "e7r-8",
+          "description": "Theory (B): all k+1 edge coefficients compared with (-1)^k P0 prod(a_l v + b_l); the exact edge polynomial vanishes on the slope balls (start F4)",
+          "files": "e7-start-theory.wls",
+          "control": "Sign (-1)^(k+1), P0 := 1, and slopes + 1e-30 refused; theory 51/0, 18 controls",
+          "tested": true
+        },
+        {
+          "id": "e7r-9",
+          "description": "theoryOK also requires exactCoef = 359e0408, defdata = the assembly's, orbits = 80b1a3ad (assembly A2, start F1a, attack F2)",
+          "files": "vtrack-assemble.wls",
+          "control": "G1-G3 and theory_exactcoef/defdata0/orbits0 refused; 3 built-in controls",
+          "tested": true
+        },
+        {
+          "id": "e7r-10",
+          "description": "Replay of the string events against the bend lists in every piece (assembly A3, attack F3)",
+          "files": "vtrack-assemble.wls",
+          "control": "K1c, K1d, K1i, flipside, obstacle, delstringev refused; 2 built-in controls",
+          "tested": true
+        },
+        {
+          "id": "e7r-11",
+          "description": "Far-end switches checked against the reference from track7's table on the covered range (E7: one, 1 -> 1'); each group insert tied to a switch with the same labels and an intersecting enclosure (assembly A6)",
+          "files": "vtrack-assemble.wls",
+          "control": "K1e and delfar refused; built-in controls (empty list, labels exchanged) refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-12",
+          "description": "Every recorded event must be of a known type (assembly A6)",
+          "files": "vtrack-assemble.wls",
+          "control": "K1f and unknowntype refused; built-in control",
+          "tested": true
+        },
+        {
+          "id": "e7r-13",
+          "description": "Every event enclosure must lie inside its piece, checked exactly (assembly A7)",
+          "files": "vtrack-assemble.wls",
+          "control": "X1 (string event moved before T1) refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-14",
+          "description": "Group inserts re-checked: two labels, k_i recomputed exactly from the ids equal to kInt and nonzero, sides = sign(k_i)(-dirX) (events section 2; new)",
+          "files": "vtrack-assemble.wls",
+          "control": "group3label refused; built-in controls (k_1+1, third-label obstacle) refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-15",
+          "description": "Pins: the balls' sourceHash = 359e0408, the bundle's exact file = 359e0408, group data = a9d82bee (assembly A5, coef F4)",
+          "files": "vtrack-assemble.wls",
+          "control": "X3 (exact file altered) and X4 (group data altered) refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-16",
+          "description": "The start ends with straight strings, and sigma_jo + 2 nStart = k0 (assembly A10)",
+          "files": "vtrack-assemble.wls",
+          "control": "X2 (start.m sigma flipped) refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-17",
+          "description": "New built-in controls: inner boundary 5/4 (label swap, lift -2 pi i, equal non-canonical lists), replay, group, far switch, types, theory inputs, defdata key (assembly A8, events F3)",
+          "files": "vtrack-assemble.wls",
+          "control": "25/25 refused on the honest data",
+          "tested": true
+        },
+        {
+          "id": "e7r-18",
+          "description": "assembly.m records farSwitch and the sha256 of every input (assembly A9)",
+          "files": "vtrack-assemble.wls",
+          "control": "Verdict V8 (a result changed) and V9 (an input missing) refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-19",
+          "description": "thim7 report with groups expanded and the first-sample rule (assembly N2; a report, not a check)",
+          "files": "vtrack-assemble.wls",
+          "control": "72/72 on the honest data; 71/72 on K1d, flipside and obstacle",
+          "tested": true
+        },
+        {
+          "id": "e7r-20",
+          "description": "E7 headers and comments; version tracker-v3-e7r; partial assemblies documented (assembly N1, A13; core F2; events F5)",
+          "files": "vtrack-assemble.wls, vtrack-job.wls, vt-core.wl (comments only)",
+          "control": "Regression identical to the survey",
+          "tested": true
+        },
+        {
+          "id": "e7r-21",
+          "description": "CODE-SHA256SUMS.txt (31 files) checked by submit.sh before anything is submitted (assembly A4)",
+          "files": "CODE-SHA256SUMS.txt, submit.sh",
+          "control": "S2 (code byte), S3 (defdata byte), S4 (list missing) refused; nothing submitted",
+          "tested": true
+        },
+        {
+          "id": "e7r-22",
+          "description": "'final' refuses non-empty results/ or logs/; 'all' and 'pilot' removed; 'todo' resumes (assembly A12)",
+          "files": "submit.sh",
+          "control": "S5, S6, S7 refused; S8 todo resumes the 19 unfinished tasks",
+          "tested": true
+        },
+        {
+          "id": "e7r-23",
+          "description": "THROTTLE defaults to 19, so start + 19 = 20 kernels (assembly A11)",
+          "files": "submit.sh, job.sbatch",
+          "control": "S1 gives --array=0-24%19; S9 override honoured",
+          "tested": true
+        },
+        {
+          "id": "e7r-24",
+          "description": "verdict-e7.sh: a one-line verdict from the files only (7 conditions incl. 13 manifest keys and input hashes), run by asm.sbatch and shown by status.sh (assembly A4, A13)",
+          "files": "verdict-e7.sh, asm.sbatch, status.sh",
+          "control": "V1 CERTIFIED; V2-V12 refused",
+          "tested": true
+        },
+        {
+          "id": "e7r-25",
+          "description": "Final-mode README (rename README-final.txt to README.md)",
+          "files": "README-final.txt",
+          "control": "documentation",
+          "tested": false
+        },
+        {
+          "id": "prov-1",
+          "description": "Coefficient balls regenerated in a clean run with the project's original e7-coefballs.wls (coef F4(2), assembly F-vii)",
+          "files": "synth/coefballs (not in the bundle)",
+          "control": "Output byte-identical to the pinned 2e660f55; clean log",
+          "tested": true
+        },
+        {
+          "id": "cert-1",
+          "description": "Coef certificates (rev-ustruct.wls: exact unitriangularity, curve check mod p, exact bound; rev-file.wls (f): rigorous containment) kept outside the bundle; rerun by me",
+          "files": "coef/tree/work/route2e7/cert7/rev (copied to synth/coefcheck)",
+          "control": "42/0 with 6/6 controls; 30/0 with 9/9 controls",
+          "tested": true
+        }
+      ],
+      "reviewedTree": "<scratch>/scratchpad/e7rev/synth/e7-track (DIFF: synth/DIFF-vs-frozen.txt; all hashes: synth/SHA256SUMS.txt; pinned code list: e7-track/CODE-SHA256SUMS.txt, sha256 c8601f3fb1bc3ebe20e315ec07c1c6fdc8ce50376b847969e99cc0f902d68622)",
+      "finalRunDesign": "Use the survey's split unchanged: the start job (vtrack-start R=1/5000 n=60, then e7-start-theory) and the 25 tasks of tasks.tsv (ev-00..ev-05 evolve on [1/10000, 5/4]; fx-00..fx-18 fixed on [5/4, 6]; rho 1/100, n 60, bits 400), then the assembly (T0=6) and verdict-e7.sh. The worst task took 667 s, so no other split is needed.\n\nResources (within Stanage's limits):\n- start.sbatch: 2 h, 4G (survey 118+345 s);\n- job.sbatch: 6 h, 4G, array 0-24%19, BUDGET 19800 s with checkpoint, TIMEOUT -> 'submit.sh todo';\n- asm.sbatch: 1 h, 4G;\n- in-kernel guard 3 GB.\n\nKernels: start + 19 = 20. About 2.8 kernel-hours; about 15-25 min of wall clock with a free queue (survey rates).\n\nPinned hashes: CODE-SHA256SUMS.txt (31 files), itself c8601f3f.... Changed by the review:\n- e7-def.wl 1e299a85, vtrack-assemble.wls 892a94c0, vtrack-job.wls 7efd27b2, vtrack-start.wls 591a100d, e7-start-theory.wls 5ef9adc9, vt-core.wl 244e714f;\n- submit.sh 6f25f4fd, asm.sbatch 39519092, job.sbatch 0de7ccff, status.sh 85f3066d, verdict-e7.sh 3a212152.\nData unchanged: balls 2e660f55, exact 359e0408, defdata 371b13bb, group a9d82bee, orbits 80b1a3ad.\n\nOrchestrator steps (the code is already in the tree; do not convert line endings):\n1. Copy synth/e7-track.\n2. mv README-final.txt README.md.\n3. Check that results/, logs/ and lists/ hold no file; that 'tr -d \\\\r < CODE-SHA256SUMS.txt | sha256sum -c' passes; and that sha256(CODE-SHA256SUMS.txt) = c8601f3f.\n4. Optionally write MANIFEST.sha256.\n5. Build e7-track-final.tar.gz and tell the user it is ready.\n\nOn Stanage: unpack; 'bash submit.sh final'; 'bash status.sh'; 'todo' if a task times out. The certificate is results/VERDICT.txt reading 'VERDICT: CERTIFIED (0, 6]'.\n\nCopy-back: 'cd .. && tar czf e7-track-final-out.tar.gz e7-track'. On the desktop: 'mkdir -p \"/g/My Drive/Projects/TypeECRC/cluster/e7-track-final\" && tar xzf e7-track-final-out.tar.gz -C \"/g/My Drive/Projects/TypeECRC/cluster/e7-track-final\"'. Then rerun verdict-e7.sh in the copy, recheck the CODE-SHA256SUMS hash, re-assemble with the runner, and compare the 4 regression pieces.",
+      "openItems": [
+        "O1: The large-radius link (C4). No E7 large-radius analysis exists, and the assembler has no link block. Needed: certified asymptotic bounds and a matcher valid at some t1 <= 6 (or fixed pieces extended beyond 6, about 6 kernel-minutes per 1/4); the link block (g) restored for E7 with controls; and the H-F4 convention links.",
+        "O2: R_E7, derived exactly from the final run's certified files, as E6's f6-R.wls: class transport by replaying the events from the straight strings, the 7 t* groups, the canonical lists at 5/4, kStart = sigma_jo + 2 nStart, R[k,b] = m_beta sign<beta,v> Q^(k-kStart). It must be computed as a class invariant (far-end constant). If it uses the reading 'the straight ell-string at 0+ is the small-t thimble class', certify that reading (start F7; numerical only in thim7).",
+        "O3: The coefficient pipeline's input identity: the user's curve P(mu,0;u) is the characteristic polynomial of the 56 in track7's u. It is checked only by Schwartz-Zippel (failure probability <= 2^-201.75) and is used only in the coordinate bound. A deterministic proof needs Lambda^k(56), k <= 28, in fundamental characters (LiE-type computation, new code; cost not estimated, probably hours to days) or a W-reduced torsion-grid check (about 1e6 W-orbits of grid points even after the W-reduction; out of reach without further reduction). The user decides: accept the identity as the curve's definition (user input) with the check, or commission the proof.",
+        "O4: The final certified run on Stanage (section 6 of the report) and the desktop checks after the copy-back. The survey results are superseded (port hashes).",
+        "O5: Packaging under rule 11: the reviewed tree, the final copy-back, the coef certificates (rev-ustruct.wls, rev-file.wls and their logs), the clean e7-coefballs log, and the synth test harness, into scripts/ (new case e7-iritani, with a packer adapted from pack-e8.sh or pack-e6i.pl).",
+        "O6: Write-up corrections: 2-group in 5 strings and 4-group in 2 (7 groups, 61 records, 72 expanded); ev-01 halved 8 times; (C3) cites assembler check (d) at 5/4; the E7 facts of the headers.",
+        "O7: Notes, not changed: vt-wall.wl is loaded and hashed but unused; dead code Kmax/Ep in VTCCoefTMs; unused VTDefLead/Km/Degree; the 1e-11 time comparison with track7 is a consistency check, not rigour (order and disjointness are exact)."
+      ],
+      "reportPath": "<scratch>/scratchpad/e7rev/synth/FINAL-REPORT.txt",
+      "regression": [
+        "Start, vtrack-start R=1/5000 n=60 (reviewed tree): ok, 62 PASS 0 FAIL, 157 s. R, tEnd, endBalls, endBends, slopes and sigma IDENTICAL to the survey's.",
+        "e7-start-theory: 51 PASS 0 FAIL (29 + 22 e7r, 18 controls), labelsOK, 371 s. x0, slopes and leads IDENTICAL to the survey's. Records the pinned exactCoef, defdata and orbits.",
+        "ev-00 [1/10000, 1/1000] bends=straight: CERTIFIED, 6 subintervals, 111 s. Everything identical to the survey's ev-00 (timings excluded).",
+        "[1/4, 3/10] start=start-thim7-1_4.m: CERTIFIED, 14 events, 290 s. Events (incl. the far switch 1 -> 1' and the 7 group inserts), subintervals and lists identical to the survey's ev-02 on that range.",
+        "[1, 21/20] start=start-thim7-1.m: CERTIFIED, 7 events (inserts at 1.0041), 159 s. Identical to ev-05 on that range.",
+        "[3/2, 38/25] fixed: CERTIFIED, 2 subintervals, 41 s. Identical to fx-01 on that range.",
+        "Assembly over the start and ev-00 with the reviewed assembler: CERTIFIED (0, 1/1000], 33 PASS 0 FAIL, controls 15/15.",
+        "Comparison script cmp-regression.wls: 45 PASS 0 FAIL with controls. Every manifest hash equals the reviewed tree's file. The tree was unchanged by the runs.",
+        "Compat sweep: honest survey CERTIFIED (0, 6], 178/0, 25/25 controls. 60 alterations (37 assembly + 23 attack): refused, except two partial assemblies (true statements, refused by the verdict), three doctored-defdata jobs (closed by the DEF pin at load, not visible to the compat variant) and one vt-arith abort (no certificate).",
+        "Extra controls X1-X4 (enclosure outside its piece, sigma flipped, exact file altered, group data altered): all refused. Verdict tests 12/12. Submit tests 9/9.",
+        "Ball file regenerated in a clean run: byte-identical (2e660f55). Coef certificates rerun: rev-ustruct 42/0 (6/6 controls), rev-file 30/0 (9/9).",
+        "Spot checks on a copy of the frozen assembler: flipside, theory_exactcoef, delfar and group3label all CERTIFIED (0, 6]; the findings are real."
+      ],
+      "humanArguments": [
+        "H-F4 (E7 analogue of E6 F4; open until an E7 large-radius analysis exists): the large-radius discriminant is the tracker's D. Same group data (Cartan matrix, marks, trivalent node 3), same line xi + t d (x(xi) = -2 pi i marks/48, dd = (1,1,1,2,3,4,5)), q = e^{t/2}, same Lambda slot (u_3 -> u_3 - Lambda), c8 = -27648, a_0 = prod over the 126 roots. Labels and lifts are identified at t1 <= 6 by a certified matcher.",
+        "H-F6 (E7 analogue of E6 F6): string events re-represent the same homotopy class; same-argument events are not string events; the level-k thimble is the level-k0 one shifted by (k-k0)/2 lifts (factor Q^(k-k0)); normalisation by sign<beta,v>. Hence R[k,b] = m_beta sign<beta,v> Q^(k-kStart(b)) with kStart = sigma_jo + 2 nStart = k0 (now checked). E7 specifics: the 7 groups at t* tied to the far switch 1 -> 1'; the canonical lists from 5/4; R_E7 is a class invariant, independent of the far-end constant 50.",
+        "H-F7 (E7 analogue of E6 F7): logs are principal on (0, R/2] with R/2 = 1/10000 = the t0 of track7 and thim7 exactly. The end balls are strictly inside (-pi, pi) and equal track7's reference row; thim7's vertices, shifted by (LEV-k0)/2 periods, are the tracker's. There is one continuous branch on (0, 6]. The far end does not change the class once it lies right of all obstacles. nStart comes from k0 - sigma - 2 nStart = 0.",
+        "H-A1: boundary lemma for 8 labels (overlapping balls, exp-disjoint across labels, the later piece's 8 roots distinct; deg 8, so these are all the roots: same root, same log).",
+        "H-A2: distinct roots for every t (simple Krawczyk branches; the coincidence set is open and closed); formal degree 8 = nLab (now checked) gives all roots; no label swap.",
+        "H-A3: the replay proves only record/list consistency; each event's correctness is the job's certificate.",
+        "H-C0 (core): the remainder |e^z - T_n(z)| <= |z|^(n+1)/(n+1)! e^|z| with |z| <= step|k| rho; the start Taylor sums S_{m,i} and their tail bound with M = step k.",
+        "H-S1: local model at the cluster points (T/W_x0 locally isomorphic to T/W, coordinates zeta_l = z_l^2, Delta = (-1)^k P0 prod zeta_l (unit)), giving the edge polynomial and the label meaning (walls). H-S2: the chain rule with dS[Cart.beta_l](x0) = 0 (now checked exactly). H-S3: the exclusion arguments, with |L0| = 2 in both clusters (now checked). H-S4: the level shift of thim7's classes.",
+        "H-E1: basis convention (radial ray, string level with the far end, k0 = 0 over +2 and 1 over -2), to confirm against the Iritani form. H-E2: the classes do not depend on the far-end constant. H-E3: k-group insertion identities (c_i = 2 pi k_i Re delta, T_i = 2 pi K_i Re delta; E7: K_i = -/+1). H-E4: (C3) as certified, with assembler check (d) at 5/4. H-E5: taut-string uniqueness.",
+        "H-C1: Z[P]^W = Z[u] (Bourbaki VI.3.4), with u_i unitriangular and positive (checked exactly). H-C2: dominance (deg <= 8, exponent ranges). H-C3: INPUT, the curve = characteristic polynomial of the 56 in track7's u (Schwartz-Zippel only). H-C4: exact bound 2^478.42 < (prod p - 1)/2. H-C5: family-route specialisation. H-C6: CRT uniqueness. H-C7: ball enclosure, B_{-k} = conj B_k. H-C8: trust base (Mathematica modular arithmetic; 704 + 22 logs).",
+        "Counts for the write-up: 38 same-argument events; 61 string-event records (60 inserts, 1 release), 72 expanded; 7 groups at t* in [0.28628135910911624, 0.28628135910912533] (2-group in strings 2, 2'', 3', 3, 1'; 4-group in 4, 2'); one far switch 1 -> 1'; last string event at 1.00409 < 5/4; deg 8, a_8 = -27648, 8 labels, 28 pairs; ev-01 halved 8 times."
+      ]
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Attack"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Synthesis"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "review:coef",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a4b79cae2d7a35150",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791269465435,
+      "queuedAt": 1791269465406,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "coef",
+      "promptPreview": "You are the \"coef\" reviewer in the rigour review of the E7 port of a validated (rigorous, computer-assisted) tracker.\nFIRST read the common brief <scratch>/scratchpad/e7rev/BRIEF.txt: it gives the setting, the claims under review, every path and the rules (Mathematica only through the parallel runner…",
+      "promptFramed": true,
+      "lastProgressAt": 1791272773039,
+      "tokens": 425882,
+      "toolCalls": 78,
+      "durationMs": 3307600,
+      "resultPreview": "{\"role\":\"coef\",\"verdict\":\"RIGOROUS_AFTER_FIXES\",\"summary\":\"The exact file PROJECT/work/route2e7/cert7/data/e7-coef.m (sha256 359e0408...) is correct, and the tracker's ball file (sha256 2e660f55...) encloses it. The ball containment is now verified rigorously and independently: exact rational enclosures from IsolatingInterval, every one of the 7897 balls and every conjugate ball for k<0, with cont…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "review:start",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "ab46a9fa30e9133ca",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791269465436,
+      "queuedAt": 1791269465407,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "start",
+      "promptPreview": "You are the \"start\" reviewer in the rigour review of the E7 port of a validated (rigorous, computer-assisted) tracker.\nFIRST read the common brief <scratch>/scratchpad/e7rev/BRIEF.txt: it gives the setting, the claims under review, every path and the rules (Mathematica only through the parallel runne…",
+      "promptFramed": true,
+      "lastProgressAt": 1791272190169,
+      "tokens": 438644,
+      "toolCalls": 52,
+      "durationMs": 2723064,
+      "resultPreview": "{\"role\":\"start\",\"verdict\":\"RIGOROUS_AFTER_FIXES\",\"summary\":\"The E7 start regime (0, 1/10000] is rigorous, and e7-start-theory.wls proves what the start needs; the required fix concerns how the assembly checks its inputs, not the mathematics.\\n\\nReruns on the desktop reproduce the Stanage survey exactly:\\n- vtrack-start: 60 PASS, 0 FAIL. start.m is identical except for CRLF line endings and the rec…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "review:events",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a6dec3e84c4fcfba0",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791269465437,
+      "queuedAt": 1791269465407,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "events",
+      "promptPreview": "You are the \"events\" reviewer in the rigour review of the E7 port of a validated (rigorous, computer-assisted) tracker.\nFIRST read the common brief <scratch>/scratchpad/e7rev/BRIEF.txt: it gives the setting, the claims under review, every path and the rules (Mathematica only through the parallel runn…",
+      "promptFramed": true,
+      "lastProgressAt": 1791272939475,
+      "tokens": 473144,
+      "toolCalls": 100,
+      "durationMs": 3472369,
+      "resultPreview": "{\"role\":\"events\",\"verdict\":\"RIGOROUS_AFTER_FIXES\",\"summary\":\"On E7 data the event mathematics is sound, but the certificate needs one fix before the final run.\\n\\n- **Two-label group rule at t* = 0.28628135910912 is exact for k = 4.** Recomputed independently from the ids:\\n  - k_i = m2 e1 - m1 e2 gives {1,-1} for the 2-groups and {2,-1,1,-2} for the 4-groups.\\n  - Each side_i equals sign(k_i) tim…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "review:core",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a965d4280437587c3",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791269465438,
+      "queuedAt": 1791269465407,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "core",
+      "promptPreview": "You are the \"core\" reviewer in the rigour review of the E7 port of a validated (rigorous, computer-assisted) tracker.\nFIRST read the common brief <scratch>/scratchpad/e7rev/BRIEF.txt: it gives the setting, the claims under review, every path and the rules (Mathematica only through the parallel runner…",
+      "promptFramed": true,
+      "lastProgressAt": 1791273132664,
+      "tokens": 447641,
+      "toolCalls": 89,
+      "durationMs": 3665558,
+      "resultPreview": "{\"role\":\"core\",\"verdict\":\"RIGOROUS\",\"summary\":\"The E7 changes to the validated core are sound. I re-derived the coefficient remainder bound for exponents M = st k with complex disc parameter s: |e^z - T_n(z)| <= |z|^(n+1)/(n+1)! e^|z|, with |z| <= st|k| rho <= st K_m rho. vt-core.wl lines 73-92 implement exactly this: Ms = st Range[-Km, Km]; E = e^(st tm); the remainder uses expUpR[Km st rho]; fgv…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "review:assembly",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "a727ac82f9eb27557",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791269465439,
+      "queuedAt": 1791269465407,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "assembly",
+      "promptPreview": "You are the \"assembly\" reviewer in the rigour review of the E7 port of a validated (rigorous, computer-assisted) tracker.\nFIRST read the common brief <scratch>/scratchpad/e7rev/BRIEF.txt: it gives the setting, the claims under review, every path and the rules (Mathematica only through the parallel ru…",
+      "promptFramed": true,
+      "lastProgressAt": 1791272878169,
+      "tokens": 399262,
+      "toolCalls": 97,
+      "durationMs": 3411062,
+      "resultPreview": "{\"role\":\"assembly\",\"verdict\":\"NOT_RIGOROUS\",\"summary\":\"The E7 assembler is not rigorous as it stands, and the bundle is not yet fit for the final certified run. I have proposed fixes and tested them on copies.\\n\\n**What works.** The assembler does what its checks (a)-(h) say. Rerunning the frozen assembler on a copy of the survey gives CERTIFIED (0, 6] with 167 PASS and 10/10 controls, and assembl…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "attack",
+      "phaseIndex": 2,
+      "phaseTitle": "Attack",
+      "agentId": "a20e6beb68d4c8a60",
+      "model": "claude-opus-5-5",
+      "fallbackModel": "claude-opus-4-8",
+      "state": "done",
+      "startedAt": 1791273135517,
+      "queuedAt": 1791273135496,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "FALSE_CERTIFICATE_FOUND",
+      "promptPreview": "You are the \"attack\" agent in the rigour review of the E7 port of a validated (rigorous, computer-assisted) tracker.\nFIRST read the common brief <scratch>/scratchpad/e7rev/BRIEF.txt (setting, claims, paths, rules). Your folder: <scratch-root>/9…",
+      "promptFramed": true,
+      "lastProgressAt": 1791276755888,
+      "tokens": 360607,
+      "toolCalls": 71,
+      "durationMs": 3620371,
+      "resultPreview": "{\"verdict\":\"FALSE_CERTIFICATE_FOUND\",\"summary\":\"The FROZEN E7 tracker certifies false statements by six independent routes, each confirming a gap the reviewers flagged. (A1) data/e7-defdata.m is bound to no job: two doctored definitions files -- jo87 (string 3 anchored at label 3' root, jo 8->7) and nStart4 (string 4 start-vertex lift 1->2) -- were run through a REAL ev-00 job and the honest assem…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "synth",
+      "phaseIndex": 3,
+      "phaseTitle": "Synthesis",
+      "agentId": "a4dd71c6935ec810c",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791276758745,
+      "queuedAt": 1791276758721,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "RIGOROUS_AFTER_FIXES",
+      "promptPreview": "You are the \"synth\" agent in the rigour review of the E7 port of a validated (rigorous, computer-assisted) tracker.\nFIRST read the common brief <scratch>/scratchpad/e7rev/BRIEF.txt (setting, claims, paths, rules). Your folder: <scratch-root>/98…",
+      "promptFramed": true,
+      "lastProgressAt": 1791280444957,
+      "tokens": 671895,
+      "toolCalls": 180,
+      "durationMs": 3686212,
+      "resultPreview": "{\"verdict\":\"RIGOROUS_AFTER_FIXES\",\"summary\":\"The frozen E7 port was not rigorous. The attack found false certificates by six routes, and I re-confirmed four of them on a copy of the frozen assembler (flipside, theory_exactcoef, delfar, group3label all gave CERTIFIED (0, 6]):\\n- the definitions data were not bound to the pieces (A1);\\n- the theory inputs were not bound (A2);\\n- the string-event rec…"
+    }
+  ],
+  "totalTokens": 3217075,
+  "totalToolCalls": 667
+}

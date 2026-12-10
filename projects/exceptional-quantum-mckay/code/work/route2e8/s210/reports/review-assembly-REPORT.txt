@@ -1,0 +1,570 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10, ROLE "assembly"  (11 Oct 2026, desktop, Mathematica 13.0)
+=================================================================================================================================================
+Folder: E8REV/assembly (R below; E8REV = SP/e8rev, SP = the session scratchpad).  Reviewed: E8REV/frozen/e8-track (the TEST bundle, tarball sha256
+c82b04be..., checked; CODE-SHA256SUMS.txt 32/32 OK) and E8REV/frozen/dev (the rule-T dev tree, dev-mixed, T/).  Every Mathematica run went through
+PROJECT/work/e6i/run-wl-par.sh, ONE kernel at a time, each with a limit <= 540 s, judged by its log; about 27 minutes of kernel time in all.
+Nothing under PROJECT was written or run except the runner (and work/e8/brackets.pl, a read-only bracket checker); project files were only read
+(hashes).  No root input was read.  Nothing was submitted.  No run was silent (no licence wait).
+
+VERDICT: THE ASSEMBLER IS SOUND: NO ROUTE TO A FALSE CERTIFICATE FOUND.  NO CRITICAL, NO MAJOR.  SIX MINOR FINDINGS, EACH WITH A TESTED FIX
+(P1-P6), AND NOTES.  THE BUNDLE IS FIT FOR THE REAL BUILD.  FOR THE CERTIFIED RUN IT NEEDS THE FINAL MODE AND THE ANCHOR CHECK (sections 6, 8).
+(Structured verdict: RIGOROUS_AFTER_FIXES.  The fixes are robustness fixes; none closes a demonstrated false certificate of (0, 6].)
+
+=================================================================================================================================================
+0. RESULT IN SHORT
+=================================================================================================================================================
+ - vtrack-assemble.wls (8d0b6325) is the reviewed E7 assembler 892a94c0 plus marked E8 / e8r1 / rT changes.  My own diff: 52 lines out, 194 in,
+   every one marked (logs/mydiff-asm-e7r-e8.txt).
+ - Every finding of E7's assembly review and attack (A1-A13, attack F1-F4) is closed in E8 and stays closed (section 3.9).  A12 (the final
+   mode) and the anchor belong to the final bundle, as the earlier reviews said.
+ - The rule-T re-check (translateRuleOK) is exact and independent of the job code.  It recomputes T1 from the ids and bendsBefore, the
+   predicted sides, and the enclosure as the intersection of the member enclosures.  The replay applies each obstacle into its own edge,
+   highest edge first.  The far-end tie (option (a)) applies to the two-label groups only, and the rule-T exemption is printed as INFO.
+ - Re-runs on real local results.  Every check passes, every control is refused, every run is "TEST ONLY".
+     - TEST bundle copy, chain start + ev-00 + a new job j1 on (0, 3/2000];
+     - a new evolve job and fixed job across canonFrom = 5/4;
+     - a new job across the first reference same-argument event;
+     - dev-mixed copy: the G1 chain of all nine strings [483/500, 487/500] (8 rule-T groups and string 1's insert, inner boundary 97/100);
+     - dev-mixed copy: the G1 chain of string 5, the 0.588 two-label group with its far-end tie, and G2.
+ - TARGETED CONTROLS on altered copies of the REAL results: 45 of 45 behave as expected (logs/ctl-summary.txt).  Each control the brief asks for
+   is NOT CERTIFIED, by the targeted check:
+     - a changed event;
+     - a rule-T member's shift, side or reversal flag changed;
+     - a permuted member list;
+     - a missing piece;
+     - another code hash;
+     - labels swapped or a lift moved at INNER boundaries;
+     - a fixed piece whose start lists differ from the canonical lists;
+     - a theory result for another start;
+     - a synthetic defdata presented as real.
+   Three controls PASS ON PURPOSE.  They are the gaps P1 and the known partial-assembly limit:
+     - K2f: the rule-T record's "ends" altered;
+     - K2g: "thull" and the s-fields altered;
+     - K2h: a member removed with the end list adjusted, in a PARTIAL assembly.  K2h1, the same followed by the honest next piece, is refused at
+       the boundary.
+ - The synthetic guard is a FLAG, not an authenticity check.
+     - K9b-K9e: I edited the flag of the synthetic defdata, re-pinned e8-def.wl and the assembler, and reran start, theory and ev-00.  The
+       assembler then printed "CERTIFIED: (0, 1/1000] (partial assembly: False)".
+     - After CODE-SHA256SUMS.txt is regenerated, verdict-e8.sh objects only to the range and the task count.
+     - So the binding to the REVIEWED build is the sha256 of CODE-SHA256SUMS.txt (the anchor), checked by no script today.
+     - Argument (section 3.10): a defdata from wrong classes cannot produce a false (0, 6] certificate of the strings.  The chain transports
+       the lists from the straight strings at 0+ and must meet the pinned canonical lists at canonFrom.  The string specification (jo, k0) is
+       the exception: P4 checks it.
+ - FIXES PROPOSED AND TESTED (patch-asm.pl and patch-verdict.pl; logs/DIFF-asm-rev-proposal.txt and logs/DIFF-verdict-P6.txt).  The patched
+   assembler passes all 8 honest baselines, and 46 of 46 controls behave as expected (logs/ctlfix-summary.txt):
+     P1  the rule-T record's "ends" and "thull" are checked;
+     P2  a correct partial flag;
+     P3  no stale assembly.m after an exit while the DEF loads;
+     P4  the string specification is checked exactly;
+     P5  the end lists at T0 are canonical whenever T0 >= canonFrom;
+     P6  the verdict prints the anchor and checks it against ANCHOR=<reviewed value>.
+ - Built-in controls are non-vacuous in the strict sense.  With ctl[] made strict (=== False), all controls of 6 assemblies are still refused
+   (logs/asm-STRICT-*.log).
+ - The bundle: the stand-in tests pass 34/0, including the FORCE=1 test and its control with the round-2 job.sbatch (logs/standin.log).
+   Resources, throttle, module loads, checkpoint and resume are all correct (section 5).
+ - External anchors verified against the project:
+     - the exact coefficients 6d98e6c6 are the run-1 copy-back;
+     - the orbits f4eb6bb4 and the group data 4a106673 are scripts/data/e8;
+     - the weight module 516185a1 is the file in the e8-coef bundles v1 and v3;
+     - the defdata's recorded inputs, events 29f01043 and state 9a6a63d4, are the run-1 copy-back;
+     - vt-arith, vt-core, vt-events, vt-wall, run-guarded.sh and tc-launch.wls are byte-identical to cluster/e7-track-final.
+ - The reference list: 67 same-argument events, ALL in (0, 6] (in fact in (0.00204, 1.9704]); a full assembly compares exactly these 67.  The
+   far-end reference has one switch, 1 -> 2, bracketed by [0.58391, 0.59591] (logs/count-ref-*.log).
+
+=================================================================================================================================================
+1. WHAT I READ
+=================================================================================================================================================
+ - BRIEF.txt (all).
+ - E8T/BRIEF-T.txt (all), E8T/ruleT/REPORT.txt (all), E8T/review-ruleT-r1/REPORT.txt (all).
+ - E8D1/review-tracker-r1/REPORT.txt (sections 1-6); the findings and notes of review r2, r3 and fix r1, r2 (grep for the anchor, the final mode,
+   partial assemblies and MINOR-r3-1).
+ - E7: rigour/reports/REPORT-assembly.txt and REPORT-attack.txt (all); FINAL-REPORT-synth.txt e7r-20..25; cluster/e7-track-final (submit.sh,
+   VERDICT.txt, the end of assemble.log); work/route2e7/rE7/e7-R-body.wls (header and integrity part); work/route2/links/F6/f6-R.wls (header);
+   context/HANDOVER.md (E7 status, E8 status).
+ - The frozen bundle in full:
+     - vtrack-assemble.wls (all);
+     - e8-def.wl (all);
+     - vtrack-job.wls (header, options, the state set-up, the event grouping and recording, lines 60-300);
+     - vtrack-start.wls (header) and e8-start-theory.wls (manifest and loads);
+     - common.sh, start.sbatch, job.sbatch, asm.sbatch, submit.sh, status.sh, run-guarded.sh, tc-launch.wls, verdict-e8.sh, README.txt, tasks.tsv.
+ - The dev tree:
+     - pack-survey.sh, pin.sh, build.sh, FOLDER.txt;
+     - make-e8-defdata-body.wls (the synthetic flag, the inputs record, trackEvents);
+     - tests/standin-tests.sh and job-tests.sh;
+     - T/asm-tests.sh;
+     - the logs of the rule-T stage's job tests, force test and unpack tests.
+
+=================================================================================================================================================
+2. WHAT I RAN  (R/logs; seconds = runner wall time; one kernel at a time)
+=================================================================================================================================================
+ Working copies:
+   - R/e8-track = frozen/e8-track (sha256sum -c 32/32);
+   - R/dm = frozen/dev/dev-mixed.
+   - Results used:
+       - start.m, start-theory.m and ev-00 of the rule-T stage's job test of the final pack (tests/jt-bundle-rT; manifests = the frozen
+         bundle's hashes);
+       - T/runs/jobs of the rule-T stage (g1-all, next-all-097, g1-s5, next-0978, reg-058, g2-s5; manifests = dev-mixed's hashes, vt-events-e8.wl
+         8568340a).
+ New jobs (TEST bundle copy, bundle code):
+   J1 [1/1000, 3/2000] start=start-cls-1_1000.m rho=1/500  28 s  CERTIFIED, 1 subinterval            logs/job-J1-1_1000-3_2000.log
+   J2 [623/500, 5/4] bends=straight (evolve)                30 s  CERTIFIED, 1 subinterval            logs/job-J2-623_500-5_4.log
+   J3 [5/4, 1001/800] canonical (fixed)                     27 s  CERTIFIED, 1 subinterval            logs/job-J3-5_4-1001_800.log
+   J4 [1/500, 1/480] bends=straight rho=1/500               33 s  CERTIFIED, 2 events: sameArg (1, 2') t in [0.00203622318705061,
+                                                                  0.00203622318705069], inner 2', dir -1 (= reference event 1); insert 2' {1,1}
+                                                                  side +1 at 0.0020787743352474          logs/job-J4-1_500-1_480.log
+ Baseline assemblies (original assembler; "TEST ONLY: every check passed", 0 FAIL):
+   R1 start + ev-00, (0, 1/1000]                     35 checks, controls 18/18       logs/asm-R1-base-0-1_1000.log
+   R2 start + ev-00 + J1, (0, 3/2000]                41 checks, controls 20/20       logs/asm-R2-base-0-3_2000.log (inner boundary 1/1000)
+   R3 J2 + J3, [623/500, 1001/800]                   33 checks, controls 11/11       logs/asm-R3-canon.log (switch evolve -> fixed at 5/4)
+   R4 J4, [1/500, 1/480]                             26 checks, controls 12/12       logs/asm-R4-sa.log (1 same-arg = reference, 1 insert)
+   R5 g1-all + next-all-097, [483/500, 487/500]      32 checks, controls 22/22       logs/asm-R5-rt1-g1all-chain.log (8 rule-T groups + 1)
+   R6 g1-s5 + next-0978, [479/500, 491/500]          32 checks, controls 20/20       logs/asm-R6-rt2-g1s5-chain.log
+   R7 reg-058, [29/50, 59/100]                       26 checks, controls 11/11       logs/asm-R7-reg058.log (far switch 1 -> 2, 10-insert group tied)
+   R8 g2-s5, [133/100, 67/50]                        26 checks, controls 16/16       logs/asm-R8-g2s5.log
+ Controls on altered copies: wls/mk-ctl.wls (logs/mk-ctl.log) makes runs/ctl/<name>/.  The honest copy of string 5's group is checked first:
+   my insertion rule reproduces its end list (True).  run-ctl.sh: 408 s for 45 assemblies, logs/ctl-<name>.log and logs/ctl-summary.txt.
+ Synthetic-as-real (tree R/sar):
+   - edit the flag, then re-pin; K9b, K9c, K9d;
+   - vtrack-start 274 s (74/0), e8-start-theory 28 s (67/0), ev-00 157 s (6 subintervals);
+   - K9e assembly; verdict-e8.sh before and after regenerating CODE-SHA256SUMS.txt;
+   - K13 (a stale assembly.m).
+ Patched assembler (R/e8-track-fix, R/dm-fix, R/sar-fix; patch-asm.pl):
+   - FIX-R2..R8 baselines;
+   - run-ctl-fix.sh: 46 controls, K7e being new (logs/ctlfix-summary.txt);
+   - FIX-K9e and FIX-K13;
+   - STRICT-R2..R8 with ctl[] strict.
+ Verdict P6 (patch-verdict.pl) on R/sar: V1 no ANCHOR, V2 ANCHOR = actual, V3 ANCHOR = another list (output in section 4.6).
+ Stand-in tests of the frozen bundle (tests/standin-tests.sh, OLD_JOB_SBATCH = E8D1's round-2 job.sbatch 51098851; no kernel): 34 PASS 0 FAIL,
+   139 s (logs/standin.log).
+ wls/count-ref.wls on the TEST and the mixed defdata (logs/count-ref-test.log, count-ref-mixed.log).
+ Hashes against the project: sha256 of scripts/data/e8/*, cluster/e8-run1/e8-coef/.../e8-coef.m, cluster/e8-run1/e8-track/results/{e8-track-events.m,
+   state-B.m}, e8weights.wl inside scripts/e8-coef-v1.tar.gz and scripts/e8-coef.tar.gz, cluster/e7-track-final/{vt-*.wl, run-guarded.sh,
+   tc-launch.wls}.
+
+=================================================================================================================================================
+3. vtrack-assemble.wls, CHECK BY CHECK  (line numbers of the frozen file)
+   [EXACT] exact rational / integer / hash comparison   [BALL] certified ball arithmetic (vt-arith, E7-reviewed)
+   [ARG] rests on a written argument (section 9)        [NUM] numerical consistency only
+=================================================================================================================================================
+3.1 (a) MANIFEST AND PINS [EXACT]
+   The files next to the assembler are hashed before loading (lines 104-107) and again at the end (line 472).  The pins (lines 126-132):
+     certCoef    28904148  tracker/data/e8-coef.m (balls)        -> jobs' and start's manifest "coef" (manOK, line 154)
+     certDEF     6e9789b1  e8-def.wl                             -> man["DEF"]; e8-def.wl pins the defdata at load (e8-def.wl 20-22, exit 3)
+     certTrack   a0966cad  data/e8-defdata.m                     -> man["trackEvents"], man["defdata"]; jobs and start record "defdata"
+     certExact   6d98e6c6  ../data/e8-coef.m (exact)             -> the balls' sourceHash (149); the bundle's exact file (150); theory exactCoef (374)
+     certOrbits  f4eb6bb4  scripts/data/e8/e8-orbits.m           -> theory orbits (374)
+     certGroup   4a106673  data/e8-group-data.m                  -> man["groupData"] (151); theory groupDataScripts (375); theory groupData = man
+     certWeights 516185a1  work/route2e8/coef/e8weights.wl       -> theory weights (375)
+   Not pinned by a constant (as in E7): vt-arith, vt-core, vt-events, vt-wall, vt-events-e8.wl, vtrack-job/start, e8-start-theory, and the
+   assembler itself.  They are bound by EQUALITY: every job's manifest (jobKeys: 9 keys including vt-events-e8.wl) and the start's (startKeys: 8)
+   must equal the files next to the assembler.  verdict-e8.sh then requires the 14 manifest hashes recorded in assembly.m to equal
+   CODE-SHA256SUMS.txt, and every listed file to match.
+   What the pins bind:
+     - each piece to these files;
+     - the balls to the exact file;
+     - the theory to the exact file, the orbits, the weights, both copies of the group data, the defdata and this start (startSha).
+   EVERY pin is the sha256 of a file of the tree itself, written by pin.sh (circular by design).  The link to the REVIEWED files is outside the
+   bundle: the anchor (F-6).  I checked the class-independent pins against the project's reviewed files (section 0); all agree.
+   Controls: built-in 8 (another coef hash, another vt-events.wl, another vt-events-e8.wl, defdata altered or removed in a job, defdata altered in
+   the start, theory inputs x5).  Mine: K5a-c (vt-events-e8.wl, vt-core.wl, vtrack-job.wls in an inner job) and K9b-d.  All refused.
+3.2 (b) CHAIN [EXACT] (lines 158-159): the first subinterval at T1, t + rho = the next t, the last ends at T2 = tReached, status CERTIFIED, n = 60,
+   bits = 400.  Built-in control: the first subinterval removed.
+3.3 (c) EXACT TILING [EXACT] (lines 179-183).  The start piece is (0, R/2] = (0, 1/10000]; pieces share their endpoints exactly.
+   FileNames["result.m", jobDir, 2] collects results/jobs/*/result.m; a stale copy overlaps and is refused (K10).  A missing piece is refused
+   (K4a: the start chain; K4b: the rule-T chain).
+3.4 (d) BOUNDARIES (lines 185-200).
+   Labels and branches [BALL + ARG H1]: for every label b, the earlier end ball and the later start ball are NOT certified disjoint, with radii
+   summing to < 1; exp of different labels' balls are certified disjoint.  With the later piece's nine roots certified distinct and a_9 = -337500
+   != 0 (degree 9), this identifies labels and log branches (H1, section 9).
+   Controls:
+     - built-in at the first boundary: 1 <-> 2, 3 <-> 3', label 1 + 2 pi i, the lists altered;
+     - built-in at the inner boundary (canonFrom, or the last one): 4' <-> 5, label 6 - 2 pi i, non-canonical lists on both sides;
+     - mine at INNER boundaries, all refused:
+         K6a 3 <-> 3' (same cluster +2), K6b 2 <-> 2' (same cluster -2), K6c 1 <-> 2, K6d 4 <-> 4' on the EARLIER side, K6e label 6 moved
+         + 2 pi i (rational 2 pi to 1e-110) at 1/1000;
+         K6f 1 <-> 2 and K6g 4' <-> 5 at 97/100 in the rule-T chain.
+   Lists [EXACT]: the later piece starts from the earlier piece's end lists; a FIXED later piece starts from the canonical lists; the switch
+   evolve -> fixed is a boundary at canonFrom with no job straddling it.  K7a is refused (j2 and j3 start and end from the same NON-canonical
+   lists, every list consistent; ONLY the canonical rule fails), and so are K7b (the fixed job recorded as evolve) and K7c (the evolve job recorded
+   as fixed).
+   GAP (F-5): the canonical lists enter only as the start lists of fixed pieces.  If canonFrom >= T0, nothing compares the final lists with canon
+   (K7e: a piece ending at canonFrom with non-canonical lists passes).  Latent: canonFrom = 3/2 with the real classes.  P5.
+3.5 (e) EVENTS
+   Same-argument [EXACT on certified enclosures]: modCert, inner in the pair; pairwise disjoint (certified order); the ordered (pair, inner,
+   direction) list EQUALS the reference on the covered range.  In a full assembly the covered range is the reference's 67 events, all in (0, 6].
+   The lift n is not compared (the reference has none).  [NUM] the reference times against the enclosures (tolerance max(1e-11, dt)): K1g (an
+   enclosure moved by 1e-9) is refused ONLY by this non-rigorous comparison, which is acceptable since order and disjointness are exact (E7 N2).
+   Controls K1a (direction), K1b (inner), K1f (deleted): refused by the exact list comparison.
+   String events [EXACT]: types known (insert, release, translateGroup; with sameArg and farSwitch); every enclosure inside its piece; pairwise
+   disjoint per string; none in a fixed piece (K7d refused).
+   Far-end switches [EXACT + NUM]: the certified switches are pairwise disjoint and their label pairs equal the reference's on the covered range
+   (exact).  Their enclosures lie between the reference's bracketing samples (numerical).  The TIE: every TWO-LABEL group (key "simultaneous") is
+   tied to a certified switch with the same two labels and an intersecting enclosure.  K11a (switch deleted) and K11d (switch moved 1/1000) are
+   refused.
+   Two-label rule [EXACT] (groupRuleOK, lines 250-264): the k_i recomputed from the ids, sides = sign(k_i)(-dirX).  K11b (k_1 + 1) and K11c (a
+   side flipped) are refused.
+   RULE T [EXACT] (translateRuleOK, lines 269-297):
+     - the record type, k >= 2, and none of the two-label keys;
+     - the edges strictly ascending, the last <= nb (never the far edge);
+     - every triple {A, B, O} of lifts, none degenerate;
+     - tRel recomputed for every member equal to the recorded shift and reversal flag; the representative {0, False};
+     - sides = the representative's, negated for a reversal;
+     - tMembers exact, each meeting the representative's, [tlo, thi] = their intersection, exactly.
+     Controls refused, each by this check:
+       - built-in 10 (MINOR-1 of the rule-T review: in G2 assemblies the third-label control is refused for the wrong reason.  Reproduced
+         in my R8: "free edge 1 ... third label (3)", where edge 1 = [8:0, 4:0]);
+       - mine K2a (shift), K2b (side), K2c/K2c1 (side, lists consistent), K2d (reversal flag), K2e (representative 1 -> 2);
+       - K3a: the SAME group with members 1 and 2 exchanged in every member list and rep adjusted.  It is refused by the ascending order:
+         strict and fail-safe; the job always writes ascending order;
+       - K3b, K3c (obstacles rotated against the edges; lists unchanged / adjusted).
+     GAP (F-1): "ends", "thull", "slo", "shi", "hullS" and "memberS" are never read; altered values pass (K2f, K2g) and are stored in assembly.m.
+     P1.
+   Rule-T far-end exemption (option (a), lines 298-304): the tie selects key "simultaneous" only.  Rule-T records cannot carry it (the rT check
+   refuses them), so they are exempt.  INFO lines name them (R5: 8 groups, label set {1, 2, 3}) and any two-label rule-T group (none).  MINOR-2
+   (two-label rule-T groups) is the user's decision.  From the assembly side: under option (i) T1 would refuse them; under option (ii) the tie
+   would be extended to them.  Either is a one-line change, and neither affects any record seen so far.
+   REPLAY [EXACT] (lines 308-327): in every piece and string, in certified order, bendsBefore = the current list; single insert at edge; two-label
+   group at edge in recorded order; rule-T: each obstacle into its own edge, highest edge first; release only of the recorded bend; end list =
+   endBends.
+   Controls refused: built-in 4; mine K1c (side), K1d (obstacle lift), K1e (re-attributed to string 2), K1h (a group re-attributed to string 4'),
+   K12 (a group re-typed as a plain insert), K2b, K3b.
+   What it does NOT prove [ARG]: completeness (no missed event) and the correctness of each event.  These are the job's certificate (H3).  A
+   member removed with every later list adjusted passes a PARTIAL assembly (K2h, "TEST ONLY: every check passed").  It is refused at the next
+   boundary when the next piece starts from the true list (K2h1), and in a full assembly at canonFrom at the latest.
+3.6 (f) START AND THEORY [EXACT]
+   - start: ok, tEnd = R/2 exactly, manifest, n = 60, bits = 400; ends with straight strings; sigma_jo + 2 nStart = k0 for all nine strings
+     (R1: sigma {0,1,-1,0,0,1,0,0,-1}, k0 {0,1,1,0,0,1,0,0,1}).
+   - theory: ok, labelsOK, startSha = sha256(START), and its records of e8-start-theory.wls, vt-arith, groupData, exactCoef, defdata, orbits,
+     weights and groupDataScripts equal the pins.
+   - Controls: built-in 6; mine K8a (startSha other) and K8b (start.m rewritten, so its sha differs), refused.
+   - What is NOT checked: the string specification beyond A10 (jo = own root, label order, k0 rule).  P4 checks it.
+3.7 (g) LINK: none; the option link= is refused (line 113); assembly.m "link" -> None.
+3.8 (h) CONTROLS: 18-26 per assembly, all refused, all returning EXACTLY False (strict test, STRICT-R*).
+3.9 E7's FINDINGS IN E8
+   A1  CLOSED.  The DEF pins the defdata (K9b: exit 3); "defdata" is in jobKeys and startKeys (K9c, K9d).
+   A2  CLOSED, extended.  theoryOK also checks weights and groupDataScripts (built-in controls).
+   A3  CLOSED, extended to rule T (K1c-e, K1h, K12, K2b, K3b).
+   A4  CLOSED as in E7: CODE-SHA256SUMS.txt, the submit.sh refusal, verdict (3)/(4) with 14 keys.  The anchor stays procedural (F-6).
+   A5  CLOSED: sourceHash and the exact file are checked (R1 PASS lines).
+   A6  CLOSED: known types, far switches = reference, the tie (K11a, K11d, built-in).
+   A7  CLOSED: enclosures inside pieces.
+   A8  CLOSED: inner-boundary controls; mine at 1/1000, 5/4 and 97/100.
+   A9  CLOSED: "inputs" with "/" names; verdict (6).
+   A10 CLOSED.
+   A11 CLOSED: THROTTLE 19 + the start job = 20.
+   A12 OPEN BY DESIGN: the final mode belongs to e8-track-final (NOTE-1 of round 1).
+   A13 CARRIED.  START given and T0 < 6 still prints "(partial assembly: False)" (K9e); verdict-e8.sh refuses it (F-2, P2).
+   Attack F1-F4 = A1, A2, A3, A6: all closed.
+3.10 WHAT assembly.m CERTIFIES (certified -> True, range {0, 6}, and the verdict CERTIFIED)
+   PROVED [EXACT / BALL, given the job's certificate for each piece]:
+   - (C1) every t in (0, 6] lies in a piece (exact tiling).  In each piece the nine roots are enclosed (the job), and labels and branches are
+     carried across every boundary (BALL + H1).  The labels at 0+ come from the start theory (exact in Q(zeta120)), bound to this start.
+   - (C2) the same-argument events: the certified list (complete by the job's certificate) has disjoint enclosures, and its (pair, inner,
+     direction) sequence EQUALS the 67 reference events.
+   - (C3) the strings: straight at 0+ (start), changed only by the recorded certified events (replay) and continuous at every boundary.  On
+     [canonFrom, 6] the lists are the canonical ones with no event (fixed pieces).  Every rule-T and two-label record satisfies its exact
+     rule.
+   NOT certified (C4): the large-radius link, R_E8.
+   WHY THE CANONICAL LISTS ARE PROVED, NOT TRUSTED [ARG]: every evolve piece starts from the classes' list at its T1.  That list is a
+   non-rigorous seed: the job validates it, and the boundary check requires it to equal the previous piece's certified end list.  So the
+   list at every boundary is the list transported by certified events from the straight strings at 0+, and at canonFrom it must equal canon.
+   Hence:
+     - a defdata built from wrong or synthetic classes cannot certify a full (0, 6] with wrong lists; it fails at the first boundary where they
+       differ;
+     - canon's provenance (the real class files) matters only for R_E8's table, which is built from those files (section 7).
+   The exception is the string SPECIFICATION (jo, nStart, k0, label order), which defines which string is tracked.  A10 checks
+   sigma_jo + 2 nStart = k0; P4 adds jo = s, the label order and the k0 rule.
+   TRUST MODEL (as E7): each result.m is taken to be the output of the pinned code.  Its manifest is self-reported, and a consistently forged
+   result (records and lists) cannot be detected by any assembler.  The defence is provenance: the Stanage logs, a copy-back of the whole
+   bundle, the anchor.
+
+=================================================================================================================================================
+4. THE CONTROLS ON ALTERED REAL RESULTS (logs/ctl-summary.txt; each line: expectation, last line, FAIL lines)
+=================================================================================================================================================
+ 4.1 Brief item -> my control(s) -> outcome (original assembler):
+   a job result with a changed event        K1a, K1b, K1f (same-arg); K1c, K1d, K1e (insert); K1h, K12 (group)   NOT CERTIFIED (list / replay)
+   rule-T member shift / side / reversal    K2a / K2b, K2c, K2c1 / K2d (and K2e: rep)                           NOT CERTIFIED (rT check)
+   a permuted member list                   K3a (consistent), K3b, K3c (against the edges)                      NOT CERTIFIED (rT check, replay)
+   a missing piece                          K4a (ev-00 of start + ev-00 + j1), K4b (next piece of the G1 chain) NOT CERTIFIED (tiling)
+   a piece with another code hash           K5a vt-events-e8.wl, K5b vt-core.wl, K5c vtrack-job.wls             NOT CERTIFIED (manifest)
+   labels swapped at an INNER boundary      K6a-K6g (same cluster, across clusters, earlier side, lift)          NOT CERTIFIED (boundary)
+   fixed piece, non-canonical start lists   K7a (lists consistent everywhere), K7b, K7c, K7d                    NOT CERTIFIED (canonical / switch)
+   a theory result for another start        K8a, K8b                                                            NOT CERTIFIED ((f))
+   a synthetic defdata presented as real    K9a: R2 without allowSynthetic=1 (the built-in check (a) fails);     NOT CERTIFIED
+                                            K9b flag edited: exit 3 at load; K9c + e8-def.wl re-pinned;
+                                            K9d + assembler re-pinned (the jobs' and start's manifests, the theory)
+   extra                                    K10 stale copy in results/jobs; K11a-d far switch / two-label group  NOT CERTIFIED
+ 4.2 Accepted on purpose (the documented limits): K2f "ends" altered, K2g "thull"/s-fields altered (F-1); K2h member removed + list adjusted,
+   PARTIAL (refused when chained: K2h1).
+ 4.3 K9e (logs/asm-K9e-synth-as-real-rebuilt.log): the synthetic defdata with the flag edited, re-pinned, start/theory/ev-00 RERUN.
+   - The assembler: 35/0, controls 18/18, "CERTIFIED: (0, 1/1000] (partial assembly: False)"; assembly.m certified -> True, synthetic -> False,
+     range {0, 1/1000}.
+   - verdict-e8.sh: NOT CERTIFIED.  The reasons are the range, the last line, CODE-SHA256SUMS.txt (defdata, e8-def.wl, vtrack-assemble.wls), the
+     manifest keys, the theory defdata, and the task count.
+   - After CODE-SHA256SUMS.txt is regenerated as pack-survey.sh does, only "range" and "task count" remain.  A complete rebuilt run would read
+     VERDICT CERTIFIED: the anchor is the only guard against a rebuilt bundle (F-6).
+ 4.4 K13: a certified assembly.m is left in place when e8-def.wl exits 3 at load (the defdata altered after the run).  The verdict still refuses
+   (the log ends with the FAIL line; the code differs) (F-3).
+ 4.5 PATCHED assembler (logs/ctlfix-summary.txt, 46/46):
+   - every control above is unchanged;
+   - K2f and K2g are now NOT CERTIFIED by the rT check (P1);
+   - K7e is NOT CERTIFIED by P5 (the original passes it: logs/asm-ORIG-K7e.log);
+   - FIX-K9e prints "(partial assembly: True)" and assembly.m "partial" -> True (P2);
+   - FIX-K13 deletes the stale assembly.m (P3);
+   - baselines FIX-R2..R8: every check passes, including P1 on the 8 + 1 + 1 rule-T groups, P4 and P5;
+   - the new controls (P1 x2, P4 x2, P5) are refused.
+ 4.6 VERDICT P6 (R/sar):
+   - V1, no ANCHOR: the line ends "(anchor: CODE-SHA256SUMS.txt sha256 f8810d59... (no ANCHOR given ...))";
+   - V2, ANCHOR = actual: no anchor reason;
+   - V3, ANCHOR = the TEST bundle's 2c2c3975...: "CODE-SHA256SUMS.txt (sha256 f8810d59...) is not the reviewed list".
+
+=================================================================================================================================================
+5. THE STANAGE BUNDLE
+=================================================================================================================================================
+ common.sh   bundle directory from SLURM_SUBMIT_DIR (checked: tasks.tsv, tc-launch.wls), module load with the MODULE_LOAD / WOLFRAMSCRIPT
+             overrides, `command -v` check (exit 2), TC_MEM_BYTES 3 GB below --mem 4G, STARTUP 600.  Correct.
+ start.sbatch  2 h / 4G; start skipped when results/start.m has ok -> True (its checkpoint); theory always rerun.  Correct.  NOTE F-10: the worst
+             case (two kernels x (3 start-up attempts + 3000 s)) exceeds 2 h; it is harmless.
+ job.sbatch  6 h / 4G; one line of the list per array index; BUDGET 18000 + 900 s guard; skip if CERTIFIED unless FORCE=1.
+             FORCE=1 moves results/jobs/<name> to results/prev/<name>-<date>, OUTSIDE results/jobs: MINOR-r3-1 is FIXED.
+             - Stand-in test (logs/standin.log): "find results/jobs -maxdepth 2 -name result.m" lists only the new result.
+             - CONTROL: E8D1's round-2 job.sbatch leaves two.
+             - The assembler and the verdict never read results/prev: FileNames depth 2; inputs = the tasks of tasks.tsv.
+ asm.sbatch  1 h / 4G; T0=6, theory=..., allowSynthetic only with ALLOW_SYNTHETIC=1; the old log is moved to .prev; the verdict decides the exit.
+             Correct.
+ submit.sh   refuses when:
+               - a file differs from CODE-SHA256SUMS.txt;
+               - the defdata is synthetic (unless ALLOW_SYNTHETIC=1);
+               - the worst-case task time 21438 s is not below --time 21600 s;
+               - jobs of the bundle are queued;
+               - wolframscript is missing after the module load.
+             THROTTLE 19 + the start job = 20 kernels; the assembly runs afterany and never overlaps.  pilot / all / todo / ids.
+             Stand-in tests 34/0.  NOTE F-11: "todo" selects by the log only.
+ status.sh, run-guarded.sh (= E7's 64c6350f), tc-launch.wls (= E7's f43b05e2): correct.
+ verdict-e8.sh: 7 conditions, from files only.
+   - A partial assembly, a TEST assembly, another version, a changed code file, another manifest, the theory's inputs, or a result set other
+     than the tasks of tasks.tsv: each gives NOT CERTIFIED (K9e, K13, and E8D1's / ruleT's verdict tests).
+   - It cannot tell a rebuilt bundle from the reviewed one: F-6, P6.
+ Resources: every request is within Stanage's limits (8 h default, 96 h maximum, 4016 MB default memory; --mem=4G explicit).
+   - Measured kernel memory 112 MB, including the G1 subinterval with all nine real strings (T/logs/job-g1-all.log).
+   - The guard is 3 GB.
+   - The G1 subinterval (377-520 s on the desktop) fits the 900 s margin after BUDGET.  A kill by tc-launch or SLURM keeps ckpt.m, so
+     "submit.sh todo" resumes.
+ Checkpoint and resume:
+   - the checkpoint is written after every certified subinterval and resumed only with the same signature (arguments, manifest, start spec,
+     noRuleFloor);
+   - a stale one is renamed ckpt.m.stale-* (never collected);
+   - tested by the rule-T stage (job-tests K3-K5 11/0, force-test 3/0, unpack tests: logs read).
+ Module loads: in common.sh for every job script; submit.sh checks; README says no module needs loading by hand.  Correct.
+ Copy-back (README, from ~/TypeECRC/scripts): results, logs, lists, tasks.tsv, CODE-SHA256SUMS.txt; one tar command and one unpack line.
+   Correct for the SURVEY.  For the CERTIFIED run, copy back the WHOLE bundle directory (E7 F-vi) so the certificate is self-contained (section 6).
+
+=================================================================================================================================================
+6. FROM THE TEST BUILD TO THE REAL BUILD, AND WHAT THE CERTIFIED RUN NEEDS IN ADDITION
+=================================================================================================================================================
+ REAL BUILD (pack-survey.sh header, with my additions marked +):
+   + 0. Copy back e8-thim-classes (17 class files).  Check each sha256 against the classes bundle's own records, and that none carries
+        "synthetic" -> True.
+     1. rm -f dev/.../data/start-cls-*.m.
+     2. make-e8-defdata.wls with:
+          state  = PROJECT/cluster/e8-run1/e8-track/results/state-B.m (9a6a63d4...),
+          events = .../e8-track-events.m (29f01043...),
+          slopes = e8op-slopes-d.m (0dd5db81...),
+          classes = the copy-back.
+        It must end ALL CHECKS PASSED.
+   +    Then check the output defdata:
+          - "synthetic" -> False;
+          - "inputs" = exactly these hashes, and the 17 class hashes = the copy-back;
+          - canonFrom (expected 3/2: last class event 1.35081);
+          - the level-shift consistency over the 17 classes;
+          - tasks.tsv: the G1 task contains 0.9677 and the G2 task contains 1.3349.
+     3. pin.sh; pack-survey.sh.
+   +    Check:
+          - EXACT 6d98e6c6, COEFBALLS 28904148, GROUP 4a106673, ORBITS f4eb6bb4 and WEIGHTS 516185a1 are UNCHANGED; only DEFDATA and DEF
+            change;
+          - e8-def.wl and vtrack-assemble.wls differ from the TEST build ONLY in their pin lines.  The README's "the code does not change" is
+            not literal (F-9);
+          - CODE-SHA256SUMS.txt differs only in the defdata, e8-def.wl, vtrack-assemble.wls, tasks.tsv, the start files and the README.
+     4. The bundle tests (stand-in, job tests, unpack tests); then the survey run (pilot, then todo); then the follow-up review of the real
+        build and of the first Stanage assembly.
+ FOR THE CERTIFIED RUN (e8-track-final, as e7-track-final):
+   - The fixes the synthesis adopts (P1-P6 and the synthesis' own).  They change vtrack-assemble.wls and verdict-e8.sh only.  The job manifests
+     do not record the assembler, so the survey's job results stay valid input to a re-assembly; the final run starts from fresh results/
+     anyway.
+   - submit.sh "final": refuses non-empty results/ and logs/, drops pilot/all (E7 e7r-22); README-final (e7r-25).
+   - THE ANCHOR, checked before submitting AND in the verdict (F-6):
+       - record sha256(CODE-SHA256SUMS.txt) of the reviewed final bundle in the review report and the plan;
+       - submit with ANCHOR=<that value> (proposed: submit.sh final refuses a mismatch, untested);
+       - verdict-e8.sh with P6 (tested);
+       - the desktop re-check runs verdict-e8.sh with the same ANCHOR.
+   - The VERDICT file results/VERDICT.txt (asm.sbatch writes it) must read "VERDICT: CERTIFIED (0, 6] ... anchor ... = ANCHOR".
+   - Copy-back of the whole directory, from ~/TypeECRC/scripts:
+         cd ~/TypeECRC/scripts && tar czf e8-track-final-out.tar.gz e8-track-final
+         mkdir -p "/g/My Drive/Projects/TypeECRC/cluster" && tar xzf e8-track-final-out.tar.gz -C "/g/My Drive/Projects/TypeECRC/cluster"
+   - On the desktop:
+       - re-run verdict-e8.sh (ANCHOR) and a re-assembly from the copy-back (E6 rechain, E7 final-check);
+       - the classes report;
+       - archive the coefficient-ball containment certificate (e8-coefballs-cert log, 9205 + 9195 balls) with the record.
+   - Kernels: THROTTLE 19 counts every bundle that may run at the same time; lower it while e8-thim-classes or another bundle runs.
+
+=================================================================================================================================================
+7. WHAT REMAINS FOR THE E8 CERTIFICATE AFTER THE RUN
+=================================================================================================================================================
+ (i) THE LARGE-RADIUS LINK (open; E7 did it in lr7c23 at t1 = 5 with N = (5,4,4,0,4,4,4,4)).
+     - An E8 large-radius analysis with certified enclosures for t >= t0, at some t1 <= 6 that is a piece boundary of the run.
+     - The link: the certified balls at t1 (job results, bound by assembly.m "inputs") matched to the large-radius branches, giving labels and
+       lifts N.
+     - Human argument: the large-radius discriminant is the tracker's D: the same family u_3 -> u_3 - Lambda (node nu = 3), q = e^t (step 1),
+       a_9 = -337500, xi = -2 pi i marks/120, d = (2,1,1,2,1,1,1,3).
+ (ii) R_E8 EXACTLY FROM THE CERTIFIED DATA (an e8-R.wls as E7's rE7/e7-R.wls and E6's links/F6/f6-R.wls):
+     (0) Integrity:
+           - assembly.m certified, range {0, 6}, version tracker-v3-e8, synthetic False, testOnly False, partial False (P2);
+           - VERDICT CERTIFIED with the anchor;
+           - the start, theory and job results = their recorded hashes;
+           - the pinned defdata;
+           - the defdata's 17 class hashes = the class files from which the exact thimble table is built.
+     (1) Heights: kStart(b) = sigma_jo + 2 nStart = k0 (0 over +2, 1 over -2) for the nine labels.
+     (2) An INDEPENDENT class replay from the straight strings at 1/10000:
+           - single inserts;
+           - the two-label group in recorded (foot) order;
+           - RULE-T GROUPS: each obstacle into its own edge, highest edge first, with T1 re-derived from the ids by the R script itself;
+           - releases;
+           - every bendsBefore matched; every task's start and end lists matched;
+           - the canonical lists at canonFrom; no event in a fixed task.
+         It must read ONLY checked fields (type, string, edge/edges/bend, obstacle, side, shift, reversed, bendsBefore, tlo, thi); never
+         "ends", "thull", "slo", "shi", "hullS", "memberS", "feet", "zeroX" (F-1).
+     (3) R[(k, m), b] = m_beta sign<beta, v> q^(m - kStart(b)) from an exact E8 table built from the 17 classes and the exact orbit data, with:
+           - det R;
+           - the comparison with op's R;
+           - controls (a side flipped, a record removed, two sigmas exchanged, two canonical lists exchanged, omega^+ data).
+         R depends on labels and heights only: a class invariant, independent of the far-end constant 50.
+ (iii) Human arguments for the write-up: section 9.
+
+=================================================================================================================================================
+8. FINDINGS
+=================================================================================================================================================
+F-1 MINOR  The rule-T records carry fields the assembler never checks, and assembly.m stores them as certified string events.
+   File: vtrack-assemble.wls lines 276-295 (translateRuleOK), 475 ("strings" -> se).
+   The unchecked fields are "ends" (per-member edge ends), "thull" (the hull in t), and "slo", "shi", "hullS", "memberS" (in s).
+   Evidence: K2f (member 1's ends -> {9:99, ...}) and K2g (thull {0, 6}, s-fields widened) are ACCEPTED: logs/ctl-K2f-ends.log,
+   ctl-K2g-thull.log, "TEST ONLY: every check passed".  (C3) says every recorded field is what R_E8 will read.
+   Fix P1 (TESTED):
+     - translateRuleOK requires "ends" === the recomputed {A, B} of every member and "thull" === {Min, Max} of tMembers;
+     - 2 controls;
+     - all real groups pass (FIX-R5..R8); K2f and K2g are refused (ctlfix).
+   And R_E8 reads only checked fields (section 7).  The s-fields cannot be checked without the subinterval; they are never needed.
+F-2 MINOR  (E7 A13, carried) A partial assembly with a START prints "(partial assembly: False)", and assembly.m has certified -> True and no
+   partial key.
+   File: lines 473-483.
+   Evidence: K9e ("CERTIFIED: (0, 1/1000] (partial assembly: False)", certified -> True, range {0, 1/1000}).
+   verdict-e8.sh refuses it (range, the "(0, 6]" prefix), so the verdict is unambiguous.  The assembler's own line and assembly.m are not.
+   Fix P2 (TESTED: FIX-K9e prints True; "partial" -> True): partial = (START none) or T0 =!= 6, printed and recorded.
+   Every consumer (R_E8, re-checks) must require range {0, 6} and partial False.
+F-3 MINOR  A stale assembly.m survives an exit while the DEF loads.  The header (lines 98-99) says the old one is deleted first.
+   File: lines 108 (Get DEF, which exits 3 on a wrong defdata) and 115-116 (the delete, after it).
+   Evidence: K13 (sar: assembly.m with certified -> True unchanged after the exit 3); the verdict refuses (log, code).
+   Fix P3 (TESTED: FIX-K13 deletes it): delete args[[3]]/assembly.m right after the usage check.
+F-4 MINOR  The string specification of the definitions data is checked only through A10 (sigma_jo + 2 nStart = k0).
+   File: line 382.
+   jo (the start root), the label order of the strings and the k0 rule (0 over +2, 1 over -2) are bound only by the defdata pin, so a rebuilt
+   defdata could track a string from another label's root (E7's attack A1) undetected.
+   Fix P4 (TESTED):
+     - string s has label VTDefLabels[[s]], jo = s, k0 = 1 if its cluster's Lambda0 < 0 else 0;
+     - 2 controls (jo 8 -> 7 for string 5; k0 of string 1 -> 1), both refused;
+     - the honest data pass in 7 assemblies.
+F-5 MINOR  The canonical lists are compared only as the start lists of fixed pieces.  If canonFrom >= T0 (= 6) the final lists are never
+   compared with canon.
+   File: lines 188, 198-200.
+   Evidence: K7e (j2 ending at canonFrom = 5/4 with non-canonical lists, T0 = 5/4) passes the original (logs/asm-ORIG-K7e.log).  Latent: the
+   real canonFrom is 3/2.
+   Fix P5 (TESTED: K7e refused; R3 and the others pass; 1 control): the last piece's end lists = canon whenever T0 >= canonFrom, and a full
+   assembly needs canonFrom < T0.
+F-6 MINOR (procedural; REQUIRED before the certified run)  No script binds a bundle to the REVIEWED build.
+   Every pin is the hash of the tree's own file (pin.sh), and the synthetic guard is a flag in the defdata.
+   Evidence: K9e plus the regenerated list.  A rebuilt tree is certified by the assembler, and verdict-e8.sh objects only to the range and the
+   task count; a full rebuilt run would read VERDICT CERTIFIED.
+   Not a route to a false (0, 6] STRING certificate from wrong class files (section 3.10; the string specification is covered by P4).  But any
+   changed code would pass the same way.
+   This is NOTE-1 / NOTE-r2-4 / NOTE-r3-5, made concrete.
+   Fix P6 (TESTED V1-V3): verdict-e8.sh prints sha256(CODE-SHA256SUMS.txt) and refuses a mismatch with ANCHOR=<the reviewed value from the
+   review report, never from the bundle>.
+   Also (untested): submit.sh final requires ANCHOR; the final README records it; the real-build review checks the defdata "inputs" against the
+   copy-backs (section 6).
+F-7 NOTE  ctl[] counts a control as refused when its value is not True (NOTE-3 of the rule-T review).  I verified that every built-in control
+   of 6 assemblies returns exactly False (STRICT-R2..R8 with ctl strict: all refused).  Making ctl strict costs nothing (tested).
+F-8 NOTE  MINOR-1 of the rule-T review is reproduced in my R8 (G2): the third-label control on edge 1 = [8:0, 4:0] with obstacle 4:0 is refused by
+   the degenerate-triple test, not by the relation check.  The synthesis fixes it.
+F-9 NOTE  Stale or loose text:
+   - header lines 69-71 state the boundary lemma with "eight roots (E7: D has degree 8)"; E8 needs nine (a_9 = -337500);
+   - lines 98-99 (F-3);
+   - the README's "the code does not change" in the real build: e8-def.wl and vtrack-assemble.wls change in their pin lines;
+   - the job params print in 2D form in the (a) n/bits line (cosmetic).
+F-10 NOTE  start.sbatch (2 h) and asm.sbatch (1 h) can be exceeded only by repeated start-up failures plus their full in-kernel limits; submit.sh
+   checks only job.sbatch.  Harmless: start.m is a checkpoint; a truncated start-theory.m makes the assembly fail; rerun with FORCE_START=1.
+F-11 NOTE  "submit.sh todo" selects by the log only.  A task whose log says RESULT CERTIFIED but whose result.m is missing is never resubmitted
+   by todo.  The assembly then fails (missing piece); resubmit by id.  Fail-safe.
+F-12 NOTE  Trust model (section 3.10): a consistently forged result file cannot be detected by any assembler.  A removed rule-T member with
+   adjusted lists passes a PARTIAL assembly (K2h) and fails a full one unless a compensating forged event follows.  Provenance (Stanage logs,
+   whole copy-back, anchor) is the defence, as in E7.  R_E8 depends only on the transported class at canonFrom, which the chain proves.
+MINOR-2 of the rule-T review (two-label rule-T groups): the user's decision; not decided here (section 3.5).
+
+=================================================================================================================================================
+9. ARGUMENTS A HUMAN MUST CONFIRM FOR THE WRITE-UP
+=================================================================================================================================================
+ H1 (boundary lemma, nine labels).
+    (i) The later piece certifies its nine values exp(ell'_b(T)) pairwise distinct, and deg D = 9 (a_9 = -337500 != 0), so they are all the
+        roots.
+    (ii) u = exp(ell_b(T)) is a root, so u = exp(ell'_c(T)) for some c.  Then u lies in exp(E_b) and in exp(S_c); certified disjointness for
+         c != b forces c = b.
+    (iii) ell_b - ell'_b lies in 2 pi i Z, with modulus <= r_E + (r_E + r_S + eps) + r_S < 2 + eps < 2 pi, so it is 0.
+    Uses the soundness of bDisjoint and bExp (E7-reviewed, byte-identical).
+ H2 Distinct roots for EVERY t in (0, 6]: TM-Krawczyk kappa < 1 keeps each root simple on its region (core reviewer).
+ H3 The replay proves that the records agree with the lists.  Completeness of the events and the correctness of each are the job's certificate
+    (events reviewer).
+ H4 Conventions: principal as t -> 0+ = principal at t0 = 1/10000 = R/2 (start reviewer; smallest margin 0.00048, label 4).
+ H5 kStart = sigma_jo + 2 nStart = k0 for all nine strings (checked exactly, A10), with jo = s and k0 = 0 over +2, 1 over -2 (P4).
+ H-canon The canonical lists on [canonFrom, 6] are PROVED equal to the class transported from the straight strings at 0+ (section 3.10); the
+    class files' provenance matters only for R_E8's exact table.
+ H-rT (rule T, for the write-up):
+    - the members lie on different edges, so the inserts are independent local changes;
+    - at a hairpin A, H, A the obstacle crosses both strands of one segment at one point from one physical side: side -1 on [A, H] and +1 on
+      [H, A] name the same side, giving A, O, H, O, A;
+    - T4 and E7's H5 (uniqueness) make the new list the taut representative;
+    - the group's [tlo, thi] (the intersection) contains t*.  By the identity every member's zero set is the same; by crossDecide's completeness
+      and one event per edge, each member's in-group event is at the first event's zero.  The assembler relies on this for the order.
+ H-far (option (a)) A k-insert ONE-edge group (two labels) occurs at a modulus crossing; E7's argument ties it to the certified far-end switch
+    with the same two labels.  Rule-T groups need no such tie: their simultaneity is the exact identity (c, f, q invariant under a common
+    2 pi i m shift; c' = -c, f' = q - f for the reversal).
+ H6 (E6 F6/F7, E7) String events re-represent the same class; same-argument events are not string events; the level shift is (k - k0)/2 lifts;
+    the thimble normalisation is sign<beta, v>; the far-end constant 50 fixes representatives, not classes (H-E2).
+ H-ref The 67 reference events and the far-end reference are numerical (run 1).  The certificate's list is complete by the job's certificate,
+    and its EXACT equality with the reference in (pair, inner, direction) is an additional comparison of discrete data.  The time comparison is
+    consistency only.
+ H-LR The large-radius discriminant is the tracker's D (section 7 (i)).
+
+=================================================================================================================================================
+10. FILES (R = E8REV/assembly)
+=================================================================================================================================================
+ REPORT.txt (this file).
+ Scripts:
+   - asm.sh and job.sh (runner wrappers);
+   - run-ctl.sh and run-ctl-fix.sh (the control suites);
+   - patch-asm.pl (P1-P5) and patch-verdict.pl (P6);
+   - wls/mk-ctl.wls (altered copies), wls/count-ref.wls.
+ Trees:
+   - e8-track (the TEST bundle copy, with results/start.m, start-theory.m, jobs/{ev-00, j1});
+   - dm (dev-mixed);
+   - sar (the synthetic-as-real rebuild, its results and verdict tests);
+   - e8-track-fix, dm-fix, sar-fix (patched assembler);
+   - tests/ (the stand-in test copy).
+ runs/:
+   - canon/ (j2, j3), sa/ (j4);
+   - rt1, rt2, reg058, g2s5 (copies of the rule-T stage's results);
+   - k9old/;
+   - ctl/<name>/ (46 control folders);
+   - sar-* backups.
+ logs/:
+   - job-*.log, asm-*.log, ctl-*.log, ctlfix-*.log, ctl-summary.txt, ctlfix-summary.txt;
+   - sar-start.log, sar-theory.log;
+   - standin.log, mk-ctl.log, count-ref-*.log;
+   - mydiff-asm-e7r-e8.txt, DIFF-asm-rev-proposal.txt, DIFF-verdict-P6.txt.

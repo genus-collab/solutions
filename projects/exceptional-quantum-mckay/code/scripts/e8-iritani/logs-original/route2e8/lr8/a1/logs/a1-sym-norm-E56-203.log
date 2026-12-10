@@ -1,0 +1,29 @@
+[tc-launch] running a1-sym.wls with args {E56:203, 10, 480, norm, a1} under a hard limit of 540 s
+a1-sym.wls  Thu 15 Oct 2026 14:55:56  cases {{E5&E6, 203}}  n = 10 (and n + 4)  per-case limit 480 s  implementation norm  K = a1
+
+=== S0  the verbatim copy of a1's RE8   [0.9 s]
+PASS  a1-charts.wls sha256 32b0bdab94e8664fcc73cf082fbf45a6690ea9c82b09fc92a5955b510399b14f
+PASS  the definition of RE8 in a1-charts.wls (1379 characters) appears byte for byte in this script
+  a1's random coefficient draws (A, B, C, E): {4 + (5*I)/3, 5/3 + I/3, 3/4 + (3*I)/2, 3/4 + I/2}, {1/2 - (9*I)/4, 7/8 + I/2, 9/8 - (2*I)/9, 1 + (5*I)/8}
+PASS  the draws are a1's (a1-charts.log line 23): d1 = {4 + 5i/3, 5/3 + i/3, 3/4 + 3i/2, 3/4 + i/2}, d2 = {1/2 - 9i/4, 7/8 + i/2, 9/8 - 2i/9, 1 + 5i/8}
+
+=== case E5&E6 at L = 203   [2.2 s]
+  rate 1 (HAND 1), truncation 12, converged True, leading coefficient (-4*bB^3 + 9*aA^3*cC - 9*aA^2*eE)/(2*aA^2*bB^2), a monomial: False   [21.400000000000002 s, max memory 171.60000000000002 MB]
+PASS  c1 E5&E6 L = 203: the symbolic computation finished within 480 s
+PASS  c2 E5&E6 L = 203: rate with symbolic A, B, C, E = the HAND rate 1 (the lower coefficients of R - 1 vanish identically), resolved below the truncation 12, converged (n vs n + 4)
+PASS  c3 E5&E6 L = 203: the leading coefficient of R - 1 equals the HAND prediction (-4*bB^3 + 9*aA^3*cC - 9*aA^2*eE)/(2*aA^2*bB^2)
+  divisors: 5 distinct leading coefficients, e.g. Short[{1, aA, bB, bB/aA, -((aA^2*eE)/bB^3)}, 2]
+PASS  c4 E5&E6 L = 203: every divisor's leading coefficient (5 distinct, all steps, n and n + 4) is a nonzero monomial in aA, bB, cC, eE (the computation specialises at every nonzero (A, B, C, E))
+  validation against a1's RE8 at the draws (equal, common truncation in delta): d1 {True, 12}, d2 {True, 12} (n);  d1 {True, 12}, d2 {True, 12} (n + 4)
+PASS  c5 E5&E6 L = 203: the symbolic R (n and n + 4) specialised at a1's draws d1, d2 equals a1's RE8 with those numbers up to the common truncation, which lies above the rate
+
+=== controls (the check code on altered input; on the first finished case)   [24. s]
+PASS  CONTROL detected: the rate code detects a lower order: R - 1 + s^(2 rate - 1) for E5&E6 at L = 203
+PASS  CONTROL detected: the validation detects a wrong specialisation: the symbolic R at d1 against a1's RE8 at d2 (E5&E6, L = 203)
+PASS  CONTROL detected: the leading-coefficient comparison detects a wrong prediction (the prediction times 1 + aA)
+PASS  CONTROL detected: the monomial test detects a non-monomial divisor (the first recorded divisor times aA + eE)
+  wrote data/a1-sym-norm-E56-203.m
+
+=== SUMMARY   [24.1 s]
+  checks: 12 passed, 0 failed;  controls: 4 of 4 detected;  run time 24.1 s;  max memory 171.60000000000002 MB
+ALL CHECKS PASSED

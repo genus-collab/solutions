@@ -1,0 +1,136 @@
+[tc-launch] running st2-a.wls with args {20} under a hard limit of 540 s
+st2-a.wls  Wed 7 Oct 2026 11:42:10  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)   T1 = 20   controls: True
+
+--- S0  inputs and their hashes   [1. s]
+PASS  defdata file is the certified one (sha256 371b13bb...)
+PASS  C1 exact enclosure file is the assembled one (sha256 01c527bf...)
+  sha256 skeleton 6a87c23bf7d96da2b24b7d09152363065cf9a035370673ed1c6bb77838586453
+  sha256 events   cad2c1dcf78ccc7ba21cbdb371479a6d657175bc2ec7f64ee94680ae8859af05
+  sha256 corners  4c84fc0166933627077cd60eb41695a8b90e55cb1c41f5c454186718e7281c58
+  sha256 truth    625be662ee0642bd25d74eeff40d0835aaf621d775946a8a1f808e13b021a7e6
+PASS  T1 is an integer or half-integer >= 8
+
+--- S1  library sanity (numerical containment at 100 digits; NOT certificates)   [2.7 s]
+PASS  pi, log 2, log 3, log 5 enclosures contain the 100-digit values, widths < 2^-195
+PASS  phase table: rectangle k contains e^{i pi k/24} (k = 0..47), widths < 2^-190
+PASS  e^{-x} enclosures contain the 100-digit values (x = 5/2, 11/4, 6, 10, 0)
+PASS  g(z) = Log(1+z)/z enclosure contains the value at z = (3 - 2i)/40
+PASS  H_j rectangles on the point s = e^{-5} contain psi_j(10)/s^{o_j} for all eight labels
+
+--- S2  data: typed constants against the C1 file and LR7/a1's corner table; the strings   [2.7 s]
+PASS  C1 file: tracker order and corners = mine
+PASS  C1 file: levels, phases (phaseOverPi) = mine
+PASS  C1 file: log lambda*_can = l_j + i pi arg_j exactly at the arm corners (exp of the real part and the imaginary part), 2 Log(1 + sigma r) at C
+PASS  C1 file: first corrections c_b = mine (Qv -> qv, r -> rr), and g_b
+PASS  C1 file: c_b along the path (cAlongPathS) = my terms coef e^{i pi q} s^e
+PASS  o_j = (2, 1, 6, 1, 8, 10, 4, 2); every E_j has non-negative rational coefficients and exponents >= 2 g_j >= o_j
+PASS  C1 file: the ell1 Functions agree with my positions at t = 7 (60 digits; sanity of the transcription)
+PASS  LR7/a1 corner table: label, level, phaseOverPi, lambda*, c, N (= the hypothesis) and tracker index agree
+  y_j = phase + arg + 2 N_j (units of pi): {2 -> 33/8, 4 -> 29/12, 2' -> 17/8, 1 -> -67/12, 1' -> 3, 2'' -> 10/3, 3' -> 79/24, 3 -> 79/24}
+PASS  all y_j and k0 lie in (1/24) Z
+PASS  defdata: labels = mine; eight strings, in tracker order, jo = index; canonFrom = 5/4
+  T[2] k0 = 1:  (2,0) (2'',0) (1,4) (2',0) (2'',-1) (1,3) (1',-1) (1,2) (1',-2) (1,1) (1',-2) far   sides {-1, 1, -1, -1, 1, -1, 1, -1, 1, 1}
+  T[4] k0 = 1:  (4,1) (2,0) (2'',0) (1,4) (1',0) (1,3) (1',-1) (1,2) (1',-2) (1,1) (1',-2) far   sides {-1, -1, 1, -1, 1, -1, 1, -1, 1, 1}
+  T[2'] k0 = 1:  (2',1) (2'',0) (1,4) (1',0) (1,3) (1',-1) (1,2) (1',-2) (1,1) (1',-2) far   sides {-1, 1, -1, 1, -1, 1, -1, 1, 1}
+  T[1] k0 = 0:  (1,0) (1',-3) far   sides {1}
+  T[1'] k0 = 0:  (1',0) (1,4) (2'',0) (2,0) (2'',0) (1,4) (2',0) (2'',-1) (1,3) (1',-1) (1,2) (1',-2) (1,1) (1',-2) far   sides {-1, 1, 1, -1, 1, -1, -1, 1, -1, 1, -1, 1, 1}
+  T[2''] k0 = 0:  (2'',0) (1,4) (2',0) (2'',-1) (1,3) (1',-1) (1,2) (1',-2) (1,1) (1',-2) far   sides {1, -1, -1, 1, -1, 1, -1, 1, 1}
+  T[3'] k0 = 0:  (3',0) (1,4) (2',0) (2'',-1) (1,3) (1',-1) (1,2) (1',-2) (1,1) (1',-2) far   sides {1, -1, -1, 1, -1, 1, -1, 1, 1}
+  T[3] k0 = 0:  (3,0) (1,4) (2',0) (2'',-1) (1,3) (1',-1) (1,2) (1',-2) (1,1) (1',-2) far   sides {1, -1, -1, 1, -1, 1, -1, 1, 1}
+PASS  70 bends, 78 edges
+
+--- S3  LR7/b's skeleton (b-skeleton.txt) and event table (b-events.txt): parse and check against the strings   [2.7 s]
+  skeleton lines in the file's order: {1, 1', 2, 2', 2'', 3, 3', 4}
+PASS  skeleton: eight lines parsed, one per label; reordered into tracker order
+PASS  skeleton = the canonical strings: starts (label, n, corner, local lift k = n + N), every vertex (label, n, side, corner, k = n + N), edge count
+PASS  skeleton: every edge's direction (up/dn) = sign Re(B - A) at leading order, and its crossing list = the corners strictly between, in order
+  skeleton: <|crossings -> 261, vertices -> 70, types -> {{U-turn, 25}, {Cturn, 21}, {pass, 15}, {Cturn(hairpin), 7}, {Cturn(cw), 1}, {U-turn(hairpin), 1}}|>
+PASS  skeleton totals as LR7/b states: 261 crossings, 70 vertices (29 C-turns incl. 1 clockwise and 7 hairpins, 26 U-turns incl. 1 hairpin, 15 passes)
+PASS  event table: per string, the crossing events (corner, gap, direction) = the skeleton's crossing lists, in order (261 in all)
+PASS  event table: per string, the vertices with sides = the skeleton's, in order
+
+--- S4  enumeration: (B1) pairs in the Im windows (leading Im within 2 pi of the edge's leading Im range), own starts INCLUDED; (B2); (A); (B0)   [2.8 s]
+  (edge, obstacle) pairs: 1600;  by class: {{same-level@A, 254}, {far-behind, 267}, {far-beyond, 111}, {same-level@B, 238}, {crossing, 670}, {plateau@B, 29}, {plateau@A, 31}}
+  pairs whose obstacle is the string's OWN START (edges not ending at it): 28;  by class: {{crossing, 9}, {far-beyond, 6}, {far-behind, 6}, {same-level@B, 4}, {same-level@A, 3}}
+PASS  no degenerate edge (A and B of every edge have different leading Re); the own start is never an end point of an edge other than the first
+  own-start pairs inside the windows: 28 (an own start outside a window is excluded by the window lemma, S6, like every other obstacle)
+PASS  every (B1) pair has a definite expected relation and sign
+PASS  every crossing pair has exactly one skeleton entry for its corner on its edge
+PASS  every skeleton crossing entry has crossing pairs (every corner crossed has at least one lift in the window)
+PASS  all crossings regular at leading order (t-coefficient C1 != 0), and the skeleton's sides = sign C1 on all 670 crossing pairs (mismatches 0)
+  plateau pairs: 60  {{{plateau@B, fa}, 29}, {{plateau@A, fb}, 30}, {{plateau@A, c}, 1}}
+PASS  plateau pairs = the C partners: 29 C-turn vertices x 2 legs + the starts of 1 and 4 = 60, all of labels {1, 4}
+  start pairs: {{T[2] e2, (2,0), crossing, -1}, {T[2] e3, (2,0), crossing, 1}, {T[2] e4, (2,0), far-beyond, 1}, {T[4] e2, (4,1), far-behind, -1}, {T[4] e3, (4,1), same-level@B, -1}, {T[4] e4, (4,1), same-level@A, 1}, {T[4] e5, (4,1), same-level@B, -1}, {T[2'] e2, (2',1), far-behind, -1}, {T[2'] e3, (2',1), crossing, 1}, {T[2'] e4, (2',1), crossing, -1}, {T[1'] e2, (1',0), far-beyond, 1}, {T[1'] e3, (1',0), far-behind, -1}, {T[1'] e4, (1',0), far-beyond, 1}, {T[1'] e5, (1',0), far-behind, -1}, {T[1'] e6, (1',0), far-beyond, 1}, {T[1'] e7, (1',0), far-behind, -1}, {T[1'] e8, (1',0), far-behind, -1}, {T[1'] e9, (1',0), same-level@B, 1}, {T[1'] e10, (1',0), same-level@A, -1}, {T[2''] e2, (2'',0), crossing, 1}, {T[2''] e3, (2'',0), same-level@B, -1}, {T[2''] e4, (2'',0), same-level@A, -1}, {T[3'] e2, (3',0), crossing, 1}, {T[3'] e3, (3',0), far-beyond, 1}, {T[3'] e4, (3',0), crossing, -1}, {T[3] e2, (3,0), crossing, 1}, {T[3] e3, (3,0), far-beyond, 1}, {T[3] e4, (3,0), crossing, -1}}
+  hairpins (structural, turning angle pi): {{2, 9, (1,1)}, {4, 9, (1,1)}, {2', 8, (1,1)}, {1', 3, (2,0)}, {1', 12, (1,1)}, {2'', 8, (1,1)}, {3', 8, (1,1)}, {3, 8, (1,1)}}
+PASS  62 non-hairpin bends, 8 hairpins (7 at (1,1) between two visits of (1',-2); (2,0) in T[1']); skeleton sides = canonical sides
+PASS  every non-hairpin turn has T1 != 0 (no bounded turn) and sign T1 = the skeleton's side (62 of 62)
+  smallest |T1| / (|W - V| |V - P|) leading angle coefficient (angle ~ pi T1/(dL0 dL1 t)): 0.08056
+PASS  (A): 28 pairs, no tie in n_ab, definite expected signs; the pairs with y_a - y_b in 2Z are exactly (2, 2'), (4, 1), (3', 3)
+  (A) exponentially small pairs: {{2, 2', n = 1, sign -1, derived (first corrections: Im of the leading s-term, rigorous interval, -0.388229)}, {4, 1, n = 4, sign -1, derived (first corrections: Im of the leading s-term, rigorous interval, -1.03528)}, {3', 3, n = 0, sign 1, derived (first corrections: Im of the leading s-term, rigorous interval, 0.894776)}}
+PASS  (B0): C1's order by modulus {4, 1, 3, 3', 2, 2'', 2', 1'} agrees with the levels on all 27 different-level pairs; the C pair 4 < 1 also by the first corrections
+
+--- S5  the conditions and their exact normalisation   [3.1 s]
+  1746 conditions built and compiled in 2.5 s:  {{{B1, same-level@A}, 254}, {{B1, far-behind}, 267}, {{B1, far-beyond}, 111}, {{B1, same-level@B}, 238}, {{B1, crossing}, 670}, {{B1, plateau@B}, 29}, {{B1, plateau@A}, 31}, {{B2, turn}, 62}, {{A, bounded}, 25}, {{A, bounded (2pi side)}, 25}, {{A, exp-small}, 3}, {{A, exp-small (2pi side)}, 3}, {{B0, levels}, 27}, {{B0, C pair}, 1}}
+PASS  every margin compiles to an exact normalised sum of t^p s^q times polynomials in the atoms (q = 0 only with p <= 0)
+PASS  (B1) count = pairs, (B2) 62, (A) 56, (B0) 28; the keys are distinct
+  weights (k, m) of the primary relations: {{{1, 0}, 1386}, {{2, 0}, 223}, {{1, 1}, 60}, {{0, 0}, 73}, {{0, 2}, 2}, {{0, 1}, 2}}
+  largest tail exponent ratio p/q (p > 0): 0
+
+--- S6  window lemma (certified): obstacles outside the windows are off the edges for all t >= 5   [5.7 s]
+  sup_{t >= 5} |d_j| <= {2 -> 0.01024, 4 -> 0.1721, 2' -> 4.602e-7, 1 -> 0.1652, 1' -> 2.748e-9, 2'' -> 2.801e-11, 3' -> 0.00009178, 3 -> 0.01703}
+PASS  every lift outside the windows has leading Im at least 49/24 pi (> 2 pi) away from the edge's leading Im range, and 49/24 pi - 2 max_j sup|d_j| > 0 (certified); the far end has no Im deviation
+
+--- S7  certification on the half-unit pieces of [5, 20] (bisection <= 4) and on the tail box t >= 20   [5.7 s]
+  certification time 44.6 s;  boxes built: 32
+PASS  every condition is certified on every piece of [5, 20] (52380 pieces; failed pieces 0)
+PASS  for every condition the certified pieces tile [5, 20] exactly
+PASS  every condition is certified on the tail box (all t >= 20)
+PASS  every fixed-sign condition is certified with its expected relation and sign (no fallback used)
+  far pairs: relations used on the pieces and tails {{fb, 8277}, {fa, 3441}}
+  per class: number, max depth, min certified lower bound of sign*F over the pieces in [5, 6], over all pieces, and on the tail:
+    A / bounded                                25  depth 0   [5,6] 0.1309   all 0.1309   tail 0.1309
+    A / bounded (2pi side)                     25  depth 0   [5,6] 3.357   all 3.357   tail 3.403
+    A / exp-small                               3  depth 0   [5,6] 0.3813   all 0.3813   tail 0.3882
+    A / exp-small (2pi side)                    3  depth 0   [5,6] 6.196   all 6.196   tail 6.283
+    B0 / C pair                                 1  depth 0   [5,6] 3.856   all 3.856   tail 3.864
+    B0 / levels                                27  depth 0   [5,6] 0.6886   all 0.6886   tail 0.9307
+    B1 / crossing                             661  depth 0   [5,6] 2.702   all 2.702   tail 2.749
+    B1 / far-behind                           261  depth 0   [5,6] 0.007816   all 0.007816   tail 0.8875
+    B1 / far-beyond                           105  depth 0   [5,6] 1.622   all 1.622   tail 1.957
+    B1 / plateau@A                             31  depth 0   [5,6] 3.35   all 3.184   tail 3.106
+    B1 / plateau@B                             29  depth 0   [5,6] 3.2   all 3.2   tail 3.738
+    B1 / same-level@A                         251  depth 0   [5,6] 4.327   all 4.327   tail 5.848
+    B1 / same-level@B                         234  depth 0   [5,6] 4.193   all 4.193   tail 5.848
+    B2 / turn                                  62  depth 0   [5,6] 3.418   all 3.418   tail 3.699
+    B1 / crossing / own start                   9  depth 0   [5,6] 17.63   all 17.63   tail 18.1
+    B1 / far-behind / own start                 6  depth 0   [5,6] 5.638   all 5.638   tail 5.888
+    B1 / far-beyond / own start                 6  depth 0   [5,6] 5.215   all 5.215   tail 5.945
+    B1 / same-level@A / own start               3  depth 0   [5,6] 29.48   all 29.48   tail 30.98
+    B1 / same-level@B / own start               4  depth 0   [5,6] 18.19   all 18.19   tail 18.69
+  the eight smallest certified normalised margins: {{0.007816, T[3] e1 (3,0)->(1,4) / (3',-1), {5, 11/2}}, {0.1309, arg 2'',3' (m), {39/2, 20}}, {0.1309, arg 2'',3 (m), {39/2, 20}}, {0.3813, arg 2,2' (m), {5, 11/2}}, {0.6886, Re 1 - 3, {5, 11/2}}, {0.6914, T[3] e1 (3,0)->(1,4) / (3',0), {5, 11/2}}, {0.7427, Re 4 - 3, {5, 11/2}}, {0.8698, arg 4,2' (m), {5, 11/2}}}
+  foot-relation pairs whose c sign is also certified everywhere (+1/-1) or not (0): {{{far-behind, -1}, 34}, {{far-beyond, -1}, 76}, {{far-beyond, 1}, 35}, {{far-behind, 1}, 233}, {{plateau@B, 1}, 27}, {{plateau@A, -1}, 30}, {{plateau@B, 0}, 2}}
+
+--- S8  numerical sanity (NOT a certificate): C1's 400-digit roots at t = 5, 6, 8, 10, 15, 20   [63.4 s]
+PASS  CONTROL detected: the compiled-versus-direct comparison resolves a relative change 10^-25 of one coefficient (T[2] e1 (2,0)->(2'',0) / (2,-1): deviation 0 -> 1.26e-24)
+PASS  the true D_j at t = 5, 6, 8, 10, 15, 20 lie in the box rectangles (D = (ell - L t - l - i pi y)/s^o)
+PASS  at t = 5, 6, 8, 10, 15, 20, for all 1746 conditions (15012 relation values): compiled value = direct value (max rel. dev. 0), inside the box interval, and the relation used by the certificate there has the certified sign
+
+--- S9  controls (each must be detected)   [85.3 s]
+PASS  CONTROL detected: all 1368 fixed-sign conditions with the sign FLIPPED are refused on [5, 11/2] (0 accepted) and on the tail (0 accepted)
+PASS  CONTROL detected: all 378 far pairs with the foot relation REVERSED (f > 0 behind, f < l beyond; no other alternative) are refused on [5, 11/2] (0 accepted) and on the tail (0 accepted)
+PASS  CONTROL detected: with psi omitted (D = enclosure error only) none of the 64 degenerate conditions (60 plateau pairs, 3 exp-small pairs, the C pair) is certified on [5, 11/2] (0 certified)
+PASS  CONTROL detected: with the first corrections of 2 and 3 of the wrong sign, the exp-small pairs (2, 2') and (3', 3) are refused on [5, 11/2] (2 of 2)
+PASS  first corrections restored
+PASS  CONTROL detected: with the lift of 2'' shifted by one (N_2'' = 5), some of the 321 (edge, obstacle) sides involving 2'' are refused with the frozen signs (57 refused)
+PASS  N restored
+PASS  CONTROL detected: with one skeleton gap changed (T[1] edge 1, E21:0 -> E21:1), the changed expected sides (1) are all refused on [5, 11/2] (1)
+PASS  CONTROL detected: the C-turn partner relations swapped (behind <-> beyond) are refused on [5, 11/2] for all 59 (59)
+PASS  CONTROL detected: with windows of width 0 the exclusion inequality is NOT certified (min distance 1/24 pi < 2 max sup|d|)
+PASS  CONTROL detected: the tiling test detects a removed piece
+
+--- S10  data file   [88.8 s]
+  wrote <scratch>\scratchpad\e7lr3\c3-two\data\stab-two-T20.m
+
+--- SUMMARY   [89.7 s]
+  checks: 56 passed, 0 failed;  controls: 10 of 10 detected;  run time 89.7 s
+ALL CHECKS PASSED

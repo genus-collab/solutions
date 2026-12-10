@@ -1,0 +1,191 @@
+{
+  "summary": "E8 C1: bind the Stanage S_3 Levi identity (cluster/e8-lr-c1, VERIFIED) into the C1 assembly; independent check that every C1 proof used the R_3 that was proved",
+  "agentCount": 2,
+  "logs": [],
+  "result": {
+    "bind": {
+      "role": "bind",
+      "verdict": "DONE",
+      "h1Discharged": true,
+      "summary": "All four checks pass, so H1(i = 3) is discharged. The E8 C1 statement (lem:E6Iencl (a), (b) for t >= 5) is now unconditional, given only the cited inputs I1-I4.\n\n(1) The copy-back P/cluster/e8-lr-c1 is intact:\n- OUTPUT-SHA256SUMS.txt checks 15/15 and SHA256SUMS.txt checks 16/16. The shipped SHA256SUMS.txt is byte-identical to the one in tarball b9f66341.\n- levi-S3-result.m has sha256 cd790280 and logs/levi-S3.log has 66eea9aa, as pinned. VERDICT.txt says VERIFIED.\n- Every result field and log line is as required.\n- Each control log fails only its two L2 lines, both carrying their CONTROL tags. levi-S4 passed.\n\n(2) check-c1.wls, rerun from a byte copy with root = the copy-back and out = my folder: exit 0, 87 passed (70 controls), 0 failed, VERDICT VERIFIED. Its PASS/FAIL lines are identical to the cluster's run. The VERDICT.txt text is identical apart from CRLF line endings.\n\n(3) asm8-a.wls (frozen 90703e53), run from a copy in mode=bundle with the S_3 result and log bound:\n- 271 passed, 0 failed, 29/29 controls, status UNCONDITIONAL.\n- cmp-asm.wls (30 checks, 7/7 controls) compares its outputs with c1-asm's local-mode files of record. They differ exactly in the mode field (assemblyMode) and the H1 status fields: statementStatus, S3 (S3status in the compact file), and the note, statement and hypotheses texts that quote the status.\n- Every bound, t0, s0, every ell1, all of Step 5, rootCount, inputs and scripts are identical (===).\n\n(4) bind-s3.wls (64 checks, 28/28 controls) closes v-final F2. It ties:\n- the log's full script sha256 line and its input sha256 lines to the result and to the frozen pins;\n- the PASS L2 lines and the single 'wrote' line to the bundle path;\n- the log and the result to one run, by eight independent ties;\n- the sha256 in VERDICT, DONE, OUTPUT-SHA256SUMS and both check-c1.m files, and the new assembly file's S3 record.\n\nv-final's MOCK is accepted by asm8-a's own predicates (copied verbatim, which reproduces F2) and rejected by bind-s3. One development run had a setup FAIL caused by where a control file sat. I fixed the control's path, not the check.\n\n(5) REPORT.txt section 5 gives the full statement with every constant and lists the remaining cited inputs I1-I4. The Stanage run itself took 1528 s and 1.13 GB.",
+      "established": [
+        "EXACT (Stanage, Mathematica 13.2.1, bound here): the S_3 Levi identity S_3(Q,w) = w3 + R_3 holds as Laurent polynomials in w_1..w_8 over Z[Q_1..Q_8]. Full expansion of 12134 monomials (59,082,082 generated terms), difference 0 against the independently computed orbit sum, 483840 terms on both sides; levi-S3.wls cbd952ba, inputs e8-levi-3.m f28d8e18 and e8-group-data.m 4a106673; result cd790280, log 66eea9aa. Non-vacuous: with one block skipped the same comparison fails on S_3 itself (26450 terms). Regression: levi-S4 reproduces LR8/a1's S_4 identity on 13.2.1.",
+        "Copy-back verified: OUTPUT-SHA256SUMS 15/15 OK, SHA256SUMS 16/16 OK (= tarball b9f66341); VERDICT.txt VERIFIED with both sha256 equal to the files'; each control log has exactly 2 FAIL lines (the L2 lines, tagged CONTROL); levi-S4 PASSED.",
+        "check-c1.wls ea41b5a2 rerun on the copy (byte copy, out = bind/check-rerun): exit 0, 87 passed (70 controls), 0 failed, VERIFIED; PASS/FAIL lines identical to the cluster's; check-c1.m differs only in root, date, version and machine (logs/check-c1-rerun.log 144a34de).",
+        "asm8-a.wls 90703e53 mode=bundle with the S_3 pair bound: 271 passed, 0 failed, 29/29 controls, ALL CHECKS PASSED, status UNCONDITIONAL. Outputs: e8-enclosures-t5.m 6afcd0bb, e8-enclosures-compact-t5.m 120d2e87 (logs/asm8-a-bundle-S3.log d1e67f60).",
+        "cmp-asm.wls 19663615 (30 checks, 7/7 controls): against c1-asm's local files 40a067c1 and 38f9b1b0 the new files differ exactly in the mode field (assemblyMode) and the H1 status fields (statementStatus, S3/S3status, and the status-quoting note, statement and hypotheses texts). Every bound, t0, s0, s0Alt, ell1, step5, rootCount, inputs and scripts field is identical. Against c1-asm's bundle simulation only the H1 status fields differ.",
+        "bind-s3.wls 9a0e311c (64 checks, 28/28 controls; logs/bind-s3.log a50189d5) closes v-final F2. It checks the frozen pins in levi-S3.wls, asm8-a.wls, check-c1.wls, the originals and LR8/a1 REPORT. It ties the log's full script sha256 and its input lines e8-levi-3.m f28d8e18 and e8-group-data.m 4a106673 to the result and the pins. It requires both PASS L2 lines, the single wrote line at the bundle path, and eight same-run ties (monHash, five checkpoints, block plan, timings, summary, header machine and version, start time plus run time = end date, start marker). It checks the sha256 in VERDICT, DONE, OUTPUT-SHA256SUMS, both check-c1.m files and the new assembly file. v-final's MOCK is accepted by asm8-a's verbatim predicates and rejected here.",
+        "C1 for E8 (lem:E6Iencl (a), (b)) holds for every t >= 5 with s0 = 41043/500000, UNCONDITIONAL given the cited inputs I1-I4. (a) The nine sets D_b(t) are disjoint and ordered by modulus 6 < 1 < 4' < 5 < 3' < 4 < 2' < 3 < 2, each with exactly one simple root, and D = -337500 prod_b (Lambda - u_b). (b) |theta_b| <= E_b(t) <= E_b(5) < 6.08e-5, with E_b(5) = 9.02459e-6 (C-, C+), 5.75592e-5 (E2&E1), 2.04370e-5 (E4&E5), 4.15119e-9 (p8), 1.85496e-5 (E5&E6), 4.63067e-7 (p1), 2.33323e-5 (E6&E7), 6.07938e-5 (p7). Separations: level-pair slack >= 3.42054; the C pair is separated by at least (98/25) s."
+      ],
+      "openItems": [
+        "Remaining CITED inputs (not re-proved in C1): I1 Lemma 0 of LR8/a1 (F0, HAND; uses USTRUCT (A2)). I2 Disc(u(X')) = Delta(X'), i.e. lem:E8Icover (a), LR8/pl PL-E8-notes 7448dfcc Lemma 1.4 (only the direction 'a wall point gives a root'). I3 the group data 4a106673, LR8/a1's Levi forms for i != 3, and the corner table 05571af1. I4 the coefficient certificate (6d98e6c6 / 28904148, on the user's T_k data), needed only to identify D with the tracked polynomial (C2) and for the value a_9 = -337500, which (a) forces anyway.",
+        "C2: the labels, the lift integers N_b (numerically (0,8,7,7,7,8,7,7,7) in tracker order) and the link with the validated-tracker certificate at t1 in [5, 6] (the analogue of lem:E6Iencl (c)).",
+        "C3: stability for t >= 5.",
+        "Optional: fold bind-s3's L1, L2, L5 and T tests into a new frozen asm8-a version; certify the collision types at E2&E1 and p1; sharpen the node E_b; obtain a t0 below 5.",
+        "Process: post-s3/bind is in the session scratchpad and should be archived with lr8c1 (main session's job); after archiving, rerun bind-s3 from a copy, since it writes bind/controls/. Measured: Stanage was about 1.4x slower per kernel than the desktop for this workload (S_4 176.6 s against 122.5-127.7 s; S_3 1528 s), so the README's '0.76x' assumption did not hold, while the 16-27 desktop-minute projection did."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c1/post-s3/bind/REPORT.txt",
+      "checks": "check-c1 rerun: 87 passed (70 controls), 0 failed. asm8-a mode=bundle: 271 passed, 0 failed, 29/29 controls. cmp-asm: 30 passed, 0 failed, 7/7 controls. bind-s3: 64 passed, 0 failed, 28/28 controls; among them v-final's MOCK and the real control and S_4 runs are rejected, and two one-byte copies are rejected only by the sha256 binding. Shell checks: OUTPUT-SHA256SUMS 15/15 OK, SHA256SUMS 16/16 OK, diff -r against the shipped bundle shows only added outputs, and nothing under P was written. Kernel time about 25 s, one kernel at a time.",
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "Stanage about 1.4x slower per kernel than the desktop here",
+          "detail": "levi-S3 ran 1528.4 s at 2.531e-5 s per term (desktop 1.56-2.07e-5); levi-S4 ran 176.6 s against the desktop's 122.5-127.7 s. The README's '0.76x' assumption did not hold; its 16-27 desktop-minute projection and the 1-2 GB memory estimate did hold (1.13 GB)."
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "Two submission lists, one array job",
+          "detail": "lists/ holds 20261015-211302.lst and -211436.lst, but there is only one array job (11840854) and one check job (11840855). Each task ran once with no checkpoints present at its start. No effect."
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "wolframscript config warnings at the top of the Stanage logs",
+          "detail": "Four 'Failed to open configuaration file ... WolframScript.conf' lines appear before the launcher line. They are harmless and no binder counts them as FAIL lines."
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "monHash the same on 13.0 and 13.2.1",
+          "detail": "The README warned monHash might differ between versions; it is af0e4642 on both. The S_4 control difference (31453 terms) also equals the desktop's."
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "title": "The binding of record is asm8-a A0s plus bind-s3",
+          "detail": "asm8-a stays frozen (90703e53). Folding bind-s3's L1, L2, L5 and T tests into a new asm8-a version is optional."
+        },
+        {
+          "id": "N6",
+          "severity": "NOTE",
+          "title": "Scratchpad folder; bind-s3 writes controls/",
+          "detail": "Archive post-s3/bind with lr8c1. After archiving under P, rerun bind-s3 from a copy, since it writes into its own controls/ folder."
+        }
+      ]
+    },
+    "vbind": {
+      "role": "v-bind",
+      "verdict": "RIGOROUS",
+      "summary": "H1 (i = 3) is discharged: (A) and (B) both hold for every run of record. No CRITICAL or MAJOR finding; one MINOR and six NOTEs.\n\n(A) All twelve certified runs of record that load R_3 read P/work/route2e8/s0/lr/data/e8-levi-3.m (the path is fixed in their frozen libraries). Its sha256 is f28d8e18, the bytes levi-S3 proved. How each run binds it:\n- Checked at run time (6 runs): cub-a, cub-b, a3-a, a3-b, c1a4-a, steps156-a.\n- Recorded but not checked (3 runs, the ones v-att F2 named): c8n-b, c1qi-b, c1a4-b. The recorded value is computed from the same path the loader reads, and it is f28d8e18.\n- Neither checked nor recorded (3 runs): c8n-a, c1qi-a, and a3-d, which does not use R_3. For c8n-a and c1qi-a the binding is the file's last-modified date (9 Oct, before both runs) plus my re-run of their unchanged byte copies on f28d8e18, with the hash taken before and after. The re-run's check lines match the logs of record exactly.\n\nMy exact script (vbind.wls) evaluates each of the six frozen loaders verbatim on a byte copy of that file. Each builds an R_3 identical to the R_3 levi-S3 proved, both as an expression and after expanding the difference. Each also gives the term-list hash af0e4642 printed by the Stanage run. Altered copies are detected: two with one R_3 coefficient changed, one with s_3 changed, one with a non-data statement added.\n\n(B) levi-S3.wls proves S_3(Q, w) = w3 + R_3 exactly in the form Step 1 uses:\n- the same Q_k and w_j and the same arm map as Step 1's library and LR8/a1;\n- the same normalisation, s_3 = w3;\n- the orbit sum is computed from the group data 4a106673 alone, not from R_3;\n- the orbit is W(E8) omega_3 (closure under the simple reflections, checked here).\nThe Stanage log and result are one uninterrupted passing run. The skipped-block control fails only on the two L2 lines.",
+      "established": [
+        "vbind.wls (bc59edfd04b12ee6597094e194e7ac27d8e726fdfdfc3dbea5067bfd44001802), log vbind.log (23c62e2be8724bc957126c947943b458913a58b1dc355628866e055dba1ba46d): 252 passed, 0 failed, 36 of 36 controls, ALL CHECKS PASSED, 51.9 s, 312 MB.",
+        "EXACT: all six frozen R_3 loaders (c8n-lib, cub-lib, c1qi-lib, a3-lib, c1a4-lib, c1pre8-lib) were parsed from byte copies, matched to transcriptions statement for statement, and evaluated verbatim with only projDir rebound to a byte-copy mirror. Each reads P/work/route2e8/s0/lr/data/e8-levi-3.m and builds an R_3 identical to the R_3 levi-S3 proved: identical as expressions, and the expanded difference is 0. The W3 -> 1/x forms the corner code uses (RW, Rpoly, RU) are identical too.",
+        "EXACT: levi-S3's own loading code, run in 13.0 on the bundle copy of e8-levi-3.m (f28d8e18), gives the term-list hash af0e4642..., equal to the one the Stanage run (13.2.1) printed. The W3 + R_3 of every frozen loader has the same hash.",
+        "Controls, all detected: (1) two copies with one R_3 coefficient changed (a grade-2 term and a grade-56 term) are rejected by every loader comparison, by levi-S3's input check and by the hash, and the frozen run-time checks of cub, a3 and pre reject them too; (2) a copy with s_3 changed fails the s_3 = w3 check; (3) a copy with a non-data statement prepended fails the pure-data check.",
+        "Provenance: the sha256 of e8-levi-3.m is checked at run time in cub-a, cub-b, a3-a, a3-b, c1a4-a and steps156-a. It is recorded but not checked in c8n-b, c1qi-b and c1a4-b, computed from the same path the loader reads: f28d8e18 in the c8n-b and c1qi-b logs and in all nine corner files of record. It is neither checked nor recorded in c8n-a, c1qi-a and a3-d (a3-d uses no R_i).",
+        "Hash-bracketed re-runs of unchanged byte copies on f28d8e18: c8n-a (55 passed, 15 of 15 controls) and c1qi-a (65 passed, 14 of 14). Their check lines are identical to the logs of record, and P's file has the same sha256 and mtime before and after each run.",
+        "EVIDENCE (file dates, not a proof step): P's e8-levi-3.m was last modified on 9 Oct 2026 at 18:23:39, before every run of record; nothing under P is newer than my copies.",
+        "EXACT: levi-S3.wls's orbitRoot, eW, fW, gW and leviToW are identical to those in c1pre8-lib (the Step 1 library) and in a1-lib; SofQwSym is identical to a1-lib's. The Vieta identities for Step 1's three arm polynomials hold with levi-S3's map. s_3 = W3 exactly, and the omega_3 term of the orbit sum is exactly wv[3].",
+        "EXACT: the orbit side of levi-S3 uses only the group data 4a106673: the E8 Cartan matrix in project labelling, and orbitRoot[3] = W omega_3 (483840 weights, closed under s_1..s_8). Parsed dependency analysis: each orbit-side name is assigned once and refers to no Levi-side name. The Levi file is pure data, so loading it cannot redefine anything.",
+        "EXACT: the Stanage log 66eea9aa and result cd790280 are one uninterrupted run of cbd952ba on f28d8e18 and 4a106673: same hash, same machine node140, run time 1528.4 s, no resume, all 304 blocks, difference 0, both L2 lines PASS. VERDICT.txt records both sha256 values. The control run fails only on the two L2 lines (5 PASS, 2 FAIL, identity False)."
+      ],
+      "openItems": [
+        "Procedural, for the main session (not run by me; the verdict does not depend on it): re-run check-c1.wls on the copy-back, then run asm8-a.wls mode=bundle with leviS3 = P/cluster/e8-lr-c1/results/levi-S3/out/levi-S3-result.m and leviS3log = P/cluster/e8-lr-c1/logs/levi-S3.log, so that the status field of e8-enclosures-t5.m becomes UNCONDITIONAL.",
+        "Optional (F1): at packaging, add a sha256 check of the Levi file to c8n-a and c1qi-a, or adopt v-bind/rerun as their hash-bound record.",
+        "Archive LR8C1/post-s3/v-bind with the rest of lr8c1 (the scratchpad is not backed up)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8c1/post-s3/v-bind/REPORT.txt",
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "MINOR",
+          "title": "c8n-a and c1qi-a neither check nor record the Levi sha256 (v-att F2's '(their -a scripts do)' holds only for c1a4-a)",
+          "detail": "c8n-a (node Step 2/4 identities) and c1qi-a (quintic) use R_3 (leviR/RW/crOf and Rpoly/rRules) but compute no sha256 of e8-levi-3.m and print none. asm8-a checks input pins only in the corner files, which the -b runs write. a3-d also loads R_3 unchecked but uses none of it. Closed here: the path is fixed in the frozen library; the file is f28d8e18 and was last modified on 9 Oct, before both runs (evidence); runs that did check it bracket both in time; and my hash-bracketed re-runs of the unchanged byte copies reproduce their check lines exactly (rerun/logs, bracket.txt). No effect on H1."
+        },
+        {
+          "id": "F2",
+          "severity": "NOTE",
+          "title": "The three record-only runs bind correctly",
+          "detail": "c8n-b, c1qi-b and c1a4-b compute the recorded sha256 from the same path expression their loader reads (identical parsed code). The value is f28d8e18 in the c8n-b and c1qi-b logs and in enc-Cminus/Cplus, enc-E4E5/E5E6 and enc-p7. Their loaders build an R_3 identical to the proved one."
+        },
+        {
+          "id": "F3",
+          "severity": "NOTE",
+          "title": "cub and a3 corner files record the pinned sha256, not a computed one",
+          "detail": "enc-E2E1/p1/p8/E6E7 store the pin. This is sound because the same runs check the pin at run time (B0 PASS, A1 PASS)."
+        },
+        {
+          "id": "F4",
+          "severity": "NOTE",
+          "title": "The term-list hash is stable across 13.0 and 13.2.1 and ties the corners' R_3 to the Stanage expression",
+          "detail": "af0e4642... on Stanage equals the desktop 13.0 value, contrary to the README's caveat that it may differ. Every frozen loader's W3 + R_3 has this hash, independently of the file bytes."
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "levi-S3's orbit check is size plus distinctness only",
+          "detail": "This suffices because orbitRoot generates the orbit by simple reflections from omega_3 (read by hand). Closure under s_1..s_8 is now checked exactly on the same code and data, with a control."
+        },
+        {
+          "id": "F6",
+          "severity": "NOTE",
+          "title": "v-final F2 closed: the Stanage log and result are one run",
+          "detail": "Same hash, same machine node140, same run time 1528.4 s, no earlier runs, no resume; VERDICT.txt records both sha256 values and they match."
+        },
+        {
+          "id": "F7",
+          "severity": "NOTE",
+          "title": "The status flip in the C1 data files is a separate step",
+          "detail": "Re-run check-c1.wls on the copy-back, then run asm8-a mode=bundle with the Stanage result and log. Not run by me; the mathematical discharge shown here does not depend on it."
+        }
+      ],
+      "h1Discharged": true,
+      "checks": "vbind.wls bc59edfd, log vbind.log 23c62e2b: 252 passed, 0 failed, 36 of 36 controls, ALL CHECKS PASSED, 51.9 s, 312 MB. Hash-bracketed re-runs of byte copies: c8n-a 55 passed, 15 of 15 controls, 110.2 s; c1qi-a 65 passed, 14 of 14, 37.0 s. Both have check lines identical to the logs of record, and P's file kept the same sha256 and mtime. Copy-back integrity: sha256sum -c of OUTPUT-SHA256SUMS.txt 15/15 OK and of SHA256SUMS.txt 16/16 OK. Development run 1 failed because of my own bug: Cases returned and evaluated matched held code. Fixed by using FreeQ, with an added control; no check was weakened."
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Bind"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "bind S_3 into C1",
+      "phaseIndex": 1,
+      "phaseTitle": "Bind",
+      "agentId": "a57cff8abcfca54af",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792097801783,
+      "queuedAt": 1792097801759,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "bind",
+      "promptPreview": "You are the \"bind\" agent of a small workflow in a research project (genus-0 CRC for [C^2/G], type E8, Iritani form, stage 3, C1 = certified enclosures of the nine critical values for t >= 5). FIRST read the C1 brief <scratch>/scratchpad/lr8c1/BRIEF-LR8C1.txt (names and RULES, section 5: P = G:/My Dri…",
+      "promptFramed": true,
+      "lastProgressAt": 1792099079002,
+      "tokens": 353657,
+      "toolCalls": 71,
+      "durationMs": 1277218,
+      "resultPreview": "{\"role\":\"bind\",\"verdict\":\"DONE\",\"h1Discharged\":true,\"summary\":\"All four checks pass, so H1(i = 3) is discharged. The E8 C1 statement (lem:E6Iencl (a), (b) for t >= 5) is now unconditional, given only the cited inputs I1-I4.\\n\\n(1) The copy-back P/cluster/e8-lr-c1 is intact:\\n- OUTPUT-SHA256SUMS.txt checks 15/15 and SHA256SUMS.txt checks 16/16. The shipped SHA256SUMS.txt is byte-identical to the on…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "v-bind R_3 provenance",
+      "phaseIndex": 1,
+      "phaseTitle": "Bind",
+      "agentId": "a78c2abfb012b6e31",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792097801783,
+      "queuedAt": 1792097801760,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-bind",
+      "promptPreview": "You are the \"v-bind\" agent of a small workflow in a research project (genus-0 CRC for [C^2/G], type E8, Iritani form, stage 3, C1 = certified enclosures of the nine critical values for t >= 5). FIRST read the C1 brief <scratch>/scratchpad/lr8c1/BRIEF-LR8C1.txt (names and RULES, section 5: P = G:/My D…",
+      "promptFramed": true,
+      "lastProgressAt": 1792100144355,
+      "tokens": 452345,
+      "toolCalls": 76,
+      "durationMs": 2340670,
+      "resultPreview": "{\"role\":\"v-bind\",\"verdict\":\"RIGOROUS\",\"summary\":\"H1 (i = 3) is discharged: (A) and (B) both hold for every run of record. No CRITICAL or MAJOR finding; one MINOR and six NOTEs.\\n\\n(A) All twelve certified runs of record that load R_3 read P/work/route2e8/s0/lr/data/e8-levi-3.m (the path is fixed in their frozen libraries). Its sha256 is f28d8e18, the bytes levi-S3 proved. How each run binds it:\\n-…"
+    }
+  ],
+  "totalTokens": 806002,
+  "totalToolCalls": 147
+}

@@ -1,0 +1,40 @@
+[tc-launch] running e67-c.wls with args {} under a hard limit of 540 s
+e67-c.wls   Fri 16 Oct 2026 04:57:39   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+
+=== C1  the top, |lam| > 1   [5.2 s, 132 MB]
+PASS  C1: |lam| = |u|^3 |u - 1| <= R^3 (R + 1) <= (R + 1/4)^4 with R = |u| ((R + 1/4)^4 - R^3 (R + 1) = (3/8) R^2 + R/16 + 1/256 >= 0), so |u| >= |lam|^(1/4) - 1/4
+PASS  C1: w - 1/4 = -1/(4 (4u - 3)) and |4u - 3| >= 4|u| - 3 >= 4 |lam|^(1/4) - 4 > 0 for |lam| > 1, so |w - 1/4| <= 1/(16 (|lam|^(1/4) - 1))
+PASS  C1: y^(1/4) Dtop(y) = (1/16)/(1 - y^(-1/4)) is non-increasing in y > 1 (derivative in Y = y^(1/4) is -(1/16)/(Y - 1)^2 < 0)
+PASS  CONTROL detected: C1: with the A2 limit 1/3 in place of 1/4 the top deviation does not vanish: w - 1/3 -> -1/12 as u -> oo
+
+=== C2  the bottom, |lam| <= lam0   [5.2 s, 133 MB]
+PASS  C2: mu0^3 = lam0
+PASS  C2: big root: for |lam| <= 1/64, T(u) = 1 + lam/u^3 maps |u - 1| <= (11/10)|lam| into itself ((1 - rho1 lam0)^3 >= 1/rho1) and |T'| = 3|lam|/|u|^4 <= 3 lam0/(1 - rho1 lam0)^4 < 1
+PASS  C2: small roots: for |lam| <= 1/64 and each cube root z of -lam, T(u) = z (1 - u)^(-1/3) maps |u| <= (6/5)|lam|^(1/3) into itself (rho3^3 (1 - rho3 mu0) >= 1) and |T'| <= (mu0/3)(1 - rho3 mu0)^(-4/3) < 1
+PASS  C2: the four roots are distinct: |u| <= rho3 mu0 = 3/10 < 1/2 gives Re(1 - u) > 0, so |arg (1 - u)^(-1/3)| < pi/6 and the three small roots lie in disjoint sectors about the cube roots of -lam; the big root lies in |u - 1| <= rho1 lam0 < 1/4
+PASS  C2: |w1| = |u1 - 1|/|4 u1 - 3| <= rho1 |lam|/(1 - 4 rho1 |lam|) <= C1 |lam|, C1 = 176/149; |w_k - 1/3| = |u_k|/(3 |4 u_k - 3|) <= C3 |lam|^(1/3), C3 = 2/9
+PASS  CONTROL detected: C2: rho3 = 11/10 is too small (the small-root self-map fails)
+PASS  CONTROL detected: C2: lam0 = 1/8 is too large for rho3 = 6/5 (the small-root self-map fails at mu0 = 1/2)
+
+=== C3  the consequence along horizontal rays   [5.2 s, 133 MB]
+PASS  C3: integral of e^{(a - r) x} over [0, oo) is 1/(r - a) for a < r (top), of e^{(a + r) x} over (-oo, 0] is 1/(r + a) for a > -r (bottom)
+PASS  C3: top: with Y = y^(1/4) > 1 and ex = e^{x/4} >= 1, Dtop(y e^x) e^{x/4}/Dtop(y) = (Y - 1)/(Y - 1/ex) <= 1, i.e. Dtop(y e^x) <= Dtop(y) e^{-x/4} (x >= 0); bottom: D = C y^r gives D(y e^x) = D(y) e^{-r |x|} for x <= 0; so the deviation of the ray integral against e^{hbar ell} is <= |e^{hbar ell0}| |N| D(|lam(ell0)|)/(r -+ Re hbar): finite for -1/3 < Re hbar < 1/4
+
+=== C5  the root bounds used for the Phi terms   [6.9 s, 172 MB]
+PASS  C5: (1 + Y)^3 Y - Y^4 = Y + 3 Y^2 + 3 Y^3 >= 0, so |u| > 1 + |lam|^(1/4) is impossible (|u|^3 |u - 1| >= |u|^3 (|u| - 1) > (1 + Y)^3 Y >= Y^4 = |lam|); and |u| < 1 gives |lam| <= 2 |u|^3: min|u| >= min(1, (|lam|/2)^(1/3))
+PASS  C5 (sanity, NOT part of the proof): both root bounds hold at 80 sample points
+
+=== C6  the E8 corner form on the E6&E7 chart   [7.2 s, 173 MB]
+PASS  C6: the corner part sum_k kappa_k dlog u_k has kappa_1..kappa_4 = (a6 - 3a7/4, a5 - a6 + a7/4, a4 - a5 + a7/4, -a4 + a7/4), summing to 0: slope 0 at the top (all w_k -> 1/4)
+PASS  C6: at the bottom (one w -> 0, three w -> 1/3) the slope is (1/3)(sum of the three small kappa) = -kappa_big/3, for each choice of the root near 1
+  E8 note: the E6&E7 region of workflow 5 is bounded (between the band at 203 -> 206 and the handover to p7); the tails enter only through the model
+  integrals over the full horizontal rays (lem:E6Isplit), whose parts outside the region are bounded by C3 with D = Dtop (|lam| > 16: Dtop <= 1/(8 |lam|^(1/4)))
+  and D = C1 |lam|, C3 |lam|^(1/3) (|lam| <= 1/64); the splitting strip is -1/3 < Re hbar < 1/4, as at E7's p6.
+
+=== C4  numerical sanity (NOT part of the proof)   [7.2 s, 173 MB]
+  max ratio of the observed deviation to the bound: top 0.9838398833844647562`4., bottom big root 0.9522503563354792004`4., bottom small roots 0.8873793510247587247`4.
+PASS  C4 (sanity): the observed densities satisfy the bounds at 112 sample points
+
+=== SUMMARY   [7.5 s, 174 MB]
+  checks: 18 passed, 0 failed;  controls: 3 of 3 detected;  run time 7.5 s;  max memory 174 MB
+ALL CHECKS PASSED

@@ -1,0 +1,77 @@
+[tc-launch] running c1q-a.wls with args {} under a hard limit of 540 s
+c1q-a.wls  Wed 7 Oct 2026 09:13:09
+
+=== A0  the input data (LR7/a1/data/e7-levi.m, orbit data)   [1.5 s]
+PASS  A0: R_i (W3 -> 1/Uu) is a polynomial in (a1, a2, b3, b2, b1, g, Uu, Q1..Q7) with integer coefficients, i = 1..7
+PASS  A0: numbers of monomials of R_1..R_7 are 11, 95, 462, 161, 41, 6, 31 (as LR7/a1 REPORT (a))
+PASS  A0: every monomial of every R_i contains Q3 to a positive power
+PASS  A0: the grade-0 parts are s = (a1, a2, w3, b3, b2, b1, g)
+PASS  A0: orbit sizes 126, 2016, 10080, 4032, 756, 56, 576; omega_i - omega >= 0 in root coordinates on every orbit (so sigma_i is a polynomial in Q)
+PASS  A0: sigma_i - 1 is a polynomial in Q with positive integer coefficients and no constant term (i = 1..7)
+PASS  A0: S_i(Q, w) (orbit sums, exact) = s_i + R_i(base, 1/w3, Q) at a random rational point (w, Q), i = 1..7, with the arm variables e, f, g of LR7 (b)
+PASS  CONTROL detected: A0: the same identity with R_3 perturbed by Q3 Uu fails
+
+=== A1  the frame on the quartic arm   [3.3 s]
+PASS  A1: alpha_j = sum_k Cart[j,k] omega_k (fw = Cart^-1) and the torus point with prescribed w_j exists (x' - x = Cart . log w)
+PASS  A1: with w4 = f1 f2 f3/(Q6^2 Q5), w5 = f1 f2/Q6, w6 = f1 and f4 = Q6^3 Q5^2 Q4 w3/(f1 f2 f3): e^{<a4,X'>} = f3/f4, e^{<a5,X'>} = f2/f3, e^{<a6,X'>} = f1/f2
+PASS  A1: the arm variables of these w's are the f's: w6 = f1, Q6 w5/w6 = f2, Q6 Q5 w4/w5 = f3, Q6 Q5 Q4 w3/w4 = f4 (LR7 conventions)
+PASS  CONTROL detected: A1: the alpha_4 monomial without the factor 1/Q4 is not f3/f4
+PASS  A1: at mu = b1 v the quartic is b1^4 P(v), P = v^4 - v^3 + al2 v^2 - al3 v + bf, al2 = Q6 b2/b1^2, al3 = Q6^2 Q5 b3/b1^3, bf = Q6^3 Q5^2 Q4 w3/b1^4
+PASS  A1: with al2 = Q6 B2/B1^2 and k5 := Q5 B3 B1/B2^2: al3 = k5 al2^2 and k5^2 al2^3 = Q5^2 Q6^3 B3^2/(B2 B1^4)
+
+=== A2  E4&E5: the wall map and the factorisation   [3.3 s]
+PASS  A2: bf = Q6^3 Q5^2 Q4 w3/B1^4 with 1/w3 = Q4 nu, nu = 4 B2/(B3^2 D), equals k5^2 al2^3 D/4 (al2 = Q6 B2/B1^2, k5 = Q5 B3 B1/B2^2; D opaque)
+PASS  CONTROL detected: A2: the same with nu = 4 B2/(B3 D) (a wrong power of B3) fails
+PASS  A2: P(v) - (v^2 - (1 - Sp) v + PP)(v - Sp/2)^2 = (al2/sigp) G1res v^2 identically (al3 = k5 al2^2, bf = k5^2 al2^3 D/4, PP = al2 D/sigp^2), where G1res = sigp (1 - X) - 1; so at a fixed point (sigp = 1/(1 - X)) P has the double root Sp/2
+PASS  A2: the coefficient identities behind it: v^3: -(1 - Sp) - Sp = -1; v^1: (1 - Sp) Sp^2/4 + PP Sp = k5 al2^2 (= al3); v^0: PP Sp^2/4 = bf (identically)
+PASS  A2: sum and product of the two other roots: they are the roots of v^2 - SS v + PP, SS = 1 - Sp (so v1 + v2 + 2 (Sp/2) = 1)
+PASS  CONTROL detected: A2: with 1/4 in place of 3/4 in the sigp-equation the factorisation identity fails
+PASS  A2: at k5 -> 0: D = sig - k5 sig^3/4 + O(k5 al2), and for sig = 1 + (3/4) k5: D = 1 + k5/2 + O(k5^2) (orientation)
+
+=== A3  E5&E6: the wall map, the deflation and the A2 double root   [3.3 s]
+PASS  A3: bf = Q6^3 Q5^2 Q4 w3/B1^4 with 1/w3 = Q4 Q5^2 nu, nu = B1^2/(B2^3 bh), equals bh al2^3
+PASS  A3: P(vB) = -al2 F1res identically (al3 = k5 al2^2, bf = bh al2^3, vB = 1 - al2 mu), F1res = mu vB^3 - (vB^2 - k5 al2 vB + al2^2 bh): so the mu-equation says P(vB) = 0
+PASS  A3: P(v) - (v - vB)(v^3 - (1 - vB) v^2 + c1 v + c0) = (P(vB)/vB) v identically, c1 = al2 - vB (1 - vB), c0 = -bf/vB (the deflation, valid at P(vB) = 0)
+PASS  A3: at v = (1 - vB) y: v^3 - (1 - vB) v^2 + c1 v + c0 = (1 - vB)^3 (y^3 - y^2 + al'' y - be'), al'' = c1/(1 - vB)^2, be' = -c0/(1 - vB)^3
+PASS  A3: be' = bh/(vB mu^3) identically, and al'' - alp = -F1res/(al2 vB^2 mu^2) identically (so al'' = alp at a fixed point)
+PASS  A3: with s^2 = 1 - 3a and b_+(a) = (9a - 2 - 2 s^3)/27 = (1 - 3 s^2 - 2 s^3)/27: y^3 - y^2 + a y - b_+(a) = (y - (1+s)/3)^2 (y - (1-2s)/3) (identity in s)
+PASS  CONTROL detected: A3: with b_- = (1 - 3 s^2 + 2 s^3)/27 (the other branch) the double root is (1 - s)/3, not (1 + s)/3
+PASS  A3: hence at a fixed point P(v) = (v - vB)(v - (1 - vB) y_d)^2 (v - (1 - vB) y_3), y_d = (1 + s')/3, y_3 = (1 - 2 s')/3 (product of the identities above; checked here as one identity in (vB, s'), with a = (1 - s'^2)/3 and P from its roots)
+
+=== A4  b_+-(a), h(a) = 4 b_-(a)/a^2 and its tail bound   [3.3 s]
+PASS  A4: disc_y(y^3 - y^2 + a y - b) = -(27 b^2 + (4 - 18 a) b - a^2 + 4 a^3)
+PASS  A4: b_-+ = (9a - 2 +- 2 (1 - 3a)^(3/2))/27 are the two roots in b
+PASS  A4: b_+ = -4/27 + (2/3) a - b_-
+PASS  A4: h(a) = 4 b_-(a)/a^2 = sum_{k>=2} (8/27)|binom(3/2,k)| 3^k a^(k-2): Taylor coefficients to order 20 agree
+PASS  A4: h = 1 + a/2 + (9/16) a^2 + ...
+PASS  A4: binom(3/2,k) (-1)^k > 0 for 2 <= k <= 60 (two positive factors 3/2, 1/2, then k - 2 negative ones), so h has positive coefficients
+PASS  A4: binom(3/2,k+1)/binom(3/2,k) = (3/2 - k)/(k + 1) of modulus < 1 for k >= 2 (exact for k = 2..60; the general k is the standard recursion, |3/2 - k| < k + 1)
+PASS  A4: (8/27)|binom(3/2,4)| 3^4 = 9/16, hence |H2(a)| = |h - 1 - a/2| <= (9/16) sum_{k>=4} 3^(k-4) |a|^(k-2) = (9/16)|a|^2/(1 - 3|a|) for |a| < 1/3
+PASS  A4: numerical sanity of the H2 bound at a = 1/100, 1/10, 3/10 (sampled, not a proof)
+PASS  CONTROL detected: A4: the other root b_- does not satisfy b(0) = -4/27 (b_-(0) = 0): the branch matters
+PASS  A4: the principal square root: for |x| < 1 and s = sqrt(1 - x) (principal), s - 1 = -x/(1 + s) (identity) and Re s > 0, so |s - 1| <= |x| and 2 - |x| <= |1 + s| <= 2 + |x|
+
+=== A5  the value identities den_b (rho_b - 1) = num_b   [3.3 s]
+PASS  A5 E4&E5: lambda = Q4 lambda_C = Q4 (sigma_3 - R_3) - 1/nu
+PASS  A5 E4&E5: (rho - 1) B2 (1 + c) = B3^2 D - 4 Q4 B2 (sigma_3 - R_3) - B2 (1 + c), c = -2 Q4 - Q5/2, lambda* = -1/4
+PASS  CONTROL detected: A5 E4&E5: with the wrong scale M = Q4 Q5 the identity fails
+PASS  CONTROL detected: A5 E4&E5: with lambda* = +1/4 the identity fails
+PASS  A5 E5&E6: lambda = Q4 Q5^2 lambda_C = Q4 Q5^2 (sigma_3 - R_3) - B2^3 bh/B1^2
+PASS  A5 E5&E6: (rho - 1) B1^2 (1 + c) = (27/4) Q4 Q5^2 B1^2 (sigma_3 - R_3) - (27/4) B2^3 bh - B1^2 (1 + c), c = -3 Q5/2 - 2 Q6/3, lambda* = 4/27
+PASS  CONTROL detected: A5 E5&E6: with lambda* = -4/27 the identity fails
+PASS  A5: |Log(1 + z)| <= sum_k |z|^k/k = -log(1 - |z|) <= |z|/(1 - |z|) for |z| < 1 (termwise: 1/k <= 1); exact check of the termwise inequality for k <= 50
+
+=== A6  the corner data against LR7/a1/e7-corners.m   [3.3 s]
+  E4&E5: <|label -> 3', model -> A1, varpi -> {4, 8, 12, 10, 6, 3, 6}, level -> 104, phaseOverPi -> -137/24, lamStar -> -1/4, logLamStarCan -> I*Pi - Log[4], c -> -2*Qv[4] - Qv[5]/2, g -> 3, remainderLeading -> -2*r^2*Qv[4], N -> 4|>
+  E5&E6: <|label -> 2', model -> A2, varpi -> {4, 8, 12, 10, 8, 3, 6}, level -> 110, phaseOverPi -> -47/8, lamStar -> 4/27, logLamStarCan -> -Log[27/4], c -> (-3*Qv[5])/2 - (2*Qv[6])/3, g -> 5, remainderLeading -> (-3*Qv[4]*Qv[5])/2, N -> 4|>
+PASS  A6: omega_3 = (4, 8, 12, 9, 6, 3, 6) in root coordinates
+PASS  A6 E4&E5: label 3', model A1, varpi = (4,8,12,10,6,3,6) = omega_3 + alpha_4 (M_p = Q4), level <varpi, d> = 104, phase -2 pi <varpi, marks>/48 = -137 pi/24
+PASS  A6 E4&E5: lambda* = -1/4, log lambda*_can = -log 4 + i pi, c = -2 Q4 - Q5/2, g = 3, remainder leading -2 Q3 Q4 (r^2 = Q3)
+PASS  A6 E5&E6: label 2', model A2, varpi = (4,8,12,10,8,3,6) = omega_3 + alpha_4 + 2 alpha_5 (M_p = Q4 Q5^2), level 110, phase -47 pi/8
+PASS  A6 E5&E6: lambda* = 4/27, log lambda*_can = log(4/27), c = -3 Q5/2 - 2 Q6/3, g = 5, remainder leading -3 Q4 Q5/2
+PASS  A6: along the path Q_k = e^{2 pi i marks_k/48} s^(2 dd_k): Q4 = e^{i pi/8} s^4, Q5 = e^{i pi/12} s^6, Q6 = e^{i pi/24} s^8 (marks = (2,3,4,3,2,1,2))
+PASS  CONTROL detected: A6: the E4&E5 level is not that of E2&E1 (103): the two A1 corners with the same phase are separated by their levels
+
+=== SUMMARY   [3.4 s]
+  checks: 55 passed, 0 failed;  controls: 10 of 10 detected;  run time 3.4000000000000004 s
+ALL CHECKS PASSED

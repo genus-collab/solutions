@@ -1,0 +1,131 @@
+[tc-launch] running d8n-b.wls with args {8, 1/16, 1/16, out} under a hard limit of 540 s
+  code: d8n-lib.wl cff79d644e680e2baf691e7e4c563723821fc08a86cfcf75b5efdd4a0f716bb7;  d8n-b.wls 4e26cf3c54dba195e1a50a11cea5083a1cf61766e554fd533012b9cf5c976d3f
+d8n-b.wls   Sat 17 Oct 2026 20:27:33   tD = 8   c1 = 1/16   c2 = 1/16   rho = 1/100   Lam0 = 2   nu0 = 1001/1000   nCap = 40   mode: out
+  constants: Lipschitz target 1/1000, tail constant 67/25, offset target 1/2, wall-point control factor 1/4
+
+=== B0  eB >= e^{-tD/2} >= eL, and the capped majorants   [2.1 s, 107 MB]
+  eB = 18317/1000000 = 0.018317`10.;  eL = 9157819/500000000;  e^{-tD/2} = 0.01831563888873418029371802127324124221`12.
+PASS  B0: e^{-tD/2} < eB (partial sum of the exponential series exceeds 1/eB, all terms positive)
+PASS  B0: eL <= e^{-tD/2} (eL <= 1/(rational upper enclosure of e^{tD/2})) and eL < eB
+PASS  CONTROL detected: B0: eB - 2/10^6 is not certified (the certificate can fail)
+  majorant sizes (terms): Mj {6, 15, 18, 14, 12, 6, 9}, M3 22, M3rest 21   [23.8 s, 287 MB]
+PASS  B0: all majorants Mj, Lj, M3, M3rest are polynomials in (ep, YY), and sdev, sdev3, sdev3p, hs polynomials in ep, with non-negative rational coefficients
+PASS  B0b: the capped majorants dominate the uncapped ones on 0 < ep <= eB (exact coefficient comparison: sdev, sdev3, sdev3p, hs, Mj, M3, M3rest)
+PASS  CONTROL detected: B0b: the cap of sigma_3's tally lowered by 10% at ep^nCap fails the dominance test
+
+=== B1  the base map: self-map and contraction for |w3| >= c1 e^{-t/2}   [24.7 s, 287 MB]
+  sup |Psi_j - 1| on the polydisc, |w3| >= c1 e^{-t/2}, t >= tD (a1, a2, b4, b3, b2, b1, g): {1.126e-7, 4.369e-4, 1.466e-7, 3.356e-4, 3.357e-4, 3.356e-4, 4.907e-11}
+  Lipschitz rows (sum_l sup |dR_j/du_l|): {2.236e-11, 3.009e-4, 1.010e-7, 3.387e-11, 1.137e-14, 2.517e-18, 2.236e-11}
+PASS  B1: every majorant (|sigma_j - 1| + sup |R_j|, and the Lipschitz rows) at |w3| = c1 ep is a polynomial in ep with non-negative rational coefficients and non-negative exponents (so the values at eB bound all t >= tD and all |w3| >= c1 e^{-t/2})
+PASS  B1: Psi maps the polydisc {|u_j - 1| <= 1/100} into {|u_j - 1| <= rhoStar}, rhoStar = 4.369e-4 < 1/100, for all |w3| >= c1 e^{-t/2}, t >= tD
+PASS  B1: Psi is a contraction in the max norm with Lipschitz constant <= 3.009e-4 (< 1/1000)
+PASS  B1: the base data at X' = X (w3 = 1), u(1), lie in the polydisc: max |u_j(1) - 1| <= 3.357e-4 < 1/100 (so the fibre's base data along every path in the chart from X' = X are the fixed point u(w3))
+  leading forms at fixed |w3| (YY = 1/|w3|): |u_j - sigma_j| <= {(10201*ep^8)/(10000*zz), (1030301*ep^4)/(1000000*zz), (1030301*ep^6)/(1000000*zz), (1030301*ep^8)/(1000000*zz), (1030301*ep^10)/(1000000*zz), (10201*ep^12)/(10000*zz), (10201*ep^8)/(10000*zz)}
+
+=== B2  node 3: the upper root for |lambda_C| >= Lam0, and its derivative   [24.7 s, 287 MB]
+  nuLow (any chart root) <= 1.30228799976745302589822833000271964922`10.;  nu(Lam0) <= 1.00068164997325616052873587914777081077`10.;  refined bound for a chart root at |lambda_C| >= Lam0: 1.00083107142977332090218934150395122567`10.;  contraction constant kappa <= 1.385e-3
+PASS  B2: monotonicity: nuLow - 1, nu(Lam0) - 1, the refined bound - 1 and kappa are polynomials in ep with non-negative coefficients and exponents
+PASS  B2: every root of the node-3 equation in the chart (|w3| >= c1 e^{-t/2}) has |w3 + lambda_C| <= nuLow, and for |lambda_C| >= Lam0 = 2 it lies in the disc D = {|w3 + lambda_C| <= nu0 = 1001/1000} (refined bound <= nu0)
+PASS  B2: the map Z -> sigma_3 - lambda_C - R_3(u(Z), 1/Z) sends D into itself (nu(Lam0) <= nu0) and contracts with kappa = 2 M_3(2/Zmin)/Zmin <= 1/2 (Cauchy on discs of radius |Z|/2 >= Zmin/2 >= c1 e^{-t/2}); so for |lambda_C| >= 2 the node-3 equation has exactly one root in the chart (the upper root)
+  at |lambda_C| = Lamw = 4: q = 0.2501127224503318794`8., p = 1.537e-4;  Kw = Lamw Dw(Lamw) = 1.3353654947811847211`8.
+PASS  B2: monotonicity of the derivative bound in ep: nu(Lamw) - 1 and p(Lamw) are polynomials in ep with non-negative coefficients and exponents
+PASS  B2: |dlog w3/dlog lambda_C - 1| <= Kw/|lambda_C| with Kw = 1.33537 for |lambda_C| >= 4, all t >= tD (q, p < 1)
+  nu(e^{t/2}) <= 1.00034207467071044595765971137921366316`10. for all t >= tD (E6: 1.00035; E7: 1.000342)
+PASS  B2: for |lambda_C| >= e^{t/2}: |w3 + lambda_C| <= nu(e^{t/2}) <= 1.00035 (the E6 constant), all t >= tD
+  nu(|lambda_C|) leading: 1 + ep^4 + ep^2*(1 + 1030301/(1000000*(-1001/1000 + LL)))
+
+=== B3  the node chart: c1 e^{-t/2} <= |w3| <= c2 e^t   [24.7 s, 287 MB]
+PASS  B3: DeltaBar is a polynomial in (ep, 1/|w3|) with non-negative coefficients (non-increasing in |w3|), and DeltaBar(c1 ep)/ep^3 is a polynomial in ep with non-negative coefficients and exponents: |Delta_C(w3)| <= DeltaBar(|w3|) <= KDelta e^{-3t/2} for all |w3| >= c1 e^{-t/2}, t >= tD
+  KDelta = 20.862`6.;  DeltaBar at |w3| = c1 ep, ep, 1, 1/ep (t = tD, ep = eB): {1.282e-4, 6.378e-6, 2.253e-7, 1.147e-7}
+  DeltaBar leading at fixed |w3|: ep^4*(1 + zz^(-1))
+  coefficient bounds: v2 {0, (10100*ep^2*zz)/9801, (1000000*ep^8*zz^2)/970299};  v4 {0, (10100*ep^4*zz)/9801, (1010000*ep^10*zz^2)/970299, (101000000*ep^18*zz^3)/96059601, (10000000000*ep^28*zz^4)/9509900499};  v8 {0, (10000*ep^6*zz)/9801}
+PASS  B3: the coefficient bounds of beta2, beta4, beta8 are the majorants of the symbols beta2Sym, beta4Sym, beta8Sym
+  {map, radius, image/radius at the top end, Lipschitz, ok}: {{v2, 0.069194654`6., 0.9999990656821722148`6., 7.434e-2, True}, {v4, 0.000021609739`6., 0.9999989854522450679`6., 2.161e-5, True}, {v8, 7.1783966`6.*^-9, 0.9999989958178579545`6., 7.178e-9, True}, {v1, 1.3174172`6.*^-7, 0.99999893440148466`6., 1.240e-7, True}, {v5, 0.00034934271`6., 0.9999989792926243461`6., 3.495e-4, True}}
+  coefficient bounds: v1 {(5000000000000*ep^6*zz)/4561411598073, (60599697*ep^4)/55000000};  v5 Short[{(10100000000000000*ep^6*zz)/9800788202948061 + (1010000000000000000000000000000*ep^14*zz^2)/970257064636827100323752158179 + (100000000000000000000000000000000000000000000*ep^24*zz^3)/96053373665854841843672277472856745444377181, (10201220440947539*ep^2)/9801000000000000 + (1020122044094753900*ep^10*zz)/970278032091858039 + (101002182583639000000000000000000*ep^20*zz^2)/96055449399045882932051463659721, (1030345529552533683464278714421*ep^6)/970299000000000000000000000000 + (10201440886658749341230482321*ep^16*zz)/9605752517709394586100000000, (1030367795050507130503967086099841893346119*ep^12)/960596010000000000000000000000000000000000}, 5]
+PASS  B3: the arm maps for v2 = w2/a2 (cubic), v4 = w4/b4 (quintic recursion), v8 = w8/g (quadratic), and v1 = w1/a1, v5 = w5/b3, map their discs into themselves and contract, for all c1 e^{-t/2} <= |w3| <= c2 e^t, t >= tD (coefficient bounds polynomials in (ep, |w3|) with non-negative coefficients; at |w3| = c2 e^t polynomials in ep with non-negative exponents)
+PASS  B3: LBar monotonicity: the base arguments M_j/(1 - sdev_j) at |w3| = c1 ep and the arm arguments x2, x4, x8 at |w3| = c2 e^t are built from polynomials in ep with non-negative coefficients and exponents (base parts non-increasing, arm parts non-decreasing in |w3|)
+  arguments of ups at the range ends (t = tD): base (a2, b4, g) {1.013e-4, 3.399e-8, 1.129e-11}, arms (v2, v4, v8) {6.919e-2, 2.161e-5, 7.178e-9}
+PASS  B3: validity of the logarithm bounds: every argument of ups is <= 1/2 on the whole range, all t >= tD
+PASS  B3: t-independent bound: |L - L0| <= LBar <= LBarSup := 0.0744615 on the whole range c1 e^{-t/2} <= |w3| <= c2 e^t, all t >= tD (base parts at the lower end plus arm parts at the upper end)
+  LBar at |w3| = c1 ep, ep, 1, 10, 1/(16 delta), c2/delta (t = tD): {1.018e-4, 1.314e-5, 3.718e-4, 3.730e-3, 7.436e-2, 7.436e-2}
+  LBar leading at fixed |w3|: (5050000000000*ep^2*zz)/4561411598073 + ep^4*(1030301/(1000000*zz) + (10100000000000000*zz)/9800788202948061 + (25502500000000000000000000*zz^2)/20806475767034879697313329)
+  at the top end (t = tD): |e3/e2| <= 7.434e-2, |f5/f4| <= 2.162e-5, |lamEx_p8| <= 7.178e-9;  |lamEx_{E2&E1}| <= 8.676e-2, |lamEx_{E4&E5}| <= 2.162e-5
+PASS  B3: the A1 parameters of the three arms at the bottom are bounded on the whole range (|e3/e2| < 1/10, |f5/f4| < 1/10 at the top end; monotone)
+  at X' = X: |v_j(1) - 1| <= {1.126e-7, 3.356e-4, 1.126e-7, 3.357e-4, 3.777e-11} against the radii {1.317e-7, 6.919e-2, 2.161e-5, 3.493e-4, 7.178e-9}  (v1, v2, v4, v5, v8)
+PASS  B3: at X' = X the true arm data v_j(1) = 1/u_j(1) lie in their discs (|v_j(1) - 1| <= tau_j, all t >= tD), so the continuation from X' = X identifies the arm data with the fixed points on the whole chart
+
+=== B3r  the first correction of Delta_C: |Delta_C(w3) + Q3 y1/w3| <= DeltaBar1(|w3|), y1 = Q2 + Q4 + Q8   [24.9 s, 287 MB]
+PASS  B3r: Csym and Dsym have non-negative integer coefficients (19 monomials in Dsym, each containing an N-factor)
+PASS  B3r: rest248 (>= |sigma2 sigma4 sigma8 - 1 - y1|) is a polynomial in ep with non-negative coefficients and ep-order >= 4; DeltaBar1 a polynomial in (ep, 1/|w3|) with non-negative coefficients
+PASS  B3r: DeltaBar1(c1 ep)/ep^4 is a polynomial in ep with non-negative exponents: |Delta_C + Q3 y1/w3| <= DeltaBar1(|w3|) <= K1Delta e^{-2t} for all |w3| >= c1 e^{-t/2}, t >= tD
+  K1Delta = 265.14`6.;  DeltaBar1 at |w3| = c1 ep, ep, 1 (t = tD): {2.985e-5, 2.307e-7, 1.127e-7};  |Q3 y1/w3| <= 9.836e-5 at |w3| = c1 ep
+  DeltaBar1 leading at fixed |w3|: ep^4 + ep^6*(1 + 1030301/(1000000*zz^2) + zz^(-1))
+
+=== B4  Cauchy bounds (radius 1/2 in log w3)   [25. s, 287 MB]
+PASS  B4: e^{1/2} <= 33/20 (rational enclosure), so a disc of radius 1/2 in log w3 about |w3| = z lies in 20 z/33 <= |w'| <= 33 z/20
+  for (33/20) c1 e^{-t/2} <= |w3| <= (20/33) c2 e^t:  |dDelta_C/dlog w3| <= 2 DeltaBar(20|w3|/33),  |d(L - L0)/dlog w3| <= 2 (LBarBase(20|w3|/33) + LBarArms(33|w3|/20))
+PASS  B4: the Cauchy range is non-empty for all t >= tD
+
+=== B4c  the alpha_3-wall points (the critical points of the node) in the chart   [25. s, 287 MB]
+  |L0| <= 3.359e-4;  |L - L0| on 1/2 <= |zeta| <= 2: <= 2.628e-5;  on the whole chart |L| <= 0.074797350573`6.;  eta = e^{lCrit} - 1 <= 3.622e-4;  |T'| <= 5.260e-5
+PASS  B4c: monotonicity: |sigma2 sigma4 sigma8 - 1| <= s248M, and the arguments of the L parts at |w3| = ep/2 (base) and |w3| = 2 ep (arms), are polynomials in ep with non-negative coefficients and exponents (ups increasing)
+PASS  B4c: every alpha_3-wall point in the chart has 1/2 <= |zeta| <= 2 (e^{lAll/2} <= 2) and the annulus 1/2 <= |zeta| <= 2 lies in the chart (c1 <= 1/2, 2 e^{-t/2} <= c2 e^t)
+PASS  B4c: the map T = pm e^{L/2} sends D_pm = {|zeta -+ 1| <= eta} into itself and contracts (|T'| < 1/2): exactly one alpha_3-wall point zeta_pm in each D_pm, none elsewhere in the chart, |zeta_pm -+ 1| <= eta = 3.622e-4, all t >= tD
+  K0 = 1.0006715881990360416`6., K1 = 4.2769602364198830658`6., K = 1.0793487449757863354`6.;  Keta = 1.07974`6.
+PASS  B4c: the wall-point shift scales with delta: |zeta_pm -+ 1| <= Keta e^{-t} with Keta = 1.07974 for all t >= tD (monotonicity of s248M/ep^2 and of the l1 arguments/ep^3 checked)
+  (eta/delta at t = tD: 1.0795442037926641831`6.)
+
+=== B4d  consistency with the C1 polydiscs of the node corners (LR8C1 c1-node, enc-Cminus.m, enc-Cplus.m)   [25. s, 287 MB]
+PASS  B4d: the C1 files of record enc-Cminus.m (95fa41bf) and enc-Cplus.m (630d4470) are read with their sha256
+PASS  B4d: both are CERTIFIED-LOCAL with t0 = 5, s0 = 41043/500000, and s0 > eB (so their radii hold for every t >= tD)
+  {corner, max |a_j - 1|, |v2 - 1|, |v4 - 1|, |v8 - 1| bounds, |om - sg| <= Kw eB^2}: {{C-, 3.425e-4, {7.788e-4, 2.623e-7, 8.764e-11}, 4.830e-4}, {C+, 3.425e-4, {7.788e-4, 2.623e-7, 8.764e-11}, 4.830e-4}}
+PASS  B4d: for t >= tD the C1 fixed points of C- (sg = +1) and C+ (sg = -1) lie in the base polydisc, in the chart, and in the discs of v2, v4, v8: they are the chart points at w3 = r om, wall points, and om = zeta_sg (|om - sg| < 1 excludes D_{-sg}); so |zeta_sg - sg| <= Kw e^{-t} with C1's Kw as well
+  hence |zeta_pm -+ 1| <= min(Keta, Kw(C1)) e^{-t} = 1.07974`6. e^{-t} (Keta = 1.07974`6., C1's Kw = 1.43957634`6.)
+
+=== B5  the tail of the C model (lem:E6Itails (c) for E8)   [25. s, 287 MB]
+  |Q3| <= delta_D = eB^2: num = 1.0005592124997157949`8., Kt = LamT sup|w_C - 2| = 2.6687549190302789685`8.
+PASS  B5: for |lambda| >= 4 the upper root of the C model satisfies |w + lambda| <= 1.00056 and |w_C - 2| <= Kt/|lambda| (Kt = 2.66875 <= 67/25), all t >= tD
+
+=== B6  offset ranges relative to level 199, and the frontiers   [25. s, 287 MB]
+  C chart: every chart root w3 of the node-3 equation with |lambda_C| <= e^{s t}, s <= sigMax = 31/48 (= 0.6458333333333333333`5.), has |w3| <= c2 e^t, all t >= tD;  with the Cauchy margin: s <= 7/12 (= 0.5833333333333333333`5.)
+PASS  B6: the C chart offset range (-oo, sigMax] relative to level 199 is certified at tD (and so for all t >= tD), sigMax >= 1/2
+PASS  CONTROL detected: B6: the offset end moved past the certified one (sigMax + 1/96) fails
+  the upper root statement B2 (|lambda_C| >= 2) holds at every offset s >= sII = 3/32 (= 0.09375`4.), all t >= tD; the derivative bound (|lambda_C| >= 4) at s >= 17/96
+PASS  B6: the C chart range and the upper-root range overlap: sII < sigMax
+PASS  CONTROL detected: B6: the upper-root statement at sII - 1/96 does not satisfy |lambda_C| >= 2 at t = tD (a range end moved past the certified one)
+  frontier in c1 (rho = 1/100): B1 holds for c1 = 1/1024 and fails for c1 = 1/2048
+PASS  CONTROL detected: B6: B1 with c1 = (frontier)/2 = 1/2048 fails (a range end moved past the certified one)
+  frontier in c2 (grid k/400): the node chart is certified for c2 = 97/400 (= 0.2425`5.) and fails for c2 = 49/200
+    at the frontier: radii {2.2743419`5.*^-7, 0.48990015`5., 0.000083851007`5., 0.00034938535`5., 2.785218`5.*^-8};  LBarSup = 0.960586`5.;  |e3/e2| at the top <= 0.9604005521562059723`5.;  offset range (-oo, 13/16]
+    one step beyond: maps {{v2, 0.5`6., False}, {v4, 0.000084715524`6., True}, {v8, 2.8139316`6.*^-8, True}, {v1, 2.3028301`6.*^-7, True}, {v5, 0.00034938594`6., True}}, L ok True, A1 ok False
+PASS  CONTROL detected: B6: the node chart with c2 = frontier + 1/400 fails (a range end moved past the certified one)
+PASS  CONTROL detected: B6: the node chart with c2 = 1/4 (the collision of the cubic arm, beta2 = 1/4) fails
+PASS  B6: wide variant: at X' = X the true arm data lie in the discs of the frontier chart c2 = 97/400 as well
+
+=== B7  exact controls: dropped majorant terms, wrong references, a wrong first correction (each must be detected)   [32.1 s, 287 MB]
+  at t = tD, |w3| = c1 e^{-tD/2}: |Delta_C| >= 6.843e-5;  DeltaBar without the grade-one term <= 1.126e-7;  DeltaBar <= 1.282e-4
+PASS  CONTROL detected: B7: DeltaBar with the grade-one term Q3 (a2 b4 g - 1)/w3 dropped is violated at t = tD, |w3| = c1 e^{-tD/2} (rigorous lower bound of |Delta_C| above it)
+PASS  B7: and the full DeltaBar is consistent there (lower bound <= DeltaBar)
+  at t = tD, |w3| = c1 e^{-tD/2}: DeltaBar1 <= 2.985e-5;  |Q3 Q2/w3| >= 9.831e-5;  lower bounds of |Delta_C + Q3 y1'/w3|: y1' = 2 Q2 + Q4 + Q8 6.846e-5, y1' = -y1 1.667e-4, y1' = 0 6.842e-5
+PASS  B3r: the first correction is resolved by the bound: |Q3 Q2/w3| > DeltaBar1 at t = tD, |w3| = c1 e^{-tD/2}
+PASS  CONTROL detected: B7: a wrong first correction (2 Q2 + Q4 + Q8 for Q2 + Q4 + Q8) violates DeltaBar1 at t = tD, |w3| = c1 e^{-tD/2}
+PASS  CONTROL detected: B7: the sign-flipped first correction (-y1) violates DeltaBar1 there
+PASS  CONTROL detected: B7: no first correction (y1' = 0, i.e. Delta_C itself) violates DeltaBar1 there
+  |L0| = |log(sigma2 sigma4 sigma8)| >= 3.351e-4 at t = tD;  LBar at |w3| = e^{-tD/2} <= 1.314e-5
+PASS  CONTROL detected: B7: the reference L0 -> 0 violates the bound at |w3| = e^{-tD/2}, t = tD (|L| >= |L0| - LBar > LBar)
+  |zeta_+ - 1| >= 1.544e-4 at t = tD, against eta = 3.622e-4
+PASS  CONTROL detected: B7: a wall-point radius eta x 1/4 (instead of eta) misses the true wall point zeta_+ at t = tD, so eta is not vacuous
+  at t = tD, |w3| = c1 e^{-tD/2}: |a2 - sigma2| >= 9.539e-5;  the majorant without the grade-one term: 2.891e-25
+PASS  CONTROL detected: B7: the majorant of |a2 - sigma2| with the grade-one term Q2 Q3 a1 b4 g/w3 of R_2 dropped is violated at t = tD, |w3| = c1 e^{-tD/2}
+  C model at w = -3, Q3 = 1/10^4: lambda = 4.0001333333333333333`8., |lambda| |w_C - 2| = 2.6672296506998225906`8.
+PASS  B7: there Q3 <= delta_D, |lambda| >= 4 and w is the upper root (|w| > |Q3/w|)
+PASS  CONTROL detected: B7: a tail constant 13/5 below the true value fails (|lambda| |w_C - 2| > 13/5 at that point), so the certified 67/25 is not vacuous
+PASS  CONTROL detected: B7: the upper-root statement with Lam0 = 1 fails (Lam0 - nu0 <= c1 e^{-t/2} or nu(Lam0) > nu0)
+PASS  CONTROL detected: B7: with nu0 = 1 the disc D does not contain the upper root bound (nu(Lam0) > 1)
+
+=== B8  output   [32.2 s, 287 MB]
+  written data/local-base-t8-c1o16-c2-1o16.m (bffce45fbb4a1395383237f580d6532ef19156d8a09b215d9327792bd5eaf6dc) and data/local-C-t8-c1o16-c2-1o16.m (f97c11cb8be9e96e9149c5d0452152ca7e1c527ec2040179a08c5852fc6fb3e1)
+
+=== SUMMARY   [32.3 s, 287 MB]
+  checks: 58 passed, 0 failed;  controls: 17 of 17 detected;  run time 32.300000000000004 s;  max memory 287 MB
+ALL CHECKS PASSED

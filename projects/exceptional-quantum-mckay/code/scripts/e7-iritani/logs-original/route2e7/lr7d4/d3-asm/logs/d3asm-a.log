@@ -1,0 +1,174 @@
+[tc-launch] running d3asm-a.wls with args {} under a hard limit of 400 s
+d3asm-a.wls  Wed 7 Oct 2026 18:23:39   (exact assembly certificate; workflow 4)
+
+=== A0  inputs (read only) and their SHA-256   [0.9 s]
+  C     d3-node/data/local-C.m   sha256 955bbaa55a83460ee2a9b1aa48d6ec2d94319920b87468975d661ede3c09a125
+  base  d3-node/data/local-base.m   sha256 a2c3de093a424cd34570c7e2b0b6b0a116a005fe0a21e70025a2aa286907148e
+  E2E1  d3-a12/data/local-E2E1.m   sha256 31fc2ab71b4d2c3da5c81c7d051fd818b25f6a9644a0e40a86074197d29053b1
+  p1    d3-a12/data/local-p1.m   sha256 05034f894029eed974dc9c1f5f06b93611667b64ace179c2c9e61ce5741d0158
+  p7    d3-a12/data/local-p7.m   sha256 667279193cf5d013e6796e0a8e03c8a19b205d22469b95a1373bf0cca4cae0e0
+  p6    d3-a3/data/local-p6.m   sha256 4591d5877941dbb67ada2d0ca8b5a8e031d3a1992ae0bbf9fc6b9c7483489de6
+  E4E5  d3-quart/data/local-E4E5.m   sha256 573d9c9c4e7ada5186a54eca468b36b680260281b5c77817a03f3edeec4111d9
+  E5E6  d3-quart/data/local-E5E6.m   sha256 5ac30cd1e5a92380200efe5af16ca296f1816986bc8006256d28f1a79ec0685a
+  d12   d12/data/d12.m   sha256 cbfc89bc73a55060bdacdb70486ca9b4075e47207a532704109ddd17a2266cb8
+  table G:/My Drive/Projects/TypeECRC/work/route2e7/lr7/a1/e7-corners.m   sha256 4c84fc0166933627077cd60eb41695a8b90e55cb1c41f5c454186718e7281c58
+PASS  A0: all nine data files and the corner table load as Associations
+
+=== A1  the corner data (LR7/a1 corner table): levels, scales, labels   [2.4 s]
+  E2&E1  label 3    model A1  level 103  M_p = kappa_C/kappa_p = InputForm[Qv[2]]  |M_p| = delta^1
+  p1     label 2    model A2  level 105  M_p = kappa_C/kappa_p = InputForm[Qv[1]^2*Qv[2]]  |M_p| = delta^3
+  E4&E5  label 3'   model A1  level 104  M_p = kappa_C/kappa_p = InputForm[Qv[4]]  |M_p| = delta^2
+  E5&E6  label 2'   model A2  level 110  M_p = kappa_C/kappa_p = InputForm[Qv[4]*Qv[5]^2]  |M_p| = delta^8
+  p6     label 1'   model A3  level 122  M_p = kappa_C/kappa_p = InputForm[Qv[4]*Qv[5]^2*Qv[6]^3]  |M_p| = delta^20
+  p7     label 2''  model A1  level 107  M_p = kappa_C/kappa_p = InputForm[Qv[7]]  |M_p| = delta^5
+PASS  A1: for every isolated corner, M_p is a monomial in the Q_k and L_p = 102 + (its delta-exponent) (levels 103, 105, 104, 110, 122, 107)
+PASS  A1: the node corners C+ and C- have level 102 and kappa_C/kappa_p = 1
+PASS  A1: the scales used by the agents are those of the table: E2&E1 Q2, p1 Q1^2 Q2, p7 Q7 (d3-a12), E4&E5 Q4, E5&E6 Q4 Q5^2 (d3-quart), p6 Q4 Q5^2 Q6^3 (d3-a3)
+PASS  A1: the stored scale of d3-quart's E5&E6 file reads 'Q4 Q5^2 lambda_C' and its offset 'L - 110'
+PASS  A1: the levels and labels stored in the corner files agree with the table (E2&E1 3/103, p1 2/105, p7 2''/107, E4&E5 3'/104, E5&E6 2'/110; p6 1', offsets o = L - 122)
+PASS  A1: the node chart's offsets are s = L - 102 (|lambda_C| = e^{s t})
+PASS  CONTROL detected: A1: a wrong scale (Q4 Q5 for E5&E6) gives the level 106, not 110
+
+=== A2  t_D and the constants standing for e^{-t_D/2} = e^{-4}   [2.4 s]
+PASS  A2: tD = 8 in all eight chart files
+PASS  A2: the enclosure of e^4 is tight (width < 1e-30) and brackets 54.598150033
+  the constants (node, base, p6, and d3-a12/d3-quart's 1832/10^5): {0.018317`8., 0.018317`8., 0.01832`8., 0.01832`8.}
+PASS  A2: each constant eB is >= e^{-4} (1/eB <= a lower bound of e^4), so majorants non-decreasing in e^{-t/2} evaluated at eB bound all t >= 8
+PASS  CONTROL detected: A2: 1830/10^5 is NOT >= e^{-4} (10^5/1830 exceeds an upper bound of e^4)
+
+=== A3  the ranges, the Cauchy margin 1/(2 t_D) = 1/16, the t-independent bounds   [2.4 s]
+  E2E1: usable {-3/4, 11/16}  pointwise (widened) {-13/16, 3/4}
+  p1: usable {-121/64, Infinity}  pointwise (widened) {-125/64, Infinity}
+  p7: usable {-19/4, Infinity}  pointwise (widened) {-77/16, Infinity}
+  E4E5: usable {-59/32, 91/32}  pointwise (widened) {-61/32, 93/32}
+  E5E6: usable {-375/64, 237/64}  pointwise (widened) {-379/64, 241/64}
+  E4E5 Tier S: usable {-107/64, 171/64}  widened {-111/64, 175/64};  E5E6 Tier S: usable {-187/32, 113/32}  widened {-189/32, 115/32}
+  p6: <|pointwise -> {-8, Infinity}, cauchy -> {-127/16, Infinity}, base -> {-12, Infinity}|>;  node: offsetMax 31/48, Cauchy 7/12, wide 13/16 / 3/4
+PASS  A3: every usable range is its pointwise range shrunk by exactly 1/16 at each finite end (all eight charts and tiers)
+PASS  CONTROL detected: A3: with a margin of 1/32 instead of 1/16 the ranges do not match
+PASS  A3: the stored level intervals of d3-a12 equal L_p + usable range
+PASS  A3: the cubic/quadratic charts: certified max Theta <= 1/3 and max ThetaC (Cauchy majorant) <= 1/3 (E2&E1 0.315103, p1 0.209650, p7 0.288281)
+PASS  A3: p6: thetaBound = 3409091/12500000 <= 1/3 and the Phi bound <= 1/4
+PASS  A3: the quartic charts, Tier S: Theta <= 1/3 (E4&E5 0.25712068, E5&E6 0.18549486); Tier X: finite (E4&E5 1.2968760, E5&E6 0.92445950)
+PASS  A3: the node chart: LBarSup = 0.074387400 <= 1/3 and DeltaBar <= KDelta e^{-3t/2}, KDelta = 4.3244200
+PASS  A3: Cauchy radius 1/2 in all corner files (log lambda), and 1/2 in log w3 at the node
+
+=== A4  absolute level intervals L = L_p + offset (usable = with the Cauchy bounds; pointwise = |theta| <= Theta only)   [2.4 s]
+  node          [-oo, 1231/12 (102.583333)]
+  nodePt        [-oo, 4927/48 (102.645833)]
+  nodeWide      [-oo, 411/4 (102.750000)]
+  upperRoot     [3267/32 (102.093750), oo]
+  upperRootDer  [9809/96 (102.177083), oo]
+  E2E1          [409/4 (102.250000), 1659/16 (103.687500)]
+  E2E1Pt        [1635/16 (102.187500), 415/4 (103.750000)]
+  p1            [6599/64 (103.109375), oo]
+  p1Pt          [6595/64 (103.046875), oo]
+  p7            [409/4 (102.250000), oo]
+  p7Pt          [1635/16 (102.187500), oo]
+  E4E5S         [6549/64 (102.328125), 6827/64 (106.671875)]
+  E4E5X         [3269/32 (102.156250), 3419/32 (106.843750)]
+  E4E5XPt       [3267/32 (102.093750), 3421/32 (106.906250)]
+  E5E6S         [3333/32 (104.156250), 3633/32 (113.531250)]
+  E5E6X         [6665/64 (104.140625), 7277/64 (113.703125)]
+  E5E6XPt       [6661/64 (104.078125), 7281/64 (113.765625)]
+  p6            [1825/16 (114.062500), oo]
+  p6Pt          [114 (114.000000), oo]
+PASS  A4: the usable level intervals are: node (-oo, 102 + 7/12], E2&E1 [409/4, 1659/16], p1 [6599/64, oo), p7 [409/4, oo), E4&E5 S [6549/64, 6827/64], X [3269/32, 3419/32], E5&E6 S [3333/32, 3633/32], X [6665/64, 7277/64], p6 [1825/16, oo)
+
+=== A5  compatibility: the node chart, the upper root and the corner charts describe one sheet (upper node root, base polydisc 1/100)   [2.4 s]
+  node chart (usable) and upper root overlap on levels [3267/32 (102.093750), 1231/12 (102.583333)]; with the derivative bound N2(c) on [9809/96 (102.177083), 1231/12 (102.583333)]
+PASS  A5: the node chart (Cauchy margin) and the upper-root statement overlap: [102 + 3/32, 102 + 7/12], and [102 + 17/96, 102 + 7/12] with the derivative bound
+PASS  A5: every corner chart's pointwise range lies at levels >= 102 + 3/32 (|lambda_C| >= 2 for all t >= 8), where N2(b) gives exactly one chart root (the upper root): its node root is that one
+  lowest pointwise levels: <|E2E1 -> 102.1875`8., p1 -> 103.046875`8., p7 -> 102.1875`8., E4E5X -> 102.09375`8., E4E5S -> 102.265625`8., E5E6X -> 104.078125`8., E5E6S -> 104.09375`8., p6 -> 114.`8.|>  (E4&E5 Tier X reaches 102 + 3/32 exactly)
+  NOTE: the threshold-form ends of E4&E5 (lower) reach |lambda_C| >= e^{-1/2}/K (pointwise, K <= 1/3, i.e. |lambda_C| >= 1.82): below 2; there d3-quart's own contraction on D = {|w3 + lambda_C| <= 1001/1000} identifies its root; the usable parts (|lambda_C| >= 1/K >= 3) lie above 2.
+PASS  A5: the node's upper-root bound nu(|lambda_C|) - 1 is a non-negative combination of ep^a (|lambda_C| - 1001/1000)^-k: non-increasing in |lambda_C|, non-decreasing in ep
+  nu(2) at eB = 1.00068165001098631825726938077285934433`12.
+PASS  A5: nu(2) <= 1001/1000: for |lambda_C| >= 2 and all t >= 8 the upper root lies in D = {|w3 + lambda_C| <= 1001/1000}, the branch of d3-quart (nuBar) and d3-a3 (KT); d3-a12 uses the same root (its D-uniqueness)
+PASS  CONTROL detected: A5: nu(2) <= 1.0006 is false (the node bound is 1.000682)
+PASS  A5: the base polydisc radius is 1/100 for d3-node (rho), d3-quart (rho) and d3-a12 (its validity rows 'base self-map ... <= 1/100')
+  d3-node sdev has 6 entries; d3-a3 base radii {K_j, n_j}: {{2.00000023`6., 22.`6.}, {2.00067328`6., 20.`6.}, {2.0006717`6., 22.`6.}, {2.0006717`6., 28.`6.}, {2.0006717`6., 36.`6.}, {2.00067193`6., 28.`6.}}
+  |sigma_j - 1| + K_j eB^n_j at eB (j = a1, a2, b3, b2, b1, g): {0.0003356250953984605`6., 0.0003357376640540789`6., 1.1260641113650297251719549242028`6.*^-7, 3.776818557981749005852607243`6.*^-11, 1.267169652246263237157319`6.*^-14, 4.25293935437237985279`6.*^-18}
+PASS  A5: d3-a3's base polydisc {|base_j - sigma_j| <= K_j ep^n_j} lies inside d3-node's {|a_j - 1| <= 1/100} for all t >= 8 (sdev_j non-decreasing in ep): the same fixed point
+
+=== A6  coverage of each arm from the region of C upwards (usable ranges, fixed offsets)   [2.5 s]
+  cubic arm {2,1}:     E2&E1 u p1 from 409/4 (102.250000): uncovered {}
+  quadratic arm {7}:   p7 from 409/4 (102.250000): uncovered {}
+  quartic arm {4,5,6}: Tier S: uncovered {{3633/32, 1825/16}} = {{113.53125`9., 114.0625`9.}}
+                       Tier X: uncovered {{7277/64, 1825/16}} = {{113.703125`9., 114.0625`9.}}
+                       pointwise (widened) X ranges: uncovered {{7281/64, 114}} = {{113.765625`9., 114.`9.}}
+PASS  A6: the cubic arm is covered without gap on [102 + 1/4, oo) (E2&E1 up to 103 + 11/16, p1 from 105 - 121/64 = 103.109375)
+PASS  A6: the quadratic arm is covered on [102 + 1/4, oo) by p7 alone
+PASS  A6 (FINDING, not coverage): the quartic arm has exactly ONE uncovered interval, between E5&E6 and p6: (110 + 113/32, 122 - 127/16) = (113.53125, 114.0625) for Tier S, (110 + 237/64, 114.0625) = (113.703125, 114.0625) for Tier X, and (110 + 241/64, 114) = (113.765625, 114) for the pointwise ranges
+PASS  CONTROL detected: A6: with a fictitious p6 chart usable from level 113 + 1/2 the quartic arm would be covered (the gap check is not vacuous)
+  E5&E6 threshold ends towards p6 {K, Cauchy radius r, Theta bound}: {{0.1`6., 0.5`6., 1.0236562458245905471`6.}, {0.125`6., 0.5`6., 1.4445644629915948422`6.}, {0.1666666666666666667`6., 0.5`6., 2.6089836778746550655`6.}, {0.2`6., 0.5`6., 6.7968710057324834487`6.}, {0.2`6., 0.25`6., 2.2072245563749085`6.}, {0.25`6., 0.25`6., 4.9460290637291724937`6.}}
+PASS  A6: every E5&E6 threshold end satisfies K e^r < 1 (exactly, with an upper enclosure of e^r): its pointwise region {X <= K e^r} lies strictly below level 114 for EVERY t >= 8, and the usable one {X <= K} too
+  the largest pointwise E5&E6 threshold K e^r <= 0.3297442541400256294`8. (attained by K = 1/5, r = 1/2), the largest usable K = 1/4 (r = 1/4);  p6: pointwise from X >= 1 (level 114), usable from X >= e^{t/16} (level 114 + 1/16)
+  so for every t >= 8 the quartic arm is uncovered on X in (0.3297442541400256294`6., 1) (pointwise) and X in (1/4, e^{t/16}) (usable), i.e. levels (114 + log(0.3297442541400256294`4.)/t, 114) and (114 - log(4)/t, 114 + 1/16); at t = 8: (113.8613202609457374532`8., 114) and (113.8267132048600136726`8., 114.0625)
+PASS  A6 (FINDING): in the variable X = delta^4 |lambda_E5E6| = delta^-8 |lambda_p6| the uncovered set contains (K e^r, 1) for every certified E5&E6 end, independently of t: the gap does not close as t grows
+
+=== A7  admissible windows of the split points and of the handovers (constraints on the split set S of workflow 5)   [2.5 s]
+  S_0 (C | E2&E1), quartic arm via E4&E5 Tier [409/4 (102.250000), 1231/12 (102.583333)]
+  S_0 (C | E2&E1), quartic arm via E4&E5 Tier [6549/64 (102.328125), 1231/12 (102.583333)]
+  S_0 with the wide node chart (Tier X)       [409/4 (102.250000), 411/4 (102.750000)]
+  S_1 (E2&E1 | E4&E5)                         (103 (103.000000), 1659/16 (103.687500)]
+  S_2 (E4&E5 | p1)                            (104 (104.000000), 105 (105.000000))
+  S_3 (p1 | p7)                               (105 (105.000000), 107 (107.000000))
+  S_4 (p7 | E5&E6)                            (107 (107.000000), 110 (110.000000))
+  S_5 (E5&E6 | p6), Tier S                    EMPTY  (1825/16 (114.062500) > 3633/32 (113.531250))
+  S_5 (E5&E6 | p6), Tier X                    EMPTY  (1825/16 (114.062500) > 7277/64 (113.703125))
+  S_5 (E5&E6 | p6), pointwise only            EMPTY  (114 (114.000000) > 7281/64 (113.765625))
+  cubic handover E2&E1 -> p1                  [6599/64 (103.109375), 1659/16 (103.687500)]
+  quartic handover E4&E5 -> E5&E6, Tier S     [3333/32 (104.156250), 6827/64 (106.671875)]
+  quartic handover E4&E5 -> E5&E6, Tier X     [6665/64 (104.140625), 3419/32 (106.843750)]
+PASS  A7: S_0 window = [102 + 1/4, 102 + 7/12] (quartic arm in E4&E5 Tier X or N3 (d)), = [102 + 21/64, 102 + 7/12] if E4&E5 Tier S is required; [102 + 1/4, 102 + 3/4] with the wide node chart
+PASS  A7: S_1 window = (103, 103 + 11/16] (the E2&E1 chart must cover B_E2&E1)
+PASS  A7: S_2, S_3, S_4 are unconstrained by the charts: (104, 105), (105, 107), (107, 110)
+PASS  A7 (FINDING): the S_5 window is EMPTY for Tier S, Tier X and even for the pointwise ranges (E5&E6 ends at 113.53125 / 113.703125 / 113.765625, p6 starts at 114.0625 / 114)
+PASS  A7: the cubic handover window is [105 - 121/64, 103 + 11/16] = [103.109375, 103.6875] (both charts usable), and it contains the E6-type choice 103 + 2/3
+PASS  A7: the quartic handover E4&E5 -> E5&E6 window is [110 - 187/32, 104 + 171/64] = [104.15625, 106.671875] (Tier S) and [110 - 375/64, 104 + 91/32] (Tier X)
+PASS  CONTROL detected: A7: with the E2&E1 chart ending at 103 - 1/64 the S_1 window would be empty
+PASS  CONTROL detected: A7: with the node chart's usable end at 102 + 3/16 the S_0 window would be empty
+PASS  CONTROL detected: A7: with p1 usable only from 103 + 3/4 the cubic handover window would be empty
+PASS  CONTROL detected: A7: with a fictitious p6 chart usable from 113 + 1/2 the S_5 window would be non-empty
+  other arms in each region (coverage by some usable chart): cubic in B_E4&E5, B_p7, B_E5&E6, B_p6 via E2&E1 u p1 (covers [102.25, oo)); quadratic via p7 (covers [102.25, oo)); quartic in B_E2&E1 via E4&E5 (from 102.15625 X / 102.328125 S, or N3 (d) of the node chart up to 102 + 31/48), in B_p1 and B_p7 via E4&E5 u E5&E6 (covers [102.15625, 113.703125]).
+PASS  A7: the quartic arm as another arm in B_p1 u B_p7 (levels in (104, 110)) is covered by E4&E5 u E5&E6 (Tier S: [102.328125, 113.53125])
+
+=== A8  d12 (D1-D2) against the corner data   [2.5 s]
+PASS  A8: d12's column levels equal the table: E2&E1 103, p1 105, E4&E5 104, E5&E6 110, p6 122, p7 107, 1_C and omega_C 102
+PASS  A8: d12's level gaps to C are the levels minus 102 (1, 3, 2, 8, 20, 5, 0, 0); the largest is 20 (p6)
+  P_J n [-6, 0) (d12): Short[{-6, -17/3, -11/2, -16/3, -5, -14/3, -9/2, -13/3, -4, -11/3, -7/2, -10/3, -3, -8/3, -5/2, -7/3, -2, -5/3, -3/2, -4/3, -1, -2/3, -1/2, -1/3}, 3]
+PASS  A8: the largest element of P_J n {Re h < 0} is -1/3, so every strip -a* < Re h < 0 with a* <= 1/3 lies in Omega
+PASS  CONTROL detected: A8: -1/4 is not in P_J (a strip with a* = 1/3 contains no point of P_J), while -1/3 is
+
+=== A9  the final logs of the five agents (task item 1): ALL CHECKS PASSED, no FAIL line, 0 failed, all controls detected   [2.5 s]
+  d12/logs/d12-a-5.log               checks {69, 0}  controls {19, 19}  OK   sha256 b4918afe577773e4..
+  d12/logs/d12-b-1-n4.log            checks {27, 0}  controls {5, 5}  OK   sha256 12d79fa3113c4cd3..
+  d12/logs/d12-c-3.log               checks {12, 0}  controls {3, 3}  OK   sha256 53e569df52ca8238..
+  d3-node/logs/d3n-a.log             checks {38, 0}  controls {6, 6}  OK   sha256 522bd464cfc66ee3..
+  d3-node/logs/d3n-b-t8.log          checks {46, 0}  controls {12, 12}  OK   sha256 083d99329cc3b037..
+  d3-node/logs/d3n-c-t8.log          checks {35, 0}  controls {5, 5}  OK   sha256 01c5938cb03bded2..
+  d3-node/logs/d3n-c-t10.log         checks {35, 0}  controls {5, 5}  OK   sha256 b77b5cef5a350cc7..
+  d3-node/logs/d3n-c-t15.log         checks {35, 0}  controls {5, 5}  OK   sha256 94341e8acda8aa94..
+  d3-node/logs/d3n-c-t20.log         checks {35, 0}  controls {5, 5}  OK   sha256 72c56d49e87eee30..
+  d3-a12/logs/d3-a.log               checks {39, 0}  controls {6, 6}  OK   sha256 cace9fcf414ce453..
+  d3-a12/logs/d3-b.log               checks {75, 0}  controls {25, 25}  OK   sha256 457428f0f31ac14d..
+  d3-a12/logs/d3-c-E2E1.log          checks {15, 0}  controls {3, 3}  OK   sha256 fc311a757e0af5a8..
+  d3-a12/logs/d3-c-p1.log            checks {17, 0}  controls {3, 3}  OK   sha256 5008ff652eac8651..
+  d3-a12/logs/d3-c-p7.log            checks {14, 0}  controls {2, 2}  OK   sha256 c39e124d57d72469..
+  d3-quart/logs/d3q-a.log            checks {47, 0}  controls {12, 12}  OK   sha256 a524a952f7755c51..
+  d3-quart/logs/d3q-b.log            checks {53, 0}  controls {20, 20}  OK   sha256 bb21d74f8e1067e7..
+  d3-quart/logs/d3q-c.log            checks {17, 0}  controls {6, 6}  OK   sha256 f1e8d52cc62e00da..
+  d3-quart/logs/d3q-profile.log      checks {6, 0}  controls {0, 0}  OK   sha256 c3edce6c78da0ba1..
+  d3-a3/logs/d3a3-a.log              checks {39, 0}  controls {5, 5}  OK   sha256 88b47d2d7e432c06..
+  d3-a3/logs/d3a3-b.log              checks {45, 0}  controls {8, 8}  OK   sha256 a6346df386035f7e..
+  d3-a3/logs/d3a3-b-t5.log           checks {45, 0}  controls {8, 8}  OK   sha256 0633854ffee36ac4..
+  d3-a3/logs/d3a3-c.log              checks {17, 0}  controls {3, 3}  OK   sha256 685d15f6a787ec8c..
+  d3-a3/logs/d3a3-d.log              checks {3, 0}  controls {0, 0}  OK   sha256 67b8a9c5cf133373..
+  totals: 764 checks passed, 166 controls detected
+PASS  A9: every final log of d12, d3-node, d3-a12, d3-quart and d3-a3 ends with ALL CHECKS PASSED, has no FAIL line, 0 failed checks and all its controls detected
+PASS  CONTROL detected: A9: the development log d12/logs/d12-a-1.log (one FAILED check) is rejected by the same test
+PASS  CONTROL detected: A9: the development log d3-a12/logs/d3-b-run2.log (one FAILED control) is rejected by the same test
+
+=== SUMMARY   [2.7 s]
+  checks: 52 passed, 0 failed;  controls: 12 of 12 detected;  run time 2.7 s
+ALL CHECKS PASSED

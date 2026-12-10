@@ -1,0 +1,426 @@
+E8 LARGE RADIUS (STAGE 3), STAGE D PART 1 (WORKFLOW lr8d4) -- AGENT d3-node: THE NODE CHART C-+ (LEVEL 199) AND THE BASE
+==========================================================================================================================
+The E8 analogue of lem:E6Ilocal (a) for the node and the base, of (b) (i)-(iii), of the node row of (c) with its Cauchy bounds, and of
+lem:E6Itails (c) (sec16-08-bounds.tex), for t >= tD = 8.  Template: the E7 agent P/work/route2e7/lr7d4/d3-node (REPORT, d3n-*.wls).
+Folder: LR8D4/d3-node (LR8D4 = <scratch>/scratchpad/lr8d4).
+16 Oct 2026, desktop.  Nothing was written under P or under <user home>/tc-local; no script under P was run except the runner
+P/work/e6i/run-wl-par.sh (one kernel at a time, limits <= 540 s, foreground).  Kinds: HAND (proved by hand here), EXACT (symbolic machine
+identity), CERT (exact rational inequalities with a proved monotonicity), NUM (numerical, a confirmation only), INPUT (proved elsewhere).
+
+VERDICT.  DONE for tD = 8, CERTIFIED-LOCAL (no Stanage task: the final certified run takes 33 s and 287 MB).  Every statement below is
+proved by hand from exact identities (machine-checked in d8n-a) and from majorant inequalities certified in exact rational arithmetic
+(d8n-b), with a proved monotonicity in e^{-t/2} and in |w3|, so each holds for ALL t >= 8 on the whole stated range.  Numerical sanity against
+the exact fibre (d8n-c, not part of the proof) at t = 8, 10, 15, 20: every bound holds, the bounds are sharp (largest ratios actual/bound 0.91
+to 1.00), and all controls are violated.
+  d8n-a.wls                (exact identities)       53 checks passed, 0 failed, 10 of 10 controls detected   logs/d8n-a.log      170.8 s  472 MB
+  d8n-b.wls 8 1/4 1/16 out (certified, of record)   58 checks passed, 0 failed, 17 of 17 controls detected   logs/d8n-b-t8.log    32.8 s  287 MB
+  d8n-b.wls 8 1/16 1/16 out (wider sheet variant)   58 checks passed, 0 failed, 17 of 17 controls detected   logs/d8n-b-t8-c1o16.log  58.9 s
+  d8n-c.wls t, t = 8, 10, 15, 20 (NUM sanity)       39 checks passed, 0 failed,  7 of  7 controls detected each   logs/d8n-c-t{8,10,15,20}.log
+                                                                                                  288-336 s and 663 MB each
+Data (brief section 6): data/local-C.m (the node chart C-+) and data/local-base.m (the base and the upper root of node 3), status
+CERTIFIED-LOCAL; the variant data/local-C-t8-c1o16-c2-1o16.m and data/local-base-t8-c1o16-c2-1o16.m (the wider sheet |w3| >= e^{-t/2}/16).
+
+THE HEADLINE NUMBERS, for all t >= 8 (ep = e^{-t/2}, delta = e^{-t}, zeta = w3/r, r = e^{i pi/20} ep, offsets s = L - 199):
+  base map on {|a_j - 1| <= 1/100}, |w3| >= ep/4: image in {|a_j - 1| <= 3.610e-4}, Lipschitz <= 7.523e-5 (E7: 3.611e-4 and 7.523e-5;
+    E6: 1/100 and 7.6e-5);
+  upper root, |lambda_C| >= 2: unique in the chart, |w3 + lambda_C| <= nu(|lambda_C|) <= 1.000682, <= 1.000343 for |lambda_C| >= e^{t/2}
+    (E6: 1.00035); |dlog w3/dlog lambda_C - 1| <= 1.33537/|lambda_C| for |lambda_C| >= 4;
+  node chart ep/4 <= |w3| <= e^t/16: |Delta_C| <= DeltaBar(|w3|) ~ delta^2 (1 + 1/|w3|), <= 4.32307 e^{-3t/2}; the first correction
+    |Delta_C + Q3 (Q2 + Q4 + Q8)/w3| <= DeltaBar1(|w3|) ~ delta^2 + delta^3 (1 + 1/|w3| + 1.0303/|w3|^2), <= 17.5641 e^{-2t};
+    |L - L0| <= LBar(|w3|) ~ 1.10712 delta |w3| + delta^2 (1.0303/|w3| + 1.0305 |w3| + 1.2257 |w3|^2), L = log(w2 w4 w8),
+    L0 = log(sigma2 sigma4 sigma8), LBar <= LBarSup = 0.0743854 on the whole range (three arms: cubic {2,1}, quintic {4,5,6,7} with the
+    quintic recursion for w4, quadratic {8});
+  the alpha_3-wall (the critical points of the node) in the chart: exactly two points, |zeta_pm -+ 1| <= 1.07974 e^{-t} (and <= 3.622e-4);
+    they ARE the C1 fixed points of LR8C1 c1-node (certified link, B4d);
+  C model tail: |w_C - 2| <= 2.66876/|lambda| <= 2.68/|lambda| for |lambda| >= 4 (the E6 constant);
+  offsets s = L - 199: the node chart covers (-oo, 31/48] (Cauchy margin (-oo, 7/12]); the upper-root statement covers [3/32, +oo) (derivative
+    bound [17/96, +oo)); wide variant of the node chart (-oo, 13/16] (Cauchy (-oo, 3/4]; frontier c2 = 97/400, fails at 49/200: the cubic-arm
+    collision e2 = e3); wider sheet c1 = 1/16 certified (fails at 1/32); the base map alone down to c1 = 1/1024 (fails at 1/2048).
+The E8 node and base numbers agree with E7's to 3-4 digits: the leading terms come from |Q2| = |Q3| = delta (as for E7), and the longer
+quintic arm and the quadratic arm (|Q8| = delta^3) enter only at higher order.
+
+---------------------------------------------------------------------------------------------------------------------------------
+1. NOTATION, INPUTS, CONVENTIONS
+---------------------------------------------------------------------------------------------------------------------------------
+As LR8/a1 and LR8C1/c1-node.  X = X(t) = xi + t d, <alpha_k, xi> = -2 pi i marks_k/120, marks = (2,4,6,5,4,3,2,3), d = (2,1,1,2,1,1,1,3);
+Q_k = e^{-x_k} = e^{pi i marks_k/60} ep^(2 d_k), |Q_k| = ep^(2 d_k) EXACTLY along the path (|Q1| = |Q4| = delta^2, |Q2| = |Q3| = |Q5| = |Q6|
+= |Q7| = delta, |Q8| = delta^3); r = e^{-x_3/2} = e^{i pi/20} ep, r^2 = Q3.  w_j = e^{<omega_j, X' - X>}; arm variables e = (w1, Q1 w2/w1,
+Q1 Q2 w3/w2), f = (w7, Q7 w6/w7, Q7 Q6 w5/w6, Q7 Q6 Q5 w4/w5, Q7 Q6 Q5 Q4 w3/w4), g = (w8, Q8 w3/w8).  Base unknowns a = (a1, a2, b4, b3, b2,
+b1, g) (S-index 1, 2, 4, 5, 6, 7, 8), the normalised symmetric functions a1 = e_1(e), a2 = e_2(e)/Q1, b1 = e_1(f), b2 = e_2(f)/Q7,
+b3 = e_3(f)/(Q7^2 Q6), b4 = e_4(f)/(Q7^3 Q6^2 Q5), g = g1 + g2; sigma_i = S_i(Q, 1); S_i = s_i + R_i (the Levi form).  lambda_C =
+Lambda e^{-<omega_3, X>}, kappa_C = e^{199 t - 113 i pi/12}; offsets s = L - 199 with |lambda_C| = e^{s t}; for a corner p at level L_p
+the offset is L - L_p (corner levels: E2&E1 200, E4&E5 201, p8 202, E5&E6 203, p1 204, E6&E7 206, p7 210).
+INPUTS (read only, sha256 checked by the scripts):
+  P/work/route2e8/s0/lr/data/e8-levi-1..8.m  9afc349f.., 4cd6d009.., f28d8e18.., f87586e3.., 0c188f6c.., 3eb2101c.., e791ad6f.., 886e6e24..
+     (full hashes in d8n-a.wls A0): the Levi form.  [INPUT] The identities S_i = s_i + R_i are PROVED by full expansion: i != 3 by LR8/a1
+     a1-levi (EXACT), i = 3 by the Stanage task levi-S3 (P/cluster/e8-lr-c1, VERDICT VERIFIED, bound to the bytes f28d8e18 of e8-levi-3.m by
+     LR8C1 post-s3/bind and post-s3/v-bind).  Here: a transcription spot check modulo 2^61 - 1 at a random point for all eight orbits (A0).
+  P/scripts/data/e8/e8-group-data.m          4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550 (Cart, marks)
+  P/work/route2e8/lr8/a1/e8-corners.m        05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896 (C rows: c_C, lambda*)
+  P/work/route2e8/lr8c1/c1-node/data/enc-Cminus.m 95fa41bf4938942bd1a2dc630a6ffeb13576943356c7bfda19950a472496095c,
+                                         enc-Cplus.m  630d44705df20a434e3b12950c8d0829390228bd1290c8f17d0258cadd23bd33 (C1 polydiscs, E_b; B4d, d8n-c)
+  The Weyl orbits are generated by orbitRoot, verbatim from LR8C1 c8n-lib.wl (itself verbatim from LR8/a1 a1-lib.wl); sizes, membership,
+  duplicate-freeness and closure under the eight simple reflections checked in d8n-a A0.
+  Read for orientation: LR8/README.txt, LR8/BRIEF-LR8.txt, LR8/a1/REPORT.txt, LR8C1/README.txt, LR8C1/c1-node (REPORT, c8n-lib.wl, c8n-a.wls),
+  E7D4 (README, BRIEF, d3-node REPORT and d3n-*.wls), E6 sec16-08-bounds.tex (lem:E6Ilocal, lem:E6IL, lem:E6Itails, lem:E6Irest).
+CERTIFICATION METHOD (as E7's d3n-b and E6's loc-b / lem:E6IL).  Each bound is a majorant built from the exact Levi form by replacing
+coefficients by their moduli and |Q_k| by ep^(2 d_k); on the base polydisc |a_j| <= 1 + rho.  sigma_i - 1 is majorised by the exact TALLY of the
+ep-orders of the orbit W(omega_i) (non-negative integers).  Every majorant is capped at ep^40 (K ep^n <= K eB^(n-40) ep^40 for ep <= eB,
+coefficient rounded up; dominance over the uncapped majorant checked exactly coefficient by coefficient, B0b, with a control).  Every claim
+"for all t >= 8" is reduced to polynomials in ep with non-negative rational coefficients and non-negative exponents (machine-checked,
+monoEpQ), hence non-decreasing in ep, and evaluated at eB = 18317/10^6 > e^{-4} (certified by a partial sum of the exponential series);
+every claim on a range of |w3| is reduced to the range ends by the sign of the |w3|-exponents (non-negative coefficients in YY = 1/|w3| or in
+zz = |w3|, checked).  Radii of discs are chosen numerically and then verified exactly.  No floating-point number enters a decision.
+Majorant symbols in scripts and data: ep = e^{-t/2}; YY = an upper bound of 1/|w3|; zz = |w3|; LL = |lambda_C|.
+
+---------------------------------------------------------------------------------------------------------------------------------
+2. THE STATEMENTS AND THEIR PROOFS
+---------------------------------------------------------------------------------------------------------------------------------
+2.1  (a) EXACT REDUCTION AT THE NODE  [HAND proof; identities EXACT, d8n-a A0-A6]
+ (i)   The Levi form: every R_i is a polynomial in a and w3^{-1} with integer coefficients, non-negative Q-exponents, w3-exponents in {0..-2},
+       {0..-4}, {0..-6}, {0..-5}, {0..-4}, {0..-3}, {0..-2}, {0..-3}; every monomial has m3 >= 1 (m3 = Q3-exponent = alpha_3-grade) and
+       2 m3 - k >= 1 (k = -(w3-exponent)); counts 61, 1312, 12133, 3854, 944, 158, 15, 311.  The grade-one part of R_3 is exactly
+       Q3 a2 b4 g/w3, that of R_2 exactly Q2 Q3 a1 b4 g/w3; R3rest := R_3 - Q3 a2 b4 g/w3 has grade >= 2 and ep-order >= 9 at |w3| ~ ep
+       (12132 monomials).  Minimal ep-orders at |w3| ~ ep of R_1, R_2, R_4..R_8: 7, 3, 5, 7, 9, 11, 7.
+ (ii)  At X' = X: u(1) = (1 + Q1 + Q1 Q2, 1 + Q2 + Q1 Q2, 1 + Q4 + Q4 Q5 + Q4 Q5 Q6 + Q4 Q5 Q6 Q7, b3(1), b2(1), 1 + Q7 + Q6 Q7 + Q5 Q6 Q7 + Q4 Q5 Q6 Q7,
+       1 + Q8) (polynomials in Q with positive integer coefficients, constant term 1; b3(1), b2(1) printed in the log) solves the base system
+       at w3 = 1, and lambda_C = 0 there (a corollary of the proved Levi identity at w = 1; checked modulo p at two random Q).
+ (iii) THE NODE CHART: lambda_C = sigma_3 - w3 - R_3 = (1 - w3)(1 - Q3/w3) + Delta_C(w3),
+         Delta_C = (sigma_3 - 1 - Q3) - Q3 (a2 b4 g - 1)/w3 - R3rest   (= (sigma_3 - 1 - Q3) - (R_3 - Q3/w3), LR8/a1's form);
+       sigma_3 - 1 - Q3 = Q2 Q3 + (ep-order >= 6) (the order-2 weight of W(omega_3) is omega_3 - alpha_3 alone).  In zeta = w3/r the model is
+       1 + r^2 - r(zeta + 1/zeta), critical points zeta = +-1, values (1 -+ r)^2.
+       THE FIRST CORRECTION: with y1 := Q2 + Q4 + Q8,
+         Delta_C + Q3 y1/w3 = (sigma_3 - 1 - Q3) - Q3 (a2 b4 g - 1 - y1)/w3 - R3rest,
+       and sigma_2 sigma_4 sigma_8 - 1 - y1 has ep-order >= 4 (its order-4 part is Q2 Q3); so Delta_C = -Q3 y1/w3 + O(delta^2 (1 + delta/|w3|
+       + delta/|w3|^2)).  At w3 = +-r the term -Q3 y1/w3 equals -+ r y1, the first correction c_C of the corner table and of C1.
+ (iv)  THE ARMS, as exact identities of rational functions of w1..w8 (W = w3; d8n-lib.wl phiV2, phiV4, phiV8, phiV1, phiV5; d8n-a A4):
+         v2 := w2/a2 = 1 - beta2/v2 + gamma2/v2^2,  beta2 = Q2 W a1/a2^2, gamma2 = Q1 Q2^2 W^2/a2^3   (w2 = a2 - Q2 W a1/w2 + Q1 Q2^2 W^2/w2^2);
+         v4 := w4/b4 = 1 - beta4/v4 + gamma4/v4^2 - eta4/v4^3 + zeta4/v4^4, beta4 = Q4 b3 W/b4^2, gamma4 = Q4^2 Q5 b2 W^2/b4^3,
+               eta4 = Q4^3 Q5^2 Q6 b1 W^3/b4^4, zeta4 = Q4^4 Q5^3 Q6^2 Q7 W^4/b4^5   (the quintic recursion; = LR8C1's wall map Phi4 divided by b4);
+         v8 := w8/g = 1 - beta8/v8, beta8 = Q8 W/g^2   (w8 = g - Q8 W/w8);
+         v1 := w1/a1 = 1 - (Q1 a2 v2/a1^2)/v1 - Q1 Q2 W/(a1 a2 v2)   (w1 = a1 - Q1 w2/w1 - Q1 Q2 W/w2);
+         v5 := w5/b3: w5 = e_3(f1, f2, f3)/(Q7^2 Q6) = b3 - b2 (p + q) + (b1 - Q7 Q6 (p + q)) Q6 (p^2 + p q + q^2) + Q7 Q6^2 (p + q) p q,
+               p = Q5 w4/w5 = f4/(Q7 Q6), q = Q5 Q4 W/w4 = f5/(Q7 Q6)   (NEW for E8: the next node of the quintic arm).
+       The A1 parameters of the three bottom pairs: lamEx(E2&E1) = -e2 e3/(e2 + e3)^2 = -x/(1 + x)^2, x = e3/e2 = beta2 v1/v2^2;
+       lamEx(E4&E5) = -f4 f5/(f4 + f5)^2 = -x/(1 + x)^2, x = f5/f4 = beta4 v5/v4^2; lamEx(p8) = -g1 g2/(g1 + g2)^2 = -beta8.
+       (The w2-, w4-, w8-equations make e3 = Q1 Q2 w3/w2, f5 = Q7 Q6 Q5 Q4 w3/w4, g1 = w8 roots of the arm polynomials (LR8C1 c8n-a A2); w2 is
+       e1 e2/Q1 and w4 = f1 f2 f3 f4/(Q7^3 Q6^2 Q5) with e3, f5 the smallest arm roots: the labelling at X' = X.  Controls: the v4 map with the
+       y^4 sign flipped, the E7-type w4 recursion, the w2 identity without its last term, the v5 map without its cubic term all fail.)
+ (v)   THE INTEGRAND: row 3 of the E8 Cartan matrix is (0, -1, 2, -1, 0, 0, 0, -1), so e^{<alpha_3, X'>} = w3^2/(Q3 w2 w4 w8) and
+       <alpha_3, dX'> = dlog(w3^2/Q3) - dL, L := log(w2 w4 w8) (LR8C1 c8n-a A1).  [HAND, as E7:] the anti-invariant part of gamma under
+       W_C = <s3> is (1/2)<gamma, alpha_3> alpha_3 (simply laced), so the corner part at C is (1/2)<gamma, alpha_3> (dlog(w3^2/Q3) - dL): the C
+       model form (1/2)<gamma, alpha_3> dlog(w^2/Q3) = <gamma, alpha_3> dlog zeta in the chart zeta, minus (1/2)<gamma, alpha_3> dL.  So, exactly
+       as for E6 and E7, the node chart differs from its model only through Delta_C (in lambda_C) and through dL (in the form).
+ (vi)  The C model: w dlambda/dw = D := -w + Q3/w, lambda = 1 + Q3 + D - 2 Q3/w, dlog(w^2/Q3)/dlog lambda = 2 lambda/D; critical points
+       w = +-r, values (1 -+ r)^2.  For lambda_C = sigma_3 - w3 - rho3(w3): dlog w3/dlog lambda_C = -lambda_C/(w3 (1 + rho3')).
+
+2.2  (b)(i) THE BASE  [d8n-b B1; CERT]
+ STATEMENT N1.  Let t >= 8 and |w3| >= e^{-t/2}/4.  The map Psi(a) = sigma - R(a, w3^{-1}) on the seven base unknowns other than w3 maps the
+ polydisc P = {|a_j - 1| <= 1/100} into {|a_j - 1| <= rhoStar}, rhoStar = 3.610e-4 (row maxima 1.126e-7, 3.610e-4, 1.211e-7, 3.356e-4,
+ 3.357e-4, 3.356e-4, 4.060e-11 for a1, a2, b4, b3, b2, b1, g), and is a contraction of P in the maximum norm with Lipschitz constant <= 7.523e-5
+ (rows 5.590e-12, 7.523e-5, 2.524e-8, 8.468e-12, 2.841e-15, 6.292e-19, 5.590e-12).  Its fixed point a(w3) is analytic in w3 on |w3| > e^{-t/2}/4
+ (continuous up to the boundary), satisfies |a_j(w3) - sigma_j| <= M_j(ep, 1/|w3|) (explicit polynomials, stored as "Mmaj"; leading
+ 1.0201 delta^4/|w3|, 1.030301 delta^2/|w3|, 1.030301 delta^3/|w3|, 1.030301 delta^4/|w3|, 1.030301 delta^5/|w3|, 1.0201 delta^6/|w3|,
+ 1.0201 delta^4/|w3|), and gives the base data of the fibre along every path of fibre points with |w3| >= e^{-t/2}/4 that starts at X' = X (or
+ at any fibre point whose base data lie in P, e.g. the node critical points of LR8C1, B4d).
+ PROOF.  For a in P and |1/w3| <= YY: |R_j(a, 1/w3)| <= M_j(ep, YY) := sum |c| ep^{2 m.d} (1.01)^{|alpha|} YY^k (capped at ep^40), and
+ sum_l sup |dR_j/da_l| <= the same sum with |alpha| (1.01)^{|alpha| - 1}; |sigma_j - 1| <= sdev_j(ep) (the tallies).  With YY = 4/ep every term
+ is ep^{2 m.d - k} 4^k with 2 m.d - k >= 2 m3 - k >= 1 > 0 (2.1 (i)): non-negative exponents (checked), so the values at eB bound all t >= 8 and
+ all |w3| >= ep/4 (the majorants are non-decreasing in YY).  Banach: a unique fixed point in P, lying in the strictly smaller polydisc;
+ analyticity: uniform limit of the analytic iterates.  Continuation: along a path the true base data are continuous and satisfy a = Psi(a, w3);
+ they start in P (a(1) = u(1): max |u_j(1) - 1| <= 3.357e-4, checked); the first exit point from P would be a fixed point on the boundary of P,
+ but the fixed point lies in {|a_j - 1| <= rhoStar}, rhoStar < 1/100.
+ FRONTIER (rho = 1/100): N1 alone holds down to |w3| >= e^{-t/2}/1024 and fails at e^{-t/2}/2048 (control); the binding equation is a2's, whose
+ grade-one term Q2 Q3 a1 b4 g/w3 ~ e^{-3t/2}/c1 then exceeds the radius (as E7).  The whole chart (N1-N5 with the same constants) holds down
+ to c1 = 1/16 (2.4, WIDER SHEET).
+
+2.3  (b)(ii) THE UPPER ROOT OF THE NODE-3 EQUATION  [d8n-b B2; CERT]
+ STATEMENT N2.  Let t >= 8; "the chart" is |w3| >= e^{-t/2}/4; the node-3 equation is lambda_C = sigma_3 - w3 - R_3(a(w3), 1/w3).
+ (a) Every root w3 in the chart satisfies |w3 + lambda_C| <= nuLow <= 1.075824.
+ (b) If |lambda_C| >= 2, the equation has exactly one root in the chart (the UPPER ROOT).  It lies in D = {|w3 + lambda_C| <= 1001/1000}, is
+     the fixed point of Z -> sigma_3 - lambda_C - R_3(a(Z), 1/Z), a contraction of D with constant kappa <= 1.385e-3, depends analytically on
+     lambda_C, and satisfies
+         |w3 + lambda_C| <= nu(|lambda_C|) := 1 + sdev3(ep) + M_3(ep, 1/(|lambda_C| - 1001/1000))
+                          = 1 + delta (1 + 1.030301/(|lambda_C| - 1.001)) + delta^2 + ...,
+     nu(2) <= 1.000682 (refined bound for any chart root at |lambda_C| >= 2: 1.000710), and nu(|lambda_C|) <= 1.0003421 for |lambda_C| >= e^{t/2}
+     (E6's lem:E6Ilocal(b): 1.00035).  nu is stored exactly ("nuOf", in ep and LL = |lambda_C|): non-increasing in |lambda_C|, non-decreasing in
+     ep.  The isolated corners use q = nu(|lambda_C|)/|lambda_C|.
+ (c) For |lambda_C| >= 4: |dlog w3/dlog lambda_C - 1| <= Dw(|lambda_C|) <= 1.33537/|lambda_C|, Dw(LL) = (q + p + q p)/((1 - q)(1 - p)),
+     q = nu(LL)/LL, p = 2 M_3(ep, 2/(LL - 1.001))/(LL - 1.001) (at LL = 4: q = 0.250113, p = 1.537e-4).  This is the base part of the integrand
+     above the node region.
+ PROOF.  As E7 N2 (verbatim, with the E8 majorants): (a) |w3 + lambda_C| = |sigma_3 - R_3| <= 1 + sdev3 + M_3(ep, 4/ep), a polynomial in ep with
+ non-negative exponents (checked).  (b) On D, |Z| >= |lambda_C| - nu0 >= 2 - nu0, the image satisfies |Z' + lambda_C| <= nu(2) <= nu0
+ (self-map); by Cauchy on the disc of radius |Z|/2 (inside the chart, where a(.) is analytic), |d/dZ R_3(a(Z), 1/Z)| <= M_3(ep, 2/|Z|)/(|Z|/2)
+ <= kappa; Banach.  Every chart root lies in D: by (a) |w3| >= 2 - nuLow, and then |w3 + lambda_C| <= 1 + sdev3 + M_3(1/(2 - nuLow)) = 1.000710
+ <= nu0 (checked).  At the fixed point |Z| >= |lambda_C| - nu0, which gives nu(|lambda_C|).  (c) From 2.1 (vi) with -w3/lambda_C = 1 - eta,
+ |eta| <= q, and the Cauchy bound p for rho3'; LL Dw(LL) is non-increasing in LL and non-decreasing in ep (checked), so Kw = 4 Dw(4) at eB.
+ RANGE: |lambda_C| >= 2 at every offset s >= 3/32 (relative to 199), for all t >= 8 (e^{8 . 3/32} >= 2, exact enclosure; control: 3/32 - 1/96
+ fails); the derivative bound at s >= 17/96.  Both to +oo.  Relative to the isolated corners' own levels: s_p >= 3/32 - (L_p - 199), i.e.
+ E2&E1 -29/32, E4&E5 -61/32, p8 -93/32, E5&E6 -125/32, p1 -157/32, E6&E7 -221/32, p7 -349/32.
+ Controls: Lam0 = 1 fails (the two node roots are not separated, critical values |lambda_C| ~ 1); nu0 = 1 fails.
+
+2.4  (b)(iii) THE NODE CHART  [d8n-b B3, B3r; CERT]
+ STATEMENT N3.  Let t >= 8 and e^{-t/2}/4 <= |w3| <= e^t/16 (c1 = 1/4, c2 = 1/16, E6's range).
+ (a) |Delta_C(w3)| <= DeltaBar(|w3|) := |sigma_3 - 1 - Q3|maj + delta E248(|w3|)/|w3| + M3rest(ep, 1/|w3|), E248 = (1 + e_2)(1 + e_4)(1 + e_8) - 1,
+     e_j = sdev_j + M_j(ep, 1/|w3|) (bounds |a2 b4 g - 1|).  DeltaBar is valid for ALL |w3| >= e^{-t/2}/4, non-increasing in |w3|, leading form
+     delta^2 (1 + 1/|w3|) (as E6, E7), DeltaBar <= 4.32307 e^{-3t/2}.  Values at t = 8: 2.657e-5 (|w3| = ep/4), 6.378e-6 (ep), 2.253e-7 (1),
+     1.147e-7 (1/ep).
+ (a') THE FIRST CORRECTION.  |Delta_C(w3) + Q3 (Q2 + Q4 + Q8)/w3| <= DeltaBar1(|w3|) := |sigma_3 - 1 - Q3|maj + delta (rest248 + diff248(|w3|))/|w3|
+     + M3rest(ep, 1/|w3|), rest248 = hs2 + hs4 + hs8 + [(1+s2)(1+s4)(1+s8) - 1 - s2 - s4 - s8] >= |sigma2 sigma4 sigma8 - 1 - y1| (hs_j the tallies
+     of sigma_j - 1 - Q_j, order >= 4), diff248 = (1+s2+M2)(1+s4+M4)(1+s8+M8) - (1+s2)(1+s4)(1+s8) >= |a2 b4 g - sigma2 sigma4 sigma8| (both
+     evaluated from formal polynomials with non-negative coefficients, so every term is an upper bound).  Valid for all |w3| >= e^{-t/2}/4;
+     leading form delta^2 + delta^3 (1 + 1/|w3| + 1.030301/|w3|^2); DeltaBar1 <= 17.5641 e^{-2t}.  At t = 8: 1.977e-6 (ep/4), 2.307e-7 (ep),
+     1.127e-7 (1).  The correction itself is RESOLVED: |Q3 Q2/w3| >= 2.458e-5 > DeltaBar1 at |w3| = e^{-t/2}/4, t = 8 (factor 12).
+ (b) The arm fixed points: v2, v4, v8 (and v1, v5) are the unique fixed points of their maps (2.1 (iv)) in discs |v - 1| <= tau with
+     tau(v2) = 0.069194654, tau(v4) = 2.1609739e-5, tau(v8) = 7.1783966e-9, tau(v1) = 1.3174172e-7, tau(v5) = 3.4934271e-4 (image/radius at the
+     top end 0.999999 for each; Lipschitz constants at the top end 7.434e-2, 2.161e-5, 7.178e-9, 1.240e-7, 3.495e-4), and |v_j - 1| <= x_j(|w3|),
+     explicit polynomials in (ep, |w3|) with non-negative coefficients (stored; e.g. x(v2) = 1.10712 ep^2 |w3| + 1.18953 ep^8 |w3|^2).  The
+     coefficient bounds of each map (powers of 1/v: v2 1..2, v4 1..4, v8 1, v1 0..1, v5 0..3) are majorants of the same symbolic maps that d8n-a
+     proves to be identities (no transcription between identity and bound).  They are the true arm data along every path in the chart from
+     X' = X: at w3 = 1 the true data are v_j(1) = 1/u_j(1) with |v_j(1) - 1| <= 1.126e-7 (v1), 3.356e-4 (v2), 1.126e-7 (v4), 3.357e-4 (v5),
+     3.777e-11 (v8), inside the discs (margins: v1 15%, v5 3.9%, the others large); the first exit point would be a fixed point on the boundary.
+ (c) |L - L0| <= LBar(|w3|) := sum_{j = a2, b4, g} ups(M_j/(1 - sdev_j)) + ups(x(v2)) + ups(x(v4)) + ups(x(v8)), ups(x) = x/(1 - x),
+     L - L0 = log(a2/sigma_2) + log(b4/sigma_4) + log(g/sigma_8) + log v2 + log v4 + log v8 (principal logarithms; a branch of
+     log(w2 w4 w8) - log(sigma_2 sigma_4 sigma_8) analytic in w3 on the chart; only dL enters the integrand).  Leading form
+     1.10712 delta |w3| + delta^2 (1.0303/|w3| + 1.0305 |w3| + 1.2257 |w3|^2).  The base parts are non-increasing, the arm parts non-decreasing
+     in |w3|; every ups-argument is <= 0.0692 (<= 1/2) on the range (base (a2, b4, g) at the lower end 2.534e-5, 8.498e-9, 2.823e-12; arms
+     (v2, v4, v8) at the upper end 6.919e-2, 2.161e-5, 7.178e-9), and the t-INDEPENDENT bound is
+         |L - L0| <= LBarSup = 0.0743854 (= 371927/5000000) on the whole range, for all t >= 8.
+     Values at t = 8: 2.705e-5 (|w3| = ep/4), 1.314e-5 (ep), 3.718e-4 (1), 3.730e-3 (10), 7.436e-2 (e^t/16).
+ (d) The A1 parameters of the three arms at the bottom (the inputs of the rest in the region B_C, as E6's lem:E6Irest "through the base
+     bounds"): |e3/e2| <= B2c (1 + x(v1))/(1 - x(v2))^2, |lamEx(E2&E1)| <= x/(1 - x)^2 of it; |f5/f4| <= B4c (1 + x(v5))/(1 - x(v4))^2,
+     |lamEx(E4&E5)| likewise; |lamEx(p8)| <= B8c = ep^6 |w3|/0.99^2 (all stored).  At the top end, t = 8: |e3/e2| <= 7.434e-2,
+     |lamEx(E2&E1)| <= 8.676e-2; |f5/f4| <= 2.162e-5, |lamEx(E4&E5)| <= 2.162e-5; |lamEx(p8)| <= 7.178e-9.  In particular the colliding pairs of
+     the three arms are SEPARATED on the whole node chart (|e3/e2|, |f5/f4|, |g2/g1| < 1/10), certified for all t >= 8.
+ PROOF.  (a), (a') are 2.1 (iii) with N1.  (b) For a in P and |w3| = z the coefficients of each map are bounded by polynomials in (ep, z)
+ with non-negative coefficients (checked); for phi(v) = 1 + sum_j c_j v^{-j} on |v - 1| <= tau, |phi(v) - 1| <= sum_j C_j/(1 - tau)^j and
+ |phi'| <= sum_j j C_j/(1 - tau)^{j+1}; both are non-decreasing in z, and at z = c2/delta they are polynomials in ep with non-negative exponents
+ (checked), so the self-map and contraction inequalities at (eB, c2/eB^2), verified exactly, hold on the whole range for all t >= 8.  The maps
+ of v1 and v5 use the discs of v2 and v4 (|V2 - 1| <= tau(v2), |V4 - 1| <= tau(v4)).  (c) |log(1 + y)| <= ups(|y|); |a2/sigma_2 - 1| <= M_2/(1 - sdev_2);
+ the sup over the range is at most the base parts at |w3| = ep/4 plus the arm parts at |w3| = e^t/16.  (d) 2.1 (iv); |x/(1 + x)^2| <= |x|/(1 - |x|)^2.
+ RANGE AND FRONTIERS (as wide as the method allows; all certified at tD = 8, so for all t >= 8):
+   In the offset s = L - 199: every chart root with |lambda_C| <= e^{s t}, s <= 31/48, has |w3| <= e^t/16 (|w3| <= |lambda_C| + nuLow and
+   e^{-(1-s)t} + nuLow e^{-t} decreases in t; exact enclosure at t = 8); s = 31/48 + 1/96 fails (control).  With the Cauchy margin: s <= 7/12.
+   The node chart is a SHEET (the annulus e^{-t/2}/4 <= |w3| <= e^t/16 of the w3-plane), not a band of offsets: below |lambda_C| ~ 2 both node
+   roots can be in it; it contains both critical points (2.6) and, by the remark 2.9, the upper preimages of the model rays.
+   WIDE VARIANT in c2 (stored under "wide"): the whole of (b)-(d) is certified up to c2 = 97/400 (grid k/400), with offsets (-oo, 13/16]
+   (Cauchy margin (-oo, 3/4]), tau(v2) = 0.48990, LBarSup = 0.96051, |e3/e2| <= 0.96040 at the top end.  It FAILS at c2 = 49/200 (control; also
+   at c2 = 1/4): the v2 map has no invariant disc of radius < 1/2 and the bound of |e3/e2| reaches 1, because the bound c2 (1.01/0.99^2) of beta2
+   reaches 1/4, the double root of v^2 - v + beta: the collision e2 = e3, i.e. the corner E2&E1 itself.  So the node chart cannot be continued
+   in this form past offset ~ 1 - log(4)/t; the cubic arm must be handed over to the E2&E1 chart below that.  Handover offsets for tD = 8
+   (relative to the corner levels): node chart up to E2&E1 -17/48 (main) or -3/16 (wide); E4&E5 -65/48 / -19/16; p8 -113/48 / -35/16.
+   WIDER SHEET in c1 (data/local-*-t8-c1o16-c2-1o16.m; logs/d8n-b-t8-c1o16.log): with the SAME constants every check of d8n-b (58, 17/17
+   controls) passes for c1 = 1/16, i.e. on e^{-t/2}/16 <= |w3| <= e^t/16: rhoStar 4.369e-4, nuLow 1.302288, refined upper-root bound 1.000831,
+   KDelta = 20.862, K1Delta = 265.14, LBarSup = 0.0744615 (= the main one up to the base parts), Keta 1.07974, the same c2 frontier 97/400.
+   It FAILS at c1 = 1/32 (logs/d8n-b-t8-c1o32-diag.log, 51 passed 3 failed): the refined upper-root bound 1.001209 exceeds nu0 = 1001/1000 (nuLow
+   = 1.604), and two of the first-correction controls are no longer detected (DeltaBar1 = 1.190e-4 against |Q3 Q2/w3| = 1.966e-4 at the lower
+   end: the first correction is not resolved there).  Further down (logs d8n-b-t8-c1o{64,128,256,1024}-diag.log): nuLow 2.208, 3.416, 5.832, 20.33
+   (the upper-root argument breaks: nuLow >= 2) and the Lipschitz target 1/1000 fails (1.204e-3 .. 1.926e-2); the grade-one term of Delta_C is no
+   longer separated from its majorant.  The binding mechanism is the 1/|w3|^k growth of the R_3 terms with large k (k up to 6), as for E7.
+
+2.5  (iv) CAUCHY BOUNDS (radius 1/2 in log w3)  [d8n-b B4]
+ e^{1/2} <= 33/20 (exact enclosure), so for (33/20) e^{-t/2}/4 <= |w3| <= (20/33) e^t/16 and t >= 8:
+     |dDelta_C/dlog w3| <= 2 DeltaBar(20|w3|/33),     |d(L - L0)/dlog w3| <= 2 (LBarBase(20|w3|/33) + LBarArms(33|w3|/20)),
+ and likewise |dlog v_j/dlog w3| <= 2 ups(x_j(33|w3|/20)) (and 2 DeltaBar1(20|w3|/33) for the corrected Delta_C).  Stored as "cauchy".  (The
+ node's natural coordinate is w3: lambda_C is not a local coordinate at the critical points.  Above the node region the base part needs no
+ Cauchy bound: N2 (c) is a direct derivative bound in log lambda_C.)  As for E7: log v1, log v5 have constant offsets of order delta^2, delta
+ (v1 = 1 - Q1 a2/a1^2 + ..., v5 = 1 - Q5 b2 b4/b3^2 + ...), so their Cauchy bounds are constants of that order; enough for the rates in B_C.
+
+2.6  (iv) THE CRITICAL POINTS OF THE NODE IN THE CHART  [d8n-b B4c, B4d; CERT]
+ STATEMENT N5.  Let t >= 8.  In the node chart the alpha_3-wall {w3^2 = Q3 w2 w4 w8} = {zeta^2 = e^L} consists of exactly two points
+ w3 = r zeta_pm, with
+     |zeta_pm -+ 1| <= Keta e^{-t},  Keta = 1.07974   (and <= eta = 3.622e-4 as a constant).
+ They are the C1 fixed points of LR8C1 c1-node: for t >= 8 the C1 polydiscs (enc-Cminus.m, enc-Cplus.m, valid for every s <= s0 = 41043/500000)
+ lie in the base polydisc (max |a_j - 1| <= 3.425e-4), in the chart (|w3| = s |om|, |om - sg| <= 4.830e-4 at t = 8), and in the discs of
+ v2, v4, v8 (|v2 - 1| <= 7.788e-4, |v4 - 1| <= 2.623e-7, |v8 - 1| <= 8.764e-11); by uniqueness of the fixed points the C1 point is the chart
+ point at w3 = r om, it is a wall point (om^2 = w2 w4 w8), and |om - sg| < 1 places it in D_sg; so om = zeta_sg (sg = +1: C-, label 6;
+ sg = -1: C+, label 1), and also |zeta_pm -+ 1| <= Kw(C1) e^{-t} = 1.43958 e^{-t} (Keta is the sharper).  Its value u_b = kappa_C lambda_C is a root
+ of D(.; t) by C1 Step 2 (INPUT: LR8C1, with H1 S_3 now discharged, Lemma 0, lem:E8Icover (a)).
+ By the Lambda-projection theory (the critical values of Lambda on F_X are its values on the walls; lem:E6Isamedisc, LR8C1 Step 2) these are the
+ critical points of lambda_C(w3) on the chart [cited, as E7]; numerically |dlambda_C/dw3| ~ 1e-48 there at 60 digits (d8n-c).
+ PROOF.  As E7 N5: |L| <= |L0| + |L - L0|, |L0| <= ups(|sigma_2 sigma_4 sigma_8 - 1|) <= 3.359e-4; on the chart |L| <= 0.0747213, so a wall point
+ has 1/2 <= |zeta| <= 2; on that annulus (inside the chart) |L| <= lCrit = 3.359e-4 + 2.628e-5, so |zeta^2 - 1| <= e^{lCrit} - 1 = eta and the
+ point lies within eta of +1 or -1.  On D_pm = {|zeta -+ 1| <= eta}, T(zeta) = pm e^{L(r zeta)/2} is a self-map and a contraction (|T'| <=
+ 5.260e-5, from the Cauchy bound on discs of radius 1/4 in log w3 inside the annulus); its fixed points in D_pm are the wall points there.
+ Scaling: lCrit <= K ep^2 with K = K0/(1 - K0 eB^2) + K1 eB, K0 = s248M(eB)/eB^2 = 1.00067, K1 = l1(eB)/eB^3 = 4.27696 (s248M/ep^2 and the l1
+ arguments/ep^3 non-decreasing, checked), and e^{K ep^2} - 1 <= K ep^2 e^{K eB^2}.
+ The true shift is about |Q2|/2 = e^{-t}/2: numerically |zeta_pm -+ 1|/(Keta e^{-t}) = 0.45-0.48 at t = 8, 10, 15, 20 (d8n-c).
+ Control: radius eta/4 misses the true wall point (rigorous lower bound |zeta_+ - 1| >= 1.544e-4 at t = 8).
+
+2.7  (iv) THE TAIL OF THE C MODEL (lem:E6Itails (c) for E8)  [d8n-b B5; CERT, HAND consequence]
+ STATEMENT N6.  Let |Q3| <= e^{-8} and |lambda| >= 4, and let w be the upper root of lambda = (1 - w)(1 - Q3/w).  Then |w + lambda| <= 1.000559,
+ and w_C := dlog(w^2/Q3)/dlog lambda = 2 lambda/D (D = -w + Q3/w) satisfies |w_C - 2| <= 2.66876/|lambda| <= 2.68/|lambda| (E6's constant).
+ Consequently (as in lem:E6Itails): if N times the form dlog(w^2/Q3) has slope 2N at the top (Puiseux order 1, y D(y) constant), its integral
+ against e^{h ell} along the horizontal ray from ell_0 to the top differs from the pure-slope integral by at most
+ |e^{h ell_0}| |N| 2.68/(|lambda(ell_0)| (1 - Re h)), for Re h < 1.
+ PROOF.  As E7 N6 (the model is the same; |Q3| = delta for E8 as for E7): the roots have product Q3 and sum S = 1 + Q3 - lambda; the upper root
+ has |w| >= |S|/2 and the other |Q3/w| <= 2|Q3|/(|lambda| - 1 - |Q3|), so |w + lambda| = |1 + Q3 - Q3/w| <= num := 1 + delta + 2 delta/(4 - 1 - delta)
+ and |w| >= |lambda| - num; then |w_C - 2| = 2|lambda - D|/|D| <= 2 (1 + delta + 2 delta/W0)/(W0 - delta/W0), W0 = |lambda| - num; |lambda| times
+ this is non-increasing in |lambda| (d/du of (u^2 + c u)/(u^2 - d) < 0, HAND) and non-decreasing in delta; value at |lambda| = 4, delta = eB^2:
+ 2.66876.  Sharpness (control): at w = -3, Q3 = 1/10^4, |lambda| |w_C - 2| = 2.66723 > 13/5.  The integral bound: |e^{h ell}| = |e^{h ell_0}|
+ e^{x Re h} and D(|lambda|) <= D(|lambda(ell_0)|) e^{-x} along the ray, x >= 0 (HAND, lem:E6Itails).
+ The TRUE node (not the model) has the same tail with the constant of N2 (c): |dlog w3/dlog lambda_C - 1| <= 1.33537/|lambda_C|.
+
+2.8  RANGES AT A GLANCE (tD = 8; offsets s = L - 199)
+   node chart (main, c1 = 1/4, c2 = 1/16):  the sheet ep/4 <= |w3| <= e^t/16; covers the chart roots at s <= 31/48 (Cauchy margin: 7/12).
+   node chart (wide, c2 = 97/400):          s <= 13/16 (Cauchy: 3/4); fails at c2 = 49/200 (collision e2 = e3, corner E2&E1).
+   node chart (wider sheet, c1 = 1/16):     ep/16 <= |w3| <= e^t/16, same offsets; fails at c1 = 1/32 (nu0 and the first-correction resolution).
+   base map:                                |w3| >= ep/4 (frontier ep/1024 with rho = 1/100); no upper limit in |w3|.
+   DeltaBar, DeltaBar1:                     every |w3| >= ep/4 (no upper limit; they are not limited by the arms).
+   upper root, nu(|lambda_C|):              s >= 3/32 to +oo;   derivative bound: s >= 17/96 to +oo.
+   overlap node chart / upper root:         [3/32, 31/48] (with Cauchy margins [3/32, 7/12]): the split S0 - 199 can be chosen there (E6: 1/2).
+   C model tail:                            |lambda| >= 4 (any point of a ray on the top side).
+   relative to the isolated corners:        node chart top (main / wide): E2&E1 -17/48 / -3/16, E4&E5 -65/48 / -19/16, p8 -113/48 / -35/16;
+                                            upper root bottom: E2&E1 -29/32, E4&E5 -61/32, p8 -93/32, E5&E6 -125/32, p1 -157/32, E6&E7 -221/32,
+                                            p7 -349/32.
+
+2.9  REMARK (HAND, for workflow 5): the MODEL preimages of the rays from the critical values lie in |zeta| > 1.
+ For lambda = lambda*_-+ e^x, x >= 0, lambda*_-+ = (1 -+ r)^2: zeta + 1/zeta = (1 + r^2 - lambda)/r = +-2 - lambda*(e^x - 1)/r; the direction
+ -lambda*/r has argument pi - pi/20 + arg lambda* (arg r = pi/20), and |arg lambda*| <= 2 arcsin(ep) < pi/20 for ep < sin(pi/40) (true for
+ t >= 8), so the argument lies in (9 pi/10, pi): the ray leaves +-2 into the upper half-plane and avoids [-2, 2] for x > 0; the exterior
+ Joukowski branch (|zeta| > 1) is a bijection of |zeta| > 1 onto C minus [-2, 2], so the upper preimage starts at zeta = +-1 and stays in
+ |zeta| > 1.  The true path is perturbed by Delta_C (<= 4.33 e^{-3t/2}) and the critical-point shift (N5); its distance from |zeta| = 1/4 is
+ not certified here (workflow 5; E7's MAJOR-2).
+
+---------------------------------------------------------------------------------------------------------------------------------
+3. CONTROLS (each must be detected; all were)
+---------------------------------------------------------------------------------------------------------------------------------
+d8n-a (10): a perturbed R_3 (+Q3 a2/w3^2) and the E7-type normalisation of b4 (Q5 dropped) fail the mod-p spot check; wrong base data at
+  X' = X (Q1 Q2 dropped) fail the base system; the model without + Q3 fails A3; A WRONG FIRST CORRECTION (2 Q2 + Q4 + Q8) leaves an ep-order-2
+  term in sigma2 sigma4 sigma8 - 1 - y1; the w2 identity without its last term; the v4 map with the y^4 sign flipped; the E7-type w4
+  recursion; the v5 map without its cubic term; the E7-type Cartan row (w7 for w8).
+d8n-b (17): eB - 2/10^6 is not certified; a cap of the sigma_3 tally lowered by 10% fails the dominance test; RANGE ENDS MOVED PAST THE
+  CERTIFIED ONES: offset 31/48 + 1/96; the upper-root range at 3/32 - 1/96; c1 = 1/2048 (base map); c2 = 49/200 and c2 = 1/4 (node chart);
+  Lam0 = 1 (upper root); nu0 = 1; A MAJORANT TERM DROPPED: DeltaBar without the grade-one term Q3 (a2 b4 g - 1)/w3 (rigorous lower bound
+  |Delta_C| >= 2.259e-5 at t = 8, |w3| = e^{-4}/4, against 1.126e-7), the majorant of |a2 - sigma_2| without the grade-one term of R_2 (lower
+  bound 2.385e-5 against 7.2e-26); A WRONG FIRST CORRECTION: y1' = 2 Q2 + Q4 + Q8, y1' = -y1 and y1' = 0 each violate DeltaBar1 at t = 8,
+  |w3| = e^{-4}/4 (rigorous lower bounds 2.260e-5, 4.716e-5, 2.259e-5 against DeltaBar1 <= 1.977e-6); A WRONG REFERENCE: L with L0 -> 0
+  (|L| >= |L0| - LBar = 3.351e-4 - 1.314e-5 > LBar at |w3| = e^{-4}); the wall-point radius eta/4; the tail constant 13/5 (sharpness).
+d8n-c (7 per t): Delta_C of the model without + Q3 violates DeltaBar at 52 of 52 chart samples; L with L0 -> 0 at 29 (t = 8) / 22 (t = 20) of
+  52; DeltaBar without the grade-one term at 39 / 36 of 52; |a2 - sigma_2| against the majorant without its grade-one term at 52 of 52;
+  DeltaBar1 with the wrong first correction 2 Q2 at 39 / 36 of 52; |w3 + lambda_C| <= 1 (nu0 = 1) at 30 of 30 upper-root samples; at the wall
+  points the critical value misses (1 -+ r)^2 (1 + c) by 6.1e-6 (t = 8) to 9.4e-14 (t = 20) with c = -+ r (2 Q2 + Q4 + Q8), against 10 ep^5.
+d8n-inspect (1): a data file with a field removed fails the structure check.
+
+---------------------------------------------------------------------------------------------------------------------------------
+4. NUMERICAL SANITY (d8n-c.wls; NOT part of the proof)
+---------------------------------------------------------------------------------------------------------------------------------
+At t = 8, 10, 15, 20 (60 digits): 52 chart points (|w3| log-spaced on [ep/4, e^t/16], 4 phases), 30 upper-root points (|lambda_C| from 2 to
+e^{5t}, 3 phases), the two wall points, 25 points of the C model tail.  Each chart point is computed from the exact Levi equations (base fixed
+point, then w2, w1, w4, w5 by their maps, w6, w7 by the deflated quintic, w8); 8 of the 52 at each t are VERIFIED independently by the orbit sums
+of all 881760 weights: S_i(Q, w) = sigma_i (i != 3) to <= 1.46e-54 relative to the sum of moduli, and lambda_C from the orbit sums agrees with
+the Levi value to <= 7e-59; e_3(f1, f2, f3) = Q7^2 Q6 w5 to <= 3e-56.  Largest ratios actual/bound over the samples (the same at all four t to
+3 digits): |a_j - sigma_j| 0.971-0.981; Delta_C 0.9996 (t = 8) to 0.9999+ (t = 15, 20; still <= 1); DeltaBar1 0.9999+ (<= 1); L 0.960;
+v1 0.908, v2 0.953, v4 0.970, v5 0.960, v8 0.980; lamEx E2&E1 0.970, E4&E5 0.970, p8 0.980; nu 0.9999+ (<= 1); Dw 0.9999+ (<= 1); Kw 0.979
+("0.9999+": printed as 10.000e-1 at 5 digits; the check actual/bound <= 1 passed at every sample);
+wall points |zeta_pm -+ 1|/(Keta e^{-t}) 0.447-0.480, |dlambda_C/dw3| ~ 1e-48 there, lambda_C(zeta_pm)/((1 -+ r)^2 (1 + c_-+)) - 1 = 4.9e-10 (t = 8,
+against ep^5 = 2.1e-9) to 4.8e-23 (t = 20), and |Log rho_b|/E_b(t) of C1 = 0.12-0.13 (the critical values lie in the C1 enclosures); C model tail
+max |lambda| |w_C - 2| = 2.66856 (t = 8) -> 2.666667 (t = 20) <= 2.68.  Stability under +30 digits: no change.  The bounds are sharp: Delta_C,
+DeltaBar1, nu and Dw reach 99.99% of their majorants (their leading terms are moduli of single monomials).
+
+---------------------------------------------------------------------------------------------------------------------------------
+5. DATA FILES (brief section 6)
+---------------------------------------------------------------------------------------------------------------------------------
+data/local-C.m (SHA-256 e16101a3ac9203dc36d2c323f150d335013f529ac99c4ea9afbf937d2d64905a):
+  <|"corner" -> "C-+ (node chart)", "tD" -> 8, "eB", "nCap" -> 40,
+  "range" -> <|"w3" -> {ep/4, 1/(16 ep^2)}, "c1" -> 1/4, "c2" -> 1/16, "offsetMax" -> 31/48, "offsetMaxCauchy" -> 7/12, "offsetNote",
+              "c2frontier" -> 97/400, "c1frontier" -> 1/1024 (base map alone)|>,
+  "Theta" -> <|"DeltaBar", "DeltaBar1", "firstCorrection", "LBar", "LBarBase", "LBarArms", "x" (v1, v2, v4, v5, v8), "tau",
+              "armCoefficientBounds", "armA1parameters"|>   (exact, in ep, zz),
+  "thetaBound" -> <|"LBarSup" -> 371927/5000000, "KDelta" -> 432307/100000, "K1Delta" -> 175641/10000, "note"|>,
+  "validity" -> (the arm maps {name, radius, image/radius, Lipschitz, ok}, the ups arguments at the range ends, the base map values),
+  "cauchyRadius" -> "1/2 in log w3", "cauchy" -> <|"dDeltaC", "dL", "range"|>,
+  "tails" -> <|"C model top" (|w_C - 2| <= (67/25)/|lambda|, |lambda| >= 4), "Kt", "true node"|>,
+  "wide" -> (c2 = 97/400: offsets 13/16 and 3/4, tau, LBarSup 96051/100000, LBar, x, A1, rows),
+  "criticalPoints" -> <|"eta" -> 905501407/2500000000000, "Keta" -> 53987/50000, "KwC1" -> 71978817/50000000, "note"|>,
+  "symbols", "scripts" (sha256 of d8n-lib.wl, d8n-a.wls, d8n-b.wls), "status" -> "CERTIFIED-LOCAL", "note"|>.
+data/local-base.m (SHA-256 6d54d185f96071458a0524b869cadf168a1a16faa46a8c5377d10ab2997801f8): <|"corner" -> "base", "tD" -> 8, "eB", "eL",
+  "rho" -> 1/100, "c1" -> 1/4, "nCap", "range", "selfMapBound" -> 3.610e-4, "Lipschitz" -> 7.523e-5, "u1devMax", "sdev", "Mmaj", "emaj",
+  "lipRows" (in ep, YY), "M3", "sdev3", "upperRoot" -> <|"Lam0" -> 2, "nu0" -> 1001/1000, "nuOf" (exact in ep, LL), "nuAtLam0", "nuLow",
+  "nuLowAtTD", "nuRefined", "kappa", "Lamw" -> 4, "Kw" -> 133537/100000, "DwNote", "offsetFrom" -> 3/32, "offsetFromDerivative" -> 17/96,
+  "nuAtExpHalfT" -> 1.0003421|>, "validity", "symbols", "scripts", "status" -> "CERTIFIED-LOCAL", "note"|>.
+data/local-C-t8-c1o16-c2-1o16.m (f97c11cb8be9e96e9149c5d0452152ca7e1c527ec2040179a08c5852fc6fb3e1) and data/local-base-t8-c1o16-c2-1o16.m
+  (bffce45fbb4a1395383237f580d6532ef19156d8a09b215d9327792bd5eaf6dc): the same fields for the wider sheet c1 = 1/16 (KDelta 20.862, K1Delta 265.14,
+  LBarSup 0.0744615, nuLow 1.302288).
+All rationals are exact; the symbols are Global`ep, Global`zz, Global`YY, Global`LL.  The bounds hold for every t >= 8 at the actual
+ep = e^{-t/2} <= eB (the majorants are capped at ep^40 with the cap valid for ep <= eB; substituting ep -> eB gives the t-independent values).
+Structure and stored values checked by d8n-inspect.wls (logs/d8n-inspect.log: 11 checks, 1/1 control).
+
+---------------------------------------------------------------------------------------------------------------------------------
+6. WHAT tD THE NODE ALLOWS (diagnostics with the frozen d8n-b, no data written)
+---------------------------------------------------------------------------------------------------------------------------------
+With the constants chosen for tD = 8 the script fails at tD = 7, 6, 5 only checks of those constants (nu0 = 1.001, the Lipschitz target 1/1000,
+the tail constant 67/25, the E6 value 1.00035, the offset target 1/2; logs/d8n-b-t{7,6,5}-diag.log: 55/3, 53/5, 50/8).  In the explicit
+"relaxed" diagnostic mode (nu0 = 101/100, Lipschitz target 1/100, tail constant 11/4, offset target 1/4; never used for data):
+  tD = 7: all 57 checks, 17/17 controls; node chart offsets (-oo, 19/32] (Cauchy 25/48); LBarSup 0.0745110; eta 1.033e-3; base frontier 1/256
+  tD = 6: all 57 checks, 17/17 controls; offsets (-oo, 25/48] (Cauchy 7/16); LBarSup 0.0750100; base frontier 1/32
+  tD = 5: fails nu0 = 1.01 (the refined upper-root bound is 1.01738; nu0 about 1.02 would be needed) -- exactly as E7 (1.0174) -- and B4d's
+          hypothesis check "s0 > eB": at tD = 5 the certified eB equals C1's s0 = 41043/500000 exactly, while C1's radii hold for s <= s0; the
+          check is strict where <= suffices (a diagnostic artefact of the inequality's form; irrelevant at tD = 8, where eB = 0.018317 < s0).
+So the node and the base do not limit tD; tD = 8 (as E6, E7) is comfortable.
+
+---------------------------------------------------------------------------------------------------------------------------------
+7. OPEN ITEMS, LIMITS, OBSERVATIONS
+---------------------------------------------------------------------------------------------------------------------------------
+- Workflow 5 (not done here): the use of these bounds in lem:E6Irest (the rest in B_C through the arm data (d) of N3), lem:E6Ilocated (the
+  pieces at C: the change of lambda_C by Delta_C, the arm tails through LBar by parts, the critical-point shift N5, the end connectors), the
+  choice of the split S0 in [3/32 + margin, 7/12], the canonical sheet of the representatives (|w3| >= e^{-t/2}/4, or /16 with the variant;
+  E7's MAJOR-1) and the geometry of the true C pieces in the zeta-plane (2.9 is a remark on the model only; E7's MAJOR-2).  OPEN.
+- The identification "alpha_3-wall points = critical points of lambda_C(w3) on the chart" is cited from the Lambda-projection theory (as in
+  E6, E7 and LR8C1 Step 2) and confirmed numerically; NEW for E8: B4d certifies that the two wall points ARE the C1 fixed points, whose values
+  are roots of D(.; t) by C1 Step 2 (INPUT).
+- The labelling: the chart's arm data are the fixed points continued from X' = X (w2 = e1 e2/Q1 with e3 the smallest root, w4 =
+  f1 f2 f3 f4/(Q7^3 Q6^2 Q5) with f5 the smallest, w8 = g1); that the canonical chart of the bookkeeping (LR8/b1, b2) uses this labelling in the
+  region of C is the statement "the base data along every path in the chart are the fixed points", which holds for paths staying in the chart;
+  the paths of the strings in B_C are workflow 5's.
+- Not certified here, possible extension (OBSERVATION): the quintic and quadratic arm maps alone (v4, v5 and v8, with the A1 parameters of
+  E4&E5 and p8) extend arm-wise far beyond the chart top, since beta4 ~ delta^2 |w3| and beta8 ~ delta^3 |w3| (their collisions sit at levels
+  ~ 201 - log(4)/t and ~ 202 - log(4)/t); only the full chart, limited by the cubic arm, is certified.  Not needed if the E4&E5 and p8 charts of
+  d3-quint / d3-cub start below 199 + 31/48 - 201 = -65/48 resp. -113/48 (main) relative to their corners; d3-asm should check coverage.
+- No unrequested machinery: nothing here concerns h or the integrals themselves beyond the tail consequence of N6.
+- The E6 text finding of E7 (lem:E6Ilocal (b) should be stated for |lambda_C| >= 2) applies verbatim: N2 is stated for |lambda_C| >= 2, and the
+  E6 constant holds for |lambda_C| >= e^{t/2} (1.0003421).
+
+---------------------------------------------------------------------------------------------------------------------------------
+8. FILES, LOGS, RUN HISTORY, COSTS
+---------------------------------------------------------------------------------------------------------------------------------
+Scripts (ASCII; they locate themselves from First[$ScriptCommandLine]; project files are read by absolute path; each run prints the sha256 of
+the library and of itself):
+  d8n-lib.wl     cff79d644e680e2baf691e7e4c563723821fc08a86cfcf75b5efdd4a0f716bb7  checks; E8 group data; orbits (verbatim orbitRoot); sigma
+                 tallies; the Levi form; majorant builders majCR, lipCR, qMaj, capEp; exact exponential enclosures; monoEpQ; the symbolic
+                 arm maps phiV2, phiV4, phiV8, phiV1, phiV5 with their bounded symbols and majBounded, imgG, lipG.
+  d8n-a.wls      eb7f00da963657781baa17c55ed708d96b366ce44102c735b3a3c9e7fbabeda9  the exact identities A0-A6 (2.1).
+  d8n-b.wls      4e26cf3c54dba195e1a50a11cea5083a1cf61766e554fd533012b9cf5c976d3f  [tD] [c1] [c2] [mode] [relaxed]: B0-B8 (2.2-2.8, 3).
+                 Run of record: "d8n-b.wls 8 1/4 1/16 out"; variant "d8n-b.wls 8 1/16 1/16 out".
+  d8n-c.wls      196ec02ccbe2157f5bdc9015593d3101571d8dea926bacf9e7227250c4751e66  [t]: numerical sanity (4).
+  d8n-inspect.wls  prints the data files and checks their structure (sha256 in the log).
+FINAL LOGS: logs/d8n-a.log (53/0, 10/10, 170.8 s, 472 MB); logs/d8n-b-t8.log (58/0, 17/17, 32.8 s, 287 MB); logs/d8n-b-t8-c1o16.log (58/0,
+  17/17, 58.9 s); logs/d8n-c-t8.log, -t10, -t15, -t20 (39/0, 7/7 each; 319.0, 336.4, 287.9, 308.4 s; 663 MB); logs/d8n-inspect.log (11/0, 1/1).
+DIAGNOSTIC LOGS (frozen d8n-b): d8n-b-t8-c1o32-diag.log (51/3), -c1o64- (46/8), -c1o128- (47/7), -c1o256- (47/7), -c1o1024- (47/7) (2.4);
+  d8n-b-t{7,6,5}-diag.log and d8n-b-t{7,6,5}-relaxed-diag.log (section 6).
+DEVELOPMENT LOGS (kept as they were):
+  d8n-a-run1.log: the same d8n-a.wls, run before the provenance print was appended to d8n-lib.wl (53/0, 10/10, 112.5 s); same results.
+  d8n-b-pilot1.log: PILOT "8 1/4 1/16 pilot" (no frontier scans): 53 passed, 1 FAILED, 14/14 controls, 39.0 s, 274 MB.  The failure was B4d:
+    my first version required C1's om-radius Kw eB^2 = 4.830e-4 to be <= eta = 3.622e-4 (C1's Kw = 1.4396 > Keta = 1.0797).  That condition is
+    not needed for the statement: the C1 point is a wall point of the chart, B4c puts every wall point in D_+ or D_-, and |om - sg| < 1 excludes
+    D_{-sg}.  The condition was replaced by |om - sg| < 1 and 2 - |om - sg| > eta, with the reasoning in a comment; the conclusion
+    (om = zeta_sg, |zeta_sg - sg| <= min(Keta, Kw) delta) is the same.  No mathematical check was weakened: the over-strong condition was a
+    design error of the check.
+  d8n-b-run1.log: mode "none" after that fix, before the output-suffix change of B8 and the provenance print: 58/0, 17/17, 33.3 s.
+  Six c1-diagnostics (c1 = 1/16, 1/32, 1/64, 1/128, 1/256, 1/1024) were first run with that pre-freeze d8n-b (B0-B7 identical to the frozen
+    code); I deleted their logs when redoing them, and all six were redone with the frozen script (logs above; the same numbers).
+  d8n-inspect.log: its first version's value check was mislabelled (it named LBar but tested only DeltaBar, and skipped the variant file); the
+    check was made to test both values for all files, and rerun (the first log was overwritten; inspection only, not part of the proof).
+Costs (desktop, one kernel, in-kernel seconds): all runs ~2300 s (38 min): d8n-a 113 + 171; d8n-b pilot 39, development 33, of record 33,
+  variant 59, diagnostics 13 x 26-50 = ~430 (incl. the six pre-freeze ones); d8n-c 4 x 288-336 = 1252; inspection ~6.  The certified part
+  is cheap (33 s, 287 MB: B0 majorants of the 18800 Levi monomials 23 s, the rest 10 s); the sanity runs are dominated by the 881760-weight
+  orbit sums at 60-80 digits (8 points and sigma per t: ~70 s) and the base fixed points (52 + 60 + wall iterations: ~200 s).
+NO STANAGE TASK for this role (the stanage/ folder was not created; everything fits in 10 min locally).
+
+---------------------------------------------------------------------------------------------------------------------------------
+9. KINDS AT A GLANCE
+---------------------------------------------------------------------------------------------------------------------------------
+EXACT: 2.1 (i)-(vi) identities (d8n-a); the arm maps; the first-correction identity.   CERT: N1, N2, N3 (a)-(d) incl. (a'), N5 (incl. B4d),
+N6 constant, the ranges and frontiers of 2.4 and 2.8.   HAND: Banach/continuation arguments, analyticity, the Cauchy estimates, the corner part
+at C (2.1 (v)), the tail consequence of N6, Remark 2.9.   INPUT: the Levi identities (LR8/a1, levi-S3), the C1 fixed points and Step 2
+(LR8C1), the Lambda-projection theory (critical points = wall points).   NUM: section 4 only.

@@ -1,0 +1,849 @@
+{
+  "summary": "E8 stage 3, workflow 5 (lr8d5): the band [203.5, 204.5] inside B_p1, canonical representatives and canonical sheet, tails and rest, exact splitting, rate function and a* over the Tier S windows, located bound, label identifications I1-I4, peeling and identification A^-1 = A^-1_pred; adversarial review; fix rounds only if needed",
+  "agentCount": 7,
+  "logs": [
+    "phase 1: w5-band DONE tD=8; w5-rep DONE tD=8; w5-rest DONE tD=8; band: Interval and t range:\n- Band [S_a, S_b] = [203 + 1/2, 204 + 1/2], certified pointwise on [203 + 7/16, 204 + 9/16] (offsets s = L - 203 in [7/16, 25/16]).\n- All t >= tD = t_band = 8, all phases.\n- Maximal band of the method at fixed parameters: [203 + 27/64, 204 + 45/64].\n\nNormalisation: lambda = Q4 Q5^2 lambda_C (E5&E6's), y = |lambda| = e^{(L-203)t}.\n\nRate:\n- rho = e^{-(L-203)t/3} + e^{-(206-L)t/3} = y^{-1/3} + delta y^{1/3} <= 2 e^{-r(L)t}, with r(L) = min((L-203)/3, (206-L)/3).\n- r(L) = (L-203)/3 on the whole band: 1/6 at S_a, 1/2 at S_b, which is the break point.\n- f1 has rate 210 - L (delta^7 y); f2 has rate 206 - L (delta^3 y).\n- Base terms are inside the constants, at rates L - 199 + ordB_j with ordB = (4, 2, 3, 4, 5, 6, 4).\n\nConstants (exact rationals in data/band.m):\n- C1 = 3.32528 (16626388872739721464467296209/5e27)\n- C2 = 3.33365 (16668239629118222281896139979/5e27)\n- C3 = 1.42570 (1782115760568336644963078347/1.25e27)\n- KE = 0.603412, W1 = 1.00845, W2 = 1.01098, R0 = 0.549954, W1r = 5.97911e-18, W2r = 4.73317e-4\n- K(gamma) = 2 e^{1/6}(|c1| W1r + |c2| W2r + N_s KE) <= 2.85139 over the 240 roots (max |c1| = max |c2| = 1, max N_s = 2); primitive constant 1.20683.\n\nValidity (max over 72 pieces):\n- base 3.35688e-4 against 1/100\n- |F1 - 1| 3.39387e-4 against 1/100\n- |F2 - 1| 3.08055e-2 against 1/10\n- zB 0.451009 against 9/10; om3(zB) 0.181180 against 1/5; Lip 0.373127 against 1/2; rB 0.171791\n- root scales 3.36144e-4 and 2.34587e-2 against 1/2\n\nEnd matchings:\n- Lower, [203 + 7/16, 203 + 17/32] with E5&E6 Tier S: t_k = sector k; dq <= 0.203489, dq + rB <= 0.375279 < sqrt 3.\n- Upper, [204 + 1/16, 204 + 9/16] with E6&E7 Tier S: v_{k+2} = sector k; dhi <= 0.474687, dhi + rB <= 0.489014 < sqrt 3; v1 = f2 (|M(u1)| >= 0.756984 > 0.0234506).\n- (I3) holds for all t >= 8; f3 = sector 2, f4 = sector 0, f5 = sector 1.\n\nRecord: data/band.m, sha256 27c63c4ca9c636a57b5ec12a9dbd5b90290778c0a5030ea559d27e02ed146908, status CERTIFIED.",
+    "phase 2: w5-split DONE tD=8; w5-loc DONE tD=8; a* = a*(S) = 17/621 (about 1/36.53), exactly. It is attained only at L = S4 = 203 + 17/32, the closed upper end of the S4 Tier S window (the usable end of the E5&E6 chart). It holds for S_opt = (S0, .., S6) = (399/2, 602/3, 605/3, 405/2, 6513/32, 205, 3319/16), and for every S in the box B* below.\n\nBinding term (w5-loc): the quintic arm at S4. Four terms share the rate (S4 - 203)/3 = 17/96 there:\n- the top tail of the A2 model of E5&E6 (the crossing term tau_sigma at S4);\n- the rest of B_p1 (the quintic arm, read through the band);\n- the band rate of the true quintic arm;\n- the quintic tail rate.\nThe p1 A2 bottom tail is 15/64 and does not bind.\n\nmin rho_S = 17/96, only at S4. c_S(a) = min(17/96 + 145a/32, 1/3 + 5a/3, 1/2 + a/2) on [0, 1/4] (breaks at 3/55 and 1/7), and c_S(a) > 11a iff a < 17/621.\n\nOptimality, over the Tier S windows: a*(S) <= (S4 - 203)/(3(210 - S4)) <= 17/621, with equality iff S4 = 203 + 17/32 (exact).\n\nThe box. Within W*, a*(S) = 17/621 iff S is in\nB* = [12757/64, 2395/12] x [26268/131, 121251/604] x [131961/655, 12907/64] x [132582/655, 118923/587] x {6513/32} x [22899/112, 19536/95] x [142206/689, 3319/16],\nabout [199.328, 199.583] x [200.519, 200.747] x [201.467, 201.672] x [202.415, 202.595] x {203.531} x [204.455, 205.642] x [206.395, 207.438].\n- a* = 17/621 at all 64 corners.\n- 1/1000 outside each of the 8 non-W*-end faces, a* < 17/621.\n- The halfway splits give 1/39.",
+    "identification: w5-ident DONE tD=8",
+    "review: v-rev5 RIGOROUS tD=8; CRITICAL/MAJOR: 0"
+  ],
+  "result": {
+    "band": {
+      "role": "w5-band",
+      "verdict": "DONE",
+      "summary": "Closure (A1) is done. The band [S_a, S_b] = [203 + 1/2, 204 + 1/2] of the TRUE quintic arm is certified on [203 + 7/16, 204 + 9/16] for ALL t >= 8 and all phases of lambda, with t_band = 8. The pilot showed at once that the hard lower end can be certified at t = 8, where e^{-(L-203)t/3} = 0.311; the method's maximal band at fixed parameters is [203 + 27/64, 204 + 45/64]. Only Tier S charts are used: no Tier X range, no threshold form.\n\nThe method mirrors E7's w5-band, with E8's extra deflation layer:\n- f1 is deflated by the mu-form of d3-a3's G-map: |mu - 1| <= 3.39387e-4, |1 - vB| <= 3.35915e-4 < 1/50, so vB is d3-a3's root.\n- f2 is separated by an m-map on the deflated quartic Pn: |m - 1| <= 3.08055e-2.\n- The triple is localised by a cube-root map: |r_k| <= 0.549954 rho and <= 0.171791, with rho = e^{-(L-203)t/3} + e^{-(206-L)t/3}.\n- All bounds are exact-rational majorants evaluated by d3-quint's box evaluator (proved monotonicity in t) on 72 pieces of width 1/64.\n- Four new monotone heads with certified rounding were added; at the lower end the sharp bound 1 - (1 - zB)^{1/3} is needed, because E7's zB/(3(1 - zB)) fails there.\n- The base comparison is done componentwise, with the least delta-orders extracted exactly.\n\nDensities, Cauchy radius 1/2 on [S_a, S_b]:\n- |dlog f1/dlog lambda| <= 3.32528 e^{-(210-L)t}\n- |dlog f2/dlog lambda| <= 3.33365 e^{-(206-L)t}\n- |dlog f_k/dlog lambda - 1/3| <= 1.42570 rho\n- Base and node corrections are included.\n\nForms: the quintic-arm part of <gamma, dX'> equals s_band dell + eps dell with s_band = -(c1 + c2)/3 and |eps| <= K(gamma) rho, K <= 2.85139 over the 240 roots; the primitive satisfies |F_q| <= 1.20683 rho.\n\nMatchings:\n- The E5&E6 Tier S top label t_k equals sector k at every level of [203 + 7/16, 203 + 17/32] (dq + rB <= 0.375279 < sqrt 3).\n- The E6&E7 Tier S bottom label v_{k+2} equals sector k at every level of [204 + 1/16, 204 + 9/16] (dhi + rB <= 0.489014 < sqrt 3).\n- Hence (I3) holds for all t >= 8, and in the canonical chart f3 = sector 2, f4 = sector 0, f5 = sector 1.\n- Closure (A2) is checked exactly for every admissible split set.\n\nAll requested controls fail as they must:\n- band ends moved past the certified ones\n- rate terms dropped\n- six dominant majorant terms dropped, each refuted by certified lower bounds of the true quantity\n- every rate raised by 1/3 (certified at t = 64 even with constants 10^6 times larger)\n- wrong root labels\n- matchings moved past the charts' ranges\n\nNumerical sanity at 72 true fibre points (t = 8, 12, 16): every majorant is sharp (true/majorant 0.99-0.999997), the tail law is (1/9) rho within [0.952, 1.091], and C3 is about 12 times the true constant.\n\nRuns of record: band-a 86 PASS = 62 checks + 24 controls; band-b 61 PASS = 37 checks + 24 controls; band-c 21 PASS = 19 checks + 2 controls. All end ALL CHECKS PASSED, on frozen code (hashes identical before and after). About 10 minutes of kernel time in all, one kernel at a time.",
+      "established": [
+        "Lemma BAND (E8 analogue of lem:E7Iband): for all t >= 8, every level L in [203 + 7/16, 204 + 9/16] and every phase, the fibre point is d3-node's upper-sheet point. The base/node map contracts D = P_{1/100} x {|w3 + lambda_C| <= 201/200}, with |B_j - 1| <= 3.35688e-4 and |q'| <= 3.84337e-16 [CERT + HAND; N2(b) applies since |lambda_C| > 2 + nuBar]",
+        "(i) f1: F1(mu) = 1/vB - al2 k6/vB^2 + al2^2 K5/vB^3 - al2^3 Bt/vB^4, vB = 1 - al2 mu, is a self-map and contraction of {|mu - 1| <= 1/100}, with |F1 - 1| <= 3.39387e-4 and |F1'| <= 3.36029e-4. P(vB) = al2 vB^4 (F1 - mu) [EXACT]. |1 - vB| <= 3.35915e-4 < 1/50, so vB is the root of d3-a3's G-map. P = (v - vB) E1^4 Pn(v/E1), with the cancellation-free coefficients A2, A3, A4",
+        "(ii) f2: F2(m) = 1/yB - s3/yB^2 + s4/yB^3, yB = 1 - A2 m, is a self-map and contraction of {|m - 1| <= 1/10}, with |F2 - 1| <= 3.08055e-2 and |F2'| <= 3.67214e-4. Pn = (y - yB)(A2 m)^3 (z^3 - z^2 + al' z - be'), and be' = -lambda Wfac [EXACT]",
+        "(ii) the triple: c_k = e^{(ell + i pi (2k+1))/3} Gam, with c_k^3 = be'. The cube-root map T is a self-map and contraction of {|r| <= 1/5} (|w| <= 0.451009, om3 <= 0.181180, Lip <= 0.373127). |r_k| <= rB <= 0.171791 and |r_k| <= 0.549954 rho. f_k = Q7 Q6 e^{(ell + i pi(2k+1))/3} V^{1/3} (1 + r_k), with |V - 1| <= 1.35876e-3. The five roots are distinct (|f2|/|f1| <= 3.36144e-4, max|triple|/|f2| <= 2.34587e-2), so the band contains no collision of the quintic arm",
+        "(iii) |dlog f1/dlog lambda| <= C1 e^{-(210-L)t}, C1 = 2 e^{1/2} W1 = 3.32528 (W1 = 1.00845). |dlog f2/dlog lambda| <= C2 e^{-(206-L)t}, C2 = 3.33365 (W2 = 1.01098). |dlog f_k/dlog lambda - 1/3| <= C3 rho, C3 = 2 e^{1/6} KE = 1.42570 (KE = 0.603412). These hold on the band [203.5, 204.5] (Cauchy radius 1/2, all derivatives), with base and node corrections included through a constant comparison fibre (U = 0, Bt = 0)",
+        "(iv) for every gamma: the quintic-arm part sum_i c_i(gamma) dlog f_i = s_band(gamma) dell + eps dell, with s_band = -(c1 + c2)/3 = (c3 + c4 + c5)/3 and |eps| <= K(gamma) rho, K(gamma) = 2 e^{1/6}(|c1| W1r + |c2| W2r + N_s KE) <= 2.85139 over the 240 roots. c(gamma) is LR8/a2 Lemma A4 (e), cross-derived from the A4 Levi coweights for all 240 roots. The primitive F_q is holomorphic with |F_q| <= 1.20683 rho; Cauchy bounds of radius 1/2 hold on [S_a, S_b]",
+        "(v) lower matching: at every level of [203 + 7/16, 203 + 17/32], E5&E6's Tier S chart (re-evaluated: Theta <= 0.110744) has the band's cubic factor exactly (t1 = E1 A2 m), and its top label t_k is the sector-k root (dq <= 0.203489, dq + rB <= 0.375279 < sqrt 3). Its two largest roots are f1 and f2",
+        "(v) upper matching: at every level of [204 + 1/16, 204 + 9/16], E6&E7's Tier S bottom label v_{k+2} is the sector-k root (|lam| <= 1.40399e-5, dhi <= 0.474687, dhi + rB <= 0.489014 < sqrt 3), and v1 = f2 (|M(u1)| >= 0.756984 > 0.0234506)",
+        "(I3) t_k of E5&E6 = v_{k+2} of E6&E7 (k = 0, 1, 2) for all t >= 8, with explicit error bounds; in the band the canonical chart is f1 = B1 vB, f2 = B1 E1 yB, f3 = sector 2, f4 = sector 0, f5 = sector 1. Against b1's leading form, |f_k/(Q7 Q6 e^{(ell + i pi(2k+1))/3}) - 1| <= 0.17233",
+        "Closure (A2), checked exactly from d8asm-a.m for every admissible split set (S_4 in (203, 203 + 17/32], S_5 in [204 + 1/16, 206)): on B_p1 the quintic arm is covered by E5&E6 Tier S on [S_4, max(S_4, S_a)], by the band on [max(S_4, S_a), min(S_5, S_b)] within [203.5, 204.5], and by E6&E7 Tier S on [min(S_5, S_b), S_5]",
+        "Maximal band of the method at fixed parameters (information): [203 + 27/64, 204 + 45/64]. Above, the f2 coupling |s4| ~ e^{(L-205)t} breaks the m-map (intrinsic limit 205); below, the cube-root self-map fails (A2 top tail)",
+        "Controls (all detected): band ends moved past the maximal certified ones; each rate term dropped; every rate raised by 1/3 (exponent rule plus certified lower bounds at t = 64 beating 10^6 times the constants); six dominant majorant terms dropped (al' term, g term, Bt term of f1, s4 term of f2, the leading term of the f1 deflation, the s4 term of the f2 deflation), each refuted by certified lower bounds of the true quantity; wrong root labels t_{k+1}, v_{j+3}, f1 <-> f2, f2 <-> triple; matchings moved past E5&E6's and E6&E7's Tier S ranges",
+        "NUM (band-c, not part of the proof), 72 true fibre points at t = 8, 12, 16: the chart reproduces the NSolve roots to 1e-60; true/majorant ratios 0.990-0.999997; densities 1.0003 delta^7 y (f1) and 1.0007 delta^3 y (f2) at most, against the certified 3.33; the tail law (1/9) rho within [0.952, 1.091]; the Moebius test confirms the upper labels with |S - 1| <= 0.0116"
+      ],
+      "openItems": [
+        "(H2) the canonical sheet: that the representatives' lifts stay on the upper-sheet point with base data in D at the band levels. This is an input (w5-rep's lem:E7Icanonsheet analogue), as for every LR8D4 chart",
+        "(H4) the label conventions of the top charts are LR8/b1's; the band proves (I3), not the conventions",
+        "The density bounds (iii)/(iv) are proved on [S_a, S_b] = [203.5, 204.5] (Cauchy radius 1/2); on the margins [203 + 7/16, 203.5) and (204.5, 204 + 9/16] only the pointwise bounds are certified. (A2) uses the band only inside [S_a, S_b]",
+        "The rest lemma for B_p1 (the other arms and the base), the splitting, the located bound and the identification belong to w5-rest, w5-split, w5-loc and w5-ident; REPORT section 7 is orientation only",
+        "HAND steps not separately machine-checked (written in the REPORT): the contraction principle and holomorphy of the fixed points, the mean-value bounds, the Cauchy estimates, and the uniqueness of the factorisation and the continuation behind the labels",
+        "Constants not optimised: C3 is about 12 times the true constant 1/9, C1 and C2 about 3.3 times"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d5/w5-band/REPORT.txt",
+      "band": "Interval and t range:\n- Band [S_a, S_b] = [203 + 1/2, 204 + 1/2], certified pointwise on [203 + 7/16, 204 + 9/16] (offsets s = L - 203 in [7/16, 25/16]).\n- All t >= tD = t_band = 8, all phases.\n- Maximal band of the method at fixed parameters: [203 + 27/64, 204 + 45/64].\n\nNormalisation: lambda = Q4 Q5^2 lambda_C (E5&E6's), y = |lambda| = e^{(L-203)t}.\n\nRate:\n- rho = e^{-(L-203)t/3} + e^{-(206-L)t/3} = y^{-1/3} + delta y^{1/3} <= 2 e^{-r(L)t}, with r(L) = min((L-203)/3, (206-L)/3).\n- r(L) = (L-203)/3 on the whole band: 1/6 at S_a, 1/2 at S_b, which is the break point.\n- f1 has rate 210 - L (delta^7 y); f2 has rate 206 - L (delta^3 y).\n- Base terms are inside the constants, at rates L - 199 + ordB_j with ordB = (4, 2, 3, 4, 5, 6, 4).\n\nConstants (exact rationals in data/band.m):\n- C1 = 3.32528 (16626388872739721464467296209/5e27)\n- C2 = 3.33365 (16668239629118222281896139979/5e27)\n- C3 = 1.42570 (1782115760568336644963078347/1.25e27)\n- KE = 0.603412, W1 = 1.00845, W2 = 1.01098, R0 = 0.549954, W1r = 5.97911e-18, W2r = 4.73317e-4\n- K(gamma) = 2 e^{1/6}(|c1| W1r + |c2| W2r + N_s KE) <= 2.85139 over the 240 roots (max |c1| = max |c2| = 1, max N_s = 2); primitive constant 1.20683.\n\nValidity (max over 72 pieces):\n- base 3.35688e-4 against 1/100\n- |F1 - 1| 3.39387e-4 against 1/100\n- |F2 - 1| 3.08055e-2 against 1/10\n- zB 0.451009 against 9/10; om3(zB) 0.181180 against 1/5; Lip 0.373127 against 1/2; rB 0.171791\n- root scales 3.36144e-4 and 2.34587e-2 against 1/2\n\nEnd matchings:\n- Lower, [203 + 7/16, 203 + 17/32] with E5&E6 Tier S: t_k = sector k; dq <= 0.203489, dq + rB <= 0.375279 < sqrt 3.\n- Upper, [204 + 1/16, 204 + 9/16] with E6&E7 Tier S: v_{k+2} = sector k; dhi <= 0.474687, dhi + rB <= 0.489014 < sqrt 3; v1 = f2 (|M(u1)| >= 0.756984 > 0.0234506).\n- (I3) holds for all t >= 8; f3 = sector 2, f4 = sector 0, f5 = sector 1.\n\nRecord: data/band.m, sha256 27c63c4ca9c636a57b5ec12a9dbd5b90290778c0a5030ea559d27e02ed146908, status CERTIFIED.",
+      "checks": "Scripts (sha256):\n- d3qi-lib.wl 5401c42b936bd08dab607b607b13dd9210c50c6679774076e3ba4328fbf839ff (byte copy of LR8D4/d3-quint)\n- d3qi-maj.wl 32156f76c1230c7400642582f1fd6a5e3e268daa5d9f1263c33420d46063cce4 (byte copy)\n- band-lang.wl 8337128a3377570af46a89f7570a01562e862415f2d99775510ea322dba52c75\n- band-maj.wl e80727683b4a5636b0e31f9cc9e6bff4c93c959eeec07078bfaa03ff4441b3e7\n- band-a.wls 14264720ead77a8be22c5d8ed0d1c53575a9821d72eeba9404fdc7dc680874e0\n- band-b.wls 9bdb25761cecc24d652dfb871a5e744c8fb62a0190e09b3c9f4bc8adcf72d23d\n- band-c.wls dd918f37888118fdf96b31d0deafb494302888071acb69a0daf8fc0ce1f0842c\n\nLogs of record (all ALL CHECKS PASSED, 0 failed):\n- logs/band-a.log (0ae800e273ab8cd5db9758bf682d5bb2d3c5f930d5f679e8ef21f4941d3486d2): 86 PASS = 62 checks + 24/24 controls, 6.1 s, 215 MB\n- logs/band-b.log (f7b0cd65f7609ec540a113ee4d1012177d900ef0dc170b73a77fb45a61a874d5): 61 PASS = 37 checks + 24/24 controls, 47.8 s, 287 MB\n- logs/band-c.log (ec193a12a8db66088da4fb1ece9f4510924f64bfa75f17acba1ef6ac307232c8), NUM: 21 PASS = 19 checks + 2/2 controls, 82.6 s, 583 MB\n\nFrozen code: hashes identical before and after (logs/FROZEN-ab-*.txt, FROZEN-c-*.txt).\n\nData: data/band.m 27c63c4c..., data/band-coefficients.m 90e20685...\n\nInputs: every input is pinned by sha256 and checked by the script that reads it (Levi 1..8, group data, corner table, corner integrals, local-E6E7.m, local-E5E6.m, d8asm-a.m).\n\nKernel time of the role: about 620 s (pilot 24.9 s, development runs kept in logs/dev). Peak memory 583 MB; one kernel at a time; no Stanage task needed.",
+      "files": [
+        "<scratch>/scratchpad/lr8d5/w5-band/REPORT.txt",
+        "<scratch>/scratchpad/lr8d5/w5-band/data/band.m",
+        "<scratch>/scratchpad/lr8d5/w5-band/data/band-coefficients.m",
+        "<scratch>/scratchpad/lr8d5/w5-band/band-maj.wl",
+        "<scratch>/scratchpad/lr8d5/w5-band/band-lang.wl",
+        "<scratch>/scratchpad/lr8d5/w5-band/band-a.wls",
+        "<scratch>/scratchpad/lr8d5/w5-band/band-b.wls",
+        "<scratch>/scratchpad/lr8d5/w5-band/band-c.wls",
+        "<scratch>/scratchpad/lr8d5/w5-band/d3qi-lib.wl",
+        "<scratch>/scratchpad/lr8d5/w5-band/d3qi-maj.wl",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/band-a.log",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/band-b.log",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/band-c.log",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/inspect2.log",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/FROZEN-ab-before.txt",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/FROZEN-ab-after.txt",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/FROZEN-c-before.txt",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/FROZEN-c-after.txt",
+        "<scratch>/scratchpad/lr8d5/w5-band/pilot1.wls",
+        "<scratch>/scratchpad/lr8d5/w5-band/logs/dev/pilot1-run1.log"
+      ],
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "d3qi-lib.wl's monoSup aborts on a pure negative delta-power",
+          "detail": "monoSup calls Abort[] (not failInv) for a monomial delta^a with a < 0 and no y-power. supT therefore cannot test such a normalisation: band-b's first run aborted in the 'every rate raised by 1/3' evaluator control. No LR8D4 result is affected.",
+          "fix": "band-b applies the evaluator's own exponent rule (monoValid / mtlBadKeys) for those normalisations, plus certified lower-bound controls at t = 64.",
+          "role": "w5-band"
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "Symbol clash: global dd of d3qi-lib.wl vs the dd of LR8/a2's one-form formula",
+          "detail": "d3qi-lib.wl defines dd = (2,1,1,2,1,1,1,3). Loading LR8/a2's e8-corner-integrals.m in the same kernel corrupts its formula in aa, bb, cc, dd (band-a run1: 4 failures, two of them controls).",
+          "fix": "band-a reads the formula inside Block[{aa, bb, cc, dd}] with renamed symbols, and has a control for the clash.",
+          "role": "w5-band"
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "The base comparison must be componentwise for f1's rate 210 - L",
+          "detail": "E7's max-norm comparison |B - B^0|_max ~ delta^{4+2}/y (driven by a2's row) cannot be normalised by delta^7 y below level 203.5. The componentwise comparison (least delta-orders (4, 2, 3, 4, 5, 6, 4) extracted exactly) gives f1 the single rate 210 - L on the whole band.",
+          "fix": "Implemented in band-maj.wl; a lesson for later bands.",
+          "role": "w5-band"
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "The lower end at t = 8 needs the sharp cube-root bound",
+          "detail": "At L = 203 + 7/16, t = 8, |g| = 0.311 and zB = 0.451. E7's bound zB/(3(1 - zB)) = 0.274 exceeds rr = 1/5, while 1 - (1 - zB)^{1/3} = 0.181 does not. Four monotone heads (om3, om3m, phi3, nlr) were added in band-lang.wl, with certified outward rounding (B0) and monotonicity proofs (A6).",
+          "role": "w5-band"
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "title": "d3-asm's numerical tail law confirmed",
+          "detail": "Over 72 true fibre points (t = 8, 12, 16), the triple's deviation |dlog f_k/dell - 1/3| is (1/9) rho within [0.952, 1.091] (d3-asm reported 0.996-1.064 on 15 samples). f1's density is 1.0003 delta^7 y and f2's 1.0007 delta^3 y at most.",
+          "role": "w5-band"
+        },
+        {
+          "id": "N6",
+          "severity": "NOTE",
+          "title": "Self-review: a vacuous sign test, strengthened before the record",
+          "detail": "In band-b run5, the structural check that the deflation majorants Pmu and Lmu are non-negative polynomials in KBtn used ! MatchQ[coefficient, _?Negative], which is vacuous for symbolic coefficients. The claim was true by construction but not tested. The test was strengthened (no negative number anywhere in the expanded polynomials of Pmu, Lmu, Pm, Lm), with a new control, and band-b and band-c were rerun as runs of record.",
+          "role": "w5-band"
+        }
+      ],
+      "tD": 8
+    },
+    "rep": {
+      "role": "w5-rep",
+      "verdict": "DONE",
+      "summary": "I built and checked by machine the E8 canonical representatives Gamma*_b of the nine strings, the analogue of def:E6Irep / def:E7Irep. They are defined for every split set S = (S0..S6) in the Tier S windows read from d8asm-a.m. For every such S each of the eight regions contains exactly one corner level (exact check). The band [203.5, 204.5] is not a region; it lies in B_p1.\n\nThe construction starts from the certified type of LR8C23 (asm8.m). Its event lists equal LR8/b1's and LR8/b2's 874 events, one for one. b1 and b2 agree on all roots and values. A third implementation of the rules (a1)-(a5), using LR8/a2's A3/A4 relabellings (period exactly 20 at p7) and the canonical chart (I1)-(I4), reproduces every root and every value. Controls that must fail were all refused: wrong A4 relabellings (periods 4 and 5, wrong sign), denying (I3) or (I4), and a C-turn at the wrong lift.\n\nFacts F1-F12 hold for every such S:\n- Consecutive events are in the same region only for the 54 U-turns; all other 811 transitions are between adjacent regions.\n- All 54 U-turns turn upwards first. The 51 at p7 are joined at +oo; the 3 at E6&E7 have their segment on S6.\n- 874 events, 820 pieces, 811 crossings. Vertical moves are at most 2 pi, with equality exactly at the U-turns.\n- Heights (Im ell - phi_C)/pi lie in [-11/30, 1007/60], up to 0.0119.\n- Slope identities hold at every crossing, and the values reproduce table C8.\n- The events in B_p1 are exactly the 119 events at level 204 of p1, and they fix the quintic-arm coefficients of the root.\n\nStep 1 of the splitting (the homotopy) is proved for every t >= 8 on W*. W* is the Tier S windows cut to S1 <= 201 - 1/4, S3 <= 203 - 1/4, S5 <= 206 - 5/16 (in general S1 < 200.826692, S3 < 202.761216, S5 < 205.718744). These cuts are necessary at t_D = 8 (certified controls).\n\nThe canonical-sheet lemma holds: |w3| >= (7/10) e^{-t/2}, the node is at the upper root, and the base data lie in the polydisc P, including at the nine starts. On the C pieces this needed a sharper bound on arg lambda*_sigma than E7 used: E7's bound fails for E8, and a control shows this.\n\ndata/rep.m carries everything as functions of S and is marked CERTIFIED. The four runs of record took 51 kernel-seconds in all and all passed.",
+      "established": [
+        "[EXACT/CERT] def:E6Irep for E8: Gamma*_b is defined for every split set S in the Tier S windows: S0 [199+21/64, 199+7/12], S1 (200,201), S2 (201, 201+43/64], S3 (202,203), S4 (203, 203+17/32], S5 [204+1/16, 206), S6 (206, 207+7/16]. There are eight regions B_C..B_p7, each containing exactly one corner level for every such S (exact, with open/closed window ends). Offsets as functions of S. No band region and no band pieces. Pieces, crossings, roots, heights and counts are independent of S.",
+        "[EXACT] The event lists derived from LR8C23's certified type (asm8.m) equal LR8/b1's and LR8/b2's 874 events one for one (kind, corner, gap/lift, direction). b2's vertex ids and b1's hairpin marks agree with the type. The roots and values of b1 equal those of b2.",
+        "[EXACT] A third implementation of the bookkeeping rules (a1)-(a5) reproduces all 874 roots and values. It uses A1/A2 from lem:E6Icorner, A3/A4 relabelTopExpr and PnExpr from LR8/a2, the canonical chart (I1)-(I4), C-turns acting by s3, and starts with the lift relabelling. The derived transport tables equal b1's (A2 mod 6, A3 mod 12, A4 mod 20); the A4 period is exactly 20. Controls refused: periods 4 and 5, the wrong sign, denying (I3) or (I4), a wrong C-turn lift.",
+        "[EXACT] F1-F12 for every S in the Tier S windows:\n- 865 transitions = 54 U-turns (same region) + 811 adjacent; all strings end with an upward pass at p7 to +oo.\n- All 54 U-turns turn upwards first: 51 at p7 joined at +oo, 3 at E6&E7 with their segment on S6.\n- 874 = 9 starts + 582 crossings + 56 counterclockwise C-turns (8 hairpins) + 108 U-turn passages + 119 passes; 820 pieces; 811 crossings (114, 115, 116, 117, 118, 119, 112 on S0..S6).\n- Vertical moves <= 2 pi (= 2 pi exactly at the U-turns); heights in [-11/30, 1007/60] pi + 0.0119 pi.\n- W_p-invariant rests are unchanged at every event; the top slope is dim(b)/30; rest slopes are constant across L_p; the slope identity holds at all 811 crossings; values reproduce table C8.\n- B_C structure: the only C-level edge is T[6]'s first edge, between (1,7) and (1,8).\n- The events in B_p1 are exactly the 119 p1 events, and they fix the quintic-arm coefficients.",
+        "[CERT] dbar_b >= sup_{t>=8} |psi_b + theta_b| from the C1 polynomials: C+- 3.732e-2, p7 4.197e-4, E5&E6 7.275e-4, E6&E7 6.995e-4, E2&E1 6.716e-4, E4&E5 1.681e-4, p1 1.689e-7, p8 7.6e-11.",
+        "[CERT] Obstacle distances from every split line bounding its region are linear in (S, t) with positive t-slope. The minimum over W* at t = 8 is 0.0897 (E5&E6 vs S3 = 203 - 1/4); E6&E7 vs S5 = 206 - 5/16 is 0.24996. Exact thresholds: S1 < 200.826692, S3 < 202.761216, S5 < 205.718744; the other Tier S windows are admissible as they stand. The cuts are necessary at t = 8 (controls). Vertical clearance of the runs is >= pi - 7.3e-4.",
+        "[CERT] Corner-chart coverage: every region lies in the usable Tier S range of its corner chart, on W* and on the closed Tier S windows.",
+        "[CERT] Band facts: the uncovered quintic interval (203+17/32, 204+1/16) lies in B_p1 for every S. The band is used on [max(S4, Sa), min(S5, Sb)], inside the certified levels [203+7/16, 204+9/16]. The E5&E6 and E6&E7 Tier S charts cover the rest of B_p1. No obstacle of a quintic-arm corner lies at the band levels for t >= 8.",
+        "[HAND on certified inputs] Step 1 of lem:E6Isplit for E8: for every t >= 8 and S in W*, Gamma*_b is homotopic to the canonical string. The argument goes region by region (crossing, pass, U-turn, C-turn with the partner behind the vertex, start wedge including the T[6] start below (1,8) at m_16 >= 0.6236 e^{-t/2}, far end in H(X)). Hence T_b = int over Gamma*_b of Lambda^h <gamma, dX'_can>.",
+        "[CERT + HAND] The canonical sheet (lem:E7Icanonsheet (a), (b), (d) for E8):\n- Above S0, |lambda_C| >= e^{21/8} > 13; N2(b) gives a unique upper root with |w3| > 12.\n- On the C pieces, a Rouche argument with KDelta = 432307/100000 and Keta = 53987/50000, the sharper arg bound |Im|/Re, rho2 = 1/25 and rB = 3/10 gives |w3| >= (7/10) e^{-t/2} and |Z - sigma| < 3/10 on the small circles of radius e^{-t/2}/100.\n- Base data of all nine critical points lie in P (<= 3.425e-4).\n- X'_can is well defined and analytic between events.",
+        "[NUM, not a proof] At t = 8, 12, 20 and three split sets in W*, all 21060 winding numbers of string + reversed representative are 0. The minimum obstacle distance is 2.84e-5 at t = 20, the predicted T[6]/(1,8) passage.",
+        "data/rep.m (CERTIFIED) contains pieces, crossings (roots, slopes, Puiseux orders), events (roots, values), items symbolic in S, distance formulas, thresholds, W*, offsets, band facts, the canonical-sheet constants, inputs and scripts."
+      ],
+      "openItems": [
+        "(I1)-(I4) label identifications with explicit error bounds: w5-ident (D6), with (I3) through w5-band's end matching. The third implementation only confirms that the stated rules with (I3), (I4) reproduce LR8/b1.",
+        "Steps 2-4 of the splitting, lem:E6Irest with the band, the located bound and the identification are for the other agents. The margins of lem:E6Irest may cut W* further; W*'s upper ends are chosen below the obstacle thresholds only.",
+        "C-piece geometry beyond the canonical sheet (E7's MAJOR-2: lengths in log zeta, distance from the model path) belongs to w5-rest.",
+        "Cited, not re-proved: LR8C23's type and margins (node pair, C pair, epsC, start ratios); LR8C1's enclosures and polydiscs; d3-node N1, N2(b), N3, N5, B4d; d3-asm's rest-arm coverage and its one upper-sheet fibre point (2.3 (A6)); lem:E6Ithimble (a), lem:E6Itaut for E8; LR8/b1's rules; Rouche's theorem and the argument principle."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d5/w5-rep/REPORT.txt",
+      "files": [
+        "<scratch>/scratchpad/lr8d5/w5-rep/REPORT.txt",
+        "<scratch>/scratchpad/lr8d5/w5-rep/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d5/w5-rep/data/rep.m",
+        "<scratch>/scratchpad/lr8d5/w5-rep/data/rep-paths.m",
+        "<scratch>/scratchpad/lr8d5/w5-rep/data/rep-table.txt",
+        "<scratch>/scratchpad/lr8d5/w5-rep/rep-lib.wl",
+        "<scratch>/scratchpad/lr8d5/w5-rep/rep-a.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rep/rep-b.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rep/rep-c.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rep/rep-table.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rep/logs/rep-a.log",
+        "<scratch>/scratchpad/lr8d5/w5-rep/logs/rep-b.log",
+        "<scratch>/scratchpad/lr8d5/w5-rep/logs/rep-c.log",
+        "<scratch>/scratchpad/lr8d5/w5-rep/logs/rep-table.log"
+      ],
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "Obstacle distances force three cuts of the Tier S windows at t_D = 8",
+          "detail": "The obstacles of E4&E5, E5&E6 and E6&E7 sit at L_p t + l_p, left of their corner level, with l_p = -log 4, -log(27/4), -log(256/27). They change region at t = 8 unless S1 < 200.826692, S3 < 202.761216, S5 < 205.718744. Certified controls: S1 = 201 - 1/8, S3 = 203 - 1/5 and S5 = 206 - 1/4 are refused. W* uses S1 <= 201 - 1/4, S3 <= 203 - 1/4, S5 <= 206 - 5/16. The binding split S4 of the brief's orientation is not cut.",
+          "fix": "w5-loc chooses S inside W* or below these thresholds; a larger t_D would be needed otherwise.",
+          "role": "w5-rep"
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "Wording: the band is used on [max(S4,Sa), min(S5,Sb)], not always all of [Sa,Sb] inside B_p1",
+          "detail": "What holds for every admissible S is that the uncovered quintic interval (203+17/32, 204+1/16) lies in B_p1. If S4 > 203.5 or S5 < 204.5, part of [Sa, Sb] lies in B_E5&E6 or B_E6&E7. There the quintic arm is the corner arm and is covered by that corner's Tier S chart.",
+          "fix": "State the band's use as [max(S4,Sa), min(S5,Sb)] in the E8 text.",
+          "role": "w5-rep"
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "p1's own obstacles lie at the band levels",
+          "detail": "The lifts of u_2' are at levels 204 - 1.91/t, in [203.76, 204) for t >= 8, inside [Sa, Sb]. This does not affect the band certificate: it is a tail bound for the quintic arm, a rest arm in B_p1, while the p1 corner part is read in p1's chart.",
+          "fix": "Mention it in the text of the band lemma.",
+          "role": "w5-rep"
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "E7's arg(lambda*) bound is too crude for E8's C-ray argument",
+          "detail": "For E8, arg r = pi/20, and E7's bound |arg lambda*_sigma| <= (2 pi/3) a0 = 0.0775 gives rho1 = 0.0735 and 2(e1 + eta) = 0.153 > (3/10)^2, so the disc condition fails (certified control). The bound |Im lambda*|/Re lambda* <= 6.3e-3 is used instead. The E7 text is unaffected.",
+          "fix": "Use the |Im|/Re bound in the E8 lem:E7Icanonsheet proof.",
+          "role": "w5-rep"
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "title": "b1-events.txt marks the hairpin C-turns 'Cturn(hairpin)'; b2 writes 'Cturn'",
+          "detail": "My first parse missed the b1 tag (development run 1). Fixed, and a new check compares the marking with the type (8 hairpins). In the same run a period-10 A4 control could not fail, because the p7 gaps of the strings are 0..8; it was replaced by period-4 and period-5 controls.",
+          "fix": "Consumers of the event tables should accept both tags.",
+          "role": "w5-rep"
+        }
+      ],
+      "band": "The band enters only through B_p1. [Sa, Sb] = [203+1/2, 204+1/2] is not a region: there are no band pieces or band lines, and every crossing lies between two corner regions. For every S in the Tier S windows (exact checks in rep-b B2c):\n(i) the uncovered quintic interval (203+17/32, 204+1/16) lies inside B_p1 = [S4, S5];\n(ii) the band is used on [max(S4,Sa), min(S5,Sb)], a non-empty part of the certified levels [203+7/16, 204+9/16];\n(iii) the E5&E6 Tier S chart covers the quintic arm on [S4, max(S4,Sa)] and the E6&E7 chart covers it on [min(S5,Sb), S5];\n(iv) no obstacle of a quintic-arm corner lies at the band levels for t >= 8;\n(v) the only obstacles in B_p1 are p1's own, at levels 203.76-204, read in p1's chart.\nFact F12: the events in B_p1 are exactly the 119 p1 events, and each fixes the quintic-arm coefficients, so the quintic part along each B_p1 piece belongs to one root. The quintic slope (c3 + c4 + c5)/3 is constant on (203, 206). There are 77 roots in B_p1; their coefficients are in rep.m. The band rate and constants themselves are w5-band's.",
+      "checks": "Runs of record, desktop, one kernel at a time through run-wl-par.sh; all ended ALL CHECKS PASSED with no FAIL lines.\n- rep-lib.wl 6ef5a665d1f880d90e3a9a0e3069fb5415204bcc7db7f82148c757b86cbc559e (shared library).\n- rep-a.wls afe79be011077773e768ae6db5b6e590e7f6777f663536f4cf7a8b2439a06243: logs/rep-a.log, 62 PASS = 45 checks + 17 controls, 11.3 s, 140 MB. Writes data/rep-paths.m 55f286596744e9f2a7da1882d509f366b6ab3c042a321919c0eebadfb3a57dc4.\n- rep-b.wls 235a0778b11e85203b691690a029dbba0b457d92649c724d21a27fc1d197ed34: logs/rep-b.log, 49 = 39 + 10, 5.2 s, 134 MB. Writes data/rep.m 5e4485c1bf45a3cdd4583ee044d79bb3814d32c98fef37d015221c7dbd6ebb40 (status CERTIFIED).\n- rep-c.wls 9a036cccc7348555d80770f5348c2d34bf946dd617fbdae9adc09865c4b723ae (numerical only): logs/rep-c.log, 7 = 5 + 2, 31.2 s, 135 MB; 21060 winding numbers, all 0.\n- rep-table.wls 112fd642c410f585f83df6c1b02387a3ac94f1ce4ff45e4c2e5882aed4c4cecc: logs/rep-table.log, 3 = 2 + 1, 3.2 s. Writes data/rep-table.txt 2c380ecbc9e24d552cd7aeaa581dbdbdaa1f5945f9e90b23f12d3dfb712ebf29.\nTotal kernel time of the record: 51 s; peak memory 140 MB. Development and inspection runs: about 4 min. No Stanage task. All inputs are bound by full sha256 and checked at the start of every script. Development runs are kept and explained in REPORT section 8; no check was weakened.",
+      "tD": 8
+    },
+    "rest": {
+      "role": "w5-rest",
+      "verdict": "DONE",
+      "summary": "The tails, rest and MAJOR-2 parts of the E8 large-radius stage are done for every t >= 8 and every split set S in W*. All exact certificates end with ALL CHECKS PASSED. The two hypotheses (the canonical sheet and the band) are supplied by w5-rep and w5-band; their records are pinned by sha256 and checked here.\n\n(1) LEMMA TAILS (w8r-a, 72 PASS = 58 checks + 14 controls). Explicit density bounds for the five local models:\n- C (1,1): |w_C - 2| <= 2.66875/|lambda|.\n- A1 (1, 1/2).\n- A2 (1 and 1/2, 1/3).\n- A3 (1 and 1/3, 1/4): the e67-c constants 176/149 and 2/9 are reproduced exactly.\n- A4 (1 and 1/4, 1/5): the d3a4-c/e constants 1408/1170, 15/92, 0.0481269, 400/419 and 2/5 are reproduced exactly.\n- WIDE ranges are added where the rest needs them (A1/A2 bottom to 7/50, A2/A3/A4 tops down to the critical values, A3 bottom to 1/12).\n- The ray-integral consequence holds, every tail integral converges on -1/4 < Re h < 1/5, and the splitting strip is -1/4 < Re h < 0 (it lies in Omega).\n- Top tails of the last run: the A4 top is <= 2/(25 y^{1/5}) and PhiTop = 0.738103515 delta y^{-1/5}, both for y >= 32 (every level >= 210.5).\n\n(2) LEMMA REST (w8r-b, 85 PASS = 68 checks + 17 controls). The PL tail rates are exact, with breaks: cubic {200, 202, 204}, quintic {201, 202, 203, 204.5, 206, 208, 210}, quadratic {202}.\n- W* = S0 [199+21/64, 199+7/12], S1 (200, 201-1/4], S2 (201, 201+43/64], S3 (202, 203-1/4], S4 (203, 203+17/32], S5 [204+1/16, 206-5/16], S6 (206, 207+7/16]. This is exactly w5-rep's W*.\n- On every region B_p (p != C): rest = s_p(gamma) d ell + eps d ell, with |eps| <= K(gamma) K0 sum over others(p) of e^{-r_A t}, where K(gamma) = |gamma_3|/30 + sum |c_i|.\n- Rest rates: B_E2&E1 min(L-199, 201-L); B_E4&E5 min((L-200)/2, 202-L); B_p8 r_quintic; B_E5&E6 min((204-L)/2, (L-202)/2); B_p1 r_quintic, through E5&E6 below 203.5, the band, and E6&E7 above 204.5; B_E6&E7 and B_p7 (L-204)/3.\n- The chart serving each arm in each region is given as a function of S, with handovers hC = 200+7/64 and hQ = 201+5/32.\n- Five margins are certified (m1-m5); m1 and m3 are sharp to 1/100.\n- All 51 extra terms are dominated by a tail rate of their region.\n- B_C: the rest vanishes. The C starts carry alpha_3 and all 56 C-turns are paired (checked on both event files).\n- The C-piece L-term at S0 has rate 200 - S0 >= 5/12.\n- The premises of the per-root derivations are certified row by row (B11).\n- The E6&E7 rest chart uses the implicit route for the Phi terms (Cauchy bounds only for theta, S, c1, c2, mu, vB, which are holomorphic through lambda*). This is what gives S5 <= 206 - 5/16.\n\n(3) MAJOR-2 (w8r-c, 32 PASS = 27 checks + 5 controls). There is exactly one critical point in each B(+-1, 1/4), with |zeta_c -+ 1| <= 2 e^{-t}. Every C piece lifts with |zeta| >= 3/4, stays within R(s) <= 1.9384e-3 of the Joukowski preimage phi(M(s)) for s >= 1/50, and is the upper root for |lambda_C| >= 2. Length bounds are certified.\n\n(4) Cross-checks (w8r-e, 23 PASS = 16 checks + 7 controls): agreement with w5-rep on W*, the corners, all 1210 (piece, root) rest slopes on 820 pieces, and the slopes and Puiseux orders at all 811 crossings; agreement with band.m and band-coefficients.m.\n\n(5) Numerical sanity (w8r-d, 9 PASS = 7 checks + 2 controls, NOT a proof): the rates are sharp; the max scaled deviation is 1.2762 and the max |eps|/(K sum) is 1.09005.",
+      "established": [
+        "LEMMA TAILS (E8 lem:E6Itails = d3-asm Lemma D3-T (a)-(e) re-checked; EXACT/CERT, w8r-a): C |w_C - 2| <= 2.66875/|lambda| (|lambda| >= 4, |Q3| <= e^-8); A1 bottom |w - s| <= |lambda|/(1 - 4|lambda|) (WIDE 7/50: (25/11)|lambda|), top (1/2)(4|lambda| - 1)^(-1/2); A2 top 1/(9(|lambda|^(1/3) - 1)), WIDE top D2tw for |lambda| > 4/27, bottom 1.60716|lambda| / 0.566303|lambda|^(1/2) (1/16), WIDE2 7.37705 / 9.26383 (7/50); A3 top 1/(16(|lambda|^(1/4) - 1)), WIDE top D3tw (> 27/256), bottom 176/149, 2/9 (1/64; e67-c exactly), WIDE bottom 3, 1.31837 (1/12); A4 top 1/(25(y^(1/5) - 1)) <= 2/(25 y^(1/5)) (y >= 32), WIDE top D4tw (> 256/3125), bottom 1408/1170, 15/92 (d3a4-c exactly), near-critical pair 0.0481269 |mu|^(-1/2), others 2/5, off-critical 400/419 (d3a4-e exactly)",
+        "Ray-integral consequence: |int e^{h ell} N (density - s) d ell| <= |e^{h ell0}| |N| D(|lambda(ell0)|)/(r -+ Re h); strip of convergence -1/4 < Re h < 1/5 (A4 at p7); splitting strip -1/4 < Re h < 0, inside Omega; last run: A4 top and PhiTop (Ktop = 0.738103515) decay at order 1/5 for every level >= 210 + 1/2, int <= 1/(1/5 - Re h) <= 5",
+        "Exact PL tail rates for L >= 199 (base L - 199; cubic breaks 200, 202, 204; quintic 201, 202, 203, 204 + 1/2, 206, 208, 210; quadratic 202), equal to an independent construction from e8-corners.m (CERT)",
+        "W* = S0 [199+21/64, 199+7/12], S1 (200, 201-1/4], S2 (201, 201+43/64], S3 (202, 203-1/4], S4 (203, 203+17/32], S5 [204+1/16, 206-5/16], S6 (206, 207+7/16]: the margins m1 (0.1355467 <= 7/50), m2 (0.0724921), m3 (0.1359899), m4 (0.02354326 <= 1/16), m5 (0.0825231 <= 1/12) are certified; m1 and m3 are sharp to 1/100; W* equals w5-rep's W* exactly",
+        "LEMMA REST (E8 lem:E6Irest): on every region B_p, p != C, rest = s_p(gamma) d ell + eps d ell, |eps| <= K(gamma) K0 sum_{A in others(p)} e^{-r_A(L) t}, t >= 8, S in W*; the rest rates per region are explicit (B_E2&E1 min(L-199, 201-L); B_E4&E5 min((L-200)/2, 202-L); B_p8 min((L-201)/2, (203-L)/2); B_E5&E6 min((204-L)/2, (L-202)/2); B_p1 min((L-203)/3, (206-L)/3); B_E6&E7, B_p7 (L-204)/3)",
+        "Serving charts per arm per region as functions of S (29 pieces, all Tier S usable): B_p1 quintic via E5&E6 on [S4, max(S4, 203.5)], the band on [max(S4, 203.5), min(S5, 204.5)], E6&E7 on [min(S5, 204.5), S5] (tiling certified on W*); handovers hC = 200 + 7/64, hQ = 201 + 5/32; base via N2(c); p1 and p8 on exterior domains in B_p7",
+        "51 extra terms (invariant roots of the corner arm, chart terms, base data) dominated by a tail rate of their region (exact PL); the controls show that the band must start at or below 203 + 3/4 and must reach 204 + 1/2",
+        "Per-root density bounds (Lemma DENS) for E8: per-chart identities EXACT (B6), premises CERT (B11: every Tier S validity row of E2&E1, p1, p8, E4&E5 (30), E5&E6 (31), E6&E7; |rhoN| < 1/2; base-data derivative Ka = 1.9816e-4 at rate L - 199 + 1/2), rates CERT; the hand derivations are in REPORT 3.5",
+        "E6&E7 as a rest chart on [204.5, 206 - 5/16] by the implicit route: every monomial of Theta_S, S - 1, c2, mu - 1, vB - 1, and of c1 times 1/|u_k|, has rate >= r_quintic (CERT); the Cauchy discs are justified by d3-a3 section 6 (holomorphic through lambda*)",
+        "B_C: the rest vanishes on the C starts (alpha_3) and cancels exactly on all 56 C-turns, which are all paired (both LR8 event engines agree on the 874 events); the C-piece L-term at S0 has rate 200 - S0 >= 5/12",
+        "Split form for E8 with base coefficient gamma_3/30 and traceless per-root arm coefficients (EXACT for all 120 positive roots); s_p(gamma) is well defined for all 240 roots and equals w5-rep's stored rest slopes on all 1210 (piece, root) pairs; crossing slopes and Puiseux orders agree with w5-rep at all 811 crossings",
+        "MAJOR-2 (CERT, all t >= 8): exactly one critical point in B(+-1, 1/4), |zeta_c -+ 1| <= 2 e^-t; every C piece lifts with |zeta| >= 3/4, within R(s) <= 1.9384e-3 of phi(M(s)) for s >= 1/50, and is the upper root for |lambda_C| >= 2; log-length <= 39.83 + 2.1666 (t/2 + log((1 + kap0)/77.04)) below |lambda_C| = 2",
+        "H-sheet and H-band are discharged: w5-rep rep.m (5e4485c1; 13 canonical-sheet conditions True) and w5-band band.m (27c63c4c; band certified for all t >= 8, K(gamma) <= 2.85139) are pinned and checked",
+        "Numerical sanity (NUM, not proof): at 200 true fibre configurations (t = 8..20) the rates are sharp (scaled max 1.2762, stationary in t: D(20)/D(16) in [0.888, 1.055]); |nu_3 - 1| e^{(L-199)t} <= 1.03924; |eps|/(K sum) <= 1.09005; the MAJOR-2 lifts have min |zeta| >= 1.00008"
+      ],
+      "openItems": [
+        "Outside this task (other workflow-5 agents): the corner parts and corner errors, the crossing terms tau_sigma (they use the tails of section 2), the exact splitting, rho_S, c_S(a), a*(S), the located bound, the identification",
+        "The constants K0 of the rest lemma are not evaluated; only their finiteness and their independence of t >= 8 and of S in W* are used (as in E6 and E7)",
+        "Lemma DENS (REPORT 3.5) is a hand derivation on certified premises, as in E7: its identities are EXACT, its premises and rates CERT, and the numerical sanity confirms it; the derivative bounds are not evaluated as explicit functions",
+        "The Cauchy-disc holomorphy of theta, S, c1, c2, mu, vB through lambda* on the E6&E7 Tier S Cauchy range is CITED from d3-a3 section 6 and not re-proved here"
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d5/w5-rest/REPORT.txt",
+      "band": "The band enters only B_p1 = [S4, S5], for the quintic arm, which is a rest arm there. It is used on [max(S4, 203 + 1/2), min(S5, 204 + 1/2)]; E5&E6's Tier S chart covers [S4, max(S4, 203.5)] and E6&E7's covers [min(S5, 204.5), S5]. These three intervals tile [S4, S5] for every S in W* (CERT).\n\nSource: w5-band band.m (27c63c4c, CERTIFIED, t_band = 8). The band is certified on [203 + 7/16, 204 + 9/16] for all t >= 8. Its quintic-arm part is s_band d ell + eps d ell with s_band = -(c1 + c2)/3 and |eps| <= K(gamma) rho, K(gamma) <= Kroots = 2.85139. Here rho = e^{-(L-203)t/3} + e^{-(206-L)t/3} <= 2 e^{-r_quintic t}, so the rate is min((L-203)/3, (206-L)/3), equal to r_quintic on [203, 206].\n\nThe band's f1 and f2 rates (210 - L, 206 - L) are >= 1/2 >= r on the band. The rest rate in B_p1 is therefore r_quintic at every level, whether the quintic arm is read in a chart or in the band.\n\nThe ends are forced: the E5&E6 chart error is dominated only up to 203 + 3/4, and the E6&E7 error L - 204 only from 204 + 1/2 on. The user's band therefore meets the upper requirement with equality (certified controls). band.m, band-coefficients.m and rep.m agree with rest.m on the band, the rate and the per-root coefficients (w8r-e E1, E4).",
+      "checks": "Mathematica 13.0, run through run-wl-par.sh with one kernel at a time; every script locates itself from First[$ScriptCommandLine].\n\nRuns of record:\n- w8r-lib.wl (8cb9a1e9): library, no checks.\n- w8r-a.wls (54cf21a3): logs/w8r-a.log = w8r-a-run1. 72 PASS = 58 checks + 14 controls, ALL CHECKS PASSED, 8.7 s, 157 MB. Writes data/tails.m (607d4798).\n- w8r-c.wls (45b1a71b): logs/w8r-c.log = w8r-c-run3. 32 PASS = 27 checks + 5 controls, 6.5 s, 163 MB. Writes data/major2.m (da0e47f8); binds w8r-num.wl b98334ab.\n- w8r-b.wls (89f83f57): logs/w8r-b.log = w8r-b-run8. 85 PASS = 68 checks + 17 controls, 61.9 s, 155 MB. Writes data/rest.m (62f7f237); reads tails.m, major2.m, rep.m and band.m.\n- w8r-e.wls (5038584e): logs/w8r-e.log = w8r-e-run5. 23 PASS = 16 checks + 7 controls, 3.7 s, 144 MB.\n- w8r-d.wls (c1b1727f): logs/w8r-d.log = w8r-d-run2. Numerical sanity, NOT a proof. 9 PASS = 7 checks + 2 controls, 9.4 s, 162 MB.\n\nTotals: the runs of record add up to 125 checks + 45 controls (exact scripts a, b, c, e) plus 7 + 2 numerical. All controls were detected. Kernel time is 90 s for the runs of record and about 22 min for all runs, including one 540 s time limit (w8r-b run2) and the 249 s w8r-e run1. Peak memory is 163 MB. There was no Stanage task.\n\nFailed and superseded runs are kept in logs/ and explained in REPORT section 7:\n- w8r-b run1 and run4: syntax errors from comments that closed early.\n- w8r-b run2: one FAIL in the Moebius log identity (reformulated), then the time limit.\n- w8r-b runs 3, 5, 6, 7: superseded.\n- w8r-e run1: two failures, a misplaced '&' and a vacuous control. Both were fixed; the control was re-posed and is now detected.\n\nAll inputs are pinned by full sha256. SHA256SUMS.txt lists every file.",
+      "files": [
+        "<scratch>/scratchpad/lr8d5/w5-rest/REPORT.txt",
+        "<scratch>/scratchpad/lr8d5/w5-rest/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d5/w5-rest/data/rest.m",
+        "<scratch>/scratchpad/lr8d5/w5-rest/data/tails.m",
+        "<scratch>/scratchpad/lr8d5/w5-rest/data/major2.m",
+        "<scratch>/scratchpad/lr8d5/w5-rest/w8r-lib.wl",
+        "<scratch>/scratchpad/lr8d5/w5-rest/w8r-a.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rest/w8r-b.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rest/w8r-c.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rest/w8r-d.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rest/w8r-e.wls",
+        "<scratch>/scratchpad/lr8d5/w5-rest/w8r-num.wl",
+        "<scratch>/scratchpad/lr8d5/w5-rest/logs/w8r-a.log",
+        "<scratch>/scratchpad/lr8d5/w5-rest/logs/w8r-b.log",
+        "<scratch>/scratchpad/lr8d5/w5-rest/logs/w8r-c.log",
+        "<scratch>/scratchpad/lr8d5/w5-rest/logs/w8r-d.log",
+        "<scratch>/scratchpad/lr8d5/w5-rest/logs/w8r-e.log"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "NOTE",
+          "title": "No unpaired C-turn connector in E8",
+          "detail": "All 56 C-turns (8 hairpins) are preceded by a downward and followed by an upward E2&E1 passage in the gap equal to their lift, and the two C starts carry alpha_3. The rest therefore vanishes or cancels exactly on B_C. E7's label-3 connector exception (an inward start followed by a C-turn) has no E8 analogue: the E8 inward starts are at p7 and E6&E7. This is checked on both LR8 event engines, with controls.",
+          "role": "w5-rest"
+        },
+        {
+          "id": "F2",
+          "severity": "NOTE",
+          "title": "The margins of the tails coincide with w5-rep's cuts of W*",
+          "detail": "The margins are S1 <= 201 - 1/4 (m1) and S3 <= 203 - 1/4 (m3), both sharp to 1/100, and S5 <= 206 - 5/16 (m5). The S5 margin needs the implicit route for the E6&E7 Phi terms. With Cauchy bounds for Phi itself, the discs must avoid the A3 critical value, which forces S5 <= 206 - 3/8 (runs 3 and 5). With the implicit route, W* is the same set for w5-rep and w5-rest (checked exactly in w8r-e E2).",
+          "role": "w5-rest"
+        },
+        {
+          "id": "F3",
+          "severity": "NOTE",
+          "title": "The band ends are forced by the Tier S charts",
+          "detail": "The E5&E6 chart error 204 - L is dominated by r_quintic only up to 203 + 3/4, and the E6&E7 error L - 204 only from 204 + 1/2 on. A band closing the rest therefore needs S_a <= 203 + 3/4 and S_b >= 204 + 1/2. The user's band [203.5, 204.5] meets both conditions, the second with equality. Certified controls in w8r-b B4 and B8.",
+          "role": "w5-rest"
+        },
+        {
+          "id": "F4",
+          "severity": "MINOR",
+          "title": "E6 text: a Cauchy bound on d theta_A cannot give rates above the chart's own rate (E7 F2 for E8)",
+          "detail": "The proof of lem:E6Irest bounds d theta_A by the Cauchy estimate of lem:E6Ilocal(c). That estimate is controlled by sup|theta_A|, whose lambda-independent own-rate terms limit the rate. For example, (3/2) Ups(w1) ~ (3/2) delta^2 at p1 gives rate 2, while r_cubic = (L - 204)/3 exceeds 2 above 210 in B_p7. The lemma itself is unaffected: the E8 proof here uses per-root implicit differentiation, which never differentiates theta for p1 or p8, or alternatively the exterior-domain Laurent argument, in which the constant term drops out. The only Cauchy route used (E6&E7 on [204.5, 206 - 5/16]) has own rate 1 >= 1/2 >= r_quintic there.",
+          "fix": "In the paper's proof of lem:E6Irest (and its E7/E8 versions), replace the Cauchy estimate of theta_A by the per-root implicit route, or by Cauchy estimates in 1/lambda on the exterior domain.",
+          "role": "w5-rest"
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "Roots of slope 1 carry the base rate",
+          "detail": "A root of tropical slope 1 tracks w3 (g2, f5, e3 below their first corners), so its deviation contains nu_3 - 1 at rate L - 199. Every per-arm bound carries the base term, as in E7 F4. The numerical sanity confirms this: the scaled base deviation is 1.0000.",
+          "role": "w5-rest"
+        },
+        {
+          "id": "F6",
+          "severity": "NOTE",
+          "title": "Two development errors were caught by the checks themselves",
+          "detail": "First, a control (the wrong I_p at E6&E7) was vacuous where it was first evaluated: above 206 the roots 2..5 all have slope 1/4. It was not detected, and was re-posed below 206 and as ill-definedness across 206. Second, a misplaced '&' inside a Module made a check fail; a scan of all scripts found no other case. Both are recorded so that reviewers can look for these patterns.",
+          "role": "w5-rest"
+        }
+      ],
+      "tD": 8
+    },
+    "split": {
+      "role": "w5-split",
+      "verdict": "DONE",
+      "tD": 8,
+      "summary": "Steps 2-4 of the exact splitting for E8 (the E8 lem:E6Isplit, LEMMA SPLIT-E8 in REPORT section 3) are proved for every t >= 8, every split set S in W* and every h with -1/4 < Re h < 0. The inputs are (H1)-(H5): w5-rep's Step 1 and canonical sheet, LR8D4's exact Tier S charts, LR8/a2's corner integrals, the bookkeeping of LR8/b1 and LR8/b2, and w5-rest's Lemma TAILS. For every row b:\n\n  Rem_b = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b,\n\nsummed over the 820 pieces and the 811 crossings of the nine representatives.\n\nThe band [203.5, 204.5] adds no term. It is not a region and no crossing lies on its ends. B_p1 = [S4, S5] lies in (203, 206) for every S in W*, and there the quintic arm is a rest arm. The rest slope of p1 is the single constant s_p1(gamma) = gamma_3/30 + s_band(gamma) on all of (203, 206), so the band enters only E_P, through the rest.\n\nNew closed form: every U-turn is a Picard-Lefschetz hairpin. Its value is V_P = -<gamma, beta_k> q^{2k} K^in_p, and the root after it is s_beta(gamma), where beta_k is the inward half-thimble root at the vertex lift k. This holds on all 54 U-turns, 23 of them with a non-zero pairing.\n\nEvery tau_sigma converges absolutely on -1/4 < Re h < 1/4; the order 1/4 occurs only at S6.\n\nMachine checks, exact arithmetic:\n- split-a.wls: 155 PASS = 108 checks + 47 controls, 38.7 s.\n- split-b.wls: 13 PASS = 9 checks + 4 controls, 19.0 s.\n- The sums reproduce table C8 and the full matrix M of both LR8/b1 and LR8/b2 (81 of 81 entries each).\n- A wrong slope, a wrong event value, a missing crossing and a wrong A4 relabelling each break the identity.\n\ndata/split.m is written with status CERTIFIED.\n\nOpen: (I1), (I2) and (I4) are certified by w5-ident (D6), not here.",
+      "band": "The band enters only B_p1 and only through the rest; it adds no crossing term (all checks in split-a B3, EXACT).\n- No crossing of any representative lies on 203 + 1/2 or 204 + 1/2: all 811 crossings lie on S0..S6.\n- B_p1 = [S4, S5] lies in (203, 206) for every S in W* (S4 > 203 open, S5 <= 206 - 5/16).\n- The 119 B_p1 pieces hold exactly the 119 p1 events and carry 77 roots.\n- W_p1 = <s1, s2> acts on the cubic arm only, so the quintic arm is a rest arm. The quintic coefficients of proj_perp at p1 equal those of gamma, and every p1 event leaves them unchanged.\n- The rest slope of p1, s_p1(gamma) = gamma_3/30 + s_band(gamma) with s_band = (c3 + c4 + c5)/3 = -(c1 + c2)/3, is the same at 203 + 1/64, S_a -+ 1/64, 204 -+ 1/64, S_b -+ 1/64 and 206 - 1/64 (240 roots). It equals w5-band's band-coefficients.m and rep.m's stored coefficients.\n- So omega_p1 = omega^mod_p1 + s_p1 d ell holds with one constant on B_p1.\n- The band is used on [max(S4, S_a), min(S5, S_b)], a non-empty part of the certified levels [203 + 7/16, 204 + 9/16]; the uncovered interval (203 + 17/32, 204 + 1/16) lies in B_p1.\n- Its eps (H-band: |eps| <= K(gamma)(e^{-(L-203)t/3} + e^{-(206-L)t/3}), w5-band band.m CERTIFIED, t_band = 8) enters only the size of E_P.\n- Control: with the velocities of (202, 203) or (206, 210), some B_p1 root's rest slope changes, so a region containing 203 or 206 would need a crossing term.\n- (I3) as used by my charts (f3 = (t2, v4), f4 = (t0, v2), f5 = (t1, v3)) equals w5-band's certified end matching.",
+      "established": [
+        "[EXACT] LEMMA SPLIT-E8, given (H1)-(H5), for t >= 8, S in W* and -1/4 < Re h < 0:\n  Rem_b = T_b - sum_c M_bc J_c = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b\nfor all nine rows. The sums run over 820 pieces and 811 crossings (independent of t and S). The telescoping residual is 0 symbolically in every row, both with the stored crossing roots and with the rules' own chained roots.",
+        "[EXACT] Step 2 (pieces).\n- 874 events partition into 820 pieces: startC 2, startOut 5, startIn 2, crossing 582, pass 110, final pass 9, uturn 54, cturn 56.\n- The pieces cover each representative exactly and continuously.\n- Every run lies on its gap centre line (A1, A3: phase + 2n; A2, A4: phase + 2n + 1).\n- All 814 vertical segments lie on the upper line of their region: 811 steps, plus 3 U-turn segments on S6.\n- The 51 U-turns at p7 are joined at +oo. All 54 U-turns turn upwards first, in the two gaps adjacent to their vertex.\n- No model obstacle lies beyond an upper line. For every S in W*, each region holds exactly its own corner level, strictly inside.",
+        "[EXACT] Slope part. At all 9 starts the root lies in span(W_p), so s_p = 0. At all 56 C-turns proj_perp(s3 g) = proj_perp(g) and s_C = 0. Every non-start piece has both extended ends at infinity, and the FP of e^{h ell} over a full line is 0.",
+        "[EXACT] Event values recomputed independently from LR8/a2's closed forms (A1, A2 P_0; A3, A4 PnExpr and relabelTopExpr; K, K^in) on LR8/b1's canonical charts (= the charts stored in e8-M.m).\n- All 874 values and roots equal rep.m (= b1 = b2), per event and chained from each start.\n- Transport periods are 2, 6, 12 and exactly 20 (A4), and equal b1's tables.\n- a2's passRoot forms (A1-A4) and b1's (a2'), (a2'') are reproduced for 240 roots.\n- Transports are invertible on roots: 7 corners x 240 roots x 20 gaps.",
+        "[EXACT] Monodromy of the relabelling around o_k = the transposition of the inward half-thimble pair at lift k (A1-A4, k = 0..19). For A4 this pair is the support of a2's hairpinExpr. The U-turns are Picard-Lefschetz hairpins: V_P = -<g, beta_k> q^{2k} K^in_p and root after = s_beta(g), on all 54 (23 with non-zero pairing).",
+        "[EXACT] Step 3. The per-corner sums of V_P reproduce table C8 (C, c+, c-, W, R; 9 x 11) of LR8/b1 and of LR8/b2. M rebuilt as C G/z, (2WH + pi R)/z, W equals the stored M of both files (81/81 each). J_c along X(t) agrees with LR8/p3 (x3 = t - i pi/10). V_b = M J + r^J holds symbolically in all 9 rows. The E8 plateau gives rho_+ and rho_- of order O(Q3).",
+        "[EXACT] Step 4. The four-way slope identity (top slope of the lower form = bottom slope of the upper form = tropical slope between the levels = stored s_sigma) holds at all 811 crossings of the 9 strings. Per line S0..S6 there are 114, 115, 116, 117, 118, 119 and 112 crossings. split-b checks the ray rules and signs by exact integration.",
+        "[CERT] Every tau_sigma converges absolutely on -1/4 < Re h < 1/4. The orders (r_top, r_bot) are S0 (1,1), S1 (1/2,1), S2 (1/2,1), S3 (1/2,1/2), S4 (1/3,1/2), S5 (1/3,1/3), S6 (1/4,1/4), equal to rep.m's stored orders. On every extension ray, for all S in W* and t >= 8, the model parameter stays in Lemma TAILS' ranges. The tightest are A2 WIDE2 at S3 (e^-2 <= 7/50) and A3 WIDE at S5 (e^-5/2 <= 1/12). No pole lies in -1/4 < Re h < 0: the pole -1/4 of Gamma(4h) is on the boundary.",
+        "[EXACT] The band (B3): no crossing on the band ends; B_p1 lies in (203, 206) on W*; s_p1 = gamma_3/30 + s_band is constant on (203, 206), so the band adds no crossing term.",
+        "data/split.m: status CERTIFIED (split-a ALL CHECKS PASSED). It holds V_P per piece with its unit, per crossing eps, root, s_sigma, the two pieces, the orders and the tau composition, the strip, the rows, the residuals and the band facts. Inputs and scripts are bound by sha256."
+      ],
+      "openItems": [
+        "(I1), (I2) and (I4) for all t >= 8 are w5-ident's task (D6) and OPEN at the time of this report. Here I only check that my charts are LR8/b1's, that they encode (I1)-(I4) in b1's uniform form, and that (I3) matches w5-band's certified end matching. The identity holds once (H1) holds.",
+        "Bounds on E_P and tau_sigma (the located bound, rho_S, a*) belong to w5-loc. The constants D(y0) at the split ends are finite for each S in W* and t >= 8, but their size is not evaluated here.",
+        "Cited, not re-proved: w5-rep's Step 1 and canonical sheet; w5-rest's Lemma TAILS, Lemma REST and MAJOR-2; w5-band's band; LR8D4 Lemma D3 (a), (c) (Tier S exact charts, critical value = lambda*_p); LR8/a2's integrals (HAND + quadrature); LR8/b1's rules.",
+        "The Picard-Lefschetz reading of the U-turn formula is a HAND argument; the formula is EXACT on the data and is used as a consistency check only."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d5/w5-split/REPORT.txt",
+      "checks": "Runs of record (Mathematica 13.0 via work/e6i/run-wl-par.sh, one kernel; code frozen, logs/FROZEN-before.txt = logs/FROZEN-after.txt):\n- split-a.wls 511d7c0bd5d4fef18da868a091d63374ec009819b6a84ceabfff42440d029acf, with split-lib.wl 9a7658d9f7eb409fc79d26b7e468783f5251c2f717d4b5599bd064bfe10fcc29: logs/split-a.log (bbbcef42...), 155 PASS = 108 checks + 47 controls, 0 failed. 38.7 s kernel (42.5 s wall), peak 164 MB. Writes data/split.m (a0b71323..., CERTIFIED).\n- split-b.wls be976b262bb6205d8fc4a04f92936a77270337eb9bbf59346fce1c0cccef8e06: logs/split-b.log (62c05b16...), 13 PASS = 9 checks + 4 controls, 0 failed, 19.0 s.\n\nAll 12 inputs (rep.m, tails.m, rest.m, band.m, band-coefficients.m, e8-corner-integrals.m, e8-corners.m, e8-JZ-leading.m, b1 and b2 e8-M.m, e8-group-data.m, d8asm-a.m) are bound by sha256 and checked before reading.\n\nControls include:\n- the task's four: a wrong slope (+1/30; telescoping residual -(1/30) e^{h ell}/h), a wrong event value, a missing crossing, and a wrong A4 relabelling (period 4: 127 mismatches; period 5: 113; wrong sign: 142; run along the strings it changes 8 rows and breaks the identity in 8 rows);\n- denying (I3) (129 mismatches) or (I4) (134);\n- A3 gap-0 relabelling (129); A2 without the odd sheet exchange (65); C-turns one lift higher (28);\n- K in place of K^in in the U-turn form; tails ranges 1/8 at S3 and 1/64 at S5;\n- 13 further controls for checks that had none.\n\nDevelopment: split-a run 1 had 105 checks pass but 33 of 34 controls: the control dropping T[2] piece 10 was ill-posed, since V_P = 0 there (35 of T[2]'s 99 pieces have V_P = 0; logs/probe1.log). It was replaced by dropping a piece with V_P != 0. Runs 2-4 then passed (105+34, 107+34, 107+47). After split-b run 1, a vacuous clause was removed. Total development kernel time is about 3.5 min. No Stanage task.",
+      "files": [
+        "<scratch>/scratchpad/lr8d5/w5-split/REPORT.txt",
+        "<scratch>/scratchpad/lr8d5/w5-split/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d5/w5-split/data/split.m",
+        "<scratch>/scratchpad/lr8d5/w5-split/split-lib.wl",
+        "<scratch>/scratchpad/lr8d5/w5-split/split-a.wls",
+        "<scratch>/scratchpad/lr8d5/w5-split/split-b.wls",
+        "<scratch>/scratchpad/lr8d5/w5-split/logs/split-a.log",
+        "<scratch>/scratchpad/lr8d5/w5-split/logs/split-b.log",
+        "<scratch>/scratchpad/lr8d5/w5-split/logs/split-a-run1.log",
+        "<scratch>/scratchpad/lr8d5/w5-split/logs/probe1.log",
+        "<scratch>/scratchpad/lr8d5/w5-split/logs/FROZEN-before.txt",
+        "<scratch>/scratchpad/lr8d5/w5-split/logs/FROZEN-after.txt"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "NOTE",
+          "title": "An ill-posed control was caught in development: dropping a piece with V_P = 0",
+          "detail": "Run 1's control 'one piece dropped (T[2] piece 10)' could not fail. That piece, an E4&E5 crossing carrying alpha6 + alpha7 (orthogonal to alpha4), has V_P = 0, as do 35 of the 99 pieces of T[2]. The control now drops the first non-start piece with V_P != 0 (piece 2, V_P = q^12) and asserts V_P != 0. No check was weakened.",
+          "fix": "Controls that drop or alter a term must pick one with a non-zero contribution (the same pattern as w5-rep's period-10 A4 control).",
+          "role": "w5-split"
+        },
+        {
+          "id": "F2",
+          "severity": "NOTE",
+          "title": "The U-turns are Picard-Lefschetz hairpins (a closed form for the E8 text)",
+          "detail": "For all 54 U-turns (EXACT): V_P = -<gamma, beta_k> q^{2k} K^in_p and the root after is s_beta(gamma), where beta_k is the inward half-thimble root at the vertex lift k. The monodromy of the relabellings around every o_k is the transposition of that pair (A1-A4, k = 0..19); for A4 this pair is the support of LR8/a2's hairpinExpr. This independently checks the A3/A4 relabellings at the U-turns.",
+          "fix": "The E8 text can state this form for the U-turn pieces instead of only 'two passage values'.",
+          "role": "w5-split"
+        },
+        {
+          "id": "F3",
+          "severity": "NOTE",
+          "title": "In E8 the band adds no crossing term; no vertical segment lies on a lower line",
+          "detail": "E7's text treats the 41 + 41 band crossings at 113 and 116 and the downward-first U-turn of T[1']. Neither has an E8 analogue. All E8 crossings lie on S0..S6, B_p1 carries the constant rest slope gamma_3/30 + s_band, and all 814 vertical segments lie on upper lines.",
+          "fix": "In the E8 version of lem:E7Isplit, drop the band-crossing and lower-line sentences; state the constancy of s_p1 on (203, 206).",
+          "role": "w5-split"
+        },
+        {
+          "id": "F4",
+          "severity": "NOTE",
+          "title": "Little slack in the tails ranges of the bottom extension rays at S3 and S5",
+          "detail": "At t = 8 the bottom rays need:\n- A2 WIDE2 at S3: S3 <= 203 - (1/8) log(50/7) = 202.7542;\n- A3 WIDE at S5: S5 <= 206 - (1/8) log 12 = 205.6894.\nW*'s ends 202.75 and 205.6875 satisfy both, so the W* cuts (from w5-rep's distances and w5-rest's m3, m5) also suffice for the crossing tails. Controls show that the narrower ranges 1/8 (at S3) and 1/64 (at S5) would not cover these rays.",
+          "fix": "w5-loc: keep S inside W* or raise t_D.",
+          "role": "w5-split"
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "Splitting strip -1/4 < Re h < 0, set at S6 from both sides",
+          "detail": "The A3 top order of E6&E7 and the A4 bottom order of p7 are both 1/4, and both act at S6. The pole -1/4 of Gamma(4h) (G4) sits on the boundary, while P_J has no point in the open strip. For comparison, E7's strip is -1/3, set by the A3 bottom at 116.",
+          "role": "w5-split"
+        }
+      ]
+    },
+    "loc": {
+      "role": "w5-loc",
+      "verdict": "DONE",
+      "tD": 8,
+      "aStar": "a*(S) = 17/621 (about 1/36.53), exactly. It is attained only at L = S4 = 203 + 17/32, the closed upper end of the S4 Tier S window (the usable end of the E5&E6 chart). It holds for S_opt = (S0, .., S6) = (399/2, 602/3, 605/3, 405/2, 6513/32, 205, 3319/16), and for every S in the box B* below.\n\nBinding term (w5-loc): the quintic arm at S4. Four terms share the rate (S4 - 203)/3 = 17/96 there:\n- the top tail of the A2 model of E5&E6 (the crossing term tau_sigma at S4);\n- the rest of B_p1 (the quintic arm, read through the band);\n- the band rate of the true quintic arm;\n- the quintic tail rate.\nThe p1 A2 bottom tail is 15/64 and does not bind.\n\nmin rho_S = 17/96, only at S4. c_S(a) = min(17/96 + 145a/32, 1/3 + 5a/3, 1/2 + a/2) on [0, 1/4] (breaks at 3/55 and 1/7), and c_S(a) > 11a iff a < 17/621.\n\nOptimality, over the Tier S windows: a*(S) <= (S4 - 203)/(3(210 - S4)) <= 17/621, with equality iff S4 = 203 + 17/32 (exact).\n\nThe box. Within W*, a*(S) = 17/621 iff S is in\nB* = [12757/64, 2395/12] x [26268/131, 121251/604] x [131961/655, 12907/64] x [132582/655, 118923/587] x {6513/32} x [22899/112, 19536/95] x [142206/689, 3319/16],\nabout [199.328, 199.583] x [200.519, 200.747] x [201.467, 201.672] x [202.415, 202.595] x {203.531} x [204.455, 205.642] x [206.395, 207.438].\n- a* = 17/621 at all 64 corners.\n- 1/1000 outside each of the 8 non-W*-end faces, a* < 17/621.\n- The halfway splits give 1/39.",
+      "band": "How the band enters:\n- It enters only through the rest in B_p1. There are no band pieces and no band lines (w5-rep, w5-split).\n- On B* (S4 = 203 + 17/32 > S_a), the band is used on [S4, min(S5, S_b)], which lies inside [S_a, S_b] = [203.5, 204.5], where its density bounds hold. The E6&E7 Tier S chart covers [S_b, S5].\n\nThe band's terms in rho_S on [S_a, S_b] are read from band.m (27c63c4c, CERTIFIED, t_band = 8) by the rate engine:\n- the true quintic arm: rho = y^{-1/3} + delta y^{1/3}, rate min((L-203)/3, (206-L)/3), equal to r_quintic (exact);\n- f1, rate 210 - L;\n- f2, rate 206 - L;\n- the constant K(gamma) <= 2.85139 sits inside K0.\n\nAt S4 the band rate (S4 - 203)/3 = 17/96 is one of the four binding terms. It coincides with the E5&E6 A2 top tail, so a* is limited by the E5&E6 Tier S end, not by the band. The band keeps rho_S >= 17/96 on [S4, 204.5]: 1/3 at 204, 1/2 at 204.5.\n\nControls:\n- loc-d: with the band replaced by the E5&E6 chart terms on [S4, S_b], a* drops.\n- loc-a: the E5&E6 chart term 204 - L is not dominated in B_p1 up to 203 + 15/16.\n\nt_D = 8 throughout, since the band needs no larger t.",
+      "summary": "The E8 rate function, the optimal split set, a* and the located bound (E8 lem:E6Ilocated) are done for t >= 8, Tier S only, with the band [203.5, 204.5]. All four runs of record end ALL CHECKS PASSED on frozen code.\n\n(1) rho_S is defined as in eq:E7Irate, with the E8 terms:\n- in B_p: the rest rate (w5-rest), the own rate, the rates of the FULL stored Tier S majorants Theta_p and PhiBar_p (p1, E5&E6, E6&E7, p7) from E7's structural rate engine (14 majorants, equal to the leading-form rates), w5-rest's 51 chart terms, and in B_p1 the band rates;\n- in B_C: 1 (critical-point shift, r^J), LBar 200 - L, DeltaBar 3/2, and the arm tails;\n- on a line: the minimum over both sides, the four tail rates, and the two crossing tails.\nThe region terms do not depend on S. c_S(a) and a*(S) are exact PL computations with all break points.\n\n(2) For S_opt = (399/2, 602/3, 605/3, 405/2, 6513/32, 205, 3319/16): a* = 17/621, only at S4 = 203 + 17/32; min rho = 17/96; c_S(a) = 17/96 + 145a/32 on [0, 3/55].\n- No S in the Tier S windows does better: the E5&E6 A2 top tail at S4 forces a*(S) <= 17/621, with equality iff S4 is at its window end.\n- Within W*, a*(S) = 17/621 exactly on an explicit box B*.\n- An independent exact grid recomputation (step 1/3360) from hand-typed formulas agrees.\n\n(3) LEMMA LOC, proved on the whole splitting strip -1/4 < Re h < 0, for S in B*:\n- |Rem_b| <= K_b(h) t sup_{L>=199} e^{-(aL + rho_S(L))t}, equivalently <= K'_b t e^{-c_S(a)t} |kappa_C^h|, with K'_b = K_b e^{phi_C Im h}, phi_C = -113pi/12;\n- c_S(a) > 11a iff a < 17/621.\nEvery term is bounded:\n- the 811 crossings, by Lemma TAILS, with the ranges certified on all of B* for t >= 8;\n- the rest parts, by Lemma REST with the band;\n- the corner parts: theta-term with condition (D'), connectors, and the Phi terms by parts;\n- the 60 infinite pieces at p7: theta is constant along the fibre, the A4 top tail decays and PhiTop applies, so no 1/a;\n- the 58 C pieces, by MAJOR-2 and the d3-node bounds;\n- r^J, by the E8 plateau.\nThe factors of K_b(h) are listed. K_b is locally bounded on the strip.\n\nCertificates:\n- loc-a: 85 PASS = 52 checks + 33 controls.\n- loc-b: 47 = 35 + 12.\n- loc-c (NUM): 6 = 4 + 2.\n- loc-d (independent cross-check): 7 = 5 + 2.\nRuns of record took 22 s of kernel time; peak memory 155 MB.",
+      "established": [
+        "[EXACT] The E8 tail rates (rest.m) equal an independent construction from the corner table: the Puiseux order times the distance to the adjacent corner level, on [199, 240]. w5-rest's rest rate of every region equals the minimum of the other arms' tails. All 51 extra chart terms are dominated by the rest rate, on the maximal intervals over W* and on the regions of S_opt.",
+        "[EXACT/CERT] LEMMA RATE for E8, i.e. lem:E7Irate with the node rule zz^n -> n(199 - L) for n > 0 and n/2 for n < 0. The rates of the 14 full stored Tier S majorants are E2&E1 Theta, E4&E5 ThetaS, p8 Theta, E5&E6 Theta and PhiBar, p1 Theta and PhiBar, E6&E7 ThetaS and PhiBarS, p7 Theta, PhiBar and PhiTop, C DeltaBar and LBar. On every region of S_opt each equals the leading-form rate, and the rates on the region, the maximal interval and the usable range are consistent. All 492 head arguments have rate >= 0. The d3-cub Function and monotone forms of Theta give the same rate.",
+        "[EXACT] rho_S for S_opt = (399/2, 602/3, 605/3, 405/2, 6513/32, 205, 3319/16), as a PL function with all break points and binding terms (REPORT 3.3).\n- Values at S0..S6: (1/2, 1/3, 1/3, 1/4, 17/96, 1/3, 23/64).\n- Values at the levels 199, 200, 201, 202, 203, 204, 206, 210: (1, 1, 1/2, 1/2, 1/2, 1/3, 2/3, 1).\n- rho_S is lower semicontinuous and positive, and equals 1 on [210, oo).",
+        "[EXACT] a*(S_opt) = 17/621, attained only at S4 = 203 + 17/32; min rho_S = 17/96, only at S4. The binding terms are the E5&E6 A2 top tail, the quintic rest of B_p1 (through the band), the band rate and the quintic tail. c_S(a) = min(17/96 + 145a/32, 1/3 + 5a/3, 1/2 + a/2) on [0, 1/4]; c_S(a) - 11a is positive on [0, a*), 0 at a* and negative beyond.",
+        "[EXACT] PROPOSITION OPT. (a) For every S in the Tier S windows, a*(S) <= (S4 - 203)/(3(210 - S4)) <= 17/621, with equality iff S4 = 6513/32. (b) Within W*, a*(S) = 17/621 iff S is in the box B* (exact interval ends). This is checked at all 64 corners, against 8 outside-face controls, and through the interior break-point ratios on the box intervals (min 0.0303 >= a*).",
+        "[CERT, loc-a A7] On all of B* and for all t >= 8:\n- every crossing-tail bound applies (tops: C y >= 4, A1 >= 1/2, A2 >= 2, A3 >= 16; bottoms: A1 <= 7/50, A2 <= 1/16, A3 <= 1/12 (WIDE), A4 <= 1/64);\n- every obstacle lies strictly inside its region (min 0.613 at t = 8, increasing in t);\n- condition (D') holds: the horizontal model-plane distance from the critical values is >= 0.287, the minimum being E6&E7 against S5;\n- every region lies in its usable Tier S chart range.",
+        "[EXACT, exhaustive on rep.m] Every one of the 820 pieces outside B_C has at most 2 runs and 1 vertical segment. The 60 infinite pieces (9 final passes, 51 U-turns at p7) lie in B_p7. B_C holds 56 C-turns (one fold, two segments) and 2 C starts. Hence bounded pieces have length <= 7t, and the infinite pieces have length <= 10t below 210.5. The splitting of w5-split (split.m CERTIFIED) has strip -1/4 < Re h < 0, 820 pieces, 811 crossings and the same W*, and every crossing's two tail orders agree with rho_S.",
+        "[CERT, loc-b] The inequalities of the proof:\n- Theta_p7 <= 1.25096 delta, with theta constant along the fibre;\n- on the last runs |lam| >= 32, the A4 top density is <= 0.0801 y^{-1/5} and PhiTop (Ktop 0.73810352) applies;\n- the exact integral identity for the last run (factor 5, uniform in a);\n- on the C pieces: |w3| <= (16/5) e^{(L-199)t}, the lowest level is 199t - 1/25, |lamEx| >= 24/25, X <= 3e-5, each leg's log-length is <= 7t and each piece's length <= 3t;\n- the tail constants of (T1) on their ranges;\n- the strip factors and the strip lying in Omega;\n- the lift factor H = (6553/250) pi.",
+        "[HAND on the certified inputs] LEMMA LOC, the E8 lem:E6Ilocated. For S in B*, every row b, -1/4 < Re h < 0 and t >= 8: |Rem_b| <= K_b(h) t sup_{L>=199} e^{-(aL + rho_S(L))t}, equivalently <= K'_b t e^{-c_S(a)t} |kappa_C^h|; and c_S(a) > 11a iff a < 17/621. The terms are bounded as (T1) crossings, (T2) rest, (T3) corner parts (theta-term, (D'), connectors, Phi by parts, the infinite pieces at p7 without 1/a), (T4) C pieces, (T5) band, (T6) r^J. K_b(h) is finite, independent of t, locally bounded on the strip, with its factors listed.",
+        "[for D6] The hypothesis of the E8 lem:E6Iident (b) holds on E = {-17/621 < Re h < 0} with m = 1 and c = c_S(a) (for S_opt, 17/96 + 145a/32) > 11a; also min(c, 1) > 11a, and E lies in Omega.",
+        "[NUM, loc-c, not proof] At 68 samples R(t) = M e^{rt} is non-increasing in t = 16..256, and R(256)/R(128) is in [0.897, 1.000]. Rates shifted by -+1/16 are detected.",
+        "[EXACT, loc-d, cross-check] An independent hand-typed grid recomputation (50401 points) reproduces a* = 17/621, min rho = 17/96, all split and level values, the region PLs of loc.m, and c_S at a = 0, 1/200, 1/100, a*."
+      ],
+      "openItems": [
+        "The constants K_b(h), C_mod(0.287), C_start and K0 are not evaluated, as for E6 and E7. Only their finiteness, t-independence and local boundedness are proved.",
+        "(H-split) carries w5-split's open input (I1), (I2), (I4): the label identifications are w5-ident's task (D6). The located bound uses only label-free magnitudes (|theta_p|, |Phi_gamma|, model densities, root moduli).",
+        "The optimum is for this bookkeeping. a* is set by the Tier S usable end of E5&E6 (203 + 17/32). With Tier X the balance at S4 = 203.6 would give 1/32; this is not used (the user's decision).",
+        "The identification and continuation (D6, the E8 lem:E6Iident) belong to w5-ident; REPORT section 5 states what that task receives."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d5/w5-loc/REPORT.txt",
+      "checks": "Runs of record. All ended ALL CHECKS PASSED on frozen code; logs/FROZEN-before.txt equals logs/FROZEN-after.txt. Runner: P/work/e6i/run-wl-par.sh, one kernel at a time.\n\nScripts:\n- loc-lib.wl 104aceaaa80fcaaa4b5230d049f2b199fabcb2306c4dde18b378f9d3cedc7eab\n- loc-a.wls 7d52bc50509fc046b78ecc3746bf6033a15970de8adcbabc382c60bf1ffdc795 -> logs/loc-a.log (505a6f4c): 85 PASS = 52 checks + 33 controls; 6.0 s, 132 MB; writes data/loc.m 747e73760648f9b3cdb854bb04fd9bfcde25aac6cd054b9b967e1fa39f72e548 (CERTIFIED).\n- loc-b.wls 9aadb24e9d1061451af2d726ee92df25e80f641ded471ff61e36b6bd69a2c8cf -> logs/loc-b.log (cb65ae89): 47 = 35 + 12; 3.4 s, 155 MB; writes data/loc-b.m ec5ef1364ebb10bf93cca6e5963cecedfc585fffe3f97d3c216557970e6f0efc (CERTIFIED).\n- loc-c.wls 9e99eefd11f85f7a6df861edc4386e04405655a6bc4dae81a2f00429c79455ca -> logs/loc-c.log (5ea02057): 6 = 4 + 2, NUM sanity; 3.5 s, 119 MB.\n- loc-d.wls 759d3690a8989fb65efa687c9ec8119a4813e32a089aa42aac510f6a87ae78a2 -> logs/loc-d.log (3e823bed): 7 = 5 + 2, independent exact grid cross-check; 9.1 s, 141 MB.\n\nTotals: runs of record 22 s of kernel time, about 2.5 min for all runs, peak memory 155 MB. No Stanage task.\n\nDevelopment failures, kept in logs/dev:\n- loc-b run1: my miscalculated constant Kth <= 1.2506. The true value is 1.25096; the claim was corrected and given a sharpness control.\n- loc-c run1: an ill-posed sharpness test at t <= 64 next to break points. Fixed by testing the asymptotic regime with the same criterion, plus a stronger validity test.\n\nNo check was weakened.",
+      "files": [
+        "<scratch>/scratchpad/lr8d5/w5-loc/REPORT.txt",
+        "<scratch>/scratchpad/lr8d5/w5-loc/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d5/w5-loc/data/loc.m",
+        "<scratch>/scratchpad/lr8d5/w5-loc/data/loc-b.m",
+        "<scratch>/scratchpad/lr8d5/w5-loc/loc-lib.wl",
+        "<scratch>/scratchpad/lr8d5/w5-loc/loc-a.wls",
+        "<scratch>/scratchpad/lr8d5/w5-loc/loc-b.wls",
+        "<scratch>/scratchpad/lr8d5/w5-loc/loc-c.wls",
+        "<scratch>/scratchpad/lr8d5/w5-loc/loc-d.wls",
+        "<scratch>/scratchpad/lr8d5/w5-loc/logs/loc-a.log",
+        "<scratch>/scratchpad/lr8d5/w5-loc/logs/loc-b.log",
+        "<scratch>/scratchpad/lr8d5/w5-loc/logs/loc-c.log",
+        "<scratch>/scratchpad/lr8d5/w5-loc/logs/loc-d.log",
+        "<scratch>/scratchpad/lr8d5/w5-loc/logs/FROZEN-before.txt",
+        "<scratch>/scratchpad/lr8d5/w5-loc/logs/FROZEN-after.txt"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "NOTE",
+          "title": "a* = 17/621 is set by the Tier S end of the E5&E6 chart (the quintic arm at S4), not by a balance of two tails",
+          "detail": "At S4 = 203 + 17/32, the closed upper end of the S4 Tier S window, four terms equal 17/96: the A2 top tail of E5&E6, the quintic rest of B_p1 through the band, the band rate and the quintic tail rate. In E6 (1/22) and E7 (1/70) the binding split balances two crossing tails inside its window; in E8 the window end binds. The band is not the limit: it keeps rho_S >= 17/96 on [S4, 204.5]. The brief's orientation value 17/621 is confirmed and shown optimal over the Tier S windows.",
+          "role": "w5-loc"
+        },
+        {
+          "id": "F2",
+          "severity": "NOTE",
+          "title": "E7's condition (D) fails on B* for E8; a sharper direct form (D') holds",
+          "detail": "E7's condition (obstacle distance from a split line > 2 thetaBound) gives -0.040 for E6&E7 against S5 at the end of B*. It is stronger than needed. In the model plane the critical values lie exactly at Re log lamEx = log|lambda*_p|, so a split-line point is at horizontal distance >= |S - L_p| t -+ log|lambda*_p| - Theta_p; no obstacle positions and only one Theta enter. (D') holds on all of B* for t >= 8 with margin 0.287. It is needed for the vertical segments and connectors at the upper lines and for the two inward starts (T[3] on S5, T[2] on S6). The E7 text's (D) is correct as stated.",
+          "fix": "In the E8 text use the direct model-plane form (D') in the corner-part step of lem:E6Ilocated.",
+          "role": "w5-loc"
+        },
+        {
+          "id": "F3",
+          "severity": "NOTE",
+          "title": "local-E6E7.m's 'rates' note omits the delta^2 y term of PhiBar/PhiBarS",
+          "detail": "The note lists delta^{1/3}(delta^2/y)^{1/3}, delta(delta^2/y) and delta^{1/2}(delta^2 y)^{1/4}. The stored PhiBarS also has a delta^2 y term of rate 208 - L, which is the minimum of its rate on [622/3, 207 + 7/16]. The stored majorant is right, and the rate engine reads it in full. The note is information only; it does not affect a* (rho_S(S6) = 23/64 comes from the crossing tails). A control in loc-a A2 detects the mismatch.",
+          "fix": "Correct the note when LR8D4 is packaged.",
+          "role": "w5-loc"
+        },
+        {
+          "id": "F4",
+          "severity": "NOTE",
+          "title": "The infinite pieces at p7 need no factor 1/a, and no new decay bound",
+          "detail": "theta_p7 is constant along the fibre, so d theta = 0 and no Cauchy bound is needed. The A4 top tail gives the decay |w - 1/5| <= 0.0801 y^{-1/5} of the model density. d3a4-e's PhiTop gives the decaying Phi bound for the by-parts step. The stored PhiBar_p7 (non-decaying 2.42 delta) is not used beyond 210 + 1/2. E7 had to certify its own decaying bound, and the E6 text issue (E7 F4) does not arise.",
+          "role": "w5-loc"
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "Piece lengths certified exhaustively",
+          "detail": "Every one of the 820 pieces outside B_C has at most 2 runs and 1 vertical segment. All 60 infinite pieces lie in B_p7. With the widths on B*, bounded pieces have length <= 7t (E7: 12t). All 814 vertical segments lie on the upper line of their region (w5-split).",
+          "role": "w5-loc"
+        },
+        {
+          "id": "F6",
+          "severity": "NOTE",
+          "title": "My own development errors were caught by the checks",
+          "detail": "(i) loc-b run1: my claim Kth <= 1.2506 was a miscalculation (the true value is 1.25096); it now reads 1.2510, with a sharpness control. (ii) loc-c run1: the numerical sharpness test R(64)/R(32) >= 0.8 was ill-posed next to break points, where the rate gap was 0.055 and convergence slow. It was re-posed asymptotically (t up to 256) with the same criterion plus a stronger validity test. (iii) loc-d: an ill-posed control (dropping one of four coinciding binding terms) was replaced before running. No check was weakened.",
+          "role": "w5-loc"
+        }
+      ]
+    },
+    "ident": {
+      "role": "w5-ident",
+      "verdict": "DONE",
+      "summary": "Task D6 is done. The E8 identification A^{-1}(h) = R(q) M(h) = A^{-1}_pred(h) is proved on Omega = {Re h < 0} \\ P_J, with P_J = (Z/3 u Z/4) \\ {0}. The right-hand side is the meromorphic continuation of A^{-1} to C, and T_b = sum_c M_bc J^Z_c, Pi_m = sum_c (R M)_mc J^Z_c hold on W. The identification strip is E = {-17/621 < Re h < 0}. The proof rests on the cited theorems, the INPUT H-C3 (D-11), the human items of CERT and the hand proofs, all listed in REPORT section 5; nothing in the chain is open.\n\n(1) Lemma ID-E8 is new: the label identifications (I1) E2&E1/p1, (I2) E4&E5/E5&E6 and (I4) E6&E7/p7 of LR8/b1 are certified for all t >= 8. The certificate uses the Tier S charts of LR8D4 in exact rationals with outward rounding, every monomial checked non-increasing in t. It covers the whole overlap strips [200+7/64, 201+11/16], [201+5/32, 201+43/64] and [206, 207+7/16]. Separation margins: rA+rB = 0.0198 < 2 for (I1), 0.1873 < 2 for (I2), 0.5387 < sqrt 2 for (I4) (0.1039 with the pointwise radius). This replaces the leading-order hypotheses H-b and H-theta. (I3) is w5-band's end matching, checked here.\n\n(2) Lemma IDENT-E8, the E8 lem:E6Iident: (a) peeling, using the level gap 11 to the p7 column; (b) identification on any set inside {-1/11 < Re h < 0} with an accumulation point; (c) the conclusion, from w5-loc's Lemma LOC with c_S(a) = 17/96 + 145a/32 > 11a for a < 17/621.\n\n(3) The final theorem, with every input and the dependency chain across LR8, O2, CERT, LR8C1 (with its Stanage run), LR8C23, LR8D4 and workflow 5.\n\nRuns of record, from frozen code, all ALL CHECKS PASSED:\n- ident-b: 81 PASS lines = 58 checks + 23 controls\n- ident-c: 55 = 43 checks + 12 controls\n- ident-a: 91 = 61 checks + 30 controls, including the audit of 205 final logs plus the 103 logs of record in d8asm-a.m\n- ident-d (numerical sanity, not proof): 24 = 19 checks + 5 controls\n\nRecords data/ident-b.m, data/ident-c.m and data/ident.m are all CERTIFIED.",
+      "established": [
+        "LEMMA ID-E8 (I1) [INEQ + HAND]: for all t >= 8 on Sigma1 = [200+7/64, 201+11/16] (Tier S overlap), v+ (v-) of E2&E1 = v2 (v3) of p1. Certified on the line L = 201 for all heights with U = a1 Q1 e^{ell_E2E1/2}: rA = 1.05919e-2, rB = 9.20932e-3, big root e1 excluded (margin 0.999994). Extended to the strip by holomorphy, absence of collisions and a closed-open argument. (ident-b B1-B3, B7)",
+        "LEMMA ID-E8 (I2) [INEQ + HAND]: for all t >= 8 on Sigma2 = [201+5/32, 201+43/64], v+ (v-) of E4&E5 = v2 (v3) of E5&E6. Line L = 201.5, U = B1 P45 e^{ell_E4E5/2}, exact kappa'' = t1 Q5/P45 = q X3 B3^2/(B4 B2 W): rA = 9.15846e-2, rB = 9.57144e-2; f1, f2, f3 excluded (margin 317.8). (ident-b B4-B7)",
+        "LEMMA ID-E8 (I4) [INEQ + HAND]: for all t >= 8 on [206, 207+7/16], t_k of E6&E7 = v_{k+2} of p7 (k = 0..3). Line L = 207, U_k = b1 Q7 e^{ell_E67/4} i^k: rA = 0.481889 from the Tier S maxima (0.0471034 pointwise), rB = 0.0568079, rA + rB < sqrt 2; the p7 big root is excluded (|G_big/U| >= 382). The A3 top and A4 bottom contractions are certified. (ident-c C1-C4)",
+        "(I3) checked from w5-band's band.m (CERTIFIED): end matchings [203+7/16, 203+17/32] with E5&E6 and [204+1/16, 204+9/16] with E6&E7; dq+rB <= 0.3753 and dhi+rB <= 0.4890, both < sqrt 3; switch levels inside for every S in W*; b1's chart gives t_k <-> v_{k+2}. (ident-c C5)",
+        "H-b and H-theta of LR8/b1's hand argument are discharged: the base symbols and -w3/lambda_C enter only through their certified chart bounds for t >= 8.",
+        "LEMMA IDENT-E8 (a) peeling: for Re h < 0, |sum D_c J_c(X(t_n))| = o(|J_p7|) implies D = 0. Exact facts behind it (ident-a A2): seven distinct point levels > 199, gap 11 only at p7, J_p7/kappa_C^h = z e^{h(11t - i pi/2)}, J_omega/kappa_C^h = -(t - i pi/10), J_c/J_c' for all 64 pairs.",
+        "LEMMA IDENT-E8 (b) identification on E inside {-1/11 < Re h < 0}, using (N - M)J = Rem - N(J^Z - J) (exact, A6), Lemma P3.2 (c) and the identity theorem on the connected set Omega.",
+        "LEMMA IDENT-E8 (c): w5-loc's Lemma LOC gives the hypothesis on E = {-17/621 < Re h < 0} with m = 1 and c = c_S(a) = 17/96 + 145a/32. Every linear piece of min(c_S, 1) - 11a is > 0 at 0 and >= 0 at 17/621 (A4). Hence N = M on Omega.",
+        "R(q) M(h) = A^{-1}_pred(h) exactly in all 81 entries, with Gamma(c h), H_{-1-h}, z, q and pi as independent symbols. M(d12) = M(b1) = M(b2); det R = -4 q^210; R R^{-1} = 1. The poles of M in Re h < 0 lie in P_J, whose largest point is -1/4. (ident-a A3, A5)",
+        "THEOREM E8-IDENT: A^{-1} = R M = A^{-1}_pred on Omega; the right-hand side is the meromorphic continuation of A^{-1}; T_b = sum M_bc J^Z_c and Pi_m = sum (RM)_mc J^Z_c on W; for fixed X(t) the first identity holds off a closed discrete set. Strips: identification -17/621, peeling -1/11, splitting -1/4, all inside Omega.",
+        "Audit (ident-a A1): 205 final logs of the chain pass (LR8 60, O2 7, LR8C1 44, Stanage 3, LR8C23 23, LR8D4 47, workflow 5 21). The 103 logs of record in d8asm-a.m match their recorded sha256 and pass. CERT reads 'VERDICT: CERTIFIED (0, 6]' with anchor 0e43a0cc; e8-lr-c1 reads VERIFIED with levi-S3.log 66eea9aa. 12 superseded development logs and the must-fail Stanage control are rejected by the same audit."
+      ],
+      "openItems": [
+        "Constants K_b(h), K'_b(h), K0, C_mod, C_start and C' of Lemma P3.2 (c) are finite, t-independent and locally bounded, but not evaluated (as for E6 and E7).",
+        "The theorem rests on: the cited theorems (REPORT 5.1); the INPUT H-C3 (D-11) and the decisions D-12 and the band/Tier S/t_D = 8 decision of 18 Oct (5.2); the human items of the certificate H-READ, H-TRUST, H-rT, H-E3, H-HP, H-E5, H-E2, the start review's H1-H9 and the W-transport statement (5.3); the hand proofs named in section 5; the correctness of the validated tracker's code (reviewed, not formally verified).",
+        "There is no E8 numerical confirmation of T_b = sum M_bc J^Z_c and no rmk:E7Isharpnum analogue: no E8 thimble numerics exist (LR8/p3 O1, D-6). Not needed by the proof.",
+        "Out of scope: U_K = M_K and symplecticity (M6, workflow 6), and the TeX text of the E8 section.",
+        "The workflow-5 folders are in the session scratchpad (temporary, not backed up) and should be archived into P/work/route2e8/lr8d5 by the main session."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d5/w5-ident/REPORT.txt",
+      "aStar": "a* = 17/621 exactly (w5-loc loc.m; re-checked in ident-a A4: the minimum over the 18 candidates L < 210 of rho_S(L)/(210 - L), attained only at L = 6513/32). Split set S_opt = (399/2, 602/3, 605/3, 405/2, 6513/32, 205, 3319/16), inside the box B* of loc.m. Binding term: the split S4 = 203 + 17/32, the closed upper end of the S4 Tier S window and the usable end of the E5&E6 chart. There rho_S = 17/96: the E5&E6 A2 top tail, the band rate and the quintic tail rate all equal (S4 - 203)/3. Against the p7 gap 210 - S4 = 207/32 this gives a* = (17/96)/(207/32). c_S(a) = 17/96 + 145a/32 on [0, 3/55], and c_S(a*) = 187/621 = 11 a* (sharp). For the identification: c_S(a) > 11a iff a < 17/621, and min(c, 1) > 11a on E = {-17/621 < Re h < 0}.",
+      "band": "The band enters only through (I3). w5-band's band.m (CERTIFIED, 27c63c4c): band [203+1/2, 204+1/2], certified on [203+7/16, 204+9/16] for all t >= 8 (t_band = 8). The quintic arm switches E5&E6 -> band at max(S4, 203.5) and band -> E6&E7 at min(S5, 204.5), inside the end matchings [203+7/16, 203+17/32] (E5&E6 top labels t_k = sector k, dq + rB <= 0.3753 < sqrt 3) and [204+1/16, 204+9/16] (E6&E7 bottom labels v_{k+2} = sector k, dhi + rB <= 0.4890 < sqrt 3). The band strip is one interval on which the sector roots are holomorphic, so t_k (E5&E6) = v_{k+2} (E6&E7) for all t >= 8. Re-checked in ident-c C5 (band-b.wls 9bdb2576 and its log audited; controls: t_k = v_{k+3} refuted; a split beyond E5&E6's usable end not covered). The located bound uses the band through w5-split, w5-rest and w5-loc.",
+      "checks": "Mathematica 13.0 through work/e6i/run-wl-par.sh, one kernel at a time, limits <= 540 s. Brackets checked with brk.pl (copy of brackets.pl d5c68799) before every run; all scripts ASCII. Frozen code: logs/FROZEN-before.txt = logs/FROZEN-after.txt.\n\nRuns of record (18 Oct 2026, 13:22-13:25, in the order ident-b, ident-c, ident-d, ident-a):\n- ident-b.wls 9f6aa58275af7652abf660863446f68f58e10e70e7a405bd83c7b7d058353a1e: logs/ident-b.log 296655ab, 81 PASS = 58 checks + 23 controls, 24.2 s, 324 MB.\n- ident-c.wls a3164b8f1e92d57481549fdf701901d94007a276fbcd1832bc3f225da218b9ee: logs/ident-c.log 27a9f7c1, 55 PASS = 43 checks + 12 controls, 2.7 s, 112 MB.\n- ident-d.wls 1c12bb90a0bc7c1f017ec2e037cf7bc5c1d8e110b958352cbf33a7159265e331 (numerical sanity only): logs/ident-d.log 484f8504, 24 PASS = 19 checks + 5 controls, 43.0 s, 518 MB.\n- ident-a.wls 76509aaea210fb5f83f222e06589e5c1cb799cd70e115825041dd6cd7602bbdd: logs/ident-a.log 7fe2ca2f, 91 PASS = 61 checks + 30 controls, 26.6 s, 133 MB.\n\nSupporting files: ident-lib.wl f5ac2a70bacf778b41ff22570dda64657b1d148e830f5951ed1c1c3384f6457f; byte copies d3qi-lib.wl 5401c42b and d3qi-maj.wl 32156f76.\n\nTotals: runs of record 96.5 kernel seconds, peak memory 518 MB. Superseded first record set (logs/dev/*-record1.log, all passed) 99.3 s; development runs about 100 s; inspection runs insp1-insp8, no checks. Every input is bound by full sha256 and checked before it is read (fail-closed).\n\nDevelopment history:\n- ident-d run1 stopped on a syntax error (missing bracket).\n- ident-a run1 failed in two checks: the runs of record did not exist yet, and the first audit predicate falsely rejected 11 passing logs. Fixed by testing failure markers at the start of a line, with 6 synthetic tests added.",
+      "files": [
+        "<scratch>/scratchpad/lr8d5/w5-ident/REPORT.txt",
+        "<scratch>/scratchpad/lr8d5/w5-ident/SHA256SUMS.txt",
+        "<scratch>/scratchpad/lr8d5/w5-ident/data/ident.m",
+        "<scratch>/scratchpad/lr8d5/w5-ident/data/ident-b.m",
+        "<scratch>/scratchpad/lr8d5/w5-ident/data/ident-c.m",
+        "<scratch>/scratchpad/lr8d5/w5-ident/ident-lib.wl",
+        "<scratch>/scratchpad/lr8d5/w5-ident/ident-a.wls",
+        "<scratch>/scratchpad/lr8d5/w5-ident/ident-b.wls",
+        "<scratch>/scratchpad/lr8d5/w5-ident/ident-c.wls",
+        "<scratch>/scratchpad/lr8d5/w5-ident/ident-d.wls",
+        "<scratch>/scratchpad/lr8d5/w5-ident/logs/ident-a.log",
+        "<scratch>/scratchpad/lr8d5/w5-ident/logs/ident-b.log",
+        "<scratch>/scratchpad/lr8d5/w5-ident/logs/ident-c.log",
+        "<scratch>/scratchpad/lr8d5/w5-ident/logs/ident-d.log",
+        "<scratch>/scratchpad/lr8d5/w5-ident/logs/FROZEN-before.txt",
+        "<scratch>/scratchpad/lr8d5/w5-ident/logs/FROZEN-after.txt"
+      ],
+      "findings": [
+        {
+          "id": "F1",
+          "severity": "NOTE",
+          "title": "(I1), (I2), (I4) certified for all t >= 8: the last open input of the chain",
+          "detail": "These items were open: LR8/b1 'explicit error bounds OPEN', LR8C23 'identifications I1-I4 under H-b, H-theta', w5-rep O1, w5-split (H1)/O1 and w5-loc (H-split). They are now certified on the whole Tier S overlap strips, with rA+rB = 0.0198 for (I1), 0.1873 for (I2) (against 2) and 0.5387 for (I4) (against sqrt 2). The (I1) radius rB is sharp to 7e-4 relative (ident-d). H-b and H-theta are discharged.",
+          "fix": "None needed; later texts can cite Lemma ID-E8 (REPORT section 3).",
+          "role": "w5-ident"
+        },
+        {
+          "id": "F2",
+          "severity": "NOTE",
+          "title": "(I4): the radius from the Tier S maxima is dominated by |S - 1|; the pointwise radius is 10x smaller",
+          "detail": "rA = 0.4819 from the Tier S maxima, dominated by |S-1| <= 0.1299 (a maximum over the whole Tier S region). At L = 207 the pointwise majorants give rA = 0.0471. Both separate. The A3 top-label fixed-point description needs |nu| large and fails at the E6&E7 offset -1/4 (control). On the strip the labels are the branches of the A3 model in log lamEx, which is what LR8/b1 and LR8/a2 mean.",
+          "fix": "In the E8 text, quote the pointwise radius and define t_k as the branch on {|lamEx| > 27/256}.",
+          "role": "w5-ident"
+        },
+        {
+          "id": "F3",
+          "severity": "NOTE",
+          "title": "Name clash: 'I1-I4' means two different things in the E8 records",
+          "detail": "LR8/b1's label identifications (I1)-(I4) and LR8C1's cited inputs I1-I4 (Lemma 0, lem:E8Icover (a), the group/Levi/corner data, the coefficient certificate) share names. LR8C23's README uses the first meaning.",
+          "fix": "Rename one family in the E8 text, e.g. C1's cited inputs as C1-i..C1-iv.",
+          "role": "w5-ident"
+        },
+        {
+          "id": "F4",
+          "severity": "NOTE",
+          "title": "The exact scale relations of the local logarithms are necessary but not sufficient (as E7's F2)",
+          "detail": "The relations are e^{ell_p1/2} = Q1 e^{ell_E2E1/2}, e^{ell_E5E6/2} = Q5 e^{ell_E4E5/2}, e^{ell_E6E7/3} = Q6 e^{ell_E5E6/3} and e^{ell_p7/4} = Q7 e^{ell_E6E7/4}. The sign or sector of each identification also needs the chart normalisations (kappa, sA, kappa'', b2/b1^2, mu, S close to 1) and small |theta| on both charts. Controls show that dropping the factor Q1, Q5 or Q7 moves the root by e^{2t}, e^{t}, e^{t}.",
+          "fix": "In the E8 text (and E6's def:E6Ichart sentence), state that the identification uses the certified inequality, not only the exact relation.",
+          "role": "w5-ident"
+        },
+        {
+          "id": "F5",
+          "severity": "NOTE",
+          "title": "Log audits must test failure markers at the start of a line",
+          "detail": "This agent's first audit predicate refused any log CONTAINING 'SOME CHECKS FAILED' or 'HARD TIME LIMIT'. It wrongly refused 11 passing logs of record (O2 s212-compare and e8-s215; LR8C1 asm8-a, vbind, check-c1 and others; LR8D4 d8asm-a) whose PASS lines of controls quote those strings. Caught in development run 1 (logs/dev/ident-a-run1.log), before any run of record. Corrected: markers counted only at the start of a line, with 6 synthetic tests.",
+          "fix": "Later audits should use the line-start test (ident-lib.wl idLogTextOK).",
+          "role": "w5-ident"
+        },
+        {
+          "id": "F6",
+          "severity": "NOTE",
+          "title": "E8 strips and Omega: the splitting strip ends exactly at the first point of P_J",
+          "detail": "Strips: identification -17/621 < Re h < 0 (E7 -1/70, E6 -1/22); peeling -1/11 < Re h < 0 (gap 11; E7 -1/20, E6 -1/8); splitting -1/4 < Re h < 0 (E7 -1/3, E6 -1/2). The end -1/4 of the splitting strip is also max(P_J n {Re h < 0}), the first pole of Gamma(4h). All three strips lie in Omega; at the splitting strip's end there is no margin (consistent with w5-split F5).",
+          "fix": "None.",
+          "role": "w5-ident"
+        }
+      ],
+      "tD": 8
+    },
+    "rev": {
+      "role": "v-rev5",
+      "verdict": "RIGOROUS",
+      "summary": "The adversarial review of workflow 5 (E8, lr8d5) is done. It found no CRITICAL and no MAJOR finding: one MINOR and five NOTEs. None of them changes a rate, a* = 17/621, a strip, or the conclusion A^{-1} = R(q) M = A^{-1}_pred on Omega.\n\n(1) Re-run of all 22 final scripts, from byte copies in v-rev5/rerun/<agent>/.\n- No path edit was needed: the scripts locate themselves and their siblings, so the whole chain was regenerated inside v-rev5/rerun.\n- Every run ends ALL CHECKS PASSED with the same check and control counts.\n- Every log equals the log of record after normalising dates, run times and memory. The one exception is a single audit-table line in ident-a, where a quoted summary is cut at 150 characters.\n- All 14 data files are byte-identical to the records, including split.m (E7's absolute-path finding m8 is fixed).\n- No Mathematica message appears in any rerun log.\n- Kernel time 432.6 s.\n\n(2) Independent recomputation of rho_S, a*, c_S, optimality and B* (vr5-rate8.wls, my own code from the reports' statements; 18 PASS = 15 checks + 3 controls).\n- a*(S_opt) = 17/621, attained only at S4 = 203 + 17/32; min rho = 17/96 there. Both minimisations agree: all pairwise intersections of 33 lines, and a grid of 100801 points.\n- Line values (1/2, 1/3, 1/3, 1/4, 17/96, 1/3, 23/64) and level values (1, 1, 1/2, 1/2, 1/2, 1/3, 2/3, 1) agree with w5-loc.\n- c_S(a) = min(17/96 + 145a/32, 1/3 + 5a/3, 1/2 + a/2), and c_S(a) > 11a iff a < 17/621.\n- Optimality over the Tier S windows holds (exact Reduce).\n- B* is confirmed: 17/621 at its 64 corners and at 40 random points, less just outside its 8 non-W* faces.\n- Control: without the band, rho_S(204) = 0 and a* = 0.\n\n(3) Numerical sanity on the true fibre, not a proof (vr5-num8.wls with the frozen v8lib.wl of LR8D4/v-ver; t = 9, 14, 20; new phases; 14 PASS = 12 checks + 2 controls).\n- Band, 63 points: Lemma BAND (f), (g), (d) hold, with true/bound at most 0.301 (f1), 0.300 (f2) and 0.083 (triple and forms, all 120 roots).\n- The tail law (max deviation divided by rho/9) lies in [0.950, 1.068].\n- Rest rates of all eight regions of S_opt, including B_p1 through the band and through the E6&E7 chart, are stationary and sharp.\n\n(4) Item-by-item reading of (1)-(8): items 1-6 and 8 hold as stated; item 7 holds apart from NOTE N3, a naming gap in the input list, and N2 (an optional Tier X radius) touches item 8.\n- (1) the band: majorants re-derived term by term; monotone evaluator; coverage of (203 + 17/32, 204 + 1/16) with the 1/16 margins; both end matchings and (I3).\n- (2) the representatives: obstacle distances; Step 1; the canonical-sheet conditions.\n- (3) the tails and the rest: the WIDE tail identities; B_p1 with the band; the exterior domains; MAJOR-2.\n- (4) the splitting: every term, the slopes, the event values for A3 and A4, the strip -1/4 < Re h < 0.\n- (5) the rate function and a*: the candidate method is complete.\n- (6) the located bound: every term covered; K_b(h) locally bounded; the last run's integration by parts with the A4 top decay and PhiTop.\n- (7) the identification: (I1), (I2), (I4) and their strip extensions; peeling with gap 11; Omega connected; the identity theorem.\n- (8) Tier S only: no Tier X range or threshold form is used in any proof step.",
+      "established": [
+        "[RERUN] 22 final scripts re-run from unchanged byte copies in v-rev5/rerun:\n- all ALL CHECKS PASSED with identical counts;\n- logs identical after normalisation (rerun-compare.txt);\n- the 14 data files byte-identical (band-coefficients.m 90e20685, band.m 27c63c4c, rep-paths.m 55f28659, rep.m 5e4485c1, rep-table.txt 2c380ecb, tails.m 607d4798, major2.m da0e47f8, rest.m 62f7f237, split.m a0b71323, loc-b.m ec5ef136, loc.m 747e7376, ident-b.m 0c700c68, ident-c.m 725da49c, ident.m de9f53e5);\n- ident-a's audit of 205 + 103 logs passes on the regenerated workflow-5 logs, and the 13 must-fail logs are refused.",
+        "[EXACT, independent, vr5-rate8] rho_{S_opt} at the values stated by w5-loc. a*(S_opt) = 17/621, attained only at S4 = 6513/32; min rho_S = 17/96, only at S4. At S4 the E5&E6 A2 top tail, the quintic tail, the B_p1 rest and the band rate bind; the p1 bottom tail is 15/64. Two independent minimisations agree:\n- pairwise intersections of 33 lines, 88 candidates;\n- a grid of step 1/6720, 100801 points.",
+        "[EXACT, independent] c_S(a) = min(17/96 + 145a/32, 1/3 + 5a/3, 1/2 + a/2) on [0, 1/4]. c_S(17/621) = 187/621 = 11 a*, and c_S(a) > 11a iff a < 17/621. Proposition OPT (a) holds by Reduce: no S in the Tier S windows has a*(S) > 17/621.",
+        "[EXACT, independent] On B*:\n- a* = 17/621 at the 64 corners and at 40 random points of B*;\n- a* < 17/621 at the 8 points 1/1000 outside the non-W* faces (values 0.02727-0.02732);\n- a* = 1/39 for the halfway splits.\nCONTROL: without the band (E5&E6's error 204 - L and E6&E7's error L - 204 meeting at 204), rho_S(204) = 0 and a* = 0.",
+        "[HAND review] Band majorants re-derived term by term: the mu-map, the deflation (A2 cancellation-free), the m-map, the cubic (al', be'), the cube-root map with om3, G0/Hs/H1, the comparison fibre with componentwise base orders, the Cauchy step with e^{1/6} and e^{1/2}.\nMonotone evaluator: sound.\nEnd matchings re-derived:\n- zeta^3 = 1 - eps', dq + rB <= 0.375 < sqrt 3;\n- M(u)/(A2 m c_j) exact, dhi + rB <= 0.489 < sqrt 3.\n(I3) follows from the holomorphy of the sector roots.",
+        "[HAND review] Step 1 (homotopy), obstacle distances (0.0897, 0.6135, 0.2500 spot-checked) and the canonical-sheet conditions (Rouche, |arg lambda*| bound) are correct on W*. MAJOR-2 is consistent.",
+        "[HAND review] The WIDE tail identities are re-derived: A2 lambda - 4/27 = -(v - 2/3)^2 (v + 1/3); A3 lambda + 27/256 = (v - 3/4)^2 (v^2 + v/2 + 3/16); A4 256/3125 - lambda = (v - 4/5)^2 (...). The crossing-tail ranges hold on W* and B*. In B_p1 the quintic arm is read in E5&E6 / the band / E6&E7 (implicit route), tiling [S4, S5] at rate r_quint.",
+        "[HAND review] The splitting identity checks cover every term, all 811 slopes, the A3/A4 event values and r^J. The band adds no term: no crossing lies on S_a or S_b, and s_p1 = gamma_3/30 + (c3 + c4 + c5)/3 is constant on (203, 206). The strip -1/4 < Re h < 0 has its end at the first pole of Gamma(4h).",
+        "[HAND review] Lemma LOC covers every term of the splitting: (T1)-(T6), with the tail constants re-derived, (D') re-derived (margin 0.287), the last runs without 1/a, and the C pieces with both legs. K_b(h) is locally bounded on -1/4 < Re h < 0. The loc-a candidate method is complete, because each linear piece over (210 - L) is monotone.",
+        "[HAND review] Lemma ID-E8 (I1), (I2), (I4) is re-derived, with rA + rB = 0.0198, 0.1873 (< 2) and 0.5387 (< sqrt 2, Tier S maxima); the closed-open strip extension is correct. Every chart switch of the canonical chart is covered. Lemma IDENT-E8 holds:\n- peeling with levels 199 (x2) through 210 and gap 11 only at p7;\n- E inside Omega, Omega connected;\n- the identity theorem;\n- the continuation.",
+        "[Tier S] No Tier X range, threshold form or Tier X validity table is used in any proof step (band, coverage, rest, rates, labels). The only Tier X object is ident-c's optional pointwise (I4) radius (note N2).",
+        "[NUM, vr5-num8, not proof] Band, 63 true-fibre points (t = 9, 14, 20): the certified bounds hold, with ratio <= 0.301 (f1), 0.300 (f2), 0.083 (triple), 0.083 (forms, all 120 roots); sector description <= 0.080 against 0.17233; tail law in [0.950, 1.068]. The rest rates of all eight regions of S_opt are sharp: D(t) is stationary. Both rate-raised controls are detected."
+      ],
+      "openItems": [
+        "Not re-run here: the scripts of LR8, O2, LR8C1, LR8C23, LR8D4 and CERT. Their final logs were re-audited through ident-a and pass.",
+        "No E8 thimble numerics exist (D-6): the located bound and T_b = sum M_bc J^Z_c are not tested numerically.",
+        "Read and checked, not formalised: the hand proofs (Step 1, Lemma DENS, the assembly of Lemma LOC, the Lemma ID-E8 strip arguments, Lemma IDENT-E8, the cited LR8/LR8D4 lemmas).",
+        "Not evaluated (finiteness, t-independence and local boundedness only): the constants K_b(h), K0, C_mod(0.287), C_start, C'.",
+        "Status texts describing (I1), (I2), (I4) as OPEN should be updated when packaging (finding M1).",
+        "Out of scope: thm:E6Imain for E8 (workflow 6), the TeX text, and archiving LR8D5 into P/work/route2e8/lr8d5 (the folders are temporary)."
+      ],
+      "reportPath": "<scratch>/scratchpad/lr8d5/v-rev5/REPORT.txt",
+      "findings": [
+        {
+          "id": "M1",
+          "severity": "MINOR",
+          "title": "Status texts still call (I1), (I2), (I4) open (E7's m7 again)",
+          "detail": "w5-split REPORT ((H1), 7 O1, open items), w5-rep REPORT 7 O1 and w5-loc REPORT (1 (H-split), section 7) describe the label identifications (I1), (I2), (I4) as OPEN 'at the time of this report'. They are now discharged by w5-ident's Lemma ID-E8 (ident-b, ident-c), which was re-run here byte-identically.",
+          "fix": "Update the status texts, or the README of the project copy work/route2e8/lr8d5, when packaging.",
+          "role": "w5-split, w5-rep, w5-loc"
+        },
+        {
+          "id": "N1",
+          "severity": "NOTE",
+          "title": "E7 v-rev5 lessons applied in E8",
+          "detail": "These E7 findings are fixed in E8:\n- m1: Lemma LOC (a) is stated on the whole splitting strip;\n- m2: both legs of the C-turn pieces are counted;\n- m3: |(1+x)^h - 1| <= |h| X e^{|h| X} is used;\n- m5: checks and controls are counted separately;\n- m8: no hard-coded scratchpad paths, and split.m regenerates byte-identically in another folder.\nm4's general point remains, as in E6 and E7: Lemma DENS has its identities exact and its premises and rates certified, but its derivative constants are not evaluated; this is stated as open by w5-rest.",
+          "fix": "None needed.",
+          "role": "all"
+        },
+        {
+          "id": "N2",
+          "severity": "NOTE",
+          "title": "The optional pointwise (I4) radius uses Tier X majorant functions",
+          "detail": "ident-c computes the sharper radius rA = 0.0471 from local-E6E7.m's Tier X majorant Functions (chart Sminus1, c1, c2; aux muMinus1), evaluated at offset 1, which is a Tier S point. The proof uses only rA = 0.4819 from the Tier S maxima (rA + rB = 0.5387 < sqrt 2, margin 0.876). w5-ident's F2 recommends quoting the pointwise value in the text.",
+          "fix": "In the E8 text quote the Tier S value, or state that the sharper value uses the Tier X majorant functions at a Tier S point (the user's Tier S decision).",
+          "role": "w5-ident"
+        },
+        {
+          "id": "N3",
+          "severity": "NOTE",
+          "title": "Input list: lem:E8Ithimble (a) and lem:E8Itaut are not named",
+          "detail": "w5-rep's Step 1 (REPORT 3.3, O2) and LR8C23 use lem:E8Ithimble (a) (the thimble depends only on the class; the rank-generic Puiseux bound) and lem:E8Itaut. PL-E8-notes.txt transfers them, and w5-ident 5.4 covers them under 'pl', but does not name them.",
+          "fix": "Name both lemmas in the input list of the E8 theorem.",
+          "role": "w5-ident"
+        },
+        {
+          "id": "N4",
+          "severity": "NOTE",
+          "title": "Several certified margins are tight at t_D = 8",
+          "detail": "The tight margins are:\n- m5: |lambda^ex_E6E7| <= 0.0825 against 1/12 = 0.0833;\n- the A3 WIDE bottom ray at S5: e^{-5/2} = 0.0821 against 1/12;\n- the A2 WIDE2 bottom at S3: e^{-2} = 0.1353 against 0.14;\n- the band's cube-root self-map at its lower end: 0.1812 against 1/5;\n- (D') on B*: 0.287.\nAll are certified exactly with outward rounding, and all improve as t grows. Any widening of W*, the band or B* would need re-certification.",
+          "fix": "State W*, B* and t_D = 8 exactly in the E8 text.",
+          "role": "w5-rest, w5-band, w5-loc"
+        },
+        {
+          "id": "N5",
+          "severity": "NOTE",
+          "title": "'Admissible split set' has two meanings",
+          "detail": "w5-band's closure (A2) uses the Tier S windows (S5 in [204 + 1/16, 206)). w5-rest, w5-split and w5-loc use W* (S5 <= 206 - 5/16). This is harmless: W* lies inside the windows, and every downstream lemma uses W*.",
+          "fix": "Use one name in the E8 text.",
+          "role": "w5-band"
+        }
+      ],
+      "files": [
+        "<scratch>/scratchpad/lr8d5/v-rev5/REPORT.txt",
+        "<scratch>/scratchpad/lr8d5/v-rev5/rerun-compare.txt",
+        "<scratch>/scratchpad/lr8d5/v-rev5/vr5-rate8.wls",
+        "<scratch>/scratchpad/lr8d5/v-rev5/logs/vr5-rate8.log",
+        "<scratch>/scratchpad/lr8d5/v-rev5/vr5-num8.wls",
+        "<scratch>/scratchpad/lr8d5/v-rev5/logs/vr5-num8.log",
+        "<scratch>/scratchpad/lr8d5/v-rev5/normlog.pl",
+        "<scratch>/scratchpad/lr8d5/v-rev5/brk.pl",
+        "<scratch>/scratchpad/lr8d5/v-rev5/num/v8lib.wl",
+        "<scratch>/scratchpad/lr8d5/v-rev5/logs/dev/vr5-rate8-run1-syntax.log",
+        "<scratch>/scratchpad/lr8d5/v-rev5/logs/dev/vr5-num8-pilot-t9.log",
+        "<scratch>/scratchpad/lr8d5/v-rev5/rerun"
+      ],
+      "checks": "Re-runs (byte copies in v-rev5/rerun; work/e6i/run-wl-par.sh, one kernel at a time, limits 300-540 s); every run ends ALL CHECKS PASSED. PASS lines = checks + controls; kernel seconds in brackets:\n- band-a 86 = 62 + 24 [6.1]; band-b 61 = 37 + 24 [42.3]; band-c 21 = 19 + 2 [74.7]\n- rep-a 62 = 45 + 17 [9.3]; rep-b 49 = 39 + 10 [3.7]; rep-table 3 = 2 + 1 [2.7]; rep-c 7 = 5 + 2 [28.4]\n- w8r-a 72 = 58 + 14 [6.0]; w8r-c 32 = 27 + 5 [6.3]; w8r-b 85 = 68 + 17 [62.7]; w8r-e 23 = 16 + 7 [3.4]; w8r-d 9 = 7 + 2 [9.5]\n- split-a 155 = 108 + 47 [38.5]; split-b 13 = 9 + 4 [18.9]\n- loc-b 47 = 35 + 12 [3.5]; loc-a 85 = 52 + 33 [6.0]; loc-c 6 = 4 + 2 [3.7]; loc-d 7 = 5 + 2 [9.5]\n- ident-b 81 = 58 + 23 [24.6]; ident-c 55 = 43 + 12 [2.6]; ident-d 24 = 19 + 5 [44.8]; ident-a 91 = 61 + 30 [25.4]\nTotal 432.6 s; peak memory 583 MB. All 14 data files are byte-identical, and the logs are identical after normalisation (rerun-compare.txt 277abdcc).\n\nMy scripts:\n- vr5-rate8.wls (d0beaa9e), logs/vr5-rate8.log (ff5162e7): 18 PASS = 15 checks + 3 controls, ALL CHECKS PASSED, 6.5 s, 144 MB.\n- vr5-num8.wls (cd2148cc, NUM), logs/vr5-num8.log (e88c8506): 14 PASS = 12 checks + 2 controls, ALL CHECKS PASSED, 82.5 s, 453 MB.\n- Uses num/v8lib.wl (b2cacf00, the frozen LR8D4 v-ver library, checked before loading).\n- Development runs: vr5-rate8 run1 (a syntax stop in a comment); vr5-num8 pilot at t = 9 (43.6 s).\nTotal kernel time of the role about 9.4 min. No Stanage task.",
+      "aStar": "a* = 17/621 exactly. It was recomputed independently from the reports' statements (vr5-rate8.wls) and confirmed against w5-loc (loc.m 747e7376) and w5-ident (ident-a A4).\n\n- Split set: S_opt = (399/2, 602/3, 605/3, 405/2, 6513/32, 205, 3319/16). a* = 17/621 holds for every S in B* = [12757/64, 2395/12] x [26268/131, 121251/604] x [131961/655, 12907/64] x [132582/655, 118923/587] x {6513/32} x [22899/112, 19536/95] x [142206/689, 3319/16].\n- Binding term: the split S4 = 203 + 17/32, the closed upper end of the S4 Tier S window (the usable end of the E5&E6 chart). There rho_S = 17/96: the E5&E6 A2 top tail (S4 - 203)/3, the quintic tail rate, the B_p1 rest and the band rate all equal 17/96, while the p1 A2 bottom tail is 15/64. So a* = (17/96)/(210 - S4) = (17/96)/(207/32).\n- c_S(a) = min(17/96 + 145a/32, 1/3 + 5a/3, 1/2 + a/2), and c_S(a) > 11a iff a < 17/621.\n- Optimality: a*(S) <= 17/621 over the Tier S windows (Reduce).\n- Control: without the band, a* = 0.",
+      "band": "How the band enters this review.\n\nCertified result: the band [203 + 1/2, 204 + 1/2] (band.m 27c63c4c, CERTIFIED, t_band = 8) is certified on [203 + 7/16, 204 + 9/16]. This was confirmed by rerunning band-a, band-b and band-c byte-identically and re-deriving the majorants by hand.\n\nHow it is used: it enters only B_p1. There it is used on [max(S4, 203.5), min(S5, 204.5)], with E5&E6's Tier S chart below and E6&E7's (implicit route) above. It adds no crossing term, and its rate rho = e^{-(L-203)t/3} + e^{-(206-L)t/3} <= 2 e^{-r_quint t} matches r_quint.\n\nEnd matchings and (I3):\n- lower [203 + 7/16, 203 + 17/32]: dq + rB <= 0.375;\n- upper [204 + 1/16, 204 + 9/16]: dhi + rB <= 0.489;\n- both are below sqrt 3, so (I3) holds for all t >= 8.\n\nControl: without the band, rho_S(204) = 0 and a* = 0 (vr5-rate8).\n\nNumerical check (NUM, t = 9, 14, 20): all certified band bounds hold on the true fibre, with ratios <= 0.301 (f1), 0.300 (f2) and 0.083 (triple and forms).",
+      "tD": 8
+    },
+    "fixes": [],
+    "open": []
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Band, representatives, rest"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Splitting and located bound"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Identification"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 4,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 5,
+      "title": "Fix"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "w5-band band tail bound",
+      "phaseIndex": 1,
+      "phaseTitle": "Band, representatives, rest",
+      "agentId": "a35393e6d3477bc93",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792310247864,
+      "queuedAt": 1792310247838,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "w5-band",
+      "promptPreview": "You are the \"w5-band\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 2: the band, the canonical representatives, the tails and the rest, the exact splitting, the located bound and the identification A^-1 = A^-1_pred, i.e. the E8 analogues of def:E6Irep, lem:E6Itails, lem:E6Ir…",
+      "promptFramed": true,
+      "lastProgressAt": 1792314988735,
+      "tokens": 827781,
+      "toolCalls": 107,
+      "durationMs": 4740870,
+      "resultPreview": "{\"role\":\"w5-band\",\"verdict\":\"DONE\",\"summary\":\"Closure (A1) is done. The band [S_a, S_b] = [203 + 1/2, 204 + 1/2] of the TRUE quintic arm is certified on [203 + 7/16, 204 + 9/16] for ALL t >= 8 and all phases of lambda, with t_band = 8. The pilot showed at once that the hard lower end can be certified at t = 8, where e^{-(L-203)t/3} = 0.311; the method's maximal band at fixed parameters is [203 + 2…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "w5-rep representatives, canonical sheet",
+      "phaseIndex": 1,
+      "phaseTitle": "Band, representatives, rest",
+      "agentId": "a01a37c5b7203989c",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792310247865,
+      "queuedAt": 1792310247839,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "w5-rep",
+      "promptPreview": "You are the \"w5-rep\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 2: the band, the canonical representatives, the tails and the rest, the exact splitting, the located bound and the identification A^-1 = A^-1_pred, i.e. the E8 analogues of def:E6Irep, lem:E6Itails, lem:E6Ire…",
+      "promptFramed": true,
+      "lastProgressAt": 1792314019050,
+      "tokens": 802383,
+      "toolCalls": 127,
+      "durationMs": 3768689,
+      "resultPreview": "{\"role\":\"w5-rep\",\"verdict\":\"DONE\",\"summary\":\"I built and checked by machine the E8 canonical representatives Gamma*_b of the nine strings, the analogue of def:E6Irep / def:E7Irep. They are defined for every split set S = (S0..S6) in the Tier S windows read from d8asm-a.m. For every such S each of the eight regions contains exactly one corner level (exact check). The band [203.5, 204.5] is not a re…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "w5-rest tails, rest, C pieces",
+      "phaseIndex": 1,
+      "phaseTitle": "Band, representatives, rest",
+      "agentId": "a0e7b4c1c0a25d080",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792310247865,
+      "queuedAt": 1792310247839,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "w5-rest",
+      "promptPreview": "You are the \"w5-rest\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 2: the band, the canonical representatives, the tails and the rest, the exact splitting, the located bound and the identification A^-1 = A^-1_pred, i.e. the E8 analogues of def:E6Irep, lem:E6Itails, lem:E6Ir…",
+      "promptFramed": true,
+      "lastProgressAt": 1792317471958,
+      "tokens": 550762,
+      "toolCalls": 193,
+      "durationMs": 7221596,
+      "resultPreview": "{\"role\":\"w5-rest\",\"verdict\":\"DONE\",\"summary\":\"The tails, rest and MAJOR-2 parts of the E8 large-radius stage are done for every t >= 8 and every split set S in W*. All exact certificates end with ALL CHECKS PASSED. The two hypotheses (the canonical sheet and the band) are supplied by w5-rep and w5-band; their records are pinned by sha256 and checked here.\\n\\n(1) LEMMA TAILS (w8r-a, 72 PASS = 58 ch…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "w5-loc rates, a*, located bound",
+      "phaseIndex": 2,
+      "phaseTitle": "Splitting and located bound",
+      "agentId": "a71f752218341de35",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792317479598,
+      "queuedAt": 1792317479593,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "w5-loc",
+      "promptPreview": "You are the \"w5-loc\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 2: the band, the canonical representatives, the tails and the rest, the exact splitting, the located bound and the identification A^-1 = A^-1_pred, i.e. the E8 analogues of def:E6Irep, lem:E6Itails, lem:E6Ire…",
+      "promptFramed": true,
+      "lastProgressAt": 1792321055129,
+      "tokens": 856067,
+      "toolCalls": 114,
+      "durationMs": 3575530,
+      "resultPreview": "{\"role\":\"w5-loc\",\"verdict\":\"DONE\",\"tD\":8,\"aStar\":\"a*(S) = 17/621 (about 1/36.53), exactly. It is attained only at L = S4 = 203 + 17/32, the closed upper end of the S4 Tier S window (the usable end of the E5&E6 chart). It holds for S_opt = (S0, .., S6) = (399/2, 602/3, 605/3, 405/2, 6513/32, 205, 3319/16), and for every S in the box B* below.\\n\\nBinding term (w5-loc): the quintic arm at S4. Four te…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "w5-split splitting identity",
+      "phaseIndex": 2,
+      "phaseTitle": "Splitting and located bound",
+      "agentId": "a4e4800722941cdb1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792317479598,
+      "queuedAt": 1792317479594,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "w5-split",
+      "promptPreview": "You are the \"w5-split\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 2: the band, the canonical representatives, the tails and the rest, the exact splitting, the located bound and the identification A^-1 = A^-1_pred, i.e. the E8 analogues of def:E6Irep, lem:E6Itails, lem:E6I…",
+      "promptFramed": true,
+      "lastProgressAt": 1792320271226,
+      "tokens": 691188,
+      "toolCalls": 83,
+      "durationMs": 2791626,
+      "resultPreview": "{\"role\":\"w5-split\",\"verdict\":\"DONE\",\"tD\":8,\"summary\":\"Steps 2-4 of the exact splitting for E8 (the E8 lem:E6Isplit, LEMMA SPLIT-E8 in REPORT section 3) are proved for every t >= 8, every split set S in W* and every h with -1/4 < Re h < 0. The inputs are (H1)-(H5): w5-rep's Step 1 and canonical sheet, LR8D4's exact Tier S charts, LR8/a2's corner integrals, the bookkeeping of LR8/b1 and LR8/b2, and …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "w5-ident I1-I4, peeling, identification",
+      "phaseIndex": 3,
+      "phaseTitle": "Identification",
+      "agentId": "abbe37a0793e0baad",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792321058687,
+      "queuedAt": 1792321058684,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "w5-ident",
+      "promptPreview": "You are the \"w5-ident\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 2: the band, the canonical representatives, the tails and the rest, the exact splitting, the located bound and the identification A^-1 = A^-1_pred, i.e. the E8 analogues of def:E6Irep, lem:E6Itails, lem:E6I…",
+      "promptFramed": true,
+      "lastProgressAt": 1792326914470,
+      "tokens": 521630,
+      "toolCalls": 220,
+      "durationMs": 5855783,
+      "resultPreview": "{\"role\":\"w5-ident\",\"verdict\":\"DONE\",\"summary\":\"Task D6 is done. The E8 identification A^{-1}(h) = R(q) M(h) = A^{-1}_pred(h) is proved on Omega = {Re h < 0} \\\\ P_J, with P_J = (Z/3 u Z/4) \\\\ {0}. The right-hand side is the meromorphic continuation of A^{-1} to C, and T_b = sum_c M_bc J^Z_c, Pi_m = sum_c (R M)_mc J^Z_c hold on W. The identification strip is E = {-17/621 < Re h < 0}. The proof rests…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "v-rev5 rigour review",
+      "phaseIndex": 4,
+      "phaseTitle": "Review",
+      "agentId": "ab9f3924d5bbb46ad",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1792326918647,
+      "queuedAt": 1792326918644,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "v-rev5",
+      "promptPreview": "You are the \"v-rev5\" agent of a multi-agent workflow in a research project (the genus-0 crepant resolution conjecture for [C^2/G], G binary icosahedral, type E8, Iritani form; stage 3, D part 2: the band, the canonical representatives, the tails and the rest, the exact splitting, the located bound and the identification A^-1 = A^-1_pred, i.e. the E8 analogues of def:E6Irep, lem:E6Itails, lem:E6Ire…",
+      "promptFramed": true,
+      "lastProgressAt": 1792330351905,
+      "tokens": 901400,
+      "toolCalls": 110,
+      "durationMs": 3433258,
+      "resultPreview": "{\"role\":\"v-rev5\",\"verdict\":\"RIGOROUS\",\"summary\":\"The adversarial review of workflow 5 (E8, lr8d5) is done. It found no CRITICAL and no MAJOR finding: one MINOR and five NOTEs. None of them changes a rate, a* = 17/621, a strip, or the conclusion A^{-1} = R(q) M = A^{-1}_pred on Omega.\\n\\n(1) Re-run of all 22 final scripts, from byte copies in v-rev5/rerun/<agent>/.\\n- No path edit was needed: the s…"
+    }
+  ],
+  "totalTokens": 5151211,
+  "totalToolCalls": 954
+}

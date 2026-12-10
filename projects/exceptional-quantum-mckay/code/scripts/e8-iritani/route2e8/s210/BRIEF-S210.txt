@@ -1,0 +1,158 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T): RIGOUR REVIEW S2.10 -- COMMON BRIEF FOR ALL AGENTS (11 Oct 2026, desktop)
+
+SP      = <scratch>/scratchpad
+          (Git Bash: <scratch>/scratchpad)
+E8REV   = SP/e8rev (this review)
+E8D1    = SP/e8d1 (day 1: the port, its three reviews and two fix rounds; READ ONLY)
+E8T     = SP/e8t (the rule-T stage: inventory/, ruleT/, review-ruleT-r1/; READ ONLY)
+E8D2    = SP/e8d2 (the minor-fix round of the other bundles; READ ONLY; only the classes bundle matters here)
+PROJECT = G:/My Drive/Projects/TypeECRC   (READ ONLY for you: never write, move or delete anything under it, and never run a script that lives
+          under it, except the runner work/e6i/run-wl-par.sh.  The tracker scripts write outputs next to themselves: run only copies under E8REV.)
+
+0. THE SETTING
+The project proves the genus-0 crepant resolution conjecture for [C^2/G], G the binary icosahedral group (type E8), in the Iritani form.  One
+input of the proof is discrete: the event history of the nine critical values of a one-parameter family along the real path X(t) = xi + t d,
+and the homotopy classes ("taut strings") built from it, from which a ray-to-thimble matrix R_E8 is derived later.  The project requires this to
+be certified with rigorous computer-assisted arithmetic (outward-rounded balls, Taylor models, certified enclosures and event counts).  For E6
+this was done by the validated tracker tracker-v3; E7's port of it had a rigour review on 6 Oct 2026 (PROJECT/work/route2e7/cert7/rigour:
+BRIEF.txt, reports/ -- READ THEM: that review found SIX routes to a false certificate in the unreviewed E7 port) and the reviewed tree
+tracker-v3-e7r ran the final E7 certificate.  The E8 tracker tracker-v3-e8 is a PORT of tracker-v3-e7r (day 1, three reviews, two fix rounds)
+plus a NEW RULE ("rule T", the rule-T stage).  You review the port and rule T.  This is the first rigour review of the E8 code: assume nothing
+the day-1 or rule-T reviewers said; re-derive.
+
+Objects.  E8 data: d = (2,1,1,2,1,1,1,3) (x-coordinates x_j = <alpha_j, X>), xi: x = -2 pi i marks/120 (check in e8-def.wl and the start
+theory), group data scripts/data/e8/e8-group-data.m, orbits e8-orbits.m (in the bundle).  u = the eight fundamental characters (E8Char.nb
+formulas via power sums of the 248, 3875, 147250; work/route2e8/coef/e8weights.wl regenerates the weights and checks them by SHA-256 against the
+user's tables).  The family: u_i(X') = u_i(X) (i != 3), u_3(X') = u_3(X) - Lambda (check the index).  D(Lambda; t) = Disc(u(X(t)) - Lambda e3),
+degree 9 in Lambda, leading coefficient a_9 = -337500; its roots are the critical values u_b(t).  D = sum_m a_m(t) Lambda^m,
+a_m(t) = sum_k b_{m,k} e^{k t}, exponent STEP 1 (E7: 1/2), |k| <= K_m, K = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0),
+b_{m,k} in Z[zeta120] (32 power-basis coordinates), b_{m,-k} = conj b_{m,k}.  At t = 0: D(Lambda; xi) = 337500 (2 - Lambda)^5 (2 + Lambda)^4.
+Labels {1, 2, 2', 3, 3', 4, 4', 5, 6}; BRANCH INDEX j = 1..9 in that order (ids "j:n" = the lift ell_j + 2 pi i n: 4:n are lifts of label 3,
+3:n of label 2').  Clusters: five labels over +2 (5 A1), four over -2 (4 A1) -- check which in e8-def.wl.  36 pairs.
+Continued logs ell_b(t): principal at t = 1/10000 (the run-1 track's and the classes' convention).  Obstacles: all lifts ell_j + 2 pi i n.  Taut
+string of label b (basis level k0, start lift nStart): the class, in the plane minus the obstacles, of a path from the start vertex to the far
+end ef = log 50 + max_j Re ell_j + i pi k0, represented by a bend list {{{j, n}, side}, ...}.  The 17 class files (label, level) of
+e8-thim-classes give the canonical lists; the nine strings of the tracker are the nine labels at their BASIS level (the classes shifted by -D
+lifts; make-e8-defdata checks the level shift).
+Events: same-argument events (Im(ell_a - ell_b) in 2 pi Z; inner label; direction); the run-1 track's reference list e8-track-events.m (67
+events: check how many lie in (0, 6] and that the assembler compares exactly those); string events: single inserts and releases; E7's two-label
+ONE-EDGE group (VTESimulInsert; in E8 10 or 12 inserts at t* ~ 0.5880, tied to the certified far-end switch 1 -> 2 there; E7 had 4); and RULE T
+(below); the far-end switch (one on (0, 6], 1 -> 2 at 0.5880).
+
+RULE T (the user's decision of 11 Oct 2026; the rule-T brief E8T/BRIEF-T.txt sections 2-3 is the specification -- read it in full).  For an
+edge [A, B] and an obstacle O: u = O - A, w = B - A, c = Im(u conj w), f = Re(u conj w), q = |w|^2; an insert is a zero of c with 0 < f < q.
+If A, B, O are all shifted by the same 2 pi i m, then c, f, q are unchanged; for the reversed edge [B, A], c' = -c, f' = q - f, q' = q (the same
+zero, the same condition, the opposite side).  So inserts on 2 pi i-translated edges are EXACTLY simultaneous, proved by the integer ids.
+T1 scope (exact, from the ids; lifts only, never the far end), T2 each member certified separately + intersection of enclosures + predicted
+sides, T3 applied from the highest edge index down, T4 re-check (each new bend's expected tauten zero once, no other event in the group
+enclosure), T5 one event record replayed EXACTLY by the assembler.  The far-end tie (option (a)): E7's tie of every two-label one-edge group to a
+certified far-end switch is kept for two-label groups; rule-T groups are exempt.  In the nine base classes (inventory, E8T/inventory/REPORT.txt,
+numerical, not a certificate): G1 at t* ~ 0.96770 (4:-k into [2:-k, 1:7-k], k = 1..6 (or 0..6: 8 members in four classes), side -1, plus the
+reversed hairpin partner 4:-6 into [1:1, 2:-6], side +1); G2 at t* ~ 1.33490 (3:-k into [1:7-k, 2:-1-k], k = 0..5, side -1); one hairpin
+(H = 1:1, formed by a single insert at 0.6288 (k0 = 0) / 0.6227 (k0 = 1)); NO other kind of simultaneous group (K4 empty).
+
+1. THE CLAIMS (my formulation of what the final certified run is meant to prove; check that the code proves exactly this, and say what is
+missing)
+(C1) for every t in (0, 6] the roots of D(.; t) are 9 distinct nonzero numbers, enclosed with their continued logs; the labels are identified
+     at t -> 0+ by the start theory (exact slopes in Q(zeta120)) and carried by continuity across every piece boundary;
+(C2) the same-argument events on (0, 6] are exactly those of the reference list, in pairwise disjoint certified time enclosures, with (pair,
+     inner label, direction) equal to it in order;
+(C3) the nine strings are straight (empty bend lists) as t -> 0+, change only at the certified string events (single events, the two-label
+     group tied to the far switch, the rule-T groups), and equal the canonical lists (from the real class files) on [canonFrom, 6] (fixed
+     pieces: no event); every recorded string event (incl. each rule-T member: edge, obstacle, side, shift, reversal) is exactly what R_E8 will
+     read;
+(C4) NOT certified (open): the link to the large-radius analysis and R_E8.
+STATUS OF THE INPUTS: the 17 real class files are being computed on Stanage (e8-thim-classes); until they return the bundle is a TEST BUILD
+made from SYNTHETIC classes, which the DEF, the assembler, the verdict and submit.sh refuse to certify.  The real class 5 L8 exists (E8D2
+classes bundle data/e8thim-class-reference-5-L8.m, 19 sample times; day 1's version in the dev-mixed tree has the same events, bends and q);
+the mixed tree (real 5 L8 + synthetic others) is what the group tests use.  So this review covers the CODE and LOCAL runs; nothing has run on
+Stanage with this code.  A short follow-up review of the real build and of the first Stanage assembly comes later (not yours).
+
+2. UNCHANGED FROM tracker-v3-e7r (byte-identical; reviewed for E7): vt-arith.wl 06132762, vt-core.wl 244e714f, vt-events.wl ee8fb94c, vt-wall.wl
+1caa5219 (loaded and hashed, unused).  Check the hashes yourself.  Unchanged code can still be used differently on E8 data (9 labels, 36 pairs,
+degree 9, step 1, K up to 1824, groups of 10-12 inserts, rho = 1/250 and smaller): that is IN scope.
+
+3. NEW OR CHANGED FOR E8 (the focus; diffs: DIFF-vs-e7r.txt and the rule-T DIFF in the frozen dev tree, see section 4)
+- vt-events-e8.wl (NEW, rule T: VTETranslateGroup and its helpers); the rule-T branch in vtrack-job.wls; replay, the group check and the new
+  event type in vtrack-assemble.wls; the far-end tie option (a).
+- e8-def.wl (pins its defdata; synthetic flag), data/e8-defdata.m made by make-e8-defdata.wls (LOCAL tool: canonical list = the class's list at
+  T1 = 6 from "bendHist"; canonFrom = the first quarter >= 5/4 after the last class event on (0, 6] (+ 1/100); evolve boundaries at >= 1/200
+  from every class event INTERVAL [previous sample, recorded time]; the level-shift check over the 17 classes).
+- vtrack-job.wls (E8 files, rho = 1/250, per-task rho 1/500 / 1/400 early; halving; the e8r1 STOP at a refused simultaneous event), vtrack-start.wls
+  (E8 files, R = 1/5000, start piece (0, 1/10000]), vtrack-assemble.wls (port by port-assemble.pl from the reviewed 892a94c0; E8 pins filled
+  by pin.sh; synthetic guard; weight-module pin; E8 controls; rule-T replay), verdict-e8.sh.
+- e8-start-theory.wls (NEW: EXACT in Q(zeta120): (A1) cluster points, (A2) walls, (A3) stabiliser W_x0 = (Z/2)^k by the AFFINE Weyl group and
+  Bourbaki V.3.3 Prop. 1, with a calibration; (C) exact vanishing of the start coefficients e_{j,i}, i + j < k; (B) the exact local model, the
+  edge polynomial identity, the label identification).
+- the coefficient balls data/e8-coef.m (9205 balls, radius <= 8.5e-103, sha 28904148...) from the exact file (e8-coef run 1, 12 primes, sha
+  6d98e6c6...) by e8-coefballs.wls, with the rigorous containment certificate e8-coefballs-cert.wls (LOCAL tools).
+- TM degree n = 60, rho = 1/250 (E7: 1/100); measured in tests/e8-core-test.wls (E8D1/tracker/REPORT.txt section 3).
+- the Stanage bundle e8-track-survey (tasks.tsv, common.sh, start.sbatch, job.sbatch, asm.sbatch, submit.sh, status.sh, run-guarded.sh,
+  tc-launch.wls, verdict-e8.sh, CODE-SHA256SUMS.txt, README.txt; build.sh, pin.sh, pack-survey.sh in dev).
+The exact coefficient pipeline (e8-coef): PROJECT/scripts/e8-coef-v1.tar.gz (version 1, the one run 1 ran, sha256 c21f228b...),
+PROJECT/scripts/e8-coef.tar.gz = E8D2/checks/out/e8-coef.tar.gz (version 3 polished, sha256 12be036c...: CRT check (8) on the critical values;
+its README lists the 17 files byte-identical in v1-v3, among them every file of the residue jobs), the run-1 copy-back
+PROJECT/cluster/e8-run1/e8-coef (logs, residues, crt.log), the day-0 reports PROJECT/work/route2e8/d0/reports/{coef,review-coef-r1,
+review-coef-r2,fix-coef-r1}-REPORT.txt, the Stage 0 bound work PROJECT/work/route2e8/s0/coef (exact bound 2^314.72, 12 primes).
+
+4. PATHS
+- E8REV/frozen/e8-track/ : the bundle tree EXACTLY as rule T's final review verified it (E8T/ruleT/out/e8-track-survey.tar.gz, copied to
+  E8REV/frozen/e8-track-survey.tar.gz, sha256 c82b04bef24c43eb03410a53a7bc2b59f5a5736d5154faab80bc4b6414ebb040; 32 files in its
+  CODE-SHA256SUMS.txt, all OK), unpacked;
+  hashes E8REV/frozen/SHA256SUMS-e8-track.txt.  The tracker is at frozen/e8-track/work/route2e8/cert8/tracker/.  It is a TEST build.
+- E8REV/frozen/dev/ : a byte-identical copy of the whole folder E8T/ruleT (rule T's final state): dev/ = the development tree
+  (dev/work/route2e8/cert8/tracker: the code, make-e8-defdata, e8-coefballs, e8-coefballs-cert, the rule-T unit test tests/rt-unit*, ...),
+  dev-mixed/ (the same with the REAL class 5 L8), tests/ (standin-tests.sh, job-tests.sh, unpack-tests.sh, run-defdata-tests.sh, ...),
+  T/ (rule T's test scripts and logs: rerun-jobs.sh, asm-tests.sh, run-fixtures.sh, run-minors.sh, force-test.sh, logs/), bundle-src/,
+  build.sh, pin.sh, pack-survey.sh, port-assemble.pl, DIFF-vs-e7r.txt, DIFF-rT.txt (rule T against day 1's round 2), REPORT.txt, logs/, out/.
+- Reports to read: E8D1/tracker/REPORT.txt, E8D1/fix-tracker-r{1,2}/REPORT.txt, E8D1/review-tracker-r{1,2,3}/REPORT.txt, E8T/BRIEF-T.txt,
+  E8T/inventory/REPORT.txt, E8T/ruleT/REPORT.txt, E8T/review-ruleT-r1/REPORT.txt.
+- E7 references (read only): the reviewed E7 tree PROJECT/cluster/e7-track-final (work/route2e7/cert7/tracker), PROJECT/work/route2e7/cert7/rigour
+  (BRIEF.txt, reports/ incl. FINAL-REPORT-synth.txt: the findings e7r-1..25), PROJECT/work/route2e7/cert7/tracker (dev).
+- E8 numerics (read only): PROJECT/cluster/e8-run1/e8-track (state-B.m, e8-track-events.m, checkpoints), op's data (the tracker's
+  make-e8-defdata reads e8op-slopes-d.m: find it from that script), the classes (E8D2/classes; the class library src/e8thim-class.wl with
+  e8cEvolve; REPORT.txt section 3 = the class-file format).
+- YOUR folder: E8REV/<role>/.  Write only there.  To run or change anything, first copy the frozen tree into your folder
+  (cp -rp "$E8REV/frozen/e8-track" "$E8REV/<role>/e8-track"; for the group tests also frozen/dev/dev-mixed).  For the coefficient pipeline build
+  a tree in your folder the same way (work/TCWORK-ROOT.txt, work/route2e8/coef/..., scripts/data/e8/...).
+
+4b. OPEN FROM THE RULE-T REVIEW (E8T/review-ruleT-r1/REPORT.txt section 6: READY AFTER FIXES, no BLOCKING or MAJOR, two MINOR; the rule-T
+    stage has no fix round for minor-only reviews, so the frozen tree still has both)
+- MINOR-1 (a test defect, not a code defect): the control "extra member of a third label" is refused by the WRONG check in 5 of the 18
+  recorded groups (all G2 groups): tests/rt-unit-body.wls lines 104-105 and the assembler's built-in (h) rT control "extra member on the free
+  edge ... third label" (vtrack-assemble.wls, about line 441) put the extra obstacle 4:0 on edge 1 = [start, 4:0], so the degenerate-triple
+  check refuses it before the relation check is reached.  THE SYNTHESIS FIXES IT (an obstacle lift that is not an end of the chosen edge; a
+  control counts as refused only with the targeted reason; ruleT REPORT 4.4's claim corrected in the synthesis report); the re-review checks it.
+- MINOR-2 (a decision for the USER, who is away; do NOT decide it): T1 as implemented (VTETranslateScope, vt-events-e8.wl lines 64-84) admits
+  a rule-T group whose members use only TWO labels (a modulus crossing), and option (a) as implemented exempts it from the far-end tie with an
+  INFO line only (vtrack-assemble.wls, INFO rT lines 300-304); BRIEF-T STEP 3 describes the exempt groups as "three labels, not modulus
+  crossings".  No such group occurs (inventory, all runs).  The options: (i) refuse a two-label group in T1; (ii) admit it and apply the
+  far-end tie to it in the assembler.  IMPLEMENT NEITHER.  The events reviewer assesses soundness under each option; the synthesis writes
+  each as a proposed diff with the tests it needs (E8REV/synth/proposals/), not applied, and says what the evidence favours.
+
+5. RULES
+- Mathematica only through the parallel runner, never wolframscript directly:
+      bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args...] > <log> 2>&1
+  Use LIMIT_SECONDS <= 540 and the Bash tool timeout 600000 (a foreground call).  Split longer computations into pieces under 9 minutes; if
+  something needs more than about an hour of kernel time in total, do not run it: describe it with its cost in your report.
+- Kernels: the desktop's budget is 6 Mathematica kernels in total; THIS REVIEW uses at most FOUR at once.  Review phase: at most ONE kernel at
+  a time per agent (at most four agents run at once).  Attack, synthesis and re-review phases: at most FOUR kernels at once in total (the
+  prompt says how many are yours).
+- The launcher evaluates a temporary copy of the script: scripts locate themselves from First[$ScriptCommandLine], not $InputFileName.
+  Arguments must not start with "-".  Write .wls files in ASCII only (13.0 on Windows mis-decodes UTF-8).  Pitfalls: And @@ / Or @@ over a
+  nested Table stays unevaluated (Flatten first); a Module initialiser cannot refer to an earlier local of the same Module; IntegerSqrt does
+  not evaluate in 13.0; Dt is protected.  Create files with the Write tool (bash heredocs only with a quoted delimiter).
+- Judge every run by its log (the launcher can exit 0 although the script failed): PASS/FAIL lines, RESULT lines, CERTIFIED lines.
+- A run silent for more than a minute may be waiting for the MathLM licence: test with PowerShell
+  Test-NetConnection MathLM.shef.ac.uk -Port 16286; if unreachable, say so in your report.  Never kill kernels.
+- Never weaken a check.  Every new check needs a control that must fail.  Beware checks that compare two quantities derived from the same
+  suspect intermediate.
+- Never copy a root input (E8SpecCurve.nb, DictFileRed.bin, SolFileE8Red.bin, E8v5.nb, ade.dat, roots/); you do not need them.
+- You cannot write .md files: use .txt.
+- Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save your progress into your folder and return "partial".
+- No Monitor tools, no chained background jobs, no messages to the main session.  Nothing is submitted to Stanage.
+
+6. OUTPUT
+Write E8REV/<role>/REPORT.txt: verdict; findings (id, severity: CRITICAL = a route to a false certificate; MAJOR = a gap in the proof that needs
+a code fix or a written argument; MINOR = robustness or clarity; NOTE), each with file and line, evidence (logs in your folder), the proposed
+fix and whether you tested it (with a control); arguments a human must confirm for the write-up.  Then return the structured result.

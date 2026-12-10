@@ -1,0 +1,44 @@
+[tc-launch] running e8coef-crt.wls with args {FULL} under a hard limit of 600 s
+e8coef-crt.wls   Sat 10 Oct 2026 14:38:43   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021) on ten04d4c40663ab;  args {FULL}
+PASS  module C0 the kernel's Hash["abc", "SHA256"] is the FIPS 180-2 test vector ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad (standard SHA-256 of the bytes)
+PASS  module C1 the generated orbits of omega_7, omega_1, omega_6, omega_8 have 240, 2160, 6720, 17280 elements, and every nonzero dominant weight of the 248, 3875, 147250 has a generated orbit of the size |W lambda| recorded in e8-orbits.m
+PASS  module C2 the orbit of omega_7 = theta = (2,4,6,5,4,3,2,3) is the root system posRoots u -posRoots (240 roots, all distinct)
+PASS  module C3 every nonzero dominant weight matches one of the four orbit types by content, and the types present are 248: {0,240}; 3875: {0,240,2160}; 147250: {0,240,2160,6720,17280}
+PASS  module C4 the dimensions: sum of multiplicity x |orbit| over the dominant weights = 248, 3875, 147250 (uDims of e8-group-data.m)
+PASS  module C5 the multiplicities read from e8-orbits.m equal the independent record: 248 = roots x1 + 0 x8; 3875 = O2160 x1 + roots x7 + 0 x35; 147250 = O17280 x1 + O6720 x6 + O2160 x29 + roots x111 + 0 x370
+PASS  module C6 the sorted-row tables (Dynkin labels, multiplicity) have the SHA-256 checksums recorded from the user's roots/Weights{248,3875,147250}.dat (e8weights-check.wls, local)
+PASS  module C7 the weight matrix e8wW is 26400 x 8 with integer entries in [-15, 15], its rows distinct, the block ranges 1-240, 241-2400, 2401-9120, 9121-26400
+PASS  lib: the weight module e8weights.wl passed all its checks (C0-C7)
+PASS  lib: data/e8-size.m has d = (2,1,1,2,1,1,1,3) (decision D1), K = (1824, 1625, 1426, 1226, 1025, 823, 620, 416, 210, 0), N = 3720 = 120 Ceiling[(2 K_0 + 1)/120]
+PASS  lib: data/e8-bound.m was made for the same d, K and N, and lists 22 primes
+PASS  lib: the multiplicities are 248: (0 -> 8, roots -> 1); 3875: (35, 7, 1); 147250: (370, 111, 29, 6, 1)
+PASS  lib: the q-exponents of the 240 roots lie in [-42, 42] with <theta, d> = 42, none is 0 (d regular), and the full-window frequencies are -1859..1860
+PASS  the coordinate bound CB is a positive exact rational (e8-bound.m: ||V^-1||_inf max_m B_m), log2 CB = 314.72324
+  12 coordinate files (FULL): primes {2147180281, 2147195161, 2147198881, 2147217481, 2147221201, 2147250961, 2147280721, 2147321641, 2147362561, 2147414641, 2147466721, 2147477881}   [8.5 s]
+PASS  (1) the primes are distinct primes = 1 mod N below 2^31, all from the list of e8-bound.m
+PASS  (1) every coordinate file has this mode, the expected m, and arrays of size (2 K_m + 1) x 32
+  log2 of the product of the primes: 371.9985114302788392389`8.;  log2 (2 CB + 1): 315.7232439166851523366`8.
+  INFO  primes used: 12 (decision D6: 20 required + 2 spares; the FULL bound needs 11, the stability check 12)
+  WARNING  only 12 primes, fewer than the 20 of decision D6: if every check passes the result is rigorous (checks (1), (2)), but this is NOT the 20-prime run of D6 (the number of primes is the user's open item O1)
+PASS  (1) the product of the primes exceeds 2 CB + 1
+  CRT done   [11.2 s]
+PASS  (2) the reconstruction reproduces every residue: coordinates mod p_i = the coordinate file of p_i, for every prime, m, k, l
+  largest |coordinate| = 2^53.8282 (the bound: 2^314.7232439166851523369`6.)
+PASS  (1) every reconstructed coordinate lies within the rigorous bound CB
+PASS  (2) stability: the reconstruction with the largest prime left out is identical (an implementation guard: implied by (1) and the residue check)
+PASS  CONTROL detected: (1) one residue changed (prime 1, m = 0, k = -K, l = 0, +1): the reconstructed coordinate leaves the bound CB
+PASS  (3) a_9 = -337500 exactly (k = 0 only, coordinates (-337500, 0, ..., 0))
+  exact a_0 by the product over the 240 roots in Z[zeta120][q, 1/q]   [15.9 s]
+PASS  (4) a_0 = prod over the 240 roots of (1 - zeta120^a q^b), every coefficient exactly (3649 x 32 integers; the same exponent tables as the samples: certifies the DFT, unscaling, window, Vandermonde and CRT)
+PASS  CONTROL detected: (4) the product over the 120 POSITIVE roots only is not a_0
+PASS  (5) D(Lambda; xi) = 337500 (2 - Lambda)^5 (2 + Lambda)^4 exactly: the sum over k of b_{m,k} is the rational integer coefficient, for m in {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+PASS  CONTROL detected: (5) the target with the exponents exchanged, 337500 (2 - Lambda)^4 (2 + Lambda)^5, is not matched
+PASS  (6) the exponent bounds are sharp: b_{m, -K_m} and b_{m, +K_m} are nonzero for m in {0, 1, 2, 3, 4, 5, 6, 7, 8}
+PASS  (7) conjugation symmetry b_{m,-k} = conj(b_{m,k}) exactly (zeta^l -> zeta^-l on the coordinates), for every m and k (an implementation guard: implied by the per-prime check)
+PASS  CONTROL detected: (7) with the identity in place of the conjugation the symmetry fails
+  INFO  (8) the numerical cross-check against the track's critical values is optional and was not run (no data/e8-crit-check.m)
+  wrote data/e8-coef.m
+
+=== SUMMARY   [19.3 s]
+  checks: 29 passed, 0 failed;  controls: 4 of 4 detected;  run time 19.3 s;  max memory 369 MB
+ALL CHECKS PASSED

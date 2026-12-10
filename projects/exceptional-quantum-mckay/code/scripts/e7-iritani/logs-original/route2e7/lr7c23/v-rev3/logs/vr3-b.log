@@ -1,0 +1,68 @@
+[tc-launch] running vr3-b.wls with args {} under a hard limit of 540 s
+vr3-b.wls  Wed 7 Oct 2026 13:49:56  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+
+=== R0 inputs
+PASS  C1 file sha256 01c527bf...
+PASS  defdata sha256 371b13bb...
+PASS  link.m sha256 74aff590..., stab-two.m 0870bdbd..., s1-conds.m 985330d3...
+PASS  N = (5,4,4,0,4,4,4,4) (the link's conclusion)
+
+=== R1 arithmetic and constants
+PASS  (sanity) pi, log 2, log 3, log 5 enclosures contain the 100-digit values and have widths < 2^-150
+PASS  (sanity) e^{i pi q} rectangles contain the 100-digit values, q in (1/24) Z (48 values) and 1/8, widths < 2^-150
+PASS  (sanity) e^{-x} enclosures contain the 100-digit values (x = 0, 5/2, 21/8, 3, 10, 40)
+PASS  s0 (an upper bound of e^{-5/2}) <= C1's s0 = 41043/500000 (so C1's E_b bounds hold on (0, s0])
+
+=== R2 the positions (from the C1 file; theta = deviation of the continued logarithm from ell1 + 2 pi i N, |theta_b| <= E_b)
+PASS  leading data: l_b = log|lambda*_b| (exp compared exactly) and y_b equal the link's; sigma(C+) = +1, sigma(C-) = -1
+PASS  c_b decomposed exactly: rational coefficients of monomials in Q_k, r; the terms modulus e^{i pi q} s^e reproduce the C1 file's cAlongPathS exactly
+PASS  c_{C+} = -c_{C-} (exact), and c_{C-} has three unimodular terms of s-orders 3, 5, 11
+PASS  every E_b is a polynomial in s with non-negative rational coefficients (non-decreasing in s >= 0)
+PASS  (sanity) at t = 5, 10, 20 the deviation rectangles contain psi_b(t) (theta = 0), 60 digits
+  sup_{t >= 5} |d_b| <= {2 -> 0.0102719688716506326`4., 4 -> 0.179422265511018915`4., 2' -> 4.6025190961572125932847521076702`4.*^-7, 1 -> 0.179422265511018915`4., 1' -> 2.74820582978933621641596603548`4.*^-9, 2'' -> 2.79643523680090160015751874`4.*^-11, 3' -> 0.0000915881430854628`4., 3 -> 0.0171744107071575391`4.}
+
+=== R3 enumeration of the (edge, obstacle) pairs in the imaginary windows, and the window lemma
+  my enumeration: 1600 pairs (28 own-start), edges 78
+PASS  my enumeration (window: leading height within 2 pi of the edge's leading height range, end points excluded, own start included) equals c3-two's 1600 and c3-one's 1600 (B1) pairs as sets, without duplicates
+PASS  window lemma: every lift outside the windows is at least 49/24 pi from the edge's leading height range, and 49/24 pi - 2 max_b sup|d_b| > 0 with MY sup bounds (heights move by at most sup|d_b|, the far end not at all)
+PASS  CONTROL detected: (K7) with windows of width 0 the exclusion is not certified (pi/24 < 2 max sup|d|)
+
+=== R4 the non-degenerate (B1) and (B2) conditions: direct evaluation with exact t-structure on a cover of [5, 20] and the tail t >= 20
+PASS  the non-degenerate set: 1540 (B1) pairs (all but the 60 C partners) and 62 turns; relations c for crossings/same-level, f for far pairs, T for turns
+PASS  the grid tiles [5, 20] exactly (36 pieces)
+  pieces evaluated 59274; bisected conditions 0; failures 0  [23.3 s]
+PASS  every non-degenerate condition is certified with c3-two's expected relation and sign on every piece of [5, 20] and on the tail t >= 20 (third method)
+PASS  for every condition the certified pieces tile [5, 20] exactly and the tail [20, infinity) is certified
+PASS  CONTROL detected: (K8) the tiling test detects a removed piece
+  smallest certified lower bounds of sign * margin on the pieces of [5, 6] (un-normalised) and on the tail (normalised by t or t^2):
+    crossing          670   [5,6] 13.5316856791898352395`6.   tail 2.7488700674694860147`6.
+    far-behind        267   [5,6] 0.2891263576584434436`6.   tail 0.8875013771128250677`6.
+    far-beyond        111   [5,6] 40.5484210735187835015`6.   tail 1.9568751275855864314`6.
+    same-level@A      254   [5,6] 21.6333396922656191277`6.   tail 5.847640531303510711`6.
+    same-level@B      238   [5,6] 21.0523515887826500186`6.   tail 5.8476033455251968322`6.
+    turn               62   [5,6] 17.2106664315842313073`6.   tail 3.6990296903861565055`6.
+  the binding pair T[3] e1 (3,0)->(1,4) / (3',-1): certified -f >= 0.2891263576584434436`6. on [5,6] (pieces 16); at t = 5 the true value is about 0.31 (f/t^2 = -0.0124)
+PASS  CONTROL detected: (K1) every expected sign flipped: no non-degenerate condition is certified on the first piece [5, 81/16] nor on the tail
+PASS  CONTROL detected: (K2) the binding pair on the piece [9/2, 5] (below the zero 4.906 of its leading form) is NOT certified
+PASS  CONTROL detected: (K6) with N_2'' + 1 (frozen expected signs) some non-degenerate conditions involving 2'' are refused on [6, 25/4] (69)
+
+=== R5 (A), (B0) and the 60 C partners: explicit majorants, non-decreasing in s on (0, s0], evaluated once at s0
+PASS  (A) the 25 pairs with y_a - y_b not in 2Z: sign(m) = c3-two's expected sign, 0 < |m| < 2 pi for all t >= 5 (smallest lower bound 0.113725, limit pi/24 = 0.1309)
+PASS  c_2 = -(3/2) e^{i pi/12} s^2 and c_3 = -((1/2) e^{i pi/12} + 2 e^{i pi/8}) s^2 exactly (the first corrections used below; -e^{i a} = e^{i (a + pi)})
+  upper bounds: e^t m_{2,2'} <= -0.3713224947454330067`6.;  e^{t/2} m_{4,1} <= -1.0123194886167023365`6.;  e^{t/2} Re(ell_4 - ell_1) <= -3.840746613362892434`6.;  lower bound e^t m_{3',3} >= 0.8536918012001482333`6.
+PASS  (A) the same-argument pairs, for every t >= 5: e^t m_{2,2'} <= -0.37132 < 0, e^t m_{3',3} >= 0.85369 > 0, e^{t/2} m_{4,1} <= -1.0123 < 0 (signs = c3-two's), and 2 pi - |m| > 0 trivially (|m| <= 2 max sup|d| < 2 pi)
+PASS  (B0) the 27 different-level pairs: sign Re(ell_a - ell_b) = sign(L_a - L_b) for every t >= 5 (|dL| t - |dl| - D_a - D_b, increasing in t; smallest value at t = 5: 3.4171); the C pair Re(ell_4 - ell_1) < 0 (bound above)
+  partner position: |eps| <= delta0 = 0.0057391729483451782`6.
+  C partners: 60 conditions; smallest normalised bound (divided by 4 s): 3.9077001178461229428`6.
+PASS  the 60 C partners, for every t >= 5: the 29 incoming legs f - l > 0, the 29 outgoing legs and the start of 1 f < 0 (behind the vertex), the start of 4 c > 0 -- c3-two's relations and signs
+PASS  the partner position constant delta0 <= c3-asm's delta = 0.0057393... (my W bound is the same hand bound, recomputed)
+PASS  CONTROL detected: (K3) with c_p1 of the opposite sign the bound for (2, 2') no longer proves m < 0
+PASS  CONTROL detected: (K4) the incoming-leg partner relation reversed (f < 0, behind A) is not certified for T[3] e1 / (4,0)
+PASS  CONTROL detected: (K5) with the partner on the other side of the vertex (O - V = +4 r (1 + eps), direction pi/12) none of the 29 incoming-leg relations f - l > 0 is certified
+
+=== R6 data
+  wrote data/vr3-b.m
+
+=== SUMMARY  [25.5 s]
+  checks: 25 passed, 0 failed;  controls: 8 of 8 detected
+ALL CHECKS PASSED

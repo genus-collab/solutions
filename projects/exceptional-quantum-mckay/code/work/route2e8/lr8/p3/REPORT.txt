@@ -1,0 +1,374 @@
+REPORT -- agent p3, workflow lr8 (E8 Iritani form, stage 3 = large radius, WF1 p3), 15 Oct 2026
+PREREQUISITE P3: the E8 large-radius J-function J^Z, its leading terms J_e along the path X(t), its instanton corrections column by column,
+with explicit bounds and convergence.  E8 analogue of work/route2e7/lr7/p3 (E7) and lem:E6Iinst (E6).
+Folder: LR8/p3 (LR8 = <scratch>/scratchpad/lr8).
+Deliverable for the bookkeeping agents: LR8/p3/e8-JZ-leading.m (Association, same keys as E7's e7-JZ-leading.m plus "PiLeadingForm",
+"pathMajorant", "polydiscMajorant"; read the key "note" first).  sha256 3f1f791a3864972c77c4b57f8305c9cbc29526a623df06932ecd42219c52554a.
+Nothing was written under P or tc-local; every kernel run went through P/work/e6i/run-wl-par.sh, limit 540 s, one kernel at a time.
+
+=====================================================================================================================================
+0. ANSWER IN BRIEF
+=====================================================================================================================================
+(1) Status before this agent: no E8 statement about J^Z existed (e8-lr.txt:233-235 "MISSING: all").  The E7 proofs (lr7/p3, lem:E7Iinst)
+    transfer by hand with the E8 substitutions (plan section 0 (A)); everything E8-specific was re-derived and machine-checked here.
+(2) Established (kinds in brackets):
+    - Lemma P3.1, the fixed locus of Z for E8 [HAND + EXACT]: C = E_3 pointwise fixed (N_C = O(-2), weight 2), seven isolated points
+      E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8 with tangent weights (-2m, 2m+2) (m = position on the arm); lambda_F = lamP, lamC of
+      e8lg-fix.m; re-derived independently from the BG product (Q = 0 eikonal system: exactly 8 distinct solutions = the Dynkin labels of
+      the eight lambda_F; the Q = 0 algebra has length 9 = 7 x 1 + 2, a Jordan block at C).
+    - The definition of J^Z (eq:E6IJZdef with the E8 data) and its normalisation: the nine components in the localised basis
+      (P_1..P_7, 1_C, omega_C) are, by construction, the columns of A^-1_pred in e8lg-k2.m 75efd75d [EXACT for the data: order, framings
+      GammaZ, chZ, etaZ of e8lg-frame.m rebuilt from eq:E6IGammaZ/eq:E6IchZ, column structure L(q) G_m/z; NOT numerically confirmed for E8,
+      see OPEN O1].
+    - The leading terms [HAND + EXACT]: J_e = z kappa_e^h (seven points and 1_C), J_omega = -x_3 kappa_C^h, kappa_e^h = e^{h <varpi_e, X>}
+      = e^{(h/2)<lambda_e, X>} (varpi_e = the stage-0 corner vectors, so kappa_e^h = (stage-0 kappa_p)^h); along X(t):
+      <varpi_e, X(t)> = L_e t + i phi_e with levels L = (200, 204, 201, 203, 206, 210, 202; 199) for (E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8;
+      C) and phases phi/pi = (-569/60, -191/20, -19/2, -289/30, -587/60, -119/12, -142/15; -113/12), x_3 = t - i pi/10 -- equal to the
+      stage-0 skeleton (e8-corners-skeleton.m 5c2d0799, checked entry by entry).
+    - Lemma P3.2, the instanton corrections [HAND (E7 proof with E8 data) + EXACT checks]: J^Z_e = J_e (1 + delta_e), J^Z_omega =
+      J_omega (1 + delta_C) + J_1C delta'_C; coefficients rational in h, holomorphic off P_J, O(h^2) at h = 0; P_J = (Z/3 u Z/4) \ {0}
+      (E7: Z/2 u Z/3), min |h| = 1/4; convergence on polydiscs, and ALONG THE PATH for every t > 0 (radius 1 in e^{-t}); support rule;
+      first instanton orders n_e = (1, 2, 1, 1, 1, 1, 3; 1, 1) for (E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8; 1_C, omega_C); exact degree-one
+      and leading path coefficients (section 6(f)).
+    - Proposition P3.3, explicit polydisc majorant [HAND + EXACT constants]; e.g. K(1, 1/20): c_K = 1/2048, rho_K = 1.97e-15.
+    - Proposition P3.5 (NEW, not in E7): an explicit majorant ALONG THE PATH with radius 1:  for h in K = {|h| <= R, dist(h, E_R) >= eps}
+      (E_R a finite real set of path resonance points, containing P_J n {|h| <= R}),
+         |delta_e(X(t))| <= 8 (e^{-t}/r)^{n_e} exp(kappa_K r/(1 - r))   for all e^{-t} <= r < 1, every column (omega_C: delta_C and delta'_C),
+      kappa_K explicit (K(1, 1/20): 7.79e7), so e.g. |delta_e| < 1 for t > 21.3 [HAND + EXACT constants; checked NUM against the computed
+      coefficients at four h].  This makes E7's open O1 ("C_{K,r} not evaluated") explicit for E8 on such K.
+    - Corollary P3.4 [HAND]: for h in Omega = {Re h < 0} \ P_J the nine J^Z_e form a basis of solutions on the wall-free tube, linearly
+      independent along the path on every [t', oo); so A^-1(h) is well defined once Lemma P1 places the ray periods in V_W(h).
+(3) Checks: e8-jz-a 69 PASS (17/17 controls), e8-jz-b 34 PASS (14/14), e8-jz-c 29 PASS (6/6); final kernel time 71 + 45 + 104 s.
+    The recursion is exact through path degree 4 (rule 3), 177 multi-indices, nine columns.
+(4) Not done here (OPEN or deferred): numerical comparison of the E8 ray periods with A^-1_pred J^Z (the E8 analogue of e7-jz-d; V-d,
+    deferred by D-6); constants for h in E_R \ P_J are only by the maximum principle (no number).  Section 11.
+
+=====================================================================================================================================
+1. SOURCES READ
+=====================================================================================================================================
+LR8/BRIEF-LR8.txt (all); S3S/plan.txt (all); S3S/critic-plan.txt (P3 rows), e8-lr.txt (sections 1-2, P3 row :233-235), e8-deps.txt (:140-150,
+:195-205), e7-lr-a.txt (p3 section :296-314, v section); P/work/route2e7/lr7/p3/REPORT.txt (whole) and its scripts e7-jz-a/b/c.wls (82f4be70,
+faa89629, 1f135023; ported), e7-JZ-leading.m (keys); P/work/route2e8/s0/lr/REPORT.txt:1-140 (node structure, levels, d, corner table);
+P/main_E_backup.tex:7360-7400 (eq:E8w, the E8 dictionary, eq:E8cres, "1 <= m_beta <= 119", M^T eta M = -C), labels lem:E6Ifixed (:9320),
+lem:E6Iinst (:11861), prop:E6Iexact (:12056), def:E6IU (:8719), eq:E6Iframings (:8787), eq:E6IJZdef (:8662); the data files of section 12.
+
+=====================================================================================================================================
+2. SETTING AND NOTATION (E8)
+=====================================================================================================================================
+nu = 1, h = 2/z, q = e^{i pi h}.  Project labelling (Cart of scripts/data/e8/e8-group-data.m): chain E_1 - ... - E_7 with E_8 attached to E_3;
+trivalent node 3; arms {2,1} (A2), {4,5,6,7} (A4), {8} (A1); marks n = (2,4,6,5,4,3,2,3); |G| = |2I| = 120; 120 positive roots.
+x_k := <alpha_k, X>, Q_k := e^{-x_k}, Q^b := e^{-<b, X>} for b in N^8, |b| := sum b_k; flat coordinates X = sum_l y_l alpha_l (x = C y).
+Path (stage 0, user's choice D1): X(t) = xi + t d, <alpha_j, xi> = -2 pi i n_j/120, d_j = <alpha_j, d> = (2,1,1,2,1,1,1,3).  Along it
+Q^b = q^b e^{-<b,d> t}, q^b = e^{2 pi i b.n/120}; for the positive roots 2 <= m_beta = beta.n <= 119 (E8 has no node of mark 1; eq:E8cres's
+range 1 <= m_beta <= 119 holds) and 1 <= <beta, d> <= 42: the path meets no wall.
+QDE of Z (Bryan-Gholampour [MR2411404, Thm 1]; eq:cres / eq:BGthm1 with |G| = 120): for a, b = 1..8
+   z d_a d_b Phi = c0_ab Phi/z + sum_c c^c_ab(Q) d_c Phi,  c0 = -120 C,  c^c_ab(Q) = sum_{g in R+} <alpha_a,g><alpha_b,g> g_c Theta(Q^g),
+   Theta(x) = (1 + x)/(1 - x).
+Via the E8 dictionary tau = M x, M^T eta M = -C (checked exactly over Q(zeta_120)), c0 = -120 C becomes C^0 = 120 eta: eq:E8cres.
+
+=====================================================================================================================================
+3. LEMMA P3.1 (the fixed locus; E8 analogue of lem:E6Ifixed)                                                    [HAND + EXACT]
+=====================================================================================================================================
+STATEMENT.  The C^x-fixed locus of Z consists of C := E_3, fixed pointwise, with N_C = O(-2) of weight 2 nu, and seven isolated points
+(tangent weights in units of nu, "along E_k"; lambda in root coordinates):
+   P_1 = E2&E1 : -2 along E_2, 4 along E_1    lambda = (20,42,60,48,36,24,12,30) = 2(2 om2 - om1)
+   P_2 = p1    : -4 along E_1, 6 normal       lambda = (24,42,60,48,36,24,12,30) = 2(3 om1)
+   P_3 = E4&E5 : -2 along E_4, 4 along E_5    lambda = (20,40,60,50,36,24,12,30) = 2(2 om4 - om5)
+   P_4 = E5&E6 : -4 along E_5, 6 along E_6    lambda = (20,40,60,50,40,24,12,30) = 2(3 om5 - 2 om6)
+   P_5 = E6&E7 : -6 along E_6, 8 along E_7    lambda = (20,40,60,50,40,30,12,30) = 2(4 om6 - 3 om7)
+   P_6 = p7    : -8 along E_7, 10 normal      lambda = (20,40,60,50,40,30,20,30) = 2(5 om7)
+   P_7 = p8    : -2 along E_8, 4 normal       lambda = (20,40,60,48,36,24,12,32) = 2(2 om8)
+   C = E_3     : pointwise fixed               lambda_C = 2 omega_3 = (20,40,60,48,36,24,12,30)
+and, with phi_k := -sum_i (C^-1)_ik [E_i], i_p^* phi_k = -nu (lambda_p)_k, i_C^* phi_k = -nu (lambda_C)_k 1_C + delta_k3 omega_C.
+(These are pts, lamP, lamC, psiAt, psiC, phiAt, phiC of e8lg-fix.m e7a607f6, in that order.)
+PROOF.  Verbatim the hand argument of E7's Lemma P3.1 (lr7/p3/REPORT.txt:86-94): (W1) the weights at an isolated fixed point add up to
+2 nu; (W2) opposite weights at the two fixed points of an invariant P^1; E_3 has three fixed points E_3 n E_2, E_3 n E_4, E_3 n E_8, hence is
+pointwise fixed with normal weight 2 nu; along an arm a_1..a_L from E_3 the curve E_{a_j} has weights 2j, -2j and the free end of E_{a_L} the
+transverse weight 2L + 2 (here L = 2, 4, 1); restrictions of [E_i] as stated; hence lambda_p = sum_i (i_p^*[E_i]/nu) omega_i.  Only the arm
+lengths change against E7 (2, 3, 1 there).
+CHECKS (e8-jz-a S0, S1, exact): pts, arms, cN, lamP, lamC, phiAt, phiC, psiAt, psiC, Cinv of e8lg-fix.m; sum_p 1/(w1 w2) + 1/2 = 1/120;
+int_Z [E_i][E_j] = -C_ij by localisation; the same code reproduces E6 (e6i/data/e6lg-fix.m, the proven case) and E7 (eki/data/e7lg-fix.m);
+controls (arm weights +-(2j+1); exchanged weights at p1) fail.  Independent confirmation from the BG product: the Q = 0 eikonal system
+(36 quadratic equations in 8 unknowns), solved exactly, has exactly 8 DISTINCT solutions, the Dynkin labels C lambda_F; the Q = 0 algebra
+acts on H(Z) (the C_a(0) commute exactly) and, for the generic K = sum_j 31^(j-1) K_j(0), the eigenvalue of each point is simple and that of
+C has algebraic multiplicity 2 and geometric multiplicity 1 (length 9 = 7 + 2; Jordan block at C); the Jordan identity sum_c c^c_ab(0) C_3c
+= C_3a D_C,b + C_3b D_C,a holds (fails for p1).
+
+=====================================================================================================================================
+4. DEFINITION OF J^Z FOR E8 AND ITS NORMALISATION AGAINST THE COLUMNS OF A^-1_pred
+=====================================================================================================================================
+H(Z) := H_{C^x}(Z) (x) C(nu) with the localised basis (P_1..P_7, 1_C, omega_C); eta_Z = diag(1/(w1 w2)) (+) (1/2, 1/2; 1/2, 0)
+(P-diagonal -1/8, -1/24, -1/8, -1/24, -1/48, -1/80, -1/8).
+DEFINITION (eq:E6IJZdef with the E8 data).  tau'_X := -sum_{k=1}^8 x_k phi_k and
+   J^Z(X, z) := z e^{tau'_X/z} ( 1_Z + sum_{beta != 0} e^{-<beta, X>} sum_i <phi_i/(z(z - psi))>^{Z,C^x}_{0,1,beta} phi^i ) = sum_e J^Z_e e.
+NORMALISATION.  A^-1 is defined by Pi_k = sum_e (A^-1)_{ke} J^Z_e (def:E6IU(ii)); the prediction A^-1_pred := B Gamma_X ch_X M_K^-1
+(Gamma_Z ch_Z)^-1 has its columns indexed by the same basis in the same order (e8lg-k2.m), with Iritani's framings in that basis.  Checked
+exactly (e8-jz-a S0b, S2): (i) e8lg-k2.m: ptNames, wts = the points and weights of Lemma P3.1, nine rays; A^-1_{k,p} = LP[[p,k]](q) G_p(h)/z
+with G_p = Gamma(m h) Gamma(-(m+1) h)/Gamma(-h) (m = 1: E2&E1, E4&E5, p8; m = 2: p1, E5&E6; m = 3: E6&E7; m = 4: p7), A^-1_{k,1C} =
+(2 LW_k H_{-1-h} + pi LR_k)/z, A^-1_{k,omega} = LW_k, all 9 x 9 entries (control: the 1_C entry of ray {30,35} without pi LR differs);
+(ii) e8lg-frame.m: GammaZ, chZ (with the (2 pi i/z) q^{-60} entry of omega_C), etaZ rebuilt from eq:E6IGammaZ, eq:E6IchZ, eq:E6Ieta with
+the data of Lemma P3.1 (control: omega row without 2 pi i/z differs); (iii) the generic Part K code reproduces E6 (as in E7's S0b);
+(iv) every class of 2I is self-inverse (invClass = identity), so there is no labelling choice (rho^* = rho).
+(v) scaling: the 1/z of the point and 1_C columns meets the z of J_p, J_1C, so the leading form of Pi_k,
+   sum_p LP[[p,k]] G_p kappa_p^h + kappa_C^h ((2 LW_k H_{-1-h} + pi LR_k) - LW_k x_3), is z-free (key "PiLeadingForm" of the deliverable).
+STATUS: a convention identical to E6's (proven case) and E7's; consistent by construction, data checked exactly (i)-(iv).  For E7 the
+normalisation was also confirmed numerically against thimble periods (e7-jz-d); for E8 it is NOT (OPEN O1); stage B's GO test (R M =
+A^-1_pred, 81 entries) is a necessary test of it.
+
+=====================================================================================================================================
+5. THE LEADING TERMS J_e (columns in the order of A^-1_pred)                                                  [HAND + EXACT]
+=====================================================================================================================================
+   J_e = z kappa_e^h (e = P_1..P_7, 1_C),  J_omega = -x_3 kappa_C^h,  kappa_e^h := e^{h <varpi_e, X>} = e^{(h/2)<lambda_e, X>}, varpi_e = lambda_e/2
+(kappa_e^h DEFINED by this formula, no branch choice).  Along X(t), z = 2/h:
+   J_e(X(t)) = (2/h) e^{h (L_e t + i phi_e)},  J_omega(X(t)) = -(t - i pi/10) e^{h (199 t + i phi_C)},  |kappa_e^h(X(t))| = e^{-phi_e Im h} e^{(Re h) L_e t}.
+ col  fixed pt  varpi_e - omega_3          L_e   phi_e/pi    G_e (A^-1_pred)           n_e  kappa_e/kappa_C
+ P_1  E2&E1     a2                         200   -569/60     G(h)G(-2h)/G(-h)           1    Q2^-h
+ P_2  p1        2a1 + a2                   204   -191/20     G(2h)G(-3h)/G(-h)          2    (Q1^2 Q2)^-h
+ P_3  E4&E5     a4                         201   -19/2       G(h)G(-2h)/G(-h)           1    Q4^-h
+ P_4  E5&E6     a4 + 2a5                   203   -289/30     G(2h)G(-3h)/G(-h)          1    (Q4 Q5^2)^-h
+ P_5  E6&E7     a4 + 2a5 + 3a6             206   -587/60     G(3h)G(-4h)/G(-h)          1    (Q4 Q5^2 Q6^3)^-h
+ P_6  p7        a4 + 2a5 + 3a6 + 4a7       210   -119/12     G(4h)G(-5h)/G(-h)          1    (Q4 Q5^2 Q6^3 Q7^4)^-h
+ P_7  p8        a8                         202   -142/15     G(h)G(-2h)/G(-h)           3    Q8^-h
+ 1_C  C = E_3   0                          199   -113/12     (2 LW H_{-1-h} + pi LR)/z  1    1
+ om_C C = E_3   0                          199   -113/12     LW                         1    1
+(omega_3 = (10,20,30,24,18,12,6,15); x_3(X(t)) = t - i pi/10; n_e = first instanton order, Lemma P3.2(e).)  The point levels are pairwise
+distinct and > 199; the nine levels (C twice) sum to <2 rho, d> = 1824; the spread is 11 (E7: 20, E6: 8).  Checked exactly (e8-jz-a S2):
+the nine J_e solve the Q = 0 QDE identically (36 pairs each; controls -x_3^2 kappa_C and lambda_p1 + 2 alpha_1 fail); <varpi_e, X(t)> =
+L_e t + i phi_e; the path formulas; agreement with the stage-0 skeleton (varpi, level, phase of the corner of the same name; C-, C+ for
+1_C, omega_C; control: the E7-style levels differ); det W0 = 6144.
+
+=====================================================================================================================================
+6. LEMMA P3.2 (the instanton corrections of J^Z, column by column; E8 analogue of lem:E6Iinst / lem:E7Iinst)
+=====================================================================================================================================
+Let P_J := {h != 0 : h (lambda_F - lambda_F')/2 in N^8 \ {0} for two fixed components F, F'}.
+(a) [form, rationality, poles] There are formal power series delta_p (seven points), delta_C, delta'_C in Q_1..Q_8 without constant term with
+    J^Z_{P_p} = J_p (1 + delta_p), J^Z_1C = J_1C (1 + delta_C), J^Z_omega = J_omega (1 + delta_C) + J_1C delta'_C.  Their coefficients are
+    rational in h, holomorphic on C \ P_J, vanishing to order 2 at h = 0; the column of F has its poles among its resonance points
+    {h : h (lambda_F - lambda_F')/2 in N^8 \ 0, F' != F}.
+(b) [convergence on polydiscs] For every compact K in C \ P_J there are rho_K in (0, 1/2), C_K with absolute uniform convergence on
+    {max_k |Q_k| <= rho_K} x K and |delta| <= C_K max|Q_k|; the nine J^Z_e are holomorphic solutions of the QDE there (constants: P3.3).
+(c) [along the path] For h in C \ ({0} u P_J) the restrictions to X = xi + s d are power series in y = e^{-s} with c_{e,n} = sum_{<b,d> = n}
+    [Q^b] delta_e q^b, CONVERGENT FOR |y| < 1; so for every t > 0, J^Z_e(X(t)) = J_e(X(t))(1 + delta_e(t)) (and the omega formula) with
+    convergent series in e^{-t}; for K compact in C \ ({0} u P_J) and r in (0,1): |delta_e(X(t))| <= C_{K,r} e^{-n_e t} for e^{-t} <= r
+    (explicit C_{K,r} on K avoiding E_R: Proposition P3.5); if moreover K is in {Re h <= 0}: |J^Z_c - J_c| <= C'_{K,r} t e^{-t} |kappa_C^h|
+    along the path for t >= max(1, -log r), every column c.
+(d) [resonance set] P_J = (Z/3 u Z/4) \ {0}: real, min |h| = 1/4; P_J n {Re h < 0} = (Z/3 u Z/4)_{<0}; Omega := {Re h < 0} \ P_J is open
+    and connected.  (E7: (Z/2 u Z/3) \ {0}, min 1/3.)
+(e) [support, first orders, degree one] (e1) [Q^b] delta_F = 0 unless supp(b) is connected in the Dynkin diagram and contains a curve E_k
+    meeting F (through p for a point; k in {2, 3, 4, 8} for C).  (e2) [Q^b] delta_C = 0 unless 3 is in supp(b).  (e3) The first orders along
+    the path are n = (1, 2, 1, 1, 1, 1, 3) for (E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8) and n = 1 for delta_C, delta'_C.
+    (e4) For an isolated fixed point p on E_k with tangent weight w of E_k at p, w' = 2 - w: [Q_k] delta_p = 2 w'/(z (z + w)) = (w'/2) h^2/(1 + (w/2) h);
+    for C: [Q_3] delta_C = 4/z^2 = h^2, [Q_3] delta'_C = -(4/z^2)(1 + 2/z) = -h^2 (1 + h); for k = 2, 4, 8: [Q_k] delta_C = 0,
+    [Q_k] delta'_C = 2/(z (z + 2)) = h^2/(2 (1 + h)).
+(f) [leading corrections along the path] delta_e(X(t)) = c_e e^{-n_e t} + O(e^{-(n_e + 1) t}) with (exact, e8-jz-b B5):
+      E2&E1 (n=1, Q2):     2 h^2 e^{i pi/15}/(1 - h)
+      p1    (n=2, Q1):     3 h^2 e^{i pi/30}/(1 - 2h)
+      E4&E5 (n=1, Q5):     -h^2 e^{i pi/15}/(1 + 2h)
+      E5&E6 (n=1, Q5, Q6): 3 h^2 e^{i pi/15}/(1 - 2h) - 2 h^2 e^{i pi/20}/(1 + 3h)
+      E6&E7 (n=1, Q6, Q7): 4 h^2 e^{i pi/20}/(1 - 3h) - 3 h^2 e^{i pi/30}/(1 + 4h)
+      p7    (n=1, Q7):     5 h^2 e^{i pi/30}/(1 - 4h)
+      p8    (n=3, Q8):     2 h^2 e^{i pi/20}/(1 - h)
+      delta_C (n=1, Q3):   h^2 e^{i pi/10}
+      delta'_C (n=1, Q2, Q3): h^2 e^{i pi/15}/(2 (1 + h)) - h^2 (1 + h) e^{i pi/10}
+    (q^{alpha_k} = e^{2 pi i n_k/120} = (e^{i pi/30}, e^{i pi/15}, e^{i pi/10}, e^{i pi/12}, e^{i pi/15}, e^{i pi/20}, e^{i pi/30}, e^{i pi/20}).)
+    Note against E7: along d = (2,1,1,2,1,1,1,3) five point columns and both C columns have n = 1; at E4&E5 the first correction comes from
+    Q5 (d5 = 1), not Q4 (d4 = 2); E5&E6 and E6&E7 have two degree-one terms.
+PROOF.  The E7 proof (lr7/p3/REPORT.txt:193-260) with the E8 data; I list it with the changes.
+(a) Restriction sends tau'_X to <lambda_p, X> at p and to <lambda_C, X> 1_C - x_3 omega_C on C (Lemma P3.1), so e^{tau'_X/z} acts by kappa_p^h
+    and kappa_C^h (1 - (x_3/z) omega_C); this gives the three formulas with [Q^b] delta_F = i_F^* F_b in h^2 C[[h]].  Recursion: the J^Z_e
+    are formal solutions of the QDE (J = first row of the fundamental solution: string and divisor equations [MR1408320], [MR1677117, 10.3];
+    product BG [MR2411404, Thm 1]).  With v(Phi) = (Phi/z, d_1 Phi, .., d_8 Phi)^T (9 components), d_{x_j} v = (h/2) K_j(Q) v,
+    K_j(Q) = K_j(0) + sum_{g in R+} g_j (Theta(Q^g) - 1) G_g, G_g = 0 (+) (C g) g^T.  Leading basis W0 (columns (1, D_F) for the seven points
+    and 1_C, (0, -C_3.) for omega'; det W0 = 6144): W0^-1 K_j(0) W0 = Lambda_j + N_j, Lambda_j = diag((lambda_F)_j), N_j = -delta_j3
+    E_{1C,omega'} (EXACT, e8-jz-a S1; control (0, +C_3.) fails).  P := Cal V Cal V0^-1 = sum_b P_b Q^b, P_0 = 1, satisfies
+       -b_j P_b - (h/2) [K_j(0), P_b] = (h/2) sum_{g in R+, m >= 1, m g <= b} 2 g_j G_g P_{b - m g},   j = 1..8,
+    and delta_e = (P - 1)_{0.} W0 e_e = sum_{r != omega'} (P~ - 1)_{r e}, P~ := W0^-1 P W0 (row 0 of W0 is (1,..,1,0)).  On the block (F', F)
+    the operator is -(b_j + h v_j), v = (lambda_F' - lambda_F)/2, plus a nilpotent part (ad_N^3 = 0); the summed operator is invertible over
+    C(h) and C[[h]]; at a non-resonance h0 of the column some j has b_j + h0 v_j != 0; induction gives holomorphy off the column's resonance
+    points and order 2 at h = 0.  Nothing in this argument depends on the rank beyond the index ranges.
+(b) As E7 (b) with eight variables (Cauchy bound on the polydisc of radius 1/2, the majorant induction); explicit in P3.3.
+(c) As E7 (c): along the line, p(y) solves -y p' = (h/2)(K_d(y) p - p K_d(0)) with coefficients holomorphic on 0 < |y| < 1 (|q^g y^{<g,d>}|
+    = |y|^{<g,d>} < 1, <g,d> >= 1 since d is regular); p is single-valued near 0 (it is the convergent series of (b)), so its continuation
+    is holomorphic on |y| < 1.  J^Z_e continued along the tube and J_e (1 + delta_e) solve the same flat system and agree for large t,
+    so they agree for every t > 0.  Schwarz's lemma with c_{e,n} = 0 for n < n_e gives the e^{-n_e t} bound; for Re h <= 0:
+    |J_p| = |z| e^{-phi_p Im h} e^{(Re h) L_p t} <= |z| e^{|phi_p - phi_C||Im h|} |kappa_C^h| as L_p > 199, and |J_omega| <= (t + pi/10)|kappa_C^h|.
+(d) The ordered pairs with (lambda_F - lambda_F')/2 in N^8 \ 0 are exactly 14 (EXACT): C below all seven points (a2, 2a1+a2, a4, a4+2a5,
+    a4+2a5+3a6, a4+2a5+3a6+4a7, a8; gcd 1), p1 over E2&E1 (2a1; gcd 2), and on the quintic arm E5&E6/E4&E5 (2a5; 2), E6&E7/E4&E5 (2a5+3a6; 1),
+    p7/E4&E5 (2a5+3a6+4a7; 1), E6&E7/E5&E6 (3a6; 3), p7/E5&E6 (3a6+4a7; 1), p7/E6&E7 (4a7; 4); the other 42 ordered pairs have mixed signs.
+    A pair with difference g u (u primitive) contributes (1/g) Z_{>0}, the reversed pair (1/g) Z_{<0}: P_J = (Z u Z/2 u Z/3 u Z/4) \ {0}
+    = (Z/3 u Z/4) \ {0}.  NEW against E7: the A4 pair p7/E6&E7 (4 alpha_7) puts Z/4 into P_J.
+(e) Virtual localisation, verbatim E7 (e) with E8 data: (e1) fixed maps have connected images, unions of exceptional curves of positive
+    degree; (e2) a class supported at a point x of C restricts to C as a multiple of omega_C (i_C^* i_{x*} 1 = 2 nu omega_C); (e3) from (e1),
+    (e2) the smallest <b, d> with a possibly nonzero coefficient is min over the curves meeting F of d_k: E2&E1 min(d2,d1) = 1; p1 d1 = 2;
+    E4&E5 min(d4,d5) = 1; E5&E6, E6&E7 1; p7 d7 = 1; p8 d8 = 3; C: d3 = 1 (delta'_C: d2 = 1); the coefficients in (e4) at these b are nonzero
+    and their path sums (f) are nonzero functions of h (no cancellation by the phases: EXACT check).  (e4): M_{0,1}(Z,[E_k]) = E_k, obstruction
+    H^1(E_k, O(-2)) of weight 2 (e(Ob) = 2): at p, (w w'/w) . 2/(z(z + w)); for C pointwise fixed, e(N_C) . 2 z^-2 (1 - 2 omega_C/z); for E_k
+    meeting C at x (k = 2, 4, 8): (2/(z(z+2))) omega_C.
+(f) Insert (e4) and the phases.
+STATUS: HAND (with the cited theorems), every finite identity machine-checked (section 10); (e4) by two independent derivations (virtual
+localisation by hand; the QDE recursion from BG's product).
+
+=====================================================================================================================================
+7. PROPOSITION P3.3 (explicit uniform polydisc majorant)                                                    [HAND + EXACT constants]
+=====================================================================================================================================
+For K(R, eps) := {|h| <= R, dist(h, P_J) >= eps}: |X|_max = max entry, ||X||_inf = max row sum; S := max_j sum_g |g_j| ||W0^-1 G_g W0||_inf
+= 118335/2 (exact; S_j = (20054, 39852, 118335/2, 48024, 36405, 73583/3, 37178/3, 29826)); over the 56 differences v = (lambda_F - lambda_F')/2
+(nonzero integer vectors, |v|_inf in {1,2,3,4}): c(v) := 1/16 if 16 R |v|_inf <= 1, else min(1/16, min(1/(2|v|_inf^2), |v|_inf eps)/(16 R |v|_inf));
+c_K := min(1/8, min_v c(v)); a_K := R/c_K; rho_K := c_K/(c_K + (1 + a_K + a_K^2) R S).  Then for h in K(R, eps), all b:
+|W0^-1 P_b W0|_max <= rho_K^{-|b|}, and for max_k |Q_k| = m < rho_K: |delta_e| <= 8((1 - m/rho_K)^{-8} - 1) (<= 32768 m/rho_K for m <= rho_K/2).
+Values: K(1/2, 1/20) and K(1/2, 1/100): c_K = 1/1024, rho_K = 1.26e-13 (along the path t >= 30.4); K(1, 1/20), K(1, 1/100): c_K = 1/2048,
+rho_K = 1.97e-15 (t >= 34.6).  PROOF: E7's (lr7/p3/REPORT.txt:274-282) with 8 in place of 7 (max_j b_j >= |b|/8; 2 x 8 = 16; the 8 rows
+r != omega' and the 8-fold geometric sum).  CHECKS (e8-jz-c C2): integrality of the 56 v; S, c_K, rho_K exact; the lower bound
+max_j |b_j + h v_j| >= c_K |b| verified exactly on 105 grid points of K(1, 1/20), all 57 v (with 0) and the 494 b with |b| <= 4 (minimum
+ratio^2 0.0123 vs c_K^2 = 2.4e-7); control: it fails at the resonance h = -1/4, v = 4 alpha_7, b = alpha_7.
+
+=====================================================================================================================================
+7b. PROPOSITION P3.5 (NEW: explicit majorant ALONG THE PATH, radius 1)                                      [HAND + EXACT constants]
+=====================================================================================================================================
+SETTING.  Along the line, P(y) = sum_n P_n y^n (y = e^{-s}) and P~_n := W0^-1 P_n W0 satisfy (h fixed)
+   -n P~_n - (h/2)[K~_d(0), P~_n] = (h/2) sum_{m=1}^n K~_{d,m} P~_{n-m},   K~_d(0) = diag(2 L_F) + N_d, N_d = -E_{1C,omega'} (d_3 = 1; EXACT),
+   K~_{d,m} = sum_{g in R+, <g,d> | m} 2 <g,d> q^{g m/<g,d>} W0^-1 G_g W0.
+Let D = {L_F - L_F'} \ {0} (all integers 1 <= |DL| <= 11 occur), E_R := {-n/DL : n >= 1, DL in D, n <= R |DL|} (a finite real set; it contains
+P_J n {0 < |h| <= R}: EXACT for R = 1, 84 points), K := {|h| <= R, dist(h, E_R) >= eps} (eps > 0).
+STATEMENT.  Put N_e := sum_{<g,d> = e} ||W0^-1 G_g W0||_inf, k_m := 2 sum_{e | m} e N_e (>= ||K~_{d,m}||_inf), tau := sup_m k_m/m
+(<= 2387873/129 = 18510.6, exact: the max of k_m/m over m <= 42 = max <g,d>, and for m > 42 the bound 2 sum_e e N_e/43);
+s_n := min(n, min_{DL in D} (|DL| eps if n <= R|DL|, else n - R|DL|)), kappa_K := sup_n n (1 + R/s_n + R^2/s_n^2) R tau/(2 s_n)
+(a maximum over n <= 22R + 1: beyond, s_n = n - 11R and the expression decreases; EXACT check).  Then for h in K and all n >= 0:
+   |P~_n|_max <= B_n,   sum_n B_n y^n = exp(kappa_K y/(1 - y)),
+hence for every column (and both parts of omega_C), all t > 0 and every r with e^{-t} <= r < 1:
+   |delta_e(X(t))| <= 8 sum_{n >= n_e} B_n e^{-n t} <= 8 (e^{-t}/r)^{n_e} exp(kappa_K r/(1 - r));
+with r = 1/(1 + kappa_K): |delta_e(X(t))| <= 8 e ((1 + kappa_K) e^{-t})^{n_e}, which is < 1 for t > log(8 e (1 + kappa_K)).
+Values: K(1/2, 1/20): kappa = 1.43e6 (t > 17.3); K(1/2, 1/100): 1.51e8 (21.9); K(1, 1/20): 7.79e7 (21.3); K(1, 1/100): 9.35e9 (26.0);
+K(11/10, 1/20): 1.35e8 (21.8); K(11/10, 1/100): 1.24e10 (26.3).
+PROOF.  (i) For h in K the scalar on the entry (r, c) is s_rc = -(n + h (L_r - L_c)); |n + h DL| >= n - R|DL|, and when n <= R|DL| the point
+-n/DL is in E_R, so |n + h DL| = |DL| |h + n/DL| >= |DL| eps; hence sigma_n := min |s_rc| >= s_n > 0 for every n: the path recursion is uniquely
+solvable and its solution is the path restriction of (b) (the p_n = sum_{<b,d>=n} P_b q^b solve it).  (ii) The diagonal part D_n and
+M := -(h/2) ad_{N_d} commute (N_d only couples 1_C and omega', of equal level), ad_N^3 = 0 and |ad_N X|_max <= 2 |X|_max, so
+||(D_n + M)^-1|| <= sigma_n^-1 (1 + a_n + a_n^2), a_n = |h|/sigma_n <= R/s_n, in the max-norm.  (iii) |A X|_max <= ||A||_inf |X|_max and
+k_m <= tau m give |P~_n|_max <= (1 + a_n + a_n^2)/s_n (R/2) sum_m tau m |P~_{n-m}|_max <= (kappa_K/n) sum_{m=1}^n m |P~_{n-m}|_max.
+(iv) The majorant B_0 = 1, n B_n = kappa sum_m m B_{n-m}, i.e. y B' = kappa y (1 - y)^-2 B, is B = exp(kappa y/(1 - y)), entire on |y| < 1
+with non-negative coefficients; induction gives |P~_n|_max <= B_n.  (v) |c_{e,n}| <= 8 |P~_n|_max (row 0 of W0), c_{e,n} = 0 for n < n_e, and
+sum_{n >= n_e} B_n y^n <= (y/r)^{n_e} B(r) for y <= r.  For h in E_R \ P_J (e.g. h = -1/7, -1/11, NOT poles of delta) the same bound with K
+replaced by a small circle around h avoiding E_R u P_J u {0} holds by the maximum principle (delta_e(X(t)) is holomorphic in h there by (c)); no
+number is given for such h.
+CHECKS (e8-jz-c C2p): tau exact (and k_m/m <= tau for m <= 500); s_n and the monotonicity beyond 22R + 1 (R = 1, 11/10, n <= 400); kappa
+exact; E_1 contains (Z/3 u Z/4) n [-1, 1] \ {0}; NUMERICAL consistency: at the four h of C1 the computed |P~_n|_max (n <= 60, 100 digits)
+lie below B_n with kappa for K = {h} (ratios <= 4.7e-6: the bound is valid and very pessimistic); controls: at h = -1/11 (a path resonance
+NOT in P_J: DL = 11 between C and p7, n = 1) the path operator is singular (rank < 81) and the lower bound s_1 is violated -- so the exclusion of
+E_R is necessary for the path recursion, though not for delta itself.
+REMARK.  The constants are explicit but far from sharp (observed |c_{e,n}|^{1/n} ~ 1.08-1.19 at n = 60 for |h| <= 1, section 9; the true
+size of delta_e at t = 3 is 1e-1 .. 1e-6).  They make the "finite constant" steps of the E6/E7 identification (lem:E6Iident) explicit
+along the path; nothing in the E7 route needed their values.
+
+=====================================================================================================================================
+8. COROLLARY P3.4 (basis of solutions; A^-1 well defined)                                                              [HAND]
+=====================================================================================================================================
+Let W be a convex tube around the path off the walls (it exists: 2 <= m_beta <= 119, <beta, d> >= 1, |Q^beta| < 1 for t > 0), V_W(h) the
+holomorphic solutions of the QDE on W.  (a) For h != 0, dim V_W(h) = 9 and Phi -> v(Phi)(X) is an isomorphism for each X in W.  (b) For h in
+Omega = {Re h < 0} \ P_J the nine J^Z_e, continued along W, form a basis of V_W(h), linearly independent along the path on every [t', oo).
+PROOF.  (a) As prop:E6Iexact(a): the connection is flat because the BG product is commutative, associative [MR2411404] and potential (identities
+of rational functions of the Q^g).  (b) As E7: if sum_c D_c J^Z_c = 0 on [t', oo) with D != 0, let L* be the least level with D_c != 0; if
+L* > 199 the column is unique (point levels pairwise distinct) and dividing by J_c with Lemma P3.2(c) and Re h < 0 gives D_c = 0; if L* = 199,
+dividing by kappa_C^h gives (z D_1C - D_omega (t - i pi/10))(1 + O(e^{-t})) + O(e^{-t}) + O(e^{(Re h) t}) = 0, so D_omega = 0, then D_1C = 0.
+CHECKS: associativity [C_a(Q), C_b(Q)] = 0 exactly at three random exact complex points Q (controls: c0 sign reversed, Theta truncated to
+1 + 2Q, |G| = 48 instead of 120: all fail) -- consistency evidence for the cited theorem; the C_a(0) commute; levels distinct (S2).
+
+=====================================================================================================================================
+9. NUMERICAL ILLUSTRATION (e8-jz-c C1; not an input of any proof)
+=====================================================================================================================================
+At h in {-1/50 - i, -1/20 + i/2, -1/30 + i/20, -3/10 + i/5}, 100 digits, the one-variable recursion to n = 60:
+- |c_{e,n}|^{1/n} at n = 20, 40, 60: decreasing towards 1, e.g. at h = -1/50 - i: 1.19, 1.16, 1.14 (E2&E1); at h = -1/30 + i/20: 0.85, 0.92, 0.94
+  (radius >= 1 as proved in (c)).
+- |delta_e(X(t))| (partial sums n <= 60) at t = 1/2, 1, 2, 3, 5, 8, h = -1/50 - i: E2&E1 1.1, 0.66, 0.21, 0.073, 9.5e-3, 4.7e-4; p8 (n_e = 3)
+  0.73, 0.11, 4.0e-3, 1.8e-4, 4.3e-7, 5.3e-11; 1_C 1.4, 0.55, 0.15, 0.052, 6.8e-3, 3.4e-4.  So at the bookkeeping times t >= 6 the relative
+  corrections are below about 4e-3 (|h| ~ 1) column by column, and decay like e^{-n_e t}.
+(The E7 numerical confirmation against thimble periods has no E8 counterpart here: see O1.)
+
+=====================================================================================================================================
+10. MACHINE CHECKS (scripts in LR8/p3/scripts; Mathematica 13.0 through P/work/e6i/run-wl-par.sh, limit 540 s, one kernel at a time)
+=====================================================================================================================================
+Final runs (judged by their logs; "PASS lines" include the controls):
+- e8-jz-a.wls (sha256 530b037d9dc0d6718b08c4d65fd155b36c22fbbb85e4271a9e0fccd5f25709f6): logs/e8-jz-a-3.log (ee570d1f...), 69 PASS lines incl.
+  17/17 controls, 0 FAIL, ALL CHECKS PASSED, 71.3 s kernel.  S0 fixed locus, localisation, E6 and E7 reproduction; S0b E6 regression of the
+  generic Part K code; S1 roots (240/120, m_beta in [2,119], <beta,d> in [1,42]), associativity, E8 dictionary M^T eta M = -C over Q(zeta_120),
+  Q = 0 eikonal solved (8 distinct solutions), Q = 0 algebra of length 9 with a Jordan block at C, Jordan identity, block form of K_j(0);
+  S2 leading terms solve the Q = 0 QDE, levels/phases/path formulas, skeleton agreement, framings rebuilt, A^-1_pred column structure;
+  S3 resonance set (14 pairs), Gamma-factor poles = resonance points with the lower neighbour (E2&E1 -> C, p1 -> E2&E1, E4&E5 -> C,
+  E5&E6 -> E4&E5, E6&E7 -> E5&E6, p7 -> E6&E7, p8 -> C), all in P_J; A^-1_pred holomorphic on Omega.  Output data/e8-jz-a.m.
+- e8-jz-b.wls 4 (sha256 b149011ec177ea690d21d812fdd37846f7cd956232547fa915388a3f08b7c22d): logs/e8-jz-b-3-n4.log (195e82f1...), 34 PASS lines
+  incl. 14/14 controls, ALL CHECKS PASSED, 45.1 s.  Exact recursion in h through path degree 4 (177 multi-indices, 9 columns): all 36 pair
+  equations identically (control: opposite quantum sign, column E2&E1); poles = column resonance points (E2&E1: -1/2, 1, 2, 3, 4; p1: 1/2;
+  E4&E5: -3/2, -1/2, 1, 2; E5&E6: -4/3, -2/3, -1/3, 1/2, 1, 3/2; E6&E7: -3/4, -1/2, -1/4, 1/3, 2/3, 4/3; p7: 1/4, 1/2, 3/4; p8: 1; 1_C: none;
+  omega_C: -4..-1), O(h^2) at 0; support rule (forbidden coefficients per column 160, 171, 153, 148, 151, 162, 174, 148, 148, all zero;
+  allowed and nonzero 14, 4, 18, 25, 22, 10, 2, 14, 27) and refined rule (107 multi-indices without E_3) with controls; rates; degree-one
+  localisation for all 11 point/curve pairs and for C (controls); the matrix recursion at h = -1/50 - i and 3/7 + 2i/5 (44 multi-indices,
+  unique solutions of the 648 x 81 systems) equal to the scalar one; QDE residual of the truncated series by direct differentiation zero
+  through degree 4 (graded truncated products; controls at degree 1 (Q_1 in p1) and degree 3 (Q_7^2 Q_6 in p7)).  Output data/e8-jz-b.m.
+- e8-jz-c.wls (sha256 5bc920e50774f697e0f9a24e50e88eb1dfad5f43b355b11759148acfe4b5f523): logs/e8-jz-c-3.log (3eb27306...), 29 PASS lines incl.
+  6/6 controls, ALL CHECKS PASSED, 103.5 s.  Path operator diagonal + nilpotent in W0; one-variable recursion at four h (100 digits) equal
+  to the exact coefficients (n <= 4) to 1e-80 (observed deviation 0 at the working precision); c_{e,n} = 0 for n < n_e and != 0 at n_e;
+  polydisc constants and the lower-bound grid check; the path majorant constants and its numerical consistency; writes e8-JZ-leading.m
+  (3f1f791a...) and data/e8-jz-c.m, read-back check with control.
+Development runs that failed, reported as they were (no check weakened; every replacement is the same statement or a stronger one):
+- e8-jz-a run 1 (logs/e8-jz-a-1.log: 63 passed, 3 failed): (i) "FL[cN] === (cN /. fx) == 3": a precedence error of mine in the check
+  expression (SameQ/Equal chain), rewritten as two comparisons; (ii) "positive roots = posRoots and m_beta = beta.marks = mBeta" failed: the
+  diagnostic of run 2 showed the root sets and mBeta agree and the failing part was my assumption min m_beta = 1 (E7 has nodes of mark 1;
+  E8 does not, min = 2 at alpha_1, alpha_7); now three separate checks, the range [2, 119] stated (inside eq:E8cres's 1 <= m_beta <= 119);
+  (iii) "Solve reports C twice" (the E7 convention): for E8 Solve reports the C solution THREE times, so Solve's multiplicity is not the
+  scheme length; replaced by the exact length computation (C_a(0) commute; algebraic multiplicity 2 and rank 8 at C, simple at the points),
+  which is the mathematical statement.  Run 2 (67 passed, 2 failed): (ii) as above; the generic vector (3,1,4,1,5,9,2,6) was not generic
+  (E2&E1 and E4&E5 shared an eigenvalue), replaced by 31^(j-1) (separates all eight).  Run 3 passed.
+- e8-jz-b run 1 (logs/e8-jz-b-1-n4.log: 31 passed, 3 controls not detected; every check passed): (i) the opposite-sign control on p1 to
+  degree 2 could not fail along this d (p1's only coefficient of degree <= 2 is first order, which only changes sign); moved to E2&E1, which
+  has second-order terms at degree 2; (ii)-(iii) two pole controls had the sign of the resonance wrong (a component ABOVE F on its arm gives
+  NEGATIVE poles of the column F): replaced by E5&E6 has -1/3, E6&E7 has -1/4 and p7 has +1/4 (all detected).  Run 2 (logs/e8-jz-b-2-n4.log)
+  is a byte-identical rerun of run 1 (my patch had not been applied; same verdict).  Run 3 passed.
+- e8-jz-c run 1 (logs/e8-jz-c-1.log: 28 passed, 1 control not detected): the polydisc lower-bound control used v = -4 alpha_7 (sign reversed;
+  at h = -1/4 the resonance is v = +4 alpha_7); fixed.  Run 2 passed (ALL CHECKS PASSED); run 3 only reworded one check label (final).
+
+=====================================================================================================================================
+11. NOT ESTABLISHED HERE / OPEN
+=====================================================================================================================================
+O1  [OPEN, NUM item] No numerical confirmation of the normalisation of J^Z against A^-1_pred for E8 (E7 had e7-jz-d: ray periods of the
+    thimble run = A^-1_pred J^Z to 1e-35).  The E8 analogue needs E8 ray periods Pi_k(t) at some h, i.e. V-d / the e8-thim data with the
+    Itail caveat of e8-deps.txt:195-203 (label 1 rows m = 0, 26); deferred by D-6.  The normalisation itself is a convention identical to the
+    proven E6 case, and its data are checked exactly; stage B's GO test is a necessary test of it.
+O2  [as E7 O2] Corollary P3.4(a) (dim V_W = 9) rests on the cited associativity of BG's product; checked here at three random exact points.
+O3  [as E7 O3] That the ray periods Pi_k lie in V_W(h) is Lemma P1 (agent p1), not P3.
+O4  The constants of Lemma P3.2(c) for h in E_R \ P_J (path resonance points that are not poles, e.g. -1/7, -1/11) are given only by the
+    maximum principle (finite, no number); on K avoiding E_R they are explicit (P3.5).  The constant C'_{K,r} of (c)'s last statement is
+    explicit from P3.5 and max_p |phi_p - phi_C| = pi/2 (attained at p7; the differences/pi are 1/15, 2/15, 1/12, 13/60, 11/30, 1/2, 1/20
+    for E2&E1 .. p8), but I have not written out its numerical value.
+O5  The label -> corner correspondence of the track is not used or established here (stage A / C2; the skeleton's McKay labels are PREDICTIONS).
+O6  Remark for stage D (not a claim): the largest level gap is 11 (p7 over C), all relative corrections of the C columns are O(e^{-t}); so a
+    peeling argument as in lem:E6Iident separates the p7 column only if 11 |Re h| is below the rate of the located bound (at most 1): a strip
+    of width at most 1/11 (E7: 1/20; E6: 1/8).  Five point columns have n_e = 1, p1 has 2 and p8 has 3 (E7: 1, 1, 2, 3, 4, 5).
+O7  The recursion is exact through path degree 4 only (rule 3); the all-degree statements are the hand proofs, not the machine checks.
+
+=====================================================================================================================================
+12. INPUTS USED (read only; sha256)
+=====================================================================================================================================
+P = G:/My Drive/Projects/TypeECRC.
+  scripts/data/e8/e8-group-data.m          4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+  work/eki/data/e8lg-fix.m                 e7a607f613e6d80d3f9bde170ac273e8daec4d2b699a2e4eb4629f6826bd6306  (the E8 fixed-point file)
+  work/eki/data/e8lg-frame.m               70b9019197ea7c2ef2a6e9350ed7f3d9381c7cefeabcdbc322e1d6e120388928
+  work/eki/data/e8lg-k2.m                  75efd75d0c87c94edefad320f3075e7e16192d63ad1601a652b5b133e57e801f
+  work/route2e8/s0/lr/data/e8-corners-skeleton.m  5c2d0799122082552d86a90afb80aec085dd247d4bc64283dfce9de58a5f95c7  (levels, kappa_p, d)
+  regression only: scripts/data/e6/e6-group-data.m 7db9d390..., scripts/data/e7/e7-group-data.m a9d82bee..., work/e6i/data/e6lg-fix.m
+  a3e768e0..., e6lg-frame.m 6366297c..., e6lg-apred2.m f7c49bea..., work/eki/data/e6lg-fix.m 30d81af9..., e6lg-frame.m ebeb6d80..., e6lg-k2.m
+  75d5dffa..., e7lg-fix.m bd8aaac6...
+  E7 templates (read, ported, not run): work/route2e7/lr7/p3/e7-jz-a.wls 82f4be70..., e7-jz-b.wls faa89629..., e7-jz-c.wls 1f135023...
+  main_E_backup.tex (eq:E8cres :7379 and context; E6 labels as in section 1).
+Cited theorems: Bryan-Gholampour [MR2411404, Thm 1]; Givental [MR1408320], Cox-Katz [MR1677117, 10.3]; Graber-Pandharipande virtual
+localisation; classical convergence of formal solutions at a regular singular point; continuation of solutions of linear ODEs.
+
+=====================================================================================================================================
+13. OUTPUT FILES AND COSTS
+=====================================================================================================================================
+  e8-JZ-leading.m        3f1f791a3864972c77c4b57f8305c9cbc29526a623df06932ecd42219c52554a  (deliverable; key "note")
+  data/e8-jz-a.m         dd7577275eac41e00be33c9f56ddcfc4821c1e9bbc98bc06e9d698eaf8337156
+  data/e8-jz-b.m         5784110b085569263e23b53c053da973a058be25655f2e9a7565f81d6525b878  (exact [Q^b] delta_e, path degree <= 4)
+  data/e8-jz-c.m         b53c51d7bd8e821af3aa98d6340598335a549fcbe7c1d2e9cda13f2f55fe2b95
+Measured: 9 kernel runs, 667 s of kernel time in all (final runs 71 + 45 + 104 = 220 s); wall per run 2.5-4 min, of which about 100 s is
+launcher/kernel start-up (measured as wall minus the script's own clock).  E7's p3 took 161/225 s for 4 final runs; the plan's estimate
+"E7 225 s x ~2 = ~8 min" (plan WF1 p3) matches (E8 final 220 s; the degree is 4 here, 7 for E7).  Nothing needs Stanage.

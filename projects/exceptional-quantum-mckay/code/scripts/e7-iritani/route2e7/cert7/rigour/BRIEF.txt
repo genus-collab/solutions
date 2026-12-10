@@ -1,0 +1,109 @@
+E7 VALIDATED TRACKER: RIGOUR REVIEW -- COMMON BRIEF FOR ALL AGENTS (6 Oct 2026)
+
+E7REV   = <scratch>/scratchpad/e7rev
+          (Git Bash: <scratch>/scratchpad/e7rev)
+PROJECT = G:/My Drive/Projects/TypeECRC   (READ ONLY for you: never write, move or delete anything under it, and never run a script that lives
+          under it, except the runner work/e6i/run-wl-par.sh.  The tracker scripts write outputs next to themselves: run only copies under E7REV.)
+
+0. THE SETTING
+The project proves the genus-0 crepant resolution conjecture for [C^2/G], G the binary octahedral group (type E7), in the Iritani form.  One
+input of the proof is discrete: the event history of the eight critical values of a one-parameter family along the real path X(t) = xi + t d,
+and the homotopy classes ("taut strings") built from it, from which a ray-to-thimble matrix R_E7 is derived later.  The project requires this
+to be certified with rigorous computer-assisted arithmetic (outward-rounded balls, Taylor models, certified enclosures and event counts).  For
+E6 this was done by the validated tracker tracker-v3 (reviewed 30 Sep and 1 Oct 2026); the E7 tracker is a PORT of it.  You review the port.
+
+Objects.  x-coordinates x_j = <alpha_j, X>; group data PROJECT/scripts/data/e7/e7-group-data.m ("Cart" with trivalent node 3, "marks",
+"posRoots"), orbits PROJECT/scripts/data/e7/e7-orbits.m ("roots" = the 126 roots, "orbits"[[6]] = the 56 weights, [[7]] = the 576-orbit;
+root coordinates).  xi: x = -2 pi i marks/48; d: x = dd = (1,1,1,2,3,4,5).  u = (u_1..u_7) = the fundamental characters, from the power sums
+p_k (k = 1..4) over the 56, P_k = sum_roots e^{k beta} + 7 (k = 1, 2), y = sum over the 576-orbit:
+u = {P1, (P1^2 - P2)/2 - P1, e4 - e2, e3 - e1, e2 - 1, e1, y + 6 e1}, e_k the elementary symmetric functions of the 56 (see
+PROJECT/work/route2e7/track7/track7-lib-v1.wl).  The family: u_i(X') = u_i(X) (i != 3), u_3(X') = u_3(X) - Lambda.
+D(Lambda; t) = Disc(u(X(t)) - Lambda e3) = Delta(X'(Lambda)), degree 8 in Lambda, leading coefficient c8 = -27648; its roots are the
+critical values u_b(t).  With q = e^{t/2}: D = sum_m a_m(t) Lambda^m, a_m(t) = sum_k b_{m,k} q^k, |k| <= 2 K_m,
+K = (855, 753, 651, 548, 444, 339, 232, 122, 0), b_{m,k} in Z[zeta96]; the tracker writes a_m(t) = sum_M B_{m,M} e^{M t}, M = k/2
+(exponent step 1/2).
+Labels (track7 run A order): b = 1..8 = {2, 4, 2', 1, 1', 2'', 3', 3}.  At t = 0: D(Lambda; 0) = c8 (Lambda - 2)^5 (Lambda + 2)^3; the cluster
+over -2 is {2, 4, 2'} (walls alpha1, alpha3, alpha5: 3A1), over +2 {1, 1', 2'', 3', 3} (walls theta = (2,3,4,3,2,1,2), alpha6, alpha7,
+alpha4, alpha2: 5A1); the start slopes v_b = lim (u_b(t) - L0)/t are distinct (label 1: v ~ -1337 i).
+Continued logs ell_b(t): principal as t -> 0+ (equivalently at t = 1e-4: the convention of track7 and thim7).  Obstacles: all lifts
+ell_j + 2 pi i n (j = 1..8, n in Z).  Taut string of label b (basis level k0 = 0 over +2, 1 over -2; start lift nStart): the class, in the
+plane minus the obstacles, of a path from the start vertex ell_b + 2 pi i nStart to the far end ef = log 50 + max_j Re ell_j + i pi k0,
+represented by a bend list {{{j, n}, side}, ...}.  Events: same-argument events (Im(ell_a - ell_b) in 2 pi Z; inner label = the one of
+smaller modulus; a direction), string events (insert / release of bends; group inserts), the far-end switch (the label of max Re ell
+changes: at t* = 0.28628 from 1 to 1').
+
+1. THE CLAIMS (my formulation of what the survey certified; check that the code proves exactly this, and say what is missing)
+(C1) for every t in (0, 6] the roots of D(.; t) are 8 distinct nonzero numbers, enclosed with their continued logs; the labels are identified
+     at t -> 0+ by the start theory and carried by continuity across every piece boundary;
+(C2) the same-argument events on (0, 6] are exactly 38, in pairwise disjoint certified time enclosures, with (pair, inner label, direction)
+     equal to track7's list in order;
+(C3) the eight strings are straight (empty bend lists) as t -> 0+, change only at the certified string events (61; 72 with the group inserts
+     expanded), and equal the canonical lists (e7-def.wl: VTDefStrings "canon") on [5/4, 6] (fixed pieces: no event);
+(C4) NOT certified (open): the link to the large-radius analysis (none exists yet for E7: the assembler has no link block) and R_E7.
+
+2. UNCHANGED FROM E6 tracker-v3 (byte-identical; reviewed for E6): vt-arith.wl, vt-events.wl, vt-wall.wl, vt-arith-test.wls (and E6's
+start-theory.wls, not used for E7).  Arithmetic tests rerun on this desktop on 6 Oct 2026: 3333 PASS 0 FAIL, both controls detected
+(frozen/dev/vt-arith-test.log).  vt-wall.wl is loaded and hashed by the job, but none of its functions (VTW*) is called on the job, start or
+assembly path; its characters are E6-style orbit sums, so it must not be used for E7 without adaptation.  Unchanged code can still be used
+differently on E7 data (8 labels, groups of FOUR inserts, exponent step 1/2): that is in scope.
+
+3. NEW OR CHANGED FOR E7 (the focus; diffs: frozen/DIFF-vs-e6-tracker-v3.txt, originals frozen/dev/*.e6orig)
+- vt-core.wl: an exponent step VTCData["step"] (default 1; E7: 1/2) in VTCCoefTMs / VTCCoefNum (11 lines marked "e7").
+- vtrack-job.wls: default coefficient file data/e7-coef.m, the step passed to VTCInit, default TM degree n = 60 (rho = 1/100 unchanged).
+- vtrack-start.wls: default coefficient file; the step in the Taylor sums S_{m,i} and in their tail bound.
+- vtrack-assemble.wls: ported by frozen/dev/tools-port-assemble.pl: E7 files and pinned hashes, T0 = 6, n = nStart = 60, NO link block
+  (option link= refused), controls rebuilt.
+- e7-def.wl (new; replaces e6-def.wl), reading data/e7-defdata.m (made by frozen/dev/make-e7-defdata-body.wls from track7, op7, thim7):
+  labels, walls, slopes, clusters, the 8 canonical strings (thim7's classes shifted to the basis level), CanonFrom = 5/4, track7's 38
+  events, the reference table and the start guess VTDefLGuess.
+- e7-start-theory.wls (new; adapted from E6's reviewed start-theory.wls): (A1)-(A3) exact in Q(zeta96); (C) the EXACT vanishing of the start
+  coefficients e_{j,i} (i + j < k) on the exact coefficients; (B) the local model in balls and the rigorous label identification.
+- tracker data/e7-coef.m: balls of the exact coefficients (frozen/dev/e7-coefballs-body.wls).  The exact file is
+  PROJECT/work/route2e7/cert7/data/e7-coef.m (sha256 359e0408...), from the modular reconstruction PROJECT/work/route2e7/cert7/
+  {e7-size, e7-bound, e7coef-lib, e7coef-task, e7coef-prime, e7coef-crt} (*-body.* = the same without the location block); logs
+  PROJECT/work/route2e7/cert7/logs; the cluster run PROJECT/cluster/e7-coef (logs/, README.md); 22 primes, coordinate bound 2^477.73.
+- the start radius R = 1/5000 (R = 1/500 fails: the root TM of label 1 has norm ~ 2080 on the disc (slope v ~ -1337 i), so the argument
+  x = R s V/L0 of log(1 + x) reaches 2.08 and the log series fails; frozen/dev/start-1_500.log); start piece (0, 1/10000].
+- the Stanage bundle (frozen/e7-track: tasks.tsv, common.sh, start.sbatch, job.sbatch, asm.sbatch, submit.sh, status.sh, run-guarded.sh,
+  tc-launch.wls).
+
+4. PATHS
+- E7REV/frozen/e7-track/ : code and data EXACTLY as the survey ran them (the bundle tree; work/TCWORK-ROOT.txt makes the location blocks
+  resolve inside it: Global`TCWork = .../e7-track/work, Global`TCProj = .../e7-track); hashes frozen/SHA256SUMS-e7-track.txt (equal to the
+  hashes the survey recorded).  The tracker is at frozen/e7-track/work/route2e7/cert7/tracker/.
+- E7REV/frozen/survey/ : the survey outputs from Stanage: results/start.m, results/start-theory.m, results/jobs/<task>/result.m (+ ckpt.m),
+  results/jobs/assembly.m, logs/*.log (assemble.log: CERTIFIED (0, 6], 167 PASS 0 FAIL, 10/10 controls), tasks.tsv.
+- E7REV/frozen/dev/ : generating scripts (*-body.* = without the 2-line location block), the *.e6orig originals, local test logs.
+- E6 references (read only): PROJECT/work/route2/vtrack/final/trule/tracker-v3 (README-v3.txt, README.txt, tests/), PROJECT/work/route2/
+  vtrack/rigour/<area> (the E6 review artefacts: arith, core, coef, start, events, link, attack, synth), PROJECT/work/route2/vtrack/final/review.
+- E7 numerics (read only): PROJECT/work/route2e7/track7 (state-A.m, route2e7-track.m: the 38 events), PROJECT/work/route2e7/op7
+  (route2e7-op.m), PROJECT/work/route2e7/thim7 (data/thim7-taut-*.m: the classes).
+- YOUR folder: E7REV/<role>/.  Write only there.  To run or change anything, first copy the frozen tree into your folder
+  (cp -rp "$E7REV/frozen/e7-track" "$E7REV/<role>/e7-track"; about 10 MB).  To run scripts of the coefficient pipeline, build the same kind
+  of tree: <your folder>/tree/work/TCWORK-ROOT.txt (copy it from frozen/e7-track/work), <your folder>/tree/work/route2e7/cert7/... (the
+  scripts and the data they read), <your folder>/tree/scripts/data/e7/ (group data and orbits).
+
+5. RULES
+- Mathematica only through the parallel runner, never wolframscript directly:
+      bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args...] > <log> 2>&1
+  Use LIMIT_SECONDS <= 540 and the Bash tool timeout 600000 (a foreground call).  Split longer computations into pieces under 9 minutes; if
+  something needs more than about an hour of kernel time in total, do not run it: describe it with its cost in your report.
+- Kernels: the desktop's budget is 6 Mathematica kernels in total.  Review phase: at most ONE kernel at a time per agent (several agents run
+  at once).  Attack and synthesis phases: at most FOUR at once (e.g. one Bash call that starts up to four runner calls with & and then wait).
+- The launcher evaluates a temporary copy of the script: scripts locate themselves from First[$ScriptCommandLine], not $InputFileName.
+  Arguments must not start with "-".  Write .wls files in ASCII only (13.0 on Windows mis-decodes UTF-8).  Pitfalls: And @@ / Or @@ over
+  a nested Table stays unevaluated (Flatten first); a Module initialiser cannot refer to an earlier local of the same Module; IntegerSqrt
+  does not evaluate in 13.0; Dt is protected.  Bash heredocs break on apostrophes here: create files with the Write tool.
+- Judge every run by its log (the launcher can exit 0 although the script failed): PASS/FAIL lines, RESULT lines, CERTIFIED lines.
+- A run silent for more than a minute may be waiting for the MathLM licence: test with PowerShell
+  Test-NetConnection MathLM.shef.ac.uk -Port 16286; if unreachable, say so in your report.  Never kill kernels.
+- Never weaken a check.  Every new check needs a control that must fail.  Beware checks that compare two quantities derived from the same
+  suspect intermediate.
+- You cannot write .md files: use .txt.
+- Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save your progress into your folder and return "partial".
+- No Monitor tools, no chained background jobs.
+
+6. OUTPUT
+Write E7REV/<role>/REPORT.txt: verdict; findings (id, severity: CRITICAL = a route to a false certificate; MAJOR = a gap in the proof that
+needs a code fix or a written argument; MINOR = robustness or clarity; NOTE), each with file and line, evidence (logs in your folder), the
+proposed fix and whether you tested it (with a control); arguments a human must confirm for the write-up.  Then return the structured result.

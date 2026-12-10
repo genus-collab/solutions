@@ -1,0 +1,74 @@
+[tc-launch] running c1a4-a.wls with args {} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8c1/c1-a4/scripts/c1a4-a.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8c1/c1-a4/scripts/c1a4-a.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8c1-c1a4-a
+c1a4-a.wls   Wed 21 Oct 2026 15:26:26   folder <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8c1/c1-a4/scripts
+
+=== A1  the Levi data of agent lr (inputs)   [1.1 s, 92 MB]
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-1.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-2.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-3.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-4.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-5.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-6.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-7.m
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/s0/lr/data/e8-levi-8.m
+  sha256 of e8-levi-1..8.m: {9afc349f0624d80f, 4cd6d009abc41438, f28d8e189a2640ed, f87586e3db673273, 0c188f6c15069551, 3eb2101cdb893f9b, e791ad6ff8bed759, 886e6e24a14db5aa}
+PASS  A1: the eight Levi files are byte-identical to the ones LR8/a1 and LR8/a4d used (sha256 as archived in LR8/a1/REPORT.txt section 1)
+PASS  A1: the grade-0 part of S_i is s_i = (a1, a2, w3, b4, b3, b2, b1, g)_i for i = 1..8
+PASS  A1: every R_i is a polynomial in (base, Uu = 1/w3, Q) with integer coefficients (non-negative exponents)
+  monomial counts of R_1..R_8: {61, 1312, 12133, 3854, 944, 158, 15, 311}
+PASS  A1: the monomial counts are 61, 1312, 12133, 3854, 944, 158, 15, 311 (LR REPORT 2.6, LR8/a1 L0)
+PASS  CONTROL detected: A1: the polynomiality test on altered input (R_7 + Q3 a2 W3, i.e. a term Q3 a2/Uu) fails
+PASS  CONTROL detected: A1: the grade-0 test on altered input (b1 <-> b2 in the computed grade-0 list) fails
+
+=== A2  the eight Weyl orbits (root coordinates) and sigma_i   [6.3 s, 172 MB]
+PASS  A2: Cart is the E8 Cartan matrix of the project (symmetric, det 1, diagonal 2) and the marks (2,4,6,5,4,3,2,3) are the root coordinates of omega_7 = the highest root
+  {size, distinct, omega_i - w >= 0, one top weight, closed under s_1..s_8} per orbit: {{True, True, True, True, True}, {True, True, True, True, True}, {True, True, True, True, True}, {True, True, True, True, True}, {True, True, True, True, True}, {True, True, True, True, True}, {True, True, True, True, True}, {True, True, True, True, True}}
+PASS  A2: the orbits have the sizes 2160, 69120, 483840, 241920, 60480, 6720, 240, 17280 and consist of distinct weights
+PASS  A2: omega_i - w is a non-negative integer vector for every w (so sigma_i is a polynomial in Q_1..Q_8), with exactly one w = omega_i (sigma_i - 1 has no constant term)
+PASS  A2: every orbit is closed under the eight simple reflections and contains omega_i: it is W omega_i (sizes as above)
+PASS  CONTROL detected: A2: the non-negativity test on an altered orbit (one weight replaced by omega_7 + alpha_1) fails
+  lowest exponents 2 (omega_i - w).d > 0 of each orbit: {4, 2, 2, 4, 2, 2, 2, 6};  highest: {272, 536, 796, 648, 492, 332, 168, 404}
+PASS  A2: the lowest positive exponent of orbit i is 2 d_i (the weight omega_i - alpha_i: |sigma_i - 1| = O(s^(2 d_i)))
+
+=== A3  the quintic arm and the frame   [49.9 s, 528 MB]
+PASS  A3: prod_{i=1..5} (mu - f_i) = mu^5 - b1 mu^4 + Q7 b2 mu^3 - Q7^2 Q6 b3 mu^2 + Q7^3 Q6^2 Q5 b4 mu - M_p w3 (Vieta; f_i, b_k as Laurent monomials in w)
+PASS  A3: the quintic = b1^5 P(mu/b1) with al2 = Q7 b2/b1^2, al3 = Q7^2 Q6 b3/b1^3, al4 = Q7^3 Q6^2 Q5 b4/b1^4, bf = M_p w3/b1^5 (b symbolic)
+PASS  A3: e^{<alpha_j, X'>} = (1/Q_j) prod_k w_k^Cart[j,k] equals f1/f2, f2/f3, f3/f4, f4/f5 for j = 7, 6, 5, 4 (alpha_7 is the wall of the collision f1 = f2)
+PASS  CONTROL detected: A3: the claim f2/f1 for alpha_7 fails
+PASS  CONTROL detected: A3: the Vieta check on altered input (b2 normalised by Q6 instead of Q7) fails
+
+=== A4  the p7 wall map, the value identity, the region-lemma identities, the model   [49.9 s, 528 MB]
+PASS  A4: bf = M_p w3/B1^5 = 1/(nu B1^5) when w3 = 1/(M_p nu)
+PASS  A4: P'(v) = 5 v^3 (v - F_v(v)), F_v = 4/5 - (3 al2 v^2 - 2 al3 v + al4)/(5 v^3): for v != 0, v = F_v(v) <=> P'(v) = 0
+PASS  A4: P(v) = bfv(v) - bf, and X := B1^5 bfv(v) is the polynomial hXE: so P(v) = 0 <=> nu = 1/X (B1, v, nu != 0)
+PASS  A4: X'(v) = B1^5 P'(v) (so X is stationary in v at a fixed point)
+PASS  A4: F_v - 4/5 = FvT with b2 = B2, b3 = B3, b4 = B4, ib = 1/B1, iv = 1/v (the polynomial form used for the derivative majorants)
+PASS  A4: g(4/5) = 4/5 - (3/4) al2 + (5/8) al3 - (25/64) al4 (the first iterate) and g'(v) = (3/5) al2/v^2 - (4/5) al3/v^3 + (3/5) al4/v^4
+PASS  CONTROL detected: A4: the wall map centred at the A3 value 3/4 (3/4 - (..)/(4 v^2)) does NOT reproduce P'(v)
+PASS  A4: X(w) = sum_{k=0..5} X^(k)(v)/k! (w - v)^k exactly (X has degree 5 in v)
+PASS  A4: (1 + c)(rho - 1) = lambda/lambda* - 1 - c = num + X'(v)(w - v)/lambda*, lambda = T3 - X(v); at a fixed point X'(v) = 0, so (1 + c)(rho - 1) = num
+PASS  A4: num's low part equals numLow[lambda*, c] + (T3 + sum_{k>=2})/lambda* (numLow = -X(w)/lambda* - 1 - c with w = 4/5 - (3/4) Q7)
+PASS  CONTROL detected: A4: the value identity with the Taylor sum started at k = 3 (the quadratic term dropped) fails
+PASS  A4: f0(4/5 + d) + 256/3125 = (32/25) d^2 + (16/5) d^3 + 3 d^4 + d^5 (f0(v) = v^5 - v^4: no constant, no linear term)
+PASS  A4 (R1): 5P - vP' = -v^4 + 2a v^3 - 3b v^2 + 4c v - 5f
+PASS  A4 (R2): P' = v^3 (5v - 4) + 3a v^2 - 2b v + c;  (R3): P'' = 20 v^3 - 12 v^2 + 6 a v - 2 b, and P''(4/5) = 64/25 at a = b = 0
+PASS  A4 (R4): P = (v - vs)^2 (v^3 + p v^2 + q v + r), p = 2vs - 1, q = a + 3vs^2 - 2vs, r = -b + 2 vs q - vs^2 p, identically once P(vs) = P'(vs) = 0
+PASS  CONTROL detected: A4 (R4): the factorisation with q = a + 3vs^2 - vs fails
+PASS  A4 (R4): at a = b = c = 0, vs = 4/5 the cubic is m(v) = v^3 + (3/5) v^2 + (8/25) v + 16/125, and r - 16/125 + b = 2 (4/5 + del)(8/25 + Dq) - (4/5 + del)^2 (3/5 + 2 del) - 16/125 when vs = 4/5 + del, q = 8/25 + Dq
+PASS  A4 (model): v^5 - v^4 + 256/3125 = (v - 4/5)^2 (v^3 + (3/5) v^2 + (8/25) v + 16/125); disc_v(v^5 - v^4 + lambda) = const lambda^3 (3125 lambda - 256)
+
+=== A5  the corner data of p7 (THE CORNER TABLE, LR8/a1/e8-corners.m)   [49.9 s, 528 MB]
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/e8-corners.m
+  e8-corners.m sha256 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896
+PASS  A5: e8-corners.m is the archived corner table (sha256 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896)
+PASS  A5: the p7 row: model A4, arm {4,5,6,7}, wall f1 = f2, root a7, label 2, varpi = (10,20,30,25,20,15,10,15) = 5 omega_7
+PASS  A5: level = <varpi, d> = 210, phaseOverPi = -<varpi, marks>/60 = -119/12, varpi - omega_3 = (0,0,0,1,2,3,4,0), M_p = Q^(varpi - omega_3) = Q4 Q5^2 Q6^3 Q7^4, kappa/kappa_C = 1/M_p, |M_p| = s^22
+PASS  A5: lambda* = 256/3125 with canonical log -log(3125/256) (lambda* > 0: real), c = -(5/4) Q7, g = 2, remainderLead = -(5/4) Q6 Q7 + (5/128) Q7^2
+PASS  A5: <varpi_p7, X(t)> = 210 t - (119/12) pi i exactly, and Q_7 = e^{i pi/30} e^{-t}, Q_6 = e^{i pi/20} e^{-t} along the path
+PASS  A5: exp(ell1(t)) = kappa_p lambda* (1 + c) along the path, ell1(t) = 210 t - (119/12) pi i - log(3125/256) + Log(1 - (5/4) e^{i pi/30} e^{-t}) (ell1 - <varpi, X> has no t-linear part, and its exp is lambda* (1 + c))
+PASS  CONTROL detected: A5: the branch with + i pi (log lambda* = -log(3125/256) + i pi) gives -kappa_p lambda* (1 + c), not kappa_p lambda* (1 + c)
+PASS  A5: the other corners of the table (used in Step 5 of c1a4-b): levels 199, 199, 200, 204, 201, 203, 206, 202 < 210
+
+=== SUMMARY   [50. s, 528 MB]
+  checks: 43 passed, 0 failed;  controls: 9 of 9 detected;  run time 50. s;  max memory 528 MB
+ALL CHECKS PASSED

@@ -1,0 +1,340 @@
+\section{Setup}\label{sec:setup}
+
+Throughout, $G\subset SU(2)$ is a finite group and $V = \bbC^2$ its defining representation, with character $\chi_V$.
+
+\subsection{Finite subgroups of \texorpdfstring{$SU(2)$}{SU(2)}}\label{ssec:group}
+
+Let $\gamma_0 = \{1\},\gamma_1,\dots,\gamma_n$ be the conjugacy classes of $G$, with sizes $|\gamma_i|$ and centraliser
+orders $|C(\gamma_i)| = |G|/|\gamma_i|$, and write $\bar\imath$ for the index of the class of inverses,
+$\gamma_{\bar\imath} = \gamma_i^{-1}$. The indices $i\ge1$ label the \emph{twisted sectors}; a sector is written
+indifferently with its index or with its class $c$, and for a class function $\chi$ we write $\chi(c) := \chi(\gamma_c)$.
+
+If $g\in SU(2)$ is nontrivial of order $r$, its eigenvalues on $V$ are $\re^{2\pi\ri\ell/r}$ and
+$\re^{2\pi\ri(r-\ell)/r}$ for some $0<\ell<r$. In particular no nontrivial element of $SU(2)$ has eigenvalue $1$. For a
+twisted sector $c$ the \emph{age fractions} $(f_1,f_2)$ are the two numbers $\ell/r$ and $(r-\ell)/r$ attached in this way
+to an element of $\gamma_c$, so that
+\beq\label{eq:ages}
+0<f_1,f_2<1,\qquad f_1+f_2 = 1 ;
+\eeq
+for the untwisted sector we put $(f_1,f_2) = (0,0)$. (The letter $f$ here is unrelated to the idempotents $f_\alpha$
+below.)
+
+\emph{The state space.} Since $BG$ is $0$-dimensional, all sectors of its inertia stack
+$\cI BG = \coprod_i BC(g_i)$, $g_i\in\gamma_i$, have age $0$, and
+\beq\label{eq:statespace}
+\hhh := H^\bullet_{\mathrm{orb}}(BG;\bbC) = H^\bullet(\cI BG;\bbC) = \bigoplus_{i=0}^{n}\bbC\,\unit_i
+\eeq
+is concentrated in degree $0$, with $\unit_i$ the fundamental class of the $i$th sector. The Poincar\'e pairing is
+\cite{MR1950944}
+\beq\label{eq:pairing}
+\eta(\unit_i,\unit_j) = \frac{\delta_{j,\bar\imath}}{|C(\gamma_i)|}.
+\eeq
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:classalgebra}
+Write $K_i = \sum_{\sigma\in\gamma_i}\sigma \in \bbC[G]$ for the class sums, and let
+$\theta\colon Z\bbC[G]\to\bbC$ be $\theta\l(\sum_g c_g\,g\r) = c_1/|G|$. Then
+$\unit_i \mapsto K_i$ is an isomorphism of Frobenius algebras $(\hhh,\star,\eta) \to (Z\bbC[G],\cdot\,,\theta)$, where
+$\star$ denotes the Chen--Ruan product.
+\end{lem}
+
+\begin{proof}
+By \cite[Cor.~3.3]{MR1950944} the orbifold product is
+\beq\label{eq:jkproduct}
+\unit_i \star \unit_j = \sum_{\substack{\sigma_1\in\gamma_i\\ \sigma_2\in\gamma_j}}
+\frac{|C(\sigma_1\sigma_2)|}{|G|}\,\unit_{[\sigma_1\sigma_2]}.
+\eeq
+For $\delta\in G$ set $m_\delta = \#\{(\sigma_1,\sigma_2)\in\gamma_i\times\gamma_j :
+\sigma_1\sigma_2 = \delta\}$. This is constant on conjugacy classes; write $m_k$ for its value on
+$\gamma_k$. On the one hand
+$K_iK_j = \sum_{\delta\in G} m_\delta\,\delta = \sum_{k} m_k K_k$.
+On the other, grouping \eqref{eq:jkproduct} by the class of $\sigma_1\sigma_2$, the number of pairs
+landing in $\gamma_k$ is $m_k|\gamma_k|$, and $|C(\gamma_k)|/|G| = 1/|\gamma_k|$, so
+$\unit_i\star\unit_j = \sum_k m_k\,\unit_k$.
+Hence the map is multiplicative; it is a bijection on the class-sum basis and sends
+$\unit_0$ to $K_0 = 1$. Finally
+\[
+\theta(K_iK_j) = \frac{1}{|G|}\,\#\{(\sigma_1,\sigma_2)\in\gamma_i\times\gamma_j : \sigma_1\sigma_2 = 1\}
+= \frac{|\gamma_i|}{|G|}\,\delta_{j,\bar\imath}
+= \eta(\unit_i,\unit_j)
+\]
+by \eqref{eq:pairing}.
+\end{proof}
+
+\emph{Characters and idempotents.} Let $\chi_\alpha$, $\alpha\in\Irr(G)$, be the irreducible characters, $V_\alpha$ the
+corresponding representations and $d_\alpha = \dim V_\alpha$ their degrees. Since
+$\chi_\alpha(g^{-1}) = \overline{\chi_\alpha(g)}$, under \Cref{lem:classalgebra} the central idempotents of $\bbC[G]$ become
+\beq\label{eq:idempotents}
+f_\alpha \;=\; \frac{d_\alpha}{|G|}\sum_{g\in G}\chi_\alpha(g^{-1})\,g
+\;=\; \frac{d_\alpha}{|G|}\sum_{i=0}^{n}\overline{\chi_\alpha(\gamma_i)}\,\unit_i ,
+\eeq
+a complete set of orthogonal idempotents for $\star$ with $\sum_\alpha f_\alpha = \unit_0$ and
+\beq\label{eq:nu}
+\eta(f_\alpha,f_\beta) = \delta_{\alpha\beta}\,\nu_\alpha ,
+\qquad
+\nu_\alpha = \l(\frac{d_\alpha}{|G|}\r)^{\!2}.
+\eeq
+Conversely $K_i$ acts on $V_\alpha$ by the central character $|\gamma_i|\chi_\alpha(\gamma_i)/d_\alpha$, so
+\beq\label{eq:sectortoidem}
+\unit_i = \sum_{\alpha}w^{(\alpha)}_i\,f_\alpha ,\qquad
+w^{(\alpha)}_i := \frac{|\gamma_i|\,\chi_\alpha(\gamma_i)}{d_\alpha},
+\eeq
+and $w^{(\alpha)}_0 = 1$ for every $\alpha$. In particular $\hhh$ is semisimple. For a twisted sector $c$ we write
+$w^{(\alpha)}_c$ for the component of $w^{(\alpha)}$ in the sector $c$.
+
+\subsection{The orbifold and its twisted theory}\label{ssec:twisted}
+
+Let $\cX = [\bbC^2/G]$. The $G$-equivariant map $\bbC^2\to\mathrm{pt}$ gives a map $\cX\to BG$, which exhibits $\cX$ as the
+total space of the vector bundle on $BG$ defined by the representation $V$; in particular $\cX$ and $BG$ have the same
+sectors. Let $\Gm$ act on $\cX$ by scaling the fibres, with equivariant parameter $\lambda$.
+
+The genus-zero $\Gm$-equivariant Gromov--Witten theory of $\cX$ is the theory of $BG$ twisted by $V$ and the inverse
+$\Gm$-equivariant Euler class \cite[\S6.2]{MR2510741}, \cite{MR2578300}. Indeed, for discrete data $\Gamma$ with at least
+one marking in a twisted sector, an orbifold stable map \cite{MR2450211} to $\cX$ factors through $BG = [0/G]$, so that
+$\Mbar_\Gamma(BG)\to\Mbar_\Gamma(\cX)$ is an isomorphism, and the normal bundle of $BG$ in $\cX$ is $V$. This bundle is
+concave: for such a map $f\colon C\to BG$,
+\beq\label{eq:concavity}
+H^0(C, f^*V) = 0 .
+\eeq
+Indeed, as $f$ is representable, it corresponds to a principal $G$-bundle $P\to C$ with $P$ a compact curve, and a
+section of $f^*V$ is a $G$-equivariant holomorphic map $s\colon P\to V$. Such an $s$ is constant on each connected
+component of $P$, and $G$ permutes these components transitively, as $C$ is connected. At a point $p\in P$ over a twisted
+marking the stabiliser of $p$ contains an element $g\ne1$, so $s(p) = g\,s(p)$; since no nontrivial element of $SU(2)$
+has eigenvalue $1$, $s(p) = 0$. So $s$ vanishes on the component of $p$, hence everywhere, which is \eqref{eq:concavity}. Hence $R^\bullet\pi_*f^*V = -R^1\pi_*f^*V$, and
+\beq\label{eq:twistedidentification}
+\bra \, \cdot \, \ket^{\cX}_\Gamma
+= \bra \eu\l(R^1 \pi_* f^* V\r) \ket^{BG}_\Gamma
+= \int_{\Mbar_\Gamma(BG)} \eu\l(R^1 \pi_* f^* V\r) .
+\eeq
+
+We use Givental's formalism as in \cite{MR2578300}: the genus-zero descendant theories of $BG$ and of its twisted theory
+define Lagrangian cones $\LL^{\mathrm{un}}$ and $\LL^{\mathrm{tw}}$ in the symplectic space $\HH = \hhh((z))$, with the
+polarisation $\HH = \HH_+\oplus\HH_-$, $\HH_+ = \hhh[[z]]$, $\HH_- = z^{-1}\hhh[z^{-1}]$ (families over rings of formal power
+series are treated coefficient by coefficient, as in \Cref{ssec:Dmodule}).
+
+\emph{Quantum Riemann--Roch.} For each sector $i$ choose $g_i\in\gamma_i$, let $r_i = \ord(g_i)$, and split
+$V = \bigoplus_{0\le\ell\le r_i-1}E_i^{(\ell)}$ into the eigenspaces of $g_i$, where $g_i$ acts on $E_i^{(\ell)}$ by
+$\re^{2\pi\ri\ell/r_i}$. By Tseng's theorem \cite[Thm.~1]{MR2578300}, read in the twisted symplectic space with the
+twisted pairing (Tseng's operator also carries the factor $\sqrt{\eu^{-1}(E_i^{(0)})}$ on the sector $i$, which his
+identification $a\mapsto a\sqrt{\eu^{-1}(E_i^{(0)})}$ of that space with the untwisted one \cite[\S3.2]{MR2578300}
+cancels),
+\beq\label{eq:qrr}
+\LL^{\mathrm{tw}} = \Delta\,\LL^{\mathrm{un}},\qquad
+\Delta = \bigoplus_{i=0}^{n} \exp \l(
+\sum_{0 \leq \ell \leq r_i - 1} \sum_{k \geq 0}
+\frac{s_k \, B_{k+1}(\ell/r_i)}{(k+1)!} \, \rk E_i^{(\ell)} \, z^k \r)\unit_i ,
+\eeq
+since the components of $\cI BG$ have points as coarse spaces, so that only the ranks of the $E_i^{(\ell)}$ enter. Here
+$\Delta$ acts diagonally on the sectors, the Bernoulli polynomials are defined by
+$w\,\re^{w\vartheta}/(\re^w-1) = \sum_{m\ge0}B_m(\vartheta)\,w^m/m!$ \cite[p.~5]{MR2578300}, and for the twisting class $\eu^{-1}$,
+equivariant with respect to the scaling of the fibres, we use the coefficients (cf.\ \cite[pp.~71, 80]{MR2705177})
+\beq\label{eq:sk}
+s_0 = -\log\lambda,\qquad s_k = \frac{(k-1)!}{\lambda^k}\quad(k\ge1);
+\eeq
+the opposite sign convention in $s_k$ replaces $\lambda$ by $-\lambda$ throughout. The eigenvalues of $g_i$ are
+$\re^{2\pi\ri f_1}$ and $\re^{2\pi\ri f_2}$, with $(f_1,f_2)$ the age fractions of the sector $i$, so the sums over $\ell$
+weighted by $\rk E_i^{(\ell)}$ are sums over $f_1$ and $f_2$. As $B_1(\vartheta) = \vartheta-\tfrac12$, the term $k = 0$
+contributes the power $\lambda^{1-f_1-f_2}$, and we obtain
+\beq\label{eq:Deltafinal}
+\Delta = \bigoplus_{i=0}^{n}\Delta_i(z)\,\unit_i ,\qquad
+\Delta_i(z) = \lambda^{1-f_1-f_2}\exp\l(\sum_{k\ge1}\frac{B_{k+1}(f_1)+B_{k+1}(f_2)}{k(k+1)}\l(\frac{z}{\lambda}\r)^k\r),
+\eeq
+where $(f_1,f_2)$ are the age fractions of the sector $i$. By \eqref{eq:ages}, the power of $\lambda$ is $\lambda$ for the
+untwisted sector and $1$ for every twisted sector. From \Cref{sec:strategy} on, $\lambda = 1$.
+
+\begin{defn}\label{def:Fc}
+At $\lambda = 1$, $\Delta_i(z)\in\bbQ[[z]]$ is the scalar by which $\Delta$ acts on the sector $\unit_i$, and
+\eqref{eq:Deltafinal} reads
+\beq\label{eq:logDelta}
+\log\Delta_0(z) = \sum_{k\ge1}\frac{2B_{k+1}}{k(k+1)}\,z^k ,\qquad
+\log\Delta_c(z) = \sum_{k\ge1}\frac{B_{k+1}(f_1)+B_{k+1}(f_2)}{k(k+1)}\,z^k
+\eeq
+for a twisted sector $c$ with age fractions $(f_1,f_2)$; these are the \emph{Bernoulli series} of $\Delta$, and $\Delta_0$,
+$\Delta_c$ are units of $\bbQ[[z]]$ with constant term $1$. For a twisted sector $c$ put
+\beq\label{eq:Fc}
+F_c(z) \;:=\; \frac1z\l(\frac{\Delta_0(z)}{\Delta_c(z)}-1\r) \;\in\; \bbQ[[z]] .
+\eeq
+\end{defn}
+
+The series $F_c$ depends only on the age fractions of $c$.
+
+\emph{The theory of $BG$.} Its genus-zero descendant invariants were computed for an arbitrary finite group by Jarvis and
+Kimura.
+
+\begin{thm}[{\cite[Props.~4.1 and 4.2]{MR1950944}}]\label{thm:jk}
+A descendant invariant of $BG$ vanishes unless all of its insertions lie in the same idempotent block,
+and
+\beq\label{eq:jksplit}
+\bra f_\alpha\psi^{a_1},\dots,f_\alpha\psi^{a_n}\ket^{BG}_{g}
+= \nu_\alpha^{1-g}\int_{\Mbar_{g,n}}\psi_1^{a_1}\cdots\psi_n^{a_n} .
+\eeq
+\end{thm}
+
+Thus the Gromov--Witten theory of $BG$ is $\#\Irr(G)$ rescaled copies of the theory of a point. Since
+$\Mbar_{0,n}(BG)$ has virtual dimension $n-3$, a genus-zero invariant with no descendants vanishes for $n>3$, so the
+quantum product of $BG$ is the product $\star$ of \Cref{lem:classalgebra}.
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:Jfunction}
+Write $t = \sum_\alpha t^{(\alpha)} f_\alpha \in \hhh$. The genus-zero $J$-function of $BG$,
+$J_{BG}(t,z) = z\,\unit_0 + t + \sum_{n\ge0}\frac{1}{n!}\sum_a\bra t,\dots,t,\frac{\phi_a}{z-\psi}\ket^{BG}_{0,n+1}\phi^a$ for
+a basis $(\phi_a)$ of $\hhh$ with $\eta$-dual basis $(\phi^a)$, is
+\beq\label{eq:Jidem}
+J_{BG}(t,z) = z\sum_{\alpha}\re^{t^{(\alpha)}/z}\,f_\alpha .
+\eeq
+\end{prop}
+
+\begin{proof}
+By \eqref{eq:nu} the basis dual to $\{f_\alpha\}$ under $\eta$ is $\{f_\alpha/\nu_\alpha\}$, and by
+\Cref{thm:jk} only same-block correlators contribute, so
+\[
+J_{BG}(t,z) = z\,\unit_0 + t + \sum_{n\ge0}\frac{1}{n!}\sum_\alpha
+\bra t,\dots,t,\frac{f_\alpha}{z-\psi}\ket^{BG}_{0,n+1}\frac{f_\alpha}{\nu_\alpha} .
+\]
+Expand $(z-\psi)^{-1} = \sum_{k\ge0}\psi^kz^{-k-1}$. By \eqref{eq:jksplit},
+$\bra f_\alpha,\dots,f_\alpha,f_\alpha\psi^k\ket_{0,n+1} = \nu_\alpha\int_{\Mbar_{0,n+1}}\psi_{n+1}^k$, which
+vanishes unless $k = n-2$ and equals $\nu_\alpha$ in that case. Hence
+\[
+J_{BG} = z\,\unit_0 + \sum_\alpha t^{(\alpha)} f_\alpha
++ \sum_\alpha\sum_{n\ge2}\frac{(t^{(\alpha)})^n}{n!\,z^{n-1}}\,f_\alpha
+= \sum_\alpha\l(z + t^{(\alpha)} + \sum_{n\ge2}\frac{(t^{(\alpha)})^n}{n!\,z^{n-1}}\r)f_\alpha ,
+\]
+where $\sum_\alpha f_\alpha = \unit_0$ was used to distribute the leading $z$. The bracket is
+$z\,\re^{t^{(\alpha)}/z}$.
+\end{proof}
+
+\subsection{The resolution}\label{ssec:resolution}
+
+Let $Y\to\bbC^2/G$ be the minimal resolution, with exceptional curves $E_1,\dots,E_r$, and identify $H^2(Y,\bbZ)$ with the
+root lattice of the root system $R$ of type $A$, $D$ or $E$ given by McKay, $E_k$ corresponding to the simple root
+$\alpha_k$ and $E_i\cdot E_j = -C_{ij}$, where $C$ is the Cartan matrix and $\bra\cdot,\cdot\ket$ the Cartan form. The
+McKay graph of $V$ is the affine Dynkin diagram of $R$, the trivial character being the affine node; we label the nodes
+$k = 1,\dots,r$ by the nontrivial irreducible characters $\chi_k$, so that $r = n$. The marks of the highest root
+$\theta = \sum_kn_k\alpha_k$ are the degrees $n_k$ of the $\chi_k$. Let $R^+$ be the set of positive roots, and for
+$\beta = \sum_kb_k\alpha_k$ put $m_\beta := \sum_kb_kn_k$. Then $1\le m_\beta\le m_\theta = \sum_kn_k^2 = |G|-1$ for
+$\beta\in R^+$.
+
+The $\Gm$-action lifts to $Y$. Let $x_0$ be the flat coordinate along $\unit\in H^0(Y)$ and $x_1,\dots,x_r$ those along
+$E_1,\dots,E_r$. By \cite[Thm.~1]{MR2411404} and the divisor equation, the $\Gm$-equivariant quantum product of $Y$ has the
+structure constants
+\beq\label{eq:cres}
+c_{ij}^{\,0} = -\lambda^2|G|\bra\alpha_i,\alpha_j\ket,\qquad
+c_{ij}^{\,k} = \lambda\sum_{\beta\in R^+}\bra\alpha_i,\beta\ket\bra\alpha_j,\beta\ket\,
+\frac{1+Q^{\mathrm{res}}_\beta}{1-Q^{\mathrm{res}}_\beta}\,b_k,\qquad
+c_{0b}^{\,c} = \delta_b^{\,c},
+\eeq
+where $Q^{\mathrm{res}}_\beta = q^\beta\re^{-\sum_l\bra\alpha_l,\beta\ket x_l}$, $q^\beta = \prod_kq_k^{b_k}$ in the
+Novikov variables $q_k$, the sign in the exponent coming from $E_i\cdot E_j = -\bra\alpha_i,\alpha_j\ket$. Here the form
+$\bra\cdot,\cdot\ket$ of \cite[Thm.~1]{MR2411404} is read as the Cartan form extended to $H^0\oplus H^2$ by
+$\bra\unit,\unit\ket = -1/(\lambda^2|G|)$, with Poincar\'e pairing $g_Y = -\bra\cdot,\cdot\ket$. On this reading $g_Y$
+restricts to the intersection form on $H^2$, and the unit component $c_{ij}^{\,0}$ equals
+$\partial^3_{ij0}F_Y\,g_Y^{00}$, as it must; taking $\bra\unit,\unit\ket$ itself as the Poincar\'e pairing would instead give
+the opposite sign for $c_{ij}^{\,0}$.
+
+\emph{The dictionary.} The change of variables of \cite[(11)]{MR2411404} is
+\beq\label{eq:Mdict}
+\tau_j = \sum_{k=1}^{r} M_{jk}\,x_k,\qquad
+M_{jk} = \sqrt{\chi_V(\gamma_j)-2}\;\chi_k(\gamma_j) = \ri\,s_j\,\chi_k(\gamma_j),\qquad s_j = \sqrt{2-\chi_V(\gamma_j)},
+\eeq
+for the twisted sectors $j = 1,\dots,n$, together with the specialisation $q_k = \re^{2\pi\ri n_k/|G|}$ of the Novikov
+variables; $\tau_0$ is the coordinate along the unit. The character $\chi_V$ is real, so $s_j>0$ for $j\ge1$ and
+$s_{\bar\jmath} = s_j$. By \Cref{lem:dict}(ii) below, $M$ is invertible, so $x = M^{-1}\tau$. The \emph{orbifold point} is
+$\tau = 0$.
+
+\emph{The structure constants at the orbifold point.} We set $\lambda = 1$. For $\beta\in R^+$ put
+$u_\beta := \sum_l(C\beta)_lx_l$, a linear form in $\tau$, $\ell_{\beta,g} := \partial u_\beta/\partial\tau_g$,
+$Q_\beta := q^\beta\re^{-u_\beta}$ with $q^\beta = \re^{2\pi\ri m_\beta/|G|}$, and $\Theta(Q) := (1+Q)/(1-Q)$; thus
+$Q_\beta = Q^{\mathrm{res}}_\beta$ under \eqref{eq:Mdict}. Transported to $\tau$, the structure constants \eqref{eq:cres}
+are, for twisted sectors $g,k,m$,
+\beq\label{eq:Ctau}
+C^m_{gk}(\tau) \;=\; \sum_{\beta\in R^+}\ell_{\beta,g}\,\ell_{\beta,k}\,(M\beta)_m\,\Theta\big(Q_\beta(\tau)\big),
+\qquad C^0_{gk} = |G|\,\eta_{gk},\qquad C^\gamma_{0k} = \delta^\gamma_k ,
+\eeq
+the unit component by \Cref{lem:dict}(ii) below. Since $1\le m_\beta\le|G|-1$, $q^\beta\ne1$, so these constants are
+holomorphic near the orbifold point.
+We write $\star_\tau$ for the product on $\hhh$ with unit $\unit_0$ and
+$\unit_g\star_\tau\unit_k = C^0_{gk}\,\unit_0 + \sum_mC^m_{gk}(\tau)\,\unit_m$.
+
+The quantum differential equation reads, for twisted sectors $g,k$ and $\Phi(\tau,z)$ scalar or with values in $\hhh$,
+\beq\label{eq:QDEtau}
+z\,\partial_g\partial_k\Phi \;=\; C^0_{gk}\,\frac\Phi z + \sum_{m} C^m_{gk}\,\partial_m\Phi ,
+\eeq
+with $\partial_g = \partial/\partial\tau_g$. The derivative in the unit direction is given by the \emph{string equation}:
+for a solution $\Phi$ of \eqref{eq:QDEtau} we set $\partial_0\Phi := \Phi/z$, the derivative at $\tau_0 = 0$ of
+$\re^{\tau_0/z}\Phi$; with $C^\gamma_{0k} = \delta^\gamma_k$, the equations with an index $0$ then hold identically.
+
+\emph{The conjecture.} The genus-zero crepant resolution conjecture of Bryan and Gholampour \cite[Conj.~11]{MR2411404} for
+$\cX$ states that the constants \eqref{eq:Ctau} are the structure constants of the $\Gm$-equivariant orbifold quantum
+product of $\cX$, at $\lambda = 1$, in the flat coordinates $\tau$ of the twisted theory in the sector basis $\unit_i$;
+equivalently, that the genus-zero potentials of $\cX$ and of $Y$ agree under \eqref{eq:Mdict} up to terms of degree at most
+two. We refer to this statement as \emph{the conjecture} for $G$.
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:dict}
+With the McKay labelling of the nodes, $M$ as in \eqref{eq:Mdict} and the pairing $\eta$ of \eqref{eq:pairing}, for nodes
+$k,m$ and twisted sectors $g,j$:
+\ben
+\item[(i)] $\sum_j|\gamma_j|\,(2-\chi_V(\gamma_j))\,\chi_k(\gamma_j)\,\overline{\chi_m(\gamma_j)} = |G|\,C_{km}$;
+\item[(ii)] $M^T\eta M = -C$, with $\eta$ restricted to the twisted sectors;
+\item[(iii)] $\ell_{\beta,g} = -\eta_{g\bar g}\,(M\beta)_{\bar g}$ for every root $\beta$; consequently the lowered
+constants $C_{gkl} := \sum_m\eta_{lm}C^m_{gk}$ equal
+$-\sum_{\beta\in R^+}\ell_{\beta,g}\ell_{\beta,k}\ell_{\beta,l}\,\Theta(Q_\beta)$.
+\een
+\end{lem}
+
+\begin{proof}
+(i) By orthogonality, $\sum_j|\gamma_j|\chi_k\overline{\chi_m} = |G|\delta_{km}$ and
+$\sum_j|\gamma_j|\chi_V\chi_k\overline{\chi_m} = |G|a_{km}$, the sums running over all classes, with $a_{km}$ the
+multiplicity of $V_m$ in $V\otimes V_k$; the term $j = 0$ of (i) vanishes, and $2\delta-a$, restricted to the nodes, is $C$
+by McKay. (ii) $\eta_{jj'}\ne0$ only for $j' = \bar\jmath$, and $s_{\bar\jmath} = s_j$,
+$\chi_k(\gamma_{\bar\jmath}) = \overline{\chi_k(\gamma_j)}$. Hence
+$(M^T\eta M)_{km} = \sum_jM_{jk}\eta_{j\bar\jmath}M_{\bar\jmath m} = -\sum_js_j^2\chi_k(\gamma_j)\overline{\chi_m(\gamma_j)}/|C(\gamma_j)|$,
+which is $-C_{km}$ by (i), since $1/|C(\gamma_j)| = |\gamma_j|/|G|$. (iii) $\ell_{\beta,g} = \big((C\beta)^TM^{-1}\big)_g$,
+and by (ii) $\eta M = -(M^{-1})^TC$, so $(\eta M\beta)_g = -\ell_{\beta,g}$; the left-hand side is
+$\eta_{g\bar g}(M\beta)_{\bar g}$. Lowering \eqref{eq:Ctau} with $\eta$ replaces $(M\beta)_m$ by
+$(\eta M\beta)_l = -\ell_{\beta,l}$.
+\end{proof}
+
+\subsection{The Brini--Ma--Strachan mirror}\label{ssec:BMS}
+
+Let $R$ be of type $D$ or $E$, with simple roots $\alpha_1,\dots,\alpha_r$, fundamental weights $\omega_1,\dots,\omega_r$,
+Weyl group $W$, and let $k$ be its trivalent node. For a point $X$ of the complexified Cartan subalgebra let
+$Y_j(X) := \sum_{\omega\in W(\omega_j)}\re^{\bra\omega,X\ket}$ be the Weyl orbit sums of the fundamental weights
+\cite[(1.4)]{MR1606165}, and put $d_j := \bra\omega_j,\omega_k\ket$ \cite{MR1606165}.
+
+\emph{The Frobenius manifold.} Let $\mathcal M_{\rm AW}$ be the Frobenius manifold of \cite[Thm.~2.1]{MR1606165} on the
+orbit space of the extended affine Weyl group attached to $R$ and $k$, which acts on the Cartan subalgebra extended by a
+coordinate $x_{r+1}$. It has the coordinates $y^j = \re^{2\pi\ri d_jx_{r+1}}Y_j$, $j\le r$, and $y^{r+1} = 2\pi\ri x_{r+1}$
+\cite[Lemma~1.1, (2.1)]{MR1606165}. Its unit is $e_{\rm AW} = \partial/\partial y^k$, its Euler vector field is
+$E_{\rm AW} = (2\pi\ri d_k)^{-1}\partial/\partial x_{r+1}$, and its intersection form $g$ is flat in the Cartan coordinates
+and $x_{r+1}$ \cite[Thm.~2.1]{MR1606165}. The metric is $\eta_{\rm AW}^{ij} = \partial g^{ij}/\partial y^k$
+\cite[(2.9)]{MR1606165}, where the entries $g^{ij}(y)$ are at most linear in $y^k$ \cite[Cor.~2.1]{MR1606165}, and the
+discriminant $\{\det(g^{ij}) = 0\}$ is the image of the walls \cite[Lemma~2.1]{MR1606165}. The almost dual of
+$\mathcal M_{\rm AW}$ \cite[\S3]{MR2070050} has the product $u\star_{\rm AW}v := E_{\rm AW}^{-1}\cdot u\cdot v$, with unit
+$E_{\rm AW}$, and the intersection form $g$ as metric.
+
+\emph{Dubrovin duality.} Put $X := x+\xi$, with $x = \sum_kx_k\alpha_k$, $x = M^{-1}\tau$, and $\xi$ defined by
+$\bra\alpha_k,\xi\ket = -2\pi\ri n_k/|G|$, the pairing being the Cartan form; then $Q_\beta = \re^{-\bra\beta,X\ket}$. By
+the theorem of \cite{brini2025dubrovin}, the almost dual of $\mathcal M_{\rm AW}$ is the $\Gm$-equivariant quantum
+cohomology of $Y$, the Cartan coordinates matching $X$ and the Euler direction matching the unit direction.
+
+\emph{The curve.} For a $W$-invariant finite set $S$ of weights put
+\beq\label{eq:QS}
+Q_S(\mu;X) := \prod_{\omega\in S}\l(\re^{\bra\omega,X\ket}-\mu\r).
+\eeq
+This is a polynomial in $\mu$ whose coefficients are $W$-invariant exponential polynomials, hence polynomials in
+$Y_1,\dots,Y_r$ \cite[Ch.~VI, \S3, no.~4, Thm.~1]{B02}; we write $Q_S(\mu;Y)$ for the resulting polynomial. The mirror
+theorem of \cite{brini2025dubrovin} identifies the quantum cohomology of $Y$ with the Dubrovin dual of a Landau--Ginzburg
+model on the curve
+\beq\label{eq:BMScurve}
+Q_S(\mu;Y-\Lambda e_k) = 0
+\eeq
+in the variables $(\Lambda,\mu)$, obtained from $Q_S(\mu;Y)$ by the shift $Y_k\mapsto Y_k-\Lambda$ of the orbit sum at the
+trivalent node (at $y^{r+1} = 0$). Regarding $\Lambda$ as a function of $\mu$ on the curve, its \emph{twisted periods} are
+the integrals
+\beq\label{eq:twper}
+\Pi = \int\Lambda^h\,\frac{\rd\mu}{\mu},\qquad h = \frac2z ,
+\eeq
+over contours on the curve along which a branch of $\Lambda^h$ is fixed. Only the case of type $E_6$, with
+$S = W(\omega_1)$, is used, in \Cref{sec:E6}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part A2: Section 2, the strategy
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

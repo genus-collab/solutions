@@ -1,0 +1,51 @@
+BRIEF-D2P -- E8 IRITANI FORM, PART A, DAY 2, POLISH: THE SIX MINOR FINDINGS LEFT BY THE MINOR-FIX ROUND (11 Oct 2026, desktop)
+SP = <scratch>/scratchpad
+E8D2 = SP/e8d2 (the minor-fix round: its role folders classes/, trk/, checks/ are what you fix; review-*-r1/ are READ ONLY)
+E8D1 = SP/e8d1 (READ ONLY)     PROJECT = G:/My Drive/Projects/TypeECRC (READ ONLY)
+
+0. WHY
+  The minor-fix round (brief E8D2/BRIEF-D2.txt, which the user approved, decision D3 = fix the minor findings, never weaken a check) ended with
+  final reviews READY / READY_AFTER_FIXES and six MINOR findings in total.  The workflow had no fix round for minor-only reviews, so they are
+  fixed here before the bundles go to the project and to Stanage.  Fix EXACTLY these findings and nothing else.
+
+1. THE FINDINGS (full text and evidence: E8D2/review-<role>-r1/REPORT.txt)
+  classes  MINOR-1  README.txt lines 133-134 and E8D2/classes/REPORT.txt lines 173-174 misname which General::munfl line General::stop
+                    suppresses: the fourth message is the SECOND row-764 line (5.21199e307); the two row-820 lines (1.57457e308) are the
+                    fifth and sixth.  Fix both texts.  Also (reviewer's INFO, cheap): collect-classes line 143 section title, README lines
+                    88-89 (C5 is SKIPPED, not passed, after a pilot other than 5 L8), diff-buildpass-final.txt's swapped labels.
+           EXTRA    the reviewer's INFO: re-run the consumer test trkcompat with the DAY-2 final e8-thim-trk (E8D2/trk/out/e8-thim-trk.tar.gz
+                    sha256 1c92b8db... before the trk polish, or the polished one if it already exists; say which) on the regenerated class
+                    5 L8 (2 x about 70 s).
+  trk      MINOR-1  e8thim-collect-trk.wls lines 131-134 (+ header 32-33, README 56-57, REPORT 2(c)): the "control" that the opposite sign and
+                    D+1 are rejected is implied by C3 passing (|q| = e^pi), so it cannot fail on its own and adds no evidence of
+                    non-vacuity.  Make it an IN-PATH control: apply the same C3 predicate (the same function the check uses) to the 1 L26
+                    values multiplied by (1 + 1e-15), in memory, and require it to FAIL; print the sign / D+1 deviations as INFO lines, not
+                    as a control.  Update the header, README and REPORT texts.  Re-run the collection tests (collecttest a, b, b2, b3, c,
+                    c-whole, e) and the stand-ins; the whole-bundle synthetic collection must still end ALL CHECKS PASSED, and the new
+                    control must be counted as detected.
+           MINOR-2  README line 42, lines 94-95, collect-trk line 27, REPORT lines 184-185 and O4: e8-thim-classes' C3 compares the FINAL bends
+                    (after the last class event) and the start lift, not "the bends" at every time.  Say so.
+           MINOR-3  E8D2/trk/REPORT.txt line 18: "unchanged byte for byte in its data lines" -> "unchanged in its times and limits".
+  checks   MINOR-1  e8-coef README lines 16-18 and E8D2/checks/REPORT.txt 0(a), and the title of logs/c9-byte-identity.log: crt.sbatch runs the
+                    CHANGED e8coef-crt.wls, and data/e8-crit-check.m is absent in version 1.  State exactly what is byte-identical in
+                    v1-v3 (e8coef-task.wls, e8coef-prime.wls, ... -- re-derive the list by sha256) and why run 1's residues stand (the
+                    residue jobs' files are identical; the v3 CRT on run 1's 12 coordinate files reproduces the Stanage e8-coef.m).
+           MINOR-2  out/d8/e8track-curvecheck.wls lines 154, 157, 160, 163: build the threshold text from thrD (as line 49 does), never a
+                    literal.  Show that every check and branch line of the rerun at t = 1/2 is unchanged (diff of the logs, timing lines
+                    aside) and repeat the reviewer's probe R6 (thrD = 10^-18 on line 48 only, in a scratch copy): every label must now say
+                    1e-18.  D8 runs <= 900 s, about 3-5 min, 4 GB.
+
+2. ROLES: one fix agent per bundle (classes, trk, checks), in parallel, each working only in E8D2/<role>/; keep a copy of every file changed as
+  <name>.p1; rebuild the tar (and its .sha256, the bundle's SHA256SUMS.txt) exactly as the round built it; a FRESH unpack test of the new tar;
+  a diff of the old and the new bundle trees (it must show only the changes above).  Then one verification reviewer per bundle, working in
+  E8D2/review-<role>-p1/: check each finding is fixed, nothing else changed (diff the two tars' trees itself), no check weakened, re-run the
+  affected tests itself.
+
+3. RULES: section 3 of E8D2/BRIEF-D2.txt (one kernel per agent, LIMIT_SECONDS <= 540, D8 <= 900 s; never weaken a check; every PASS
+  non-vacuous by a control; never write under PROJECT; E8D1 and the review-*-r1 folders read only; .txt not .md; Write tool for files).
+  Another stage (the rule-T workflow, SP/e8t) runs one kernel at the same time: never touch SP/e8t.  At most three agents of this step run
+  at once.  Never call EnterPlanMode or ExitPlanMode (if in plan mode, save progress and return "partial").  No Monitor tools, no chained
+  background jobs, no messages to the main session.
+
+4. OUTPUT: fix agents write E8D2/<role>/REPORT-P1.txt (finding by finding: what changed, where, the test and its log), the new bundle path and
+  sha256; reviewers write E8D2/review-<role>-p1/REPORT.txt; both return the structured result.

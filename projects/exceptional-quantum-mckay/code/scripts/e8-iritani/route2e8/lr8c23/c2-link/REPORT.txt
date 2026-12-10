@@ -1,0 +1,347 @@
+E8 LARGE RADIUS, STAGE C2 (WORKFLOW 3 = lr8c23) -- AGENT c2-link: THE LINK OF THE C1 ENCLOSURES WITH THE VALIDATED-TRACKER CERTIFICATE
+(the E8 analogue of lem:E6Iencl (c) together with eq:E6IN, and of E6's asym-match.wl; decision D-8: a SEPARATE script on F's certified balls,
+as E7's c2-link, not an assembler link block)
+=====================================================================================================================================
+Folder: LR8C23/c2-link, LR8C23 = <scratch>/scratchpad/lr8c23
+15 Oct 2026 (late evening), desktop.  Nothing was written, moved or deleted under P or <user home>/tc-local.  The only program run under P
+is the runner P/work/e6i/run-wl-par.sh (limit 540 s, one kernel at a time; the longest run took 11 s of kernel time).  verdict-recheck.sh is a
+read-only bash adaptation of the certificate's own verdict-e8.sh (no kernel); it writes only into this folder.  The E7 role mirrored:
+P/work/route2e7/lr7c23/c2-link (REPORT.txt, link-a.wls, link-c.wls, lib/link-lib.wl, verdict-recheck.sh).
+Kinds: HAND (proved by hand here), EXACT (exact identity or exact rational comparison), CERT (exact rationals / outward-rounded balls of the
+pinned vt-arith.wl), NUM (numerical, never a proof step), INPUT (cited), OPEN.
+
+VERDICT.  DONE.  Given the three inputs of section 3, the link holds at t1 = 5 for all nine labels, with
+        N = (N_1, N_2, N_2', N_3, N_3', N_4, N_4', N_5, N_6) = (0, 8, 7, 7, 7, 8, 7, 7, 7)      (tracker order)
+and the label map 1 <-> C+, 2 <-> p7, 2' <-> p1, 3 <-> E6&E7, 3' <-> p8, 4 <-> E5&E6, 4' <-> E2&E1, 5 <-> E4&E5, 6 <-> C-.  The hypotheses
+hold on BOTH certified enclosures of ell^trk(5) (fx-14 startBalls, fx-13 endBalls), and, with the same N and map, at the seven further
+certified ball sets (t = 21/4, 11/2, 23/4 from both neighbouring pieces; t = 6).  The N_b agree with LR8C1/v-kraw2's principal-log lifts:
+N^pr_b = N_b - k_b with k = (-5, 3, 2, 3, 3, 3, 3, 3, 2) = round(y_b/2), certified at the ball sets of t = 5, 21/4, 11/2, 6 and proved for
+every t >= 5.
+  link-a.wls   THE certificate (exact rationals / outward-rounded balls)   297 passed, 0 failed, 143 of 143 controls refused   logs/link-a.log
+  link-c.wls   numerical sanity (NOT part of the proof)                    18 passed, 0 failed, 4 of 4 controls refused       logs/link-c.log
+  verdict-recheck.sh  the certificate's verdict re-derived from the files today, with the reviewed ANCHOR: "VERDICT: CERTIFIED (0, 6]"
+                      (logs/verdict-recheck.txt); its control with a wrong ANCHOR: "VERDICT: NOT CERTIFIED" (logs/verdict-recheck-ctl.txt)
+Output: data/link.m (sha256 744b05d79c57d1651deecee9125ac80439344f9b13ff05c960a789cb8464315c; t1, N_b, the label map, y_b, l_p, N^pr_b,
+k_b, the margins at all nine ball sets, the bounds of the all-t reconciliation, E_b upper bounds, input and script hashes; key "note").
+Measured cost: link-a 11 s kernel (about 14 s wall), 118 MB; link-c 4 s kernel (about 7 s wall); verdict-recheck a few seconds, no kernel.
+(The task expected about a minute; nothing needs Stanage.)
+
+-------------------------------------------------------------------------------------------------------------------------------------
+1. THE STATEMENT
+-------------------------------------------------------------------------------------------------------------------------------------
+Notation (as in LR8C1; the C1 file of record e8-enclosures-t5.m rules).  s = e^{-t/2}; Q_k = e^{i pi marks_k/60} s^(2 d_k), marks =
+(2,4,6,5,4,3,2,3), d = (2,1,1,2,1,1,1,3); r = e^{i pi/20} s; D(Lambda; t) := Disc(u(X(t)) - Lambda e_3); for a label b with corner p = p(b):
+   ell1_b(t) = L_p t + i pi phaseOverPi_p + logLamStarCan_p + Log(1 + c_p(t))      (principal Log; the C1 file's Function "ell1")
+   D_b(t) = exp(ell1_b(t) + closed disc(0, E_b(t))),  E_b = the C1 polynomial in s ("Epoly"),  u_b(t) = the root of D(.; t) in D_b(t).
+The labels are the irreducible representations of 2I as named by the tracker (data/e8-defdata.m "labels" = {1, 2, 2', 3, 3', 4, 4', 5, 6},
+the tracker order); C1 attached the same names to the corners by LR8/a1's numerical identification (NUM, a1 2.4 (iv)).  ell^trk_b : (0, 6]
+-> C is the continued logarithm of label b certified by the validated tracker (section 2): continuous, exp ell^trk_b(t) a root of D(.; t),
+and principal as t -> 0+.
+
+LEMMA (E8 link; the analogue of lem:E6Iencl (c) with eq:E6IN).  Assume the inputs (i)-(iii) of section 3.  For every tracker label b, the
+certified disc closed disc(z_b, rho_b) := fx-14 startBalls_b (also: fx-13 endBalls_b) contains ell^trk_b(5), and   [CERT, link-a A3]
+  (others)  closed disc(z_b, rho_b) is disjoint from ell1_c(5) + 2 pi i Z + closed disc(0, E_c(5)) for every label c != b;
+  (lift)    |Im(z_b - z'_b)| + rho_b + rho'_b + E_b(5) < pi for a certified disc closed disc(z'_b, rho'_b) containing ell1_b(5) + 2 pi i N_b,
+with N_b as above.  Consequently [HAND, section 4]:
+  (L1) for every t in [5, 6] and every label b, exp ell^trk_b(t) = u_b(t): the tracker's label b is the corner p(b) of the table;
+  (L2) ell^trk_b(t) = ell1_b(t) + 2 pi i N_b + theta_b(t), |theta_b(t)| <= E_b(t), for t in [5, 6]; and the continuation ell_b of ell^trk_b along
+       u_b (the continuous logarithm of u_b on [5, infinity) equal to ell^trk_b at t = 5) satisfies the same for every t >= 5;
+  (L3) (positions, eq:E6Ipositions for E8) for t >= 5, ell_b(t) = L_p t + l_p + i pi y_b + psi_b(t) + theta_b(t) with psi_b = Log(1 + c_p)
+       (plus 2 Log(1 -+ r) at C-+), l_p = log|lambda*_p| at r = 0 and y_b = phaseOverPi_p + arg lambda*_p/pi + 2 N_b, exactly [EXACT, A5]:
+          b        1         2               2'           3              3'        4            4'        5         6
+          corner   C+        p7              p1           E6&E7          p8        E5&E6        E2&E1     E4&E5     C-
+          level    199       210             204          206            202       203          200       201       199
+          N_b      0         8               7            7              7         8            7         7         7
+          y_b      -113/12   73/12           89/20        313/60         83/15     191/30       331/60    11/2      55/12
+          y_b mod 2  7/12    1/12            9/20         -47/60         -7/15     11/30        -29/60    -1/2      7/12
+          l_p      0         -log(3125/256)  -log(27/4)   -log(256/27)   -log 4    -log(27/4)   -log 4    -log 4    0
+       (y_b mod 2 = LR8/a1's EXACT limiting arguments arg u_p/pi, "largeTArgOverPi", checked in A5.)
+  (L4) the only pair with the same limiting argument modulo 2 pi (y_a - y_b in 2Z) is the node pair (1, 6) = (C+, C-), y_1 - y_6 = -14; every
+       other pair differs by at least pi/60 modulo 2 pi, with equality exactly for (4', 5) = (E2&E1, E4&E5) and (3', 4') = (p8, E2&E1), the
+       A1 corners at levels 200, 201, 202 (risk R7) [EXACT, given N].
+  (L5) (principal logarithms) for every t >= 5, Log u_b(t) = ell_b(t) - 2 pi i k_b with k_b = N_b - N^pr_b = round(y_b/2), i.e. the principal
+       lift of u_b is N^pr_b = N_b - k_b = (5, 5, 5, 4, 4, 5, 4, 4, 5) at every t >= 5, LR8C1/v-kraw2's N at its ten times [HAND + EXACT, A7].
+  (L6) (order and far end) at all nine ball sets the tracker balls are strictly ordered in real part 6 < 1 < 4' < 5 < 3' < 4 < 2' < 3 < 2,
+       C1's order by modulus [CERT, A6]; so label 2 (p7) is the far-end label of the pinned code (vt-events.wl (4): the far end is
+       log 50 + max_j Re ell_j + i pi k0) on [5, 6], and by (L1) and C1 (a) for every t >= 5; the certificate's single far switch 1 -> 2 lies
+       in the evolve piece [1/2, 1] (assembly.m "farSwitch"; consistent).
+The values N_b depend on the choice of logarithm: they are those of the continued logarithms, principal as t -> 0+ (section 2).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+2. WHAT THE TRACKER BALLS ARE (read from the pinned code and the certified files)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - LOGARITHMS, not values.  vt-core.wl (244e714f; byte-identical to E7's reviewed file) tracks the roots in the log variable L = log u:
+   g(L, s) = sum_m A_m(s) e^{m L}, A_m the Taylor models of a_m(tm + rho s) on the unit s-disc, the subinterval being |t - tm| <= rho.
+   TM-Krawczyk gives, for every s in the disc, exactly one zero L(s) in the tube |L - P(s)| <= eps; e^L is a simple root of D(.; t).  The job
+   checks nLab = deg = 9 (a_9 = -337500, K_9 = 0) before it starts, so the nine certified branches are all the roots.
+ - startBalls / endBalls.  vtrack-job.wls (e110bf21), doSub0: tm = t + rho/2, left = tmEval[L_b, {-1/2, 0}] (s = -1/2 is t' = t), returned as
+   "left"; st["startBalls"] = the "left" balls of the FIRST certified subinterval, which starts at T1 (chain checked), so startBalls = balls
+   of ell^trk_b(T1).  "endBalls" = st["prevEnd"] = tmEval at s = +1/2 of the last subinterval, i.e. at T2 (the chain ends exactly at T2:
+   re-checked in A0).  Tracker order = data/e8-defdata.m "labels" (e8-def.wl: VTDefLabels = $VTDefData["labels"]).  The balls are exact
+   (complex dyadic centres, rational radii; re-checked).
+ - Continuation.  Within a job: at every subinterval boundary the new left balls overlap the previous end balls with radii summing to < 1,
+   exp of different labels' balls are disjoint, and the nine new roots are distinct; so labels and log branches continue.  Across pieces:
+   the assembler's check (d) (lemma H1), certified in assembly.m for all 24 boundaries, and RE-CHECKED HERE at t = 5, 21/4, 11/2, 23/4 (A0b,
+   with three must-fail controls K11).  e8-def.wl's VTDefLGuess only seeds predictors (non-rigorous guesses, never used in a decision).
+ - The branch at t -> 0+.  vtrack-start.wls (15377ee1), certified on (0, R/2], R = 1/5000: ell_b = log|Lambda0| + i pi sigma_b + F_b(s),
+   F_b = Log(1 + R s V_b/Lambda0) principal, sigma_b = sign Im V_b over Lambda0 = -2 and 0 over +2.  results/start.m: sigma = (0, 1, -1, 0,
+   0, 1, 0, 0, -1) in tracker order (clusters: {1, 3, 3', 4', 5} over +2, {2, 2', 4, 6} over -2), so ell^trk_b(t) -> log 2 + i pi sigma_b:
+   the principal logarithm for small t > 0.  The labels at t -> 0+ are identified rigorously by the start theory (results/start-theory.m:
+   ok, labelsOK, checks {81, 0}, bound to start.m by its sha256).
+ - assembly.m (sha256 8451084f...; read with the assembler's own DATA reader, copied verbatim into lib/link8-lib.wl): certified -> True, range
+   {0, 6}, checks {180, 0}, controls {54, 54}, link None, partial/synthetic/testOnly False, version tracker-v3-e8, manifest = the 14 pinned
+   files, 25 pieces tiling (0, 6] exactly (start, 6 evolve, 18 fixed; fx-13 = [19/4, 5], fx-14 = [5, 21/4], fx-15 = [21/4, 11/2], fx-16 =
+   [11/2, 23/4], fx-17 = [23/4, 6]), and the sha256 of every input file (start, theory, 24 job results).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+3. THE INPUTS OF THE LINK (precisely)
+-------------------------------------------------------------------------------------------------------------------------------------
+ (i) THE CERTIFICATE.  F = P/cluster/e8-track-final/e8-track-survey, results/VERDICT.txt "VERDICT: CERTIFIED (0, 6]" (sha256 cbe5ce7e...,
+     unchanged before and after this work).  ANCHOR: CODE-SHA256SUMS.txt sha256 0e43a0cc9d0b36a7469fb20c6d1e14a5a8f02d64b91b33226ed6e266bd290557
+     (checked FIRST in A0), listing 33 pinned files, all re-hashed in A0: vt-arith.wl 06132762, vt-core.wl 244e714f, vt-events.wl ee8fb94c,
+     vt-wall.wl 1caa5219, vt-events-e8.wl c8b90a13, e8-def.wl eb9175cb, vtrack-job.wls e110bf21, vtrack-start.wls 15377ee1,
+     e8-start-theory.wls 854a5d3c, vtrack-assemble.wls 9f008af4, data/e8-defdata.m cf25a987, data/e8-coef.m (balls) 28904148,
+     ../data/e8-coef.m (exact) 6d98e6c6, data/e8-group-data.m 4a106673, ...  Results used: assembly.m 8451084f; start.m e3342697;
+     start-theory.m 1324c1e8; fx-13 3a4060e9, fx-14 e848e18c, fx-15 2ce4afd8, fx-16 b0932ee7, fx-17 b14d417e (result.m; each equal to the hash
+     recorded in assembly.m, read as data, CERTIFIED, mode fixed, no events, n = 60, bits = 400, no swapAt, manifest = the pinned code (9
+     keys), subintervals chaining exactly from T1 to T2, 9 exact balls each).  The verdict re-derived today from the files with the reviewed
+     ANCHOR (verdict-recheck.sh): CERTIFIED (0, 6].
+     What the link takes from it: (C1') for t in (0, 6], ell^trk_b is continuous, exp ell^trk_b(t) is a root of D_cert(.; t) (the polynomial
+     whose coefficients lie in the balls of 28904148), and the nine roots are distinct; (C2') principal as t -> 0+ (section 2); (C3') the
+     startBalls / endBalls of a fixed piece [T1, T2] enclose ell^trk_b(T1), ell^trk_b(T2).  This is the certificate's own theorem (the E8
+     analogue of thm:E6Icert, its review S2.10 and fixes S2.11 under the anchor), cited, not re-proved here.
+ (ii) THE IDENTITY OF THE POLYNOMIAL.  D_cert = D = Disc(u(X(t)) - Lambda e_3): the coefficient certificate -- the exact file
+     F/work/route2e8/cert8/data/e8-coef.m (6d98e6c6; bundle e8-coef run 1, family route modulo 12 primes and CRT under the coordinate bound
+     CB = 2^314.72 of d0/coef-REPORT, review READY in d0/review-coef-r2; crt.log f4720a28 "PASS (3) a_9 = -337500 exactly", ALL CHECKS PASSED,
+     bound by sha256 in A0) and the ball file 28904148 (sourceHash 6d98e6c6, re-checked; deg 9, K = (1824, ..., 210, 0), B_9 = {{-337500, 0}};
+     its containment of every exact coefficient is the d1 tracker review's EXACT check, as cited by c1-pre section 2 (c)).  The CRT bound
+     "rests on the user's T_k data as an input, like the curve itself" (d0 coef-REPORT:88); that the E8 curve is the characteristic polynomial
+     (H-C3) is an INPUT of the stage-3 programme (decision D-11).  The link NEEDS (ii): it makes the tracker's roots the roots of C1's D
+     (C1's cited input I4 is used for exactly this).
+ (iii) THE C1 LEMMA (LR8C1, UNCONDITIONAL given its cited inputs I1-I4; the C1 file of record P/work/route2e8/lr8c1/post-s3/bind/asm/out/
+     e8-enclosures-t5.m sha256 6afcd0bb6a1936ba3a907bb094117388057c874da121ed03a1429066fa0dca1d; statement in c1-asm/REPORT.txt section 7 and in
+     the file's "statement"; H1(i = 3) discharged on Stanage, post-s3/bind DONE, post-s3/v-bind RIGOROUS; C1 reviews v-ver, v-att, v-final RIGOROUS): for every t >= 5, (a) the nine sets
+     D_b(t) are pairwise disjoint, each contains exactly one root of D(.; t), these are all the roots, ordered by modulus 6 < 1 < 4' < 5 < 3' <
+     4 < 2' < 3 < 2; (b) u_b is continuous on [5, infinity) and every continuous logarithm ell_b of u_b on [5, infinity) equals ell1_b + 2 pi i N'_b
+     + theta_b, |theta_b| <= E_b(t), N'_b constant.  Its cited inputs: I1 Lemma 0 (LR8/a1 F0, HAND), I2 lem:E8Icover (a) (Disc(u(X')) =
+     Delta(X'), LR8/pl, reviewed), I3 the group data, LR8/a1's Levi forms i != 3 and the corner table 05571af1, I4 = (ii).
+     Used here: the exact file's ell1 Functions, Epoly, Et0, Et, cbar, c, level, phaseOverPi, logLamStarCan, labels, cornerOfLabel,
+     trackerOrder, orderByModulus, s0; the compact file (120d2e87) is bound but not used.  The corner data of the C1 file equal LR8/a1/
+     e8-corners.m (05571af1) exactly (A0).
+ For the reconciliation (L5) only (not for the link): LR8C1/v-kraw/data/kraw-squares.m a8733d32 and v-kraw2/data/kr2e8-containment.m
+ 73a73cb0 (certified Krawczyk squares of the principal logs on the certificate's balls, under the same input (ii)).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+4. THE PROOF (Step 7 of lem:E6Iencl, for E8) [HAND, on the CERT inequalities of A3]
+-------------------------------------------------------------------------------------------------------------------------------------
+Fix a label b.  By (C1') and (ii), w := exp ell^trk_b(5) is a root of D(.; 5), and ell^trk_b(5) lies in closed disc(z_b, rho_b) by (C3').
+Step 7a (the corner).  By (iii)(a) at t = 5, w lies in D_c(5) for exactly one label c, i.e. ell^trk_b(5) is in ell1_c(5) + 2 pi i Z +
+  closed disc(0, E_c(5)).  The certified (others) excludes every c != b.  So w is in D_b(5): w = u_b(5).
+  The test is on real parts: [Re z_b - rho_b, Re z_b + rho_b] misses [Re m_c - r_c - Eup_c, Re m_c + r_c + Eup_c], where {m_c, r_c} is a ball
+  containing ell1_c(5) and Eup_c >= E_c(5); since translation by 2 pi i Z does not change real parts, this covers all lifts at once.  For
+  different levels the gaps are >= 3.4438 at t = 5 (4.51 at t = 6); for the C pair (1, 6), on level 199, the certified separation at t1
+  itself decides it: gap >= 0.325986 at t = 5 (0.197073 at t = 6), against E_1(5) = E_6(5) <= 9.03e-6 and tracker radii <= 1.4e-24.  C1's bound
+  (98/25) s is what keeps D_1 and D_6 disjoint for all t >= 5 in (iii).  The A1 corners 4', 5, 3' (levels 200, 201, 202; arguments pi/60
+  apart) are told apart by their levels: real-part gaps >= 5.00 between them at t = 5.
+Step 7b (the lift).  So ell^trk_b(5) = ell1_b(5) + 2 pi i n + theta with n in Z and |theta| <= E_b(5).  With {z'_b, rho'_b} containing
+  ell1_b(5) + 2 pi i N_b:  |2 pi (n - N_b)| <= |Im(ell^trk_b(5) - ell1_b(5) - 2 pi i N_b)| + |Im theta|
+  <= |Im(z_b - z'_b)| + rho_b + rho'_b + E_b(5) < pi  by (lift).  Hence n = N_b, and theta = theta_b(5) of (iii)(b) (|theta| < pi).
+Step 7c (t in [5, 6]: the labels persist).  For t in [5, 6], exp ell^trk_b(t) is a root of D(.; t) (C1', ii), hence equals u_{c(t)}(t) for exactly
+  one c(t) (iii)(a).  t -> c(t) is locally constant: if c(t0) = c and delta := min over c' != c of |u_c(t0) - u_c'(t0)| > 0, then for t near t0,
+  by the continuity of exp ell^trk_b and of every u_c' (iii)(b), exp ell^trk_b(t) is within delta/3 of u_c(t0) while every u_c'(t), c' != c,
+  is within delta/3 of u_c'(t0), so exp ell^trk_b(t) != u_c'(t).  [5, 6] is connected, c(5) = b (Step 7a): c(t) = b on [5, 6].  This is (L1).
+Step 7d (t >= 5).  u_b is continuous and nonzero on [5, infinity) (iii)(b), so it has a unique continuous logarithm ell_b with ell_b(5) =
+  ell^trk_b(5).  On [5, 6], ell_b and ell^trk_b are continuous logarithms of the same function (Step 7c) that agree at 5, so they agree on
+  [5, 6].  By (iii)(b), ell_b = ell1_b + 2 pi i N'_b + theta_b on [5, infinity) with N'_b constant; at t = 5, Step 7b gives N'_b = N_b.  This is
+  (L2).  (L3) is (L2) rewritten with the exact identity of A5; (L4) is arithmetic on the y_b (A5).
+Step 7e (principal logarithms, (L5)).  By the exact identity of A5, Im(ell1_b(t) + 2 pi i N_b) = pi y_b + Im psi_b(t), so by (L2)
+  |Im ell_b(t) - pi y_b| <= |psi_b(t)| + E_b(t) <= cA_b(s0)/(1 - cA_b(s0)) [+ 2 s0/(1 - s0) at C+-] + E_b(s0) =: B_b for every t >= 5, where
+  cA_b(s) = sum |coefficient| s^(e_r + sum 2 d_k e_k) majorises |c_b| (|r| = s, |Q_k| = s^(2 d_k); it equals C1's cbar, checked), |Log(1 + x)|
+  <= |x|/(1 - |x|), |2 Log(1 -+ r)| <= 2 s/(1 - s), every bound non-decreasing in s and s = e^{-t/2} <= s0 = 41043/500000 (certified,
+  A7).  A7 certifies B_b < pi (1 - |y_b - 2 k_b|) (exact rationals, pi from below) for every b.  Hence Im ell_b(t) - 2 pi k_b lies in
+  (-pi, pi), so Arg u_b(t) = Im ell_b(t) - 2 pi k_b and Log u_b(t) = ell1_b(t) + 2 pi i (N_b - k_b) + theta_b(t) for every t >= 5.  The
+  tightest case is E6&E7 (3): B = 0.01426 against pi (13/60) = 0.6807; the C pair: B = 0.1794 against 5 pi/12 = 1.309.  QED
+The certified inequalities (others), (lift) at t1 = 5 are A3 (18 PROOF checks per ball set).  Their margins are large (gap >= 0.325986, lift
+margin >= 3.1415), so they do not depend on the working precision: the balls of ell1 have radii <= 8.1e-118, the tracker balls <= 1.4e-24.
+No principal logarithm of a critical value is used by the link: only Log(1 + c_p) with |c_p| < 0.015 and Log(1 -+ r) with |r| < 0.083, by
+convergent series with exact remainders; 2 pi i N_b is added exactly; (others) uses real parts only.  The nearest limiting argument to the
+negative real axis is E6&E7's -47 pi/60 (0.68 rad from the cut): E8 has no analogue of E7's finding F8.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+5. THE CERTIFIED CHECKS (link-a.wls f7ee3314...; logs/link-a.log: 297 passed, 0 failed, 143 of 143 controls refused; 11 s, 118 MB)
+-------------------------------------------------------------------------------------------------------------------------------------
+Arithmetic: the pinned vt-arith.wl (06132762; loaded from the byte-identical copy lib/vt-arith.wl, hash checked at run time); 400-bit ball
+centres, radii rounded up.  pi (Machin), exp of exact reals, cos/sin (e^{2 pi i q} by bCis2Pi), log of positive rationals: vt-arith's
+certified series.  lib/link8-lib.wl (dbf50e52...; the E7 link-lib.wl with the E8 marks/d and Q_k = e^{2 pi i marks_k/120} e^{-d_k t},
+r = e^{2 pi i/40} e^{-t/2}, plus): lkLog1p (principal Log(1 + w), |w| <= zmax < 1/2, series to order K with the exact remainder
+zmax^(K+1)/((K+1)(1 - zmax)); K a numerical choice, the bound exact), lkExpBall, lkEval (a structural ball evaluator for the C1 Function
+bodies: Plus, Times, E^x, (-1)^q, Log of a positive rational or of 1 + small, Pi, exact numbers; anything else aborts), lkSBounds/lkEBounds
+(s enclosed, E_b at both ends: Epoly has non-negative coefficients, re-checked), lkLink (the test, unchanged from E7), lkBoundary (the
+assembler's okLFun, lemma H1), lkPrincipalQ and lkMeetsRect (the reconciliation), lkCAbs (the |c| majorant), lkSafeGet (the assembler's data
+reader, verbatim).
+ A0 (69)  inputs: vt-arith copy = pinned; the ANCHOR 0e43a0cc first, then the 33 files of CODE-SHA256SUMS; the key pins; VERDICT.txt (anchor
+          and 24 task logs named); assembly.m hash, data, content, manifest (14 keys), tiling (25 pieces, the five fixed pieces), inputs; start.m,
+          start-theory.m = the recorded inputs (ok, R = 1/5000, tEnd = 1/10000, straight strings, labelsOK, startSha), sigma; fx-13..fx-17 (hash =
+          assembly.m's record, data, CERTIFIED, fixed, no events, n, bits, no swapAt, manifest, exact chain T1 -> T2, 9 exact balls); defdata labels,
+          deg 9, synthetic False; the ball file (deg, step, K, B_9, sourceHash) and the exact file; crt.log; C1 file (hash, t0, s0, labels,
+          trackerOrder, cornerOfLabel = the task's table, UNCONDITIONAL, S3 BOUND, order by modulus, 98/25), Epoly non-negative polynomials in
+          s, ell1 Functions; marks/d = the pinned group data = C1's conventions; corner table hash and C1 corner data = LR8/a1/e8-corners.m.
+ A0b (4)  the boundary lemma H1 at t = 5, 21/4, 11/2, 23/4 (fx-13 end / fx-14 start, ...): overlap with radii < 1, exp-disjoint labels.
+ A1 (2)   ell1_b(t) at t = 5, 21/4, 11/2, 23/4, 6, twice: from the C1 Function and from the components (level, phaseOverPi, logLamStarCan, c
+          with the Q_k, r balls); all 45 pairs of balls overlap; max radius 8.09e-118.
+ A2 (2)   0 < E_low <= E_up at the five times; E_up(5) <= Et0, E_up(t) <= Et[t] (C1's constants), E_up(5) < 1e-4.
+            E_b(5) <= 9.02402e-6 (1), 6.07908e-5 (2), 4.63033e-7 (2'), 2.33308e-5 (3), 4.15078e-9 (3'), 1.85487e-5 (4), 5.75562e-5 (4'),
+                      2.0436e-5 (5), 9.02402e-6 (6).
+ A3 (55)  THE LINK AT t1 = 5 on fx-14's startBalls and again on fx-13's endBalls: per label (others) [PROOF], (lift) [PROOF], (own, inside)
+          [CONSISTENCY]; the map is a bijection.  Margins on fx-14 startBalls (exact rational bounds, rounded outward; fx-13's give identical
+          margins with radii <= 4.1e-46):
+            label  corner  tracker radius  min real gap (nearest)   lift margin   sup |theta_b(5)|/E_b(5) (upper bound)
+            1      C+      9.40e-25        0.325986 (6)             3.14158       0.112685
+            2      p7      2.27e-44        19.7528 (3)              3.14151       0.909735
+            2'     p1      3.70e-45        5.01433 (4)              3.14159       0.996486
+            3      E6&E7   3.18e-44        9.64626 (2')             3.14155       0.634854
+            3'     p8      1.61e-37        4.46231 (4)              3.14159       0.999710
+            4      E5&E6   2.85e-41        4.46234 (3')             3.14156       0.997633
+            4'     E2&E1   3.11e-28        3.44380 (1)              3.14150       0.773653
+            5      E4&E5   1.85e-33        5.00340 (3')             3.14156       0.998831
+            6      C-      1.34e-24        0.325986 (1)             3.14158       0.080525
+          For orientation only (numerical, explore.log): (Im z_b - Im ell1_b(5))/(2 pi) = -9.1e-8 (1), 7.9999977 (2), 6.99999998 (2'), 6.9999985
+          (3), 7.0000000 (3'), 8.0000016 (4), 6.9999958 (4'), 6.9999988 (5), 7.00000006 (6).
+          (own) = the ball meets ell1_b + 2 pi i N_b + closed disc(0, E_b) (a necessary consequence); (inside) = the whole tracker ball lies in
+          ell1_b(5) + 2 pi i N_b + closed disc(0, E_b(5)) (with a LOWER bound of E_b(5)).  Neither is used by the proof; they detect inputs that
+          are not enclosures of roots (controls K3d, K4, K5).
+ A4 (63)  the same four conditions at 21/4 (fx-14 end, fx-15 start), 11/2 (fx-15 end, fx-16 start), 23/4 (fx-16 end, fx-17 start), 6 (fx-17
+          end): all pass with the same N and map; the two balls at an inner boundary give identical bounds.
+            C-pair real gap >= 0.325986 (5), 0.287352 (21/4), 0.253361 (11/2), 0.223434 (23/4), 0.197073 (6); every other gap >= 3.4438 (5) ..
+            4.51265 (6).
+            sup |theta_b|/E_b at t = 6: 0.122407 (1), 0.92332 (2), 0.998959 (2'), 0.882068 (3), 0.999927 (3'), 0.99978 (4), 0.897939 (4'),
+            0.99972 (5), 0.100302 (6).  The tightest is 3' (p8), 1 - 7.3e-5 at t = 6 (v-kraw2: 1 - 6.2e-7 at t = 20): E_b is sharp there, as
+            at p1, E5&E6, E4&E5; valid, and with no slack (NOTE for C3).
+ A5 (15)  positions: for each label the exact identity ell1_b + 2 pi i N_b = L t + l_p + i pi y_b + psi_b (Q_k, r as functions of t; Log
+          arguments expanded); the l_p and arg lambda*/pi; the y_b table; y_b mod 2 = LR8/a1's largeTArgOverPi; the same-argument pairs:
+          (1, 6) only; the closest other pairs pi/60: exactly (4', 5) and (3', 4'); LR8/a1's numerical Nb, C1's NbNumerical and the corner
+          table's labels agree with the certified ones (consistency).
+ A6 (10)  the strict real-part order of the tracker balls = C1's order by modulus at the nine ball sets; the far-switch record (one, 1 -> 2,
+          in [1/2, 1]) and label 2 last in C1's order.
+ A7 (76)  the reconciliation with v-kraw2: the two files bound (hashes; same coefficient balls, exact file, vt-arith, corner table; ten times,
+          labels, N per time = N, contained); k_b = N_b - N^pr_b = round(y_b/2), |y_b - 2 k_b| < 1; at the seven ball sets of t = 5, 21/4, 11/2,
+          6 and every label: [Im z_b -+ rho_b] - 2 pi k_b inside (-pi, pi) (certified with the pi ball) AND the shifted ball meets v-kraw's square
+          of the corner (exact), whose label and M equal b and N^pr_b; s0 > e^{-5/2}; the all-t bound B_b < pi (1 - |y_b - 2 k_b|) per label
+          (with cA_b = C1's cbar):
+            label   1        2         2'        3         3'        4         4'        5         6
+            B_b     0.1794   0.008555  6.86e-5   0.01426   6.16e-7   0.01483   0.01374   0.003493  0.1794
+            cap     1.309    2.880     1.728     0.6807    1.676     1.990     1.623     1.571     1.309
+ A9 (1)   data/link.m written and read back identical.
+ CONTROLS (143, each must be refused; each names the test it exercises, and was refused by it):
+   K1  (18) N_b + 1 and N_b - 1 for each label: (lift) fails.
+   K2  (37) the balls of two tracker labels exchanged, all 36 pairs (the C pair (1, 6), the A1 corners (4', 5), (3', 4'), (3', 5) among them),
+            and the three A1 corners rotated 4' -> 5 -> 3' -> 4': the proof conditions fail (others always; lift too when the N differ).
+   K3a (9)  one ball moved by 2 pi i: (lift) fails.
+   K3b (9)  one ball's real part moved to Re ell1 of the nearest other set: (others) fails.
+   K3c (9)  one ball's radius inflated to 3.15 > pi: (lift) fails.
+   K3d (9)  one ball moved by 10 E_b(5) in the real direction (no longer an enclosure of a root): (own) fails.
+   K4  (1)  the balls at t = 5 tested against ell1, E at t = 21/4: the consistency conditions fail (the proof conditions alone cannot see it;
+            the proof's hypothesis "the disc contains a logarithm of a root of D(.; t1)" is what is violated).
+   K5  (9)  E_b(5) replaced by E_b(5)/20: (own) fails for every label (E7 used /10; here sup |theta|/E = 0.0805 at C-, so /10 is no violation).
+   K6  (2)  E_1 (resp. E_6) replaced by 1/2 > the C-pair gap: (others) of the other C label fails.
+   K7  (6)  wrong label maps: cyclic shift; 1 <-> 6 (the C pair); 4' <-> 5 and 4' <-> 3' (pi/60 apart); 5 <-> 3'; 2 <-> 4 (both N = 8).
+   K8  (4)  at t = 6 (smallest C-pair gap): the C pair exchanged; 4' <-> 5 exchanged; N_1 = 1; N_6 = 6.
+   K9  (7)  binding: fx-14's file against fx-15's recorded hash; a manifest with another vt-core; a job without its first subinterval; the
+            start theory against another start file; the anchor test against another file; the assembly manifest with a wrong DEF; the data
+            reader on a text with linear box syntax (attack N3 / e8s2): all refused.
+   K10 (1)  the exact position identity of 3' with y + 2: fails.
+   K11 (3)  the boundary lemma at t = 5 with fx-14's start balls altered: C pair swapped; 4' <-> 3' swapped; label 2 moved by 2 pi i.
+   K12 (19) the reconciliation with k_b + 1: the principal-range test and the square test both refuse (9); the all-t bound with k_b + 1 (9);
+            the order test with 1 and 6 exchanged (1).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+6. FOR C3 (data/link.m)
+-------------------------------------------------------------------------------------------------------------------------------------
+ - N_b, y_b, l_p, y_b mod 2, k_b, N^pr_b as in section 1; the position formula (L3) with |theta_b(t)| <= E_b(t) for every t >= 5.
+ - Same limiting argument mod 2 pi: only the node pair (1, 6), decided by the first corrections (rmk:E6Imargins (a)): Im ell_1 - Im ell_6 =
+   -14 pi + Im(2 Log(1 + r) - 2 Log(1 - r)) + ...; the closest other pairs are pi/60 apart: (4', 5) and (3', 4').
+ - The far-end label of the pinned code for t >= 5 is label 2 (p7), the strictly largest modulus (L6).
+ - E_b is nearly sharp at p8, p1, E5&E6, E4&E5 (A4): margins of order 1e-4 E_b relative; do not count on slack in E_b there.
+ - Strings: the canonical strings of F's defdata ("strings", canonFrom 3/2) are certified valid on [3/2, 6] by the fixed pieces (no string
+   event in a fixed piece: the assembler's check (e), certified in assembly.m; re-checked here for fx-13 .. fx-17: events {}); this is the
+   starting point of C3, not part of C2.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+7. RECONCILIATION WITH LR8C1/v-kraw2's PRINCIPAL-LOG LIFTS (the brief's NOTE)
+-------------------------------------------------------------------------------------------------------------------------------------
+The two conventions are consistent.  v-kraw2's N^pr_b is defined by Log u_b(t) = ell1_b(t) + 2 pi i N^pr_b + theta_b(t) with the PRINCIPAL Log:
+N^pr = (5, 5, 5, 4, 4, 5, 4, 4, 5) in tracker order (5 for C-, C+, p1, E5&E6, p7; 4 for E2&E1, E4&E5, E6&E7, p8).  The continued logarithm
+exceeds the principal one by 2 pi i k_b, k_b = N_b - N^pr_b = (-5, 3, 2, 3, 3, 3, 3, 3, 2) = round(y_b/2): Im ell_b(t) = pi y_b + small and
+y_b - 2 k_b = y_b mod 2 in (-1, 1) is the limiting argument.  Certified: at t = 5, 21/4, 11/2, 6 (seven ball sets) [Im z_b -+ rho_b] - 2 pi k_b
+lies in (-pi, pi) and z_b - 2 pi i k_b meets v-kraw's Krawczyk square of the corner (a second, independent certified enclosure of Log u_b(t),
+with M = N^pr_b recorded there); proved: for every t >= 5 (Step 7e, (L5)).  Numerically (link-c S4) the square centres equal z_b - 2 pi i k_b
+to the working precision at t = 5 and 6.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+8. NUMERICAL SANITY (link-c.wls 70379155..., NOT part of the proof) AND THE VERDICT RE-CHECK
+-------------------------------------------------------------------------------------------------------------------------------------
+ S1  the ball centres of ell1_b(t) agree with Mathematica's N[ell1_b(t), 150] to 5.7e-118 (45 cases): independent of lkEval / vt-arith.
+ S2  round((Im z_b - Im ell1_b)/(2 pi)) = (0, 8, 7, 7, 7, 8, 7, 7, 7) at all nine ball sets; the numerical |theta_b|/E_b agree with the
+     certified upper bounds to 8.4e-11.
+ S3  exp of the tracker's centres equal C1's truth roots (steps156-c-truth.m 4759de43: Newton at 400 digits on the certified EXACT
+     coefficients, independent of the tracker) to 6.4e-109 relative at t = 5 and 6, corner by corner under the certified label map; the C pair
+     exchanged and the A1 pair (4', 5) exchanged are refused (4 controls).
+ S4  Arg exp(z_b) = Im z_b - 2 pi k_b, and v-kraw's square centres = z_b - 2 pi i k_b (t = 5, 6).
+ S5  the start regime at t = 1/10000: sigma_b = sign Im V_b(0) over -2 and 0 over +2; |Im ell^trk_b - pi sigma_b| <= 0.204 < 1/2 (the
+     principal strip); |ell^trk_b - (log 2 + i pi sigma_b + Log(1 + t V_b(0)/Lambda0))| <= 0.0143.
+ S6  data/link.m reads back as stated.
+verdict-recheck.sh (14d917ff; built by dev/make-verdict-recheck.py from the certificate's verdict-e8.sh dccdf44b, changed only in a comment,
+the cd line (into the project's copy, ANCHOR = the reviewed 0e43a0cc) and the output line (to logs/verdict-recheck.txt)): "VERDICT: CERTIFIED
+(0, 6] -- ... code: 33 pinned files match; assembly manifest: 14 keys = the pinned files; start theory bound to the pinned exact coefficients,
+defdata, orbits; inputs: start, theory and 24 job results = the files present; ... anchor: CODE-SHA256SUMS.txt sha256 0e43a0cc... = ANCHOR;
+24 task logs RESULT CERTIFIED (all 24 tasks of tasks.tsv); no FAIL line in the assembly log".  Control (dev/verdict-recheck-ctl.sh, ANCHOR
+with its last digit changed): "VERDICT: NOT CERTIFIED -- CODE-SHA256SUMS.txt ... is not the reviewed list".  The project's results/VERDICT.txt
+is unchanged (sha256 cbe5ce7e... before and after).
+
+-------------------------------------------------------------------------------------------------------------------------------------
+9. WHAT IS NOT ESTABLISHED HERE / CAVEATS
+-------------------------------------------------------------------------------------------------------------------------------------
+ - Nothing of C2 is OPEN, given (i)-(iii).  The link inherits the status of its inputs: (i) the certificate's own theorem ((C1')-(C3'),
+   the reviewed tracker S2.10/S2.11 under the anchor), cited; (ii) the coefficient certificate, whose CRT bound rests on the user's T_k data,
+   and H-C3 (the curve is the characteristic polynomial), an INPUT by decision D-11; (iii) C1 with its cited inputs I1-I4.
+ - The proof of (L1)-(L2) for t in (5, 6] and t > 6 and of (L5) for t not in the ball-set times is by hand (Steps 7c-7e); the inequalities
+   at t1 = 5 and the all-t bound of Step 7e are machine-certified.  The checks at 21/4, 11/2, 23/4, 6 (A4) are consistent with it but not
+   needed.
+ - The labels as McKay labels of the curves nearer node 3 (LR8/a1 2.4 (iv)) are NOT used: the link only uses the certificate's label names
+   (irreps, identified at t -> 0+ by the start theory) and C1's naming of the corners by the same names; the certified statement is that the
+   tracker's label b is the corner cornerOfLabel[b] of the C1 file.
+ - Not done (not asked): C3 (stability for t >= 5), C4 (review).
+ - Packaging (CLAUDE.md rule 11): link-a.wls and link-c.wls read the project by an absolute path (G:/My Drive/Projects/TypeECRC) and find
+   their own folder from $ScriptCommandLine; they need the location block of work/README.md when moved into the project.  This folder is in
+   the session scratchpad (temporary): to be archived into P/work/route2e8 by the main session (D-1), with SHA256SUMS.txt.
+
+-------------------------------------------------------------------------------------------------------------------------------------
+10. FILES, RE-RUNNING, RUN HISTORY, COSTS
+-------------------------------------------------------------------------------------------------------------------------------------
+ link-a.wls          THE certificate (sha256 f7ee331416e3da22699f45830e068bcaa7c1e7e061e7b1aae0dcd0a6ee91ef21; recorded in data/link.m)
+ lib/link8-lib.wl    its library (dbf50e52fd0191d8c493fc5426d17f7081ce5a9e8648b0a4d7c29c3e4c2fc59b)
+ lib/vt-arith.wl     byte-identical copy of the pinned vt-arith.wl (061327625220c84c644ce355010f6c279d99e86114a5c38be5503a0b92859086)
+ link-c.wls          numerical sanity, not proof (70379155949950e6ed1dbb403a5f91d97e2181a3f6e9b5448ce24cbb25dc48c6)
+ verdict-recheck.sh  read-only verdict re-check (14d917ff8392d071247aeda72e91a20e6021f4d5d82009deb966a03943ed7e5a)
+ explore.wls         the first numerical look at the data (not proof); logs/explore.log
+ dev/                diag-start.wls (diagnosis of link-c run 1), make-verdict-recheck.py (file handling), verdict-recheck-ctl.sh (control)
+ data/link.m         744b05d79c57d1651deecee9125ac80439344f9b13ff05c960a789cb8464315c
+ logs/link-a.log, logs/link-c.log, logs/verdict-recheck.txt, logs/verdict-recheck-ctl.txt   the final runs
+ SHA256SUMS.txt      all files of this folder (except itself)
+Re-run (Git Bash, from this folder; ASCII scripts):
+   bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 link-a.wls > logs/link-a.log 2>&1      (writes data/link.m; 11 s)
+   bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 link-c.wls > logs/link-c.log 2>&1      (reads data/link.m; 4 s)
+   bash verdict-recheck.sh
+Run history (no check was weakened; every development run is kept):
+ - logs/explore.log: the structure of the inputs, the numerical N and |theta|/E at t = 5 (before any certified run).
+ - logs/link-a-run1.log: ALL CHECKS PASSED (297, 143 of 143).  Then two cosmetic changes: one printed number in A7 (a small value printed
+   over two lines) and the date in the texts (16 -> 15 Oct).  logs/link-a-run2.log: ALL CHECKS PASSED (297, 143 of 143), identical to the
+   final log except the data/link.m hash (the dates in its note).
+ - logs/link-a.log (final): ALL CHECKS PASSED (297, 143 of 143), 11 s.
+ - logs/link-c-run1.log: 17 passed, 1 FAILED: S5 tested |ell^trk_b(1/10000) - log 2 - i pi sigma_b| < 0.01, a wrong a-priori expectation:
+   the slopes V_b(0) are purely imaginary with |V| up to 4087 (label 1), so |t V/Lambda0| = 0.204 at t = 1/10000 (dev/diag-start.wls,
+   logs/diag-start.log: the deviation is Log(1 + t V_b(0)/Lambda0) to second order).  S5 now compares with the start formula itself and tests
+   the branch (|Im ell - pi sigma| < 1/2) and sigma = sign Im V(0).  This is the sanity script only; no certified check changed.
+   logs/link-c-run2.log: ALL CHECKS PASSED (18, 4 of 4); logs/link-c.log (final, after the date change): the same.
+ Costs (measured, desktop, one kernel): link-a 10-11 s kernel and 118 MB per run, about 14 s wall; link-c 3-4 s, about 7 s wall; explore 1 s;
+ diag-start under 1 s; total kernel time of this role about 1 minute.  No Stanage task.

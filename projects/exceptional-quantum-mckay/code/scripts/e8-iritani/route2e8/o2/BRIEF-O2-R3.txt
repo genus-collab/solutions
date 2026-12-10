@@ -1,0 +1,50 @@
+BRIEF-O2-R3.txt -- O2 FIX ROUND 3 (within the agreed plan: fix rounds until 0 CRITICAL/MAJOR, one verifier on the fixes).  Read together with
+BRIEF-O2.txt and BRIEF-O2-R2.txt, which stay in force in full (rules R1-R4 and F0 apply with "r1" read as "r2" and DIFF files named
+DIFF-<script>-r2-r3.txt).
+
+ROUND 2 OUTCOME (workflow wf_9cfa0761-3f9)
+  Scripts: all six runs of record ALL CHECKS PASSED; verify2-scripts RIGOROUS (O2/reports/verify2-scripts-REPORT.txt), 1 MINOR, 12 NOTE.
+    Runs of record (DEV = O2/dev/work/route2e8/o2): s212-compare.log a71290fc (84/24), s212-run.log 42e5c0a8; e8-s213.log 5eda7b8e (22/14);
+    e8-orb.log 28c022fd (37/16, output 78a87d7e); e8-s214.log 8e8b7940; e8-s214b.log 7ff1344c (64/9, 470.8 s); e8-s215.log db7eaeb4 (47/77, mode
+    full, orb 78a87d7e, output 4c9dc64e).  Scripts: s212-compare.wls 2046553b, s212-run.sh e1cc1526, tamper.pl 62b87f4f, e8-s213.wls 058d0401,
+    e8-orb.wls 357f171a, e8-s214.wls cae67b31, e8-s214b.wls 39c1a331, e8-s215.wls 999da24d.
+  Notes: verify2-notes FINDINGS (O2/reports/verify2-notes-REPORT.txt): 1 MAJOR, 2 MINOR, 7 NOTE; the mathematics of lem:E8Inorm, the hand
+    step with its three fixes, Step 10 for every K >= 50, and R = op's R confirmed.
+
+THE ROUND-3 FIXES
+ S1  e8-s213.wls and e8-orb.wls (verify2-scripts MINOR-1): the launcher's time (or memory) limit bypasses CheckAbort on 13.0 and leaves no
+     data/<name>.FAILED.m.  Fix as e8-s214/e8-s214b/e8-s215 do: right after the F0(a) deletion write a provisional data/<name>.FAILED.m (verdict
+     INCOMPLETE, script sha256), which only a full pass removes (after writing data/<name>.m) and every failing end overwrites; or wrap the
+     blocks in WithCleanup.  No check changes.  Demonstrate: rerun the fixer's T1 demonstration (b-s213-orb/f0tree, a launcher limit short
+     enough to fire) for both scripts: exit nonzero, FAILED.m present, no <name>.m.  Then runs of record of e8-s213 and e8-orb, then (orb's
+     output sha256 changes) the run of record of e8-s215 with the command line of O2/reports/record2-s215-REPORT.txt and orb's NEW output
+     and sha256 -- do NOT edit e8-s215.wls; move the round-2 e8-s215.log to logs/e8-s215-r2-record.log first (likewise e8-s213.log and
+     e8-orb.log to logs/<name>-r2-record.log).  Compare the new s215 log and output with the round-2 ones: only orb's sha256, the arguments,
+     time stamps and timings may differ.
+ S2  The notes O2/notes/R-E8-proof.txt (keep the round-2 file as O2/notes/r2/R-E8-proof.txt and notes-sources.txt as r2/notes-sources.txt):
+   MAJOR-1  lem:E8IRcert(a): replace the lem:E7Itaut attribution for the rule-T groups.  Cite H-rT of the S2.10 synthesis
+            (P/work/route2e8/s210/reports/synth-FINAL-REPORT.txt:270-274, 280-281; review-events-REPORT.txt:165-167, 291-295) together with
+            H-E5; state the hairpin case explicitly (the 8 G1 groups at t = 0.96766, assemble.log:329-330: last member the reversal of the
+            previous one with the same shift; one obstacle crossing both strands of a hairpin at once); cite H-E3 for the 10/12-obstacle
+            two-label groups and H-HP for the hairpin-forming single inserts; in section 7 add H-rT, H-E3, H-HP, H-E5 and H-E2 (far-end
+            constant) as human arguments (synth-FINAL-REPORT-2.txt:250-251 keeps them among the items a human must confirm); add one sentence
+            that R's entries do not depend on (a); fix the N-9 status row accordingly.  Read the cited lines yourself.
+   MINOR-1  I5: drop the parenthetical "(Also CERT: the start's same-argument exclusion, F/logs/start.log:59-94.)" or reword it as "distinct
+            arguments; not used for I5".
+   MINOR-2  I10 (PL(a) transfer): add the chart of lem:E7Icover(c) at every line point (E8 evidence: OP REPORT.txt:154-161, F6: J invertible
+            over Q(zeta120) at all 60 line points; start-theory.log:67, 74 at the cluster points) and the per-point section s_m with
+            s_m((-1)^m 2 cosh 30 phi; xi) = X'_k + phi v for real phi >= 1/15.
+   NOTE-1   H-i / FIX (ii): state the hypothesis that the tail is a graph over [X0, inf) with bounded slope (P_b and every G_lambda are).
+   NOTE-3   RA2-N1 sentence: "the pinned inventory and the 8-record pin" (which refuses which control: R2-C32, R2-C35 by the 8-record pin;
+            R2-C33, R2-C34 by the inventory only).
+   NOTE-4   Section 7: list the start review's H1-H9 (review-start-REPORT.txt:297-299 and around), not only H1, H3, H4, H5.
+   NOTE-5   "k = m mod 2" -> "k congruent to m modulo 2".
+   NOTE-7 / writer O-1  Cite the ROUND-2/3 runs of record: in notes-sources.txt give the line numbers of the FINAL logs of record (s212,
+            e8-s214, e8-s214b: round 2, listed above; e8-s213, e8-orb, e8-s215: the round-3 logs of S1, which exist when you start); remove
+            "BRIEF-O2-R2 requires ..." phrasings where the requirement is now implemented, citing the check instead.
+   Everything else in the notes stays; write O2/reports/DIFF-R-E8-proof-r2-r3.txt.
+
+ROLES: one fixer does S1 then S2 (S2 needs S1's final logs); then ONE verifier checks S1 (the change, the demonstrations, the three runs of
+record, a fresh rerun of e8-s213, e8-orb and e8-s215 in a fresh tree) and S2 (every fix applied correctly; the H-rT/H-E3/H-HP/H-E5/H-E2
+citations read at their sources; notes-sources line numbers against the final logs; no new error introduced; the round-2 verifier's
+confirmations still hold).  Reports: O2/reports/fix3-REPORT.txt, O2/reports/verify3-REPORT.txt.

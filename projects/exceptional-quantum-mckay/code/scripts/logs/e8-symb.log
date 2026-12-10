@@ -1,0 +1,30 @@
+[tc-launch] running e8lg-symb.wls with args {} under a hard limit of 600 s
+e8lg-symb.wls   Tue 22 Sep 2026 16:30:27
+=== (1) eq:E8bessel
+PASS  symbolic: int_0^inf e^{-a Y^2 - b/Y^2} (1 + Y^-2) dY = (sqrt(pi)/2) e^{-2 sqrt(ab)} (a^{-1/2} + b^{-1/2}) for a, b > 0
+  Integrate gave: ((Sqrt[a] + Sqrt[b])*Sqrt[Pi])/(2*Sqrt[a*b]*E^(2*Sqrt[a*b]))
+PASS  CONTROL detected: with e^{+2 sqrt(ab)} the identity is false
+  numerical differences at four (alpha, beta), two of them complex: ScientificForm[{3.1799746360687785268`2.249958324893339*^-39, 0``40.79036277348761, 0``40.08170121429464, 0``40.4734217828358}]
+PASS  numerically to 20 digits at four parameter pairs in the sector Re alpha, Re beta < 0 (principal branches, sqrt(alpha beta) := sqrt(-alpha) sqrt(-beta))
+=== (2) eq:E8hairpin
+PASS  with Y+^2 = sqrt(beta/alpha) (a, b > 0, alpha = -a, beta = -b):  alpha Y^2 + beta Y^-2 = alpha (Y - Y+^2/Y)^2 - 2 sqrt(alpha beta) = alpha (Y + Y+^2/Y)^2 + 2 sqrt(alpha beta)
+PASS  the measure splits: (1 + Y^-2) dY = (1/2)(1 + Y+^-2) du + (1/2)(1 - Y+^-2) dv with u = Y - Y+^2/Y, v = Y + Y+^2/Y
+PASS  the u-part reproduces eq:E8bessel on the node contour: (1/2)(1 + Y+^-2) e^{-2 sqrt(ab)} sqrt(pi/a) = (sqrt(pi)/2) e^{-2 sqrt(ab)} (a^{-1/2} + b^{-1/2}) with Y+^-2 = sqrt(a/b)
+PASS  the v-part gives eq:E8hairpin on the hairpin: -(1/2)(1 - Y+^-2) e^{2 sqrt(ab)} sqrt(pi/a) = (sqrt(pi)/2) e^{2 sqrt(ab)} (b^{-1/2} - a^{-1/2})
+PASS  consistency of the legs: leg1 - leg3 (the positive half-line split at Y+) reproduces eq:E8bessel to 20 digits at the four pairs
+  numerical differences on the three-leg hairpin at the four pairs: ScientificForm[{3.1799796340519724766`0.5545361083292948*^-39, 0``39.00571283420469, 0``39.12289759011318, 0``38.87437546814613}]
+PASS  numerically to 20 digits: the hairpin integral (positive axis to Y+, upper half-circle, negative axis to -infinity) equals (sqrt(pi)/2) e^{+2 sqrt(alpha beta)} ((-beta)^{-1/2} - (-alpha)^{-1/2})
+PASS  the radius of the half-circle does not matter (homotopy): the same at radius 2 Y+ and Y+/2 for the first complex pair
+PASS  CONTROL detected: the node-contour formula does NOT give the hairpin integral (they differ by e^{4 sqrt(alpha beta)} in size)
+PASS  CONTROL detected: with the + combination ((-alpha)^{-1/2} + (-beta)^{-1/2}) the hairpin formula fails
+=== (3) the apex prefactor of lem:E8tacapex
+PASS  at Lambda0 = -2 and +2, with a_i = Lambda0 k_i^2/2, p = h s/Lambda0, alpha = p kappa a1/(a1-a2)^2, beta likewise, c0 = 2 sqrt(kappa)/(a1-a2): |eps (c0/2)((-alpha)^{-1/2} + (-beta)^{-1/2})| = sqrt(2/(-h)) (1/k1 + 1/k2) and the hairpin combination gives sqrt(2/(-h)) |1/k2 - 1/k1|; s and Lambda0 cancel
+PASS  CONTROL detected: with sqrt(Lambda0/(-h)) in place of sqrt(2/(-h)) the identity fails at Lambda0 = -2
+  Stirling: Gamma(-h/2)/Gamma((1-h)/2) / sqrt(2/(-h)) at h = -100, -1000, -10000: {1.00250308583984329959675494573190146351`12., 1.00025003121092729481291452320863612212`12., 1.00002500031246093647509644879176100044`12.}
+PASS  Stirling for eq:E8Pi0: Gamma(-h/2)/Gamma((1-h)/2) = sqrt(2/(-h)) (1 + O(1/h)) (the ratio is 1 + c/h with |c| < 1 at h = -10^4)
+=== (4) eq:E8descentfn and the saddle data
+PASS  at Lambda0 = -2 and +2: Phi0(Y+) and Phi0(i Y+) are the values of lem:E8tacmodel(c); (Phi0(Y) - Phi0(Y+))/Lambda0 = kappa (k1 Y - k2/Y)^2 / 2(k1^2-k2^2)^2 and (Phi0(Y) - Phi0(i Y+))/Lambda0 = kappa (k1 Y + k2/Y)^2 / 2(k1^2-k2^2)^2 identically in Y; Phi0''(Y+-) = 8 kappa a1/(a1-a2)^2; D+(1) = kappa/2(k1+k2)^2, D-(Y+) = 2 kappa k1 k2/(k1^2-k2^2)^2, and on the half-circle D- = 2 kappa k1 k2 cos^2(phi)/(k1^2-k2^2)^2
+PASS  CONTROL detected: the two descent functions are not interchangeable: kappa (k1 Y + k2/Y)^2/2(k1^2-k2^2)^2 is NOT (Phi0(Y) - Phi0(Y+))/Lambda0
+PASS  the model exponent alpha Y^2 + beta Y^-2 (alpha, beta < 0) takes the value -2 sqrt(alpha beta) at Y^2 = sqrt(beta/alpha) and +2 sqrt(alpha beta) at Y^2 = -sqrt(beta/alpha)
+done in 16.7 s;  controls detected: 5 of 5
+ALL CHECKS PASSED

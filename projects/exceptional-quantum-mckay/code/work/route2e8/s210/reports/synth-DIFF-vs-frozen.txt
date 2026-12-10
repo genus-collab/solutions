@@ -1,0 +1,1620 @@
+DIFF-vs-frozen.txt -- synthesis of the E8 rigour review S2.10 (11 Oct 2026), ROUND 2 (e8s2): every change of the reviewed tree synth/e8-track
+against frozen/e8-track (the bundle, 32 files of CODE-SHA256SUMS.txt + README.txt), then of the generating sources and tests synth/dev against
+frozen/dev.  Round-1 changes are marked e8s (or asm-rev P1..P6 / attack N1, N3), round-2 changes e8s2.  The round-2 changes alone:
+DIFF-s2-vs-s1.txt.  The round-1 version of this file: DIFF-vs-frozen.txt.s1.  Unchanged in the bundle since frozen: vt-arith.wl, vt-core.wl,
+vt-events.wl, vt-wall.wl (byte-identical to E7's reviewed files), vt-events-e8.wl, vtrack-job.wls, e8-def.wl, all data, the job scripts but
+submit.sh and verdict-e8.sh (round 1).  Changed in round 2: vtrack-assemble.wls, e8-start-theory.wls, README.txt, CODE-SHA256SUMS.txt.
+Anchor of the reviewed TEST build (round 2): sha256(CODE-SHA256SUMS.txt) = 9d4160576d792e20380c16ba416e4f60443b0c629d4a95e081dc50bbf04c1f12
+
+=== 1. THE BUNDLE: diff -rq
+Files frozen/e8-track/CODE-SHA256SUMS.txt and synth/e8-track/CODE-SHA256SUMS.txt differ
+Files frozen/e8-track/README.txt and synth/e8-track/README.txt differ
+Files frozen/e8-track/submit.sh and synth/e8-track/submit.sh differ
+Files frozen/e8-track/verdict-e8.sh and synth/e8-track/verdict-e8.sh differ
+Files frozen/e8-track/work/route2e8/cert8/tracker/e8-start-theory.wls and synth/e8-track/work/route2e8/cert8/tracker/e8-start-theory.wls differ
+Files frozen/e8-track/work/route2e8/cert8/tracker/vtrack-assemble.wls and synth/e8-track/work/route2e8/cert8/tracker/vtrack-assemble.wls differ
+Files frozen/e8-track/work/route2e8/cert8/tracker/vtrack-start.wls and synth/e8-track/work/route2e8/cert8/tracker/vtrack-start.wls differ
+
+=== 2. THE BUNDLE: unified diffs
+
+----- work/route2e8/cert8/tracker/vtrack-assemble.wls
+--- frozen/e8-track/work/route2e8/cert8/tracker/vtrack-assemble.wls	2026-10-11 09:48:03.000000000 +0100
++++ synth/e8-track/work/route2e8/cert8/tracker/vtrack-assemble.wls	2026-10-11 17:57:12.612760500 +0100
+@@ -1,3 +1,34 @@
++(* e8s2 (fix round 2 of the synthesis, 11 Oct 2026; every change marked "e8s2"; the round-1 file is kept as vtrack-assemble-src.wls.s1):
++     (a) re-review V-1 / reattack R-1 (MAJOR): the round-1 reader of attack N3 did NOT stop code: the Wolfram parser EVALUATES linear box
++         syntax (a backslash-! box containing a backslash-* box constructor, or the same written with its private-use characters) WHILE it
++         parses, before HoldComplete holds anything, and the box then collapses to a data atom.  safeGet now reads the file as BYTES (no
++         character decoding, the same on every platform) and safeParse refuses the text unless (1) every character is printable ASCII, tab,
++         LF or CR, (2) every backslash, after Put's line continuations are joined, is an escaped backslash (two backslashes) or one of the
++         named characters FormalZ, FormalV (so no linear syntax and no character escape can occur), and, after the inert parse, (3) every
++         symbol is one of the System` data heads and atoms by its FULL name (a symbol Foo`List, which the name check admitted, is refused);
++         built-in controls: a linear-syntax text, its private-use form, a foreign-context symbol;
++     (a) re-review V-2: a job result file must parse to an Association (a file that parsed to other data was silently dropped); control;
++     (h) reattack R-N2: a comment: the built-in rule-T controls presume that the first rule-T group is honest (a corrupted one only adds
++         FAIL lines). *)
++(* e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s"; the fixes of reviewer "assembly" are marked
++   "asm-rev P1".."P5", those of the attack "attack N1", "attack N3"; all were proposed and tested by those reviewers and re-tested here):
++     (a) attack N3: the start result, the theory result, the job results and ref= are read WITHOUT evaluation (safeGet: one expression of
++         data heads and data atoms, else $Failed); a job result that is not plain data is a FAIL;
++     (a) e8s (attack N-S): every job ran without the CONTROL option swapAt (params "swapAt" -> None); control: swapAt set;
++     (d) asm-rev P5: the end lists at T0 are the canonical lists when T0 >= canonFrom, and a full assembly needs canonFrom < T0;
++     (e) attack N1: every string event names one of the nine strings; asm-rev P1: a rule-T record's "ends" and "thull" are the recomputed
++         ones (the fields "slo", "shi", "hullS", "memberS" are s-values of the job and are NOT checked: R_E8 must not read them);
++     (e) e8s (rule-T review MINOR-1): translateRuleWhy returns the FAILING CONDITION of the exact rule-T re-check ("ok" or a tag), and every
++         rule-T control counts as refused only when it is refused for its TARGETED condition; the third-label control uses an obstacle
++         lift (third:100) that is never an end of its (free, non-last) edge, so it reaches the relation check (it was refused by the
++         degenerate-triple test in the G2 groups);
++     (f) asm-rev P4: the string specification (string s = label s, jo = s, k0 = 0 over +2 and 1 over -2) is checked exactly;
++         e8s (start review S-3): the start regime ends at the classes' t0 = 1/10000 (R = 1/5000), exactly;
++     (h) e8s (assembly F-7): a control counts as refused only when its value is exactly False (was: not True);
++     asm-rev P2: "partial" (START none, or T0 =!= 6) is printed in the last line and recorded in assembly.m (key "partial");
++     asm-rev P3: the old assembly.m is deleted before the DEF is loaded;
++     e8s (core F2, assembly F-9): the boundary lemma below speaks of NINE roots for E8 (D has degree 9, a_9 = -337500, nLab = deg = 9 checked
++     by the job and the start); the E7 sentence is kept as history. *)
+ (* e8 (the E8 port of tracker-v3-e7r, 10 Oct 2026; plan row S2.9; every change against the reviewed E7 file 892a94c0... is marked "e8"; made
+    by port-assemble.pl from literal replacements):
+      (a) the pins are the E8 files (the coefficient balls data/e8-coef.m, e8-def.wl, data/e8-defdata.m, the exact coefficients
+@@ -69,6 +100,7 @@
+    Continuity at a boundary T (lemma H1 of the review): for every label b the end ball of the earlier piece and the start ball of the later
+    piece (both enclosing the continued log ell_b(T)) overlap with radii summing to < 1, and exp of different labels' balls are disjoint;
+    with the later piece's eight roots certified distinct (E7: D has degree 8) this identifies the labels AND the log branches across T.
++   (e8s: for E8 read NINE roots: D has degree 9, a_9 = -337500, and nLab = deg = 9 is checked by the job and the start.)
+ 
+    TRACKER-V2 (agent synth, 30 Sep 2026): rewritten checks, each marked v2 below; the frozen assembler's defects fixed here:
+      (a) MANIFEST: every job and the start regime must have recorded the sha256 of the code they loaded and of the coefficient file, and
+@@ -101,6 +133,7 @@
+ $dir = DirectoryName[$ScriptCommandLine[[1]]];
+ args = Rest[$ScriptCommandLine];
+ If[Length[args] < 3, Print["usage: vtrack-assemble.wls DEF START JOBDIR [key=value ...]"]; Exit[2]];
++If[FileExistsQ[args[[3]] <> "/assembly.m"], DeleteFile[args[[3]] <> "/assembly.m"]];   (* asm-rev P3: before the DEF is loaded (an exit of e8-def.wl left the old certificate) *)
+ man0 = Association[Map[# -> FileHash[If[# === "DEF", $dir <> args[[1]], If[# === "vtrack-assemble.wls", $ScriptCommandLine[[1]], $dir <> Lookup[<|"coef" -> "data/e8-coef.m",
+          "groupData" -> "data/e8-group-data.m", "trackEvents" -> "data/e8-defdata.m", "defdata" -> "data/e8-defdata.m"|>, #, #]]], "SHA256", All, "HexString"] &,
+     {"vt-arith.wl", "vt-core.wl", "vt-events.wl", "vt-wall.wl", "DEF", "vtrack-job.wls", "vtrack-start.wls", "e8-start-theory.wls", "coef", "groupData", "trackEvents", "defdata",
+@@ -114,11 +147,25 @@
+ nPlan = ToExpression[Lookup[aopt, "n", "60"]]; bitsPlan = ToExpression[Lookup[aopt, "bits", "400"]]; nStartPlan = ToExpression[Lookup[aopt, "nStart", "60"]];   (* e7: n = 60 *)
+ outF = jobDir <> "/assembly.m";
+ If[FileExistsQ[outF], DeleteFile[outF]];   (* v2: no stale certificate survives an aborted run *)
++(* attack N3: the result files are DATA; they are read without evaluation (Get would run any code they contain) *)
++(* e8s2 (re-review V-1, reattack R-1): the parse itself runs code written in linear box syntax, so the TEXT is screened first: (1) printable
++   ASCII, tab, LF, CR only; (2) no backslash but an escaped one or \[FormalZ], \[FormalV]; (3) after the parse, System` data symbols only, by
++   full name; the file is read as bytes (no decoding).  Honest Put output passes (1)-(3) (tests: logs of synthesis round 2). *)
++safeAllowed = {"HoldComplete", "List", "Association", "Rule", "Times", "Plus", "Power", "Rational", "Complex", "DirectedInfinity", "True", "False", "None", "Null", "I", "Infinity", SymbolName[\[FormalZ]], SymbolName[\[FormalV]]};
++safeFull = Map["System`" <> # &, safeAllowed]; safeCodes = Join[{9, 10, 13}, Range[32, 126]];   (* e8s2 *)
++safeParse[s0_] := Module[{s = s0, h}, If[! StringQ[s], Return[$Failed, Module]];   (* e8s: the parse on a string, so that a control can test it *) s = StringTrim[StringReplace[s, {"\\\r\n" -> "", "\\\n" -> "", "\r\n" -> "\n"}]];
++   If[! SubsetQ[safeCodes, Union[ToCharacterCode[s]]] || StringContainsQ[StringReplace[s, {"\\\\" -> "", "\\[FormalZ]" -> "", "\\[FormalV]" -> ""}], "\\"], Return[$Failed, Module]];   (* e8s2 (1), (2): before the parse *)
++   h = Quiet[Check[ToExpression[s, InputForm, HoldComplete], $Failed]]; If[! MatchQ[h, HoldComplete[_]], Return[$Failed, Module]];
++   If[! SubsetQ[safeFull, Union[Cases[h, x_Symbol :> Context[Unevaluated[x]] <> SymbolName[Unevaluated[x]], {0, Infinity}, Heads -> True]]], Return[$Failed, Module]]; ReleaseHold[h]];   (* e8s2 (3): full names *)
++safeGet[f_] := Module[{b = Quiet[Check[BinaryReadList[f, "Byte"], $Failed]]}, If[ListQ[b], safeParse[FromCharacterCode[b]], $Failed]];   (* e8s; e8s2: the bytes, not ReadString *)
+ (* ref=<file>: a replacement list of reference events {t, {label, label}, inner, outer, direction} (CONTROL: an altered pairing must fail) *)
+-refEvents = If[KeyExistsQ[aopt, "ref"], Get[aopt["ref"]], VTDefTrackEvents];
++refEvents = If[KeyExistsQ[aopt, "ref"], safeGet[aopt["ref"]], VTDefTrackEvents];
+ npass = 0; nfail = 0; chk[name_, ok_, info_: ""] := (If[TrueQ[ok], npass++; Print["PASS  ", name, "  ", info], nfail++; Print["FAIL  ", name, "  ", info]]);
+ nctl = 0; nctlOK = 0;
+-ctl[name_, accepted_, info_: ""] := (nctl++; If[! TrueQ[accepted], nctlOK++; Print["PASS  CONTROL refused: ", name, "  ", info], nfail++; Print["FAIL  CONTROL NOT refused: ", name, "  ", info]]);
++ctl[name_, accepted_, info_: ""] := (nctl++; If[accepted === False, nctlOK++; Print["PASS  CONTROL refused: ", name, "  ", info], nfail++; Print["FAIL  CONTROL NOT refused: ", name, "  ", info]]);   (* e8s (F-7): refused = exactly False *)
++(* e8s (rule-T review MINOR-1): a control of the rule-T re-check is refused only by its TARGETED condition (why = the tag translateRuleWhy returns) *)
++ctlWhy[name_, why_, want_] := (nctl++; If[why === want, nctlOK++; Print["PASS  CONTROL refused: ", name, "  [by the targeted condition: ", want, "]"],
++    nfail++; Print["FAIL  CONTROL NOT refused by its targeted condition: ", name, "  [wanted ", want, ", got ", why, "]"]]);
+ nLab = Length[VTDefLabels]; canon = VTDefStrings[[All, "canon"]];
+ sha[f_] := FileHash[f, "SHA256", All, "HexString"];
+ (* ================= (a) manifest ================= *)
+@@ -145,6 +192,11 @@
+   ! TrueQ[VTDefSynthetic] || allowSynth, "synthetic -> " <> ToString[TrueQ[VTDefSynthetic]]];
+ chk["(e) the reference data is data/e8-defdata.m (sha256 " <> StringTake[certTrack, 8] <> "..., the 67 events of the run-1 track)" <> If[KeyExistsQ[aopt, "ref"], " -- a replacement list ref= was given (CONTROL)", ""],
+   man["trackEvents"] === certTrack && man["defdata"] === certTrack && ! KeyExistsQ[aopt, "ref"], man["trackEvents"]];   (* e7r: also under the key defdata *)
++(* asm-rev P4: the string specification, exactly: string s is label s, starts from its own root (jo = s), at the basis level of its cluster *)
++stringsOK[ss_] := ListQ[ss] && Length[ss] === nLab && AllTrue[Range[nLab], Function[s, ss[[s]]["label"] === VTDefLabels[[s]] && ss[[s]]["jo"] === s &&
++      Module[{cl = SelectFirst[VTDefClusters, MemberQ[#["labels"], s] &, None]}, AssociationQ[cl] && ss[[s]]["k0"] === If[cl["Lambda0"] < 0, 1, 0]]]];
++chk["(f) asm-rev P4: the strings of the definitions data: string s is label s, from its own root (jo = s), basis level k0 = 0 over +2 and 1 over -2", stringsOK[VTDefStrings],
++  ToString[VTDefStrings[[All, {"label", "jo", "nStart", "k0"}]]]];
+ (* e7r (finding assembly A5, coef F4): the coefficient balls name the exact coefficients, and the bundle's exact file is that file *)
+ chk["(a) e7r: the coefficient balls name the certified exact coefficient file (sourceHash " <> StringTake[certExact, 8] <> "...)", Quiet[Get[$dir <> "data/e8-coef.m"]["sourceHash"]] === certExact];
+ chk["(a) e7r: the exact coefficient file of the bundle (../data/e8-coef.m) has sha256 " <> StringTake[certExact, 8] <> "...", FileExistsQ[$dir <> "../data/e8-coef.m"] && sha[$dir <> "../data/e8-coef.m"] === certExact];
+@@ -153,27 +205,32 @@
+ startKeys = {"vt-arith.wl", "vt-core.wl", "vt-events.wl", "vt-wall.wl", "DEF", "vtrack-start.wls", "coef", "defdata"};   (* e7r: defdata *)
+ manOK[rec_, keys_, codeKey_] := AssociationQ[rec] && AssociationQ[Lookup[rec, "manifest", None]] && Sort[Keys[rec["manifest"]]] === Sort[keys] &&
+    AllTrue[keys, rec["manifest"][#] === man[#] &];
+-jobParamsOK[j_] := AssociationQ[j["params"]] && j["params"]["n"] === nPlan && j["params"]["bits"] === bitsPlan;
++jobParamsOK[j_] := AssociationQ[j["params"]] && j["params"]["n"] === nPlan && j["params"]["bits"] === bitsPlan &&
++   KeyExistsQ[j["params"], "swapAt"] && j["params"]["swapAt"] === None;   (* e8s (attack N-S): the CONTROL option swapAt was not used *)
+ (* ================= (b) chain of subintervals ================= *)
+ chainOK[j_] := Module[{s = Lookup[j, "subs", {}]}, ListQ[s] && s =!= {} && s[[1, "t"]] === j["T1"] &&
+     AllTrue[Range[Length[s] - 1], s[[#, "t"]] + s[[#, "rho"]] === s[[# + 1, "t"]] &] && s[[-1, "t"]] + s[[-1, "rho"]] === j["T2"] && j["tReached"] === j["T2"]];
+ (* ================= pieces ================= *)
++(* e8s (start review S-3): the start ends exactly at the classes' and the run-1 track's t0 = 1/10000, with R = 1/5000 *)
++startT0OK[s_] := AssociationQ[s] && s["R"] === 1/5000 && s["tEnd"] === 1/10000;
+ noStart = (startF === "none");
+ st = None;
+-If[! noStart, st = If[FileExistsQ[startF], Get[startF], $Failed];
++If[! noStart, st = If[FileExistsQ[startF], safeGet[startF], $Failed];
+   chk["(f) start regime result present and ok", AssociationQ[st] && TrueQ[st["ok"]], If[AssociationQ[st], "(0, " <> ToString[InputForm[st["tEnd"]]] <> "], checks " <> ToString[st["checks"]], ""]];
+   If[AssociationQ[st],
+    chk["(f) start regime: tEnd = R/2 exactly", st["tEnd"] === st["R"]/2, ToString[InputForm[{st["R"], st["tEnd"]}]]];
++   chk["(f) e8s: the start regime ends at the classes' t0 = 1/10000 exactly (R = 1/5000)", startT0OK[st], ToString[InputForm[{st["R"], st["tEnd"]}]]];
+    chk["(a) start regime bound to the reviewed code and the certified coefficients (manifest)", manOK[st, startKeys, "vtrack-start.wls"], ToString[Lookup[st, "manifest", "none"]]];
+    chk["(a) start regime parameters n = " <> ToString[nStartPlan] <> ", bits = " <> ToString[bitsPlan], AssociationQ[st["params"]] && st["params"]["n"] === nStartPlan && st["params"]["bits"] === bitsPlan,
+     ToString[Lookup[st, "params", "none"]]]]];
+ files = FileNames["result.m", jobDir, 2];
+-jobs = SortBy[Get /@ files, #["T1"] &];
++jobsRaw = safeGet /@ files; chk["(a) attack N3: every job result file is plain data, read without evaluation (e8s2, V-2: and an Association)", AllTrue[jobsRaw, AssociationQ], ToString[Pick[files, AssociationQ /@ jobsRaw, False]]];   (* e8s2 (V-2): was FreeQ[jobsRaw, $Failed]; a file that parsed to other data was dropped *)
++jobs = SortBy[Select[jobsRaw, AssociationQ], #["T1"] &];
+ Print[Length[jobs], " job results: ", Table[{j["T1"], j["T2"], j["mode"], j["status"], N[j["tReached"], 8]}, {j, jobs}]];
+ Do[Module[{lab = "job [" <> ToString[InputForm[j["T1"]]] <> ", " <> ToString[InputForm[j["T2"]]] <> "] " <> ToString[j["mode"]]},
+    chk["(a) " <> lab <> ": CERTIFIED", j["status"] === "CERTIFIED", ToString[{j["status"], j["fail"]}]];
+    chk["(a) " <> lab <> ": bound to the reviewed code and the certified coefficients (manifest)", manOK[j, jobKeys, "vtrack-job.wls"], ToString[Lookup[j, "manifest", "none"]]];
+-   chk["(a) " <> lab <> ": n = " <> ToString[nPlan] <> ", bits = " <> ToString[bitsPlan], jobParamsOK[j], ToString[j["params"]]];
++   chk["(a) " <> lab <> ": n = " <> ToString[nPlan] <> ", bits = " <> ToString[bitsPlan] <> ", no CONTROL option swapAt (e8s)", jobParamsOK[j], ToString[InputForm[j["params"]]]];
+    chk["(b) " <> lab <> ": the certified subintervals chain exactly from T1 to T2 = tReached", chainOK[j], ToString[Length[Lookup[j, "subs", {}]]] <> " subintervals"]], {j, jobs}];
+ (* ================= (c) exact tiling ================= *)
+ pieces = Table[{j["T1"], j["tReached"], j}, {j, jobs}]; If[! noStart && AssociationQ[st], PrependTo[pieces, {0, st["tEnd"], st}]];
+@@ -198,6 +255,10 @@
+ If[Tlow < VTDefCanonFrom < T0,
+   chk["(d) the switch evolve -> fixed is a boundary at t = canonFrom = " <> ToString[InputForm[VTDefCanonFrom]] <> " exactly: jobs ending at or before it evolve, jobs starting at or after it fixed",   (* e8r1: was "5/4" *)
+    MemberQ[bounds[[All, "T"]], VTDefCanonFrom] && AllTrue[jobs, If[#["T2"] <= VTDefCanonFrom, #["mode"] === "evolve", If[#["T1"] >= VTDefCanonFrom, #["mode"] === "fixed", False]] &]]];
++(* asm-rev P5: the lists at T0 are the canonical lists when T0 >= canonFrom (also without a fixed piece), and a full assembly has canonFrom < T0 *)
++endCanonOK[p_] := If[T0 >= VTDefCanonFrom, AssociationQ[p] && p["endBends"] === canon, True];
++chk["(d) asm-rev P5: the end lists at T0 are the canonical lists when T0 >= canonFrom = " <> ToString[InputForm[VTDefCanonFrom]] <> "; a full assembly needs canonFrom < T0",
++  pieces =!= {} && endCanonOK[pieces[[-1, 3]]] && (noStart || T0 =!= 6 || VTDefCanonFrom < T0)];
+ (* ================= (e) events ================= *)
+ evs = Flatten[Table[Map[Append[#, <|"job" -> {j["T1"], j["T2"]}, "mode" -> j["mode"]|>] &, j["events"]], {j, jobs}], 1];
+ sa = SortBy[Select[evs, #["type"] === "sameArg" &], #["tlo"] &];
+@@ -212,6 +273,13 @@
+ chk["(e) the certified same-argument events are pairwise disjoint in time (their order is certified)", disjointOK[sa], ToString[Length[sa]] <> " events"];
+ chk["(e) the certified string events of each string are pairwise disjoint in time", AllTrue[VTDefLabels, disjointOK[Select[se, Function[e, e["string"] === #]]] &]];
+ chk["(e) no string event in a fixed piece", ! AnyTrue[se, #["mode"] === "fixed" &]];
++chk["(e) attack N1: every string event names one of the strings (VTDefLabels), so none escapes the replay and the per-string checks", AllTrue[se, MemberQ[VTDefLabels, Lookup[#, "string", None]] &]];
++ctl["(h) e8s (attack N3): a result text that is code (an assignment before the data) is read as data", AssociationQ[safeParse["nfail = 0; <|\"status\" -> \"CERTIFIED\"|>"]]];
++ctl["(h) e8s2 (V-1, R-1): a result text whose data hide linear box syntax (a harmless box constructor, which the parser evaluates) is read as data", AssociationQ[safeParse["<|\"status\" -> \\!\\(\\*RowBox[{\"1\"}]\\)|>"]]];
++ctl["(h) e8s2 (V-1): the same linear syntax as its private-use characters (no backslash; what a UTF-8 decoding would give) is read as data", AssociationQ[safeParse["<|\"status\" -> \!\(\*RowBox[{\"1\"}]\)|>"]]];
++ctl["(h) e8s2: a result text with a symbol of another context whose name is a data head (e8s2ctl`List) is read as data", AssociationQ[safeParse["<|\"status\" -> e8s2ctl`List[1]|>"]]];
++ctl["(h) e8s2 (V-2): the job result files with one file that parses to a List added are all Associations", AllTrue[Append[jobsRaw, safeParse["{1, 2}"]], AssociationQ]];
++ctl["(h) attack N1: the string events with an insert of string \"7\" added", AllTrue[Append[se, <|"type" -> "insert", "string" -> "7"|>], MemberQ[VTDefLabels, Lookup[#, "string", None]] &]];
+ (* e7r (findings assembly A6, A7): every recorded event is of a known type; every event enclosure lies inside its piece (exact) *)
+ knownTypes = {"sameArg", "insert", "release", "farSwitch", "translateGroup"};   (* rT: translateGroup *)
+ typesOK[l_] := AllTrue[l, MemberQ[knownTypes, #["type"]] &];
+@@ -273,26 +341,37 @@
+ tTriples[gr_] := Module[{sp = SelectFirst[VTDefStrings, #["label"] === gr["string"] &, None], vIds},
+    vIds = Join[{{sp["jo"], sp["nStart"]}}, gr["bendsBefore"][[All, 1]], {"far"}];
+    Table[{vIds[[gr["edges"][[i]]]], vIds[[gr["edges"][[i]] + 1]], gr["obstacle"][[i]]}, {i, Length[gr["edges"]]}]];
+-translateRuleOK[gr_] := Catch[Module[{sp, k, nb, ed, obs, sd, sh, rv, enc, r, trip, rel},
++(* e8s (MINOR-1): translateRuleWhy returns "ok" or the FAILING CONDITION: "record" (type, members, keys of the two-label rule, string,
++   bendsBefore), "lengths", "edges" (ascending, none the last edge), "lifts", "degenerate" (an end repeated, or the obstacle an end of its edge),
++   "rep", "relation" (a member that is no 2 pi i-shifted copy of the representative or of its reversal), "recorded" (the recorded shift or
++   reversal flag differs from the recomputed relation, or the representative is not {0, False}), "sides", "enclosure", "ends", "thull" (P1).
++   The check (e) rT uses translateRuleOK = (translateRuleWhy === "ok"), exactly the conditions of before plus P1. *)
++translateRuleWhy[gr_] := Catch[Module[{sp, k, nb, ed, obs, sd, sh, rv, enc, r, trip, rel},
+     sp = SelectFirst[VTDefStrings, #["label"] === Lookup[gr, "string", None] &, None];
+     If[sp === None || Lookup[gr, "type", None] =!= "translateGroup" || ! IntegerQ[Lookup[gr, "members", None]] || gr["members"] < 2 ||
+-      AnyTrue[{"simultaneous", "twoLabel", "kInt", "edge"}, KeyExistsQ[gr, #] &] || ! ListQ[Lookup[gr, "bendsBefore", None]], Throw[False, "tRule"]];
++      AnyTrue[{"simultaneous", "twoLabel", "kInt", "edge"}, KeyExistsQ[gr, #] &] || ! ListQ[Lookup[gr, "bendsBefore", None]], Throw["record", "tRule"]];
+     k = gr["members"]; {ed, obs, sd, sh, rv, enc} = Lookup[gr, {"edges", "obstacle", "side", "shift", "reversed", "tMembers"}, None];
+-    If[! AllTrue[{ed, obs, sd, sh, rv, enc}, ListQ[#] && Length[#] === k &], Throw[False, "tRule"]];
++    If[! AllTrue[{ed, obs, sd, sh, rv, enc}, ListQ[#] && Length[#] === k &], Throw["lengths", "tRule"]];
+     nb = Length[gr["bendsBefore"]];
+     (* T1: ascending (so pairwise different) edges, none the last edge nb + 1 (it ends at the far end) *)
+-    If[! (AllTrue[ed, IntegerQ] && AllTrue[Range[k - 1], ed[[#]] < ed[[# + 1]] &] && 1 <= ed[[1]] && ed[[-1]] <= nb), Throw[False, "tRule"]];
++    If[! (AllTrue[ed, IntegerQ] && AllTrue[Range[k - 1], ed[[#]] < ed[[# + 1]] &] && 1 <= ed[[1]] && ed[[-1]] <= nb), Throw["edges", "tRule"]];
+     trip = tTriples[gr];
+-    If[! (AllTrue[Flatten[trip, 1], MatchQ[#, {_Integer, _Integer}] &] && AllTrue[trip, DuplicateFreeQ]), Throw[False, "tRule"]];
+-    r = Lookup[gr, "rep", None]; If[! (IntegerQ[r] && 1 <= r <= k), Throw[False, "tRule"]];
++    If[! AllTrue[Flatten[trip, 1], MatchQ[#, {_Integer, _Integer}] &], Throw["lifts", "tRule"]];
++    If[! AllTrue[trip, DuplicateFreeQ], Throw["degenerate", "tRule"]];
++    r = Lookup[gr, "rep", None]; If[! (IntegerQ[r] && 1 <= r <= k), Throw["rep", "tRule"]];
+     rel = Table[tRel[trip[[i]], trip[[r]]], {i, k}];
+-    If[MemberQ[rel, None] || rel[[All, 1]] =!= sh || rel[[All, 2]] =!= rv || sh[[r]] =!= 0 || rv[[r]] =!= False, Throw[False, "tRule"]];
++    If[MemberQ[rel, None], Throw["relation", "tRule"]];
++    If[rel[[All, 1]] =!= sh || rel[[All, 2]] =!= rv || sh[[r]] =!= 0 || rv[[r]] =!= False, Throw["recorded", "tRule"]];
+     (* the predicted sides *)
+-    If[! (MemberQ[{1, -1}, sd[[r]]] && sd === Table[If[rv[[i]], -sd[[r]], sd[[r]]], {i, k}]), Throw[False, "tRule"]];
++    If[! (MemberQ[{1, -1}, sd[[r]]] && sd === Table[If[rv[[i]], -sd[[r]], sd[[r]]], {i, k}]), Throw["sides", "tRule"]];
+     (* the enclosure: [tlo, thi] = the intersection of the member enclosures, non-empty; every member enclosure meets the representative's *)
+     If[! (AllTrue[enc, MatchQ[#, {_Integer | _Rational, _Integer | _Rational}] && #[[1]] <= #[[2]] &] && AllTrue[enc, #[[1]] <= enc[[r, 2]] && #[[2]] >= enc[[r, 1]] &] &&
+-       gr["tlo"] === Max[enc[[All, 1]]] && gr["thi"] === Min[enc[[All, 2]]] && TrueQ[gr["tlo"] <= gr["thi"]]), Throw[False, "tRule"]];
+-    True], "tRule"];
++       gr["tlo"] === Max[enc[[All, 1]]] && gr["thi"] === Min[enc[[All, 2]]] && TrueQ[gr["tlo"] <= gr["thi"]]), Throw["enclosure", "tRule"]];
++    (* asm-rev P1: the recorded per-member ends and the hull in t are the recomputed ones (R_E8 must read only checked fields) *)
++    If[Lookup[gr, "ends", None] =!= trip[[All, 1 ;; 2]], Throw["ends", "tRule"]];
++    If[Lookup[gr, "thull", None] =!= {Min[enc[[All, 1]]], Max[enc[[All, 2]]]}, Throw["thull", "tRule"]];
++    "ok"], "tRule"];
++translateRuleOK[gr_] := translateRuleWhy[gr] === "ok";   (* e8s *)
+ chk["(e) rT: every rule-T group (translateGroup) obeys T1 recomputed exactly from its ids and bendsBefore (pairwise different edges, no far end, each member a 2 pi i-shifted copy of the representative or of its reversal with the recorded shift and flag), the predicted sides, and its enclosure = the intersection of its members'",
+   AllTrue[tgrp, translateRuleOK], ToString[Length[tgrp]] <> " rule-T groups, members " <> ToString[Lookup[tgrp, "members", {}]] <> ", shifts " <> ToString[Lookup[tgrp, "shift", {}]]];
+ (* rT, the FAR-END TIE, option (a) of the user's decision: the tie above (farOK) applies to the two-label one-edge groups (key "simultaneous")
+@@ -374,7 +453,7 @@
+    thr["manifest"]["exactCoef"] === certExact && thr["manifest"]["defdata"] === man["defdata"] && thr["manifest"]["orbits"] === certOrbits &&
+    thr["manifest"]["weights"] === certWeights && Lookup[thr["manifest"], "groupDataScripts", None] === certGroup;   (* e7r; e8: the weight module of the exact local model; e8r1: and the group data it read *)
+ If[! noStart,
+-  th = If[KeyExistsQ[aopt, "theory"] && FileExistsQ[aopt["theory"]], Get[aopt["theory"]], None];
++  th = If[KeyExistsQ[aopt, "theory"] && FileExistsQ[aopt["theory"]], safeGet[aopt["theory"]], None];
+   chk["(f) start-theory result: hypotheses A1-A3 exact, the exact local model and edge polynomial, labels identified rigorously (part B), bound to this START (sha256), to the pinned code and to the pinned exact coefficients, defdata, orbits and weight module (e8) and both copies of the group data (e8r1)",
+    theoryOK[th, sha[startF]], If[AssociationQ[th], ToString[{th["checks"], th["labelsOK"], th["startSha"]}], "no theory=<file> given"]]];
+ If[! noStart && AssociationQ[st],   (* e7r (finding assembly A10) *)
+@@ -427,24 +506,28 @@
+   ctl["(h) e7r: the group rule with an obstacle of a third label appended to a group", groupRuleOK[Append[grp[[1]], <|"obstacle" -> Append[grp[[1]]["obstacle"], {First[Complement[Range[nLab], grp[[1]]["twoLabel"]]], 0}],
+      "side" -> Append[grp[[1]]["side"], 1], "kInt" -> Append[grp[[1]]["kInt"], 1], "simultaneous" -> grp[[1]]["simultaneous"] + 1|>]]]];
+ (* rT: controls of the rule-T re-check and of its replay, on the first rule-T group (each must be refused) *)
++(* e8s2 (reattack R-N2): these controls presume that the first rule-T group is honest; if it is already corrupted, a control may be refused
++   by another condition than its target and then counts as a FAIL: a corrupted group only ADDS FAIL lines, it cannot remove one *)
+ If[tgrp =!= {},
+   Module[{g = tgrp[[1]], i2, nbG, ne, third, mem, srt, jj, p},
+    i2 = If[g["rep"] == 1, 2, 1];   (* a member other than the representative *)
+-   ctl["(h) rT: a rule-T group with the shift of a non-representative member changed by 1", translateRuleOK[Append[g, "shift" -> MapAt[# + 1 &, g["shift"], i2]]]];
+-   ctl["(h) rT: a rule-T group with its first two edges exchanged (a permuted edge list)", translateRuleOK[Append[g, "edges" -> Permute[g["edges"], Cycles[{{1, 2}}]]]]];
+-   ctl["(h) rT: a rule-T group with the side of a non-representative member flipped", translateRuleOK[Append[g, "side" -> MapAt[-# &, g["side"], i2]]]];
+-   ctl["(h) rT: a rule-T group with the reversal flag of a non-representative member flipped", translateRuleOK[Append[g, "reversed" -> MapAt[! # &, g["reversed"], i2]]]];
+-   ctl["(h) rT: a rule-T group with the lift of a non-representative member's obstacle changed by 1", translateRuleOK[Append[g, "obstacle" -> MapAt[{#[[1]], #[[2]] + 1} &, g["obstacle"], i2]]]];
+-   ctl["(h) rT: a rule-T group carrying the two-label key \"simultaneous\"", translateRuleOK[Append[g, "simultaneous" -> g["members"]]]];
++   ctlWhy["(h) rT: a rule-T group with the shift of a non-representative member changed by 1", translateRuleWhy[Append[g, "shift" -> MapAt[# + 1 &, g["shift"], i2]]], "recorded"];
++   ctlWhy["(h) rT: a rule-T group with its first two edges exchanged (a permuted edge list)", translateRuleWhy[Append[g, "edges" -> Permute[g["edges"], Cycles[{{1, 2}}]]]], "edges"];
++   ctlWhy["(h) rT: a rule-T group with the side of a non-representative member flipped", translateRuleWhy[Append[g, "side" -> MapAt[-# &, g["side"], i2]]], "sides"];
++   ctlWhy["(h) rT: a rule-T group with the reversal flag of a non-representative member flipped", translateRuleWhy[Append[g, "reversed" -> MapAt[! # &, g["reversed"], i2]]], "recorded"];
++   ctlWhy["(h) rT: a rule-T group with the lift of a non-representative member's obstacle changed by 1", translateRuleWhy[Append[g, "obstacle" -> MapAt[{#[[1]], #[[2]] + 1} &, g["obstacle"], i2]]], "relation"];
++   ctlWhy["(h) rT: a rule-T group carrying the two-label key \"simultaneous\"", translateRuleWhy[Append[g, "simultaneous" -> g["members"]]], "record"];
++   ctlWhy["(h) asm-rev P1: a rule-T group with a member's recorded edge ends changed (lift + 1)", translateRuleWhy[Append[g, "ends" -> MapAt[# + {0, 1} &, g["ends"], {i2, 1}]]], "ends"];
++   ctlWhy["(h) asm-rev P1: a rule-T group with its recorded hull in t changed", translateRuleWhy[Append[g, "thull" -> {g["thull"][[1]], g["thull"][[2]] + 1}]], "thull"];
+    nbG = Length[g["bendsBefore"]]; ne = SelectFirst[Range[nbG], ! MemberQ[g["edges"], #] &, None];
+    third = SelectFirst[Range[nLab], ! MemberQ[Union[Flatten[tTriples[g][[All, All, 1]]]], #] &, None];
+    If[ne =!= None && third =!= None,
+     mem = Append[Transpose[{g["edges"], g["obstacle"], g["side"], g["shift"], g["reversed"], g["tMembers"], Range[g["members"]]}],
+-      {ne, {third, 0}, g["side"][[g["rep"]]], 0, False, g["tMembers"][[g["rep"]]], 0}];
++      {ne, {third, 100}, g["side"][[g["rep"]]], 0, False, g["tMembers"][[g["rep"]]], 0}];   (* e8s (MINOR-1): lift 100 is never an end of the edge (was {third, 0}) *)
+     srt = SortBy[mem, First];
+-    ctl["(h) rT: a rule-T group with an extra member on the free edge " <> ToString[ne] <> " whose obstacle has a third label (" <> VTDefLabels[[third]] <> ")",
+-     translateRuleOK[Join[g, <|"edges" -> srt[[All, 1]], "obstacle" -> srt[[All, 2]], "side" -> srt[[All, 3]], "shift" -> srt[[All, 4]], "reversed" -> srt[[All, 5]],
+-        "tMembers" -> srt[[All, 6]], "members" -> g["members"] + 1, "rep" -> First[FirstPosition[srt[[All, 7]], g["rep"], {1}, {1}]]|>]]]];
++    ctlWhy["(h) rT: a rule-T group with an extra member on the free edge " <> ToString[ne] <> " whose obstacle " <> VTDefLabels[[third]] <> ":100 has a third label (not an end of its edge)",
++     translateRuleWhy[Join[g, <|"edges" -> srt[[All, 1]], "obstacle" -> srt[[All, 2]], "side" -> srt[[All, 3]], "shift" -> srt[[All, 4]], "reversed" -> srt[[All, 5]],
++        "tMembers" -> srt[[All, 6]], "members" -> g["members"] + 1, "rep" -> First[FirstPosition[srt[[All, 7]], g["rep"], {1}, {1}]]|>]], "relation"]];
+    jj = SelectFirst[jobs, {#["T1"], #["T2"]} === g["job"] &, None];   (* the job that recorded g *)
+    If[jj =!= None,
+     p = First[FirstPosition[jj["events"], ev_ /; ev["type"] === "translateGroup" && ev["tlo"] === g["tlo"] && ev["string"] === g["string"], {0}, {1}, Heads -> False]];
+@@ -468,17 +551,23 @@
+   ctl["(h) e7r: the first job without the key defdata (the port's manifest)", manOK[Append[jobs[[1]], "manifest" -> KeyDrop[jobs[[1]]["manifest"], "defdata"]], jobKeys, "vtrack-job.wls"]]];
+ If[AssociationQ[st] && AssociationQ[Lookup[st, "manifest", None]],
+   ctl["(h) e7r: the start regime with another defdata (manifest key defdata)", manOK[Append[st, "manifest" -> Append[st["manifest"], "defdata" -> "0000"]], startKeys, "vtrack-start.wls"]]];
++If[AssociationQ[st], ctl["(h) e8s (S-3): the start regime ending at 1/20000 (R = 1/10000; tEnd = R/2 still holds)", startT0OK[Append[st, <|"R" -> 1/10000, "tEnd" -> 1/20000|>]]]];
++If[jobs =!= {}, ctl["(h) e8s (N-S): the first job run with the CONTROL option swapAt", jobParamsOK[Append[jobs[[1]], "params" -> Append[jobs[[1]]["params"], "swapAt" -> {1/1000, 1, 2}]]]]];
++ctl["(h) asm-rev P4: string 5 starting from the root of 4' (jo 8 -> 7: E7 attack A1)", stringsOK[ReplacePart[VTDefStrings, 8 -> Append[VTDefStrings[[8]], "jo" -> 7]]]];
++ctl["(h) asm-rev P4: string 1 at level 1 (k0 0 -> 1)", stringsOK[ReplacePart[VTDefStrings, 1 -> Append[VTDefStrings[[1]], "k0" -> 1]]]];
++If[pieces =!= {} && T0 >= VTDefCanonFrom, ctl["(h) asm-rev P5: the last piece ending with a bend added to the canonical list of string 1",
++   endCanonOK[Append[pieces[[-1, 3]], "endBends" -> ReplacePart[canon, 1 -> Append[canon[[1]], {{4, 1}, 1}]]]]]];
+ (* ================= certificate ================= *)
+ chk["(a) the files next to this script are the ones hashed at its start (no change during the assembly)", manNow[] === man];
+-certified = (nfail == 0) && ! allowSynth;   (* e8: a run with allowSynthetic=1 is a TEST, never a certificate *)
++certified = (nfail == 0) && ! allowSynth; partial = noStart || T0 =!= 6;   (* asm-rev P2 *)   (* e8: a run with allowSynthetic=1 is a TEST, never a certificate *)
+ Put[<|"certified" -> certified, "checks" -> {npass, nfail}, "controls" -> {nctlOK, nctl}, "manifest" -> man, "range" -> {Tlow, T0},
+    "pieces" -> Table[{p[[1]], p[[2]], Lookup[p[[3]], "mode", "start"]}, {p, pieces}], "sameArg" -> sa, "strings" -> se,
+    "bendsAt" -> Table[{b["T"], b["b"]["startBends"]}, {b, bounds}], "link" -> link, "theory" -> If[AssociationQ[th], KeyTake[th, {"checks", "labelsOK", "startSha"}], None],
+    "farSwitch" -> fsw, "inputs" -> <|"start" -> If[noStart, None, sha[startF]], "theory" -> If[KeyExistsQ[aopt, "theory"] && FileExistsQ[aopt["theory"]], sha[aopt["theory"]], None],
+      "jobs" -> Table[{StringReplace[FileNameTake[f, -2], "\\" -> "/"], sha[f]}, {f, files}]|>,   (* e7r (finding assembly A9): the far switches and the input files *)
+-   "synthetic" -> TrueQ[VTDefSynthetic], "testOnly" -> allowSynth, "version" -> "tracker-v3-e8"|>, outF];   (* e8: synthetic, testOnly, version *)
++   "synthetic" -> TrueQ[VTDefSynthetic], "testOnly" -> allowSynth, "partial" -> partial, "version" -> "tracker-v3-e8"|>, outF];   (* e8: synthetic, testOnly, version *)
+ Print["\nsummary: checks passed ", npass, ", failed ", nfail, "; controls refused ", nctlOK, " of ", nctl, ";  ", Round[AbsoluteTime[] - t00], " s"];
+-Print[Which[certified, "CERTIFIED: " <> If[noStart, "[" <> ToString[InputForm[Tlow]], "(0"] <> ", " <> ToString[InputForm[T0]] <> "] (partial assembly: " <> ToString[noStart] <> ")",
++Print[Which[certified, "CERTIFIED: " <> If[noStart, "[" <> ToString[InputForm[Tlow]], "(0"] <> ", " <> ToString[InputForm[T0]] <> "] (partial assembly: " <> ToString[partial] <> ")",
+    allowSynth && nfail == 0, "TEST ONLY (synthetic classes): every check passed on " <> If[noStart, "[" <> ToString[InputForm[Tlow]], "(0"] <> ", " <> ToString[InputForm[T0]] <> "] -- NOT A CERTIFICATE",
+    True, "NOT CERTIFIED"]];   (* e8 *)
+ If[! certified, Exit[1]];
+
+----- work/route2e8/cert8/tracker/e8-start-theory.wls
+--- frozen/e8-track/work/route2e8/cert8/tracker/e8-start-theory.wls	2026-10-11 09:48:03.000000000 +0100
++++ synth/e8-track/work/route2e8/cert8/tracker/e8-start-theory.wls	2026-10-11 18:00:06.414938400 +0100
+@@ -43,6 +43,25 @@
+    e8r1 (fix round 1, 10 Oct 2026, review-tracker-r1 MINOR-5): the weight module e8weights.wl reads the group data from scripts/data/e8/; the
+    manifest now records that copy too (key "groupDataScripts", pinned by the assembler as the group data), and a check requires it to be the
+    same file as data/e8-group-data.m read here (sha256; control: the orbits file is told apart). *)
++(* e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s"):
++   (A3) start review S-1: the calibration at omega_j^vee/100 (kept) uses points that need no reflection and never put the affine node 0 in J,
++        while the cluster points use the reflection loop, the affine reflection s_0 and the isolated-node path of weylOrder.  Added: (i) a
++        calibration WITHOUT Bourbaki on the whole of T[2] = (1/2)Z^8/Z^8 (q-coordinates; Q^vee = Z^8 since Cart is unimodular): W acts by
++        s_j(q) = q - q_j Cart_j mod Z^8, the orbits (1, 120, 135) are found by brute force, and the alcove code must give |W_J| = |W|/|orbit| at
++        all 256 points (253 need reflections, 255 put node 0 in J); control: every orbit size + 1; (ii) -omega_7^vee/2 -> 120 and
++        -omega_1^vee/2 -> 135, both moved by reflections, both with node 0 in J; (iii) the alcove point of x0(+-2) is exactly -x0(+-2) with
++        J = {0, 2, 4, 6, 8} resp. {1, 3, 5, 7}, and -1 is in W(E8) (the reflections in 8 mutually orthogonal roots multiply to -Id), which is
++        the short proof of |W_x0| = 32, 16 (walls through -x0 pairwise non-adjacent in the extended diagram); controls: the alcove code
++        WITHOUT s_0 on T[2], 7 of the 8 reflections, the alcove point = x0 itself.  The identity control is kept (it is trivially refused).
++   S-4: the output records the COMPUTED orders (was the literal {32, 16}).
++   attack N3: START is read WITHOUT evaluation (safeGet: one expression of data heads and data atoms), with a check and a control. *)
++(* e8s2 (fix round 2 of the synthesis, 11 Oct 2026; every change marked "e8s2"; the round-1 file is kept as e8-start-theory-body.wls.s1):
++   re-review V-1 / reattack R-1, R-N3 (MAJOR): the round-1 reader ran code written in linear box syntax while it parsed (see the assembler's
++   e8s2 note); the reader is now the assembler's e8s2 reader (bytes; printable ASCII; no backslash but an escaped one, FormalZ, FormalV;
++   System` data symbols by full name), with three controls (linear syntax, its private-use form, a foreign-context symbol);
++   re-review V-3: a control counts as refused only when its value is exactly False (was: not True), as in the assembler since e8s;
++   the result is written with $CharacterEncoding = "PrintableASCII" (it holds FormalZ; Stanage's kernels default to UTF-8, and the e8s2
++   reader of the assembler refuses any non-ASCII byte). *)
+ t00 = AbsoluteTime[];
+ $dir = DirectoryName[$ScriptCommandLine[[1]]];
+ args = Rest[$ScriptCommandLine];
+@@ -50,6 +69,17 @@
+ If[! (KeyExistsQ[opt, "START"] && FileExistsQ[opt["START"]]), Print["usage: e8-start-theory.wls START=<vtrack-start output> [out=<file>]"]; Exit[2]];
+ outF = Lookup[opt, "out", StringDrop[opt["START"], -2] <> "-theory.m"];
+ sha[f_] := FileHash[f, "SHA256", All, "HexString"];
++(* e8s (attack N3): a result file is DATA; read it without evaluation (the assembler's safeGet, with the parse on a string) *)
++(* e8s2 (re-review V-1, reattack R-1, R-N3): the parse itself runs code written in linear box syntax, so the TEXT is screened first: (1) printable
++   ASCII, tab, LF, CR only; (2) no backslash but an escaped one or \[FormalZ], \[FormalV]; (3) after the parse, System` data symbols only, by
++   full name; the file is read as bytes (no decoding).  The same lines as the assembler's reader. *)
++safeAllowed = {"HoldComplete", "List", "Association", "Rule", "Times", "Plus", "Power", "Rational", "Complex", "DirectedInfinity", "True", "False", "None", "Null", "I", "Infinity", SymbolName[\[FormalZ]], SymbolName[\[FormalV]]};
++safeFull = Map["System`" <> # &, safeAllowed]; safeCodes = Join[{9, 10, 13}, Range[32, 126]];   (* e8s2 *)
++safeParse[s0_] := Module[{s = s0, h}, If[! StringQ[s], Return[$Failed, Module]]; s = StringTrim[StringReplace[s, {"\\\r\n" -> "", "\\\n" -> "", "\r\n" -> "\n"}]];
++   If[! SubsetQ[safeCodes, Union[ToCharacterCode[s]]] || StringContainsQ[StringReplace[s, {"\\\\" -> "", "\\[FormalZ]" -> "", "\\[FormalV]" -> ""}], "\\"], Return[$Failed, Module]];   (* e8s2 (1), (2): before the parse *)
++   h = Quiet[Check[ToExpression[s, InputForm, HoldComplete], $Failed]]; If[! MatchQ[h, HoldComplete[_]], Return[$Failed, Module]];
++   If[! SubsetQ[safeFull, Union[Cases[h, x_Symbol :> Context[Unevaluated[x]] <> SymbolName[Unevaluated[x]], {0, Infinity}, Heads -> True]]], Return[$Failed, Module]]; ReleaseHold[h]];   (* e8s2 (3): full names *)
++safeGet[f_] := Module[{b = Quiet[Check[BinaryReadList[f, "Byte"], $Failed]]}, If[ListQ[b], safeParse[FromCharacterCode[b]], $Failed]];   (* e8s2: the bytes, not ReadString *)
+ gdFile = $dir <> "data/e8-group-data.m"; orbFile = Global`TCProj <> "/scripts/data/e8/e8-orbits.m"; exFile = Global`TCWork <> "/route2e8/cert8/data/e8-coef.m";
+ defdataFile = $dir <> "data/e8-defdata.m"; wFile = Global`TCWork <> "/route2e8/coef/e8weights.wl";
+ gdsFile = Global`TCProj <> "/scripts/data/e8/e8-group-data.m";   (* e8r1: the copy of the group data read by e8weights.wl *)
+@@ -59,7 +89,7 @@
+ Get[$dir <> "vt-arith.wl"];
+ $VTBits = 300;
+ npass = 0; nfail = 0; chk[name_, ok_, info_: ""] := (If[TrueQ[ok], npass++; Print["PASS  ", name, "  ", info], nfail++; Print["FAIL  ", name, "  ", info]]);
+-ctl[name_, ok_, info_: ""] := chk["CONTROL (must be False): " <> name, ! TrueQ[ok], info];
++ctl[name_, ok_, info_: ""] := chk["CONTROL (must be False): " <> name, ok === False, info];   (* e8s2 (V-3): refused = exactly False (was ! TrueQ[ok]) *)
+ tm[] := "   [" <> ToString[Round[AbsoluteTime[] - t00, 0.1]] <> " s]";
+ gd = Get[gdFile];
+ cart = "Cart" /. gd; marks = "marks" /. gd; pos = "posRoots" /. gd; roots = Join[pos, -pos]; irrNames = "irrNames" /. gd; cinv = Inverse[cart];
+@@ -189,6 +219,38 @@
+       TrueQ[s["ok"]] && WE8/s["order"] == sizes[j] == gen[j], ToString[WE8/s["order"]]]], {j, {7, 1, 6, 8}}];
+   ctl["(A3) e8 calibration: |W|/|W_J| at 2 pi i omega_7^vee/100 = 2160 (the size of another orbit)", WE8/stabInfo[UnitVector[8, 7]/100]["order"] == 2160];
+   ctl["(A3) e8: the stabiliser of the identity is (Z/2)^5", stabInfo[ConstantArray[0, 8]]["order"] == 32]];
++(* e8s (start review S-1): the calibration of the code path of the cluster points (header) *)
++Module[{pts, w2, perms, lab, new, it = 0, cnt, size, res, nMoved, nNode0, a, b, orth = {}, refl, prod, toAlcoveNoS0, stabNoS0},
++  pts = Tuples[{0, 1}, 8]; w2 = 2^Range[7, 0, -1];
++  perms = Table[Mod[pts - Outer[Times, pts[[All, j]], cart[[j]]], 2] . w2 + 1, {j, 8}];
++  chk["e8s (A3) T[2]: Cart is unimodular (Q^vee = Z^8 in q-coordinates) and every simple reflection is an involutive permutation of T[2]",
++   Det[cart] == 1 && AllTrue[perms, Sort[#] === Range[256] && #[[#]] === Range[256] &]];
++  lab = Range[256];
++  While[it < 1000, it++; new = lab; Do[new = (new + new[[p]] - Abs[new - new[[p]]])/2, {p, perms}]; If[new === lab, Break[]]; lab = new];
++  cnt = Association[Rule @@@ Tally[lab]]; size = Lookup[cnt, lab];
++  res = Table[Module[{s = stabInfo[pts[[k]]/2]}, TrueQ[s["ok"]] && s["order"] == WE8/size[[k]]], {k, 256}];
++  nMoved = Count[Table[toAlcove[pts[[k]]/2] =!= pts[[k]]/2, {k, 256}], True]; nNode0 = Count[Table[MemberQ[Lookup[stabInfo[pts[[k]]/2], "J", {}], 0], {k, 256}], True];
++  chk["e8s (A3) calibration WITHOUT Bourbaki on T[2]: the W-orbits (brute force) have sizes 1, 120, 135, and the alcove code gives |W_J| = |W|/|orbit| at all 256 points (" <>
++     ToString[nMoved] <> " moved by reflections, " <> ToString[nNode0] <> " with the affine node 0 in J)",
++   Sort[Values[cnt]] === {1, 120, 135} && AllTrue[res, TrueQ] && nMoved > 200 && nNode0 > 200, ToString[Sort[Values[cnt]]]];
++  ctl["e8s (A3) the T[2] calibration with every orbit size + 1", AllTrue[Table[Module[{s = stabInfo[pts[[k]]/2]}, TrueQ[s["ok"]] && s["order"] == WE8/(size[[k]] + 1)], {k, 256}], TrueQ]];
++  toAlcoveNoS0[q0_] := Module[{q = q0, i2 = 0, j}, While[i2 < 100000, i2++; j = SelectFirst[Range[8], q[[#]] < 0 &, 0]; If[j > 0, q = q - q[[j]] cart[[j]], Break[]]]; q];
++  stabNoS0[q_] := Module[{qa = toAlcoveNoS0[q], J}, If[! inAlcoveQ[qa], Return[<|"ok" -> False|>, Module]]; J = wallsThrough[qa]; <|"ok" -> True, "order" -> weylOrder[J]|>];
++  ctl["e8s (A3) the alcove code WITHOUT the affine reflection s_0 reproduces the T[2] calibration", AllTrue[Table[Module[{s = stabNoS0[pts[[k]]/2]}, TrueQ[s["ok"]] && s["order"] == WE8/size[[k]]], {k, 256}], TrueQ]];
++  a = stabInfo[-UnitVector[8, 7]/2]; b = stabInfo[-UnitVector[8, 1]/2];
++  chk["e8s (A3) calibration on the code path of the cluster points: -omega_7^vee/2 -> |W|/|W_J| = 120 and -omega_1^vee/2 -> 135, both moved by reflections, both with the affine node 0 in J",
++   TrueQ[a["ok"]] && TrueQ[b["ok"]] && WE8/a["order"] == 120 && WE8/b["order"] == 135 && MemberQ[a["J"], 0] && MemberQ[b["J"], 0] &&
++    toAlcove[-UnitVector[8, 7]/2] =!= -UnitVector[8, 7]/2 && toAlcove[-UnitVector[8, 1]/2] =!= -UnitVector[8, 1]/2, ToString[{WE8/a["order"], a["J"], WE8/b["order"], b["J"]}]];
++  Do[If[AllTrue[orth, # . cart . r == 0 &], AppendTo[orth, r]], {r, pos}];
++  refl[bb_] := IdentityMatrix[8] - Outer[Times, cart . bb, bb];
++  prod = Dot @@ (refl /@ orth);
++  chk["e8s (A3) -1 is in W(E8): 8 mutually orthogonal roots whose reflections (q -> q - (beta.q) Cart.beta) multiply to -Id, exactly",
++   Length[orth] == 8 && prod === -IdentityMatrix[8] && AllTrue[orth, refl[#] . refl[#] === IdentityMatrix[8] &]];
++  ctl["e8s (A3) the reflections of only 7 of these roots multiply to -Id", Dot @@ (refl /@ Most[orth]) === -IdentityMatrix[8]];
++  chk["e8s (A3) the alcove point of x0(+2) is -x0(+2) with J = {0, 2, 4, 6, 8} and that of x0(-2) is -x0(-2) with J = {1, 3, 5, 7}: with -1 in W this is the short proof of |W_x0| = 32, 16 (J pairwise non-adjacent)",
++   stabInfo[q0p]["alcovePoint"] === -q0p && stabInfo[q0m]["alcovePoint"] === -q0m && stabInfo[q0p]["J"] === {0, 2, 4, 6, 8} && stabInfo[q0m]["J"] === {1, 3, 5, 7} &&
++    TrueQ[stabInfo[q0p]["orthogonal"]] && TrueQ[stabInfo[q0m]["orthogonal"]]];
++  ctl["e8s (A3) the alcove point of x0(+2) is x0(+2) itself", stabInfo[q0p]["alcovePoint"] === q0p]];
+ Print["  exact part (A): ", tm[]];
+ (* ---------------- (C) the exact start vanishing on the exact coefficients ---------------- *)
+ ex = Get[exFile]; coords = ex["coords"]; Kx = ex["K"];
+@@ -261,7 +323,12 @@
+   Max[Table[Abs[N[slopeBalls[labels[[b]]][[1]], 30] - defd["slopes"][[b]]]/Abs[defd["slopes"][[b]]], {b, 9}]] < 10^-20];
+ (* ---------------- LABELS: the certified V_b(0) against the exact slopes ---------------- *)
+ labelsOK = False;
+-Module[{st = Get[opt["START"]], V, idQ, clOf},
++chk["e8s (attack N3): the START file is plain data (read without evaluation)", AssociationQ[safeGet[opt["START"]]]];
++ctl["e8s (attack N3): a START text that is code (an assignment before the data) is read as data", AssociationQ[safeParse["npass = 0; <|\"slopes\" -> {}|>"]]];
++ctl["e8s2 (V-1, R-N3): a START text whose data hide linear box syntax (a harmless box constructor, which the parser evaluates) is read as data", AssociationQ[safeParse["<|\"slopes\" -> \\!\\(\\*RowBox[{\"1\"}]\\)|>"]]];
++ctl["e8s2 (V-1): the same linear syntax as its private-use characters (no backslash; what a UTF-8 decoding would give) is read as data", AssociationQ[safeParse["<|\"slopes\" -> \!\(\*RowBox[{\"1\"}]\)|>"]]];
++ctl["e8s2: a START text with a symbol of another context whose name is a data head (e8s2ctl`List) is read as data", AssociationQ[safeParse["<|\"slopes\" -> e8s2ctl`List[1]|>"]]];
++Module[{st = safeGet[opt["START"]], V, idQ, clOf},   (* e8s (attack N3): was Get *)
+   V = st["slopes"];
+   clOf[b_] := clusterLabels[clusterOf[labels[[b]]]];
+   idQ[perm_] := AllTrue[Range[9], Function[b, ! bDisjoint[slopeBalls[labels[[perm[[b]]]]], V[[b]]] &&
+@@ -271,9 +338,12 @@
+   ctl["LABELS with the slopes of 3 and 3' exchanged", idQ[Permute[Range[9], Cycles[{{4, 5}}]]]];
+   ctl["LABELS with the slopes of 2 and 2' exchanged", idQ[Permute[Range[9], Cycles[{{2, 3}}]]]]];
+ chk["the START file, the code and the data are the ones hashed when they were read", theoryManifestNow[] === theoryManifest && sha[opt["START"]] === startSha];
+-Put[<|"x0plus" -> q0p, "x0minus" -> q0m, "slopesExact" -> Normal[slopeOf], "slopeBalls" -> Normal[slopeBalls], "stabiliser" -> {32, 16},
++(* e8s2: the output holds FormalZ (the exact slopes); it is written in printable ASCII on every platform (Stanage's kernels default to UTF-8),
++   so that the e8s2 reader of the assembler, which refuses any non-ASCII byte, reads it *)
++Block[{$CharacterEncoding = "PrintableASCII"}, Put[<|"x0plus" -> q0p, "x0minus" -> q0m, "slopesExact" -> Normal[slopeOf], "slopeBalls" -> Normal[slopeBalls], "stabiliser" -> {stabInfo[q0p]["order"], stabInfo[q0m]["order"]},   (* e8s (S-4): computed, was the literal {32, 16} *)
++  
+    "checks" -> {npass, nfail}, "ok" -> (nfail == 0), "labelsOK" -> labelsOK, "start" -> opt["START"], "startSha" -> startSha,
+-   "manifest" -> theoryManifest, "version" -> "tracker-v3-e8"|>, outF];
++   "manifest" -> theoryManifest, "version" -> "tracker-v3-e8"|>, outF]];   (* e8s2: Block *)
+ Print["written ", outF];
+ Print["checks passed ", npass, ", failed ", nfail, ";  ", Round[AbsoluteTime[] - t00], " s"];
+ If[nfail > 0, Exit[1]];
+
+----- work/route2e8/cert8/tracker/vtrack-start.wls
+--- frozen/e8-track/work/route2e8/cert8/tracker/vtrack-start.wls	2026-10-11 09:48:03.000000000 +0100
++++ synth/e8-track/work/route2e8/cert8/tracker/vtrack-start.wls	2026-10-11 15:13:11.135103200 +0100
+@@ -8,6 +8,12 @@
+    series at R = 1/5000.  The vanishing of e_{j,i} (i + j < k) and the labels are PROVED by e8-start-theory.wls (exact in Q(zeta120) on the
+    exact coefficients; the labels by op's exact gradient identity at the two cluster points, recomputed there).  The E7/E6 statements below
+    are the history of the code.  *)
++(* e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; start review S-2; COMMENTS ONLY, no code change): the sentence "|R V/L0| = 0.41
++   < 1" above is the value at s = 0 only.  What the code certifies (and what tmLog1p requires) is the Taylor-model norm of x = R s V(s)/L0 on
++   the unit disc |s| <= 1, ||x|| <= 15/16: for E8 at R = 1/5000 it is 0.4705 for label 1 (||V_1|| = 4705 on the disc) and <= 0.065 for the
++   others; at R = 1/2500 it is 1.081 for label 1 and the script STOPs ("log series for 1").  So R = 1/5000 is forced up to a factor 2, and
++   R/2 = 1/10000 = t0.  EVERYTHING BELOW (the e7r block with its "E7 FACTS", and the E6/v2 text: e.g. "R = 1/500 fails ... -1337 i",
++   "principal at t0 = 1/1000 only if R >= 1/500", "checked here only as a necessary condition") is E6/E7 HISTORY, NOT E8 FACTS. *)
+ (* e7r (synthesis of the E7 rigour review, 6 Oct 2026; every change marked "e7r"): (1) the manifest also records the sha256 of
+    data/e7-defdata.m (key "defdata"; findings start F1(b), events F1, assembly A1); (2) checked before any computation, with a stop
+    (ok -> False) on failure: nLab = deg, deg + 1 coefficient lists, K_deg = 0, the clusters partition the labels with multiplicities
+
+----- verdict-e8.sh
+--- frozen/e8-track/verdict-e8.sh	2026-10-11 09:48:05.000000000 +0100
++++ synth/e8-track/verdict-e8.sh	2026-10-11 15:59:35.374429300 +0100
+@@ -2,7 +2,13 @@
+ # verdict-e8.sh -- e8: the E8 port (10 Oct 2026) of verdict-e7.sh (tracker-v3-e7r, reviewed; every change marked "e8": the E8 files, the
+ # version tracker-v3-e8, the weight module among the theory inputs, assembly.m synthetic -> False and testOnly -> False; e8r1, fix round 1:
+ # (5) also requires the theory's records of both copies of the group data, groupData and groupDataScripts, review MINOR-5).
+-# rT (the rule-T stage, 11 Oct 2026): (4) also requires the key vt-events-e8.wl (rule T, loaded by every job) = the pinned file.  The E7 text:
++# rT (the rule-T stage, 11 Oct 2026): (4) also requires the key vt-events-e8.wl (rule T, loaded by every job) = the pinned file.
++# e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s" or "asm-rev P6"):
++#   asm-rev P6: the ANCHOR -- the sha256 of CODE-SHA256SUMS.txt is printed in the verdict; with ANCHOR=<the reviewed value, taken from the
++#     review report, never from the bundle> a different list is NOT CERTIFIED (submit.sh final requires ANCHOR and exports it to this job);
++#   (1) assembly.m must also say "partial" -> False (asm-rev P2); (2) no line of logs/assemble.log may begin with FAIL (attack N3: a FAIL
++#   printed before a forged result reset the count); (6) every task of tasks.tsv has logs/<name>.log with a line RESULT CERTIFIED (attack N3).
++# The E7 text:
+ # verdict-e7.sh -- e7r (synthesis of the E7 rigour review, 6 Oct 2026; proposed and tested by reviewer "assembly", finding A4; adapted from
+ # E6's e6-vtrack-final/verdict.sh): the ONE-LINE VERDICT of the E7 final run, judged ONLY from files (never from exit codes).  Run from the
+ # bundle directory (asm.sbatch runs it last).  No kernel.
+@@ -33,6 +39,7 @@
+   case "$C" in *'"version"->"tracker-v3-e8"'*) ;; *) reasons="$reasons; assembly.m is not from the E8 assembler (version tracker-v3-e8)";; esac
+   case "$C" in *'"synthetic"->False'*) ;; *) reasons="$reasons; assembly.m: the definitions data were made from SYNTHETIC classes (or record no flag)";; esac   # e8
+   case "$C" in *'"testOnly"->False'*) ;; *) reasons="$reasons; assembly.m is a TEST assembly (allowSynthetic)";; esac   # e8
++  case "$C" in *'"partial"->False'*) ;; *) reasons="$reasons; assembly.m is a partial assembly (or records no partial flag)";; esac   # e8s (asm-rev P2)
+ else reasons="$reasons; $F missing"; C=""; fi
+ # (2)
+ L=logs/assemble.log
+@@ -40,6 +47,8 @@
+   last="$(awk 'NF' "$L" | tail -n 1 | tr -d '\r')"
+   case "$last" in 'CERTIFIED: (0, 6]'*) ;; *) reasons="$reasons; last line of $L is '$(echo "$last" | cut -c1-80)'";; esac
+   case "$last" in *'(partial assembly: False)'*) ;; *) reasons="$reasons; not a full assembly (partial assembly: False missing)";; esac
++  NFL="$(tr -d '\r' < "$L" | grep -c '^FAIL')"   # e8s (attack N3): a certified assembly prints no FAIL line at all
++  [ "$NFL" = 0 ] || reasons="$reasons; $L has $NFL FAIL line(s)"
+ else reasons="$reasons; $L missing"; fi
+ # (3)
+ if [ -f CODE-SHA256SUMS.txt ]; then
+@@ -47,6 +56,11 @@
+   BADC="$(tr -d '\r' < CODE-SHA256SUMS.txt | sha256sum -c 2>/dev/null | grep -v ': OK$' | sed 's/: .*//' | head -n 5 | tr '\n' ' ')"
+   [ -z "$BADC" ] && CT="code: $NC pinned files match" || { CT="code differs: $BADC"; reasons="$reasons; $CT"; }
+ else CT="no CODE-SHA256SUMS.txt"; reasons="$reasons; $CT"; fi
++# asm-rev P6: the anchor = the sha256 of CODE-SHA256SUMS.txt itself (the bundle cannot vouch for its own list: compare it with the REVIEWED value)
++CS="$(shaof CODE-SHA256SUMS.txt)"
++if [ -n "${ANCHOR:-}" ]; then
++  if [ "$CS" = "$ANCHOR" ]; then AT="anchor: CODE-SHA256SUMS.txt sha256 $CS = ANCHOR"; else AT="anchor differs"; reasons="$reasons; CODE-SHA256SUMS.txt (sha256 $CS) is not the reviewed list (ANCHOR $ANCHOR)"; fi
++else AT="anchor: CODE-SHA256SUMS.txt sha256 $CS (no ANCHOR given: compare it with the reviewed value)"; fi
+ # (4) the manifest inside assembly.m against the pinned list
+ NM=0; BADM=""
+ for kv in "vt-arith.wl:$TRK/vt-arith.wl" "vt-core.wl:$TRK/vt-core.wl" "vt-events.wl:$TRK/vt-events.wl" "vt-wall.wl:$TRK/vt-wall.wl" "DEF:$TRK/e8-def.wl" \
+@@ -95,9 +109,13 @@
+   [ -z "$BADB" ] && BT="MANIFEST.sha256 matches" || { BT="MANIFEST.sha256 differs: $BADB"; reasons="$reasons; $BT"; }
+ else BT="no MANIFEST.sha256"; fi
+ NT="$(grep -l '^RESULT CERTIFIED' logs/[ef][vx]-[0-9][0-9].log 2>/dev/null | wc -l | tr -d ' ')"
++# e8s (attack N3): every task of tasks.tsv has its log with RESULT CERTIFIED (a result file without its Stanage log is not accepted)
++BADL=""; NTT=0
++for nm in $(awk -F'\t' '!/^#/ && NF { print $2 }' tasks.tsv); do NTT=$((NTT + 1)); { [ -f "logs/$nm.log" ] && tr -d '\r' < "logs/$nm.log" | grep -q '^RESULT CERTIFIED'; } || BADL="$BADL$nm "; done
++[ -z "$BADL" ] || reasons="$reasons; task logs without RESULT CERTIFIED: $(echo $BADL | cut -c1-200)"
+ if [ -z "$reasons" ]; then
+-  LINE="VERDICT: CERTIFIED (0, 6] -- assembly.m certified -> True, range {0, 6}, link None (large-radius link OPEN); assemble.log ends 'CERTIFIED: (0, 6] (partial assembly: False)'; $CT; $MT; start theory bound to the pinned exact coefficients, defdata, orbits; $IT; $BT; $NT task logs RESULT CERTIFIED"; rc=0
++  LINE="VERDICT: CERTIFIED (0, 6] -- assembly.m certified -> True, range {0, 6}, link None (large-radius link OPEN); assemble.log ends 'CERTIFIED: (0, 6] (partial assembly: False)'; $CT; $MT; start theory bound to the pinned exact coefficients, defdata, orbits; $IT; $BT; $AT; $NT task logs RESULT CERTIFIED (all $NTT tasks of tasks.tsv); no FAIL line in the assembly log"; rc=0
+ else
+-  LINE="VERDICT: NOT CERTIFIED --${reasons#;}"; rc=1
++  LINE="VERDICT: NOT CERTIFIED --${reasons#;} ($AT)"; rc=1
+ fi
+ mkdir -p results; echo "$LINE ($(date))" > results/VERDICT.txt; echo "$LINE"; exit $rc
+
+----- submit.sh
+--- frozen/e8-track/submit.sh	2026-10-11 09:48:04.000000000 +0100
++++ synth/e8-track/submit.sh	2026-10-11 15:13:12.773958200 +0100
+@@ -14,17 +14,42 @@
+ # ALLOW_SYNTHETIC=1 (then the assembly is a TEST, never a certificate); and if the time budget of a task can exceed --time (below).
+ # NOASM=1: no assembly job.  NOSTART=1: no start job.  FORCE_START=1: the start job although results/start-theory.m exists.
+ # Environment: MODULE_LOAD (default Mathematica/13.2.1; none = no module), WOLFRAMSCRIPT, THROTTLE (19), BUDGET (18000 s per task),
+-# STARTUP (600 s), ATTEMPTS (3), SBATCH_EXTRA ("--partition=... --account=..."), SBATCH / SQUEUE (for tests).
++# STARTUP (600 s), ATTEMPTS (3), SBATCH_EXTRA ("--partition=... --account=..."), SBATCH / SQUEUE (for tests), ANCHOR (e8s, below).
++# e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s"):
++#   WHICH = final   THE CERTIFIED RUN (E7: e7r-22): every task, the start job and the assembly, as "all", but REFUSED unless
++#                   (a) ANCHOR=<the sha256 of CODE-SHA256SUMS.txt recorded in the review report of THIS build> is set and equals the
++#                   sha256 of CODE-SHA256SUMS.txt (the bundle cannot vouch for its own list), (b) results/ and logs/ hold no file (a fresh
++#                   unpack: stale checkpoints would be resumed and stale results assembled), (c) the build is not synthetic (no
++#                   ALLOW_SYNTHETIC).  It records the anchor in results/final-anchor.txt; ANCHOR is exported to every job (--export=ALL),
++#                   so verdict-e8.sh (in asm.sbatch) checks it.
++#   ANCHOR: whenever it is set, every submission is refused if CODE-SHA256SUMS.txt has another sha256; after a final submission
++#   (results/final-anchor.txt exists) every later submission (todo, ids) REQUIRES ANCHOR, equal to the recorded one; pilot and all are refused.
++#   todo (assembly F-11): a task is left out only if its log says RESULT CERTIFIED AND its results/jobs/<name>/result.m exists.
+ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$HERE" || exit 126
+ export MODULE_LOAD="${MODULE_LOAD:-Mathematica/13.2.1}" WOLFRAMSCRIPT="${WOLFRAMSCRIPT:-wolframscript}" THROTTLE="${THROTTLE:-19}" BUDGET="${BUDGET:-18000}"
+ export STARTUP="${STARTUP:-600}" ATTEMPTS="${ATTEMPTS:-3}"
+ SBATCH="${SBATCH:-sbatch}"; WHICH="${1:-}"
+-[ -n "$WHICH" ] || { echo "usage: bash submit.sh [pilot | all | todo | <id list>]"; exit 2; }
++[ -n "$WHICH" ] || { echo "usage: bash submit.sh [pilot | all | todo | <id list> | final]"; exit 2; }
+ # the packed code and data, byte for byte
+ if [ ! -f CODE-SHA256SUMS.txt ]; then echo "[submit] REFUSED: CODE-SHA256SUMS.txt is missing"; exit 6; fi
+ BADC="$(tr -d '\r' < CODE-SHA256SUMS.txt | sha256sum -c 2>&1 | grep -v ': OK$')"
+ if [ -n "$BADC" ]; then echo "[submit] REFUSED: files differ from CODE-SHA256SUMS.txt (the packed code and data):"; echo "$BADC" | head -n 20 | sed 's/^/[submit]   /'; exit 6; fi
+ echo "[submit] code check: $(grep -c . CODE-SHA256SUMS.txt) files = CODE-SHA256SUMS.txt"
++# e8s: the anchor (the sha256 of the list itself, compared with the REVIEWED value given by the user)
++CS="$(sha256sum CODE-SHA256SUMS.txt | cut -d' ' -f1)"
++if [ -n "${ANCHOR:-}" ] && [ "$ANCHOR" != "$CS" ]; then echo "[submit] REFUSED: CODE-SHA256SUMS.txt has sha256 $CS, not the reviewed ANCHOR $ANCHOR"; exit 9; fi
++if [ -f results/final-anchor.txt ]; then
++  case "$WHICH" in pilot|all|final) echo "[submit] REFUSED: this bundle ran 'final' (results/final-anchor.txt): only todo or task ids may follow"; exit 9 ;; esac
++  FA="$(tr -d ' \r\n' < results/final-anchor.txt)"
++  if [ -z "${ANCHOR:-}" ] || [ "$ANCHOR" != "$FA" ]; then echo "[submit] REFUSED: after a final submission set ANCHOR=$FA (the reviewed value) for every submission"; exit 9; fi
++fi
++if [ "$WHICH" = final ]; then
++  [ -n "${ANCHOR:-}" ] || { echo "[submit] REFUSED: final needs ANCHOR=<the sha256 of CODE-SHA256SUMS.txt from the review report of this build> (this list: $CS)"; exit 9; }
++  [ "${ALLOW_SYNTHETIC:-0}" != 1 ] || { echo "[submit] REFUSED: final with ALLOW_SYNTHETIC=1"; exit 8; }
++  NF="$(find results logs -type f 2>/dev/null | wc -l | tr -d ' ')"
++  if [ "$NF" != 0 ]; then echo "[submit] REFUSED: final needs empty results/ and logs/ ($NF file(s) present: stale checkpoints would be resumed and stale results assembled); unpack the bundle afresh"; exit 7; fi
++  echo "[submit] final: anchor $CS = ANCHOR; results/ and logs/ empty"
++fi
+ # a TEST build (synthetic classes) is refused unless ALLOW_SYNTHETIC=1
+ if tr -d ' \t\r\n' < work/route2e8/cert8/tracker/data/e8-defdata.m | grep -q '"synthetic"->True'; then
+   if [ "${ALLOW_SYNTHETIC:-0}" != 1 ]; then
+@@ -51,7 +76,7 @@
+ fi
+ expand() { local parts part a b i; IFS=, read -ra parts <<< "$1"; for part in "${parts[@]}"; do if [[ "$part" == *-* ]]; then a=${part%-*}; b=${part#*-}; [ "$a" -le "$b" ] || { echo "BAD"; return; }; for ((i = a; i <= b; i++)); do echo "$i"; done; else echo "$part"; fi; done; }
+ case "$WHICH" in
+-  all|todo) IDS="$(awk -F'\t' '!/^#/ && NF { print $1 }' tasks.tsv)" ;;
++  all|todo|final) IDS="$(awk -F'\t' '!/^#/ && NF { print $1 }' tasks.tsv)" ;;   # e8s: final
+   pilot)    IDS="$(awk -F'\t' '!/^#/ && NF && $2 == "ev-00" { print $1 }' tasks.tsv) $(awk -F'\t' '!/^#/ && NF && $5 == "canonical" { print $1; exit }' tasks.tsv)" ;;
+   *)        IDS="$(expand "$WHICH")" ;;
+ esac
+@@ -62,10 +87,11 @@
+ for id in $IDS; do
+   line="$(awk -F'\t' -v id="$id" '!/^#/ && $1 == id' tasks.tsv)"; [ -n "$line" ] || { echo "[submit] no task $id"; rm -f "$LST"; exit 2; }
+   name="$(echo "$line" | cut -f2)"
+-  if [ "$WHICH" = todo ] && grep -q '^RESULT CERTIFIED' "logs/$name.log" 2>/dev/null; then continue; fi
++  if [ "$WHICH" = todo ] && grep -q '^RESULT CERTIFIED' "logs/$name.log" 2>/dev/null && [ -e "results/jobs/$name/result.m" ]; then continue; fi   # e8s (F-11): and its result file
+   printf '%s\n' "$line" >> "$LST"
+ done
+ N="$(wc -l < "$LST" | tr -d ' ')"
++if [ "$WHICH" = final ]; then mkdir -p results; echo "$CS" > results/final-anchor.txt; fi   # e8s: the anchor of the final run
+ DEPS=""
+ if [ "${NOSTART:-0}" != 1 ] && { [ ! -e results/start-theory.m ] || [ "${FORCE_START:-0}" = 1 ]; }; then
+   SID="$($SBATCH --parsable --export=ALL ${SBATCH_EXTRA:-} start.sbatch)" || { echo "[submit] the start job failed to submit"; exit 5; }
+
+----- README.txt
+--- frozen/e8-track/README.txt	2026-10-11 09:48:06.000000000 +0100
++++ synth/e8-track/README.txt	2026-10-11 17:57:15.636619100 +0100
+@@ -6,6 +6,16 @@
+ exactly simultaneous inserts on 2 pi i-translated edges (the new file vt-events-e8.wl, the job's new branch, the assembler's exact re-check and
+ replay), the far-end tie kept for two-label groups only (option (a)), FORCE=1 moves the old result outside results/jobs, texts.  Mathematica
+ 13.2.1 on Stanage.
++THE RIGOUR REVIEW S2.10 (11 Oct 2026; its synthesis, changes marked "e8s", "asm-rev P1".."P6", "attack N1", "attack N3" in the code; its fix
++round 2, changes marked "e8s2"): the assembler reads every result file as DATA (e8s2: the file is read as bytes and refused unless it is
++printable ASCII with no backslash but an escaped one or \[FormalZ], \[FormalV], so that it cannot contain linear box syntax, which the
++parser would evaluate, and unless its parse has only System` data heads and atoms; the round-1 reader lacked the text screen and did run
++code written in linear syntax), checks the rule-T records' "ends" and "thull", the string specification, the canonical
++lists at T0, every string event's string, the start's t0 = 1/10000, the absence of the CONTROL option swapAt, records "partial", and refuses
++its rule-T controls only for their targeted condition; the start theory calibrates its stabiliser code on the cluster points' code path (T[2]
++census, -1 in W) and reads START with the same reader; the verdict prints and checks the ANCHOR (the sha256 of CODE-SHA256SUMS.txt), requires
++"partial" -> False, no FAIL line in the assembly log and a RESULT CERTIFIED log for every task; submit.sh has the FINAL mode (below).  The job
++code (vtrack-job.wls, vt-*.wl) is unchanged.
+ =================================================================================================================================================
+ 
+ THIS IS A TEST BUILD.  data/e8-defdata.m was made from SYNTHETIC class files (straight strings; tests/make-synth-classes.wls), because the 17
+@@ -13,7 +23,8 @@
+ certify: e8-def.wl warns, vtrack-assemble.wls refuses, verdict-e8.sh refuses).  THE REAL BUNDLE: when the class files return, re-pack with
+ pack-survey.sh (its header gives the local steps: remove the old start files, make-e8-defdata.wls on the class files, pin.sh and pack-survey.sh,
+ the bundle tests); tasks.tsv, the start files, the defdata pin and CODE-SHA256SUMS.txt then change; the code does not.  In this TEST build the
+-task boundaries of tasks.tsv (the s_k, canonFrom and the quarters fx-*) come from the synthetic classes' sample times.
++task boundaries of tasks.tsv (the s_k, canonFrom and the quarters fx-*) come from the synthetic classes' sample times.  (e8s, assembly F-9:
++"the code does not" change means: no code file but e8-def.wl and vtrack-assemble.wls, and those two only in their pin lines.)
+ 
+ WHAT IT COMPUTES
+   The E8 port of the reviewed E7 validated tracker (tracker-v3-e7r, the code of the E7 certificate VERDICT CERTIFIED (0, 6]), version
+@@ -42,6 +53,14 @@
+       bash submit.sh 3-5,9        # explicit task ids of tasks.tsv
+       FORCE=1 bash submit.sh 3    # recompute a task although it is CERTIFIED: its old results/jobs/<name>/ is moved to results/prev/<name>-<date>,
+                                   # OUTSIDE results/jobs, so the assembly never collects it (rT, review-tracker-r3 MINOR-r3-1)
++  THE CERTIFIED RUN (e8s): in a FRESH unpack (results/ and logs/ empty), with the anchor of THIS build taken from its review report (never
++  from the bundle); e8s2: the fresh unpack is ~/TypeECRC/scripts/e8-final/e8-track-survey (the copy-back below uses that folder):
++      cd ~/TypeECRC/scripts && mkdir -p e8-final && tar xzf e8-track-survey.tar.gz -C e8-final && cd e8-final/e8-track-survey
++      ANCHOR=<sha256 of CODE-SHA256SUMS.txt from the review report> bash submit.sh final
++      ANCHOR=<the same> bash submit.sh todo          # resumes; after "final" every submission needs the same ANCHOR (pilot/all refused)
++      ANCHOR=<the same> bash verdict-e8.sh           # the verdict again, from the files (also on the desktop, from the copy-back)
++  submit.sh final REFUSES without ANCHOR, with another ANCHOR, with files in results/ or logs/, and for a synthetic build; ANCHOR reaches the
++  assembly job (--export=ALL), whose verdict must read "VERDICT: CERTIFIED (0, 6] ... anchor: CODE-SHA256SUMS.txt sha256 <ANCHOR> = ANCHOR".
+   Partition / account: SBATCH_EXTRA="--partition=... --account=..." bash submit.sh pilot   (or edit the "## #SBATCH" lines of the .sbatch files).
+   submit.sh REFUSES (nothing submitted): when a file differs from CODE-SHA256SUMS.txt; while jobs of this bundle (e8-track, e8-track-start,
+   e8-track-asm) are queued or running; without wolframscript after the module load; when data/e8-defdata.m was made from SYNTHETIC classes
+@@ -146,6 +165,12 @@
+       cd ~/TypeECRC/scripts && tar czf e8-track-survey-back.tar.gz e8-track-survey/results e8-track-survey/logs e8-track-survey/lists e8-track-survey/tasks.tsv e8-track-survey/CODE-SHA256SUMS.txt
+       mkdir -p "/g/My Drive/Projects/TypeECRC/cluster" && tar xzf e8-track-survey-back.tar.gz -C "/g/My Drive/Projects/TypeECRC/cluster"      # creates cluster/e8-track-survey
+   (results, logs, lists: about 5-20 MB; the code is in the shipped tarball and in the project.)
++  FOR THE CERTIFIED RUN (e8s; E7 F-vi) copy back the WHOLE bundle directory, so that the certificate is self-contained (e8s2: the fresh
++  unpack of THE CERTIFIED RUN above, ~/TypeECRC/scripts/e8-final/e8-track-survey):
++      cd ~/TypeECRC/scripts && tar czf e8-track-final-out.tar.gz -C e8-final e8-track-survey
++      mkdir -p "/g/My Drive/Projects/TypeECRC/cluster/e8-track-final" && tar xzf e8-track-final-out.tar.gz -C "/g/My Drive/Projects/TypeECRC/cluster/e8-track-final"      # creates cluster/e8-track-final/e8-track-survey
++  e8s2: a desktop re-assembly of the copy-back is a check only together with "ANCHOR=<the anchor> bash verdict-e8.sh" in the copy (the
++  pinned code and data are read with Get: only the anchor shows they are the reviewed ones).
+ 
+ THE LOCAL STEPS THAT FOLLOW
+   1. bash status.sh in the copy-back (after unpacking the shipped bundle into the same folder, as for e8-track): every task CERTIFIED or the
+@@ -153,6 +178,9 @@
+   2. A failed or EVENT-FOUND task is the survey's finding: it goes to the rigour review (plan S2.10) with the log.
+   3. The rigour review of the port (a separate workflow), then the regression run of the survey's intervals and the final certified run
+      (e8-track-final: submit.sh final refusing without the pinned sha256s, as e7-track-final).
++     e8s: this bundle (after the rigour review S2.10) has the final mode itself: the REAL build of it, once its own short review has recorded
++     its anchor, can run "ANCHOR=... bash submit.sh final" in a fresh unpack (see THE CERTIFIED RUN above); a survey run with pilot/all/todo
++     in ANOTHER unpack is optional.
+ 
+ FILES
+   tasks.tsv, common.sh, start.sbatch, job.sbatch, asm.sbatch, submit.sh, status.sh, run-guarded.sh (= the E7 bundles'), tc-launch.wls (= the E7
+
+----- CODE-SHA256SUMS.txt
+--- frozen/e8-track/CODE-SHA256SUMS.txt	2026-10-11 09:48:06.000000000 +0100
++++ synth/e8-track/CODE-SHA256SUMS.txt	2026-10-11 18:00:09.880522000 +0100
+@@ -6,10 +6,10 @@
+ f4eb6bb437bf7f28cd70171114f41edec105ac816b8ce8806771614e9588a285 *./scripts/data/e8/e8-orbits.m
+ 7e8c90ceedae33b5a372ff15c93d395d6df931963ecab075b1e544dc97652d16 *./start.sbatch
+ dea77dc3ac6a5930104d2215ccb8b684fb29b212e51e38c77213c0b3ea0e516b *./status.sh
+-4d76d9a4830eaff833952323415e2020339d985386238232f8a30eda1018cea1 *./submit.sh
++1004d0c8a686ebdda20de388a3a5a4601bbb92f9039f2c931d61e85b1ad2438b *./submit.sh
+ 987eba2e30f05338ca6af42aa0f5c190b75a22bfb8e5fea624b768802886d965 *./tasks.tsv
+ f43b05e222fee33fa20e5f54c0cc884d10fc1c41f68e66535c2baee598046ac1 *./tc-launch.wls
+-52841663ad6f0afb78862910a1ae74ef6f291279f30ced9cd5a55bb87bf9d101 *./verdict-e8.sh
++3a303c20229efb0e068041705cc804f65b1bdffbcb8eba9ad832c63b4416545f *./verdict-e8.sh
+ de73633b1f5bcc4228eafb2a0a5f60dd2fdd8f15eea072dfea8c2898704c591f *./work/TCWORK-ROOT.txt
+ 6d98e6c668c6761d21fb77a3dff5fe8a29e399de6c943934b5247480f4ea7dd1 *./work/route2e8/cert8/data/e8-coef.m
+ 28904148a9ab99eb275b8da979e90cc535f95e17c3bbf702c2a4e0a3341d7738 *./work/route2e8/cert8/tracker/data/e8-coef.m
+@@ -20,13 +20,13 @@
+ 1ddf64dfe5cbbb8a066eb7ec62444763db772eb884eb3b5cb9b9d43d0e1b1579 *./work/route2e8/cert8/tracker/data/start-cls-1_1000.m
+ 0184f4816d163e864f14a9ac326151a87c4b9d9e255c1121f3a589f850c9b96c *./work/route2e8/cert8/tracker/data/start-cls-1_2.m
+ 6e9789b1f6f6df0bec6bc83ea09d822372742795a15e23fb1fda85fefe1eb987 *./work/route2e8/cert8/tracker/e8-def.wl
+-7830d2a611abf94353b096e072ce70f5870c088f2c0f5320f6f83e1d12c64a4c *./work/route2e8/cert8/tracker/e8-start-theory.wls
++854a5d3c298fd699bbbd5839923a1b966b6fbc071a2f01341ad2f59232e935c9 *./work/route2e8/cert8/tracker/e8-start-theory.wls
+ 061327625220c84c644ce355010f6c279d99e86114a5c38be5503a0b92859086 *./work/route2e8/cert8/tracker/vt-arith.wl
+ 244e714fe8ea8af1e4c4462d5794e6bdd704f39b4d06c17cd1f4a0ec33911d1e *./work/route2e8/cert8/tracker/vt-core.wl
+ 8568340a38282bf6de174ac9dfec9381e51210591bcf6f86296a4eef9fab2612 *./work/route2e8/cert8/tracker/vt-events-e8.wl
+ ee8fb94cb2431af4d3855a7fbc606367e07681993e0576359d671d9eeab404a3 *./work/route2e8/cert8/tracker/vt-events.wl
+ 1caa52197ce60f995820c9a2a89690a9d4c8c36893df3a2ae4f9b10074275e0e *./work/route2e8/cert8/tracker/vt-wall.wl
+-8d0b63251dcf6ac78c5ae3212dcd9ae391d7db8741a14ad9b1fb15b94bbd0fe9 *./work/route2e8/cert8/tracker/vtrack-assemble.wls
++a13ed22918c9a40401ef7ad870d3b1741b3c0578e0942177c512c5990f4a326a *./work/route2e8/cert8/tracker/vtrack-assemble.wls
+ e110bf2129d5d044eefd26a3d6106c168bcc2c5c8d3bc9df74c99f704e998eb3 *./work/route2e8/cert8/tracker/vtrack-job.wls
+-5163cc2eb8d90fcf4a729e80669801397a688d8e35ea0a8fb5a2c290599c101e *./work/route2e8/cert8/tracker/vtrack-start.wls
++15377ee11ed563b0ed7b96713ca3b573f130c7dba59865bc36dae3a0b70d6ef4 *./work/route2e8/cert8/tracker/vtrack-start.wls
+ 516185a129a604e93259d0ad013dd7aabe3b5d9c60c08103bd42765d3b817fe1 *./work/route2e8/coef/e8weights.wl
+
+=== 3. THE DEV TREE (sources, tests, packer): diff -rq of the copied parts (the backup copies *.s1 of round 2 are listed in section 5)
+Files frozen/dev/dev/work/route2e8/cert8/tracker/e8-start-theory-body.wls and synth/dev/dev/work/route2e8/cert8/tracker/e8-start-theory-body.wls differ
+Files frozen/dev/dev/work/route2e8/cert8/tracker/e8-start-theory.wls and synth/dev/dev/work/route2e8/cert8/tracker/e8-start-theory.wls differ
+Files frozen/dev/dev/work/route2e8/cert8/tracker/tests/rt-unit-body.wls and synth/dev/dev/work/route2e8/cert8/tracker/tests/rt-unit-body.wls differ
+Files frozen/dev/dev/work/route2e8/cert8/tracker/tests/rt-unit.wls and synth/dev/dev/work/route2e8/cert8/tracker/tests/rt-unit.wls differ
+Files frozen/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble-src.wls and synth/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble-src.wls differ
+Files frozen/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble.wls and synth/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble.wls differ
+Files frozen/dev/dev/work/route2e8/cert8/tracker/vtrack-start-src.wls and synth/dev/dev/work/route2e8/cert8/tracker/vtrack-start-src.wls differ
+Files frozen/dev/dev/work/route2e8/cert8/tracker/vtrack-start.wls and synth/dev/dev/work/route2e8/cert8/tracker/vtrack-start.wls differ
+Only in synth/dev/dev-mixed/work/route2e8/cert8/tracker/data: start-multi-29_50.m
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/e8-start-theory-body.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/e8-start-theory-body.wls differ
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/e8-start-theory.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/e8-start-theory.wls differ
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/tests/rt-unit-body.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/tests/rt-unit-body.wls differ
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/tests/rt-unit.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/tests/rt-unit.wls differ
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-assemble-src.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-assemble-src.wls differ
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-assemble.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-assemble.wls differ
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-start-src.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-start-src.wls differ
+Files frozen/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-start.wls and synth/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-start.wls differ
+Files frozen/dev/bundle-src/README.txt and synth/dev/bundle-src/README.txt differ
+Files frozen/dev/bundle-src/submit.sh and synth/dev/bundle-src/submit.sh differ
+Files frozen/dev/bundle-src/verdict-e8.sh and synth/dev/bundle-src/verdict-e8.sh differ
+Files frozen/dev/tests/bin/sbatch and synth/dev/tests/bin/sbatch differ
+Files frozen/dev/pack-survey.sh and synth/dev/pack-survey.sh differ
+Files frozen/dev/tests/standin-tests.sh and synth/dev/tests/standin-tests.sh differ
+Files frozen/dev/tests/job-tests.sh and synth/dev/tests/job-tests.sh differ
+New: synth/dev/tests/verdict-tests.sh, synth/dev/tests/job.sbatch.r2-51098851 (the round-2 job.sbatch, the FORCE control's input), synth/dev/dev-mixed/.../data/start-multi-29_50.m (a fixture)
+
+=== 4. THE DEV TREE: unified diffs of the sources and tests that changed (the built files differ from them only by the location block / pins)
+
+----- dev/work/route2e8/cert8/tracker/vtrack-assemble-src.wls
+--- frozen/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble-src.wls	2026-10-11 08:31:49.099638200 +0100
++++ synth/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble-src.wls	2026-10-11 17:55:16.525420100 +0100
+@@ -1,3 +1,34 @@
++(* e8s2 (fix round 2 of the synthesis, 11 Oct 2026; every change marked "e8s2"; the round-1 file is kept as vtrack-assemble-src.wls.s1):
++     (a) re-review V-1 / reattack R-1 (MAJOR): the round-1 reader of attack N3 did NOT stop code: the Wolfram parser EVALUATES linear box
++         syntax (a backslash-! box containing a backslash-* box constructor, or the same written with its private-use characters) WHILE it
++         parses, before HoldComplete holds anything, and the box then collapses to a data atom.  safeGet now reads the file as BYTES (no
++         character decoding, the same on every platform) and safeParse refuses the text unless (1) every character is printable ASCII, tab,
++         LF or CR, (2) every backslash, after Put's line continuations are joined, is an escaped backslash (two backslashes) or one of the
++         named characters FormalZ, FormalV (so no linear syntax and no character escape can occur), and, after the inert parse, (3) every
++         symbol is one of the System` data heads and atoms by its FULL name (a symbol Foo`List, which the name check admitted, is refused);
++         built-in controls: a linear-syntax text, its private-use form, a foreign-context symbol;
++     (a) re-review V-2: a job result file must parse to an Association (a file that parsed to other data was silently dropped); control;
++     (h) reattack R-N2: a comment: the built-in rule-T controls presume that the first rule-T group is honest (a corrupted one only adds
++         FAIL lines). *)
++(* e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s"; the fixes of reviewer "assembly" are marked
++   "asm-rev P1".."P5", those of the attack "attack N1", "attack N3"; all were proposed and tested by those reviewers and re-tested here):
++     (a) attack N3: the start result, the theory result, the job results and ref= are read WITHOUT evaluation (safeGet: one expression of
++         data heads and data atoms, else $Failed); a job result that is not plain data is a FAIL;
++     (a) e8s (attack N-S): every job ran without the CONTROL option swapAt (params "swapAt" -> None); control: swapAt set;
++     (d) asm-rev P5: the end lists at T0 are the canonical lists when T0 >= canonFrom, and a full assembly needs canonFrom < T0;
++     (e) attack N1: every string event names one of the nine strings; asm-rev P1: a rule-T record's "ends" and "thull" are the recomputed
++         ones (the fields "slo", "shi", "hullS", "memberS" are s-values of the job and are NOT checked: R_E8 must not read them);
++     (e) e8s (rule-T review MINOR-1): translateRuleWhy returns the FAILING CONDITION of the exact rule-T re-check ("ok" or a tag), and every
++         rule-T control counts as refused only when it is refused for its TARGETED condition; the third-label control uses an obstacle
++         lift (third:100) that is never an end of its (free, non-last) edge, so it reaches the relation check (it was refused by the
++         degenerate-triple test in the G2 groups);
++     (f) asm-rev P4: the string specification (string s = label s, jo = s, k0 = 0 over +2 and 1 over -2) is checked exactly;
++         e8s (start review S-3): the start regime ends at the classes' t0 = 1/10000 (R = 1/5000), exactly;
++     (h) e8s (assembly F-7): a control counts as refused only when its value is exactly False (was: not True);
++     asm-rev P2: "partial" (START none, or T0 =!= 6) is printed in the last line and recorded in assembly.m (key "partial");
++     asm-rev P3: the old assembly.m is deleted before the DEF is loaded;
++     e8s (core F2, assembly F-9): the boundary lemma below speaks of NINE roots for E8 (D has degree 9, a_9 = -337500, nLab = deg = 9 checked
++     by the job and the start); the E7 sentence is kept as history. *)
+ (* e8 (the E8 port of tracker-v3-e7r, 10 Oct 2026; plan row S2.9; every change against the reviewed E7 file 892a94c0... is marked "e8"; made
+    by port-assemble.pl from literal replacements):
+      (a) the pins are the E8 files (the coefficient balls data/e8-coef.m, e8-def.wl, data/e8-defdata.m, the exact coefficients
+@@ -69,6 +100,7 @@
+    Continuity at a boundary T (lemma H1 of the review): for every label b the end ball of the earlier piece and the start ball of the later
+    piece (both enclosing the continued log ell_b(T)) overlap with radii summing to < 1, and exp of different labels' balls are disjoint;
+    with the later piece's eight roots certified distinct (E7: D has degree 8) this identifies the labels AND the log branches across T.
++   (e8s: for E8 read NINE roots: D has degree 9, a_9 = -337500, and nLab = deg = 9 is checked by the job and the start.)
+ 
+    TRACKER-V2 (agent synth, 30 Sep 2026): rewritten checks, each marked v2 below; the frozen assembler's defects fixed here:
+      (a) MANIFEST: every job and the start regime must have recorded the sha256 of the code they loaded and of the coefficient file, and
+@@ -101,6 +133,7 @@
+ $dir = DirectoryName[$ScriptCommandLine[[1]]];
+ args = Rest[$ScriptCommandLine];
+ If[Length[args] < 3, Print["usage: vtrack-assemble.wls DEF START JOBDIR [key=value ...]"]; Exit[2]];
++If[FileExistsQ[args[[3]] <> "/assembly.m"], DeleteFile[args[[3]] <> "/assembly.m"]];   (* asm-rev P3: before the DEF is loaded (an exit of e8-def.wl left the old certificate) *)
+ man0 = Association[Map[# -> FileHash[If[# === "DEF", $dir <> args[[1]], If[# === "vtrack-assemble.wls", $ScriptCommandLine[[1]], $dir <> Lookup[<|"coef" -> "data/e8-coef.m",
+          "groupData" -> "data/e8-group-data.m", "trackEvents" -> "data/e8-defdata.m", "defdata" -> "data/e8-defdata.m"|>, #, #]]], "SHA256", All, "HexString"] &,
+     {"vt-arith.wl", "vt-core.wl", "vt-events.wl", "vt-wall.wl", "DEF", "vtrack-job.wls", "vtrack-start.wls", "e8-start-theory.wls", "coef", "groupData", "trackEvents", "defdata",
+@@ -114,11 +147,25 @@
+ nPlan = ToExpression[Lookup[aopt, "n", "60"]]; bitsPlan = ToExpression[Lookup[aopt, "bits", "400"]]; nStartPlan = ToExpression[Lookup[aopt, "nStart", "60"]];   (* e7: n = 60 *)
+ outF = jobDir <> "/assembly.m";
+ If[FileExistsQ[outF], DeleteFile[outF]];   (* v2: no stale certificate survives an aborted run *)
++(* attack N3: the result files are DATA; they are read without evaluation (Get would run any code they contain) *)
++(* e8s2 (re-review V-1, reattack R-1): the parse itself runs code written in linear box syntax, so the TEXT is screened first: (1) printable
++   ASCII, tab, LF, CR only; (2) no backslash but an escaped one or \[FormalZ], \[FormalV]; (3) after the parse, System` data symbols only, by
++   full name; the file is read as bytes (no decoding).  Honest Put output passes (1)-(3) (tests: logs of synthesis round 2). *)
++safeAllowed = {"HoldComplete", "List", "Association", "Rule", "Times", "Plus", "Power", "Rational", "Complex", "DirectedInfinity", "True", "False", "None", "Null", "I", "Infinity", SymbolName[\[FormalZ]], SymbolName[\[FormalV]]};
++safeFull = Map["System`" <> # &, safeAllowed]; safeCodes = Join[{9, 10, 13}, Range[32, 126]];   (* e8s2 *)
++safeParse[s0_] := Module[{s = s0, h}, If[! StringQ[s], Return[$Failed, Module]];   (* e8s: the parse on a string, so that a control can test it *) s = StringTrim[StringReplace[s, {"\\\r\n" -> "", "\\\n" -> "", "\r\n" -> "\n"}]];
++   If[! SubsetQ[safeCodes, Union[ToCharacterCode[s]]] || StringContainsQ[StringReplace[s, {"\\\\" -> "", "\\[FormalZ]" -> "", "\\[FormalV]" -> ""}], "\\"], Return[$Failed, Module]];   (* e8s2 (1), (2): before the parse *)
++   h = Quiet[Check[ToExpression[s, InputForm, HoldComplete], $Failed]]; If[! MatchQ[h, HoldComplete[_]], Return[$Failed, Module]];
++   If[! SubsetQ[safeFull, Union[Cases[h, x_Symbol :> Context[Unevaluated[x]] <> SymbolName[Unevaluated[x]], {0, Infinity}, Heads -> True]]], Return[$Failed, Module]]; ReleaseHold[h]];   (* e8s2 (3): full names *)
++safeGet[f_] := Module[{b = Quiet[Check[BinaryReadList[f, "Byte"], $Failed]]}, If[ListQ[b], safeParse[FromCharacterCode[b]], $Failed]];   (* e8s; e8s2: the bytes, not ReadString *)
+ (* ref=<file>: a replacement list of reference events {t, {label, label}, inner, outer, direction} (CONTROL: an altered pairing must fail) *)
+-refEvents = If[KeyExistsQ[aopt, "ref"], Get[aopt["ref"]], VTDefTrackEvents];
++refEvents = If[KeyExistsQ[aopt, "ref"], safeGet[aopt["ref"]], VTDefTrackEvents];
+ npass = 0; nfail = 0; chk[name_, ok_, info_: ""] := (If[TrueQ[ok], npass++; Print["PASS  ", name, "  ", info], nfail++; Print["FAIL  ", name, "  ", info]]);
+ nctl = 0; nctlOK = 0;
+-ctl[name_, accepted_, info_: ""] := (nctl++; If[! TrueQ[accepted], nctlOK++; Print["PASS  CONTROL refused: ", name, "  ", info], nfail++; Print["FAIL  CONTROL NOT refused: ", name, "  ", info]]);
++ctl[name_, accepted_, info_: ""] := (nctl++; If[accepted === False, nctlOK++; Print["PASS  CONTROL refused: ", name, "  ", info], nfail++; Print["FAIL  CONTROL NOT refused: ", name, "  ", info]]);   (* e8s (F-7): refused = exactly False *)
++(* e8s (rule-T review MINOR-1): a control of the rule-T re-check is refused only by its TARGETED condition (why = the tag translateRuleWhy returns) *)
++ctlWhy[name_, why_, want_] := (nctl++; If[why === want, nctlOK++; Print["PASS  CONTROL refused: ", name, "  [by the targeted condition: ", want, "]"],
++    nfail++; Print["FAIL  CONTROL NOT refused by its targeted condition: ", name, "  [wanted ", want, ", got ", why, "]"]]);
+ nLab = Length[VTDefLabels]; canon = VTDefStrings[[All, "canon"]];
+ sha[f_] := FileHash[f, "SHA256", All, "HexString"];
+ (* ================= (a) manifest ================= *)
+@@ -145,6 +192,11 @@
+   ! TrueQ[VTDefSynthetic] || allowSynth, "synthetic -> " <> ToString[TrueQ[VTDefSynthetic]]];
+ chk["(e) the reference data is data/e8-defdata.m (sha256 " <> StringTake[certTrack, 8] <> "..., the 67 events of the run-1 track)" <> If[KeyExistsQ[aopt, "ref"], " -- a replacement list ref= was given (CONTROL)", ""],
+   man["trackEvents"] === certTrack && man["defdata"] === certTrack && ! KeyExistsQ[aopt, "ref"], man["trackEvents"]];   (* e7r: also under the key defdata *)
++(* asm-rev P4: the string specification, exactly: string s is label s, starts from its own root (jo = s), at the basis level of its cluster *)
++stringsOK[ss_] := ListQ[ss] && Length[ss] === nLab && AllTrue[Range[nLab], Function[s, ss[[s]]["label"] === VTDefLabels[[s]] && ss[[s]]["jo"] === s &&
++      Module[{cl = SelectFirst[VTDefClusters, MemberQ[#["labels"], s] &, None]}, AssociationQ[cl] && ss[[s]]["k0"] === If[cl["Lambda0"] < 0, 1, 0]]]];
++chk["(f) asm-rev P4: the strings of the definitions data: string s is label s, from its own root (jo = s), basis level k0 = 0 over +2 and 1 over -2", stringsOK[VTDefStrings],
++  ToString[VTDefStrings[[All, {"label", "jo", "nStart", "k0"}]]]];
+ (* e7r (finding assembly A5, coef F4): the coefficient balls name the exact coefficients, and the bundle's exact file is that file *)
+ chk["(a) e7r: the coefficient balls name the certified exact coefficient file (sourceHash " <> StringTake[certExact, 8] <> "...)", Quiet[Get[$dir <> "data/e8-coef.m"]["sourceHash"]] === certExact];
+ chk["(a) e7r: the exact coefficient file of the bundle (../data/e8-coef.m) has sha256 " <> StringTake[certExact, 8] <> "...", FileExistsQ[$dir <> "../data/e8-coef.m"] && sha[$dir <> "../data/e8-coef.m"] === certExact];
+@@ -153,27 +205,32 @@
+ startKeys = {"vt-arith.wl", "vt-core.wl", "vt-events.wl", "vt-wall.wl", "DEF", "vtrack-start.wls", "coef", "defdata"};   (* e7r: defdata *)
+ manOK[rec_, keys_, codeKey_] := AssociationQ[rec] && AssociationQ[Lookup[rec, "manifest", None]] && Sort[Keys[rec["manifest"]]] === Sort[keys] &&
+    AllTrue[keys, rec["manifest"][#] === man[#] &];
+-jobParamsOK[j_] := AssociationQ[j["params"]] && j["params"]["n"] === nPlan && j["params"]["bits"] === bitsPlan;
++jobParamsOK[j_] := AssociationQ[j["params"]] && j["params"]["n"] === nPlan && j["params"]["bits"] === bitsPlan &&
++   KeyExistsQ[j["params"], "swapAt"] && j["params"]["swapAt"] === None;   (* e8s (attack N-S): the CONTROL option swapAt was not used *)
+ (* ================= (b) chain of subintervals ================= *)
+ chainOK[j_] := Module[{s = Lookup[j, "subs", {}]}, ListQ[s] && s =!= {} && s[[1, "t"]] === j["T1"] &&
+     AllTrue[Range[Length[s] - 1], s[[#, "t"]] + s[[#, "rho"]] === s[[# + 1, "t"]] &] && s[[-1, "t"]] + s[[-1, "rho"]] === j["T2"] && j["tReached"] === j["T2"]];
+ (* ================= pieces ================= *)
++(* e8s (start review S-3): the start ends exactly at the classes' and the run-1 track's t0 = 1/10000, with R = 1/5000 *)
++startT0OK[s_] := AssociationQ[s] && s["R"] === 1/5000 && s["tEnd"] === 1/10000;
+ noStart = (startF === "none");
+ st = None;
+-If[! noStart, st = If[FileExistsQ[startF], Get[startF], $Failed];
++If[! noStart, st = If[FileExistsQ[startF], safeGet[startF], $Failed];
+   chk["(f) start regime result present and ok", AssociationQ[st] && TrueQ[st["ok"]], If[AssociationQ[st], "(0, " <> ToString[InputForm[st["tEnd"]]] <> "], checks " <> ToString[st["checks"]], ""]];
+   If[AssociationQ[st],
+    chk["(f) start regime: tEnd = R/2 exactly", st["tEnd"] === st["R"]/2, ToString[InputForm[{st["R"], st["tEnd"]}]]];
++   chk["(f) e8s: the start regime ends at the classes' t0 = 1/10000 exactly (R = 1/5000)", startT0OK[st], ToString[InputForm[{st["R"], st["tEnd"]}]]];
+    chk["(a) start regime bound to the reviewed code and the certified coefficients (manifest)", manOK[st, startKeys, "vtrack-start.wls"], ToString[Lookup[st, "manifest", "none"]]];
+    chk["(a) start regime parameters n = " <> ToString[nStartPlan] <> ", bits = " <> ToString[bitsPlan], AssociationQ[st["params"]] && st["params"]["n"] === nStartPlan && st["params"]["bits"] === bitsPlan,
+     ToString[Lookup[st, "params", "none"]]]]];
+ files = FileNames["result.m", jobDir, 2];
+-jobs = SortBy[Get /@ files, #["T1"] &];
++jobsRaw = safeGet /@ files; chk["(a) attack N3: every job result file is plain data, read without evaluation (e8s2, V-2: and an Association)", AllTrue[jobsRaw, AssociationQ], ToString[Pick[files, AssociationQ /@ jobsRaw, False]]];   (* e8s2 (V-2): was FreeQ[jobsRaw, $Failed]; a file that parsed to other data was dropped *)
++jobs = SortBy[Select[jobsRaw, AssociationQ], #["T1"] &];
+ Print[Length[jobs], " job results: ", Table[{j["T1"], j["T2"], j["mode"], j["status"], N[j["tReached"], 8]}, {j, jobs}]];
+ Do[Module[{lab = "job [" <> ToString[InputForm[j["T1"]]] <> ", " <> ToString[InputForm[j["T2"]]] <> "] " <> ToString[j["mode"]]},
+    chk["(a) " <> lab <> ": CERTIFIED", j["status"] === "CERTIFIED", ToString[{j["status"], j["fail"]}]];
+    chk["(a) " <> lab <> ": bound to the reviewed code and the certified coefficients (manifest)", manOK[j, jobKeys, "vtrack-job.wls"], ToString[Lookup[j, "manifest", "none"]]];
+-   chk["(a) " <> lab <> ": n = " <> ToString[nPlan] <> ", bits = " <> ToString[bitsPlan], jobParamsOK[j], ToString[j["params"]]];
++   chk["(a) " <> lab <> ": n = " <> ToString[nPlan] <> ", bits = " <> ToString[bitsPlan] <> ", no CONTROL option swapAt (e8s)", jobParamsOK[j], ToString[InputForm[j["params"]]]];
+    chk["(b) " <> lab <> ": the certified subintervals chain exactly from T1 to T2 = tReached", chainOK[j], ToString[Length[Lookup[j, "subs", {}]]] <> " subintervals"]], {j, jobs}];
+ (* ================= (c) exact tiling ================= *)
+ pieces = Table[{j["T1"], j["tReached"], j}, {j, jobs}]; If[! noStart && AssociationQ[st], PrependTo[pieces, {0, st["tEnd"], st}]];
+@@ -198,6 +255,10 @@
+ If[Tlow < VTDefCanonFrom < T0,
+   chk["(d) the switch evolve -> fixed is a boundary at t = canonFrom = " <> ToString[InputForm[VTDefCanonFrom]] <> " exactly: jobs ending at or before it evolve, jobs starting at or after it fixed",   (* e8r1: was "5/4" *)
+    MemberQ[bounds[[All, "T"]], VTDefCanonFrom] && AllTrue[jobs, If[#["T2"] <= VTDefCanonFrom, #["mode"] === "evolve", If[#["T1"] >= VTDefCanonFrom, #["mode"] === "fixed", False]] &]]];
++(* asm-rev P5: the lists at T0 are the canonical lists when T0 >= canonFrom (also without a fixed piece), and a full assembly has canonFrom < T0 *)
++endCanonOK[p_] := If[T0 >= VTDefCanonFrom, AssociationQ[p] && p["endBends"] === canon, True];
++chk["(d) asm-rev P5: the end lists at T0 are the canonical lists when T0 >= canonFrom = " <> ToString[InputForm[VTDefCanonFrom]] <> "; a full assembly needs canonFrom < T0",
++  pieces =!= {} && endCanonOK[pieces[[-1, 3]]] && (noStart || T0 =!= 6 || VTDefCanonFrom < T0)];
+ (* ================= (e) events ================= *)
+ evs = Flatten[Table[Map[Append[#, <|"job" -> {j["T1"], j["T2"]}, "mode" -> j["mode"]|>] &, j["events"]], {j, jobs}], 1];
+ sa = SortBy[Select[evs, #["type"] === "sameArg" &], #["tlo"] &];
+@@ -212,6 +273,13 @@
+ chk["(e) the certified same-argument events are pairwise disjoint in time (their order is certified)", disjointOK[sa], ToString[Length[sa]] <> " events"];
+ chk["(e) the certified string events of each string are pairwise disjoint in time", AllTrue[VTDefLabels, disjointOK[Select[se, Function[e, e["string"] === #]]] &]];
+ chk["(e) no string event in a fixed piece", ! AnyTrue[se, #["mode"] === "fixed" &]];
++chk["(e) attack N1: every string event names one of the strings (VTDefLabels), so none escapes the replay and the per-string checks", AllTrue[se, MemberQ[VTDefLabels, Lookup[#, "string", None]] &]];
++ctl["(h) e8s (attack N3): a result text that is code (an assignment before the data) is read as data", AssociationQ[safeParse["nfail = 0; <|\"status\" -> \"CERTIFIED\"|>"]]];
++ctl["(h) e8s2 (V-1, R-1): a result text whose data hide linear box syntax (a harmless box constructor, which the parser evaluates) is read as data", AssociationQ[safeParse["<|\"status\" -> \\!\\(\\*RowBox[{\"1\"}]\\)|>"]]];
++ctl["(h) e8s2 (V-1): the same linear syntax as its private-use characters (no backslash; what a UTF-8 decoding would give) is read as data", AssociationQ[safeParse["<|\"status\" -> \!\(\*RowBox[{\"1\"}]\)|>"]]];
++ctl["(h) e8s2: a result text with a symbol of another context whose name is a data head (e8s2ctl`List) is read as data", AssociationQ[safeParse["<|\"status\" -> e8s2ctl`List[1]|>"]]];
++ctl["(h) e8s2 (V-2): the job result files with one file that parses to a List added are all Associations", AllTrue[Append[jobsRaw, safeParse["{1, 2}"]], AssociationQ]];
++ctl["(h) attack N1: the string events with an insert of string \"7\" added", AllTrue[Append[se, <|"type" -> "insert", "string" -> "7"|>], MemberQ[VTDefLabels, Lookup[#, "string", None]] &]];
+ (* e7r (findings assembly A6, A7): every recorded event is of a known type; every event enclosure lies inside its piece (exact) *)
+ knownTypes = {"sameArg", "insert", "release", "farSwitch", "translateGroup"};   (* rT: translateGroup *)
+ typesOK[l_] := AllTrue[l, MemberQ[knownTypes, #["type"]] &];
+@@ -273,26 +341,37 @@
+ tTriples[gr_] := Module[{sp = SelectFirst[VTDefStrings, #["label"] === gr["string"] &, None], vIds},
+    vIds = Join[{{sp["jo"], sp["nStart"]}}, gr["bendsBefore"][[All, 1]], {"far"}];
+    Table[{vIds[[gr["edges"][[i]]]], vIds[[gr["edges"][[i]] + 1]], gr["obstacle"][[i]]}, {i, Length[gr["edges"]]}]];
+-translateRuleOK[gr_] := Catch[Module[{sp, k, nb, ed, obs, sd, sh, rv, enc, r, trip, rel},
++(* e8s (MINOR-1): translateRuleWhy returns "ok" or the FAILING CONDITION: "record" (type, members, keys of the two-label rule, string,
++   bendsBefore), "lengths", "edges" (ascending, none the last edge), "lifts", "degenerate" (an end repeated, or the obstacle an end of its edge),
++   "rep", "relation" (a member that is no 2 pi i-shifted copy of the representative or of its reversal), "recorded" (the recorded shift or
++   reversal flag differs from the recomputed relation, or the representative is not {0, False}), "sides", "enclosure", "ends", "thull" (P1).
++   The check (e) rT uses translateRuleOK = (translateRuleWhy === "ok"), exactly the conditions of before plus P1. *)
++translateRuleWhy[gr_] := Catch[Module[{sp, k, nb, ed, obs, sd, sh, rv, enc, r, trip, rel},
+     sp = SelectFirst[VTDefStrings, #["label"] === Lookup[gr, "string", None] &, None];
+     If[sp === None || Lookup[gr, "type", None] =!= "translateGroup" || ! IntegerQ[Lookup[gr, "members", None]] || gr["members"] < 2 ||
+-      AnyTrue[{"simultaneous", "twoLabel", "kInt", "edge"}, KeyExistsQ[gr, #] &] || ! ListQ[Lookup[gr, "bendsBefore", None]], Throw[False, "tRule"]];
++      AnyTrue[{"simultaneous", "twoLabel", "kInt", "edge"}, KeyExistsQ[gr, #] &] || ! ListQ[Lookup[gr, "bendsBefore", None]], Throw["record", "tRule"]];
+     k = gr["members"]; {ed, obs, sd, sh, rv, enc} = Lookup[gr, {"edges", "obstacle", "side", "shift", "reversed", "tMembers"}, None];
+-    If[! AllTrue[{ed, obs, sd, sh, rv, enc}, ListQ[#] && Length[#] === k &], Throw[False, "tRule"]];
++    If[! AllTrue[{ed, obs, sd, sh, rv, enc}, ListQ[#] && Length[#] === k &], Throw["lengths", "tRule"]];
+     nb = Length[gr["bendsBefore"]];
+     (* T1: ascending (so pairwise different) edges, none the last edge nb + 1 (it ends at the far end) *)
+-    If[! (AllTrue[ed, IntegerQ] && AllTrue[Range[k - 1], ed[[#]] < ed[[# + 1]] &] && 1 <= ed[[1]] && ed[[-1]] <= nb), Throw[False, "tRule"]];
++    If[! (AllTrue[ed, IntegerQ] && AllTrue[Range[k - 1], ed[[#]] < ed[[# + 1]] &] && 1 <= ed[[1]] && ed[[-1]] <= nb), Throw["edges", "tRule"]];
+     trip = tTriples[gr];
+-    If[! (AllTrue[Flatten[trip, 1], MatchQ[#, {_Integer, _Integer}] &] && AllTrue[trip, DuplicateFreeQ]), Throw[False, "tRule"]];
+-    r = Lookup[gr, "rep", None]; If[! (IntegerQ[r] && 1 <= r <= k), Throw[False, "tRule"]];
++    If[! AllTrue[Flatten[trip, 1], MatchQ[#, {_Integer, _Integer}] &], Throw["lifts", "tRule"]];
++    If[! AllTrue[trip, DuplicateFreeQ], Throw["degenerate", "tRule"]];
++    r = Lookup[gr, "rep", None]; If[! (IntegerQ[r] && 1 <= r <= k), Throw["rep", "tRule"]];
+     rel = Table[tRel[trip[[i]], trip[[r]]], {i, k}];
+-    If[MemberQ[rel, None] || rel[[All, 1]] =!= sh || rel[[All, 2]] =!= rv || sh[[r]] =!= 0 || rv[[r]] =!= False, Throw[False, "tRule"]];
++    If[MemberQ[rel, None], Throw["relation", "tRule"]];
++    If[rel[[All, 1]] =!= sh || rel[[All, 2]] =!= rv || sh[[r]] =!= 0 || rv[[r]] =!= False, Throw["recorded", "tRule"]];
+     (* the predicted sides *)
+-    If[! (MemberQ[{1, -1}, sd[[r]]] && sd === Table[If[rv[[i]], -sd[[r]], sd[[r]]], {i, k}]), Throw[False, "tRule"]];
++    If[! (MemberQ[{1, -1}, sd[[r]]] && sd === Table[If[rv[[i]], -sd[[r]], sd[[r]]], {i, k}]), Throw["sides", "tRule"]];
+     (* the enclosure: [tlo, thi] = the intersection of the member enclosures, non-empty; every member enclosure meets the representative's *)
+     If[! (AllTrue[enc, MatchQ[#, {_Integer | _Rational, _Integer | _Rational}] && #[[1]] <= #[[2]] &] && AllTrue[enc, #[[1]] <= enc[[r, 2]] && #[[2]] >= enc[[r, 1]] &] &&
+-       gr["tlo"] === Max[enc[[All, 1]]] && gr["thi"] === Min[enc[[All, 2]]] && TrueQ[gr["tlo"] <= gr["thi"]]), Throw[False, "tRule"]];
+-    True], "tRule"];
++       gr["tlo"] === Max[enc[[All, 1]]] && gr["thi"] === Min[enc[[All, 2]]] && TrueQ[gr["tlo"] <= gr["thi"]]), Throw["enclosure", "tRule"]];
++    (* asm-rev P1: the recorded per-member ends and the hull in t are the recomputed ones (R_E8 must read only checked fields) *)
++    If[Lookup[gr, "ends", None] =!= trip[[All, 1 ;; 2]], Throw["ends", "tRule"]];
++    If[Lookup[gr, "thull", None] =!= {Min[enc[[All, 1]]], Max[enc[[All, 2]]]}, Throw["thull", "tRule"]];
++    "ok"], "tRule"];
++translateRuleOK[gr_] := translateRuleWhy[gr] === "ok";   (* e8s *)
+ chk["(e) rT: every rule-T group (translateGroup) obeys T1 recomputed exactly from its ids and bendsBefore (pairwise different edges, no far end, each member a 2 pi i-shifted copy of the representative or of its reversal with the recorded shift and flag), the predicted sides, and its enclosure = the intersection of its members'",
+   AllTrue[tgrp, translateRuleOK], ToString[Length[tgrp]] <> " rule-T groups, members " <> ToString[Lookup[tgrp, "members", {}]] <> ", shifts " <> ToString[Lookup[tgrp, "shift", {}]]];
+ (* rT, the FAR-END TIE, option (a) of the user's decision: the tie above (farOK) applies to the two-label one-edge groups (key "simultaneous")
+@@ -374,7 +453,7 @@
+    thr["manifest"]["exactCoef"] === certExact && thr["manifest"]["defdata"] === man["defdata"] && thr["manifest"]["orbits"] === certOrbits &&
+    thr["manifest"]["weights"] === certWeights && Lookup[thr["manifest"], "groupDataScripts", None] === certGroup;   (* e7r; e8: the weight module of the exact local model; e8r1: and the group data it read *)
+ If[! noStart,
+-  th = If[KeyExistsQ[aopt, "theory"] && FileExistsQ[aopt["theory"]], Get[aopt["theory"]], None];
++  th = If[KeyExistsQ[aopt, "theory"] && FileExistsQ[aopt["theory"]], safeGet[aopt["theory"]], None];
+   chk["(f) start-theory result: hypotheses A1-A3 exact, the exact local model and edge polynomial, labels identified rigorously (part B), bound to this START (sha256), to the pinned code and to the pinned exact coefficients, defdata, orbits and weight module (e8) and both copies of the group data (e8r1)",
+    theoryOK[th, sha[startF]], If[AssociationQ[th], ToString[{th["checks"], th["labelsOK"], th["startSha"]}], "no theory=<file> given"]]];
+ If[! noStart && AssociationQ[st],   (* e7r (finding assembly A10) *)
+@@ -427,24 +506,28 @@
+   ctl["(h) e7r: the group rule with an obstacle of a third label appended to a group", groupRuleOK[Append[grp[[1]], <|"obstacle" -> Append[grp[[1]]["obstacle"], {First[Complement[Range[nLab], grp[[1]]["twoLabel"]]], 0}],
+      "side" -> Append[grp[[1]]["side"], 1], "kInt" -> Append[grp[[1]]["kInt"], 1], "simultaneous" -> grp[[1]]["simultaneous"] + 1|>]]]];
+ (* rT: controls of the rule-T re-check and of its replay, on the first rule-T group (each must be refused) *)
++(* e8s2 (reattack R-N2): these controls presume that the first rule-T group is honest; if it is already corrupted, a control may be refused
++   by another condition than its target and then counts as a FAIL: a corrupted group only ADDS FAIL lines, it cannot remove one *)
+ If[tgrp =!= {},
+   Module[{g = tgrp[[1]], i2, nbG, ne, third, mem, srt, jj, p},
+    i2 = If[g["rep"] == 1, 2, 1];   (* a member other than the representative *)
+-   ctl["(h) rT: a rule-T group with the shift of a non-representative member changed by 1", translateRuleOK[Append[g, "shift" -> MapAt[# + 1 &, g["shift"], i2]]]];
+-   ctl["(h) rT: a rule-T group with its first two edges exchanged (a permuted edge list)", translateRuleOK[Append[g, "edges" -> Permute[g["edges"], Cycles[{{1, 2}}]]]]];
+-   ctl["(h) rT: a rule-T group with the side of a non-representative member flipped", translateRuleOK[Append[g, "side" -> MapAt[-# &, g["side"], i2]]]];
+-   ctl["(h) rT: a rule-T group with the reversal flag of a non-representative member flipped", translateRuleOK[Append[g, "reversed" -> MapAt[! # &, g["reversed"], i2]]]];
+-   ctl["(h) rT: a rule-T group with the lift of a non-representative member's obstacle changed by 1", translateRuleOK[Append[g, "obstacle" -> MapAt[{#[[1]], #[[2]] + 1} &, g["obstacle"], i2]]]];
+-   ctl["(h) rT: a rule-T group carrying the two-label key \"simultaneous\"", translateRuleOK[Append[g, "simultaneous" -> g["members"]]]];
++   ctlWhy["(h) rT: a rule-T group with the shift of a non-representative member changed by 1", translateRuleWhy[Append[g, "shift" -> MapAt[# + 1 &, g["shift"], i2]]], "recorded"];
++   ctlWhy["(h) rT: a rule-T group with its first two edges exchanged (a permuted edge list)", translateRuleWhy[Append[g, "edges" -> Permute[g["edges"], Cycles[{{1, 2}}]]]], "edges"];
++   ctlWhy["(h) rT: a rule-T group with the side of a non-representative member flipped", translateRuleWhy[Append[g, "side" -> MapAt[-# &, g["side"], i2]]], "sides"];
++   ctlWhy["(h) rT: a rule-T group with the reversal flag of a non-representative member flipped", translateRuleWhy[Append[g, "reversed" -> MapAt[! # &, g["reversed"], i2]]], "recorded"];
++   ctlWhy["(h) rT: a rule-T group with the lift of a non-representative member's obstacle changed by 1", translateRuleWhy[Append[g, "obstacle" -> MapAt[{#[[1]], #[[2]] + 1} &, g["obstacle"], i2]]], "relation"];
++   ctlWhy["(h) rT: a rule-T group carrying the two-label key \"simultaneous\"", translateRuleWhy[Append[g, "simultaneous" -> g["members"]]], "record"];
++   ctlWhy["(h) asm-rev P1: a rule-T group with a member's recorded edge ends changed (lift + 1)", translateRuleWhy[Append[g, "ends" -> MapAt[# + {0, 1} &, g["ends"], {i2, 1}]]], "ends"];
++   ctlWhy["(h) asm-rev P1: a rule-T group with its recorded hull in t changed", translateRuleWhy[Append[g, "thull" -> {g["thull"][[1]], g["thull"][[2]] + 1}]], "thull"];
+    nbG = Length[g["bendsBefore"]]; ne = SelectFirst[Range[nbG], ! MemberQ[g["edges"], #] &, None];
+    third = SelectFirst[Range[nLab], ! MemberQ[Union[Flatten[tTriples[g][[All, All, 1]]]], #] &, None];
+    If[ne =!= None && third =!= None,
+     mem = Append[Transpose[{g["edges"], g["obstacle"], g["side"], g["shift"], g["reversed"], g["tMembers"], Range[g["members"]]}],
+-      {ne, {third, 0}, g["side"][[g["rep"]]], 0, False, g["tMembers"][[g["rep"]]], 0}];
++      {ne, {third, 100}, g["side"][[g["rep"]]], 0, False, g["tMembers"][[g["rep"]]], 0}];   (* e8s (MINOR-1): lift 100 is never an end of the edge (was {third, 0}) *)
+     srt = SortBy[mem, First];
+-    ctl["(h) rT: a rule-T group with an extra member on the free edge " <> ToString[ne] <> " whose obstacle has a third label (" <> VTDefLabels[[third]] <> ")",
+-     translateRuleOK[Join[g, <|"edges" -> srt[[All, 1]], "obstacle" -> srt[[All, 2]], "side" -> srt[[All, 3]], "shift" -> srt[[All, 4]], "reversed" -> srt[[All, 5]],
+-        "tMembers" -> srt[[All, 6]], "members" -> g["members"] + 1, "rep" -> First[FirstPosition[srt[[All, 7]], g["rep"], {1}, {1}]]|>]]]];
++    ctlWhy["(h) rT: a rule-T group with an extra member on the free edge " <> ToString[ne] <> " whose obstacle " <> VTDefLabels[[third]] <> ":100 has a third label (not an end of its edge)",
++     translateRuleWhy[Join[g, <|"edges" -> srt[[All, 1]], "obstacle" -> srt[[All, 2]], "side" -> srt[[All, 3]], "shift" -> srt[[All, 4]], "reversed" -> srt[[All, 5]],
++        "tMembers" -> srt[[All, 6]], "members" -> g["members"] + 1, "rep" -> First[FirstPosition[srt[[All, 7]], g["rep"], {1}, {1}]]|>]], "relation"]];
+    jj = SelectFirst[jobs, {#["T1"], #["T2"]} === g["job"] &, None];   (* the job that recorded g *)
+    If[jj =!= None,
+     p = First[FirstPosition[jj["events"], ev_ /; ev["type"] === "translateGroup" && ev["tlo"] === g["tlo"] && ev["string"] === g["string"], {0}, {1}, Heads -> False]];
+@@ -468,17 +551,23 @@
+   ctl["(h) e7r: the first job without the key defdata (the port's manifest)", manOK[Append[jobs[[1]], "manifest" -> KeyDrop[jobs[[1]]["manifest"], "defdata"]], jobKeys, "vtrack-job.wls"]]];
+ If[AssociationQ[st] && AssociationQ[Lookup[st, "manifest", None]],
+   ctl["(h) e7r: the start regime with another defdata (manifest key defdata)", manOK[Append[st, "manifest" -> Append[st["manifest"], "defdata" -> "0000"]], startKeys, "vtrack-start.wls"]]];
++If[AssociationQ[st], ctl["(h) e8s (S-3): the start regime ending at 1/20000 (R = 1/10000; tEnd = R/2 still holds)", startT0OK[Append[st, <|"R" -> 1/10000, "tEnd" -> 1/20000|>]]]];
++If[jobs =!= {}, ctl["(h) e8s (N-S): the first job run with the CONTROL option swapAt", jobParamsOK[Append[jobs[[1]], "params" -> Append[jobs[[1]]["params"], "swapAt" -> {1/1000, 1, 2}]]]]];
++ctl["(h) asm-rev P4: string 5 starting from the root of 4' (jo 8 -> 7: E7 attack A1)", stringsOK[ReplacePart[VTDefStrings, 8 -> Append[VTDefStrings[[8]], "jo" -> 7]]]];
++ctl["(h) asm-rev P4: string 1 at level 1 (k0 0 -> 1)", stringsOK[ReplacePart[VTDefStrings, 1 -> Append[VTDefStrings[[1]], "k0" -> 1]]]];
++If[pieces =!= {} && T0 >= VTDefCanonFrom, ctl["(h) asm-rev P5: the last piece ending with a bend added to the canonical list of string 1",
++   endCanonOK[Append[pieces[[-1, 3]], "endBends" -> ReplacePart[canon, 1 -> Append[canon[[1]], {{4, 1}, 1}]]]]]];
+ (* ================= certificate ================= *)
+ chk["(a) the files next to this script are the ones hashed at its start (no change during the assembly)", manNow[] === man];
+-certified = (nfail == 0) && ! allowSynth;   (* e8: a run with allowSynthetic=1 is a TEST, never a certificate *)
++certified = (nfail == 0) && ! allowSynth; partial = noStart || T0 =!= 6;   (* asm-rev P2 *)   (* e8: a run with allowSynthetic=1 is a TEST, never a certificate *)
+ Put[<|"certified" -> certified, "checks" -> {npass, nfail}, "controls" -> {nctlOK, nctl}, "manifest" -> man, "range" -> {Tlow, T0},
+    "pieces" -> Table[{p[[1]], p[[2]], Lookup[p[[3]], "mode", "start"]}, {p, pieces}], "sameArg" -> sa, "strings" -> se,
+    "bendsAt" -> Table[{b["T"], b["b"]["startBends"]}, {b, bounds}], "link" -> link, "theory" -> If[AssociationQ[th], KeyTake[th, {"checks", "labelsOK", "startSha"}], None],
+    "farSwitch" -> fsw, "inputs" -> <|"start" -> If[noStart, None, sha[startF]], "theory" -> If[KeyExistsQ[aopt, "theory"] && FileExistsQ[aopt["theory"]], sha[aopt["theory"]], None],
+      "jobs" -> Table[{StringReplace[FileNameTake[f, -2], "\\" -> "/"], sha[f]}, {f, files}]|>,   (* e7r (finding assembly A9): the far switches and the input files *)
+-   "synthetic" -> TrueQ[VTDefSynthetic], "testOnly" -> allowSynth, "version" -> "tracker-v3-e8"|>, outF];   (* e8: synthetic, testOnly, version *)
++   "synthetic" -> TrueQ[VTDefSynthetic], "testOnly" -> allowSynth, "partial" -> partial, "version" -> "tracker-v3-e8"|>, outF];   (* e8: synthetic, testOnly, version *)
+ Print["\nsummary: checks passed ", npass, ", failed ", nfail, "; controls refused ", nctlOK, " of ", nctl, ";  ", Round[AbsoluteTime[] - t00], " s"];
+-Print[Which[certified, "CERTIFIED: " <> If[noStart, "[" <> ToString[InputForm[Tlow]], "(0"] <> ", " <> ToString[InputForm[T0]] <> "] (partial assembly: " <> ToString[noStart] <> ")",
++Print[Which[certified, "CERTIFIED: " <> If[noStart, "[" <> ToString[InputForm[Tlow]], "(0"] <> ", " <> ToString[InputForm[T0]] <> "] (partial assembly: " <> ToString[partial] <> ")",
+    allowSynth && nfail == 0, "TEST ONLY (synthetic classes): every check passed on " <> If[noStart, "[" <> ToString[InputForm[Tlow]], "(0"] <> ", " <> ToString[InputForm[T0]] <> "] -- NOT A CERTIFICATE",
+    True, "NOT CERTIFIED"]];   (* e8 *)
+ If[! certified, Exit[1]];
+
+----- dev/work/route2e8/cert8/tracker/e8-start-theory-body.wls
+--- frozen/dev/dev/work/route2e8/cert8/tracker/e8-start-theory-body.wls	2026-10-10 19:03:07.721495000 +0100
++++ synth/dev/dev/work/route2e8/cert8/tracker/e8-start-theory-body.wls	2026-10-11 17:59:32.154100500 +0100
+@@ -41,6 +41,25 @@
+    e8r1 (fix round 1, 10 Oct 2026, review-tracker-r1 MINOR-5): the weight module e8weights.wl reads the group data from scripts/data/e8/; the
+    manifest now records that copy too (key "groupDataScripts", pinned by the assembler as the group data), and a check requires it to be the
+    same file as data/e8-group-data.m read here (sha256; control: the orbits file is told apart). *)
++(* e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s"):
++   (A3) start review S-1: the calibration at omega_j^vee/100 (kept) uses points that need no reflection and never put the affine node 0 in J,
++        while the cluster points use the reflection loop, the affine reflection s_0 and the isolated-node path of weylOrder.  Added: (i) a
++        calibration WITHOUT Bourbaki on the whole of T[2] = (1/2)Z^8/Z^8 (q-coordinates; Q^vee = Z^8 since Cart is unimodular): W acts by
++        s_j(q) = q - q_j Cart_j mod Z^8, the orbits (1, 120, 135) are found by brute force, and the alcove code must give |W_J| = |W|/|orbit| at
++        all 256 points (253 need reflections, 255 put node 0 in J); control: every orbit size + 1; (ii) -omega_7^vee/2 -> 120 and
++        -omega_1^vee/2 -> 135, both moved by reflections, both with node 0 in J; (iii) the alcove point of x0(+-2) is exactly -x0(+-2) with
++        J = {0, 2, 4, 6, 8} resp. {1, 3, 5, 7}, and -1 is in W(E8) (the reflections in 8 mutually orthogonal roots multiply to -Id), which is
++        the short proof of |W_x0| = 32, 16 (walls through -x0 pairwise non-adjacent in the extended diagram); controls: the alcove code
++        WITHOUT s_0 on T[2], 7 of the 8 reflections, the alcove point = x0 itself.  The identity control is kept (it is trivially refused).
++   S-4: the output records the COMPUTED orders (was the literal {32, 16}).
++   attack N3: START is read WITHOUT evaluation (safeGet: one expression of data heads and data atoms), with a check and a control. *)
++(* e8s2 (fix round 2 of the synthesis, 11 Oct 2026; every change marked "e8s2"; the round-1 file is kept as e8-start-theory-body.wls.s1):
++   re-review V-1 / reattack R-1, R-N3 (MAJOR): the round-1 reader ran code written in linear box syntax while it parsed (see the assembler's
++   e8s2 note); the reader is now the assembler's e8s2 reader (bytes; printable ASCII; no backslash but an escaped one, FormalZ, FormalV;
++   System` data symbols by full name), with three controls (linear syntax, its private-use form, a foreign-context symbol);
++   re-review V-3: a control counts as refused only when its value is exactly False (was: not True), as in the assembler since e8s;
++   the result is written with $CharacterEncoding = "PrintableASCII" (it holds FormalZ; Stanage's kernels default to UTF-8, and the e8s2
++   reader of the assembler refuses any non-ASCII byte). *)
+ t00 = AbsoluteTime[];
+ $dir = DirectoryName[$ScriptCommandLine[[1]]];
+ args = Rest[$ScriptCommandLine];
+@@ -48,6 +67,17 @@
+ If[! (KeyExistsQ[opt, "START"] && FileExistsQ[opt["START"]]), Print["usage: e8-start-theory.wls START=<vtrack-start output> [out=<file>]"]; Exit[2]];
+ outF = Lookup[opt, "out", StringDrop[opt["START"], -2] <> "-theory.m"];
+ sha[f_] := FileHash[f, "SHA256", All, "HexString"];
++(* e8s (attack N3): a result file is DATA; read it without evaluation (the assembler's safeGet, with the parse on a string) *)
++(* e8s2 (re-review V-1, reattack R-1, R-N3): the parse itself runs code written in linear box syntax, so the TEXT is screened first: (1) printable
++   ASCII, tab, LF, CR only; (2) no backslash but an escaped one or \[FormalZ], \[FormalV]; (3) after the parse, System` data symbols only, by
++   full name; the file is read as bytes (no decoding).  The same lines as the assembler's reader. *)
++safeAllowed = {"HoldComplete", "List", "Association", "Rule", "Times", "Plus", "Power", "Rational", "Complex", "DirectedInfinity", "True", "False", "None", "Null", "I", "Infinity", SymbolName[\[FormalZ]], SymbolName[\[FormalV]]};
++safeFull = Map["System`" <> # &, safeAllowed]; safeCodes = Join[{9, 10, 13}, Range[32, 126]];   (* e8s2 *)
++safeParse[s0_] := Module[{s = s0, h}, If[! StringQ[s], Return[$Failed, Module]]; s = StringTrim[StringReplace[s, {"\\\r\n" -> "", "\\\n" -> "", "\r\n" -> "\n"}]];
++   If[! SubsetQ[safeCodes, Union[ToCharacterCode[s]]] || StringContainsQ[StringReplace[s, {"\\\\" -> "", "\\[FormalZ]" -> "", "\\[FormalV]" -> ""}], "\\"], Return[$Failed, Module]];   (* e8s2 (1), (2): before the parse *)
++   h = Quiet[Check[ToExpression[s, InputForm, HoldComplete], $Failed]]; If[! MatchQ[h, HoldComplete[_]], Return[$Failed, Module]];
++   If[! SubsetQ[safeFull, Union[Cases[h, x_Symbol :> Context[Unevaluated[x]] <> SymbolName[Unevaluated[x]], {0, Infinity}, Heads -> True]]], Return[$Failed, Module]]; ReleaseHold[h]];   (* e8s2 (3): full names *)
++safeGet[f_] := Module[{b = Quiet[Check[BinaryReadList[f, "Byte"], $Failed]]}, If[ListQ[b], safeParse[FromCharacterCode[b]], $Failed]];   (* e8s2: the bytes, not ReadString *)
+ gdFile = $dir <> "data/e8-group-data.m"; orbFile = Global`TCProj <> "/scripts/data/e8/e8-orbits.m"; exFile = Global`TCWork <> "/route2e8/cert8/data/e8-coef.m";
+ defdataFile = $dir <> "data/e8-defdata.m"; wFile = Global`TCWork <> "/route2e8/coef/e8weights.wl";
+ gdsFile = Global`TCProj <> "/scripts/data/e8/e8-group-data.m";   (* e8r1: the copy of the group data read by e8weights.wl *)
+@@ -57,7 +87,7 @@
+ Get[$dir <> "vt-arith.wl"];
+ $VTBits = 300;
+ npass = 0; nfail = 0; chk[name_, ok_, info_: ""] := (If[TrueQ[ok], npass++; Print["PASS  ", name, "  ", info], nfail++; Print["FAIL  ", name, "  ", info]]);
+-ctl[name_, ok_, info_: ""] := chk["CONTROL (must be False): " <> name, ! TrueQ[ok], info];
++ctl[name_, ok_, info_: ""] := chk["CONTROL (must be False): " <> name, ok === False, info];   (* e8s2 (V-3): refused = exactly False (was ! TrueQ[ok]) *)
+ tm[] := "   [" <> ToString[Round[AbsoluteTime[] - t00, 0.1]] <> " s]";
+ gd = Get[gdFile];
+ cart = "Cart" /. gd; marks = "marks" /. gd; pos = "posRoots" /. gd; roots = Join[pos, -pos]; irrNames = "irrNames" /. gd; cinv = Inverse[cart];
+@@ -187,6 +217,38 @@
+       TrueQ[s["ok"]] && WE8/s["order"] == sizes[j] == gen[j], ToString[WE8/s["order"]]]], {j, {7, 1, 6, 8}}];
+   ctl["(A3) e8 calibration: |W|/|W_J| at 2 pi i omega_7^vee/100 = 2160 (the size of another orbit)", WE8/stabInfo[UnitVector[8, 7]/100]["order"] == 2160];
+   ctl["(A3) e8: the stabiliser of the identity is (Z/2)^5", stabInfo[ConstantArray[0, 8]]["order"] == 32]];
++(* e8s (start review S-1): the calibration of the code path of the cluster points (header) *)
++Module[{pts, w2, perms, lab, new, it = 0, cnt, size, res, nMoved, nNode0, a, b, orth = {}, refl, prod, toAlcoveNoS0, stabNoS0},
++  pts = Tuples[{0, 1}, 8]; w2 = 2^Range[7, 0, -1];
++  perms = Table[Mod[pts - Outer[Times, pts[[All, j]], cart[[j]]], 2] . w2 + 1, {j, 8}];
++  chk["e8s (A3) T[2]: Cart is unimodular (Q^vee = Z^8 in q-coordinates) and every simple reflection is an involutive permutation of T[2]",
++   Det[cart] == 1 && AllTrue[perms, Sort[#] === Range[256] && #[[#]] === Range[256] &]];
++  lab = Range[256];
++  While[it < 1000, it++; new = lab; Do[new = (new + new[[p]] - Abs[new - new[[p]]])/2, {p, perms}]; If[new === lab, Break[]]; lab = new];
++  cnt = Association[Rule @@@ Tally[lab]]; size = Lookup[cnt, lab];
++  res = Table[Module[{s = stabInfo[pts[[k]]/2]}, TrueQ[s["ok"]] && s["order"] == WE8/size[[k]]], {k, 256}];
++  nMoved = Count[Table[toAlcove[pts[[k]]/2] =!= pts[[k]]/2, {k, 256}], True]; nNode0 = Count[Table[MemberQ[Lookup[stabInfo[pts[[k]]/2], "J", {}], 0], {k, 256}], True];
++  chk["e8s (A3) calibration WITHOUT Bourbaki on T[2]: the W-orbits (brute force) have sizes 1, 120, 135, and the alcove code gives |W_J| = |W|/|orbit| at all 256 points (" <>
++     ToString[nMoved] <> " moved by reflections, " <> ToString[nNode0] <> " with the affine node 0 in J)",
++   Sort[Values[cnt]] === {1, 120, 135} && AllTrue[res, TrueQ] && nMoved > 200 && nNode0 > 200, ToString[Sort[Values[cnt]]]];
++  ctl["e8s (A3) the T[2] calibration with every orbit size + 1", AllTrue[Table[Module[{s = stabInfo[pts[[k]]/2]}, TrueQ[s["ok"]] && s["order"] == WE8/(size[[k]] + 1)], {k, 256}], TrueQ]];
++  toAlcoveNoS0[q0_] := Module[{q = q0, i2 = 0, j}, While[i2 < 100000, i2++; j = SelectFirst[Range[8], q[[#]] < 0 &, 0]; If[j > 0, q = q - q[[j]] cart[[j]], Break[]]]; q];
++  stabNoS0[q_] := Module[{qa = toAlcoveNoS0[q], J}, If[! inAlcoveQ[qa], Return[<|"ok" -> False|>, Module]]; J = wallsThrough[qa]; <|"ok" -> True, "order" -> weylOrder[J]|>];
++  ctl["e8s (A3) the alcove code WITHOUT the affine reflection s_0 reproduces the T[2] calibration", AllTrue[Table[Module[{s = stabNoS0[pts[[k]]/2]}, TrueQ[s["ok"]] && s["order"] == WE8/size[[k]]], {k, 256}], TrueQ]];
++  a = stabInfo[-UnitVector[8, 7]/2]; b = stabInfo[-UnitVector[8, 1]/2];
++  chk["e8s (A3) calibration on the code path of the cluster points: -omega_7^vee/2 -> |W|/|W_J| = 120 and -omega_1^vee/2 -> 135, both moved by reflections, both with the affine node 0 in J",
++   TrueQ[a["ok"]] && TrueQ[b["ok"]] && WE8/a["order"] == 120 && WE8/b["order"] == 135 && MemberQ[a["J"], 0] && MemberQ[b["J"], 0] &&
++    toAlcove[-UnitVector[8, 7]/2] =!= -UnitVector[8, 7]/2 && toAlcove[-UnitVector[8, 1]/2] =!= -UnitVector[8, 1]/2, ToString[{WE8/a["order"], a["J"], WE8/b["order"], b["J"]}]];
++  Do[If[AllTrue[orth, # . cart . r == 0 &], AppendTo[orth, r]], {r, pos}];
++  refl[bb_] := IdentityMatrix[8] - Outer[Times, cart . bb, bb];
++  prod = Dot @@ (refl /@ orth);
++  chk["e8s (A3) -1 is in W(E8): 8 mutually orthogonal roots whose reflections (q -> q - (beta.q) Cart.beta) multiply to -Id, exactly",
++   Length[orth] == 8 && prod === -IdentityMatrix[8] && AllTrue[orth, refl[#] . refl[#] === IdentityMatrix[8] &]];
++  ctl["e8s (A3) the reflections of only 7 of these roots multiply to -Id", Dot @@ (refl /@ Most[orth]) === -IdentityMatrix[8]];
++  chk["e8s (A3) the alcove point of x0(+2) is -x0(+2) with J = {0, 2, 4, 6, 8} and that of x0(-2) is -x0(-2) with J = {1, 3, 5, 7}: with -1 in W this is the short proof of |W_x0| = 32, 16 (J pairwise non-adjacent)",
++   stabInfo[q0p]["alcovePoint"] === -q0p && stabInfo[q0m]["alcovePoint"] === -q0m && stabInfo[q0p]["J"] === {0, 2, 4, 6, 8} && stabInfo[q0m]["J"] === {1, 3, 5, 7} &&
++    TrueQ[stabInfo[q0p]["orthogonal"]] && TrueQ[stabInfo[q0m]["orthogonal"]]];
++  ctl["e8s (A3) the alcove point of x0(+2) is x0(+2) itself", stabInfo[q0p]["alcovePoint"] === q0p]];
+ Print["  exact part (A): ", tm[]];
+ (* ---------------- (C) the exact start vanishing on the exact coefficients ---------------- *)
+ ex = Get[exFile]; coords = ex["coords"]; Kx = ex["K"];
+@@ -259,7 +321,12 @@
+   Max[Table[Abs[N[slopeBalls[labels[[b]]][[1]], 30] - defd["slopes"][[b]]]/Abs[defd["slopes"][[b]]], {b, 9}]] < 10^-20];
+ (* ---------------- LABELS: the certified V_b(0) against the exact slopes ---------------- *)
+ labelsOK = False;
+-Module[{st = Get[opt["START"]], V, idQ, clOf},
++chk["e8s (attack N3): the START file is plain data (read without evaluation)", AssociationQ[safeGet[opt["START"]]]];
++ctl["e8s (attack N3): a START text that is code (an assignment before the data) is read as data", AssociationQ[safeParse["npass = 0; <|\"slopes\" -> {}|>"]]];
++ctl["e8s2 (V-1, R-N3): a START text whose data hide linear box syntax (a harmless box constructor, which the parser evaluates) is read as data", AssociationQ[safeParse["<|\"slopes\" -> \\!\\(\\*RowBox[{\"1\"}]\\)|>"]]];
++ctl["e8s2 (V-1): the same linear syntax as its private-use characters (no backslash; what a UTF-8 decoding would give) is read as data", AssociationQ[safeParse["<|\"slopes\" -> \!\(\*RowBox[{\"1\"}]\)|>"]]];
++ctl["e8s2: a START text with a symbol of another context whose name is a data head (e8s2ctl`List) is read as data", AssociationQ[safeParse["<|\"slopes\" -> e8s2ctl`List[1]|>"]]];
++Module[{st = safeGet[opt["START"]], V, idQ, clOf},   (* e8s (attack N3): was Get *)
+   V = st["slopes"];
+   clOf[b_] := clusterLabels[clusterOf[labels[[b]]]];
+   idQ[perm_] := AllTrue[Range[9], Function[b, ! bDisjoint[slopeBalls[labels[[perm[[b]]]]], V[[b]]] &&
+@@ -269,9 +336,12 @@
+   ctl["LABELS with the slopes of 3 and 3' exchanged", idQ[Permute[Range[9], Cycles[{{4, 5}}]]]];
+   ctl["LABELS with the slopes of 2 and 2' exchanged", idQ[Permute[Range[9], Cycles[{{2, 3}}]]]]];
+ chk["the START file, the code and the data are the ones hashed when they were read", theoryManifestNow[] === theoryManifest && sha[opt["START"]] === startSha];
+-Put[<|"x0plus" -> q0p, "x0minus" -> q0m, "slopesExact" -> Normal[slopeOf], "slopeBalls" -> Normal[slopeBalls], "stabiliser" -> {32, 16},
++(* e8s2: the output holds FormalZ (the exact slopes); it is written in printable ASCII on every platform (Stanage's kernels default to UTF-8),
++   so that the e8s2 reader of the assembler, which refuses any non-ASCII byte, reads it *)
++Block[{$CharacterEncoding = "PrintableASCII"}, Put[<|"x0plus" -> q0p, "x0minus" -> q0m, "slopesExact" -> Normal[slopeOf], "slopeBalls" -> Normal[slopeBalls], "stabiliser" -> {stabInfo[q0p]["order"], stabInfo[q0m]["order"]},   (* e8s (S-4): computed, was the literal {32, 16} *)
++  
+    "checks" -> {npass, nfail}, "ok" -> (nfail == 0), "labelsOK" -> labelsOK, "start" -> opt["START"], "startSha" -> startSha,
+-   "manifest" -> theoryManifest, "version" -> "tracker-v3-e8"|>, outF];
++   "manifest" -> theoryManifest, "version" -> "tracker-v3-e8"|>, outF]];   (* e8s2: Block *)
+ Print["written ", outF];
+ Print["checks passed ", npass, ", failed ", nfail, ";  ", Round[AbsoluteTime[] - t00], " s"];
+ If[nfail > 0, Exit[1]];
+
+----- dev/work/route2e8/cert8/tracker/vtrack-start-src.wls
+--- frozen/dev/dev/work/route2e8/cert8/tracker/vtrack-start-src.wls	2026-10-10 16:29:57.214965800 +0100
++++ synth/dev/dev/work/route2e8/cert8/tracker/vtrack-start-src.wls	2026-10-11 15:06:58.857677100 +0100
+@@ -8,6 +8,12 @@
+    series at R = 1/5000.  The vanishing of e_{j,i} (i + j < k) and the labels are PROVED by e8-start-theory.wls (exact in Q(zeta120) on the
+    exact coefficients; the labels by op's exact gradient identity at the two cluster points, recomputed there).  The E7/E6 statements below
+    are the history of the code.  *)
++(* e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; start review S-2; COMMENTS ONLY, no code change): the sentence "|R V/L0| = 0.41
++   < 1" above is the value at s = 0 only.  What the code certifies (and what tmLog1p requires) is the Taylor-model norm of x = R s V(s)/L0 on
++   the unit disc |s| <= 1, ||x|| <= 15/16: for E8 at R = 1/5000 it is 0.4705 for label 1 (||V_1|| = 4705 on the disc) and <= 0.065 for the
++   others; at R = 1/2500 it is 1.081 for label 1 and the script STOPs ("log series for 1").  So R = 1/5000 is forced up to a factor 2, and
++   R/2 = 1/10000 = t0.  EVERYTHING BELOW (the e7r block with its "E7 FACTS", and the E6/v2 text: e.g. "R = 1/500 fails ... -1337 i",
++   "principal at t0 = 1/1000 only if R >= 1/500", "checked here only as a necessary condition") is E6/E7 HISTORY, NOT E8 FACTS. *)
+ (* e7r (synthesis of the E7 rigour review, 6 Oct 2026; every change marked "e7r"): (1) the manifest also records the sha256 of
+    data/e7-defdata.m (key "defdata"; findings start F1(b), events F1, assembly A1); (2) checked before any computation, with a stop
+    (ok -> False) on failure: nLab = deg, deg + 1 coefficient lists, K_deg = 0, the clusters partition the labels with multiplicities
+
+----- dev/work/route2e8/cert8/tracker/tests/rt-unit-body.wls
+--- frozen/dev/dev/work/route2e8/cert8/tracker/tests/rt-unit-body.wls	2026-10-11 08:36:01.376589000 +0100
++++ synth/dev/dev/work/route2e8/cert8/tracker/tests/rt-unit-body.wls	2026-10-11 15:11:32.022969400 +0100
+@@ -7,13 +7,19 @@
+    and the CONTROLS of the brief (each must be REFUSED, i.e. return ok -> False exactly): a member with one lift number off by one (obstacle;
+    and an edge end); correct ids with the wrong side; an extra member with a third label (obstacle; edge end); a reversed member given a
+    shifted copy's side; an edge ending at the far end; besides: a member enclosure missing the representative's, two inserts on one edge,
+-   a release in the group, a single insert.  One PASS/FAIL line per check; exit 1 if any check failed. *)
++   a release in the group, a single insert.  One PASS/FAIL line per check; exit 1 if any check failed.
++   e8s (synthesis of the E8 rigour review S2.10, rule-T review MINOR-1): every control is refused only with its TARGETED reason (a
++   substring of the function's "why"); the (B) third-label control puts the obstacle at lift 100 (never an end of its edge; with lift 0 the
++   G2 groups' edge 1 = [8:0, 4:0] made it degenerate, refused by the wrong test); the (A) control "third label at an EDGE END" is renamed:
++   index 4 is G1's own obstacle label (label 3), so it tests an extra member on an edge whose end carries the obstacle label. *)
+ $HistoryLength = 0; T0 = AbsoluteTime[];
+ nPass = 0; nFail = 0; nCtl = 0; nCtlOK = 0;
+ chk[l_, c_] := Module[{ok = TrueQ[c]}, If[ok, nPass++, nFail++]; Print[If[ok, "PASS  ", "FAIL  "], l]; ok];
+ (* a control is refused only if the function returned ok -> False EXACTLY (and a reason) *)
+-ctl[l_, r_] := Module[{refused = AssociationQ[r] && r["ok"] === False && StringQ[r["why"]]}, nCtl++; If[refused, nCtlOK++; nPass++, nFail++];
+-   Print[If[refused, "PASS  CONTROL refused: ", "FAIL  CONTROL NOT refused: "], l, If[refused, "   [why: " <> StringTake[r["why"], UpTo[150]] <> "]", "   (got " <> ToString[Short[r, 3]] <> ")"]]; refused];
++(* e8s (MINOR-1): refused only if ok -> False EXACTLY and the reason contains the TARGETED text pat *)
++ctl[l_, r_, pat_String] := Module[{refused = AssociationQ[r] && r["ok"] === False && StringQ[r["why"]] && StringContainsQ[r["why"], pat]}, nCtl++; If[refused, nCtlOK++; nPass++, nFail++];
++   Print[If[refused, "PASS  CONTROL refused (targeted: " <> pat <> "): ", "FAIL  CONTROL NOT refused by its targeted reason (" <> pat <> "): "], l,
++    If[AssociationQ[r] && StringQ[r["why"]], "   [why: " <> StringTake[r["why"], UpTo[150]] <> "]", "   (got " <> ToString[Short[r, 3]] <> ")"]]; refused];
+ dir = Global`TCWork <> "/route2e8/cert8/tracker/";
+ Get[dir <> "vt-events-e8.wl"];
+ Print["rt-unit.wls  ", DateString[], ";  vt-events-e8.wl sha256 ", FileHash[dir <> "vt-events-e8.wl", "SHA256", All, "HexString"]];
+@@ -60,25 +66,25 @@
+   TrueQ[r["ok"]] && r["edges"] === {1, 3, 5, 7, 9, 11, 13, 14} && r["shifts"] === {0, -1, -2, -3, -4, -5, -6, -6} && r["reversed"] === Append[ConstantArray[False, 7], True] && r["ends"][[1]] === {{2, 0}, {1, 7}}];
+ 
+ (* ---------------- the CONTROLS of the brief (each must be refused) ---------------- *)
+-ctl["a member with one lift number off by one: the obstacle of the member on edge 8 is 4:-2 (should be 4:-3)", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {3, "obstacle"} -> {4, -2}]]];
+-ctl["a member with one lift number off by one: the edge end 2:-3 of edge 8 is 2:-2 in the list (bend 7)", VTETranslateGroup[spec5, ReplacePart[b5G1, {7, 1} -> {2, -2}], g1]];
+-ctl["a member with one lift number off by one: the reversed member's obstacle is 4:-5", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {7, "obstacle"} -> {4, -5}]]];
+-ctl["correct ids with the wrong side: the shifted copy on edge 10 with side +1", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {4, "side"} -> 1]]];
+-ctl["correct ids with the wrong side: every member's side flipped but the representative's", VTETranslateGroup[spec5, b5G1, MapAt[Append[#, "side" -> -#["side"]] &, g1, List /@ Range[2, 7]]]];
+-ctl["an extra member with a third label: 3:-1 (label 2') into edge 2 [4:0, 1:7]", VTETranslateGroup[spec5, b5G1, Append[g1, ins[2, {3, -1}, -1, encI[9]]]]];
+-ctl["an extra member with a third label at an EDGE END: 4:1 into edge 2 [4:0, 1:7] (the end 4:0 has a third label)", VTETranslateGroup[spec5, b5G1, Append[g1, ins[2, {4, 1}, -1, encI[9]]]]];
+-ctl["a reversed member given a shifted copy's side (-1)", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {7, "side"} -> -1]]];
+-ctl["an edge ending at the far end: an extra member 4:-6 on the last edge 16 [2:-6, far]", VTETranslateGroup[spec5, b5G1, Append[g1, ins[16, {4, -6}, -1, encI[9]]]]];
++ctl["a member with one lift number off by one: the obstacle of the member on edge 8 is 4:-2 (should be 4:-3)", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {3, "obstacle"} -> {4, -2}]], "not a 2 pi i-shifted copy"];
++ctl["a member with one lift number off by one: the edge end 2:-3 of edge 8 is 2:-2 in the list (bend 7)", VTETranslateGroup[spec5, ReplacePart[b5G1, {7, 1} -> {2, -2}], g1], "not a 2 pi i-shifted copy"];
++ctl["a member with one lift number off by one: the reversed member's obstacle is 4:-5", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {7, "obstacle"} -> {4, -5}]], "not a 2 pi i-shifted copy"];
++ctl["correct ids with the wrong side: the shifted copy on edge 10 with side +1", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {4, "side"} -> 1]], "differ from the predicted sides"];
++ctl["correct ids with the wrong side: every member's side flipped but the representative's", VTETranslateGroup[spec5, b5G1, MapAt[Append[#, "side" -> -#["side"]] &, g1, List /@ Range[2, 7]]], "differ from the predicted sides"];
++ctl["an extra member with a third label: 3:-1 (label 2') into edge 2 [4:0, 1:7]", VTETranslateGroup[spec5, b5G1, Append[g1, ins[2, {3, -1}, -1, encI[9]]]], "not a 2 pi i-shifted copy"];
++ctl["an extra member 4:1 into edge 2 [4:0, 1:7], an edge whose end 4:0 carries the group's OBSTACLE label (label 3; e8s: was misnamed 'third label at an EDGE END')", VTETranslateGroup[spec5, b5G1, Append[g1, ins[2, {4, 1}, -1, encI[9]]]], "not a 2 pi i-shifted copy"];
++ctl["a reversed member given a shifted copy's side (-1)", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {7, "side"} -> -1]], "differ from the predicted sides"];
++ctl["an edge ending at the far end: an extra member 4:-6 on the last edge 16 [2:-6, far]", VTETranslateGroup[spec5, b5G1, Append[g1, ins[16, {4, -6}, -1, encI[9]]]], "not a lift"];
+ ctl["an edge ending at the far end: a group of two translates whose second edge is the last edge of a shorter list",
+-  VTETranslateGroup[spec5, Take[b5G1, 14], {ins[14, {4, -6}, -1, encI[1]], ins[15, {4, -6}, 1, encI[2]]}]];
++  VTETranslateGroup[spec5, Take[b5G1, 14], {ins[14, {4, -6}, -1, encI[1]], ins[15, {4, -6}, 1, encI[2]]}], "not a lift"];
+ (* further controls *)
+-ctl["a member enclosure that misses the representative's (the zero of another instant)", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {{5, "slo"} -> 1/3 + 2^-40, {5, "shi"} -> 1/3 + 2^-39}]]];
+-ctl["two inserts on ONE edge (the two-label rule's case, not rule T)", VTETranslateGroup[spec5, b5G1, {ins[4, {4, -1}, -1, encI[1]], ins[4, {2, -2}, -1, encI[2]]}]];
+-ctl["a group with a release in it", VTETranslateGroup[spec5, b5G1, Append[Most[g1], <|"type" -> "release", "bend" -> 3, "obstacle" -> {2, -1}, "side" -> -1, "slo" -> enc0[[1]], "shi" -> enc0[[2]]|>]]];
+-ctl["a single insert", VTETranslateGroup[spec5, b5G1, Take[g1, 1]]];
+-ctl["G2 with one member's obstacle of label 4 (index 6) instead of 2' (index 3)", VTETranslateGroup[spec5, b5G2, ReplacePart[g2, {4, "obstacle"} -> {6, -3}]]];
+-ctl["G2 with one member's shift off by one in the obstacle only (3:-2 on the edge of 3:-3)", VTETranslateGroup[spec5, b5G2, ReplacePart[g2, {4, "obstacle"} -> {3, -2}]]];
+-ctl["string 2's G1 with the start lift wrong (nStart 1): the member on edge 1 is no translate", VTETranslateGroup[Append[spec2, "nStart" -> 1], b2G1, g2L]];
++ctl["a member enclosure that misses the representative's (the zero of another instant)", VTETranslateGroup[spec5, b5G1, ReplacePart[g1, {{5, "slo"} -> 1/3 + 2^-40, {5, "shi"} -> 1/3 + 2^-39}]], "misses the representative"];
++ctl["two inserts on ONE edge (the two-label rule's case, not rule T)", VTETranslateGroup[spec5, b5G1, {ins[4, {4, -1}, -1, encI[1]], ins[4, {2, -2}, -1, encI[2]]}], "two inserts on one edge"];
++ctl["a group with a release in it", VTETranslateGroup[spec5, b5G1, Append[Most[g1], <|"type" -> "release", "bend" -> 3, "obstacle" -> {2, -1}, "side" -> -1, "slo" -> enc0[[1]], "shi" -> enc0[[2]]|>]], "not every event is an insert"];
++ctl["a single insert", VTETranslateGroup[spec5, b5G1, Take[g1, 1]], "fewer than two events"];
++ctl["G2 with one member's obstacle of label 4 (index 6) instead of 2' (index 3)", VTETranslateGroup[spec5, b5G2, ReplacePart[g2, {4, "obstacle"} -> {6, -3}]], "not a 2 pi i-shifted copy"];
++ctl["G2 with one member's shift off by one in the obstacle only (3:-2 on the edge of 3:-3)", VTETranslateGroup[spec5, b5G2, ReplacePart[g2, {4, "obstacle"} -> {3, -2}]], "not a 2 pi i-shifted copy"];
++ctl["string 2's G1 with the start lift wrong (nStart 1): the member on edge 1 is no translate", VTETranslateGroup[Append[spec2, "nStart" -> 1], b2G1, g2L], "not a 2 pi i-shifted copy"];
+ (* the scope test alone (the job's Which condition) on a control and on G1 *)
+ chk["VTETranslateScope accepts G1 (the job's condition) and refuses the off-by-one obstacle", TrueQ[VTETranslateScope[spec5, b5G1, g1]["ok"]] &&
+   VTETranslateScope[spec5, b5G1, ReplacePart[g1, {3, "obstacle"} -> {4, -2}]]["ok"] === False];
+@@ -97,14 +103,14 @@
+          " members): the recorded group, re-run through VTETranslateGroup in another order, is accepted with the recorded edges, shifts, flags, sides and intersection",
+        TrueQ[rr["ok"]] && rr["edges"] === e["edges"] && rr["shifts"] === e["shift"] && rr["reversed"] === e["reversed"] && rr["sides"] === e["side"] &&
+         rr["isect"] === {e["slo"], e["shi"]} && rr["hull"] === e["hullS"]];
+-      ctl["(B) string " <> e["string"] <> ": the real group with one obstacle lift off by one", VTETranslateGroup[sp, e["bendsBefore"], ReplacePart[grpR, {2, "obstacle"} -> grpR[[2, "obstacle"]] + {0, 1}]]];
+-      ctl["(B) string " <> e["string"] <> ": the real group with the certified side of member 2 flipped", VTETranslateGroup[sp, e["bendsBefore"], ReplacePart[grpR, {2, "side"} -> -grpR[[2, "side"]]]]];
++      ctl["(B) string " <> e["string"] <> ": the real group with one obstacle lift off by one", VTETranslateGroup[sp, e["bendsBefore"], ReplacePart[grpR, {2, "obstacle"} -> grpR[[2, "obstacle"]] + {0, 1}]], "not a 2 pi i-shifted copy"];
++      ctl["(B) string " <> e["string"] <> ": the real group with the certified side of member 2 flipped", VTETranslateGroup[sp, e["bendsBefore"], ReplacePart[grpR, {2, "side"} -> -grpR[[2, "side"]]]], "differ from the predicted sides"];
+       If[MemberQ[e["reversed"], True], Module[{ir = First[FirstPosition[e["reversed"], True]]},
+-        ctl["(B) string " <> e["string"] <> ": the real reversed member given the shifted copies' side", VTETranslateGroup[sp, e["bendsBefore"], ReplacePart[grpR, {ir, "side"} -> -grpR[[ir, "side"]]]]]]];
+-      ctl["(B) string " <> e["string"] <> ": the real group with an extra member of a third label",
+-       VTETranslateGroup[sp, e["bendsBefore"], Append[grpR, ins[First[Complement[Range[Length[e["bendsBefore"]]], e["edges"]]], {SelectFirst[Range[9], ! MemberQ[Union[Flatten[e["ends"][[All, All, 1]]]], #] && # =!= e["obstacle"][[1, 1]] &], 0}, e["side"][[1]], e["memberS"][[1]]]]]];
++        ctl["(B) string " <> e["string"] <> ": the real reversed member given the shifted copies' side", VTETranslateGroup[sp, e["bendsBefore"], ReplacePart[grpR, {ir, "side"} -> -grpR[[ir, "side"]]]], "differ from the predicted sides"]]];
++      ctl["(B) string " <> e["string"] <> ": the real group with an extra member of a third label (lift 100: never an end of its free, non-last edge; e8s)",
++       VTETranslateGroup[sp, e["bendsBefore"], Append[grpR, ins[First[Complement[Range[Length[e["bendsBefore"]]], e["edges"]]], {SelectFirst[Range[9], ! MemberQ[Union[Flatten[e["ends"][[All, All, 1]]]], #] && # =!= e["obstacle"][[1, 1]] &], 100}, e["side"][[1]], e["memberS"][[1]]]]], "not a 2 pi i-shifted copy"];
+       ctl["(B) string " <> e["string"] <> ": the real group with an extra member on the last edge (far end)",
+-       VTETranslateGroup[sp, e["bendsBefore"], Append[grpR, ins[Length[e["bendsBefore"]] + 1, e["obstacle"][[1]], e["side"][[1]], e["memberS"][[1]]]]]]], {e, tg}]], {f, resFiles}];
++       VTETranslateGroup[sp, e["bendsBefore"], Append[grpR, ins[Length[e["bendsBefore"]] + 1, e["obstacle"][[1]], e["side"][[1]], e["memberS"][[1]]]]], "not a lift"]], {e, tg}]], {f, resFiles}];
+ 
+ Print[""]; Print["=== SUMMARY  rt-unit: checks ", nPass, " passed, ", nFail, " failed; controls refused ", nCtlOK, " of ", nCtl, ";  ", Round[AbsoluteTime[] - T0, 0.1], " s"];
+ If[nFail == 0, Print["ALL CHECKS PASSED"], Print["SOME CHECKS FAILED"]];
+
+----- pack-survey.sh
+--- frozen/dev/pack-survey.sh	2026-10-11 08:33:08.243811300 +0100
++++ synth/dev/pack-survey.sh	2026-10-11 15:10:24.407133400 +0100
+@@ -1,4 +1,7 @@
+ #!/bin/bash
++# e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026): the build note's sentence "the code does not" made precise (assembly F-9); after
++# step 3 of the REAL BUILD below, record sha256(out/e8-track-survey/CODE-SHA256SUMS.txt) as the ANCHOR of the build in the real-build review
++# report: submit.sh final and verdict-e8.sh compare it (ANCHOR=...).  Nothing else in this script changed.
+ # rT (the rule-T stage, 11 Oct 2026): vt-events-e8.wl (rule T) is shipped; the TEST-build sentence on the task boundaries is part of the TEST
+ # build note (review-tracker-r3 MINOR-r3-2; it was a line of bundle-src/README.txt and would have shipped in the real build).
+ # pack-survey.sh [OUTDIR] -- build the Stanage bundle e8-track-survey from the dev tree (dev/: built and pinned by pin.sh, with the defdata and
+@@ -40,7 +43,8 @@
+ certify: e8-def.wl warns, vtrack-assemble.wls refuses, verdict-e8.sh refuses).  THE REAL BUNDLE: when the class files return, re-pack with
+ pack-survey.sh (its header gives the local steps: remove the old start files, make-e8-defdata.wls on the class files, pin.sh and pack-survey.sh,
+ the bundle tests); tasks.tsv, the start files, the defdata pin and CODE-SHA256SUMS.txt then change; the code does not.  In this TEST build the
+-task boundaries of tasks.tsv (the s_k, canonFrom and the quarters fx-*) come from the synthetic classes' sample times."
++task boundaries of tasks.tsv (the s_k, canonFrom and the quarters fx-*) come from the synthetic classes' sample times.  (e8s, assembly F-9:
++\"the code does not\" change means: no code file but e8-def.wl and vtrack-assemble.wls, and those two only in their pin lines.)"
+ else
+   NOTE="Built from the class files of e8-thim-classes (their sha256 are recorded in data/e8-defdata.m, key \"inputs\"); not synthetic."
+ fi
+
+----- tests/standin-tests.sh
+--- frozen/dev/tests/standin-tests.sh	2026-10-11 09:18:54.787605900 +0100
++++ synth/dev/tests/standin-tests.sh	2026-10-11 15:59:05.908871600 +0100
+@@ -6,6 +6,10 @@
+ # Every assertion prints PASS or FAIL; the last line is the SUMMARY; exit 1 if any FAIL.  Works on a COPY of the bundle (BUNDLE is not changed).
+ # rT (the rule-T stage, 11 Oct 2026): the code check counts CODE-SHA256SUMS.txt; the FORCE=1 test of job.sbatch (review-tracker-r3 MINOR-r3-1),
+ # with the control OLD_JOB_SBATCH=<the round-2 job.sbatch>.
++# e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026): "todo" leaves a task out only with its result file (F-11; control: the file
++# removed); the FINAL mode and the ANCHOR of submit.sh (refusals: no ANCHOR, another ANCHOR, ALLOW_SYNTHETIC, a synthetic build, files in
++# logs/, a second final, all after final, todo after final without ANCHOR; positive: final on a stand-in REAL build (the flag edited, the list
++# regenerated, its own anchor) submits the start job, ONE array and the assembly, exports ANCHOR and records results/final-anchor.txt).
+ set -u
+ T="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ SRC="$(cd "${1:?usage: standin-tests.sh BUNDLE}" && pwd)"
+@@ -50,9 +54,12 @@
+ # --- ids and todo
+ ARG=3-5,9; rc=$(run $AS)
+ check "ids 3-5,9: 4 tasks 3, 4, 5, 9 in this order, --array=0-3%19" "[ $rc = 0 ] && grep -q -- '--array=0-3%19 ' '$FAKE_LOG' && grep -q 'list lists/.*: 3:[a-z0-9-]* 4:[a-z0-9-]* 5:[a-z0-9-]* 9:[a-z0-9-]* ' '$FAKE_LOG'"
+-mkdir -p "$B/logs"; printf 'x\nRESULT CERTIFIED  t reached 1 of 1\n' > "$B/logs/ev-00.log"; printf 'x\nRESULT TIMEOUT  t reached 0.5\n' > "$B/logs/ev-01.log"
++mkdir -p "$B/logs" "$B/results/jobs/ev-00"; printf 'x\nRESULT CERTIFIED  t reached 1 of 1\n' > "$B/logs/ev-00.log"; printf 'x\nRESULT TIMEOUT  t reached 0.5\n' > "$B/logs/ev-01.log"; echo x > "$B/results/jobs/ev-00/result.m"   # e8s: with its result file (F-11)
+ ARG=todo; rc=$(run $AS)
+ check "todo: the CERTIFIED task ev-00 is left out, the TIMEOUT task ev-01 resubmitted ($((NT - 1)) tasks)" "[ $rc = 0 ] && grep -q -- '--array=0-$((NT - 2))%19 ' '$FAKE_LOG' && ! grep -q ' 0:ev-00 ' '$FAKE_LOG' && grep -q '1:ev-01' '$FAKE_LOG'"
++rm -f "$B/results/jobs/ev-00/result.m"; ARG=todo; rc=$(run $AS)
++check "e8s (F-11) todo: a task whose log says CERTIFIED but whose result.m is missing is resubmitted (all $NT tasks)" "[ $rc = 0 ] && grep -q -- '--array=0-$((NT - 1))%19 ' '$FAKE_LOG' && grep -q ': 0:ev-00 ' '$FAKE_LOG'"
++rm -rf "$B/results" "$B/logs"
+ # --- refusals
+ ARG=all; rc=$(run $AS FAKE_QUEUE="123 e8-track RUNNING")
+ check "REFUSED while a job of the bundle is queued or running (exit 3, nothing submitted)" "[ $rc = 3 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
+@@ -70,6 +77,32 @@
+ ARG=all; rc=$(run $AS); check "REFUSED when tasks.tsv differs from CODE-SHA256SUMS.txt (exit 6)" "[ $rc = 6 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
+ cp "$W/tasks.bak" "$B/tasks.tsv"
+ ARG=all; rc=$(run $AS); check "after restoring the files the submission goes through again" "[ $rc = 0 ]"
++# --- e8s: the FINAL mode and the ANCHOR
++CS="$(sha256sum "$B/CODE-SHA256SUMS.txt" | cut -d' ' -f1)"; rm -rf "$B/results" "$B/logs" "$B/lists"; mkdir -p "$B/results/jobs" "$B/logs" "$B/lists"
++ARG=final; rc=$(run X=1); check "e8s final without ANCHOR: REFUSED (exit 9, nothing submitted)" "[ $rc = 9 ] && ! grep -q '^sbatch' '$FAKE_LOG' && grep -q 'final needs ANCHOR' '$W/out.txt'"
++ARG=final; rc=$(run ANCHOR=0000$CS); check "e8s final with another ANCHOR: REFUSED (exit 9)" "[ $rc = 9 ] && ! grep -q '^sbatch' '$FAKE_LOG' && grep -q 'not the reviewed ANCHOR' '$W/out.txt'"
++ARG=all; rc=$(run $AS ANCHOR=0000$CS); check "e8s any submission (all) with a wrong ANCHOR: REFUSED (exit 9)" "[ $rc = 9 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
++ARG=all; rc=$(run $AS ANCHOR=$CS); check "e8s all with the right ANCHOR (a survey): submitted, ANCHOR exported to the jobs" "[ $rc = 0 ] && grep -q 'ANCHOR=$CS' '$FAKE_LOG'"
++rm -rf "$B/results" "$B/logs" "$B/lists"; mkdir -p "$B/results/jobs" "$B/logs" "$B/lists"
++if [ "$SYN" = 1 ]; then
++  ARG=final; rc=$(run ANCHOR=$CS ALLOW_SYNTHETIC=1); check "e8s final with ALLOW_SYNTHETIC=1: REFUSED (exit 8)" "[ $rc = 8 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
++  ARG=final; rc=$(run ANCHOR=$CS); check "e8s final on this SYNTHETIC build: REFUSED (exit 8)" "[ $rc = 8 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
++  # a stand-in REAL build: the flag edited and the list regenerated as pack-survey.sh writes it; its own anchor
++  sed -i 's/"synthetic" -> True/"synthetic" -> False/' "$B/work/route2e8/cert8/tracker/data/e8-defdata.m"
++  ( cd "$B" && find . -type f ! -name README.txt ! -name CODE-SHA256SUMS.txt ! -path './results/*' ! -path './logs/*' ! -path './lists/*' | LC_ALL=C sort | xargs sha256sum | sed 's/^\([0-9a-f]*\) [ *]\?/\1 */' > "$W/cs.new" ) && mv "$W/cs.new" "$B/CODE-SHA256SUMS.txt"
++  CS="$(sha256sum "$B/CODE-SHA256SUMS.txt" | cut -d' ' -f1)"
++fi
++rm -rf "$B/results" "$B/logs" "$B/lists"; mkdir -p "$B/results/jobs" "$B/logs" "$B/lists"
++ARG=final; rc=$(run ANCHOR=$CS)
++check "e8s final (ANCHOR = the list's sha256, empty results/ and logs/, a non-synthetic build): exit 0; the start job, ONE array of all $NT tasks, the assembly afterany on both; ANCHOR exported; results/final-anchor.txt = the anchor" \
++  "[ $rc = 0 ] && grep -q 'sbatch --parsable --export=ALL start.sbatch' '$FAKE_LOG' && grep -q -- '--array=0-$((NT - 1))%19 ' '$FAKE_LOG' && grep -q -- '--dependency=afterany:1001:1002 --export=ALL asm.sbatch' '$FAKE_LOG' && grep -q 'ANCHOR=$CS' '$FAKE_LOG' && [ \"\$(cat '$B/results/final-anchor.txt')\" = '$CS' ]"
++ARG=final; rc=$(run ANCHOR=$CS); check "e8s final a second time: REFUSED (exit 9: only todo or ids after final)" "[ $rc = 9 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
++ARG=all; rc=$(run ANCHOR=$CS); check "e8s all after final: REFUSED (exit 9)" "[ $rc = 9 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
++ARG=todo; rc=$(run X=1); check "e8s todo after final without ANCHOR: REFUSED (exit 9)" "[ $rc = 9 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
++ARG=todo; rc=$(run ANCHOR=$CS NOSTART=1); check "e8s todo after final with the same ANCHOR: submitted (exit 0), ANCHOR exported" "[ $rc = 0 ] && grep -q -- '--array=0-' '$FAKE_LOG' && grep -q 'ANCHOR=$CS' '$FAKE_LOG'"
++rm -rf "$B/results"; mkdir -p "$B/results"; echo stale > "$B/logs/old.log"
++ARG=final; rc=$(run ANCHOR=$CS); check "e8s final with a file in logs/: REFUSED (exit 7, a fresh unpack needed)" "[ $rc = 7 ] && ! grep -q '^sbatch' '$FAKE_LOG'"
++rm -rf "$B/results" "$B/logs" "$B/lists"
+ # --- status.sh
+ rm -rf "$B/logs" "$B/results"; mkdir -p "$B/logs" "$B/results"
+ printf 'RESULT CERTIFIED  t reached 0.001\n' > "$B/logs/ev-00.log"; printf 'RESULT TIMEOUT  t reached 0.05\n' > "$B/logs/ev-01.log"
+
+----- tests/job-tests.sh
+--- frozen/dev/tests/job-tests.sh	2026-10-10 17:21:52.102011300 +0100
++++ synth/dev/tests/job-tests.sh	2026-10-11 16:38:53.723092000 +0100
+@@ -41,8 +41,12 @@
+ s0=$SECONDS; ( cd "$B" && BUDGET=480 SLURM_ARRAY_TASK_ID=0 bash job.sbatch "$LIST" ) > "$WD/K6.out" 2>&1; rc=$?; echo "  K6 job.sbatch a third time: exit $rc, $((SECONDS - s0)) s"; cat "$WD/K6.out" | sed 's/^/    | /'
+ check "K6 job.sbatch on a CERTIFIED task: skipped without a kernel, exit 0" "[ $rc = 0 ] && grep -q 'already CERTIFIED' '$WD/K6.out'"
+ s0=$SECONDS; ( cd "$B" && bash asm.sbatch ) > "$WD/K7.out" 2>&1; rc=$?; echo "  K7 asm.sbatch: exit $rc, $((SECONDS - s0)) s"; cat "$WD/K7.out" | sed 's/^/    | /'
+-check "K7 asm.sbatch: NOT CERTIFIED because the pieces do not tile (0, 6] and none reaches canonFrom (exactly two FAIL lines: (c) the tiling, (d) the evolve -> fixed switch), and the verdict NOT CERTIFIED (exit 1)" \
+-  "[ $rc = 1 ] && grep -q '^NOT CERTIFIED' '$B/logs/assemble.log' && [ \"\$(grep -c '^FAIL' '$B/logs/assemble.log')\" = 2 ] && grep -q '^FAIL  (c) the pieces tile' '$B/logs/assemble.log' && grep -q '^FAIL  (d) the switch evolve -> fixed' '$B/logs/assemble.log' && grep -q '^VERDICT: NOT CERTIFIED' '$B/results/VERDICT.txt'"
++# e8s (synthesis S2.10): a REAL build also fails asm-rev P5 here (its canonical lists are not straight; ev-00 ends straight at 1/1000)
++# P5 fails here exactly when some canonical list of the defdata is not straight ("canon" -> {} for every string: the synthetic TEST build)
++DD="$B/work/route2e8/cert8/tracker/data/e8-defdata.m"; NCAN="$(tr -d ' \n\r\t\134' < "$DD" | grep -o '"canon"->' | wc -l | tr -d ' ')"; NEMP="$(tr -d ' \n\r\t\134' < "$DD" | grep -o '"canon"->{}' | wc -l | tr -d ' ')"
++if [ "$NCAN" = "$NEMP" ]; then NK7=2; P5K7="! grep -q '^FAIL  (d) asm-rev P5' '$B/logs/assemble.log'"; else NK7=3; P5K7="grep -q '^FAIL  (d) asm-rev P5' '$B/logs/assemble.log'"; fi
++check "K7 asm.sbatch: NOT CERTIFIED because the pieces do not tile (0, 6] and none reaches canonFrom (exactly $NK7 FAIL lines: (c) the tiling, (d) the evolve -> fixed switch$([ $NK7 = 3 ] && echo ', (d) asm-rev P5 (real build)')), and the verdict NOT CERTIFIED (exit 1)" \
++  "[ $rc = 1 ] && grep -q '^NOT CERTIFIED' '$B/logs/assemble.log' && [ \"\$(grep -c '^FAIL' '$B/logs/assemble.log')\" = $NK7 ] && grep -q '^FAIL  (c) the pieces tile' '$B/logs/assemble.log' && grep -q '^FAIL  (d) the switch evolve -> fixed' '$B/logs/assemble.log' && $P5K7 && grep -q '^VERDICT: NOT CERTIFIED' '$B/results/VERDICT.txt'"
+ check "K7 the assembly's controls are all refused" "grep -q 'controls refused \\([0-9]*\\) of \\1' '$B/logs/assemble.log'"
+ echo ""; echo "=== SUMMARY  job-tests: $np passed, $nf failed  ($(date))"
+ [ "$nf" = 0 ]
+
+----- tests/bin/sbatch
+--- frozen/dev/tests/bin/sbatch	2026-10-10 16:54:27.130742000 +0100
++++ synth/dev/tests/bin/sbatch	2026-10-11 15:59:51.694743700 +0100
+@@ -1,6 +1,6 @@
+ #!/bin/bash
+ # stand-in sbatch for the local tests: records the call (arguments, and the list contents) in $FAKE_LOG and prints a job id.
+ N_FILE="${FAKE_LOG:-/dev/null}.n"; n=1000; [ -f "$N_FILE" ] && n="$(cat "$N_FILE")"; n=$((n + 1)); echo "$n" > "$N_FILE"
+-echo "sbatch $* | BUDGET=${BUDGET:-unset} THROTTLE=${THROTTLE:-unset} ALLOW_SYNTHETIC=${ALLOW_SYNTHETIC:-unset} -> job $n" >> "${FAKE_LOG:-/dev/null}"
++echo "sbatch $* | BUDGET=${BUDGET:-unset} THROTTLE=${THROTTLE:-unset} ALLOW_SYNTHETIC=${ALLOW_SYNTHETIC:-unset} ANCHOR=${ANCHOR:-unset} -> job $n" >> "${FAKE_LOG:-/dev/null}"   # e8s: ANCHOR logged
+ for a in "$@"; do case "$a" in *.lst) echo "   list $a: $(cut -f1,2 "$a" | tr '\t\n' ': ')" >> "${FAKE_LOG:-/dev/null}" ;; esac; done
+ echo "$n"
+
+----- bundle-src/README.txt
+--- frozen/dev/bundle-src/README.txt	2026-10-11 09:41:29.324383900 +0100
++++ synth/dev/bundle-src/README.txt	2026-10-11 17:56:36.443335900 +0100
+@@ -6,6 +6,16 @@
+ exactly simultaneous inserts on 2 pi i-translated edges (the new file vt-events-e8.wl, the job's new branch, the assembler's exact re-check and
+ replay), the far-end tie kept for two-label groups only (option (a)), FORCE=1 moves the old result outside results/jobs, texts.  Mathematica
+ 13.2.1 on Stanage.
++THE RIGOUR REVIEW S2.10 (11 Oct 2026; its synthesis, changes marked "e8s", "asm-rev P1".."P6", "attack N1", "attack N3" in the code; its fix
++round 2, changes marked "e8s2"): the assembler reads every result file as DATA (e8s2: the file is read as bytes and refused unless it is
++printable ASCII with no backslash but an escaped one or \[FormalZ], \[FormalV], so that it cannot contain linear box syntax, which the
++parser would evaluate, and unless its parse has only System` data heads and atoms; the round-1 reader lacked the text screen and did run
++code written in linear syntax), checks the rule-T records' "ends" and "thull", the string specification, the canonical
++lists at T0, every string event's string, the start's t0 = 1/10000, the absence of the CONTROL option swapAt, records "partial", and refuses
++its rule-T controls only for their targeted condition; the start theory calibrates its stabiliser code on the cluster points' code path (T[2]
++census, -1 in W) and reads START with the same reader; the verdict prints and checks the ANCHOR (the sha256 of CODE-SHA256SUMS.txt), requires
++"partial" -> False, no FAIL line in the assembly log and a RESULT CERTIFIED log for every task; submit.sh has the FINAL mode (below).  The job
++code (vtrack-job.wls, vt-*.wl) is unchanged.
+ =================================================================================================================================================
+ 
+ @BUILD_NOTE@
+@@ -37,6 +47,14 @@
+       bash submit.sh 3-5,9        # explicit task ids of tasks.tsv
+       FORCE=1 bash submit.sh 3    # recompute a task although it is CERTIFIED: its old results/jobs/<name>/ is moved to results/prev/<name>-<date>,
+                                   # OUTSIDE results/jobs, so the assembly never collects it (rT, review-tracker-r3 MINOR-r3-1)
++  THE CERTIFIED RUN (e8s): in a FRESH unpack (results/ and logs/ empty), with the anchor of THIS build taken from its review report (never
++  from the bundle); e8s2: the fresh unpack is ~/TypeECRC/scripts/e8-final/e8-track-survey (the copy-back below uses that folder):
++      cd ~/TypeECRC/scripts && mkdir -p e8-final && tar xzf e8-track-survey.tar.gz -C e8-final && cd e8-final/e8-track-survey
++      ANCHOR=<sha256 of CODE-SHA256SUMS.txt from the review report> bash submit.sh final
++      ANCHOR=<the same> bash submit.sh todo          # resumes; after "final" every submission needs the same ANCHOR (pilot/all refused)
++      ANCHOR=<the same> bash verdict-e8.sh           # the verdict again, from the files (also on the desktop, from the copy-back)
++  submit.sh final REFUSES without ANCHOR, with another ANCHOR, with files in results/ or logs/, and for a synthetic build; ANCHOR reaches the
++  assembly job (--export=ALL), whose verdict must read "VERDICT: CERTIFIED (0, 6] ... anchor: CODE-SHA256SUMS.txt sha256 <ANCHOR> = ANCHOR".
+   Partition / account: SBATCH_EXTRA="--partition=... --account=..." bash submit.sh pilot   (or edit the "## #SBATCH" lines of the .sbatch files).
+   submit.sh REFUSES (nothing submitted): when a file differs from CODE-SHA256SUMS.txt; while jobs of this bundle (e8-track, e8-track-start,
+   e8-track-asm) are queued or running; without wolframscript after the module load; when data/e8-defdata.m was made from SYNTHETIC classes
+@@ -141,6 +159,12 @@
+       cd ~/TypeECRC/scripts && tar czf e8-track-survey-back.tar.gz e8-track-survey/results e8-track-survey/logs e8-track-survey/lists e8-track-survey/tasks.tsv e8-track-survey/CODE-SHA256SUMS.txt
+       mkdir -p "/g/My Drive/Projects/TypeECRC/cluster" && tar xzf e8-track-survey-back.tar.gz -C "/g/My Drive/Projects/TypeECRC/cluster"      # creates cluster/e8-track-survey
+   (results, logs, lists: about 5-20 MB; the code is in the shipped tarball and in the project.)
++  FOR THE CERTIFIED RUN (e8s; E7 F-vi) copy back the WHOLE bundle directory, so that the certificate is self-contained (e8s2: the fresh
++  unpack of THE CERTIFIED RUN above, ~/TypeECRC/scripts/e8-final/e8-track-survey):
++      cd ~/TypeECRC/scripts && tar czf e8-track-final-out.tar.gz -C e8-final e8-track-survey
++      mkdir -p "/g/My Drive/Projects/TypeECRC/cluster/e8-track-final" && tar xzf e8-track-final-out.tar.gz -C "/g/My Drive/Projects/TypeECRC/cluster/e8-track-final"      # creates cluster/e8-track-final/e8-track-survey
++  e8s2: a desktop re-assembly of the copy-back is a check only together with "ANCHOR=<the anchor> bash verdict-e8.sh" in the copy (the
++  pinned code and data are read with Get: only the anchor shows they are the reviewed ones).
+ 
+ THE LOCAL STEPS THAT FOLLOW
+   1. bash status.sh in the copy-back (after unpacking the shipped bundle into the same folder, as for e8-track): every task CERTIFIED or the
+@@ -148,6 +172,9 @@
+   2. A failed or EVENT-FOUND task is the survey's finding: it goes to the rigour review (plan S2.10) with the log.
+   3. The rigour review of the port (a separate workflow), then the regression run of the survey's intervals and the final certified run
+      (e8-track-final: submit.sh final refusing without the pinned sha256s, as e7-track-final).
++     e8s: this bundle (after the rigour review S2.10) has the final mode itself: the REAL build of it, once its own short review has recorded
++     its anchor, can run "ANCHOR=... bash submit.sh final" in a fresh unpack (see THE CERTIFIED RUN above); a survey run with pilot/all/todo
++     in ANOTHER unpack is optional.
+ 
+ FILES
+   tasks.tsv, common.sh, start.sbatch, job.sbatch, asm.sbatch, submit.sh, status.sh, run-guarded.sh (= the E7 bundles'), tc-launch.wls (= the E7
+
+----- bundle-src/submit.sh
+--- frozen/dev/bundle-src/submit.sh	2026-10-10 16:51:18.264011700 +0100
++++ synth/dev/bundle-src/submit.sh	2026-10-11 15:09:22.804825900 +0100
+@@ -14,17 +14,42 @@
+ # ALLOW_SYNTHETIC=1 (then the assembly is a TEST, never a certificate); and if the time budget of a task can exceed --time (below).
+ # NOASM=1: no assembly job.  NOSTART=1: no start job.  FORCE_START=1: the start job although results/start-theory.m exists.
+ # Environment: MODULE_LOAD (default Mathematica/13.2.1; none = no module), WOLFRAMSCRIPT, THROTTLE (19), BUDGET (18000 s per task),
+-# STARTUP (600 s), ATTEMPTS (3), SBATCH_EXTRA ("--partition=... --account=..."), SBATCH / SQUEUE (for tests).
++# STARTUP (600 s), ATTEMPTS (3), SBATCH_EXTRA ("--partition=... --account=..."), SBATCH / SQUEUE (for tests), ANCHOR (e8s, below).
++# e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s"):
++#   WHICH = final   THE CERTIFIED RUN (E7: e7r-22): every task, the start job and the assembly, as "all", but REFUSED unless
++#                   (a) ANCHOR=<the sha256 of CODE-SHA256SUMS.txt recorded in the review report of THIS build> is set and equals the
++#                   sha256 of CODE-SHA256SUMS.txt (the bundle cannot vouch for its own list), (b) results/ and logs/ hold no file (a fresh
++#                   unpack: stale checkpoints would be resumed and stale results assembled), (c) the build is not synthetic (no
++#                   ALLOW_SYNTHETIC).  It records the anchor in results/final-anchor.txt; ANCHOR is exported to every job (--export=ALL),
++#                   so verdict-e8.sh (in asm.sbatch) checks it.
++#   ANCHOR: whenever it is set, every submission is refused if CODE-SHA256SUMS.txt has another sha256; after a final submission
++#   (results/final-anchor.txt exists) every later submission (todo, ids) REQUIRES ANCHOR, equal to the recorded one; pilot and all are refused.
++#   todo (assembly F-11): a task is left out only if its log says RESULT CERTIFIED AND its results/jobs/<name>/result.m exists.
+ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$HERE" || exit 126
+ export MODULE_LOAD="${MODULE_LOAD:-Mathematica/13.2.1}" WOLFRAMSCRIPT="${WOLFRAMSCRIPT:-wolframscript}" THROTTLE="${THROTTLE:-19}" BUDGET="${BUDGET:-18000}"
+ export STARTUP="${STARTUP:-600}" ATTEMPTS="${ATTEMPTS:-3}"
+ SBATCH="${SBATCH:-sbatch}"; WHICH="${1:-}"
+-[ -n "$WHICH" ] || { echo "usage: bash submit.sh [pilot | all | todo | <id list>]"; exit 2; }
++[ -n "$WHICH" ] || { echo "usage: bash submit.sh [pilot | all | todo | <id list> | final]"; exit 2; }
+ # the packed code and data, byte for byte
+ if [ ! -f CODE-SHA256SUMS.txt ]; then echo "[submit] REFUSED: CODE-SHA256SUMS.txt is missing"; exit 6; fi
+ BADC="$(tr -d '\r' < CODE-SHA256SUMS.txt | sha256sum -c 2>&1 | grep -v ': OK$')"
+ if [ -n "$BADC" ]; then echo "[submit] REFUSED: files differ from CODE-SHA256SUMS.txt (the packed code and data):"; echo "$BADC" | head -n 20 | sed 's/^/[submit]   /'; exit 6; fi
+ echo "[submit] code check: $(grep -c . CODE-SHA256SUMS.txt) files = CODE-SHA256SUMS.txt"
++# e8s: the anchor (the sha256 of the list itself, compared with the REVIEWED value given by the user)
++CS="$(sha256sum CODE-SHA256SUMS.txt | cut -d' ' -f1)"
++if [ -n "${ANCHOR:-}" ] && [ "$ANCHOR" != "$CS" ]; then echo "[submit] REFUSED: CODE-SHA256SUMS.txt has sha256 $CS, not the reviewed ANCHOR $ANCHOR"; exit 9; fi
++if [ -f results/final-anchor.txt ]; then
++  case "$WHICH" in pilot|all|final) echo "[submit] REFUSED: this bundle ran 'final' (results/final-anchor.txt): only todo or task ids may follow"; exit 9 ;; esac
++  FA="$(tr -d ' \r\n' < results/final-anchor.txt)"
++  if [ -z "${ANCHOR:-}" ] || [ "$ANCHOR" != "$FA" ]; then echo "[submit] REFUSED: after a final submission set ANCHOR=$FA (the reviewed value) for every submission"; exit 9; fi
++fi
++if [ "$WHICH" = final ]; then
++  [ -n "${ANCHOR:-}" ] || { echo "[submit] REFUSED: final needs ANCHOR=<the sha256 of CODE-SHA256SUMS.txt from the review report of this build> (this list: $CS)"; exit 9; }
++  [ "${ALLOW_SYNTHETIC:-0}" != 1 ] || { echo "[submit] REFUSED: final with ALLOW_SYNTHETIC=1"; exit 8; }
++  NF="$(find results logs -type f 2>/dev/null | wc -l | tr -d ' ')"
++  if [ "$NF" != 0 ]; then echo "[submit] REFUSED: final needs empty results/ and logs/ ($NF file(s) present: stale checkpoints would be resumed and stale results assembled); unpack the bundle afresh"; exit 7; fi
++  echo "[submit] final: anchor $CS = ANCHOR; results/ and logs/ empty"
++fi
+ # a TEST build (synthetic classes) is refused unless ALLOW_SYNTHETIC=1
+ if tr -d ' \t\r\n' < work/route2e8/cert8/tracker/data/e8-defdata.m | grep -q '"synthetic"->True'; then
+   if [ "${ALLOW_SYNTHETIC:-0}" != 1 ]; then
+@@ -51,7 +76,7 @@
+ fi
+ expand() { local parts part a b i; IFS=, read -ra parts <<< "$1"; for part in "${parts[@]}"; do if [[ "$part" == *-* ]]; then a=${part%-*}; b=${part#*-}; [ "$a" -le "$b" ] || { echo "BAD"; return; }; for ((i = a; i <= b; i++)); do echo "$i"; done; else echo "$part"; fi; done; }
+ case "$WHICH" in
+-  all|todo) IDS="$(awk -F'\t' '!/^#/ && NF { print $1 }' tasks.tsv)" ;;
++  all|todo|final) IDS="$(awk -F'\t' '!/^#/ && NF { print $1 }' tasks.tsv)" ;;   # e8s: final
+   pilot)    IDS="$(awk -F'\t' '!/^#/ && NF && $2 == "ev-00" { print $1 }' tasks.tsv) $(awk -F'\t' '!/^#/ && NF && $5 == "canonical" { print $1; exit }' tasks.tsv)" ;;
+   *)        IDS="$(expand "$WHICH")" ;;
+ esac
+@@ -62,10 +87,11 @@
+ for id in $IDS; do
+   line="$(awk -F'\t' -v id="$id" '!/^#/ && $1 == id' tasks.tsv)"; [ -n "$line" ] || { echo "[submit] no task $id"; rm -f "$LST"; exit 2; }
+   name="$(echo "$line" | cut -f2)"
+-  if [ "$WHICH" = todo ] && grep -q '^RESULT CERTIFIED' "logs/$name.log" 2>/dev/null; then continue; fi
++  if [ "$WHICH" = todo ] && grep -q '^RESULT CERTIFIED' "logs/$name.log" 2>/dev/null && [ -e "results/jobs/$name/result.m" ]; then continue; fi   # e8s (F-11): and its result file
+   printf '%s\n' "$line" >> "$LST"
+ done
+ N="$(wc -l < "$LST" | tr -d ' ')"
++if [ "$WHICH" = final ]; then mkdir -p results; echo "$CS" > results/final-anchor.txt; fi   # e8s: the anchor of the final run
+ DEPS=""
+ if [ "${NOSTART:-0}" != 1 ] && { [ ! -e results/start-theory.m ] || [ "${FORCE_START:-0}" = 1 ]; }; then
+   SID="$($SBATCH --parsable --export=ALL ${SBATCH_EXTRA:-} start.sbatch)" || { echo "[submit] the start job failed to submit"; exit 5; }
+
+----- bundle-src/verdict-e8.sh
+--- frozen/dev/bundle-src/verdict-e8.sh	2026-10-11 08:32:26.802279200 +0100
++++ synth/dev/bundle-src/verdict-e8.sh	2026-10-11 15:56:58.841909600 +0100
+@@ -2,7 +2,13 @@
+ # verdict-e8.sh -- e8: the E8 port (10 Oct 2026) of verdict-e7.sh (tracker-v3-e7r, reviewed; every change marked "e8": the E8 files, the
+ # version tracker-v3-e8, the weight module among the theory inputs, assembly.m synthetic -> False and testOnly -> False; e8r1, fix round 1:
+ # (5) also requires the theory's records of both copies of the group data, groupData and groupDataScripts, review MINOR-5).
+-# rT (the rule-T stage, 11 Oct 2026): (4) also requires the key vt-events-e8.wl (rule T, loaded by every job) = the pinned file.  The E7 text:
++# rT (the rule-T stage, 11 Oct 2026): (4) also requires the key vt-events-e8.wl (rule T, loaded by every job) = the pinned file.
++# e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026; every change marked "e8s" or "asm-rev P6"):
++#   asm-rev P6: the ANCHOR -- the sha256 of CODE-SHA256SUMS.txt is printed in the verdict; with ANCHOR=<the reviewed value, taken from the
++#     review report, never from the bundle> a different list is NOT CERTIFIED (submit.sh final requires ANCHOR and exports it to this job);
++#   (1) assembly.m must also say "partial" -> False (asm-rev P2); (2) no line of logs/assemble.log may begin with FAIL (attack N3: a FAIL
++#   printed before a forged result reset the count); (6) every task of tasks.tsv has logs/<name>.log with a line RESULT CERTIFIED (attack N3).
++# The E7 text:
+ # verdict-e7.sh -- e7r (synthesis of the E7 rigour review, 6 Oct 2026; proposed and tested by reviewer "assembly", finding A4; adapted from
+ # E6's e6-vtrack-final/verdict.sh): the ONE-LINE VERDICT of the E7 final run, judged ONLY from files (never from exit codes).  Run from the
+ # bundle directory (asm.sbatch runs it last).  No kernel.
+@@ -33,6 +39,7 @@
+   case "$C" in *'"version"->"tracker-v3-e8"'*) ;; *) reasons="$reasons; assembly.m is not from the E8 assembler (version tracker-v3-e8)";; esac
+   case "$C" in *'"synthetic"->False'*) ;; *) reasons="$reasons; assembly.m: the definitions data were made from SYNTHETIC classes (or record no flag)";; esac   # e8
+   case "$C" in *'"testOnly"->False'*) ;; *) reasons="$reasons; assembly.m is a TEST assembly (allowSynthetic)";; esac   # e8
++  case "$C" in *'"partial"->False'*) ;; *) reasons="$reasons; assembly.m is a partial assembly (or records no partial flag)";; esac   # e8s (asm-rev P2)
+ else reasons="$reasons; $F missing"; C=""; fi
+ # (2)
+ L=logs/assemble.log
+@@ -40,6 +47,8 @@
+   last="$(awk 'NF' "$L" | tail -n 1 | tr -d '\r')"
+   case "$last" in 'CERTIFIED: (0, 6]'*) ;; *) reasons="$reasons; last line of $L is '$(echo "$last" | cut -c1-80)'";; esac
+   case "$last" in *'(partial assembly: False)'*) ;; *) reasons="$reasons; not a full assembly (partial assembly: False missing)";; esac
++  NFL="$(tr -d '\r' < "$L" | grep -c '^FAIL')"   # e8s (attack N3): a certified assembly prints no FAIL line at all
++  [ "$NFL" = 0 ] || reasons="$reasons; $L has $NFL FAIL line(s)"
+ else reasons="$reasons; $L missing"; fi
+ # (3)
+ if [ -f CODE-SHA256SUMS.txt ]; then
+@@ -47,6 +56,11 @@
+   BADC="$(tr -d '\r' < CODE-SHA256SUMS.txt | sha256sum -c 2>/dev/null | grep -v ': OK$' | sed 's/: .*//' | head -n 5 | tr '\n' ' ')"
+   [ -z "$BADC" ] && CT="code: $NC pinned files match" || { CT="code differs: $BADC"; reasons="$reasons; $CT"; }
+ else CT="no CODE-SHA256SUMS.txt"; reasons="$reasons; $CT"; fi
++# asm-rev P6: the anchor = the sha256 of CODE-SHA256SUMS.txt itself (the bundle cannot vouch for its own list: compare it with the REVIEWED value)
++CS="$(shaof CODE-SHA256SUMS.txt)"
++if [ -n "${ANCHOR:-}" ]; then
++  if [ "$CS" = "$ANCHOR" ]; then AT="anchor: CODE-SHA256SUMS.txt sha256 $CS = ANCHOR"; else AT="anchor differs"; reasons="$reasons; CODE-SHA256SUMS.txt (sha256 $CS) is not the reviewed list (ANCHOR $ANCHOR)"; fi
++else AT="anchor: CODE-SHA256SUMS.txt sha256 $CS (no ANCHOR given: compare it with the reviewed value)"; fi
+ # (4) the manifest inside assembly.m against the pinned list
+ NM=0; BADM=""
+ for kv in "vt-arith.wl:$TRK/vt-arith.wl" "vt-core.wl:$TRK/vt-core.wl" "vt-events.wl:$TRK/vt-events.wl" "vt-wall.wl:$TRK/vt-wall.wl" "DEF:$TRK/e8-def.wl" \
+@@ -95,9 +109,13 @@
+   [ -z "$BADB" ] && BT="MANIFEST.sha256 matches" || { BT="MANIFEST.sha256 differs: $BADB"; reasons="$reasons; $BT"; }
+ else BT="no MANIFEST.sha256"; fi
+ NT="$(grep -l '^RESULT CERTIFIED' logs/[ef][vx]-[0-9][0-9].log 2>/dev/null | wc -l | tr -d ' ')"
++# e8s (attack N3): every task of tasks.tsv has its log with RESULT CERTIFIED (a result file without its Stanage log is not accepted)
++BADL=""; NTT=0
++for nm in $(awk -F'\t' '!/^#/ && NF { print $2 }' tasks.tsv); do NTT=$((NTT + 1)); { [ -f "logs/$nm.log" ] && tr -d '\r' < "logs/$nm.log" | grep -q '^RESULT CERTIFIED'; } || BADL="$BADL$nm "; done
++[ -z "$BADL" ] || reasons="$reasons; task logs without RESULT CERTIFIED: $(echo $BADL | cut -c1-200)"
+ if [ -z "$reasons" ]; then
+-  LINE="VERDICT: CERTIFIED (0, 6] -- assembly.m certified -> True, range {0, 6}, link None (large-radius link OPEN); assemble.log ends 'CERTIFIED: (0, 6] (partial assembly: False)'; $CT; $MT; start theory bound to the pinned exact coefficients, defdata, orbits; $IT; $BT; $NT task logs RESULT CERTIFIED"; rc=0
++  LINE="VERDICT: CERTIFIED (0, 6] -- assembly.m certified -> True, range {0, 6}, link None (large-radius link OPEN); assemble.log ends 'CERTIFIED: (0, 6] (partial assembly: False)'; $CT; $MT; start theory bound to the pinned exact coefficients, defdata, orbits; $IT; $BT; $AT; $NT task logs RESULT CERTIFIED (all $NTT tasks of tasks.tsv); no FAIL line in the assembly log"; rc=0
+ else
+-  LINE="VERDICT: NOT CERTIFIED --${reasons#;}"; rc=1
++  LINE="VERDICT: NOT CERTIFIED --${reasons#;} ($AT)"; rc=1
+ fi
+ mkdir -p results; echo "$LINE ($(date))" > results/VERDICT.txt; echo "$LINE"; exit $rc
+
+----- tests/verdict-tests.sh (new)
+#!/bin/bash
+# verdict-tests.sh BUNDLE -- e8s (synthesis of the E8 rigour review S2.10, 11 Oct 2026): stand-in tests of verdict-e8.sh (no kernel) on a COPY
+# of BUNDLE.  A STAND-IN of a certified state is written from text alone (the verdict reads files only): results/jobs/assembly.m with
+# certified -> True, range {0, 6}, link None, version, synthetic/testOnly/partial -> False, the 14 manifest keys = CODE-SHA256SUMS.txt and the
+# inputs = the files present; results/start.m, start-theory.m (its 6 input records = the listed files), one dummy result.m per task;
+# logs/assemble.log ending "CERTIFIED: (0, 6] (partial assembly: False)" with no FAIL line; a log with RESULT CERTIFIED per task.
+#   V0  the stand-in with ANCHOR = sha256(CODE-SHA256SUMS.txt): VERDICT CERTIFIED, "= ANCHOR" in the line (the positive case);
+#   V0b the same without ANCHOR: CERTIFIED, the line says "no ANCHOR given";
+#   CONTROLS, each NOT CERTIFIED for its TARGETED reason (the reason text is matched):
+#   V1 ANCHOR = another value (asm-rev P6);  V2 "partial" -> True, V2b no "partial" key (asm-rev P2);  V3 a FAIL line in the assembly log
+#   (attack N3);  V4 one task log RESULT TIMEOUT, V4b one task log missing (attack N3);  and, as regression of the E7/E8 conditions: V5 a job
+#   result changed after the assembly, V6 synthetic -> True, V7 the last line of the log "CERTIFIED: (0, 1/1000]", V8 a code file changed.
+# Every assertion prints PASS or FAIL; exit 1 if any FAIL.
+set -u
+SRC="$(cd "${1:?usage: verdict-tests.sh BUNDLE}" && pwd)"
+W="$(mktemp -d "${TMPDIR:-/tmp}/e8vt-XXXXXX")"; B="$W/b"; cp -r "$SRC" "$B"; cd "$B" || exit 2
+np=0; nf=0; check() { if eval "$2"; then np=$((np + 1)); echo "PASS  $1"; else nf=$((nf + 1)); echo "FAIL  $1"; fi; }
+TRK=work/route2e8/cert8/tracker
+want() { tr -d '\r' < CODE-SHA256SUMS.txt | awk -v p="$1" '{ q = $0; sub(/^[0-9a-f]+ [ *]?/, "", q); sub(/^\.\//, "", q); if (q == p) { print $1; exit } }'; }
+standin() {   # write the stand-in certified state
+  rm -rf results logs; mkdir -p results/jobs logs
+  echo '<|"slopes" -> {}, "ok" -> True|>' > results/start.m
+  printf '<|"ok" -> True, "labelsOK" -> True, "manifest" -> <|"exactCoef" -> "%s", "defdata" -> "%s", "orbits" -> "%s", "weights" -> "%s", "groupData" -> "%s", "groupDataScripts" -> "%s"|>|>\n' \
+    "$(want work/route2e8/cert8/data/e8-coef.m)" "$(want $TRK/data/e8-defdata.m)" "$(want scripts/data/e8/e8-orbits.m)" "$(want work/route2e8/coef/e8weights.wl)" \
+    "$(want $TRK/data/e8-group-data.m)" "$(want scripts/data/e8/e8-group-data.m)" > results/start-theory.m
+  local jl="" nm
+  for nm in $(awk -F'\t' '!/^#/ && NF { print $2 }' tasks.tsv); do
+    mkdir -p "results/jobs/$nm"; echo "<|\"T1\" -> 0, \"name\" -> \"$nm\"|>" > "results/jobs/$nm/result.m"
+    jl="$jl${jl:+, }{\"$nm/result.m\", \"$(sha256sum "results/jobs/$nm/result.m" | cut -d' ' -f1)\"}"
+    printf 'x\nRESULT CERTIFIED  t reached 1 of 1\n' > "logs/$nm.log"
+  done
+  local man="" kv k f
+  for kv in "vt-arith.wl:$TRK/vt-arith.wl" "vt-core.wl:$TRK/vt-core.wl" "vt-events.wl:$TRK/vt-events.wl" "vt-wall.wl:$TRK/vt-wall.wl" "DEF:$TRK/e8-def.wl" \
+            "vtrack-job.wls:$TRK/vtrack-job.wls" "vtrack-start.wls:$TRK/vtrack-start.wls" "e8-start-theory.wls:$TRK/e8-start-theory.wls" "coef:$TRK/data/e8-coef.m" \
+            "groupData:$TRK/data/e8-group-data.m" "trackEvents:$TRK/data/e8-defdata.m" "defdata:$TRK/data/e8-defdata.m" "vtrack-assemble.wls:$TRK/vtrack-assemble.wls" "vt-events-e8.wl:$TRK/vt-events-e8.wl"; do
+    k="${kv%%:*}"; f="${kv#*:}"; man="$man${man:+, }\"$k\" -> \"$(want "$f")\""; done
+  printf '<|"certified" -> True, "checks" -> {300, 0}, "controls" -> {30, 30}, "manifest" -> <|%s|>, "range" -> {0, 6}, "pieces" -> {}, "sameArg" -> {}, "strings" -> {}, "bendsAt" -> {}, "link" -> None, "theory" -> None, "farSwitch" -> {}, "inputs" -> <|"start" -> "%s", "theory" -> "%s", "jobs" -> {%s}|>, "synthetic" -> False, "testOnly" -> False, "partial" -> False, "version" -> "tracker-v3-e8"|>\n' \
+    "$man" "$(sha256sum results/start.m | cut -d' ' -f1)" "$(sha256sum results/start-theory.m | cut -d' ' -f1)" "$jl" > results/jobs/assembly.m
+  printf 'PASS  (a) something\nPASS  CONTROL refused: (h) something\nsummary: checks passed 300, failed 0; controls refused 30 of 30;  9 s\nCERTIFIED: (0, 6] (partial assembly: False)\n' > logs/assemble.log
+}
+CS="$(sha256sum CODE-SHA256SUMS.txt | cut -d' ' -f1)"
+v() { ANCHOR="${1:-}" bash verdict-e8.sh > "$W/v.txt" 2>&1; echo $?; }
+echo "verdict-tests.sh: bundle $SRC (copy $B); anchor of its list $CS; $(date)"
+standin; rc=$(v "$CS")
+check "V0 the stand-in certified state with ANCHOR = sha256(CODE-SHA256SUMS.txt): VERDICT CERTIFIED (exit 0), the line names the anchor '= ANCHOR', all tasks' logs" \
+  "[ $rc = 0 ] && grep -q '^VERDICT: CERTIFIED (0, 6]' '$W/v.txt' && grep -q 'anchor: CODE-SHA256SUMS.txt sha256 $CS = ANCHOR' '$W/v.txt' && grep -q 'all [0-9]* tasks of tasks.tsv' '$W/v.txt' && ! grep -qi 'no such file' '$W/v.txt'"
+rc=$(v ""); check "V0b the same without ANCHOR: CERTIFIED, the line says 'no ANCHOR given'" "[ $rc = 0 ] && grep -q '^VERDICT: CERTIFIED' '$W/v.txt' && grep -q 'no ANCHOR given' '$W/v.txt'"
+rc=$(v "0000$CS"); check "V1 ANCHOR = another value: NOT CERTIFIED, 'is not the reviewed list' (asm-rev P6)" "[ $rc = 1 ] && grep -q 'is not the reviewed list (ANCHOR 0000' '$W/v.txt'"
+standin; sed -i 's/"partial" -> False/"partial" -> True/' results/jobs/assembly.m; rc=$(v "$CS")
+check "V2 assembly.m \"partial\" -> True: NOT CERTIFIED, 'partial assembly' (asm-rev P2)" "[ $rc = 1 ] && grep -q 'assembly.m is a partial assembly' '$W/v.txt'"
+standin; sed -i 's/"partial" -> False, //' results/jobs/assembly.m; rc=$(v "$CS")
+check "V2b assembly.m without the key \"partial\" (the frozen assembler's output): NOT CERTIFIED, 'records no partial flag'" "[ $rc = 1 ] && grep -q 'or records no partial flag' '$W/v.txt'"
+standin; sed -i '1i FAIL  (a) e8: the definitions data were made from the real classes' logs/assemble.log; rc=$(v "$CS")
+check "V3 a FAIL line in the assembly log (the last line still CERTIFIED: (0, 6]): NOT CERTIFIED, '1 FAIL line(s)' (attack N3)" "[ $rc = 1 ] && grep -q 'assemble.log has 1 FAIL line(s)' '$W/v.txt'"
+standin; N1="$(awk -F'\t' '!/^#/ && NF { print $2 }' tasks.tsv | sed -n 2p)"; printf 'x\nRESULT TIMEOUT  t reached 0.5\n' > "logs/$N1.log"; rc=$(v "$CS")
+check "V4 the log of task $N1 says RESULT TIMEOUT: NOT CERTIFIED, 'task logs without RESULT CERTIFIED: $N1' (attack N3)" "[ $rc = 1 ] && grep -q 'task logs without RESULT CERTIFIED: $N1' '$W/v.txt'"
+standin; rm -f "logs/$N1.log"; rc=$(v "$CS")
+check "V4b the log of task $N1 missing: NOT CERTIFIED, 'task logs without RESULT CERTIFIED: $N1', no shell error" "[ $rc = 1 ] && grep -q 'task logs without RESULT CERTIFIED: $N1' '$W/v.txt' && ! grep -qi 'no such file' '$W/v.txt'"
+standin; echo '(* changed *)' >> "results/jobs/$N1/result.m"; rc=$(v "$CS")
+check "V5 (regression) a job result changed after the assembly: NOT CERTIFIED, 'job results differ from the files assembled'" "[ $rc = 1 ] && grep -q 'job results differ from the files assembled: $N1' '$W/v.txt'"
+standin; sed -i 's/"synthetic" -> False/"synthetic" -> True/' results/jobs/assembly.m; rc=$(v "$CS")
+check "V6 (regression) assembly.m synthetic -> True: NOT CERTIFIED, 'SYNTHETIC'" "[ $rc = 1 ] && grep -q 'SYNTHETIC' '$W/v.txt'"
+standin; sed -i 's/^CERTIFIED: (0, 6\] (partial assembly: False)$/CERTIFIED: (0, 1\/1000] (partial assembly: True)/' logs/assemble.log; rc=$(v "$CS")
+check "V7 (regression) the log ends 'CERTIFIED: (0, 1/1000] (partial assembly: True)': NOT CERTIFIED, 'last line' and 'not a full assembly'" "[ $rc = 1 ] && grep -q 'last line of logs/assemble.log' '$W/v.txt' && grep -q 'not a full assembly' '$W/v.txt'"
+standin; echo '(* changed *)' >> "$TRK/vt-core.wl"; rc=$(v "$CS")
+check "V8 (regression) a code file changed: NOT CERTIFIED, 'code differs: ./$TRK/vt-core.wl'" "[ $rc = 1 ] && grep -q 'code differs: ./$TRK/vt-core.wl' '$W/v.txt'"
+echo ""; echo "=== SUMMARY  verdict-tests: $np passed, $nf failed  ($(date))"
+cd /; rm -rf "$W"
+[ "$nf" = 0 ]
+
+=== 5. THE ROUND-2 BACKUP COPIES (*.s1, the round-1 files)
+synth/dev/bundle-src/README.txt.s1
+synth/dev/dev-mixed/work/route2e8/cert8/tracker/e8-start-theory-body.wls.s1
+synth/dev/dev-mixed/work/route2e8/cert8/tracker/e8-start-theory.wls.s1
+synth/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-assemble-src.wls.s1
+synth/dev/dev-mixed/work/route2e8/cert8/tracker/vtrack-assemble.wls.s1
+synth/dev/dev/work/route2e8/cert8/tracker/e8-start-theory-body.wls.s1
+synth/dev/dev/work/route2e8/cert8/tracker/e8-start-theory.wls.s1
+synth/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble-src.wls.s1
+synth/dev/dev/work/route2e8/cert8/tracker/vtrack-assemble.wls.s1
+synth/proposals/MINOR2-option-i.diff.s1
+synth/proposals/MINOR2-option-ii.diff.s1
+synth/proposals/README-MINOR2.txt.s1
+synth/proposals/minor2-option-i.pl.s1
+synth/proposals/minor2-option-ii.pl.s1
+synth/s2/s1-tree/CODE-SHA256SUMS.txt.s1
+synth/s2/s1-tree/README.txt.s1
+synth/s2/s1-tree/work/route2e8/cert8/tracker/e8-start-theory.wls.s1
+synth/s2/s1-tree/work/route2e8/cert8/tracker/vtrack-assemble.wls.s1

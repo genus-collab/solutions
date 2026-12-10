@@ -1,0 +1,695 @@
+\section{The strategy}\label{sec:strategy}
+
+We reduce the conjecture for a finite $G\subset SU(2)$ to identities between power series in $z$ (\Cref{thm:equiv}) and give
+three ways of proving them: two symmetries (\Cref{ssec:symm}), restriction to closed loci on which the theory is that of a
+smaller group (\Cref{prop:slice}), and periods (\Cref{prop:periodjets}). Throughout, $G\subset SU(2)$ is finite, with the
+notation of \Cref{sec:setup}, and $\lambda = 1$; $i,j\in\{0,\dots,n\}$ denote sectors and $c,g,k,l,m$ twisted sectors,
+$\bbC[[\tau]] := \bbC[[\tau_1,\dots,\tau_n]]$ and $\partial_c := \partial/\partial\tau_c$. An identity holds \emph{in all
+degrees} when it holds in $\bbC((z))[[\tau]]$. If $L\in\bbC[[\tau]]$ and $L(0) = 0$, then $\re^{L/z}$ has finitely many powers
+of $1/z$ at each order in $\tau$ and is a unit of $\bbC((z))[[\tau]]$.
+
+\subsection{The quantum D-module at the orbifold point}\label{ssec:Dmodule}
+
+\begin{defn}\label{def:JOP}
+Let $J^{\mathrm{OP}} = \sum_iJ^i\,\unit_i$, with $J^i\in\bbC((z))[[\tau]]$, be the solution of \eqref{eq:QDEtau},
+componentwise, normalised at the orbifold point by
+\beq\label{eq:JOPnorm}
+J^{\mathrm{OP}}\big|_{\tau=0} = z\,\unit_0,\qquad \partial_gJ^{\mathrm{OP}}\big|_{\tau=0} = \unit_g\quad(g = 1,\dots,n).
+\eeq
+\end{defn}
+
+$J^{\mathrm{OP}}$ exists and is unique by \Cref{prop:hyp} and steps (1) and (2) of the proof of \Cref{thm:compat}, which use
+neither semisimplicity nor an eikonal solution; neither statement depends on anything in this subsection. There, the part of degree $d$ in $\tau$ of the flat section $S$ is $z^{-1}$ times
+an antiderivative of parts of lower degree, so by induction from \eqref{eq:JOPnorm} the coefficient of a monomial of degree $d$
+in $J^{\mathrm{OP}}$ is a Laurent polynomial in $z$ with powers between $z^{1-d}$ and $z$, and, as
+$\partial_gJ^{\mathrm{OP}} = z^{-1}S_g$, with only negative powers if $d\ge2$:
+\beq\label{eq:JOPshape}
+J^{\mathrm{OP}} \;=\; z\,\unit_0+\sum_g\tau_g\,\unit_g+O(z^{-1}),
+\eeq
+where $O(z^{-1})$ stands for a series whose coefficients are polynomials in $z^{-1}$ without constant term.
+
+Since $\Delta$ has infinitely many positive powers of $z$, we use Givental's formalism with $\HH := \hhh((z))$,
+$\HH_+ := \hhh[[z]]$ and $\HH_- := z^{-1}\hhh[z^{-1}]$, for families over rings of formal power series, coefficient by
+coefficient in the parameters; $t = \sum_\alpha t^{(\alpha)}f_\alpha$, with formal variables $t^{(\alpha)}$, are the
+Jarvis--Kimura coordinates.
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:tangent}
+Let $\Pi_\alpha\in\End(\hhh)$ be multiplication by $f_\alpha$, the projector onto $\bbC f_\alpha$, and put
+$U(t,z) := \sum_\alpha\re^{t^{(\alpha)}/z}\,\Pi_\alpha$. Then $T_{J_{BG}(t)}\LL^{\mathrm{un}} = U(t,z)\,\HH_+$, with $J_{BG}$ as in
+\Cref{prop:Jfunction}, and, by $\LL^{\mathrm{tw}} = \Delta\,\LL^{\mathrm{un}}$,
+\beq\label{eq:Ttw}
+T^{\mathrm{tw}}_t \;=\; \Delta\,U(t,z)\,\HH_+ .
+\eeq
+\end{lem}
+
+\begin{proof}
+By \Cref{thm:jk} the theory of $BG$ is a product of $\#\Irr(G)$ rescaled copies of the theory of a point, and for the point
+$T_{J^{\mathrm{pt}}(t)}\LL^{\mathrm{pt}} = \bbC[[z]]\,\re^{t/z}$, as one sees from $J^{\mathrm{pt}} = z\re^{t/z}$ and
+$\partial_tJ^{\mathrm{pt}} = \re^{t/z}$. Hence $T^{\mathrm{un}} = \bigoplus_\alpha\bbC[[z]]\,\re^{t^{(\alpha)}/z}f_\alpha$, which
+is $U\HH_+$ because $\{f_\alpha\}$ is a basis of $\hhh$ \eqref{eq:idempotents}. Applying the linear isomorphism $\Delta$ gives
+\eqref{eq:Ttw}.
+\end{proof}
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:birkhoff}
+There are unique $S^{-1}\in\End(\hhh)[z^{-1}][[t]]$ with $S^{-1} = 1+O(z^{-1})$ and $M\in\End(\hhh)[[z]][[t]]$ such that
+\beq\label{eq:birkfact}
+\Delta\,U \;=\; S^{-1}M .
+\eeq
+Put $J^{\mathrm{tw}} := S^{-1}(z\,\unit_0)$ and define $\tau_0,\dots,\tau_n\in\bbC[[t]]$ by
+$\sum_i\tau_i\unit_i := [z^0]\,J^{\mathrm{tw}}$. Then $\sum_i\tau_i\unit_i = t+O(t^2)$, so the $\tau_i$ are formal coordinates,
+and by the string equation the $\tau_0$-direction only multiplies $J^{\mathrm{tw}}$ by $\re^{\tau_0/z}$.
+Written in them and restricted to $\tau_0 = 0$, $J^{\mathrm{tw}}$ is a family over $\bbC[[\tau]]$ which lies on
+$\LL^{\mathrm{tw}}$, has the form $z\unit_0+\sum_g\tau_g\unit_g+O(z^{-1})$, and is the $J$-function of $\cX$; moreover
+$J^{\mathrm{tw}} = z\unit_0+\sum_g\tau_g\unit_g+O(\tau^2)$.
+\end{prop}
+
+\begin{proof}
+Write $U = \sum_{d\ge0}U_d$, $S^{-1} = 1+\sum_{d\ge1}W_d$ and $M = \sum_{d\ge0}M_d$ by degree in $t$; $U_0 = 1$, $U_d$ has
+entries in $z^{-1}\bbC[z^{-1}]$ for $d\ge1$, and $\Delta = 1+O(z)$ by \eqref{eq:logDelta}. Then \eqref{eq:birkfact} says
+$M_0 = \Delta$ and, for $d\ge1$,
+\[
+\Big(\Delta U_d-\sum_{0<e<d}W_eM_{d-e}\Big)\Delta^{-1} \;=\; W_d+M_d\Delta^{-1} ,
+\]
+so $W_d$ and $M_d\Delta^{-1}$ are the parts of negative and of nonnegative degree in $z$ of the left-hand side, a Laurent series
+with finitely many negative powers. This proves existence and uniqueness. As $U_1 = z^{-1}\,t\star$ and
+$\Delta\,(t\star)\,\Delta^{-1} = t\star+O(z)$, one has $W_1 = z^{-1}\,t\star$, so $J^{\mathrm{tw}} \equiv z\unit_0+t$ modulo
+$t^2$; hence $\sum_i\tau_i\unit_i = t+O(t^2)$ and $J^{\mathrm{tw}} = z\unit_0+\sum_i\tau_i\unit_i+O(\tau^2)$. By \Cref{lem:tangent},
+$zT^{\mathrm{tw}}_t = z\,S^{-1}M\HH_+ = z\,S^{-1}\HH_+$, since $M$ is invertible, and this space contains
+$J^{\mathrm{tw}}$; as $zT\subset\LL^{\mathrm{tw}}$ \cite{MR2276766}, $J^{\mathrm{tw}}$ lies on $\LL^{\mathrm{tw}}$. The point
+of $\LL^{\mathrm{tw}}$ of the form $z\unit_0+\tau+\HH_-$ is the $J$-function of the cone \cite{MR2276766}, and by
+\Cref{ssec:twisted} and \cite[Thm.~1]{MR2578300} this cone is that of $\cX$.
+\end{proof}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:JKcriterion}
+Let $f = \sum_\alpha\varphi_\alpha f_\alpha$ be a family of elements of $\HH$ over $\bbC[[\tau]]$ such that each
+$\varphi_\alpha/z$ is a unit of $\bbC((z))[[\tau]]$ with value at $\tau = 0$ in $\bbC[[z]]$. Then $f$ lies on
+$\LL^{\mathrm{un}}$ if and only if, for every $\alpha$,
+\beq\label{eq:JKform}
+\varphi_\alpha \;=\; z\,\re^{t^{(\alpha)}/z}\,h_\alpha,\qquad t^{(\alpha)}\in\bbC[[\tau]],\quad t^{(\alpha)}(0) = 0,\quad
+h_\alpha\in\bbC[[\tau]][[z]] .
+\eeq
+Equivalently, $[z^{-k}]\log(\varphi_\alpha/z) = 0$ for all $k\ge2$. In that case $t^{(\alpha)} = [z^{-1}]\log(\varphi_\alpha/z)$ and
+$f\in z\,T_{J_{BG}(t)}\LL^{\mathrm{un}}$.
+\end{lem}
+
+\begin{proof}
+Every point of a Givental cone lies in $zT$ for exactly one tangent space $T$, and $zT\subset\LL$ \cite{MR2276766}. By
+\Cref{lem:tangent} the space $zT_{J_{BG}(t)}\LL^{\mathrm{un}}$ equals $zU\HH_+$, which consists of exactly the vectors whose
+$f_\alpha$-components have the form \eqref{eq:JKform}, where $t^{(\alpha)}(0) = 0$ is forced by the value of $\varphi_\alpha/z$ at
+$\tau = 0$. Taking
+logarithms in \eqref{eq:JKform} gives $\log(\varphi_\alpha/z) = t^{(\alpha)}/z+\log h_\alpha$ with
+$\log h_\alpha\in\bbC[[\tau]][[z]]$; conversely, a logarithm of this shape exponentiates to \eqref{eq:JKform}.
+\end{proof}
+
+For a vector $v = \sum_iv_i\unit_i$ of $\hhh$ we write $w^{(\alpha)}(v) := \sum_iv_i\,w^{(\alpha)}_i$; by \eqref{eq:sectortoidem}
+this is the $f_\alpha$-component of $v$, and $w^{(\alpha)}(\unit_0) = 1$.
+
+\begin{defn}\label{def:phialpha}
+Let $\varphi_\alpha\in\bbC((z))[[\tau]]$ be the idempotent components of $\Delta^{-1}J^{\mathrm{OP}}$:
+\beq\label{eq:phialpha}
+\Delta^{-1}J^{\mathrm{OP}} = \sum_\alpha\varphi_\alpha f_\alpha,\qquad
+\varphi_\alpha = w^{(\alpha)}\big(\Delta^{-1}J^{\mathrm{OP}}\big) = \sum_iw^{(\alpha)}_i\,\Delta_i(z)^{-1}J^i .
+\eeq
+\end{defn}
+
+By \eqref{eq:JOPnorm}, $J^0 = z+O(\tau^2)$ and $J^c = \tau_c+O(\tau^2)$ for every twisted sector $c$, hence
+\beq\label{eq:phijet}
+\varphi_\alpha \;=\; z\,\Delta_0(z)^{-1}+\sum_cw^{(\alpha)}_c\,\Delta_c(z)^{-1}\,\tau_c+O(\tau^2) .
+\eeq
+In particular $\varphi_\alpha/z$ is a unit of $\bbC((z))[[\tau]]$ with value $\Delta_0(z)^{-1}\in\bbC[[z]]$ at $\tau = 0$, as
+\Cref{lem:JKcriterion} requires.
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:crc}
+The following are equivalent:
+\ben
+\item[(i)] the conjecture of \Cref{ssec:resolution} holds for $\cX$;
+\item[(ii)] $J^{\mathrm{OP}} = J^{\mathrm{tw}}$ componentwise in $\bbC((z))[[\tau]]$;
+\item[(iii)] $\Delta^{-1}J^{\mathrm{OP}}$ lies on $\LL^{\mathrm{un}}$, as a family over $\bbC[[\tau]]$;
+\item[(iv)] for every $\alpha$ there are $t^{(\alpha)}\in\bbC[[\tau]]$ with $t^{(\alpha)}(0) = 0$ and
+$h_\alpha\in\bbC[[\tau]][[z]]$ such that $\varphi_\alpha = z\,\re^{t^{(\alpha)}/z}h_\alpha$.
+\een
+We say that \emph{the conjecture holds for $G$ in all degrees} when these hold.
+\end{prop}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii). By \Cref{prop:birkhoff}, $J := J^{\mathrm{tw}}$ is the $J$-function of $\cX$ and satisfies
+\eqref{eq:JOPnorm}; so $z\,\partial_g\partial_kJ = \tilde C^0_{gk}J/z+\sum_m\tilde C^m_{gk}\,\partial_mJ$ \cite{MR2276766},
+where $\tilde C^i_{gk}\in\bbC[[\tau]]$ are the structure constants of the orbifold quantum product in the flat coordinates $\tau$.
+If (i) holds, $\tilde C = C$, and $J^{\mathrm{tw}} = J^{\mathrm{OP}}$ by uniqueness. If (ii) holds, subtracting the two equations
+gives $(C^0_{gk}-\tilde C^0_{gk})\,J/z+\sum_m(C^m_{gk}-\tilde C^m_{gk})\,\partial_mJ = 0$; as $J/z = \unit_0+O(z^{-1})$ and
+$\partial_mJ = \unit_m+O(z^{-1})$ by \eqref{eq:JOPshape}, the coefficient of $z^0$ gives $\tilde C = C$, which is (i).
+
+(ii)$\Leftrightarrow$(iii). Since $\LL^{\mathrm{tw}} = \Delta\,\LL^{\mathrm{un}}$, $\Delta^{-1}J^{\mathrm{OP}}$ lies on
+$\LL^{\mathrm{un}}$ if and only if $J^{\mathrm{OP}}$ lies on $\LL^{\mathrm{tw}}$. By \eqref{eq:JOPshape},
+$J^{\mathrm{OP}}\in z\unit_0+\sum_g\tau_g\unit_g+\HH_-$, and the only point of $\LL^{\mathrm{tw}}$ of this form is
+$J^{\mathrm{tw}}$ (\Cref{prop:birkhoff}); so $J^{\mathrm{OP}}$ lies on $\LL^{\mathrm{tw}}$ if and only if (ii) holds.
+
+(iii)$\Leftrightarrow$(iv). By \eqref{eq:phijet}, \Cref{lem:JKcriterion} applies to $\Delta^{-1}J^{\mathrm{OP}} =
+\sum_\alpha\varphi_\alpha f_\alpha$, and its criterion is (iv).
+\end{proof}
+
+\subsection{Exponential solutions}\label{ssec:expsol}
+
+Since $\Delta^{-1}$ and the projection to $f_\alpha$ are constant, each $\varphi_\alpha$ satisfies the same quantum
+differential equation \eqref{eq:QDEtau} as $J^{\mathrm{OP}}$. Substituting $\Phi = \re^{L/z}A$ splits \eqref{eq:QDEtau} into
+the \emph{eikonal system}
+\beq\label{eq:eikonal}
+\partial_gL\,\partial_kL \;=\; C^0_{gk}+\sum_mC^m_{gk}\,\partial_mL
+\eeq
+and the \emph{transport system}
+\beq\label{eq:transport}
+\partial_gL\,\partial_kA+\partial_kL\,\partial_gA+A\,\partial_g\partial_kL+z\,\partial_g\partial_kA \;=\; \sum_mC^m_{gk}\,\partial_mA .
+\eeq
+Correspondingly, $L$ is extended by $\partial_0L := 1$ and $A$ by $\partial_0A := 0$, so that
+$\partial_0(\re^{L/z}A) = \re^{L/z}A/z$; with these conventions \eqref{eq:QDEtau}, \eqref{eq:eikonal} and
+\eqref{eq:transport} hold also when $g = 0$ or $k = 0$. For a series $L$ the \emph{eikonal residual} is the difference of the
+two sides of \eqref{eq:eikonal},
+\beq\label{eq:Rdef}
+R_{gk}[L] \;:=\; \partial_gL\,\partial_kL-C^0_{gk}-\sum_mC^m_{gk}\,\partial_mL .
+\eeq
+Extending $u := \rd L$ by $u_0 = 1$, \eqref{eq:eikonal} reads
+\beq\label{eq:homo}
+\sum_{i=0}^nu_i\,C^i_{gk} \;=\; u_g\,u_k ,
+\eeq
+that is, $u$ is a unital $\bbC[[\tau]]$-algebra homomorphism from the product to $\bbC[[\tau]]$.
+
+\begin{defn}\label{def:expsol}
+An \emph{exponential solution} of \eqref{eq:QDEtau} is a solution of the form $\Phi = \re^{L/z}A$ with $L\in\bbC[[\tau]]$,
+$L(0) = 0$, and $A\in\bbC[[\tau]][[z]]$, $A(0;z) = 1$; $A$ is its \emph{amplitude}. By the substitution above, $\Phi$ is a
+solution exactly when $L$ satisfies \eqref{eq:eikonal} and $A$ satisfies \eqref{eq:transport}. In the \emph{transport
+recursion}, $A = \sum_{m\ge0}z^mA_m$ and the coefficient of $z^m$ in \eqref{eq:transport} is a first-order linear system for
+$A_m$ with source $-\partial_g\partial_kA_{m-1}$, which determines $A_m$ from $A_m(0)$ (step (5) of the proof of
+\Cref{thm:compat}), with $A_0(0) = 1$ and $A_m(0) = 0$ for $m\ge1$; that it is solvable at every step is \Cref{thm:compat}(iii), whose proof
+does not use this definition. The \emph{$1$-jets} of $A$ are the series $\partial_cA(0;z)\in\bbC[[z]]$, $c$ a twisted sector; for a
+vector $v = \sum_cv_c\unit_c$ we write $\partial_v := \sum_cv_c\,\partial_c$, and $\partial_vA(0;z)$ accordingly.
+\end{defn}
+
+The next theorem is the formal Frobenius-manifold statement behind Givental's $R$-matrix, in the form needed here. Let
+$C^\gamma_{\delta\epsilon}\in\bbC[[\tau]]$, $\gamma,\delta,\epsilon = 0,\dots,n$, be the structure constants of a commutative
+product $\star$ on $\bbC[[\tau]]^{n+1}$ with unit $\partial_0$, so that $C^\gamma_{0\delta} = \delta^\gamma_\delta$, and let
+$\eta$ be a constant nondegenerate symmetric pairing; for \eqref{eq:QDEtau}, $\eta$ is the pairing \eqref{eq:pairing}.
+\emph{Potentiality} means that the lowered constants $C_{\delta\epsilon\gamma} := \sum_{\gamma'}\eta_{\gamma\gamma'}
+C^{\gamma'}_{\delta\epsilon}$ are totally symmetric and equal $\partial^3_{\delta\epsilon\gamma}F$ for a single formal power
+series $F$ in $\tau_0,\dots,\tau_n$; \emph{associativity} means $(X\star Y)\star Z = X\star(Y\star Z)$; and
+\emph{semisimplicity at $\tau = 0$} means that the algebra at $\tau = 0$ is isomorphic to $\bbC^{n+1}$ with the componentwise
+product. The equations \eqref{eq:QDEtau}, \eqref{eq:eikonal} and \eqref{eq:transport} are read with these constants.
+
+\begin{thm}\genusstatus{AI-verified, awaiting human check}\label{thm:compat}
+Let $C^\gamma_{\delta\epsilon}\in\bbC[[\tau]]$ be commutative structure constants with unit $\partial_0$, independent of
+$\tau_0$, satisfying associativity and potentiality, and semisimple at $\tau = 0$. Let $L\in\bbC[[\tau]]$ with $L(0) = 0$
+and $\partial_0L = 1$ satisfy \eqref{eq:eikonal}. Then
+\ben
+\item[(i)] the solutions of \eqref{eq:QDEtau} in $\bbC((z))[[\tau]]$ form a free $\bbC((z))$-module of rank $n+1$, a
+solution being determined by $\l(\Phi(0),\partial_\gamma\Phi(0)\r)$;
+\item[(ii)] the transport system \eqref{eq:transport} has a solution $A\in\bbC[[\tau]][[z]]$ with $A(0;z) = 1$, and it
+is unique;
+\item[(iii)] consequently the eikonal and transport recursions are consistent at every order in $\tau$ and in $z$.
+\een
+\end{thm}
+
+\begin{proof}
+\emph{(1) The equation is a connection.} Put $S_\gamma := z\,\partial_\gamma\Phi$. The string equation
+$\partial_0\Phi = \Phi/z$ gives $S_0 = \Phi$, and \eqref{eq:QDEtau} becomes $\partial_\delta S = z^{-1}(C_\delta)^TS$, where
+$(C_\delta)^\gamma_\epsilon = C^\gamma_{\delta\epsilon}$: $S$ is a flat section of $\rd-C^T/z$.
+
+\emph{(2) Flatness.} The curvature of $\rd-C^T/z$ is
+$-z^{-1}\l(\partial_\delta C^T_\epsilon-\partial_\epsilon C^T_\delta\r)+z^{-2}[C^T_\delta,C^T_\epsilon]$, and the two powers
+of $z$ vanish separately: the $z^{-2}$ term by commutativity and associativity, the $z^{-1}$ term by potentiality, as
+$\partial_\delta C^\gamma_{\epsilon\phi} = \sum_{\gamma'}\eta^{\gamma\gamma'}\partial^4_{\delta\epsilon\phi\gamma'}F$. Given
+flatness, $\partial_\delta S = z^{-1}C^T_\delta S$ is solved degree by degree in $\tau$: at each degree the right-hand side is
+a closed $1$-form, by flatness and the inductive hypothesis in lower degrees, and the formal Poincar\'e lemma supplies a
+unique antiderivative with vanishing constant term. This is (i). In particular any $n+1$ solutions with independent
+$1$-jets span the solution space. Steps (1) and (2) use only commutativity, associativity and potentiality.
+
+\emph{(3) The exponential substitution is by a unit.} Since $L(0) = 0$, $\re^{L/z}$ is a unit of $\bbC((z))[[\tau]]$. With
+$S = \re^{L/z}B$ the system becomes
+\beq\label{eq:Bsystem}
+z\,\partial_\delta B \;=\; \l(C^T_\delta-\partial_\delta L\r)B .
+\eeq
+Since the substitution is by a unit, the solution spaces correspond, and $B_\gamma = u_\gamma A+z\,\partial_\gamma A$ with
+$A = B_0$ and $u = \rd L$; if $A\in\bbC[[\tau]][[z]]$ and $A|_{z=0}$ is a unit, the $z^0$ part of \eqref{eq:Bsystem} says
+exactly that $u$, extended by $u_0 = 1$, satisfies \eqref{eq:homo}. Compatibility of \eqref{eq:transport} over
+$\bbC((z))[[\tau]]$ is therefore contained in (2), and regularity in $z$ is proved in (4).
+
+\emph{(4) Regularity in $z$.} By \Cref{lem:canonical} below, whose proof does not use this theorem, the product has $n+1$
+canonical coordinates $L_0,\dots,L_n$, among them $L$, and idempotents $e_a$ with $\rd L_a(e_b) = \delta_{ab}$; the $e_a$ are
+$\eta$-orthogonal, as $\eta(e_a,e_b) = \eta(e_a\star e_a,e_b) = \eta(e_a,e_a\star e_b)$, and $\eta(e_a,e_a)$ is a unit, so they
+give an $\eta$-orthonormal frame $e_a/\eta(e_a,e_a)^{1/2}$. Let $\Psi$ be the transition matrix. It is orthogonal, so
+$\Gamma_g := \Psi\,\partial_g\Psi^{-1}$ is antisymmetric, where now $\partial_g := \partial/\partial L_g$. In that frame the
+multiplication operators by the $\partial_g$ are the constant diagonal projectors $E_g$, and a fundamental solution has the form
+$R(z)\re^{U/z}$, $U = \diag(L_a)$, with $R = 1+\sum_{m\ge1}z^mR_m$ subject to
+\beq\label{eq:Rrec}
+[E_g,R_m] \;=\; \partial_gR_{m-1}-\Gamma_gR_{m-1} \;=:\; X_g .
+\eeq
+As $[E_g,\cdot\,]$ annihilates diagonals and multiplies the $(c,d)$ entry by $\delta_{gc}-\delta_{gd}$, \eqref{eq:Rrec} is again
+overdetermined, with compatibility conditions
+\beq\label{eq:CE}
+(X_g)_{cd} = 0\ \ (g\notin\{c,d\}),\qquad (X_d)_{cd} = -(X_c)_{cd},\qquad g\mapsto(X_g)_{cc}\ \text{closed}.
+\eeq
+Let $R$ denote the truncation $\sum_{j\le m-1}z^jR_j$ and $\mathrm{Er}_g := z\,\partial_gR-[E_g,R]-z\,\Gamma_gR$, so that
+$\mathrm{Er}_g = z^mX_g$ by induction. For any $R$ one has the identity
+\[
+\begin{aligned}
+&z\partial_h\mathrm{Er}_g-z\partial_g\mathrm{Er}_h-[E_h,\mathrm{Er}_g]+[E_g,\mathrm{Er}_h]
+-z\l(\Gamma_h\mathrm{Er}_g-\Gamma_g\mathrm{Er}_h\r)\\
+&\qquad=\;-\l[[E_g,E_h],R\r]-z\l([E_g,\Gamma_h]-[E_h,\Gamma_g]\r)R
+-z^2\l(\partial_h\Gamma_g-\partial_g\Gamma_h+[\Gamma_g,\Gamma_h]\r)R ,
+\end{aligned}
+\]
+whose right-hand side vanishes: $[E_g,E_h] = 0$, and flatness in the canonical frame is exactly
+$[E_g,\Gamma_h] = [E_h,\Gamma_g]$ at order $z$ and $\partial_h\Gamma_g-\partial_g\Gamma_h+[\Gamma_g,\Gamma_h] = 0$ at order
+$z^2$. Substituting $\mathrm{Er}_g = z^mX_g$ and comparing the orders $z^m$ and $z^{m+1}$ gives
+\beq\label{eq:twocomp}
+[E_h,X_g] = [E_g,X_h],\qquad \partial_hX_g-\partial_gX_h = \Gamma_hX_g-\Gamma_gX_h .
+\eeq
+The first is the off-diagonal half of \eqref{eq:CE}. For the diagonal half, flatness at order $z$ together with the
+antisymmetry of $\Gamma_g$ forces the Darboux--Egoroff shape $(\Gamma_g)_{ab} = \gamma_{ab}(\delta_{ga}-\delta_{gb})$, with
+$\gamma$ symmetric and zero on the diagonal. With that shape and the off-diagonal half one computes
+$(\Gamma_hX_g-\Gamma_gX_h)_{cc} = 0$ for all $g,h,c$, so by the second identity in \eqref{eq:twocomp} the $1$-form
+$g\mapsto(X_g)_{cc}$ is closed, and $\diag R_{m-1}$, which enters $(X_g)_{cc}$ only through $\partial_g(R_{m-1})_{cc}$, is recovered
+by integration. The base case is $R_0 = 1$, $X_g = -\Gamma_g$, whose diagonal vanishes. Hence $R$ exists. The unit
+component of the column of $R\,\re^{U/z}$ belonging to $L$ is $\re^{L/z}\tilde A$ with $\tilde A\in\bbC[[\tau]][[z]]$ and
+$\tilde A(0;0)\ne0$, and $A := \tilde A/\tilde A(0;z)$ is a solution of \eqref{eq:transport} with $A(0;z) = 1$.
+
+\emph{(5) Uniqueness.} Let $D\ne0$ be the difference of two such solutions, $z^{m}D_m$ its lowest term in $z$ and $P\ne0$ the
+lowest homogeneous part of $D_m$ in $\tau$, of degree $d\ge1$ since $D(0;z) = 0$. The part of degree $d-1$ of the
+coefficient of $z^m$ in \eqref{eq:transport} for $D$ gives $u(X)\,\partial_YP+u(Y)\,\partial_XP = \partial_{X\star Y}P$ for all
+vectors $X,Y$, with $u = \rd L(0)$ and $\star$ at $\tau = 0$. For $X = Y$ an idempotent $\varepsilon$ of the algebra at
+$\tau = 0$, $u(\varepsilon)\in\{0,1\}$ gives $\partial_\varepsilon P = 0$; the idempotents span, so $P$ is constant, a
+contradiction. The same argument shows that the transport recursion determines $A_m$ from $A_m(0)$. This proves (ii), and
+(iii) follows, since a solution of the whole system exists.
+\end{proof}
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:hyp}
+The constants \eqref{eq:Ctau}, with $C^0_{gk} = |G|\,\eta_{gk}$ and $C^i_{0k} = \delta^i_k$, are commutative with unit
+$\partial_0$ and independent of $\tau_0$, and, with the pairing \eqref{eq:pairing}:
+\ben
+\item[(i)] \emph{(potentiality)} the lowered constants are totally symmetric and equal $\partial^3F$ for a single $F$;
+\item[(ii)] \emph{(associativity)} the product is associative.
+\een
+\end{prop}
+
+\begin{proof}
+Commutativity holds as $C^m_{gk}$ and $\eta$ are symmetric. (i) By \Cref{lem:dict}(iii),
+\[
+C_{gkl} = -\sum_\beta\ell_{\beta,g}\ell_{\beta,k}\ell_{\beta,l}\,\Theta(Q_\beta)
+\]
+with constant $\ell_{\beta,g}$ and $\partial_mQ_\beta = -\ell_{\beta,m}Q_\beta$, so that
+\[
+\partial_mC_{gkl} = \sum_\beta\ell_{\beta,g}\ell_{\beta,k}\ell_{\beta,l}\ell_{\beta,m}\,Q_\beta\Theta'(Q_\beta)
+\]
+is symmetric in all four indices. As $\eta(\unit_0,\unit_i) = \delta_{0i}/|G|$, the components with a unit index are the constants
+$C_{gk0} = \eta_{gk}$, $C_{0kl} = \eta_{kl}$ and $C_{00i} = \delta_{0i}/|G|$. Hence a potential exists, by the formal Poincar\'e
+lemma. (ii) \eqref{eq:cres} is the $\Gm$-equivariant quantum product of $Y$ \cite[Thm.~1]{MR2411404}, and a quantum product
+is associative (the WDVV equations); associativity is an identity of rational functions of the $Q_\beta$, so it persists under
+the specialisation of the Novikov variables and the linear change of variables \eqref{eq:Mdict}.
+\end{proof}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:canonical}
+Let $C^\gamma_{\delta\epsilon}\in\bbC[[\tau]]$, $\gamma,\delta,\epsilon = 0,\dots,n$, satisfy the hypotheses of
+\Cref{thm:compat}, and let $\psi_0,\dots,\psi_n$ be the distinct unital algebra homomorphisms from the algebra at $\tau = 0$ to
+$\bbC$. Then for each $a$ there is a unique $L_a\in\bbC[[\tau]]$ with $L_a(0) = 0$ which satisfies \eqref{eq:eikonal}, extended
+by $\partial_0L_a = 1$, and has $\partial_gL_a(0) = \psi_a(\partial_g)$ for every $g$. Every solution $L$ of \eqref{eq:eikonal}
+with $L(0) = 0$ is one of the $L_a$, and the $1$-forms $\rd L_a$, extended by $1$ in the unit direction, are exactly the unital
+$\bbC[[\tau]]$-algebra homomorphisms from the product to $\bbC[[\tau]]$.
+\end{lem}
+
+\begin{proof}
+\emph{(1) Idempotents.} Let $\mathcal A = \bbC[[\tau]]^{n+1}$ with the product; it is commutative, associative, unital and free
+of rank $n+1$. Choose $X = \sum_\gamma c_\gamma\partial_\gamma$ with the values $\psi_a(X)$ pairwise distinct. At $\tau = 0$
+multiplication by $X$ is diagonalisable with eigenvalues $\psi_a(X)$, so its characteristic polynomial, which has coefficients
+in $\bbC[[\tau]]$, has simple roots at $\tau = 0$, and by the formal implicit function theorem it equals $\prod_a(t-t_a)$ with
+$t_a\in\bbC[[\tau]]$, $t_a(0) = \psi_a(X)$. By Cayley--Hamilton $\prod_a(X-t_a) = 0$ in $\mathcal A$, and since the $t_a-t_b$,
+$a\ne b$, are units, the Lagrange polynomials $e_a := \prod_{b\ne a}(X-t_b)/(t_a-t_b)$ are orthogonal idempotents with
+$\sum_ae_a = 1$. Each $e_a\mathcal A$ is free of rank one, as it is at $\tau = 0$, so $\mathcal A = \bigoplus_a\bbC[[\tau]]\,e_a$,
+and $Z\star e_a = u_a(Z)\,e_a$ defines unital homomorphisms $u_a\colon\mathcal A\to\bbC[[\tau]]$ reducing to $\psi_a$. A unital
+homomorphism to the domain $\bbC[[\tau]]$ sends each $e_a$ to $0$ or $1$, hence is one of the $u_a$.
+
+\emph{(2) Closedness.} Let $\Psi$ be the invertible matrix whose columns are the $e_a$ in the basis $\partial_\gamma$, let
+$(C_g)^\gamma_\delta = C^\gamma_{g\delta}$ and $E_g := \diag\l(u_a(\partial_g)\r)_a$, so that $C_g\Psi = \Psi E_g$. Potentiality
+gives $\partial_gC_k = \partial_kC_g$, since $\sum_\epsilon\eta_{\gamma\epsilon}\,\partial_gC^\epsilon_{k\delta} =
+\partial^4_{gk\delta\gamma}F$ and $\eta$ is constant and invertible. Conjugating by $\Psi$, with $\Omega_g := \Psi^{-1}\partial_g\Psi$,
+\[
+\partial_gE_k-\partial_kE_g+[\Omega_g,E_k]-[\Omega_k,E_g] \;=\; 0 .
+\]
+A commutator with a diagonal matrix has zero diagonal, so $\partial_g\l(u_a(\partial_k)\r) = \partial_k\l(u_a(\partial_g)\r)$ for
+all $g,k$; in the unit direction $u_a(\partial_0) = 1$ and nothing depends on $\tau_0$.
+
+\emph{(3) Integration.} By the formal Poincar\'e lemma there is a unique $L_a$ with $L_a(0) = 0$ and
+$\partial_gL_a = u_a(\partial_g)$. Since $u_a$ is a unital homomorphism, $\rd L_a$ satisfies \eqref{eq:homo}, which together with
+$C^\gamma_{0k} = \delta^\gamma_k$ is \eqref{eq:eikonal}. Conversely, if $L$ solves \eqref{eq:eikonal} with $L(0) = 0$, then
+$\rd L$, extended by $1$, is a unital homomorphism by \eqref{eq:homo}, hence equals $u_a$ for the $a$ with
+$\psi_a(\partial_g) = \partial_gL(0)$, and $L = L_a$.
+\end{proof}
+
+The \emph{degree-zero eikonal system} is the system $u_gu_k = C^0_{gk}+\sum_mC^m_{gk}(0)\,u_m$, $g,k = 1,\dots,n$, for
+$u\in\bbC^n$; a solution, extended by $u_0 = 1$, is a unital algebra homomorphism from the algebra at $\tau = 0$ to $\bbC$. We
+consider the condition
+\beq\label{eq:condS}\tag{S}
+\text{the solutions of the degree-zero eikonal system are exactly the $n+1$ vectors } w^{(\alpha)} = (w^{(\alpha)}_c)_c,\
+\alpha\in\Irr(G).
+\eeq
+By \eqref{eq:sectortoidem} the forms $v\mapsto w^{(\alpha)}(v)$ are linearly independent, so under \eqref{eq:condS}
+$v\mapsto\l(w^{(\alpha)}(v)\r)_\alpha$ is an algebra isomorphism from the algebra at $\tau = 0$ onto $\bbC^{n+1}$ with the
+componentwise product; as it is one for the class algebra too, whose unital homomorphisms to $\bbC$ are the $w^{(\alpha)}$,
+\eqref{eq:condS} holds if and only if the constants at $\tau = 0$ are those of the class algebra (\Cref{lem:classalgebra}). Under
+\eqref{eq:condS} the algebra at $\tau = 0$ is semisimple, and by \Cref{prop:hyp} the constants \eqref{eq:Ctau} satisfy the
+hypotheses of \Cref{thm:compat} and \Cref{lem:canonical}, with $\psi_\alpha = w^{(\alpha)}$.
+
+\begin{defn}\label{def:branch}
+Assume \eqref{eq:condS}. For an irreducible character $\alpha$ of $G$, the \emph{canonical coordinate}
+$L_\alpha\in\bbC[[\tau]]$ is the series of \Cref{lem:canonical} with $\partial_cL_\alpha(0) = w^{(\alpha)}_c$ for every twisted
+sector $c$; the \emph{amplitude} $A_\alpha\in\bbC[[\tau]][[z]]$ is the solution of \eqref{eq:transport} for $L = L_\alpha$ with
+$A_\alpha(0;z) = 1$ (\Cref{thm:compat}(ii)); and $\Phi_\alpha := \re^{L_\alpha/z}A_\alpha$ is the exponential solution of
+$\alpha$.
+\end{defn}
+
+\begin{thm}\genusstatus{AI-verified, awaiting human check}\label{thm:equiv}
+Let $G\subset SU(2)$ be finite and assume \eqref{eq:condS}. The following are equivalent:
+\ben
+\item[(a)] the conjecture holds for $G$ in all degrees (\Cref{prop:crc});
+\item[(b)] for every irreducible character $\alpha$ and every twisted sector $c$,
+\beq\label{eq:onejet}
+\partial_cA_\alpha(0;z) \;=\; w^{(\alpha)}_c\,F_c(z) .
+\eeq
+\een
+\end{thm}
+
+\begin{proof}
+By \eqref{eq:condS}, \Cref{thm:compat} applies, and each $\varphi_\alpha$ is a solution of \eqref{eq:QDEtau}.
+
+(a)$\Rightarrow$(b). By \Cref{prop:crc}(iv), $\varphi_\alpha = z\,\re^{t/z}h$ with $t\in\bbC[[\tau]]$, $t(0) = 0$, and
+$h\in\bbC[[\tau]][[z]]$, and $h(0;z) = \Delta_0(z)^{-1}$ by \eqref{eq:phijet}; so $h|_{z=0}$ is a unit of $\bbC[[\tau]]$. Apply step
+(3) of the proof of \Cref{thm:compat} to the solution $\varphi_\alpha/z = \re^{t/z}h$: the $1$-form $\rd t$, extended by $1$,
+satisfies \eqref{eq:homo}, so $t$ solves \eqref{eq:eikonal} and $t = L_\beta$ for some $\beta$ by \Cref{lem:canonical}. By
+\Cref{lem:JKcriterion} and \eqref{eq:phijet}, $t = [z^{-1}]\log(\varphi_\alpha/z)$ has
+$\partial_ct(0) = w^{(\alpha)}_c\,[z^0](\Delta_0/\Delta_c) = w^{(\alpha)}_c$, so $\beta = \alpha$. Now
+$\varphi_\alpha/(z\Delta_0(z)^{-1}) = \re^{L_\alpha/z}\,\Delta_0(z)h$ is a solution whose amplitude $\Delta_0h$ lies in
+$\bbC[[\tau]][[z]]$ and equals $1$ at $\tau = 0$, so it is $\Phi_\alpha$ by \Cref{thm:compat}(ii), and
+$\varphi_\alpha = z\Delta_0(z)^{-1}\Phi_\alpha$. By \eqref{eq:phijet} the coefficient of $\tau_c$ in $\varphi_\alpha$ is
+$w^{(\alpha)}_c\Delta_c(z)^{-1}$, while that of $z\Delta_0^{-1}\Phi_\alpha$ is
+$z\Delta_0(z)^{-1}\l(w^{(\alpha)}_c/z+\partial_cA_\alpha(0;z)\r)$. The two agree exactly when
+$w^{(\alpha)}_c\Delta_0(z)/\Delta_c(z) = w^{(\alpha)}_c+z\,\partial_cA_\alpha(0;z)$, which is \eqref{eq:onejet} by \eqref{eq:Fc}.
+
+(b)$\Rightarrow$(a). If \eqref{eq:onejet} holds, the computation above shows that the $1$-jets of $\varphi_\alpha$ and of
+$z\Delta_0^{-1}\Phi_\alpha$ agree, so $\varphi_\alpha = z\,\re^{L_\alpha/z}\,\Delta_0(z)^{-1}A_\alpha$ by \Cref{thm:compat}(i).
+This is \Cref{prop:crc}(iv), with $t^{(\alpha)} = L_\alpha$ and $h_\alpha = \Delta_0^{-1}A_\alpha$.
+\end{proof}
+
+\subsection{Two symmetries}\label{ssec:symm}
+
+Recall the product $\star_\tau$ of \Cref{ssec:resolution}. For a one-dimensional character
+$\chi$ of $G$ write $\chi_c := \chi(\gamma_c)$ and $(\bar\chi.\tau)_c := \overline{\chi_c}\,\tau_c$, and let $\alpha\otimes\chi$
+denote the irreducible character $\chi_\alpha\chi$.
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:twist}
+Let $\chi$ be a one-dimensional character of $G$. Then, identically in $\tau$, for twisted sectors $g,k,m$,
+\beq\label{eq:twist}
+C^m_{gk}(\bar\chi.\tau) \;=\; \chi_g\,\chi_k\,\overline{\chi_m}\;C^m_{gk}(\tau),\qquad C^0_{gk}(\bar\chi.\tau) = C^0_{gk} .
+\eeq
+\end{lem}
+
+\begin{proof}
+Let $\pi$ be the permutation of the irreducible characters with $\chi\chi_k = \chi_{\pi(k)}$, the trivial character being
+labelled $0$, with $n_0 = 1$. Tensoring with $\chi$ preserves degrees and commutes with tensoring by $V$, so $\pi$ is an
+automorphism of the affine McKay graph preserving the marks; it may move the node $0$. The affine root lattice modulo the null
+root $\alpha_0+\sum_kn_k\alpha_k$ is the finite root lattice, with $\alpha_0\mapsto-\theta$, and the Cartan form descends; since
+$\pi$ preserves the affine Cartan matrix and the null root, it induces an isometry $w_\chi$ of the finite root lattice,
+$w_\chi(\alpha_k) = \alpha_{\pi(k)}$ if $\pi(k)\ne0$ and $w_\chi(\alpha_k) = -\theta$ if $\pi(k) = 0$. An isometry permutes the
+roots, so $w_\chi(\beta) = \epsilon_\beta\beta'$ with $\epsilon_\beta = \pm1$ and $\beta\mapsto\beta'$ a permutation of $R^+$.
+
+\emph{(1) Characters.} For $\beta = \sum_kb_k\alpha_k$ put $\chi_\beta := \sum_kb_k\chi_k$. On a nontrivial class $\gamma$ the
+regular character vanishes, $1+\sum_jn_j\chi_j(\gamma) = 0$, so $\chi_{-\theta}(\gamma) = 1 = \chi_0(\gamma)$, and therefore
+$\chi(\gamma)\chi_\beta(\gamma) = \chi_{w_\chi\beta}(\gamma)$ on every nontrivial class.
+
+\emph{(2) Marks.} Extend $m_\beta$ linearly; then $m_{-\theta} = -\sum_{j\ge1}n_j^2 = 1-|G|$, so
+$m_{w_\chi\alpha_k}\equiv n_{\pi(k)} = n_k$ modulo $|G|$, and $\epsilon_\beta m_{\beta'}\equiv m_\beta$; hence
+$q^\beta = (q^{\beta'})^{\epsilon_\beta}$.
+
+\emph{(3) Output factors.} $(M\beta)_m = \ri s_m\chi_\beta(\gamma_m)$, so by (1)
+$(M\beta)_m = \overline{\chi_m}\,\epsilon_\beta\,(M\beta')_m$. By \Cref{lem:dict}(iii),
+$\ell_{\beta,g} = -\eta_{g\bar g}(M\beta)_{\bar g} = \epsilon_\beta\,\chi_g\,\ell_{\beta',g}$, as $\overline{\chi_{\bar g}} = \chi_g$.
+
+\emph{(4) Exponentials.} Since $u_\beta(\tau) = \sum_g\ell_{\beta,g}\tau_g$, (3) gives
+$u_\beta(\bar\chi.\tau) = \epsilon_\beta u_{\beta'}(\tau)$, and with (2) $Q_\beta(\bar\chi.\tau) = Q_{\beta'}(\tau)^{\epsilon_\beta}$; as
+$\Theta(Q^{-1}) = -\Theta(Q)$, $\Theta(Q_\beta(\bar\chi.\tau)) = \epsilon_\beta\Theta(Q_{\beta'}(\tau))$.
+
+\emph{(5) Summation.} By (3) and (4) the $\beta$-term of $C^m_{gk}(\bar\chi.\tau)$ is $\chi_g\chi_k\overline{\chi_m}$ times the
+$\beta'$-term of $C^m_{gk}(\tau)$; summing over the permutation gives \eqref{eq:twist}. The unit component $|G|\eta_{gk}$ is
+nonzero only for $k = \bar g$, where $\chi_g\chi_{\bar g} = 1$.
+\end{proof}
+
+\begin{cor}\genusstatus{AI-verified, awaiting human check}\label{cor:twist}
+Let $\chi$ be a one-dimensional character of $G$. Then:
+\ben
+\item[(i)] $J^{\mathrm{OP}}_c(\bar\chi.\tau) = \overline{\chi_c}\,J^{\mathrm{OP}}_c(\tau)$ for every sector $c$, where
+$J^{\mathrm{OP}}_c := J^c$;
+\item[(ii)] if \eqref{eq:condS} holds, then $L_{\alpha\otimes\bar\chi}(\tau) = L_\alpha(\bar\chi.\tau)$ and
+$A_{\alpha\otimes\bar\chi}(\tau) = A_\alpha(\bar\chi.\tau)$ for every $\alpha$, so that
+$\partial_cA_{\alpha\otimes\bar\chi}(0;z) = \overline{\chi_c}\,\partial_cA_\alpha(0;z)$; and
+$w^{(\alpha\otimes\bar\chi)}_c = \overline{\chi_c}\,w^{(\alpha)}_c$;
+\item[(iii)] if \eqref{eq:condS} holds and $\alpha\otimes\chi = \alpha$, then $\partial_cA_\alpha(0;z) = 0$ for every $c$ with
+$\chi_c\ne1$;
+\item[(iv)] let $S_\chi := \{c\text{ twisted} : \chi_c = 1\}$; on the locus $\{\tau : \tau_c = 0\text{ whenever }\chi_c\ne1\}$,
+for $g,k\in S_\chi$ the product $\unit_g\star_\tau\unit_k$ lies in $\mathrm{span}(\unit_0,\unit_c : c\in S_\chi)$, and
+$J^{\mathrm{OP}}_c = 0$ for every $c$ with $\chi_c\ne1$.
+\een
+\end{cor}
+
+\begin{proof}
+If $\Phi$ solves \eqref{eq:QDEtau}, so does $\tilde\Phi(\tau) := \Phi(\bar\chi.\tau)$: since
+$\partial_g\tilde\Phi = \overline{\chi_g}\,(\partial_g\Phi)(\bar\chi.\tau)$, \Cref{lem:twist} gives
+$z\partial_g\partial_k\tilde\Phi = \overline{\chi_g\chi_k}\l[C^0_{gk}\Phi/z+\sum_mC^m_{gk}\partial_m\Phi\r](\bar\chi.\tau)
+= C^0_{gk}\tilde\Phi/z+\sum_mC^m_{gk}(\tau)\,\partial_m\tilde\Phi$. (i) The components $\chi_cJ^{\mathrm{OP}}_c(\bar\chi.\tau)$ are
+solutions with the normalisation \eqref{eq:JOPnorm}, hence equal $J^{\mathrm{OP}}_c$. (ii) The same computation shows that
+$L_\alpha(\bar\chi.\tau)$ solves \eqref{eq:eikonal} and $A_\alpha(\bar\chi.\tau)$ solves \eqref{eq:transport} for it; the first
+derivatives at $0$ are $\overline{\chi_c}w^{(\alpha)}_c = |\gamma_c|\overline{\chi_c}\chi_\alpha(\gamma_c)/d_\alpha
+= w^{(\alpha\otimes\bar\chi)}_c$, so these are $L_{\alpha\otimes\bar\chi}$ and $A_{\alpha\otimes\bar\chi}$ by \Cref{lem:canonical}
+and \Cref{thm:compat}(ii). (iii) is (ii) with $\alpha\otimes\bar\chi = \alpha$. (iv) On that locus $\bar\chi.\tau = \tau$, and
+$\chi_g = \chi_k = 1$; so \Cref{lem:twist} gives $C^m_{gk} = \overline{\chi_m}\,C^m_{gk}$ there, which vanishes unless
+$\chi_m = 1$, and (i) gives $J^{\mathrm{OP}}_c = \overline{\chi_c}\,J^{\mathrm{OP}}_c$ there, which vanishes unless $\chi_c = 1$.
+\end{proof}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:outer}
+Let $\phi$ be an automorphism of $G$ with $\chi_V\circ\phi = \chi_V$. Let $\sigma$ act on classes by $\gamma\mapsto\phi(\gamma)$,
+on irreducible characters by $\chi_{\sigma k} := \chi_k\circ\phi^{-1}$, on coordinates by $(\sigma.\tau)_{\sigma c} := \tau_c$, and
+on $\hhh$ by $\unit_i\mapsto\unit_{\sigma i}$. Then $\sigma$ fixes the trivial character and $V$, induces an automorphism of the
+Dynkin diagram preserving the marks, $M_{\sigma j,\sigma k} = M_{jk}$, and, identically in $\tau$,
+\beq\label{eq:outer}
+C^{\sigma m}_{\sigma g,\sigma k}(\sigma.\tau) \;=\; C^m_{gk}(\tau),\qquad C^0_{\sigma g,\sigma k} = C^0_{gk} ;
+\eeq
+that is, $\sigma(X\star_\tau Y) = \sigma X\star_{\sigma.\tau}\sigma Y$. In particular, at a point of the fixed locus
+$\mathrm{Fix}(\sigma) := \{\tau : \sigma.\tau = \tau\}$, the product of two $\sigma$-invariant vectors is $\sigma$-invariant.
+\end{lem}
+
+\begin{proof}
+$\chi_{\sigma k}(\sigma\gamma) = \chi_k(\gamma)$, and $\chi_V\circ\phi^{-1} = \chi_V$, so the multiplicity of $V_{\sigma m}$ in
+$V\otimes V_{\sigma k}$ equals that of $V_m$ in $V\otimes V_k$: $\sigma$ is an automorphism of the affine McKay graph fixing the
+trivial character, hence a diagram automorphism preserving $C$ and the marks, and it permutes $R^+$ with
+$m_{\sigma\beta} = m_\beta$. As $\phi$ preserves $\chi_V$, class sizes and inversion, $s_{\sigma j} = s_j$,
+$M_{\sigma j,\sigma k} = M_{jk}$ and $\eta_{\sigma g,\sigma k} = \eta_{gk}$. Hence $(M\sigma\beta)_{\sigma m} = (M\beta)_m$,
+$\ell_{\sigma\beta,\sigma g} = \ell_{\beta,g}$ by \Cref{lem:dict}(iii), $u_{\sigma\beta}(\sigma.\tau) = u_\beta(\tau)$ and
+$q^{\sigma\beta} = q^\beta$. Reindexing the sum by $\beta\mapsto\sigma\beta$ gives \eqref{eq:outer}.
+\end{proof}
+
+\begin{cor}\genusstatus{AI-verified, awaiting human check}\label{cor:outer}
+In the situation of \Cref{lem:outer}, $J^{\mathrm{OP}}_{\sigma c}(\sigma.\tau) = J^{\mathrm{OP}}_c(\tau)$ for every sector $c$,
+$w^{(\sigma\alpha)}_{\sigma c} = w^{(\alpha)}_c$ and $F_{\sigma c} = F_c$. If \eqref{eq:condS} holds, then
+$L_{\sigma\alpha}(\sigma.\tau) = L_\alpha(\tau)$ and $A_{\sigma\alpha}(\sigma.\tau) = A_\alpha(\tau)$ for every $\alpha$; hence
+$\partial_{\sigma c}A_{\sigma\alpha}(0;z) = \partial_cA_\alpha(0;z)$.
+\end{cor}
+
+\begin{proof}
+As for \Cref{cor:twist}: $\partial_g[\Phi(\sigma.\tau)] = (\partial_{\sigma g}\Phi)(\sigma.\tau)$, so by \eqref{eq:outer}
+$\Phi(\sigma.\tau)$ solves \eqref{eq:QDEtau}, \eqref{eq:eikonal} or \eqref{eq:transport} when $\Phi$ does, and the
+normalisations correspond, as $w^{(\sigma\alpha)}_{\sigma c} = |\phi(\gamma_c)|\,\chi_\alpha(\gamma_c)/d_\alpha = w^{(\alpha)}_c$.
+$F_{\sigma c} = F_c$ because $\phi(g)$ and $g$ have the same trace, hence the same eigenvalues, on $V$.
+\end{proof}
+
+\subsection{Closed loci and slices}\label{ssec:slices}
+
+\begin{defn}\label{def:locus}
+A \emph{closed locus} is a linear subspace $Z$ of the $\tau$-space with a basis $e_1,\dots,e_p$, where
+$e_a = \sum_ce_{a,c}\partial_c$ is identified with the vector $\sum_ce_{a,c}\unit_c$ of $\hhh$, such that, with
+$V_Z := \mathrm{span}(\unit_0,e_1,\dots,e_p)$, the following hold:
+\ben
+\item[(i)] $e_a\star_\tau e_b\in V_Z$ for all $a,b$ and all $\tau\in Z$ near $0$;
+\item[(ii)] the restriction of $\eta$ to $V_Z$ is nondegenerate;
+\item[(iii)] the $p$-tuples $\l(w^{(\beta)}(e_a)\r)_{a = 1,\dots,p}$, $\beta$ running over the irreducible characters of $G$,
+take exactly $p+1$ distinct values;
+\een
+and such that every $e_a$ is a combination of sectors with the same age fractions, up to order. We put
+$\Delta_{e_a} := \Delta_c$ and $F_{e_a} := F_c$ for any sector $c$ occurring in $e_a$. The \emph{restricted constants}
+$C^0_{ab}$, $C^d_{ab}$ are the coefficients of $e_a\star_\tau e_b = C^0_{ab}\unit_0+\sum_dC^d_{ab}e_d$, holomorphic functions of
+$\tau\in Z$ near $0$, and the \emph{restricted} quantum differential equation, eikonal system and transport system are
+\eqref{eq:QDEtau}, \eqref{eq:eikonal} and \eqref{eq:transport} with these constants, with $\partial_a := \partial_{e_a}$ the
+derivative along $e_a$, and with series in the coordinates $s_1,\dots,s_p$ of $\tau = \sum_as_ae_a\in Z$.
+\end{defn}
+
+The whole $\tau$-space with the basis $(\partial_c)_c$ is a closed locus: (i) is trivial, (ii) holds as $\eta$ is nondegenerate, and
+(iii) holds by \eqref{eq:sectortoidem}; its restricted systems are \eqref{eq:QDEtau}, \eqref{eq:eikonal} and
+\eqref{eq:transport}.
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:restrict}
+Assume \eqref{eq:condS}, and let $Z$ be a closed locus. Then the restricted constants satisfy the hypotheses of
+\Cref{thm:compat}, with the pairing $\eta|_{V_Z}$; the restriction to $Z$ of every solution of \eqref{eq:QDEtau} solves the
+restricted quantum differential equation; and for every irreducible character $\alpha$, $L_\alpha|_Z$ is the unique solution of
+the restricted eikonal system with $L(0) = 0$ and $\partial_aL(0) = w^{(\alpha)}(e_a)$ for all $a$, and $A_\alpha|_Z$ is the unique
+solution of the restricted transport system for it with value $1$ at $0$.
+\end{lem}
+
+\begin{proof}
+Put $e_0 := \unit_0$. Multiplying \eqref{eq:QDEtau} by $e_{a,g}e_{b,k}$ and summing gives
+$z\,\partial_a\partial_b\Phi = C^0_{ab}\Phi/z+\sum_m(e_a\star_\tau e_b)_m\,\partial_m\Phi$, where $(\cdot)_m$ is the
+$\unit_m$-component, and for $\tau\in Z$ the last sum is $\sum_dC^d_{ab}\,\partial_d\Phi$ by (i). As $\partial_a$ and
+$\partial_b$ are derivatives along $Z$, restriction to $Z$ commutes with them; this proves the second assertion. The same
+contraction of \eqref{eq:eikonal} and \eqref{eq:transport} shows that $L_\alpha|_Z$ solves the restricted eikonal system and
+$A_\alpha|_Z$ the restricted transport system for it, with $\partial_a(L_\alpha|_Z)(0) = \sum_ce_{a,c}w^{(\alpha)}_c =
+w^{(\alpha)}(e_a)$ and $A_\alpha|_Z(0;z) = 1$.
+
+The restricted constants are commutative with unit $\unit_0$, and associative, as by (i) $V_Z$ is closed under the
+associative product $\star_\tau$, $\tau\in Z$ (\Cref{prop:hyp}(ii)). They are potential: $\eta|_{V_Z}$ is nondegenerate by (ii),
+and the lowered restricted constants $\eta(e_a\star_\tau e_b,e_c)$, $a,b,c = 0,\dots,p$, are by \Cref{prop:hyp}(i) the third
+derivatives along $e_a,e_b,e_c$ of the restriction of the potential to $Z$. They are semisimple at $0$: by \eqref{eq:condS} each
+$w^{(\beta)}$ is a unital homomorphism of the algebra at $\tau = 0$, and by (iii) their restrictions to the subalgebra $V_Z$ are
+$p+1$ distinct unital homomorphisms $V_Z\to\bbC$, hence linearly independent, giving an algebra isomorphism of $V_Z$ onto
+$\bbC^{p+1}$. So \Cref{thm:compat} and \Cref{lem:canonical} apply, and they give the two uniqueness statements.
+\end{proof}
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:slice}
+Let $G,H\subset SU(2)$ be finite, assume \eqref{eq:condS} for $G$, and denote the data of $H$ with primes. Let $S$ be a set of
+twisted sectors of $G$ such that the coordinate subspace $Z_S := \{\tau : \tau_c = 0\text{ for }c\notin S\}$, with the basis
+$(\partial_c)_{c\in S}$, is a closed locus, and put $V_S := \mathrm{span}(\unit_0,\unit_c : c\in S)$. Let
+$\iota\colon V_S\to\hhh'$ be linear and injective with $\iota(\unit_0) = \unit'_0$, let $\iota_*$ be the linear map from $Z_S$
+to the $\tau'$-space sending the point with coordinates $(\tau_c)_{c\in S}$ to the point with coordinate vector
+$\sum_{c\in S}\tau_c\,\iota(\unit_c)$, and put $D := \iota_*(Z_S)$. Assume:
+\ben
+\item[(P)] for $g,k\in S$ and $\tau\in Z_S$ near $0$, $\iota(\unit_g\star_\tau\unit_k) =
+\iota(\unit_g)\star'_{\iota_*\tau}\iota(\unit_k)$, unit components included;
+\item[(A)] for every $c\in S$, $\iota(\unit_c)$ is a combination of sectors of $H$ with the same age fractions as $c$, up to
+order;
+\item[(C)] the sets of linear forms $\{w^{(\alpha)}|_{V_S} : \alpha\in\Irr(G)\}$ and $\{w'^{(\beta)}\circ\iota : \beta\in\Irr(H)\}$
+on $V_S$ coincide;
+\item[(R)] the conjecture holds for $H$ in all degrees.
+\een
+Then $\partial_cA_\alpha(0;z) = w^{(\alpha)}_c\,F_c(z)$ for every irreducible character $\alpha$ of $G$ and every $c\in S$.
+\end{prop}
+
+\begin{proof}
+We use the coordinates $s = (\tau_c)_{c\in S}$ on $Z_S$ and, through $\iota_*$, on $D$; the sectors in (A) are twisted, so
+$\iota_*$ is well defined.
+
+\emph{(1) The two restrictions.} By (P) and \Cref{def:locus}(i), for $\tau\in Z_S$ the product $\star'_{\iota_*\tau}$ of the
+vectors $\iota(\unit_c)$, $c\in S$, lies in $\iota(V_S)$, with the restricted constants of $Z_S$ as coefficients. The
+contraction in the proof of \Cref{lem:restrict}, which uses only this closure, shows that the restriction to $D$ of every
+solution of the quantum differential equation of $H$, written in $s$, solves the restricted quantum differential equation of
+$Z_S$. By \Cref{lem:restrict} so does the restriction to $Z_S$ of every solution of \eqref{eq:QDEtau}, and a solution of the
+restricted equation is determined by its value and first derivatives at $0$ (\Cref{thm:compat}(i)). By \eqref{eq:JOPnorm}, the
+components $J^i|_{Z_S}$ with $i\notin\{0\}\cup S$ have zero value and derivatives at $0$, so they vanish, and
+$J^{\mathrm{OP}}|_{Z_S}$ takes values in $V_S$. For every linear form $\lambda$ on $\hhh'$, the series
+$\lambda\big(\iota(J^{\mathrm{OP}}|_{Z_S})\big)$ and $\lambda\big(J'^{\mathrm{OP}}|_D\big)$ are solutions with value
+$z\lambda(\unit'_0)$ and derivatives $\lambda(\iota(\unit_c))$ at $0$, by \eqref{eq:JOPnorm} for $G$ and for $H$. Hence
+$\iota\big(J^{\mathrm{OP}}|_{Z_S}\big) = J'^{\mathrm{OP}}|_D$.
+
+\emph{(2) The cone.} By (R) and \Cref{prop:crc}(iv) for $H$, every idempotent component $\varphi'_\beta$ of
+$\Delta'^{-1}J'^{\mathrm{OP}}$ has the form $z\,\re^{t'/z}h'$ with $t'\in\bbC[[\tau']]$, $t'(0) = 0$ and
+$h'\in\bbC[[\tau']][[z]]$, and restriction to $D$ preserves this form.
+
+\emph{(3) Transfer.} By \eqref{eq:logDelta}, $\Delta_c$ depends only on the age fractions of $c$, so by (A)
+$\Delta'\circ\iota = \iota\circ\Delta$ on $V_S$, and by (1) $\iota\big(\Delta^{-1}J^{\mathrm{OP}}|_{Z_S}\big) =
+\Delta'^{-1}J'^{\mathrm{OP}}|_D$. Given $\alpha\in\Irr(G)$, (C) gives $\beta\in\Irr(H)$ with $w^{(\alpha)}|_{V_S} = w'^{(\beta)}\circ\iota$,
+and then $\varphi_\alpha|_{Z_S} = w^{(\alpha)}\big(\Delta^{-1}J^{\mathrm{OP}}|_{Z_S}\big) = w'^{(\beta)}\big(\Delta'^{-1}J'^{\mathrm{OP}}|_D\big)
+= \varphi'_\beta|_D$. By (2), $\varphi_\alpha|_{Z_S} = z\,\re^{t/z}h$ with $t\in\bbC[[s]]$, $t(0) = 0$ and $h\in\bbC[[s]][[z]]$,
+and $h(0;z) = \Delta_0(z)^{-1}$ by \eqref{eq:phijet}.
+
+\emph{(4) The jets.} We run the proof of \Cref{thm:equiv}, (a)$\Rightarrow$(b), for the restricted system, which is legitimate
+by \Cref{lem:restrict}. The restriction $\varphi_\alpha|_{Z_S}$ solves the restricted quantum differential equation; by step (3) of
+the proof of \Cref{thm:compat}, applied to $\re^{t/z}h$, the $1$-form $\rd t$, extended by $1$, is a unital homomorphism of the
+restricted product, so $t$ solves the restricted eikonal system; and by \eqref{eq:phijet}, $\partial_ct(0) = w^{(\alpha)}_c$ for
+$c\in S$. By \Cref{lem:restrict}, $t = L_\alpha|_{Z_S}$, and $\Delta_0h$, a solution of the restricted transport system in
+$\bbC[[s]][[z]]$ with value $1$ at $0$, is $A_\alpha|_{Z_S}$. Hence $\varphi_\alpha|_{Z_S} = z\Delta_0(z)^{-1}\Phi_\alpha|_{Z_S}$,
+and comparing the coefficients of $\tau_c$, $c\in S$, as at the end of the proof of \Cref{thm:equiv}, gives the claim.
+\end{proof}
+
+\subsection{Periods}\label{ssec:periods}
+
+We put
+\beq\label{eq:varrho}
+h := \frac2z,\qquad \varrho := -\frac1z = -\frac h2 .
+\eeq
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:gammadelta}
+Let $c$ be a twisted sector of $G$, with age fractions $(f_1,f_2)$. Then, as asymptotic series as $z\to0$ with
+$|\arg(-z)|\le\theta_0$, for any $\theta_0<\pi$,
+\beq\label{eq:gammadelta}
+\frac{\Delta_0(z)}{\Delta_c(z)} \;=\; \frac{\Gamma(\varrho+f_1)\,\Gamma(\varrho+f_2)}{\varrho\;\Gamma(\varrho)^2} .
+\eeq
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:logDelta}, and since $B_{k+1}(0) = B_{k+1}$, $\log\Delta_0$ is the series $\log\Delta_c$ with $f_1 = f_2 = 0$. The
+generalised Stirling series, valid as $X\to\infty$ with $|\arg X|\le\theta_0$, is
+\[
+\log\Gamma(X+f) \;=\; \l(X+f-\tfrac12\r)\log X-X+\tfrac12\log2\pi+\sum_{k\ge1}\frac{(-1)^{k+1}B_{k+1}(f)}{k(k+1)}\,X^{-k} .
+\]
+At $X = \varrho$ one has $X^{-k} = (-1)^kz^k$, so the sum becomes $-\sum_kB_{k+1}(f)\,z^k/\l(k(k+1)\r)$. Hence
+\[
+\log\Gamma(\varrho+f_1)+\log\Gamma(\varrho+f_2)-2\log\Gamma(\varrho) \;=\; (f_1+f_2)\log\varrho-\l(\log\Delta_c-\log\Delta_0\r),
+\]
+the terms $-X$ and $\frac12\log2\pi$ cancelling and the coefficients of $\log X$ combining to $f_1+f_2$. Since $f_1+f_2 = 1$ in
+every twisted sector, exponentiating gives \eqref{eq:gammadelta}.
+\end{proof}
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:periodjets}
+Assume \eqref{eq:condS}, let $Z$ be a closed locus with basis $e_1,\dots,e_p$, let $\alpha$ be an irreducible character of $G$, and
+let $U\subset Z$ be a neighbourhood of $0$, $\theta_0\in(0,\pi/2)$ and
+$\Sigma_{\theta_0} := \{z\in\bbC : 0<|z|\le1,\ |\arg(-z)|\le\theta_0\}$. Let $\Pi(\tau,z)$ be defined for $\tau\in U$ and
+$z\in\Sigma_{\theta_0}$, holomorphic in $\tau$, with $\Pi(0,z)\ne0$, such that:
+\ben
+\item[(a)] $\Pi$ satisfies the restricted quantum differential equation on $U$;
+\item[(b)] for every $N\ge1$ there are a neighbourhood $U_N\subset U$ of $0$ and holomorphic functions $L,A_0,\dots,A_{N-1}$ on
+$U_N$, with $L(0) = 0$, $A_0(0) = 1$ and $A_k(0) = 0$ for $k\ge1$, such that
+\[
+\frac{\Pi(\tau,z)}{\Pi(0,z)} \;=\; \re^{L(\tau)/z}\Big(\sum_{k<N}A_k(\tau)\,z^k+R_N(\tau,z)\Big),\qquad
+\big|\partial^m_\tau R_N(\tau,z)\big|\le C_{N,m}\,|z|^N ,
+\]
+for $\tau\in U_N$, $z\in\Sigma_{\theta_0}$ and every multi-index $m$;
+\item[(c)] for every $a$, $z\,\partial_a\log\Pi(0,z)$ has the asymptotic expansion $w^{(\alpha)}(e_a)\,\Delta_0(z)/\Delta_{e_a}(z)$ as
+$z\to0$ in $\Sigma_{\theta_0}$.
+\een
+By the uniqueness of asymptotic expansions, the functions $L$ and $A_k$ obtained for different $N$ agree near $0$, so the Taylor
+series of $L$ at $0$ and the formal series $\sum_kA_kz^k$ of the Taylor series of the $A_k$ are well defined. Then the Taylor
+series of $L$ is $L_\alpha|_Z$, the formal series $\sum_kA_kz^k$ is $A_\alpha|_Z$, and
+$\partial_aA_\alpha(0;z) = w^{(\alpha)}(e_a)\,F_{e_a}(z)$ for every $a$.
+\end{prop}
+
+\begin{proof}
+\emph{(0) Independence of $N$.} Let $(L,A_k,R_N)$ and $(L',A'_k,R'_{N'})$ be as in (b). For $\tau$ near $0$, where
+$A_0(\tau)A'_0(\tau)\ne0$, the quotient $\re^{(L(\tau)-L'(\tau))/z}$ of the two brackets tends to $A'_0(\tau)/A_0(\tau)\ne0$ as
+$z\to0$ in $\Sigma_{\theta_0}$. If $d := L(\tau)-L'(\tau)\ne0$, then $\operatorname{Re}(d/z)$ tends to $+\infty$ or to $-\infty$
+along some ray in $\Sigma_{\theta_0}$, since the rays form a nondegenerate sector; so $L = L'$ near $0$, and then the two brackets
+coincide and $A_k = A'_k$ for $k<\min(N,N')$.
+
+\emph{(1) The recursions.} Put $B := \sum_{k<N}A_kz^k+R_N$ on $U_N$, holomorphic in $\tau$. By (a), $\re^{L/z}B$ satisfies the
+restricted quantum differential equation. Dividing by $\re^{L/z}/z$, the equation becomes
+\[
+R_{ab}[L]\,B+z\Big(\partial_aL\,\partial_bB+\partial_bL\,\partial_aB+B\,\partial_a\partial_bL-\sum_dC^d_{ab}\,\partial_dB\Big)
++z^2\,\partial_a\partial_bB \;=\; 0 ,
+\]
+with $R_{ab}[L]$ the eikonal residual \eqref{eq:Rdef} of the restricted system. By the bounds in (b), for fixed $\tau\in U_N$ the
+left-hand side is a polynomial in $z$ plus $O(|z|^N)$ as $z\to0$ in $\Sigma_{\theta_0}$, so the uniqueness of asymptotic expansions
+gives, at order $z^0$, $R_{ab}[L]\,A_0 = 0$, hence the restricted eikonal system for $L$ near $0$, as $A_0(0) = 1$; and, at the
+orders $z^j$ with $1\le j\le N-1$, the coefficient of $z^{j-1}$ in the restricted transport system for the formal series
+$A := \sum_kA_kz^k$. As $N$ is arbitrary, by (0) the Taylor series of $L$ solves the restricted eikonal system with $L(0) = 0$,
+and $A\in\bbC[[s]][[z]]$ solves the restricted transport system with $A(0;z) = 1$.
+
+\emph{(2) The jets.} At $\tau = 0$, (b) gives $R_N(0,z) = 0$, since $L(0) = 0$, $A_0(0) = 1$ and $A_k(0) = 0$ for $k\ge1$. So
+$z\,\partial_a\log\Pi(0,z) = \partial_aL(0)+z\big(\sum_{k<N}\partial_aA_k(0)\,z^k+\partial_aR_N(0,z)\big)$, and
+$z\,\partial_a\log\Pi(0,z)$ has the asymptotic expansion $\partial_aL(0)+z\,\partial_aA(0;z)$. By (c) and \eqref{eq:Fc},
+$\partial_aL(0)+z\,\partial_aA(0;z) = w^{(\alpha)}(e_a)\big(1+zF_{e_a}(z)\big)$ in $\bbC[[z]]$, that is,
+$\partial_aL(0) = w^{(\alpha)}(e_a)$ and $\partial_aA(0;z) = w^{(\alpha)}(e_a)F_{e_a}(z)$. By \Cref{lem:restrict}, the Taylor series
+of $L$ is $L_\alpha|_Z$ and $A = A_\alpha|_Z$, and the last identity is the claim.
+\end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part B: Section 3, type D_4
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,122 @@
+[tc-launch] running d3a3-b.wls with args {} under a hard limit of 540 s
+d3a3-b.wls   Wed 7 Oct 2026 17:23:41   tD = 8
+
+=== B0  constants   [1.4 s]
+PASS  B0: epD >= e^{-tD/2} (epD times a lower bound of e^{tD/2} is >= 1)
+PASS  B0: epLo <= e^{-tD/2} (epLo times an upper bound of e^{tD/2} is <= 1)
+PASS  CONTROL detected: B0: 1830/10^5 is NOT >= e^{-4} (the epD test is not vacuous)
+  epD = 229/12500, epLo = 1831/100000, KT = 1001/1000
+
+=== B1  the base system on |lambda| >= ep^24 (o >= -12), all t >= tD   [1.4 s]
+PASS  B1: the majorants of sigma_j - 1 are s-polys with non-negative rational coefficients and integer exponents
+  |sigma - 1| orders (A1, A2, B3, B2, B1, G; sigma3): {2, 2, 4, 6, 8, 10}, 2
+  base radii {K_j, n_j} (A1, A2, B3, B2, B1, G): {{200000023/100000000, 22}, {781513/390625, 20}, {20006717/10000000, 22}, {20006717/10000000, 28}, {20006717/10000000, 36}, {200067193/100000000, 28}}
+PASS  B1: base self-map: |R_j| <= M_j(ep) <= K_j ep^n_j for all ep <= epD (min exponent of M_j >= n_j; M_j(ep)/ep^n_j is non-decreasing)
+PASS  B1: |T3| = |M_p| |sigma3 - R3| <= KT ep^40: 1 + |sigma3 - 1| + |R3| <= 1.0003 <= KT = 1001
+----
+1000 (all majorants non-decreasing in ep)
+PASS  B1: nh self-map: |F_nh + 1| = |T3/lambda|/|1 - T3/lambda| <= q/(1 - q) = r_nh, q = KT ep^40/y <= KT epD^16 < 1
+PASS  B1: domain: |B1 - 1| <= 1.2688e-14 < 1/10 (b1 != 0)
+  weighted Lipschitz bound: min exponent 16, value 8.0577e-29
+PASS  B1: the map (base, nh) -> (sigma - R(base, M_p nh/lambda), lambda/(T3 - lambda)) is a contraction of the polydisc for every |lambda| >= ep^24 and t >= tD (weighted Lipschitz <= value at epD < 1/2): a UNIQUE fixed point, holomorphic in lambda
+
+=== B2  the A3 arm as b-polys in (ep, yh), o >= -8 (yh := ep^16/y <= 1)   [5.6 s]
+  {order -> coefficient}:  |b1 - 1| <= <|8 -> 1.000000000037805315339686`12.|>;  |b2 - 1| <= <|6 -> 1.000000112680226073718161`12.|>;  |b3 - 1| <= <|4 -> 1.000335735118018696491558`12.|>;  |b1 - 1 - Q6| <= <|14 -> 1.000000112680213385407494`12.|>
+PASS  B2: the orders of |b1 - 1|, |b2 - 1|, |b3 - 1|, |b1 - 1 - Q6| are 8, 6, 4, 14 (Q6, Q5, Q4, Q6 Q5)
+PASS  B2: abar, bbar, qbar, iota-bar, jota-bar are b-polys with non-negative coefficients and exponents (non-decreasing in ep and yh)
+  at (epD, 1):  |al2| <= 1.2688e-14, |al3| <= 6.0864e-39, |x| <= 2.0448e-42, |iota| <= 8.3333e-2, |jota| <= 3.4775e-14
+  iota-bar = {{{0, 1}, 0.083333333349094007`8.}}
+
+=== B3  theta_p6 and its majorant Theta(y, delta)   [5.6 s]
+PASS  B3: Theta is a b-poly with non-negative coefficients and exponents: non-decreasing in ep and yh, so at fixed offset o >= -8 non-increasing in t, and at fixed t non-increasing in y
+PASS  B3: validity of the principal logarithms (at the worst point (epD, yh = 1), hence everywhere): |x| <= 1/8, |b1 - 1| <= 1/8, |iota| <= 1/8, |jota| <= 1/8
+  Theta at the lower end o = -8 (yh = 1), t = tD: 2.7273e-1;  at the upper end o -> oo (yh -> 0): 1.1842e-13;  sum 2.7273e-1
+PASS  B3: the t-independent bound: Theta(lower end) + Theta(upper end) <= 1/3 at t = tD, hence sup |theta| <= Theta(epD, 1) <= 1/3 on o >= -8 for all t >= tD
+  Theta = {{{0, 1}, 0.2727272727835441194`8.}, {{8, 0}, 9.333333333686554507`8.}}
+
+=== B4  the sharp form: |theta - (4/3) Q6| <= Theta2 (the first correction)   [5.6 s]
+PASS  B4: Theta2 is a monotone b-poly
+  Theta2 yh-free part (the error of the first correction at large y): {{{14, 0}, 9.3399722502603392653`8.}};  at epD: 4.4802e-24 vs (4/3) epD^8 = 1.6918e-14
+PASS  B4: the yh-free part of Theta2 has ep-order >= 14 (theta = (4/3) Q6 + O(delta^7) at large y, uniformly in t >= tD)
+
+=== B5  the Moebius chart from the Hessian root, o >= -8   [5.6 s]
+  RA = 472223/1000000 (|A - al2/3| <= RA ep^16);  the A-map bound SA = 2.3611e-1;  Lipschitz LA = 1.6918e-14
+PASS  B5: all chart majorants are monotone b-polys (non-negative coefficients and exponents)
+PASS  B5: p0 != 0: |E0|/|bf| <= 1.8797e-15 <= 1/2
+PASS  B5: the A-map T maps the disc |A - al2/3| <= RA ep^16 into itself: (2|A|^2 + |p1|^2/(8|p0|))/ep^16 <= RA at (epD, 1), hence for all t >= tD, o >= -8
+PASS  B5: T is a contraction there: |T'(A)| <= 4|A| + |p1||p2|/(2|p0|) + |p1|^3/(8|p0|^2) <= 1.6918e-14 <= 1/2: a UNIQUE Hessian root A in the disc, holomorphic in lambda
+PASS  B5: Q(gam) != 0, S' != 0, S != 0: |gam| + eQ <= 1/2, eQ' <= 1/2, |A||gam| <= 1/2 (so S' >= 9.2308e-1, |S| >= 9.2308e-1)
+  at (epD, 1): |gam| <= 8.3333e-2, |c2| <= 9.0909e-2, |c1| <= 4.5819e-15, |S' - 1| <= 9.0909e-2, |S - 1| <= 9.0909e-2
+  at (epD, 0): |gam| <= 0, |c2| <= 0, |c1| <= 4.5819e-15, |S - 1| <= 1.8456e-14
+PASS  B5: the chart is near the identity uniformly on o >= -8: |c2| <= 1/10, |S - 1| <= 1/8, |c1| <= 10^-6 at (epD, 1)
+
+=== B6  the Phi terms   [5.6 s]
+PASS  B6: X1 >= |c1|/min|u_i| and X2 >= |c2| max|u_i| are monotone b-polys (in particular every yh^(-1/4) is absorbed by c2 ~ yh: min yh-exponent of c2 >= 1)
+PASS  B6: validity: X1 <= 1/2, X2 <= 1/2 at (epD, 1) (principal logs; 1 + c2 u_i != 0, so M is defined at the model roots)
+PASS  B6: PhiBar := 2 Ups(X1) + 2 Ups(X2) >= |Phi_ij| is a monotone b-poly
+  X1, X2 at (epD, 1): 1.1622e-5, 9.0909e-2;  PhiBar at the lower end 2.0002e-1, upper end 9.1639e-15
+PASS  B6: PhiBar <= 1/4 on o >= -8 for all t >= tD (value at (epD, 1))
+  PhiBar = {{{8, 0}, 0.722230615751432818`8.}, {{8/3, 1/3}, 0.9965533282841325642`8.}, {{0, 1}, 0.2000000024572226119`8.}, {{4, 3/4}, 0.214111990629119434`8.}, {{16, 2}, 0.0694445230902458865`8.}, {{20, 7/4}, 0.0743445244723067441`8.}, {{16, 3}, 0.0009259259378274685407216383`8.}, {{20, 11/4}, 0.0009912592164381450350798222`8.}}
+
+=== B7  validity at the range ends (t = tD) and compact forms   [5.6 s]
+  |x| = |T3/lambda| (q)                          lower end o = -8: 2.0448e-42     upper end o = oo: 0              threshold 1/8
+  |b1 - 1|                                       lower end o = -8: 1.2688e-14     upper end o = oo: 1.2688e-14     threshold 1/8
+  |iota|                                         lower end o = -8: 8.3333e-2      upper end o = oo: 0              threshold 1/8
+  |jota|                                         lower end o = -8: 3.4775e-14     upper end o = oo: 3.3835e-14     threshold 1/8
+  |E0/bf| (p0 != 0)                              lower end o = -8: 1.8797e-15     upper end o = oo: 0              threshold 1/2
+  A-map (2|A|^2 + |p1|^2/(8|p0|))/ep^16 vs RA    lower end o = -8: 2.3611e-1      upper end o = oo: 2.2222e-1      threshold 472223/1000000
+  A-map Lipschitz                                lower end o = -8: 1.6918e-14     upper end o = oo: 1.6918e-14     threshold 1/2
+  |gam| + eQ (Q(gam) != 0)                       lower end o = -8: 8.3333e-2      upper end o = oo: 0              threshold 1/2
+  eQ' (S' != 0)                                  lower end o = -8: 1.6918e-14     upper end o = oo: 1.6918e-14     threshold 1/2
+  |c2|                                           lower end o = -8: 9.0909e-2      upper end o = oo: 0              threshold 1/10
+  |S - 1|                                        lower end o = -8: 9.0909e-2      upper end o = oo: 1.8456e-14     threshold 1/8
+  X1 = |c1|/min|u|                               lower end o = -8: 1.1622e-5      upper end o = oo: 4.5819e-15     threshold 1/2
+  X2 = |c2| max|u|                               lower end o = -8: 9.0909e-2      upper end o = oo: 0              threshold 1/2
+  Theta                                          lower end o = -8: 2.7273e-1      upper end o = oo: 1.1842e-13     threshold 1/3
+  PhiBar                                         lower end o = -8: 2.0002e-1      upper end o = oo: 9.1639e-15     threshold 1/4
+PASS  B7: every validity quantity is at most its threshold at the lower end (its maximum over o >= -8, t >= tD)
+PASS  B7: compact Theta: every term of Theta is c ep^k (k >= 8) or c ep^k yh^m (m >= 1), so Theta <= K0 delta^4 + K1 delta^8/y with K0 = 9.3333333, K1 = 0.27272727
+PASS  B7: compact PhiBar: PhiBar <= F0 delta^4 + F1 delta^4 y^(-1/3) + F3 delta^8 y^(-3/4) + F2 delta^8/y (every term classified)
+  compact Theta: K0 = 9.3333333337`8., K1 = 0.2727272728`8.;  compact PhiBar: F0 = 0.7222306158`8., F1 = 0.9965533283`8., F3 = 0.2141119907`8., F2 = 0.2000000025`8.
+  Theta at t = tD and offsets o = {-8, -127/16, -63/8, -31/4, -15/2, -7, -6, -4, -2, 0}:  {2.7273e-1, 1.6542e-1, 1.0033e-1, 3.6910e-2, 4.9952e-3, 9.1490e-5, 3.0692e-8, 1.2188e-13, 1.1842e-13, 1.1842e-13}
+  PhiBar at t = tD and the same offsets:  {2.0002e-1, 1.2133e-1, 7.3593e-2, 2.7079e-2, 3.6693e-3, 6.8708e-5, 1.3473e-7, 5.4180e-10, 2.6249e-12, 2.1792e-14}
+
+=== B8  certified LOWER bounds: the lower end o = -8 is sharp and no wider range exists   [5.7 s]
+  o = -8 (every t >= tD, every arg lambda): |iota| >= 8.3333e-2, |theta| >= 3 gLow(|iota|) - (rest) >= 2.3864e-1  (majorant Theta = 2.7273e-1, ratio 0.8749999996617512164`4.)
+PASS  B8: at o = -8, |theta| >= thetaLo > 1/5 for every t >= tD and every lambda with |lambda| = ep^16 (gLow increasing on [0, 1/4], |iota| <= 1/8)
+  o = -8 - 1/16, t = 64: |iota| >= 4.5498, rest <= 2.2106e-13;  certified: (|iota| - 1)^3 >= 4.4733e1 > e^(1/3 + rest) <= 1.3956
+PASS  B8: at o = -8 - 1/16 and t = 64 (and, as yh = e^{t/16} grows, for every t >= 64): |theta| >= |Re theta| > 1/3 for every branch -- the t-independent bound fails below -8
+PASS  B8: the base of B1 covers these points (o = -8 - 1/16 >= -12)
+  For every fixed o < -8 (o >= -12): |Re theta| >= 3 log(kIota e^{(-8 - o) t} - 1) - C -> oo as t -> oo; at o = -8 exactly |iota| ~ 1/12 for every t (lamEx/lambda ~ (1 + iota)^3).
+
+=== B9  Cauchy bounds (radius 1/2 in log lambda) on o >= oC = -8 + 1/(2 tD)   [6. s]
+PASS  B9: for t >= tD a disc of radius 1/2 in log lambda changes the offset by at most 1/(2t) <= 1/(2 tD) = oC + 8, so about every point of [oC, oo) it stays in [-8, oo), where theta, A, c1, c2, S are single-valued holomorphic and bounded as above
+  at the lower end o = oC = -127/16 (t = tD, yh = e^{-1/2}): Theta = 1.6542e-1;  on its Cauchy disc (yh <= 1) Theta <= 2.7273e-1, so |d theta/d log lambda| <= 5.4545e-1
+PASS  B9: on [oC, oo), t >= tD: the Cauchy disc has yh <= e^{-t/(2 tD) + 1/2} <= 1 (as -(oC + 8) tD + 1/2 <= 0), so |d^k theta/d(log lambda)^k| <= k! 2^k Theta(ep, e^{1/2} yh0) <= k! 2^k Theta(epD, 1); first derivative <= 5.4545e-1 < 1
+  multiple roots: yA e^Theta* = 1.0508e-1 < 27/256 = 1.0547e-1;  e^Theta - 1 <= 1.1842e-13 on |lambda| >= yA, <= 1.1842e-13 on |lambda + 27/256| = 1/25
+PASS  B9: on |lambda| >= ep^16 the arm has a multiple root at exactly one lambda (lamEx = -27/256 has exactly one solution, by (i) |lambda e^theta| < 27/256 for |lambda| <= 2/25, (ii) no zero outside |lambda + 27/256| < 1/25, (iii) Rouche on its boundary): the p6 critical value lambda*
+  Phi_ij is holomorphic in (lambda, u) on the model curve; as a function of lambda it is holomorphic on every disc that avoids the p6 critical value lambda*
+  (the only point of o >= -8 where the model has a multiple root: lamEx = -27/256 forces |lambda| in (27/256) e^{+-Theta}, Theta ~ 1e-13 there); on such discs the
+  Cauchy bounds hold with PhiBar; near lambda*, dPhi_ij = sum_k (dPhi/du_k) u_k w_k dlog lam + (dPhi/dc1) dc1 + (dPhi/dc2) dc2 with |dPhi/du_k| u_k <= Ups-type bounds in X1, X2.
+
+=== B10  consistency with LR7C1/c1-a3 near the corner   [6. s]
+PASS  B10: the base radii of c1a3-e are <= ours for every ep <= epD (n_e >= n_ours and K_e epD^(n_e - n_ours) <= K_ours): the fibre point of c1a3-e (and of the wall map c1a3-b) is ours
+  on |lambda + 27/256| <= 1/25: |S - 1| <= 1.8456e-14, |c1| <= 4.5819e-15, |c2| <= 2.2355e-28, |lam + bf| <= 9.8440e-15  (c1a3-d box {0.02661405`6., 0.00101734`6., 0.02225345`6., 0.00884699`6.})
+PASS  B10: near the corner our chart lies in the box of c1a3-d, where that chart is unique: it is the chart of LR7/a1 (d5) and LR7C1
+
+=== B11  controls   [6. s]
+PASS  CONTROL detected: B11 (wrong first correction): if also |theta - Q6| <= Theta2, then (1/3)|Q6| <= 2 Theta2; but at large y and t = tD, (1/3) epLo^8 > 2 Theta2(epD, 0): the first correction Q6 (c = -Q6) is excluded
+PASS  CONTROL detected: B11 (majorant term dropped): Theta without the term 3 Ups(iota) is BELOW the certified lower bound of |theta| at o = -8 (so it is not a majorant)
+PASS  CONTROL detected: B11 (range end moved past): with the lower end at o = -8 - 1/16 the validity check |iota| <= 1/8 FAILS at t = 64 (yh = e^4: the iota majorant exceeds 1/8; B8 shows the true |theta| > 1/3 there)
+PASS  CONTROL detected: B11 (range end moved past): Theta evaluated at o = -8 - 1/16, t = 64 (yh = e^4) exceeds 1/3: the t-independent bound cannot be certified on [-8 - 1/16, oo)
+PASS  CONTROL detected: B11: the A-disc radius divided by 4: the A self-map inequality FAILS
+PASS  CONTROL detected: B11 (majorant term dropped): the A-radius computed without the term |p1|^2/(8|p0|) is too small: the true A-map bound exceeds it
+PASS  CONTROL detected: B11: the A2 base radius divided by 4: the base self-map inequality FAILS
+
+=== the data file   [6.4 s]
+PASS  the data file was written
+  wrote <scratch>/scratchpad/e7lr4/d3-a3/data/local-p6.m  (24826 bytes)
+
+=== SUMMARY   [6.4 s]
+  checks: 45 passed, 0 failed;  controls: 8 of 8 detected;  run time 6.4 s
+ALL CHECKS PASSED

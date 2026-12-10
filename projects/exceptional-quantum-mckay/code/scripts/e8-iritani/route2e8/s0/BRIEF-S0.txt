@@ -1,0 +1,158 @@
+E8 IRITANI FORM, PART A -- STAGE 0: SURVEY, FEASIBILITY AND THE PARALLELISATION PLAN -- COMMON BRIEF (9 Oct 2026)
+
+PROJECT = G:/My Drive/Projects/TypeECRC   (Git Bash: "/g/My Drive/Projects/TypeECRC"; READ ONLY: never write, move or delete anything
+          under it; never run a script that lives under it except the runner named in section 4; the E8 inputs in the project root
+          (E8SpecCurve.nb, DictFileRed.bin, SolFileE8Red.bin, E8v5.nb, ade.dat, roots/) are read-only and are NEVER COPIED; in roots/
+          ignore Delta.bin)
+E8S0    = <scratch>/scratchpad/e8s0
+          (Git Bash: <scratch>/scratchpad/e8s0)
+          Each agent writes ONLY in E8S0/<role>/ (scripts, data, logs, REPORT.txt).  The main session copies the results into
+          PROJECT/work/route2e8 afterwards.
+
+0. THE SETTING
+The genus-0 crepant resolution conjecture in Iritani's K-theoretic form (U = A B, U_K = M_K) is proved for [C^2/2T] (E6, Section 16 of
+PROJECT/main_E_backup.tex, Appendix A) and for [C^2/2O] (E7, Section 17, Appendix B; proof chain PROJECT/work/route2e7/rE7/notes/R-E7-proof.txt;
+state of the work: PROJECT/context/HANDOVER.md sections 2 and 4).  For [C^2/2I] (E8) Parts B and K exist (PROJECT/work/eki: e8lg-rays.wls
+with nine rays on the sheet C_30, eklg-frame/mkformula/clustersp/k2 with argument 8; data PROJECT/work/eki/data/e8lg-*.m; logs
+PROJECT/work/eki/logs/e8lg-*.log) and Part A, the large-radius side, is NOT started.  Section 15 of main_E_backup.tex (lines 7257-8470
+of PROJECT/work/writeup/pristine/main_E_backup.tex: ssec:E8defs, ssec:E8curve with eq:E8red, eq:E8P, lem:E8OP, lem:E8ins, lem:E8disc,
+lem:E8split, ssec:E8clean, the tacnode and doubled-tangency subsections, thm:E8main) holds the E8 curve: P_0(mu; u) = the characteristic
+polynomial of the adjoint 248 divided by (mu-1)^8, the shift u_3 -> u_3 - Lambda at the trivalent node, degree 9 in Lambda; the nine
+canonical coordinates are the roots of D(Lambda; X) := P(1, Lambda; u(X)) (lem:E8disc).  The data of the curve: the T_k = characters of
+Lambda^k(248) as polynomials in the eight fundamental characters u (949468 exponent vectors x 120, 45278054 entries; the project files
+DictFileRed.bin / SolFileE8Red.bin / E8SpecCurve.nb, read-only), scripts/data/e8/*.m (the packaged E8 data of the Bryan-Gholampour phase).
+Existing E8 tools (read them before writing anything new): PROJECT/work/roots/chars/e8torus.wl (E8Chars, E8CharsJac, E8PowerSums,
+E8RootExps, E8Newton, E8TrackPath -- hangs near branch points, E8LambdaSweep, E8Decode*/Read* for the user's torus-root data),
+PROJECT/work/roots/rev/verdict/cf-eval.wl (cancellation-free evaluator, errors <= 1e-35 at t = 20 with 30 digits), PROJECT/work/roots/rev/
+largeradius/lr-common.wl, PROJECT/work/steinberg/nb/steinberg-curve.wl (SCg, SCF, SCFinv, SCcurve, SClamRoots: the Steinberg cross-section
+form P(mu, Lambda; u) = det_248(mu - g(F^-1(u) + Lambda e_3))/(mu-1)^8) and PROJECT/work/steinberg/review; the logs next to them.
+
+THE E7 MODEL (what E8 repeats; every step has its folder under PROJECT/work/route2e7 with REPORT.txt files and logs):
+  op7 (route2e7-op.wls: the exact thimble picture at the orbifold point, the family line xi + s v, the labels over +-2, the ray
+  decomposition at t = 0), track7 (track7-lib.wl: the character layer, the wall Newton, checkpoints; track7-run.wls; track7-events.wls),
+  thim7 (e7thimble.wl: the thimble integrator; the Stanage bundle PROJECT/cluster/e7-thim7-trk and its source
+  PROJECT/work/route2e7/thim7/cluster/e7-thim7-trk: 153 tasks), verify7, cert7 (e7-size.wls: the size of the exact coefficients;
+  e7-bound.wls: the coefficient bound; e7-modpoint.wls, e7coef-lib.wl, e7coef-task/prime/crt.wls: the family route mod p; the bundle
+  PROJECT/cluster/e7-coef, 22 primes x 32 embeddings; tracker/: the validated tracker port; rigour/; final-check/), rE7 (e7-orb.wls,
+  e7-sheet.wls, e7-basis.wls, e7-R.wls: the exact R and the sheet lemma), lr7 (p1, p2, p3, a1 Levi form and corner table, a2 corner
+  integrals, b bookkeeping, v), lr7c1, lr7c23, lr7d4, lr7d5, lr7m6 (enclosures, link, stability, local bounds, band, splitting, located
+  bound, identification, main theorem).  Run times of every packaged E7 run: PROJECT/scripts/logs/SUMMARY.tsv (rows e7i-*; the column
+  with the seconds) and PROJECT/scripts/e7-iritani/tools/runs-e7i.txt; the cluster timings are in the READMEs of PROJECT/cluster/e7-*.
+  The E7 write-up (Section 17 = PROJECT/work/writeup/parts/sec17-01..11*.tex) states every E7 lemma with its hypotheses.
+
+1. THE USER'S INSTRUCTION FOR E8 (binding)
+"I want as much as possible to be analysed for a potential parallelisation and be run separately on the Stanage cluster."  So for every
+computational step you identify (in your item and in the stages that follow it), give the PARALLELISATION ANALYSIS in the fixed form
+below, and design the step for Stanage unless it is a diagnostic of a few minutes needed to size a bundle.  Stanage: Mathematica 13.2.1
+via "module load Mathematica/13.2.1"; bundles are self-contained (paths from SLURM_SUBMIT_DIR, the data they read inside, array jobs
+sized for 20 concurrent kernels, every job checkpoints, start-up retry run-guarded.sh, a dependent assembly job, submit/resume scripts,
+README with partition/account to adjust); batch partition default 8 h, max 96 h, default memory 4016 MB (set --time and --mem).  Models:
+PROJECT/work/route2e7/thim7/cluster/e7-thim7-trk, PROJECT/work/route2e7/cert7/cluster/e7-coef, PROJECT/work/route2e7/cert7/cluster/
+e7-track-final (read only).  THE TABLE (one row per step, in REPORT.txt section PARALLELISATION):
+  STEP | what is computed | split dimension(s) | number of tasks | kernel time per task (MEASURED or ESTIMATED: say which, and from what)
+  | memory per task | checkpoint unit | where (Stanage / local diagnostic) | depends on | data to ship (sizes) | risks
+Estimates come from measured rates on this desktop (give the measurement: what was run, how long, at what precision) scaled by stated
+factors; never from guesswork alone.  Local runs for this: SHORT (<= 540 s each, one kernel per agent).
+
+2. THE ITEMS (five agents in parallel, one item each; then the plan agent)
+ bk   PARTS B AND K.  (1) The ray ties: PROJECT/work/eki/e8lg-rays.wls line 77 chooses the nine rays by the same greedy rule
+      (First[MaximalBy[...]] on machine-precision smallest singular values) that met exact ties for E7 (PROJECT/scripts/e7-iritani/
+      README.txt, decision D10; the diagnostics PROJECT/work/e7pk/pkg-tie/diag-ties.wl + diag-ties.log and PROJECT/work/e7pk/adv-rev/
+      diag-tail.wl; the pinning pair PROJECT/scripts/e7-iritani/tools/pairs/rays-pin.txt).  Adapt the diagnostic to E8 (a private copy
+      of the script and its tail e8rays-tail3.wl under E8S0/bk; the certified list of nine rays is in PROJECT/work/eki/data/e8lg-rays.m),
+      run it (one kernel; if one run cannot finish within 540 s, split it by step and say so), and report: the 40-digit scores along the
+      certified sequence, the steps with exact ties, whether the certified list is a greedy choice up to exact ties, and a DRAFT pinning
+      pair for E8 (not applied).  (2) The sheet lemma: what the E7 sheet lemma (lem:E7Isheet, sec17-02-partB.tex; e7-sheet.wls and
+      R-E7-proof.txt Step 2a: the exact facts E1-E4, the ball certificate on the detoured tube) needs, and whether E8 has it: the
+      orbifold factorisation eq:E8P0 (C_5 C_6 C_10^2 C_15^2 C_30 Q), the nine rays on C_30 with their detours, the Taylor data of P at
+      xi (Section 15: exact integer combinations of the rows of (n_{I,k}) in one pass over the data), the size of the exact check.
+      (3) Exact K1 for E8: what PROJECT/work/route2e7/lr7/p2 did for E7 (M_K = the candidate over the exact field, completeness),
+      the E8 state (eklg-clustersp.wls 8: over F_p and over the predicted patterns only; log e8lg-clustersp), the exact E8 analogue
+      and its cost, and its split (by pattern).  Parallelisation table for (1)-(3) and for the nine-ray rerun with the forward-error
+      measure if one is needed.
+ trk  THE CRITICAL-VALUE TRACK (op/track) FOR E8.  Study op7 and track7 (the character layer, how the eight critical values are
+      found and continued, the wall Newton, the checkpoints, the bijection test with the discriminant roots, the costs in the logs
+      track7-run-A1/A2.log and the status log entries of 5 Oct 2026 in PROJECT/context/plans/zippy-conjuring-pnueli.md).  For E8:
+      how u(X) (the eight fundamental characters, dimensions up to 6899079264, so never by weight sums) is evaluated by the existing
+      tools (E8Chars, E8CharsJac, SCg/SCF, cf-eval.wl: read them and say what each does and how it gets u from the 240 root
+      exponentials); MEASURE on this desktop, at a generic torus point at 60, 100 and 200 digits: one evaluation of u(X), of the
+      Jacobian du/dX, of the degree-9 polynomial D(Lambda; X) = P(1, Lambda; u(X)) (the cheapest route: through the T_k data, through
+      the Steinberg determinant, or through the Weyl denominator at the local inverse X'(Lambda); say which and why), and one wall-Newton
+      step for a critical point; the precision loss of each.  Estimate the cost of the track of the nine critical values along X(t) =
+      xi + t d from t = 1e-4 to t = 20 at the precision track7 needed (its checkpoints at 538-590 digits), with d provisional (use the
+      E7-style choice unless lr delivers one: both agents report what they assumed).  Parallelisation: by label (independent tracks
+      per critical value with a joint event scan afterwards?), by t-segments with checkpoint handover, by precision tiers; the bundle
+      design (tasks, time, memory, checkpoint files).  Also the thimble integrals at small t (thim7's e7thimble.wl: what changes for
+      E8; the cost per thimble from the E7 cluster timings scaled by the measured character cost; the bundle, as e7-thim7-trk).
+ coef THE EXACT DISCRIMINANT COEFFICIENTS FOR THE CERTIFICATE.  Study cert7: e7-size.wls (the support S of D, the exponent ranges K_m,
+      the coefficient count), e7-bound.wls (the Cauchy/Rouche bound 2^477.7 on the coordinates in Z[zeta96]), e7-modpoint.wls and
+      e7coef-lib.wl (the FAMILY ROUTE: D(Lambda; X) = Delta(X'(Lambda)) as the order-8 Taylor series of the Weyl denominator along the
+      family u(X') = u(X) - Lambda e_3, mod p at the scaled sample circle q = c omega^i, inverse DFT, Vandermonde over the 32 embeddings
+      of zeta96, CRT over 22 primes; the E7 timings: 0.047 s per evaluation, 107 s per embedding task, 1.4 kernel-h per prime; the bundle
+      e7-coef), and the status-log entries of 5 Oct 17:00-21:30.  For E8: the degree 9, the field Z[zeta120] (32 embeddings), the exponent
+      ranges K_m along the provisional d (the level sums <2 rho, d> and the analogues of e7-size: compute them from the weights, exactly,
+      with a short script), the number of samples per embedding, the number of primes under a sketched bound (give the bound argument:
+      E7 used the eigenvalues of the 56 on the compact torus with Rouche and Fujiwara; E8 has the 240 roots and the 8-fold eigenvalue 1),
+      and MEASURE the cost of one family-route evaluation mod p for E8 (write the E8 analogue of e7-modpoint.wls: the 240 root
+      exponentials mod p, the T_k by elementary symmetric functions, u by the charmap, the Jacobian, the order-9 Taylor of Delta(X'(Lambda));
+      check it at one point against the exact facts you can get cheaply: the Lambda-degree 9, the top coefficient A_9 at mu = 1 from
+      eq:E8A9, D(Lambda; xi) = c (Lambda - 2)^a (Lambda + 2)^b with the multiplicities read from lem:E8OP / cor:E8crit).  Then the
+      parallelisation table: tasks = primes x embeddings (x sample blocks if a task exceeds a few hours), kernel-hours total, wall-clock
+      at 20 kernels, memory, checkpoints, the CRT job; and the same for the tracker port's certified run (the E7 final run: 25 tasks on
+      (0, 6], 352-667 s each; what grows for E8: nine labels, 240 walls, degree 9, the coefficient balls).
+ op   THE ORBIFOLD-POINT PICTURE AND THE PICARD-LEFSCHETZ HYPOTHESES.  First, following the user's rule (framework before computation):
+      read Section 15 (lem:E8OP, cor:E8crit, lem:E8disc, lem:E8split, ssec:E8clean, the tacnode subsection with lem:E8tacmodel ...
+      prop:E8tacleading, the doubled-tangency subsection with lem:E8dt, thm:E8dtsplit) and Section 17.4 (sec17-04-lambda.tex:
+      lem:E7IPL and its hypotheses, lem:E7Iorb, the E7 family line, the labels over +-2) and PROJECT/work/route2e7/rE7/e7-orb.wls with
+      R-E7-proof.txt (items (i)-(iv)), and STATE which hypotheses of the forced-coefficient Picard-Lefschetz lemma Section 15 already
+      settles for E8 and which it does not (the tacnode conics on the doubled sheet C_10 and the doubled tangencies on C_15 were named
+      on 1 Oct 2026 as the places where the root systems at the special points may fail to be orthogonal: say exactly what Section 15
+      proves about the local structure there and what the lemma would need).  Then COMPUTE exactly (Q(zeta120); short runs): the family
+      line through xi (the direction v with u_i(xi + s v) = u_i(xi) for i != 3; E7: unique up to sign among the root-lattice vectors of
+      norm <= 12; Lambda(s) = 2 cosh 12(s - s0)); the line points over +2 and -2 and the multiplicities a, b of D(Lambda; xi) = c (Lambda-2)^a
+      (Lambda+2)^b; at each line point the root system Phi_* = {beta : e^{<beta, X'>} = 1}, its type and whether it is orthogonal; the
+      labels (central characters w^(alpha) of eq:E8w) over +2 and -2; the nine rays' special points and the vertical lines through them.
+      Report hypothesis by hypothesis: holds / fails / open, with the evidence.  Parallelisation table for the op/basis steps that follow
+      (E7: e7-orb, e7-basis at t = 1/10000 with the certificate's balls, the thimble decompositions at t = 1e-3, 1e-4).
+ lr   THE LARGE-RADIUS DATA AND THE PATH.  (1) The Dynkin node structure in the project's labelling (which node carries u_3, the arms
+      and their lengths: E8 = T_{2,3,5}, arms of lengths 1, 2, 4 beyond the node, types A1, A2, A4) from Section 15 and
+      scripts/data/e8/e8-group-data.m.  (2) The levels: the leading exponents of the nine critical values along d as t -> infinity (E7:
+      {102, 102, 103, 104, 105, 107, 110, 122} = <v_p, d> for the corner vectors; e7lg-fix.m and the E7 a1 REPORT say how they arise;
+      PROJECT/work/eki/data/e8lg-fix.m is the E8 analogue of e7lg-fix.m: read it) for candidate directions d, and the CHOICE of d: levels
+      pairwise distinct except the pair at the node, the path off the walls, <2 rho, d> as small as possible (it sets the sample count of
+      coef) -- give the candidates and the recommended d with its level list and <2 rho, d>.  (3) The corner table: nine corners (the node
+      pair C+-, the A1 arm, the A2 arm with its two corners, the A4 arm with four corners of types A1, A2, A3, A4), their corner vectors,
+      levels, and the local models; the NEW A4 model: derive (do not assume) its polynomial, critical value and the predicted Gamma ratio
+      from the E7 A3 derivation in PROJECT/work/route2e7/lr7/a2/REPORT.txt (A3: w(1-w)^3, lambda* = -27/256, Gamma(3h)Gamma(-4h)/
+      Gamma(-h)); mark it as a prediction to be proved in the large-radius stage.  (4) The predicted A^-1 of Part K
+      (PROJECT/work/eki/data/e8lg-k2.m, log e8lg-k2.log): its corner-integral form and the corner types it shows (check (3) against it).
+      (5) The parallelisation table for the whole large-radius chain for E8 (the E7 workflows 1-6: which of their runs were long -- read
+      the e7i-* rows of SUMMARY.tsv and the lr7*/ READMEs -- and how each splits for E8: by corner, by label, by t, by box of the
+      certified ranges, by (prime, embedding) ...).
+
+ plan (after the five) THE PARALLELISATION PLAN.  Read the five REPORT.txt files and write E8S0/plan/PARALLEL-PLAN.txt: the E8 programme
+      as stages (0 survey -- done; 1 small t: track, thimbles, verify, R; 2 certificate: coefficients, tracker port, survey, review, final
+      run, exact R; 3 large radius: workflows 1-6; 4 packaging and write-up), and for EVERY computational step the row of the table of
+      section 1 (merged from the reports, inconsistencies resolved and named), then: the list of Stanage BUNDLES to build (name, tasks,
+      kernel-hours, wall-clock at 20 kernels, memory, checkpoint unit, what must come back before the next step), the local diagnostics
+      that remain (each with its minutes), the critical path and a wall-clock estimate per stage from the measured rates (say what each
+      estimate assumes), the decision points for the user (the hypotheses op found open; the choice of d; T1 for the certificate; the
+      band-type closures), and the risks ranked.  One page of summary table first, then the detail.
+
+3. RULES FOR EVERY AGENT
+- Mathematica only through: bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args] > <log> 2>&1,
+  with LIMIT_SECONDS <= 540 and the Bash tool timeout 600000.  At most ONE kernel at a time per agent (five agents: five kernels).  If
+  a run outlives its limit by minutes, do not kill it and do not start a second kernel: report it.  A run that prints nothing for more
+  than a minute may be waiting for the licence server (VPN): report, do not kill.  Scripts locate themselves from First[$ScriptCommandLine]
+  (not $InputFileName); wolframscript arguments must not start with "-"; 13.0 mis-decodes UTF-8 in scripts (ASCII only); And @@ / Or @@
+  over a nested Table stays unevaluated (Flatten first); a Module initialiser cannot refer to an earlier local of the same Module.
+- Every script: one PASS or FAIL line per check, negative controls that must fail, a SUMMARY line, nonzero exit on failure; judge runs by
+  their logs; never weaken a check; report failures as they are.
+- Never write under PROJECT.  Never copy the E8 root inputs.  Create files with the Write tool (bash heredocs break on apostrophes).
+  You cannot write .md files: use .txt.  Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save your progress
+  and return "partial".  No Monitor tools, no chained background jobs, no messages to the main session.
+- Read what you need, not whole trees; the E7 REPORT.txt files are long: read their section headings first.
+
+4. OUTPUT
+E8S0/<role>/REPORT.txt: what you read (file, section), what you measured (script, log, numbers), your findings with the evidence, the
+PARALLELISATION table, what is open and why; and the structured result.

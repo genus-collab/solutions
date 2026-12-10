@@ -1,0 +1,324 @@
+E7 LARGE RADIUS, STAGE D PART 1 (workflow 4), AGENT d3-a12, 7 Oct 2026
+LOCAL BOUNDS AT THE CORNERS E2&E1 (chart (d1)), p1 (chart (d2)) ON THE CUBIC ARM {2,1}, AND p7 ON THE QUADRATIC ARM {7}
+(the E7 analogue of lem:E6Ilocal (a), of the part of (b) these charts use, of (c), and of lem:E6IL, for these three corners)
+======================================================================================================================================
+Folder: E7D4/d3-a12   (E7D4 = <scratch>/scratchpad/e7lr4)
+Data:   data/local-E2E1.m, data/local-p1.m, data/local-p7.m   (the Associations of section 6 of the brief, and more; section 7 below)
+
+VERDICT.  Everything asked for is established for t_D = 8, with the ranges below, certified in exact rational arithmetic with a proved
+monotonicity in t (at fixed offset), in delta (at fixed y) and in the offset; every certified check has a control that fails.
+  final logs:  logs/d3-a.log  (exact reduction)              39 checks passed, 0 failed,  6/6 controls detected
+               logs/d3-b.log  (certified bounds, data files)  75 checks passed, 0 failed, 25/25 controls detected
+               logs/d3-c-E2E1.log, logs/d3-c-p1.log, logs/d3-c-p7.log  (NUMERICAL SANITY, not proof)  15 + 17 + 14 passed, 3 + 3 + 2 controls
+Two points remain open, both outside these charts (section 8): (O1) that the canonical chart at these levels is the upper sheet used here
+needs the E7 analogue of the last statement of lem:E6Ilocal (b) (node/base chart; I prove the uniqueness half on my ranges); (O2) Cauchy
+bounds in log lambda hold for theta_p, but not for Phi_gamma near lambda*_p (branch point); I give |Phi_gamma| <= N(gamma) PhiBar, which is
+what the E6 located bound uses.
+
+THE RESULT IN ONE TABLE (t >= 8; offset s = log|lambda|/t, lambda = Lambda/kappa_p; levels L = L_p + s)
+ corner  model  pointwise range R~ (widened)        usable range R (pointwise + Cauchy)    leading form of Theta_p     max Theta  max ThetaC
+ E2&E1   A1     [-13/16, 3/4]   L in [102.1875, 103.75]   [-3/4, 11/16]  L in [102.25, 103.6875]  delta (343/81 + 1/y + 2 y)   0.315103   0.315386
+ p1      A2     [-125/64, oo)   L >= 103.046875           [-121/64, oo)  L >= 103.109375          (3/2) delta                  0.209650   0.209847
+ p7      A1     [-77/16, oo)    L >= 102.1875             [-19/4, oo)    L >= 102.25              delta^5 (2 + 1/y)            0.288281   0.288569
+ p1 also: |Phi_gamma| <= N(gamma) PhiBar, PhiBar = 2 Ups(xPhi), xPhi <= 1/2 on R~ (PhiBar <= 1.9313); N(alpha_1) = N(alpha_2) = 1, N <= 1 on all roots.
+ Handovers: cubic arm: E2&E1 (up to 103.6875) and p1 (from 103.109375) overlap on [103.109375, 103.6875]; both arms reach down to 102.25
+ (102.1875 pointwise); p1 and p7 run to +infinity.  The E6 split analogue S_1 = 103 + 2/3 lies inside the cubic overlap.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+1. NOTATION AND INPUTS (used as given; not re-derived)
+t >= t_D = 8, delta = e^{-t}, ep = e^{-t/2} (the brief's s; I write s for the offset).  Along X(t), Q_k = e^{2 pi i n_k/48} delta^{d_k},
+|Q_k| = delta^{d_k}, d = (1,1,1,2,3,4,5).  Base unknowns u = (a1, a2, b3, b2, b1, g) with equations i_j = (1, 2, 4, 5, 6, 7);
+u_j = sigma_{i_j} - R_{i_j}(u, 1/w3) (base system), lambda_C = Lambda e^{-<omega_3, X>} = sigma_3 - w3 - R_3(u, 1/w3) (node equation).
+lambda := Lambda/kappa_p = M_p lambda_C, M_p = Q2 (E2&E1), Q1^2 Q2 (p1), Q7 (p7), so |lambda_C| = y/delta^k, k = 1, 3, 5 = L_p - L_C,
+L_C = 102 (d3-a A0).  Cubic arm: C(v) = v^3 - v^2 + al v - be, al = Q1 a2/a1^2, be = Q1^2 Q2 w3/a1^3 (mu = a1 v).  Ups(x) := x/(1 - x).
+ I1  LR7/a1 (a): the Levi form S_i = s_i + R_i (data/e7-levi.m), R_i polynomials with integer coefficients in (u, 1/w3, Q), every monomial
+     containing Q3.  Re-checked here: s_i + R_i = S_i(Q, w) exactly at a random rational point, and = sigma_i at w = 1 (d3-a A1); the
+     structure (integer coefficients, exponents >= 0, Q3 in every monomial; sigma_i - 1 with positive integer coefficients) (d3-b B1).
+ I2  LR7/a1 (b), (c) and Lemma 0: the fibre over Lambda is given by solutions of the base system and node equation together with the roots
+     of the arm polynomials; e^{<alpha_1,X'>} = e1/e2, e^{<alpha_2,X'>} = e2/e3, e^{<alpha_7,X'>} = g1/g2; the split form with
+     a12 = <gamma, (2 alpha_1 + alpha_2)/3>, b12 = <gamma, (alpha_1 + 2 alpha_2)/3>, c7 = <gamma, alpha_7>/2.
+ I3  the corner table LR7/a1/e7-corners.m: levels, scales, lambda*_p, c_p, own rates, thetaLeading.
+ I4  for the link of F1 only: the C1 enclosure files LR7C1/c1-a12/data/enc-E2E1.m, enc-p1.m (polydisc radii, wall bound, E_b).
+ I5  (open, section 8) the E7 analogue of the last statement of lem:E6Ilocal (b): along every path in the canonical chart at these levels,
+     the base data are the fixed point u(w3) of the base map with |w3| >= e^{-t/2}/4 (node/base chart, another agent; bookkeeping).
+
+--------------------------------------------------------------------------------------------------------------------------------------
+2. THE STATEMENTS ESTABLISHED
+
+LEMMA D3-a (exact reduction; identities, d3-a A2-A4, all as identities of rational functions, logs modulo 2 pi i).
+ (E2&E1, chart (d1)) If vB is a root of C with vB != 0, 1, the other arm roots are e2 = a1 (1 - vB) v, e3 = a1 (1 - vB)(1 - v) with
+   v^2 - v = lamEx := -be vB^3/(al vB - be)^2 (= -be/(vB (1 - vB)^2) = -e2 e3/(e2 + e3)^2), e2/e3 = v/(1 - v), and lamEx = lambda e^{theta},
+     theta_E2E1 = log(-w3/lC) + log a1 - 2 log a2 + log vB - 2 log(1 - be/(al vB)).
+   C(v) = v^2 (v - G(v)) with G(v) = 1 - al/v + be/v^2, C'(vB) = vB^2 (1 - G'(vB)) at a root (so a fixed point of a contraction G is a simple
+   root); vB - 1 + al = al (vB - 1)/vB + be/vB^2.  The corner part (anti-invariant under e2 <-> e3) of a12 dlog(e1/e2) + b12 dlog(e2/e3) is
+   (b12 - a12/2) dlog(v/(1 - v)): no Phi term.
+ (p1, chart (d2)) With sA^2 = 1 - 3 al, c = (1 - sA)/3 (= al/(1 + sA); c (2 - 3c) = al): C(sA v + c) = sA^3 (v^3 - v^2 + lamEx),
+   lamEx = (c^2 (1 - 2c) - be)/sA^3 = lambda e^{theta},
+     theta_p1 = log(-w3/lC + c^2 (1 - 2c) a1^3/lambda) - 3 log(a1 sA),   (a1 sA)^2 = a1^2 - 3 Q1 a2,
+   e_i = a1 (sA v_i + c), e_i/e_j = (v_i/v_j)(1 + c/(sA v_i))/(1 + c/(sA v_j)); hence the cubic-arm part of <gamma, dX'> is
+   a12 dlog(v1/v2) + b12 dlog(v2/v3) + dPhi_gamma with
+     Phi_gamma := a12 (phi_1 - phi_2) + b12 (phi_2 - phi_3),  phi_i := Log(1 + c/(sA v_i)),
+   |Phi_gamma| <= N(gamma) * 2 max_i |phi_i|, N(gamma) := (|a12| + |b12 - a12| + |b12|)/2; N in {0, 2/3, 1} on the 63 positive roots,
+   N(alpha_1) = N(alpha_2) = 1.
+ (p7) v := g1/g satisfies v^2 - v = lamEx := -Q7 w3/g^2 = -g1 g2/(g1 + g2)^2 = lambda e^{theta}, theta_p7 = log(-w3/lC) - 2 log g,
+   g1/g2 = v/(1 - v); no Phi term.
+ (models) A1: discriminant 1 + 4 lam, the only double root v = 1/2 at lam = -1/4.  A2: discriminant -lam (27 lam - 4), double roots
+   exactly at lam = 4/27 ((v - 2/3)^2 (v + 1/3)) and lam = 0 (v^2 (v - 1)).  Every root of v^3 - v^2 + lam has |v| >= rs(|lam|),
+   rs^2 (1 + rs) = |lam|, and 1/rs(L) <= L^{-1/2} + 1/2.
+ (first-order parts, used for the leading form) sigma_1 - 1 - Q1, sigma_2 - 1 - Q2 have delta-order >= 2, sigma_7 - 1 - Q7 >= 6 (exact);
+   -be/(al vB) - Q1 lambda = Q1 Q2 lC ((-w3/lC)/(a1 a2 vB) - 1);  al - Q1 = Q1 (a2 - a1^2)/a1^2;  with a1 = 1 + Q1 + z:
+   a1^2 - 3 Q1 a2 - 1 = -Q1 + 2 z + (Q1 + z)^2 - 3 Q1 (a2 - 1);  with c = Q1/2 + eta, F = (1 - 2c) a1^3:
+   c^2 (1 - 2c) a1^3 - Q1^2/4 = (Q1^2/4)(F - 1) + (Q1 eta + eta^2) F, and c - Q1/2 = (al - Q1)/2 + (3/2) c^2.
+ The leading forms thetaLead below agree with LR7/a1's thetaLeading (computed there from the exact series of the fibre) to the own order.
+
+LEMMA D3-b (the base and the node root, as used by these charts; d3-b B3, B6).  Let t >= 8, rho = 1/100, P_rho = {|u_j - 1| <= rho}.
+ (i) For |w3| >= e^{-t/2}/4 the base map u -> (sigma_{i_j} - R_{i_j}(u, 1/w3))_j maps P_rho into itself and is a contraction with Lipschitz
+     constant <= 7.53e-5 (sup norm); its fixed point u(w3) is holomorphic in w3; |u_j - 1| <= 3.62e-4 there.
+ (ii) On each of the three ranges R~ (|lambda_C| = y/delta^k >= e^{3 t/16} >= 4.48 > 2 nu1, nu1 := 1 + S3 + M3(rho, 4 e^{t/2}) <= 1.0759),
+     among the solutions (u, w3) of the base system and the node equation over lambda_C with u in P_rho and |w3| >= e^{-t/2}/4 there is
+     exactly one (u = u(w3) by (i)): the UPPER ROOT w3, which lies in D = {|w3 + lambda_C| <= nu},
+     nu = 1 + S3 + M3(rho, 2/|lambda_C|) <= 1.00049; w -> sigma_3 - lambda_C - R_3(u(w), 1/w) contracts D (constant <= 2.77e-4); w3 is
+     holomorphic in lambda_C.  On D: |u_j - 1| <= (3.36e-4, 3.36e-4, 1.13e-7, 3.79e-11, 1.27e-14, 4.27e-18) for (a1, a2, b3, b2, b1, g).
+ The "upper sheet" over lambda is the fibre point with base data u(w3) and this w3 (any labelling of the arm roots); theta_p of Lemma D3-a
+ is a single-valued holomorphic function of lambda on the annulus {offset in R~} of the upper sheet (it does not depend on the labelling:
+ theta_E2E1 depends on vB, the distinguished root; theta_p1, theta_p7 on (u, w3) only).
+
+LEMMA D3-c (pointwise bounds; the E7 analogue of lem:E6Ilocal (c) with lem:E6IL; d3-b B2, B3, B5).  For t >= 8 and offset s in R~_p, at the
+ upper-sheet point over lambda (y = |lambda| = e^{s t}):  |theta_p| <= Theta_p(y, delta), with Theta_p and the validity conditions below
+ (all certified on the whole of R~_p for all t >= 8), and Theta_p <= 0.315103 / 0.209650 / 0.288281 <= 1/3.  At p1 in addition
+ |Phi_gamma| <= N(gamma) PhiBar(y, delta) <= 1.9313 N(gamma).  Each Theta_p is non-increasing in t at fixed offset, non-decreasing in delta
+ at fixed y, and a sum of products of terms each monotone in y.
+ For s in R_p (= R~_p shrunk by 1/(2 t_D) = 1/16 at each finite end) and t >= 8, the Cauchy bounds hold:
+   |d^k theta_p/d(log lambda)^k| <= k! 2^k ThetaC_p(y, delta) <= k! 2^k/3,  ThetaC_p(y, delta) := Theta_p(yP -> (33/20) y, yM -> (33/20)/y),
+ certified ThetaC <= 0.315386 / 0.209847 / 0.288569 on R_p.
+ The majorants (common: Yc = 2 delta^k/y >= 1/|w3| on D, Yb = 4 delta^k/y; e_j = S_j + M_j(rho, Yc) >= |u_j - 1|;
+ nu = 1 + S3 + M3(rho, Yc); q = nu delta^k/y >= |-w3/lC - 1|; S_j, M_j, lip_j, S3, M3: the majorant polynomials of section 3):
+   E2&E1:  A = delta (1 + e2)/(1 - e1)^2 >= |al|;  boa = delta y (1 + q)/((1 - e1)(1 - e2)) >= |be/al|;
+           tau = (100/81)(A + A boa) >= |vB - 1|;  LipG = (100/81) A + 2 (1000/729) A boa;  beta = boa/(1 - tau) >= |be/(al vB)|;
+           Theta = Ups(q) + Ups(e1) + 2 Ups(e2) + Ups(tau) + 2 Ups(beta).
+   p1:     A as above, C = A/(2 - 3A) >= |c|;  Xb = q + C^2 (1 + 2C)(1 + e1)^3/y >= |X|;
+           w1 = delta + 2 z1 + (delta + z1)^2 + 3 delta e2 >= |a1^2 - 3 Q1 a2 - 1|, z1 = S1' + M1(rho, Yc) >= |a1 - 1 - Q1|;
+           Theta = Ups(Xb) + (3/2) Ups(w1);  xPhi = C/(1 - 3A) (1/2 + K6 y^{-1/2}) (K6 = 11814/10000 >= e^{1/6}),  PhiBar = 2 Ups(xPhi).
+   p7:     Theta = Ups(q) + 2 Ups(e_g).
+ Validity conditions (threshold; certified maximum over R~; value at the lower-end box; value at the upper-end box):
+   all:    base self-map S_j + M_j(rho, Yb) <= 1/100 (max 3.36e-4); base Lipschitz lip_j(rho, Yb) <= 1/2 (max 3.1e-7);
+           q <= 1/2 (E2&E1: 0.2233 / 0.2233 / 9.4e-7;  p1: 2.31e-4 / 2.31e-4 / 1.3e-14;  p7: 0.2238 / 0.2238 / 3.8e-11);
+           nodeLip <= 1/2 (max 2.77e-4);  Theta <= 1/3 (E2&E1: 0.3151 / 0.2890 / 0.3151;  p1: 0.2097 / 0.2097 / 5.05e-4;  p7: 0.2883 / 0.2883 / 3.8e-11).
+   E2&E1:  tau <= 1/10 (4.71e-4 / 4.15e-4 / 4.71e-4);  LipG <= 1/2 (5.40e-4);  beta <= 1/2 (0.1356 / 7.0e-7 / 0.1356);  pairSmall <= 1/2 (2.4e-4).
+   p1:     3A <= 1/2 (1.01e-3);  Xb <= 1/2 (0.1730 / 0.1730 / 9.5e-12);  w1 <= 1/2 (3.36e-4);  xPhi <= 1/2 (0.4913 / 0.4913 / 8.8e-5);
+           pairLarge <= 1/2 (1.01e-3).
+   (For p1 and p7 the "upper-end box" is the last box [sTop, oo), sTop = 1 resp. -2.)
+
+LEMMA D3-d (leading form and first correction; d3-b B4).  On R~_p for all t >= 8, |theta_p(lambda) - thetaLead_p(lambda)| <= Theta2_p(y, delta),
+   thetaLead_E2E1 = -(2 Q1 lambda + 2 Q2 + Q2/lambda),   thetaLead_p1 = (3/2) Q1 + Q1^2/(4 lambda),   thetaLead_p7 = -Q7 (2 + 1/lambda),
+ Theta2_p explicit (d3charts.wl; data files), of second order at fixed y:
+   Theta2_E2E1 = delta^2 (177103/13122 + 1/(2y^2) + 1/y + 605 y/81 + y^2) + O(delta^3), Theta2_p1 = (39/4) delta^2 + O(delta^3),
+   Theta2_p7 = delta^6 (2 + 1/y) + O(delta^7);  max over R~: 0.0322, 0.0190, 0.0324;  at |lambda| = |lambda*|, t >= 8: <= 3.10e-6, 1.10e-6, 8.58e-21.
+ thetaLead_p(lambda*_p) = -c_p exactly for E2&E1 and p7, and = -c_p + (27/16) Q1^2 for p1 (c_p from LR7/a1): the first corrections
+ c = -Q1/2 - 2 Q2, -3 Q1/2, -2 Q7 are recovered from the charts.
+
+LEMMA D3-e (which roots collide, along the ranges; C1 review finding F1; d3-b B3, F1).  For t >= 8, on the upper sheet:
+ (E2&E1) for offsets in R~_E2E1, C has exactly one root in {|v - 1| <= 1/10}, namely vB, with |vB - 1| <= tau, and it is simple; so the
+   big root e1 = a1 vB differs from the other two roots e2, e3 (which lie outside a1 {|v - 1| <= 1/10}); a multiple root of the cubic arm
+   occurs iff lamEx = -1/4 and it is e2 = e3, with |e2| = |e3| <= |e1|/2 there (in fact <= 2.4e-4 |e1|): the two smallest roots.
+ (p1) for offsets in R~_p1, lamEx != 0 (|lamEx| >= y e^{-1/3}); a multiple root of the cubic arm occurs iff lamEx = 4/27, it is a double
+   root (the model's 2/3; the third root corresponds to -1/3), and the colliding pair are the two roots of largest modulus
+   (|2 sA/3 + c| > |-sA/3 + c| since |sA| > 6|c|).  Along the real model path 0 < lamEx < 4/27 the ordering is v1 > |v2| > |v3|, so the
+   pair is "e1 and the larger of the small roots", i.e. e1 = e2 in the labelling of the E2&E1 chart (big root e1).
+ (link with C1) The C1 fixed points that give the critical values of labels 3 (E2&E1) and 2 (p1) have base data in P_rho, w3 in D and offset
+   in R (|lambda_crit| in [0.24977, 0.25023] resp. [0.14806, 0.14824]), so by Lemma D3-b they ARE the upper-sheet points over the critical
+   values, and their double roots are the pairs above.  This closes F1 along the whole ranges (not only at al = 1/1000).
+
+--------------------------------------------------------------------------------------------------------------------------------------
+3. PROOFS
+3.1 Lemma D3-a: identities of rational functions (d3-a A2-A4; each with the root conditions stated); the root bound: |lam| = |v|^2 |1 - v|
+ <= |v|^2 (1 + |v|) and r -> r^2 (1 + r) increasing give |v| >= rs(|lam|); with x = sqrt(L), r0 = x/(1 + x/2):
+ (1 + x/2)^2 - (1 + r0) = x^2 (6 + x)/(8 (1 + x/2)) > 0, so r0^2 (1 + r0) <= L, rs >= r0, 1/rs <= 1/x + 1/2 (checked symbolically).
+
+3.2 Majorants (d3lib.wl).  For P = sum c Q^m u^a (1/w3)^n: |P| <= maj(P) := sum |c| delta^{m.d} (1 + rho)^{|a|} Y^n on P_rho x {|1/w3| <= Y},
+ and sum_j sup |dP/du_j| <= lip(P) := sum |c| delta^{m.d} |a| (1 + rho)^{|a| - 1} Y^n; S_i := maj(sigma_i - 1) >= |sigma_i - 1|.
+ TIDYING (for t >= 8): a term K delta^m Y^n with m > 12 is replaced by K dB^{m - 12} delta^12 Y^n (dB = (1832/10^5)^2 >= e^{-8}) and
+ coefficients are rounded up to 20 digits; both only enlarge the majorant for delta <= dB; dominance re-checked term by term (B1; control).
+ Logarithms: |Log(1 + z)| <= Ups(|z|) and |Log(1 + z) - z| <= |z|^2/(2(1 - |z|)) for |z| < 1 (series).  Re sqrt(1 - z) >= sqrt(1 - |z|)
+ >= 1 - |z| (all Taylor coefficients of sqrt(1 - z) beyond the first are negative; checked to order 30 and by the sign of binom(1/2, k)).
+
+3.3 Lemma D3-b.  (i) The base map: |Psi_j(u) - 1| <= S_j + M_j(rho, Y) and Lip <= max_j lip_j(rho, Y); with Y = 4/ep every majorant term
+ K delta^m Y^n becomes K 4^n ep^{2m - n} with 2m - n >= 0 (checked; it is >= 1 since every monomial has 2 grade + w3-exponent >= 1), so its
+ value at ep = 1832/10^5 >= e^{-4} bounds it for all t >= 8; the contraction mapping principle gives u(w3), holomorphic (uniform limit of
+ holomorphic iterates).  (ii) If ep/4 <= |w3| < |lambda_C|/2 solved the node equation, |w3 + lambda_C| > |lambda_C|/2 >= nu1 >= |sigma_3 -
+ R_3(u(w3), 1/w3)| = |w3 + lambda_C|: impossible.  So |w3| >= |lambda_C|/2, |1/w3| <= Yc, |w3 + lambda_C| <= nu, i.e. w3 in D (q <= 1/2
+ makes D a subset of {|w3| >= |lambda_C|/2}); on D the map is a self-map, and for w in the disc of radius |w3|/2 about w3 the bound
+ |R_3(u(w), 1/w)| <= M3(rho, Yb) (|w| >= |lambda_C|/4) gives |d/dw R_3| <= 4 M3(rho, Yb)/|lambda_C| = nodeLip <= 1/2 (Cauchy): a contraction,
+ unique fixed point, holomorphic in lambda_C.  Certified: (i) at Y = 4/ep (B6), and on every box at Yb, Yc (B3).
+
+3.4 Lemma D3-c: derivation of each majorant (all are triangle inequalities on the identities of D3-a; d3charts.wl comments).
+ E2&E1: |al| = delta |a2|/|a1|^2 <= A;  |be/al| = |Q1 Q2 w3/(a1 a2)| <= delta^2 |lambda_C| (1 + q)/((1 - e1)(1 - e2)) = boa;  for |v - 1| <= 1/10,
+   |G(v) - 1| <= (10/9)|al| + (100/81)|be| <= tau, |G'(v)| <= (100/81)|al| + 2 (1000/729)|be| <= LipG: if tau <= 1/10 and LipG < 1, G maps
+   the fixed disc {|v - 1| <= 1/10} into {|v - 1| <= tau} and contracts it, so vB is the unique root there, simple (C' = vB^2 (1 - G')), and
+   holomorphic; |be/(al vB)| <= boa/(1 - tau) = beta.  Then each log in theta_E2E1 is bounded by Ups of the bound of its argument minus 1.
+ p1: |c| = |al|/|1 + sA| <= A/(2 - 3A) = C (Re sA >= 1 - 3A);  |c^2 (1 - 2c) a1^3/lambda| <= C^2 (1 + 2C)(1 + e1)^3/y;  |W| <= w1 from the
+   identity for a1^2 - 3 Q1 a2 - 1;  -3 log(a1 sA) = -(3/2) Log(1 + W) for |W| < 1.  Phi: |c/(sA v_i)| <= C/(1 - 3A) * (1/rs(|lamEx|)),
+   |lamEx| >= y e^{-|theta|} >= y e^{-1/3} (Theta <= 1/3 is certified on the same box), 1/rs <= |lamEx|^{-1/2} + 1/2 <= K6 y^{-1/2} + 1/2.
+ p7: immediate from theta_p7.
+ MONOTONICITY (proved, not sampled; d3lib.wl monoCheck, B2).  Each bound function is written in ep, yP = y, yM = 1/y using only
+ non-negative rational constants, +, x, positive integer powers, Max, Ups and Inv1m (x -> 1/(1 - x)), both increasing on [0, 1).  The
+ checker verifies this grammar and that every leaf monomial ep^a yP^b yM^c (the monomial factors of a product combined) satisfies
+ a/2 - (b - c) s >= 0 at both ends of R~ (for R~ = [s0, oo): b - c <= 0 and the condition at s0).  By structural induction each expression
+ is then, at fixed offset, a non-increasing function of t (every leaf is e^{-(a/2 - (b - c) s) t}), at fixed t non-decreasing in ep, yP,
+ yM separately (so non-decreasing in delta at fixed y, and monotone in y term by term), wherever the Ups/Inv1m arguments are < 1.
+ The leaves that bind are delta/y = e^{-(1+s)t} (E2&E1: s > -1), delta y = e^{-(1-s)t} (E2&E1: s < 1), delta^2/y and delta y^{-1/2}
+ (p1: s >= -2), delta^5/y (p7: s > -5).  Controls: a separated factor y^{-1/2} is rejected; the E2&E1 Theta on a range reaching 9/8 is rejected.
+ BOXES (B3).  R~ is covered by boxes [s1, s2] of width 1/64 (E2&E1: 100 boxes; p1: 189 + [1, oo); p7: 180 + [-2, oo)).  For (s, t) in
+ [s1, s2] x [8, oo): value(s, t) <= value(s, 8) (monotone in t) <= value at ep -> eB, yP -> yhi(s2), yM -> 1/ylo(s1) (monotone in the
+ symbols), with ylo <= e^{8 s1}, yhi >= e^{8 s2} squares of rationals from certified exponential enclosures; evaluated exactly with outward
+ rounding (an Ups/Inv1m argument >= 1 gives Infinity, i.e. failure).  Every validity condition and Theta <= 1/3 hold on every box; the
+ t-independent bounds are the maxima over the boxes.  The same on boxes of R for ThetaC.  On the last box [sTop, oo) no bound function
+ contains y with a positive exponent (checked).
+ CAUCHY.  For s in R and t >= 8 the disc |log lambda' - log lambda| <= 1/2 changes the offset by at most 1/(2t) <= 1/16, so it lies in the
+ annulus of R~ where theta_p is holomorphic (Lemma D3-b, holomorphic fixed points, principal logs of arguments within 1/2 of 1) and
+ |theta_p| <= Theta_p(|lambda'|) <= ThetaC_p(|lambda|) (33/20 >= e^{1/2}, certified); Cauchy's estimate gives the bound.
+
+3.5 Lemma D3-d.  theta_p = sum_k n_k Log(1 + x_k) with first-order parts x_k^(1) (E2&E1: -Q2/lambda, Q1, Q2, -Q1, Q1 lambda for
+ -w3/lC - 1, a1 - 1, a2 - 1, vB - 1, -be/(al vB), n = (1, 1, -2, 1, -2);  p1: Q1^2/(4 lambda) for X and -Q1 for W, n = (1, -3/2);
+ p7: -Q7/lambda, Q7 for -w3/lC - 1, g - 1, n = (1, -2)); sum n_k x_k^(1) = thetaLead.  |theta - thetaLead| <= sum |n_k| (|x_k - x_k^(1)| +
+ |x_k|^2/(2(1 - |x_k|))), and each |x_k - x_k^(1)| is bounded through the identities of D3-a and the second-order majorants S1', S2', S7'
+ (e.g. |x1 - x1^(1)| = |sigma_3 - 1 - R_3|/|lambda_C| <= (S3 + M3)/|lambda_C|).  "Second order" is the exact series check that Theta2 vanishes
+ to order delta^{own rate}.  The value at lambda*: exact algebra on c_p.
+
+3.6 Lemma D3-e: from the certified conditions tau <= 1/10, LipG <= 1/2, pairSmall <= 1/2 (E2&E1) and Theta <= 1/3, pairLarge <= 1/2 (p1) on
+ every box, the model facts of D3-a, and the injectivity of v -> a1 (sA v + c).  The C1 link: |u_j - sigma_j| <= K_j s^{n_j} (C1) gives
+ |u_j - 1| <= S_j + K_j eB^{n_j} <= rho; |1/w3| <= Kw s^{2k} = Kw delta^k <= 2 delta^k/|lambda_crit| = Yc (Kw = 4.097 <= 2/0.2502,
+ 7.110 <= 2/0.1482); so (u, w3) is a solution with base in P_rho and w3 in D, which by Lemma D3-b is the upper-sheet point; |lambda_crit| =
+ |lambda*||1 + c_p||rho_b| with |c_p| <= (5/2) delta resp. (3/2) delta and |Log rho_b| <= E_b(5) (C1), whose offset log|lambda_crit|/t lies in R
+ for all t >= 8.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+4. CERTIFIED CHECKS AND CONTROLS (exact rational arithmetic; no floating-point number in a decision)
+ d3-a.wls (logs/d3-a.log): 39 checks, 6/6 controls.  A0 corner data and k = L_p - L_C; A1 Levi form against the orbit sums at a random rational
+   point and sigma at w = 1 (control: a perturbed Levi term); A2 the charts, theta formulas, root map G, the models, the root bound
+   (controls: a wrong scale lambda = Q1 lC; be/vB in place of be/vB^2; c = (1 + s)/3; lam = -4/27 not critical); A3 split form, N(gamma),
+   the A1 corner part; A4 first-order identities and the leading forms against LR7/a1 (control: 2 Q2 -> Q2 detected).
+ d3-b.wls (logs/d3-b.log): 75 checks, 25/25 controls.
+   B0 constants: eB = 1832/10^5 >= e^{-4} (control 1830/10^5), eBlo = 18315/10^6 <= e^{-4}, K6 >= e^{1/6} (control 1181/1000), 33/20 >= e^{1/2},
+      y-enclosures.  B1 input structure; tidying dominance (control: a coefficient lowered by 1%); first-order parts of sigma.
+   B2 the grammar on R~ for 27 / 29 / 18 expressions (2 controls).  B3 all boxes pass (100, 190, 181 boxes); controls: each finite end moved
+      past the certified one by 1/64 FAILS at t = 8 by a certified LOWER bound of the majorant: E2&E1 at -53/64 Theta >= 0.3400, at 49/64
+      Theta >= 0.3642; p1 at -63/32 xPhi > 1/2 (Theta >= 0.2440); p7 at -309/64 Theta >= 0.3385.
+   B4 Theta2 second order, Theta of the own rate, thetaLead(lambda*) = -c_p; controls: a wrong first correction (c' = -Q1/2 - Q2, -Q1, -Q7)
+      leaves a first-order term; a wrong first-order part (a1 - 1 -> Q1/2, g - 1 -> 2 Q7) makes Theta2 first order (3 controls); A MAJORANT
+      TERM DROPPED (4 certified controls): at a point of the range, t = 8, the certified |theta| >= |thetaLead| - Theta2 exceeds the truncated
+      majorant: E2&E1 without Ups(q) at lambda = 1/10 (2.608e-3 > 1.490e-3), without 2 Ups(beta) at lambda = 10 (5.983e-3 > 1.458e-3);
+      p1 without Ups(Xb) at lambda = 1/1800^2 (8.553e-2 > 5.046e-4); p7 without Ups(q) at lambda = 1 (1.274e-17 > 8.520e-18).
+   F1 colliding pairs on every box; C1 link (controls: radius 10^-4 inclusion fails; 4 Kw fails).
+   B6 base for |w3| >= e^{-t/2}/4 and uniqueness of the node root (controls: radius 10^-4; |lambda_C| = 1 fails).
+   B5 t-independent bounds, ThetaC on R (92, 186, 177 boxes), data files written and re-read.
+ Runner: every run through work/e6i/run-wl-par.sh with limit <= 540 s, one kernel at a time; longest 50 s.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+5. THE RANGES: EXACT, AND WHERE AND WHY A WIDER ONE FAILS (t_D = 8; thresholds Theta <= 1/3, xPhi <= 1/2 as in E6)
+ The method is the majorant method of E6 (lem:E6IL); every end is the last point of the 1/64 grid at which all boxes pass, and the next grid
+ point fails by a certified lower bound (B3 controls).  The binding condition and the structural limit (as t -> oo at fixed threshold):
+ E2&E1 lower end -13/16: Ups(q), q = |w3 + lambda_C|/|lambda_C| ~ 1/|lambda_C| = e^{-(1+s) t} (the upper node root vs -lambda_C);
+   structural limit s -> -1 (level 102: |lambda_C| ~ 1, the C critical values; the node chart takes over).  End at t_D: about
+   -1 + ln(4 nu)/8 (Ups(q) <= 1/3 means q <= 1/4).
+ E2&E1 upper end 3/4: 2 Ups(beta), beta ~ |Q1 lambda| = e^{-(1-s) t} (the factor (1 - be/(al vB))^{-2} of lamEx); structural limit s -> 1
+   (level 104): there e2 + e3 = a1 (1 - vB) can vanish (be = al vB), lamEx -> oo; beyond, the cubic arm must be read in the p1 chart.
+ p1 lower end -125/64: the Phi validity xPhi <= 1/2 (Theta is 0.244 there); structural limit s -> -2 (level 103, the E2&E1 corner:
+   lamEx_p1 -> 0 at the e2 = e3 collision, where Theta and PhiBar blow up; also the leaves delta^2/y, delta y^{-1/2} are monotone in t only for s >= -2).
+ p7 lower end -77/16: Ups(q) as for E2&E1; structural limit s -> -5 (level 102).
+ p1, p7 upper ends: +oo (Theta -> (3/2) Ups(w1) ~ 5.0e-4 resp. 2 Ups(e_g) ~ 2 delta^5).
+ Information only (searchwide mode, logs/d3-b-searchwide.log; NOT certified): with the looser thresholds Theta <= 1/2, xPhi <= 3/4 the box
+   search gives E2&E1 [-55/64, 51/64], p7 [-311/64, oo), and for p1 a point below -2, which is NOT admissible (the search mode skips the
+   grammar check, and below -2 the leaf delta^2/y increases with t): the p1 limit of the method is -2.  The gain is about 3/64 per end
+   (the ends move like log(threshold)/t_D).  If workflow 5 needs these, the certified run is a one-line change (thresholds, ranges).
+ The ranges were pushed as far as Theta <= 1/3 and xPhi <= 1/2 allow at t_D = 8.  (E6's table ranges, e.g. p12 [-1/2, 2/3], p1 [-4/3, oo),
+ p6 [-7/2, oo), were those its bookkeeping needed, not the widest; at the lower ends the E7 bounds can go further down, to |lambda_C| ~ 4.5,
+ because they use 1/|w3| <= 2/|lambda_C| instead of E6's 1/|w3| <= 2 e^{-t/2}, which needs |lambda_C| >= e^{t/2}.)
+
+--------------------------------------------------------------------------------------------------------------------------------------
+6. NUMERICAL SANITY (d3-c.wls; NOT part of the proof)
+ At t = 8, 12, 16, 9 / 9 / 8 offsets across R~ and 5 phases of lambda, the upper-sheet fibre point is computed at 90 digits by iterating the
+ exact base system and node equation; lamEx is computed from the ROOTS (E2&E1: -e2 e3/(e2 + e3)^2, e1 the root of largest modulus;
+ p1: -v1 v2 v3, v_i = (e_i/a1 - c)/sA; p7: -g1 g2/(g1 + g2)^2), independently of the chart formulas.  All 135 / 135 / 120 samples resolved.
+   max |theta|/Theta:            E2&E1 0.954 (t=8), 0.9937, 0.99914;  p1 0.9978, 0.99996, 0.9999993;  p7 0.99996, 0.9999992, 0.99999998
+   max |theta - thetaLead|/Theta2: E2&E1 0.984, 0.9988, 0.99986;     p1 0.855, 0.977, 0.9972;          p7 0.99997, 0.9999995, 0.99999999
+   p1: max_{i != j} |phi_i - phi_j|/PhiBar 0.829, 0.844, 0.846.
+ The majorants are sharp (ratios -> 1 as t grows, at the phases where the leading terms align).  Cauchy: |d theta/d log lambda| (central
+ differences, t = 8) <= 2 ThetaC at all sampled offsets of R (ratios <= 0.31).  The fibre points satisfy the RAW orbit-sum equations
+ (17642 terms, independent of the Levi form) to relative 1e-83.  At the critical value (lamEx = lambda*, by iteration) the colliding pair is
+ the certified one (E2&E1: the two smallest roots; p1: the two largest, 0.6667, 0.6667 vs 0.3331; p7: g1 = g2), and lambda/(lambda* (1 + c_p))
+ lies in the C1 enclosure (|Log rho| / E_b(t) = 0.93, 0.96, 0.96 (E2&E1), 0.98, 0.98, 0.98 (p1), 0.99997, 0.9999995, 0.99999999 (p7)).
+ Controls (each violated at >= 1 sample): Theta with a term dropped (E2&E1 Ups(q): 60/135, 2 Ups(beta): 60/135; p1 Ups(Xb): 77/135;
+ p7 Ups(q): 102/120); a wrong first correction against Theta2 (69/135, 91/135, 48/120); p1 PhiBar without its y^{-1/2} term (105/135).
+
+--------------------------------------------------------------------------------------------------------------------------------------
+7. DATA FILES data/local-<corner>.m (corner = E2E1, p1, p7)
+ Keys: "corner", "label", "model", "level", "tD" (8), "range" (R, exact; the usable range: pointwise + Cauchy), "rangeWidened" (R~),
+ "rangeNote", "levels", "Theta" (Function[{y, delta}, exact majorant], valid for t >= 8 on R~), "ThetaLeading", "thetaBound" (1/3),
+ "thetaBoundCertifiedMax", "thetaLead" (Function of lambda and Qv[k]), "Theta2", "Theta2Note", "validity" (per condition: threshold,
+ maxOverRange, atLowerEndBox, atUpperEndBox, the majorant as a Function), "cauchyRadius" (1/2), "cauchy" (statement), "ThetaC",
+ "ThetaCMax", "logs", "monotone" (the monotone expressions with Ups/Inv1m), "aux" (q, e1, e2, A, boa, tau, beta at E2&E1 -- tau bounds
+ |vB - 1|, needed for the rest term a12 dlog(e1/(e2 e3)^{1/2}); q, e1, e2, A, C, Xb, w1 at p1; q, eg at p7), "ownRate", "scripts", "note";
+ p1 also "PhiBar", "PhiBarMax", "PhiNote".  The Functions use the symbols Global`y, Global`delta (Global`lambda in thetaLead); they are
+ exact (rational coefficients) and valid only for t >= 8 (tidied majorants).
+
+--------------------------------------------------------------------------------------------------------------------------------------
+8. WHAT IS OPEN (and why)
+ O1 The canonical chart is the upper sheet.  My bounds hold at the upper-sheet point (base data in P_rho, w3 the upper node root).  That the
+    canonical chart of the strings at levels >= 102.19 is this sheet is the E7 analogue of the last statement of lem:E6Ilocal (b) ("its fixed
+    point a(w3) ... gives the base data of the fibre along every path in the chart", proved in E6 from continuity at Lambda = 0 and the strict
+    interiority of the fixed point) -- part of the node/base chart (another agent) and of the bookkeeping.  Given it for |w3| >= e^{-t/2}/4,
+    Lemma D3-b (ii) (certified) shows that w3 is the upper root on all three ranges.  I did not prove the continuation statement itself.
+ O2 Cauchy bounds for Phi_gamma.  Phi_alpha1 = phi_1 - phi_2 is odd under the monodromy v1 <-> v2 around lambda*_p, so it has a square-root
+    branch point in lambda there: Cauchy bounds of radius 1/2 in log lambda cannot hold for Phi_gamma near lambda*.  (E6's lem:E6Ilocal (c)
+    states them for theta_p and Phi_gamma; for Phi_gamma this needs a fibre coordinate.)  What the E6 located bound uses is |Phi_gamma|
+    (int lambda^h dPhi by parts), which is certified here.  Derivative bounds of Phi_gamma in log lambda would hold only on discs avoiding
+    lambda*; not computed.
+ O3 Not part of D3 for these charts: the located bound, the rest and the tails (workflow 5); the node chart, the quartic arm and p6 (other
+    agents).  The leading-form statement D3-d is an addition (it gives the certified first correction along the ranges).
+
+--------------------------------------------------------------------------------------------------------------------------------------
+9. OBSERVATIONS FOR THE E7 TEXT (and one remark on E6)
+ - The E7 cubic arm is E6's arm {1,2} verbatim (same d1 = d2 = 1 and the same charts), and the majorant leading forms coincide: E2&E1 as E6
+   p12 (delta (343/81 + 1/y + 2y)), p1 as E6 p1 ((3/2) delta); p7 is E6 p6 with Q7 = delta^5 (delta^5 (2 + 1/y)).  The E7 base system is
+   larger (R_1..R_7 with 11, 95, 462, 161, 41, 6, 31 monomials), but its majorants are as small as E6's (base Lipschitz <= 7.53e-5 for
+   |w3| >= e^{-t/2}/4, E6: 7.6e-5).
+ - E7 uses 1/|w3| <= 2/|lambda_C| (from q <= 1/2), valid on the whole widened range for all t.  Remark on E6 (not a defect of what E6 uses):
+   loc-b.wls and lr5-assmL-exact-v2.wls bound 1/|w3| by 2 e^{-t/2}, which holds for offsets above L_C + 1/2; at the widened lower ends of
+   p12, p45, p6 (offset 7/16 above L_C) it holds for t <= 16 ln 2 = 11.09 only.  The Cauchy discs actually used reach offset L_C + 1/2 -
+   1/(2t), where |lambda_C| >= e^{t/2 - 1/2} >= e^{t/2}/2, so E6's conclusions stand; the statement "on R~ for all t >= 8" in
+   lem:E6Ilocal (c) should be read with the widening 1/(2t).
+ - The E7 majorants are sharp to O(delta) at the aligned phases (section 6), and the C1 critical values sit inside the charts' ranges.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+10. RUN HISTORY (failed runs kept as they were; no check weakened)
+ - probe1 run 1 (logs/probe1-run1-memabort-truncated.log; the 130 MB original replaced by a truncated copy whose header records its sha256):
+   exploration without checks; a comment containing "r*)" closed early (syntax error in d3charts.wl), an unevaluated ReplaceAll in the
+   numerical evaluation, and Series of the untidied majorants (degree up to ep^276) exhausted memory.  Fixed: comment, //., tidying.
+   probe1 (logs/probe1.log): exploration, no checks.
+ - d3-b search (logs/d3-b-search.log): range search; one sanity check failed there (0^0 in the exponential enclosure at s = 0, a library
+   bug; fixed in expSeriesLo).  d3-b-searchwide: information only (section 5).
+ - d3-b run1: aborted in the control "wrong first-order part" (qMaj refused a non-integer polynomial); the control was rewritten with the
+   equivalent majorant (S1' + delta/2, S7' + delta^5).  run2: 62 passed, 1 FAILED: the control "C1 polydisc radii x 10^6 fails" was not
+   detected for p1 (radii ~ s^10: the factor was too small) -- an ill-posed control, replaced by a non-vacuity control (radius 10^-4).
+   run3-run5: all passed (additions: ThetaC boxes, certified dropped-term controls).  run6: 74 passed, 1 FAILED: the control "base self-map
+   fails at |w3| >= e^{-t/2}/40" was false (the E7 base map is still a self-map there) -- ill-posed, replaced by a non-vacuity control.
+   Final: logs/d3-b.log.
+ - d3-a run1: 37 passed, 2 FAILED: two test bugs (a rule v^2 -> . applied to an unexpanded product; a Module initialiser referring to a
+   local of the same Module, the known pitfall); fixed, run2 and the final logs/d3-a.log pass.
+ - d3-c p7 run1 (memory abort): N[] applied to the Levi polynomials turned aS[1] into aS[1.] so nothing substituted; fixed (dbg1).
+   run2, run3: the critical-value iteration lost all digits (significance arithmetic through near-double roots); the iteration now uses the
+   chart formula (well conditioned; the roots only for the pair check); run4 and the final logs pass.  d3-c E2E1/p1 run1 = final settings.
+
+--------------------------------------------------------------------------------------------------------------------------------------
+11. FILES (SHA256SUMS.txt holds the full hashes of the final scripts, data files and logs)
+ d3lib.wl     majorant arithmetic, the monotone grammar (monoCheck), exact evaluation with outward rounding (evUp/evLo), enclosures
+ d3charts.wl  the bound functions of the three charts (with the derivations in its comments)
+ d3-a.wls     exact reduction (39 checks)          d3-b.wls [search|searchwide]  the certificate and the data files (75 checks)
+ d3-c.wls CHART  numerical sanity                   probe1.wls, dbg1.wls, dbg2.wls, show-data.wls: exploration, no checks
+ sha256: d3lib.wl d5df4226.., d3charts.wl fdc94f94.., d3-a.wls ba0ec1cb.., d3-b.wls 74f4db2f.., d3-c.wls b36fced5..,
+         data/local-E2E1.m 31fc2ab7.., data/local-p1.m 05034f89.., data/local-p7.m 66727919..
+ Inputs read (absolute paths, read only): PROJECT/scripts/data/e7/e7-group-data.m, e7-orbits.m; LR7/a1/data/e7-levi.m, LR7/a1/e7-corners.m;
+ LR7C1/c1-a12/data/enc-E2E1.m, enc-p1.m, enc-p7.m.  For orientation: sec16-05-local.tex, sec16-08-bounds.tex (lem:E6Ilocal, lem:E6IL),
+ work/route2/lr5/local (loc-lib.wl, loc-a.wls, loc-b.wls, loc-c.wls, loc-e.wls), work/writeup/final/mf1/lr5-assmL-exact-v2.wls, LR7/a1/REPORT.txt,
+ LR7C1/c1-a12/REPORT.txt, LR7C1/v-rev/REPORT.txt (F1).  Nothing was written outside E7D4/d3-a12.

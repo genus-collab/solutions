@@ -1,0 +1,109 @@
+[tc-launch] running asm-b.wls with args {} under a hard limit of 540 s
+asm-b.wls  Wed 7 Oct 2026 12:46:07
+
+=== T1  the type derived from the bend lists, N (C2) and the certified signs of each implementation
+PASS  T1 every edge joins two different labels or ends at the far end, and its two levels differ (no vertical edge at leading order)
+PASS  T1 every last edge starts at a lift of 1' (the label of maximal level), and (B0) certifies Re ell_1' > Re ell_c for every c != 1' in both implementations
+PASS  T1 both implementations certify every edge direction (78 edges), equal to the sign of the level difference
+PASS  T1 every crossed corner level has, inside the window, lifts certified below and lifts certified above the edge, consecutive in n (implementation 1)
+PASS  T1 the same for implementation 2
+PASS  T1 the two implementations give the same type (starts, edge directions, every crossing lift interval, vertices)
+  number of crossings: 261; window lifts per crossing: {{2, 113}, {3, 148}}
+
+=== T2  comparison with LR7/b Appendix A (b-skeleton.txt)
+PASS  T2 Appendix A has one line per label, each ending at the far end, with as many edges and vertices as the bend list
+PASS  T2 Appendix A = the certified type: every start (label, n, corner, local lift k = n + N, out/in), every edge direction and crossing lift interval [corner:gap] in order, every vertex (label, n, side, corner, k, type, hairpin, cw)
+
+=== T3  comparison with LR7/b's b-geom.m skeleton (the file read by the bookkeeping scripts b-book-a/b)
+PASS  T3 b-geom.m's skeleton = the certified type (starts, edge directions, crossings {label, corner, gap, nBelow}, vertices {id, corner, k, side, dIn, dOut, type, hairpin})
+PASS  T3 b-geom.m's start rotation: 'clockwise' for the five inward starts, 'none' for the three outward ones (see I4 for the certified sense)
+PASS  T3 b-geom.m's N, corners, levels = the link's N, corners and the C1 levels
+
+=== T4  comparison with c3-one's type (stab-one.m)
+  c3-one type keys: {label, k0, start, edges, verts}; start: <|id -> {8, 0}, corner -> E2&E1, k -> 4, dir -> in, partner -> None|>
+PASS  T4 c3-one's type = the certified type (starts; per edge the direction and the crossings {label, corner, nBelow, gap})
+
+=== T5  totals
+  totals: <|starts -> 8, crossings -> 261, vertices -> 70, Cturns -> 29, Cturns ccw -> 28, Cturns cw -> 1, Cturn hairpins -> 7, Uturns -> 26, Uturn hairpins -> 1, passes -> 15, events -> 365|>
+PASS  T5 8 starts, 261 crossings, 70 vertices = 29 C-turns (28 counterclockwise, 7 of them hairpins; 1 clockwise) + 26 U-turns (1 hairpin) + 15 passes; 365 events = 8 + 261 + 96
+PASS  T5 the C-turn hairpins are the 7 bends at (1,1) between two visits of (1',-2); the U-turn hairpin is (2,0) of T[1'] between two visits of (2'',0); the clockwise C-turn is the first (1,4) of T[1']
+PASS  T5 every C-turn hairpin at (1,1) lies between two visits of (1',-2)
+
+=== I2  (S2): crossing lift intervals and the level of C
+  (S2) first part = T1-T4: the 261 crossing lift intervals are fixed by the certified signs of c of the window lifts; lifts outside the window
+        lie above or below the whole edge by the window lemma (both implementations).
+PASS  I2 the only vertex of label 4 (C-) is the start of T[4]; so the only edge with an end on the level of C- is the first edge of T[4]
+PASS  I2 (B0) certifies Re ell_4 < Re ell_c for every c != 4, and Re ell_1 < Re ell_c for every c != 1, 4 (both implementations): no edge crosses the level of C except the first edge of T[4]
+  T[4] e1 (up) against the lifts (1, n) in the window: {n, certified sign of c} = {{4, -1}, {5, 1}, {6, 1}}
+PASS  I2 the first edge of T[4] (up, from (4,1)) passes the level of C+ between the lifts (1,4) (below, c < 0) and (1,5) (above, c > 0): between the local lifts 4 and 5, inside the start; both implementations
+
+=== I3  (S3): the C-turns
+PASS  I3 every vertex on the level of C is a lift (1, k) of u_1 (C+), with both legs to the right (dIn = -1, dOut = +1, certified by (B0))
+PASS  I3 at every C-turn (1, k) the partner (4, k - 4) has the same local lift k, and it lies BEHIND the vertex for both legs: f - l > 0 on the incoming leg (u_in > 1), f < 0 on the outgoing leg (u_out < 0), certified by both implementations
+PASS  I3 all C-turns are counterclockwise (side +1) except the first visit of (1,4) by T[1'] (side -1); the sides are certified by (B2) (non-hairpins) in both implementations
+  Outside the turn (hand, on certified inputs): both legs point into the open right half-plane at (1,k) (their other ends lie on higher levels,
+    (B0)), the partner lies in the open left half-plane (Re ell_4 < Re ell_1, (B0) C pair); the sectors swept by folding the legs onto the
+    horizontal ray Sigma_+ lie within angle < pi/2 of Sigma_+, so they never contain the partner, and a loop around (1,k) of radius less than
+    |ell_4 - ell_1 - 8 pi i| (> 0, the C pair is separated, C1) does not reach it.  Equivalently: the partner is behind both legs (certified above).
+PASS  I3 the C1 data: s0 = 41043/500000 (C1 certifies e^{-5/2} <= s0); c_{C+} = -c_{C-} along the path; c_{C-} = sum of unimodular multiples of s^3, s^5, s^11
+PASS  I3 E_{C-}, E_{C+} are polynomials in s with non-negative coefficients and exponents >= 5 (so E_b(s)/s is non-decreasing)
+  delta = 0.0057393162180313598829684991572118979`8.  (= (1/3) s0^2/(1 - s0^2) + (1/2)(s0^2 + s0^4 + s0^10)/(1 - (s0^3 + s0^5 + s0^11)^2) + (E_4(s0) + E_1(s0))/(4 s0))
+PASS  I3 PARTNER POSITION: for every t >= 5 and every k, (4, k-4) - (1, k) = ell_4 - ell_1 - 8 pi i = -4 r (1 + eps) with |eps| <= delta < 1/150; hence the partner lies at the direction -11 pi/12 within arcsin(delta) < 0.0068 rad (0.0022 pi) and at the distance 4 s (1 +- delta) from (1, k)
+  Proof of the bound (hand, every step elementary): by the positions (c2-link A5), ell_4 - ell_1 - 8 pi i = (psi_4 - psi_1) + (theta_4 - theta_1), y_4 - y_1 = 8,
+    psi_4 - psi_1 = 2 Log(1-r) - 2 Log(1+r) + Log(1+c_4) - Log(1-c_4) = -4 artanh(r) + 2 artanh(c_4) (principal branches, |r|, |c_4| < 1);
+    |artanh z - z| <= |z|^3/(3(1-|z|^2)), |artanh w| <= |w|/(1-|w|^2), |c_4| <= s^3 + s^5 + s^11, |theta_b| <= E_b(s) <= (E_b(s0)/s0) s;
+    each of the three resulting terms divided by 4 s is non-decreasing in s, so its value at s0 bounds it for all s <= s0, i.e. all t >= 5.
+
+=== I4  (S4): the starts
+PASS  I4 the certified sup bounds of |psi_b + theta_b| over t >= 5: exact positive rationals from both implementations (c3-two window lemma; c3-one dBar), all < pi/2
+  sup |d_b| (c3-two): {0.0102358385914470151`4., 0.1720747718344392855`4., 4.6024549956464554293744488588924`4.*^-7, 0.165163906598417942`4., 2.74820594707878305331713760848`4.*^-9, 2.800702588375759127711854298`4.*^-11, 0.0000917757362660548`4., 0.0170256304381026182`4.};  (c3-one): {0.0102220423242489063`4., 0.1720736793024307465`4., 4.6027380931672992848921907872319`4.*^-7, 0.1651627460318812232`4., 2.74847404615529048365684881404`4.*^-9, 2.796776863061615685297636269`4.*^-11, 0.0000915874332016103`4., 0.0170140212674663406`4.}
+PASS  I4 l_p = a log 2 + b log 3 with the coefficients used here (exp compared exactly with the link's lp)
+PASS  I4 (S4) the directions: outward (Re(B - A) > 0, |theta| < pi/2) for 1, 4, 2; inward for 2', 1', 2'', 3', 3 -- certified by (B0) in both implementations (T1), and again here by the exact inequality |dL| t + l-differences - sup|d| > 0 with each implementation's sup bounds
+PASS  I4 (S4) the rotation sense: Im(B - A) has the sign of pi (y_B - y_A) for every first edge (|pi dY| >= 7 pi/24 > sup|d_A| + sup|d_B|): the five inward first edges point into (-pi, -pi/2), i.e. all inward starts turn CLOCKWISE from the outward ray; outward: T[1] counterclockwise (Im > 0), T[4] and T[2] clockwise (Im < 0)
+PASS  I4 (S4) every first edge is closer to the horizontal than to the vertical for every t >= 5: |Re(B - A)| > |Im(B - A)|, i.e. | |theta| - pi/2 | > pi/4 (exact bound with each implementation's sup bounds)
+  certified lower bounds of |Re(B - A)|/|Im(B - A)| over t >= 5 (c3-two sup bounds): {2 -> 3.7906547919277871248`4., 4 -> 11.74954250211128344`4., 2' -> 5.8207480880389413515`4., 1 -> 11.7843430096300201789`4., 1' -> 48.8474661028970047731`4., 2'' -> 7.7007788302126996418`4., 3' -> 2.8991136759019761386`4., 3 -> 1.1707331298084874685`4.}
+  LR7/b's (S4) states | |theta| - pi/2 | > 1, i.e. |Re| > tan(1) |Im| = 1.557 |Im|: this is NOT certified (and false at t = 5 for T[3], NS below);
+    the start rule needs only that the first edge is not vertical (the other lifts of the start lie on the vertical through it, and no obstacle
+    lies strictly between two corner levels), which the line above certifies with room to spare.
+PASS  I4 (S4) the start of 4 (C-): the partner (1,5) lies strictly in the open first quadrant at (4,1) -- Re(ell_1 - ell_4) > 0 ((B0) C pair) and Im((1,5) - (4,1)) = Im(ell_1 - ell_4) + 8 pi > 0 ((A) for (4,1): m = Im(ell_4 - ell_1) - 8 pi < 0, n_41 = 4) -- while the first edge points into the fourth quadrant (Re > 0, Im < 0): the partner is not in the sector swept between the edge and the outward ray; also c > 0 (above the edge); both implementations
+PASS  I4 (S4) the start of 1 (C+): the partner (4,-4) lies behind the start (f < 0, both implementations) and in the open left half-plane (Re ell_4 < Re ell_1), while T[1]'s first edge points into the first quadrant: not in the swept sector
+  The partner directions themselves: (4,-4) - (1,0) = -4 r (1 + eps) and (1,5) - (4,1) = 4 r (1 - eps), |eps| <= delta (I3): -11 pi/12 and pi/12
+    within 0.0022 pi (LR7/b G2d2 checked +-pi/50 numerically).
+
+=== I5  (S5): labels, N_b, far end
+PASS  I5 the labels of the corners and the lift offsets N_b used by the bookkeeping (b-geom.m) are the ones certified by the link C2
+PASS  I5 the far end is to the right of every obstacle: Re e_f = log 50 + Re ell_1' > Re ell_c for every label c ((B0), both implementations); every string ends with an up edge from a lift of 1'
+
+=== NS  numerical sanity on C1's truth roots (Newton, 400 digits; NOT part of the proof)
+  truth times: {5, 6, 8, 10, 15, 20}
+PASS  NS the continued logarithms from the truth lie within E_b of ell1_b + 2 pi i N_b at every truth time (the link's N)
+  | |theta| - pi/2 | of the first edges (rad):
+    t = 5: {2 -> 1.3391625422425421011`4., 4 -> 1.5050214971192067865`4., 2' -> 1.4006580439864570737`4., 1 -> 1.4882353893009497012`4., 1' -> 1.5524280843667596708`4., 2'' -> 1.4503230748424511249`4., 3' -> 1.2608903380626056987`4., 3 -> 0.9054233509496553684`4.}
+    t = 6: {2 -> 1.3748785697994790514`4., 4 -> 1.5158561512617935924`4., 2' -> 1.4294367680934156904`4., 1 -> 1.5021354285209406547`4., 1' -> 1.5554313406659398576`4., 2'' -> 1.4710173378541596007`4., 3' -> 1.3173942446333345361`4., 3 -> 1.0281380593802508751`4.}
+    t = 8: {2 -> 1.4214090282350536125`4., 4 -> 1.5298363690718291658`4., 2' -> 1.465251396826990907`4., 1 -> 1.5194422698021155228`4., 1' -> 1.5592363083996816756`4., 2'' -> 1.4965273417673787121`4., 3' -> 1.3850451708246013726`4., 3 -> 1.1761977503799106757`4.}
+    t = 10: {2 -> 1.4502013672722479226`4., 4 -> 1.5383275761979100143`4., 2' -> 1.4866209291911914716`4., 1 -> 1.5297936771785197822`4., 1' -> 1.5615463038202422159`4., 2'' -> 1.5116824663444520286`4., 3' -> 1.4242564580275364336`4., 3 -> 1.2618119653797428235`4.}
+    t = 15: {2 -> 1.4894939816174096834`4., 4 -> 1.5495421806088710074`4., 2' -> 1.5149355319083046534`4., 1 -> 1.5435469657302623118`4., 1' -> 1.5646425435670091523`4., 2'' -> 1.5316992385202029444`4., 3' -> 1.4750274839642304211`4., 3 -> 1.3715592811605689418`4.}
+    t = 20: {2 -> 1.5094987133037885178`4., 4 -> 1.5550244249023618175`4., 2' -> 1.5290044336117144745`4., 1 -> 1.550395019780700338`4., 1' -> 1.5661890191545397407`4., 2'' -> 1.5416020670902737119`4., 3' -> 1.4997270867597047653`4., 3 -> 1.4241755194167984025`4.}
+PASS  NS every first edge has | |theta| - pi/2 | > pi/4 at all truth times (consistent with I4)
+PASS  NS LR7/b's literal criterion | |theta| - pi/2 | > 1 FAILS at t = 5 for T[3] (value 0.9054): the correction in I4 is needed
+  |(4,-4) - (1,0) + 4 r|/(4 s) at the truth times: {5 -> 0.0056504435742115439`4., 6 -> 0.0020677439158474003`4., 8 -> 0.0002790941330000452`4., 10 -> 0.0000377576484369258`4., 15 -> 2.5439475150882552237518804741476`4.*^-7, 20 -> 1.71409770409086701642788033194`4.*^-9}  (bound delta = 0.0057393162180313599`4.)
+PASS  NS the partner-position bound holds at all truth times (ratio <= delta)
+
+=== CONTROLS (each must be detected)
+CONTROL detected   KB1 one gap of Appendix A changed (T[2] e2, p1:4 -> p1:5): the comparison fails
+CONTROL detected   KB2 one vertex type of Appendix A changed (T[2] (2'',0) U-turn -> pass): the comparison fails
+CONTROL detected   KB3 one certified crossing sign flipped (implementation 2, T[2] e2 / (2,-1)): the derived interval no longer matches Appendix A
+CONTROL detected   KB4 the type derived with N_2 + 1 (wrong lift offset of label 2): local lifts and gaps no longer match Appendix A
+CONTROL detected   KB5 b-geom.m with one nBelow changed: the comparison fails
+CONTROL detected   KB6 (S4) with the sup bounds times 3: the inequality |Re| > |Im| is no longer certified for T[3] (the bound is not vacuous)
+CONTROL detected   KB7 (S4) LR7/b's quantitative claim |Re| > tan(1) |Im| (tan 1 > 1557/1000) is not certified for T[3] (and is false at t = 5, NS)
+CONTROL detected   KB8 the partner bound with E6's branch (r = e^{i pi/8} s in place of e^{i pi/12} s) is violated at t = 5 (truth)
+CONTROL detected   KB9 a C-turn partner relation flipped (implementation 1, T[2] bend 2 incoming leg): the (S3) check fails
+CONTROL detected   KB10 the sign of (1,5) against T[4] e1 flipped: the C+ crossing of the first edge of T[4] is no longer between the lifts 4 and 5
+
+=== data/asm-type.m
+PASS  data/asm-type.m written and read back identical
+
+=== SUMMARY   [6.300000000000001 s]
+  checks: 38 passed, 0 failed;  controls: 10 of 10 detected
+ALL CHECKS PASSED

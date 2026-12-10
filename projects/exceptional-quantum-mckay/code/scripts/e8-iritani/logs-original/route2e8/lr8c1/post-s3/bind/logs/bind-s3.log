@@ -1,0 +1,84 @@
+[tc-launch] running bind-s3.wls with args {} under a hard limit of 300 s
+bind-s3.wls   Thu 15 Oct 2026 22:11:55   13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+  sha256 of this script: 9a0e311c40835d0f2606edb39af86af9c92924c294879c4f4f1e7a395d396731
+  copy-back G:/My Drive/Projects/TypeECRC/cluster/e8-lr-c1/;  bind <scratch>/scratchpad/lr8c1/post-s3/bind/;  LR8C1 <scratch>/scratchpad/lr8c1/
+
+=== P  the frozen pins and where they are written
+PASS  P: the copy-back's task script tasks/levi-S3/levi-S3.wls has the pin cbd952ba...; c1-pre's original (LR8C1) and the archived copy (P/work/route2e8/lr8c1) too
+PASS  P: the byte copies of asm8-a.wls (90703e53) and check-c1.wls (ea41b5a2) used here have their pinned sha256
+PASS  P: levi-S3.wls (cbd952ba) embeds the eight Levi pins with e8-levi-3.m = f28d8e18..., e8-levi-4.m = f87586e3..., and groupSha = 4a106673... (the FULL sha256 its 'PASS  input' lines compare)
+PASS  P: levi-S3.wls prints 'PASS  input e8-levi-<i>.m' only if the full sha256 equals the pin (sha[leviFile] === leviSha[[orbit]], else Exit[2]); likewise the group file
+PASS  P: asm8-a.wls (90703e53) pins the same: levi3TaskPin = cbd952ba..., leviPins[[3]] = f28d8e18..., groupPin = 4a106673...
+PASS  P: check-c1.wls (ea41b5a2) pins the same: scriptShaX, groupShaX, leviShaX 3 -> f28d8e18..., 4 -> f87586e3...
+PASS  P: the originals have the pins: agent lr's P/work/route2e8/s0/lr/data/e8-levi-3.m (f28d8e18), e8-levi-4.m (f87586e3), the project's P/scripts/data/e8/e8-group-data.m (4a106673)
+PASS  P: the bundle's shipped copies in the copy-back have the pins (tasks/levi-S3/data/e8-levi-3.m, e8-levi-4.m, e8-group-data.m)
+PASS  P: LR8/a1 REPORT (P/work/route2e8/lr8/a1/REPORT.txt, the record of the Levi forms and the group data) writes the full f28d8e18... and 4a106673...
+
+=== B  the binding of the real Stanage outputs
+  result G:/My Drive/Projects/TypeECRC/cluster/e8-lr-c1/results/levi-S3/out/levi-S3-result.m   sha256 cd7902805ae1fd424b6b58b663323c8d8d4d915c8280c49be0006f8c1ee1cd93
+  log    G:/My Drive/Projects/TypeECRC/cluster/e8-lr-c1/logs/levi-S3.log   sha256 66eea9aa6321747fe4ec94113ea7e233e14309195da743b98ef026cdfbc126ac
+PASS  B R: the result record: orbit 3, identity True, control none, 12134 monomials, orbitTerms = expandedTerms = peakPartialTerms = 483840, swell 59082082, block 500 / maxSwell 200000 / merge 10, leviSha f28d8e18..., groupSha 4a106673..., scriptSha cbd952ba..., secondsEarlierRuns 0
+PASS  B L1: the log's script line: sha256 cbd952ba... (full) = the pin = the result's scriptSha; path = <bundle root>/tasks/levi-S3/levi-S3.wls, root .../e8-lr-c1
+PASS  B L2: the log's input lines 'PASS  input e8-levi-3.m ... (sha256 f28d8e189a2640ed...)' and 'PASS  input e8-group-data.m ... (4a1066735fd39e54...)', exactly once, = the result's leviSha/groupSha and the pins; no other input line
+PASS  B L3: the log's Levi-file lines (the form of S_3, key i; 12134 terms)
+PASS  B L4: the log's orbit line, 'difference: 0' (the only difference line) and the two 'PASS  L2:' lines for S_3, exactly once each
+PASS  B L5: the log's single 'wrote' line = its outdir + /levi-S3-result.m; outdir, datadir, ckptdir = the bundle's results/levi-S3/out, tasks/levi-S3/data, results/levi-S3/ckpt; = the copied-back file's relative path
+PASS  B L6: the log's end and mode: 7 PASS, no FAIL, SUMMARY 7 passed 0 failed, last line ALL CHECKS PASSED; no RESUMED/TEST STOP/PILOT/BUDGET/CONTROL/launcher-limit line; started from block 1; launcher and args lines: orbit 3, no control/limit/stopAfter
+PASS  B T1: same run: the log's 'S_3: 12134 monomials ... total swell 59082082 ... monomial-list hash' = the result's monomials, swell, monHash
+PASS  B T2: same run: the log's five checkpoint lines = the result's checkpoints (block, terms, MB exactly; write seconds within 0.02)
+PASS  B T3: same run: the log's block plan (304 blocks) and last block line (..12134, partial sum 483840, swell done 59082082)
+PASS  B T4: same run: the log's expansion / orbit-sum / comparison seconds = the result's values rounded to 0.1; swell, expanded and peak terms, orbit terms equal
+PASS  B T5: same run: the log's SUMMARY run time (>= the result's secondsThisRun - 0.05, within 1 s), earlier runs 0, max memory (within 1 MB)
+PASS  B T6: same run: the log header's machine and version = the result's machine and version
+PASS  B T7: same run: the log header's start time + the result's secondsThisRun = the result's date (within 2 s)
+PASS  B T8: same run: the start marker logs/levi-S3.log.started names the header's start time, the result's machine and version
+PASS  B V1: VERDICT.txt: one line VERIFIED ...; its levi-S3-result.m and logs/levi-S3.log sha256 = the files' sha256 = cd790280..., 66eea9aa...; all four tasks as expected
+PASS  B V2: the DONE marker results/levi-S3/DONE: PASSED on the result's machine, exit 0, with the files' two sha256
+PASS  B V3: results/OUTPUT-SHA256SUMS.txt lists the two files, VERDICT.txt and DONE with their sha256
+PASS  B V4: the cluster's results/check-c1.m and the desktop rerun's bind/check-rerun/check-c1.m: verified, levi-S3 PASSED with the files' two sha256, 0 failed
+PASS  B V5: the new assembly files (bind/asm/out): S3 BOUND with the same two sha256 as VERDICT.txt, statementStatus UNCONDITIONAL (exact and compact)
+PASS  B: the S_3 binding is ACCEPTED (all 20 tests)
+  INFO  lines before the launcher line in the log (wolframscript on Stanage, before the kernel starts): {Failed to open configuaration file at path: /users/<user>/.config/Wolfram/WolframScript/WolframScript.conf, Failed to open configuaration file at path: /users/<user>/.config/Wolfram/WolframScript/WolframScript.conf, Failed to open configuaration file at path: /users/<user>/.config/Wolfram/WolframScript/WolframScript.conf, Failed to open configuaration file at path: /users/<user>/.config/Wolfram/WolframScript/WolframScript.conf}
+PASS  B: (consistency) asm8-a's S_3 predicates, copied verbatim, accept the real pair, as in the run of record logs/asm8-a-bundle-S3.log
+
+=== K  controls: altered copies (bind/controls) and the real control runs; each must be rejected by the targeted test
+PASS  CONTROL detected: K01: the log's script sha256 replaced by another sha256 (the S_4 Levi pin)  [rejected by L1, V1, V2, V3, V4, V5; targeted L1]
+PASS  CONTROL detected: K02: the log's e8-levi-3.m input line replaced by the e8-levi-4.m line (as in v-final's MOCK)  [rejected by L2, V1, V2, V3, V4, V5; targeted L2]
+PASS  CONTROL detected: K03: the log's group-data input line removed  [rejected by L2, L6, V1, V2, V3, V4, V5; targeted L2]
+PASS  CONTROL detected: K04: the first PASS L2 line turned into FAIL  [rejected by L4, L6, V1, V2, V3, V4, V5; targeted L4, L6]
+PASS  CONTROL detected: K05: the second PASS L2 line removed  [rejected by L4, L6, V1, V2, V3, V4, V5; targeted L4, L6]
+PASS  CONTROL detected: K06: the 'wrote' line naming the S_3 CONTROL result (results/levi-S3-ctl/out/levi-S3-result-CONTROL.m)  [rejected by L5, V1, V2, V3, V4, V5; targeted L5]
+PASS  CONTROL detected: K07: the 'wrote' line removed  [rejected by L5, V1, V2, V3, V4, V5; targeted L5]
+PASS  CONTROL detected: K08: a RESUMED line inserted (a resumed run would carry checkpoint data of an earlier run)  [rejected by L6, V1, V2, V3, V4, V5; targeted L6]
+PASS  CONTROL detected: K09: one checkpoint line's term count changed (166075 -> 166076)  [rejected by T2, V1, V2, V3, V4, V5; targeted T2]
+PASS  CONTROL detected: K10: the log header's machine changed (node140 -> node144)  [rejected by T6, V1, V2, V3, V4, V5; targeted T6]
+PASS  CONTROL detected: K11: the log's monomial-list hash changed in one hex digit  [rejected by T1, V1, V2, V3, V4, V5; targeted T1]
+PASS  CONTROL detected: K12: the log's expansion seconds changed (1495.6 -> 1499.6)  [rejected by T4, V1, V2, V3, V4, V5; targeted T4]
+PASS  K13 (setup): the log copy differs from logs/levi-S3.log in exactly one byte
+PASS  CONTROL detected: K13: a log copy with ONE byte changed in a progress line (only the sha256 binding can see it)  [rejected by V1, V2, V3, V4, V5; targeted V1, V2, V3, V4, V5]
+PASS  K13 (setup): on that copy every record, line and same-run test (R, L1-L6, T1-T8) still holds
+PASS  CONTROL detected: K14: the result's secondsThisRun + 30 s  [rejected by T5, T7, V1, V2, V3, V4, V5; targeted T5, T7]
+PASS  CONTROL detected: K15: the result's first checkpoint write time 1.31 -> 1.38 s  [rejected by T2, V1, V2, V3, V4, V5; targeted T2]
+PASS  CONTROL detected: K16: the result's machine node140 -> node144  [rejected by T6, T8, V1, V2, V3, V4, V5; targeted T6, T8, V2]
+PASS  CONTROL detected: K17: the result's leviSha set to the S_4 Levi pin  [rejected by R, L2, V1, V2, V3, V4, V5; targeted R, L2]
+PASS  K18 (setup): the result copy differs from levi-S3-result.m in exactly one byte (the p of 'proof' in its note), and every field but the note is the same
+PASS  CONTROL detected: K18: the result rewritten with ONE byte changed in its note (only the sha256 binding can see it)  [rejected by V1, V2, V3, V4, V5; targeted V1, V2, V3, V4, V5]
+PASS  K18 (setup): on that copy every record, line and same-run test (R, L1-L6, T1-T8) still holds
+PASS  CONTROL detected: K19: the real S_3 CONTROL log (levi-S3-ctl.log) with the real S_3 result  [rejected by L1, L4, L5, L6, T2, T3, T4, T5, T6, T7, T8, V1, V2, V3, V4, V5; targeted L4, L6, T2]
+PASS  CONTROL detected: K20: the real S_3 log with the real S_3 CONTROL result  [rejected by R, L5, T2, T4, T5, T6, T7, T8, V1, V2, V3, V4, V5; targeted R, T2]
+PASS  CONTROL detected: K21: the real levi-S4 log and result (a genuine passing pair of the same script, orbit 4)  [rejected by R, L1, L2, L3, L4, L5, L6, T1, T2, T3, T4, T8, V1, V2, V3, V4, V5; targeted R, L2, L4, T1]
+  v-final's MOCK: <scratch>/scratchpad/lr8c1/v-final/mock/MOCK-NOT-A-RESULT/levi-S3-result.m (dc404206b46be7f8...), <scratch>/scratchpad/lr8c1/v-final/mock/MOCK-NOT-A-RESULT/levi-S3.log (390f4907676e0b88...)
+PASS  K22 (F2 reproduced): asm8-a's S_3 predicates (verbatim) ACCEPT v-final's MOCK (S_4 header and input lines with the S_3 L2 lines)
+PASS  CONTROL detected: K22: v-final's MOCK is REJECTED by this binder (F2 closed)  [rejected by L1, L2, L3, L5, L6, T1, T2, T3, T4, T8, V1, V2, V3, V4, V5; targeted L2, T1, T2]
+PASS  CONTROL detected: K23: VERDICT.txt with the result sha256's last hex digit changed  [rejected by V1, V3, V5; targeted V1]
+PASS  CONTROL detected: K24: VERDICT.txt with the log sha256 replaced by that of levi-S3-ctl.log  [rejected by V1, V3, V5; targeted V1]
+PASS  CONTROL detected: K25: VERDICT.txt saying NOT VERIFIED  [rejected by V1, V3; targeted V1]
+PASS  CONTROL detected: K26: the DONE marker saying FAILED  [rejected by V2, V3; targeted V2]
+PASS  CONTROL detected: K27: the assembly file with the S3 record's resultSha256 of the CONTROL result  [rejected by V5; targeted V5]
+PASS  CONTROL detected: K28: the assembly file with the S3 status PENDING (the local file of record)  [rejected by V5; targeted V5]
+  control files: 23 in <scratch>/scratchpad/lr8c1/post-s3/bind/controls/
+
+=== SUMMARY
+  checks: 64 passed, 0 failed;  controls: 28 of 28 detected;  run time 4.9 s
+S_3 BINDING ESTABLISHED: H1(i = 3) DISCHARGED (levi-S3-result.m cd7902805ae1fd424b6b58b663323c8d8d4d915c8280c49be0006f8c1ee1cd93, logs/levi-S3.log 66eea9aa6321747fe4ec94113ea7e233e14309195da743b98ef026cdfbc126ac)
+ALL CHECKS PASSED

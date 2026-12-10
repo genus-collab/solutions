@@ -1,0 +1,12 @@
+@@@ OLD the bundle directory of the production run is the packaged copy of its inputs
+Global`$TCRoot = With[{e = tcNorm[Environment["TC_ROOT"]], s = tcNorm[If[Length[$ScriptCommandLine] >= 1, DirectoryName[First[$ScriptCommandLine]], ""]]},
+   Which[tcOK[e], e, tcOK[s], s, True, $Failed]];
+@@@ NEW
+Global`$TCRoot = Global`pkgSP <> "/route2/prod/e6-thimble-prod-v2";   (* package: in/ = the bundle's inputs, data/e6-ray-periods.m = the main run's assembled periods *)
+If[! tcOK[$TCRoot], $TCRoot = $Failed];
+@@@ END
+@@@ OLD the fit result is written to the output folder
+  tcData["e6-fit" <> If[synth, "-" <> src, ""] <> ".m"]];
+@@@ NEW
+  Global`pkgPrep[tcData["e6-fit" <> If[synth, "-" <> src, ""] <> ".m"]]];
+@@@ END

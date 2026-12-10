@@ -1,0 +1,36 @@
+[tc-launch] running verify-E6-mu3.wls with args {} under a hard limit of 900 s
+verify-E6-mu3.wls   Sat 19 Sep 2026 19:12:37
+
+=== S1  weights, heights, the involution   [t = 1.6 s]
+PASS  orbit sizes (27, 216, 720, 216, 27, 72); the weights of W(omega_1) sum to 0
+PASS  heights of the fundamental weights f(omega_i) = (8, 15, 21, 15, 8, 11), all positive; f(alpha_i) = 1
+PASS  -W(omega_i) = W(omega_{i*}) with i* = (5, 4, 3, 2, 1, 6), so Y(-X) = Ybar(X), Ybar = (Y5, Y4, Y3, Y2, Y1, Y6)
+  heights on W(omega_1), decreasing: {8, 7, 6, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 0, -1, -1, -2, -2, -3, -3, -4, -4, -5, -6, -7, -8}
+  degree bounds B_m (m = 0..13): {0, 8, 15, 21, 26, 30, 34, 37, 40, 42, 44, 45, 46, 46};  basis sizes: {1, 3, 6, 12, 23, 33, 50, 61, 86, 98, 109, 121, 134, 134}
+
+=== S2  e_m(Y) for m <= 13 from exact evaluations, with certified unisolvence   [t = 5.7 s]
+  179 rational torus points evaluated
+  {m, basis size, rank mod p, exact agreement at all 174 points}: {{0, 1, 1, True}, {1, 3, 3, True}, {2, 6, 6, True}, {3, 12, 12, True}, {4, 23, 23, True}, {5, 33, 33, True}, {6, 50, 50, True}, {7, 61, 61, True}, {8, 86, 86, True}, {9, 98, 98, True}, {10, 109, 109, True}, {11, 121, 121, True}, {12, 134, 134, True}, {13, 134, 134, True}}
+PASS  for every m <= 13 the evaluation matrix has full column rank modulo p (so over Q) and the integer candidate agrees exactly with e_m at every point; hence the candidate IS e_m(Y)
+PASS  sanity: e_0 = 1, e_1 = Y1 (the 27 is minuscule), and Y3 first occurs in e_3
+  e_2 = Y2 + 5*Y5;  e_3 = -63 + Y3 + 4*Y1*Y5 - 9*Y6
+
+=== S3  Q(mu; Y) in full, and an independent check at fresh points   [t = 19.700000000000003 s]
+  Q as a polynomial: 478 monomials; degree in Y3: 2
+PASS  at 5 fresh torus points (not used in S2) Q(mu; Y(s)) equals prod (x_omega - mu) exactly, as polynomials in mu (this also tests the rule e_m = e_{27-m}(Ybar))
+PASS  CONTROL: with e_m = e_{27-m}(Y) (no bar) the fresh-point check fails
+
+=== S4  the identity dQ/dY_3 = -mu^3 Q^[1]   [t = 19.8 s]
+PASS  the polynomial Q^[1] of rmk:E6curve (c_0..c_10 and c_{21-k}(Y) = -c_k(Ybar)) coincides with the one used in the e6lg scripts
+PASS  THE IDENTITY: dQ/dY_3 + mu^3 Q^[1] = 0 as a polynomial in (mu, Y1, ..., Y6)
+PASS  Q is quadratic in Y3 with d^2Q/dY_3^2 = 2 mu^9 (mu^3 - 1)^3
+PASS  CONSEQUENCE: Q(Y3 -> Y3 - Lambda) = Q + Lambda mu^3 Q^[1] + Lambda^2 mu^9 (mu^3 - 1)^3, i.e. the curve eq:E6P is the shifted curve
+PASS  cross-check with lem:E6OP: at Y = (0,0,-6,0,0,-8), Q = (1-mu^3)^3 (1+mu^6)(1+mu^12) and Q^[1] = (1-mu^3)^5 (1+mu^3+mu^6)
+PASS  CONTROL: the expansion printed in the reference (no factor mu^3): dQ/dY_3 + Q^[1] != 0
+PASS  CONTROL: with c_6 perturbed (2 Y3 -> 3 Y3) the identity fails
+PASS  CONTROL: with the degree bound B_6 - 1 the exact evaluation fit for e_6 fails (the bound is needed)
+
+=== SUMMARY   [t = 19.900000000000002 s]
+  checks: 15 passed, 0 failed;  run time 20.1 s
+  messages: 0 {}
+ALL CHECKS PASSED

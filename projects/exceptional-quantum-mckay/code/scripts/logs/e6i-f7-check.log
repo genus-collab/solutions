@@ -1,0 +1,171 @@
+[tc-launch] running f7-check.wls with args {} under a hard limit of 900 s
+[pkg] e6-iritani package: script G:/My Drive/Projects/TypeECRC/scripts/e6-iritani/route2/links/F7/f7-check.wls; inputs G:/My Drive/Projects/TypeECRC/scripts/e6-iritani/data; outputs G:/My Drive/Projects/TypeECRC/scripts/out/e6-iritani
+f7-check.wls  Fri 2 Oct 2026 16:53:51  13.0.0 for Microsoft Windows (64-bit) (December 3, 2021)
+PASS  rational bounds of pi used throughout: 3141592653589793/10^15 < pi < 3141592653589794/10^15
+  input hashes: start.m 6d0876d118284d4267a6d70d1f6e21be928ddffc0155e6635e2fe62c2f99894b;  e6-def.wl dc2c1b61fd88e527d610d5b153a7b4dd7ead83a72501a4baab1672a0822fae22;  bounds e2788011242aaa09b2a54d491903658c27c990da1fe99f7e6dbd7149cde1e58f
+
+=== A  Part B (a) <-> stage 1 (b): the branch of Lambda^h on ray k   [11.5 s]
+PASS  A1  (-1)^k (mu^6 + mu^-6) = 2 cosh 6u for mu = e^{i pi k/6} e^u, k = 0..11 (symbolic identity)
+PASS  A1' Part B's code integrates Exp[I Pi h k] Exp[h (lg0 + Log[(-1)^k L/(2 Cosh[6 uu])])], lg0 = log(2 cosh 6u) (code reading, e6lg-rays.wls)
+PASS  A2  detour radius 1/20: 6/20 < pi/2 (rational bound) and Cos[6/20] > 0, so no 2 pi i is added on the arc
+PASS  A3  route2-op.m: <beta, v> recomputed (beta.Cart.v) = recorded pairings, m_beta recomputed (-<omega_-, beta>) = recorded m, on all 12 rays
+PASS  A3' route2-op.m records the branch 'Im log Lambda = pi k on the path from (-1)^k 2 to (-1)^k infinity (t = 0)' on all 12 rays, Lambda0 = (-1)^k 2
+PASS  A4  Pi_k(0) = sum_beta m_beta T_beta(0) exactly for k = 0..11 (symbolic in h; sum m_beta <beta,v> = 2 on every ray), both sides carrying e^{i pi h k}  [sum m<beta,v> = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}]
+PASS  A5  1-jets: d/dtau e^{h(log rho + i pi k)} = h e^{i pi (h-1) k} rho^{h-1} d((-1)^k rho)/dtau for k = 0..11 (Part B's factor e^{i pi (h-1) k})
+PASS  CONTROL detected: A-ctl ray 0: Part B's branch shifted by one lift (e^{i pi h (k+2)}) no longer equals the stage-1 decomposition (ratio q^2)
+PASS  CONTROL detected: A-ctl ray 3: Part B's branch shifted by one lift (e^{i pi h (k+2)}) no longer equals the stage-1 decomposition (ratio q^2)
+PASS  CONTROL detected: A-ctl ray 5: Part B's branch shifted by one lift (e^{i pi h (k+2)}) no longer equals the stage-1 decomposition (ratio q^2)
+
+=== B  stage 1 (b) <-> classes (c): the levels k0, the start lifts nb and the powers of Q in R   [12.4 s]
+PASS  B1  R of the task (rows rays 0..6, columns 1, 1', 1'', 3, 2, 2', 2'') = e6lr-target.m's R = the classes' R; det R = 2 Q^18
+PASS  B2  every nonzero entry of R is +-Q^(k - k0(b)) (k = ray, k0 = 1 for 2, 2', 2'', 0 for 1, 1', 1'', 3)  [exponents {{None, 0, 0, None, None, None, None}, {None, None, None, None, None, 0, None}, {None, None, 2, 2, None, None, None}, {None, None, None, None, 2, None, None}, {4, None, 4, None, None, None, None}, {None, None, None, None, None, None, 4}, {6, None, None, 6, None, None, None}}]
+PASS  B2' every nonzero R_{k,b}: label b belongs to ray k's cluster (route2-op.m labels of ray k; Lambda0 = (-1)^k 2)
+PASS  B3  classes code (e6classes-fix3.wl): ell_j(t0) = Log u_j(t0) principal, continued; nb_j = the lift with ell_j + 2 pi i nb_j = i pi k0 + Log((-1)^k0 u_j(t0)); level-k start nb + (k-k0)/2 (code reading)
+PASS  B4  lemma: Log u - Log(-u) = i pi sign(Im u) for Im u != 0 (FullSimplify under Im u > 0 and Im u < 0)
+PASS  B5  tracker strings (e6-def.wl): labels, k0 = (1,1,1,0,0,0,0) and nStart = (0,1,1,0,0,0,0) = the classes' k0 and nb
+PASS  B6  CERTIFIED level identity k0 - sigma_b - 2 nb_b = 0 for all seven labels (sigma from start.m = {1, -1, -1, 0, 0, 0, 0})
+PASS  B7  numerical sanity (track5.m, the classes' input at t0): t0 = first step = 1/1000; sign Im u_j(t0) = sigma for 2, 2'', 2'; the classes' nb formula on these values gives (0,1,1,0,0,0,0)
+PASS  CONTROL detected: B-ctl 2: its branch shifted by one lift (sigma -> sigma + 2, i.e. ell -> ell + 2 pi i at t -> 0+) breaks the level identity
+PASS  CONTROL detected: B-ctl 2'': its branch shifted by one lift (sigma -> sigma + 2, i.e. ell -> ell + 2 pi i at t -> 0+) breaks the level identity
+PASS  CONTROL detected: B-ctl 2': its branch shifted by one lift (sigma -> sigma + 2, i.e. ell -> ell + 2 pi i at t -> 0+) breaks the level identity
+PASS  CONTROL detected: B-ctl 1: its branch shifted by one lift (sigma -> sigma + 2, i.e. ell -> ell + 2 pi i at t -> 0+) breaks the level identity
+PASS  CONTROL detected: B-ctl 1': its branch shifted by one lift (sigma -> sigma + 2, i.e. ell -> ell + 2 pi i at t -> 0+) breaks the level identity
+PASS  CONTROL detected: B-ctl 1'': its branch shifted by one lift (sigma -> sigma + 2, i.e. ell -> ell + 2 pi i at t -> 0+) breaks the level identity
+PASS  CONTROL detected: B-ctl 3: its branch shifted by one lift (sigma -> sigma + 2, i.e. ell -> ell + 2 pi i at t -> 0+) breaks the level identity
+PASS  CONTROL detected: B-ctl 2'': nb = 0 instead of 1 (the canonical start one lift low) breaks the level identity
+
+=== C  classes (c) <-> certified start (d): principal branch at t0 = 1/1000   [16.8 s]
+PASS  C1  start.m: R = 1/500, decided (0, R/2] = (0, 1/1000], ok, 50 checks / 0 failed
+PASS  C1' start-theory.m: ok, labels identified (part B), 25 / 0, bound to this start.m (sha256)
+PASS  C1'' assembly.m: certified, range (0, 6], first piece {0, 1/1000, start}, next piece starts at 1/1000, theory bound to the same start.m
+PASS  C2  the certified start formula ell_b = log|L0| + i pi sigma_b + F_b, F_b = Log(1 + R s V_b/L0), sigma_b = certified sign of Im V_b (code reading, vtrack-start.wls)
+PASS  C2' the start log certifies the sign of Im V for 2, 2'', 2' on [0, R/2] and the level condition for all 7 strings (7 + 3 PASS lines, no FAIL)
+PASS  C3  EXACT: the certified ell_b(1/1000) balls have Im in (pi/2, pi) for sigma = +1 (2), in (-pi, -pi/2) for sigma = -1 (2'', 2'), in (-pi/2, pi/2) for sigma = 0: Im ell_b in (-pi, pi), the PRINCIPAL Log u_b(1/1000)  [{{"2", 1, {3.13704978850826114625343069792800154618`12., 3.13704978850826114625343069792800154618`12.}}, {"2''", -1, {-3.13244891168764466587683141404285200619`12., -3.13244891168764466587683141404285200619`12.}}, {"2'", -1, {-3.12518111747866967843395889298040808343`12., -3.12518111747866967843395889298040808343`12.}}, {"1", 0, {-0.18573672134172637670936841032004883511`12., -0.18573672134172637670936841032004883511`12.}}, {"1'", 0, {0.03599207315515666870015433479944278686`12., 0.03599207315515666870015433479944278686`12.}}, {"1''", 0, {0.01452904080380469498018816351240275597`12., 0.01452904080380469498018816351240275597`12.}}, {"3", 0, {0.00572870031574138244078221993754517849`12., 0.00572870031574138244078221993754517849`12.}}}]
+PASS  C4  EXACT: Im(ell_b(1/1000) + 2 pi i nb) - pi k0 in (-pi/2, pi/2) for all seven labels: the canonical start lies on the level-k0 strip (Part B's ray k0)
+PASS  C5  numerical sanity: the classes' principal logs Log u_j(t0) (track5.m, about 18 digits) lie within 1e-12 of the certified centres, each nearest its own label  [max dev          -36
+6.92 ž 10]
+PASS  C6  the labels are the same objects on both sides: track5's wall roots and m (the classes' critical points) = the tracker's VTDefWalls (start-theory part B identifies the certified roots by these walls)
+PASS  CONTROL detected: C-ctl 2: its certified ball shifted by +2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 2: its certified ball shifted by -2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 2'': its certified ball shifted by +2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 2'': its certified ball shifted by -2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 2': its certified ball shifted by +2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 2': its certified ball shifted by -2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 1: its certified ball shifted by +2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 1: its certified ball shifted by -2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 1': its certified ball shifted by +2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 1': its certified ball shifted by -2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 1'': its certified ball shifted by +2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 1'': its certified ball shifted by -2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 3: its certified ball shifted by +2 pi i (one lift) fails the principal-branch test
+PASS  CONTROL detected: C-ctl 3: its certified ball shifted by -2 pi i (one lift) fails the principal-branch test
+
+=== D  certificate link (d) <-> items 1-4 (e): N, kappa_p, the J-basis and the corner convention   [18.4 s]
+PASS  D1  assembly link: t1 = 5, the end balls and the start balls ACCEPTED (own, others, lift) for all seven labels
+PASS  D1' assembly log: bounds file sha256 e2788011... (= my copy), liftN = (3, 2, 2, 0, 3, 3, 3), last line CERTIFIED: (0, 6]
+PASS  D2  bounds labels = tracker labels; liftN = (3, 2, 2, 0, 3, 3, 3) = the task's N = obsN of item 3 (global-lib.wl) = trop's obstacle lifts N_j
+PASS  D3  item 4's corner of each label = trop's corner (kv equal): 2 p6, 2'' E1^E2, 2' E4^E5, 1 C+, 1' p5, 1'' p1, 3 C-
+PASS  D3' item 1's global root a_b and m of each label (trop dictionary) = the tracker's VTDefWalls: the same seven labels
+PASS  D4  EXACT: level(p) = kv_p.dd and phase(p) = Im <kv_p, xi> = -2 pi (kv_p.marks)/24 for all seven corners (so level t + i phase = kv_p.x(t), the log of kappa_p)  [<|"C-" -> (-11*Pi)/3, "C+" -> (-11*Pi)/3, "E12" -> (-23*Pi)/6, "E45" -> (-23*Pi)/6, "p1" -> -4*Pi, "p6" -> (-23*Pi)/6, "p5" -> -4*Pi|>]
+PASS  D5  item 4's log lambda* = trop's log lambda*_can (A1: -log 4 + i pi, Im = pi; A2: log(4/27); C-+: 2 Log(1 -+ r)), and exp of it = lambda* (= trop's lambdaStar)
+PASS  D5' the canonical local logs are PRINCIPAL: log lambda*_can = Log lambda* exactly at the A1 corners (Im = pi) and the A2 corners (Im = 0) -- item 2's K_A1, K_A2 use lift 0 = this value
+PASS  D6  EXACT: Part K's J-basis exponents (e6lg-fix.m) lambda_p = 2 kv_p for P1..P5 and lambda_C = 2 kv_C; (h/2) <lambda_p, xi> = i h phase(p): kappa_p^h = e^{h kv_p.x} = J_p/z as entire functions of X (no branch choice)
+PASS  D7  EXACT: trop's start lifts N_b (conventions.md section 5) = N_j + nb = (3,2,2,0,3,3,3) + (0,1,1,0,0,0,0) = (3,3,3,0,3,3,3)
+PASS  D8  EXACT: every vertex j:n of the seven strings (target-c, t = 10, 15, 20) has q-exponent e = 2(n + N_j) + a (a = 1 at A1 levels 39, 40, 42; 0 at A2 and C), and every start e = 2(N_j + nb) + a, with the CERTIFIED N_j: the geometry table is in the certificate's labelling  [{"2" -> 7, "2''" -> 7, "2'" -> 7, "1" -> 0, "1'" -> 6, "1''" -> 6, "3" -> 6}]
+PASS  D9  item 3 re-derived (global-lib.wl deriveRow) with obsN = the certified N, start lifts N_j + nb and eps = +1: all seven strings parse (every start and vertex lift consistent) and C = item 3's C_derived = C_target (49 entries)
+PASS  D10 the 1' correction is a sign, not a branch: with trop's eps(1') = -1 the 1' row is exactly -C (no power of q changes)
+PASS  CONTROL detected: D-ctl 2: its link lift N_j + 1 (one extra lift) contradicts the exponents of the geometry table (D8 fails)  [item 3 refuses: {"vertex lift", "1''", {"1:-1", "2", 42, "p6", 5, -1}, 2}]
+PASS  CONTROL detected: D-ctl 2'': its link lift N_j + 1 (one extra lift) contradicts the exponents of the geometry table (D8 fails)  [item 3 accepts the strings but C changes in rows {"2''"}]
+PASS  CONTROL detected: D-ctl 2': its link lift N_j + 1 (one extra lift) contradicts the exponents of the geometry table (D8 fails)  [item 3 accepts the strings but C changes in rows {"2'"}]
+PASS  CONTROL detected: D-ctl 1: its link lift N_j + 1 (one extra lift) contradicts the exponents of the geometry table (D8 fails)  [item 3 refuses: {"vertex lift", "1'", {"4:2", "1", 38, "C", 4, 1}, 2}]
+PASS  CONTROL detected: D-ctl 1': its link lift N_j + 1 (one extra lift) contradicts the exponents of the geometry table (D8 fails)  [item 3 refuses: {"vertex lift", "1", {"5:-2", "1'", 46, "p5", 2, 1}, 1}]
+PASS  CONTROL detected: D-ctl 1'': its link lift N_j + 1 (one extra lift) contradicts the exponents of the geometry table (D8 fails)  [item 3 accepts the strings but C changes in rows {"1''"}]
+PASS  CONTROL detected: D-ctl 3: its link lift N_j + 1 (one extra lift) contradicts the exponents of the geometry table (D8 fails)  [item 3 accepts the strings but C changes in rows {"3"}]
+PASS  CONTROL detected: D-ctl' 2: its start lift N_b + 1 alone is refused (start lift != n + N_j)  [{"start lift", "2", {1, 0}, 4}]
+PASS  CONTROL detected: D-ctl' 2'': its start lift N_b + 1 alone is refused (start lift != n + N_j)  [{"start lift", "2''", {2, 1}, 4}]
+PASS  CONTROL detected: D-ctl' 2': its start lift N_b + 1 alone is refused (start lift != n + N_j)  [{"start lift", "2'", {3, 1}, 4}]
+PASS  CONTROL detected: D-ctl' 1: its start lift N_b + 1 alone is refused (start lift != n + N_j)  [{"start lift", "1", {4, 0}, 1}]
+PASS  CONTROL detected: D-ctl' 1': its start lift N_b + 1 alone is refused (start lift != n + N_j)  [{"start lift", "1'", {5, 0}, 4}]
+PASS  CONTROL detected: D-ctl' 1'': its start lift N_b + 1 alone is refused (start lift != n + N_j)  [{"start lift", "1''", {6, 0}, 4}]
+PASS  CONTROL detected: D-ctl' 3: its start lift N_b + 1 alone is refused (start lift != n + N_j)  [{"start lift", "3", {7, 0}, 4}]
+
+=== E  end to end: A^{-1} = R(Q) M(h) against Part K's closed form, and the q-power bookkeeping of single rays   [30.3 s]
+PASS  E1  M(C) built from item 3's C (M_bp = C g_p/z, z M_b,1C = 2 C_W H_{-1-h} + pi C_R, M_b,omega = C_W) = e6lr-target.m's M
+PASS  E2  EXACT (symbolic in q, h, z): R(Q) . M(C_derived) = A^{-1}_pred(B) of Part K (e6lg-apred2.m), all 49 entries
+PASS  E2' non-vacuity: R . M differs from labelling A's closed form (rows {1, 2, 4, 5})
+  ray 3 = Q^2 T[2] (R row 3).  T[2]'s p6 column (level 42) from item 3's pieces:
+     start at p6, inward, local lift N = 3 = N_2 + nb = 3 + 0:  eps q^{2N} (1 + q^2) = q^6 + q^8
+     cross(regular) up in gap 3: -q^6
+     cross(1/t) down in gap 2: -q^4
+     cross(regular) up in gap 2: q^4
+     cross(1/t) down in gap 1: q^2
+     cross(1/t) up in gap 1: 0
+     sum = q^2 + q^8;  times R_{3,2} = Q^(3-1) = Q^2:  q^4 + q^10;  Part K: q^4 + q^10
+     the absolute local lift of ray 3's start at p6: (k - k0)/2 + nb + N_2 = 1 + 0 + 3 = 4  ->  q^8 = Q^2 q^6
+PASS  E3  ray 3 end to end: R_{3,2} = Q^2, T[2]'s p6 coefficient = q^6 (1 + q^2) + (level-42 passages) = q^2 + q^8, product q^4 + q^10 = Part K's A^{-1}(ray 3, p6); the whole row 3 = Q^2 C[T2] = Part K's row 3 (LP, LW, LR)
+  ray 1 = T[2'] (Q^0; level 1 = k0): start lift N = 3 = N_2' + nb = 2 + 1;  ray 5 = Q^4 T[2'']: start lift 3 = 2 + 1, absolute (5-1)/2 + 1 + 2 = 5 -> q^10 = Q^4 q^6
+PASS  E4  rays 1 and 5: their thimbles' start lifts are N_j + nb = 3 (nb = 1 from the certified sigma = -1), and Q^(k - k0) = 1, Q^4
+PASS  CONTROL detected: E-ctl M-side 1 +1 lift: R . M != A^{-1}_pred(B); wrong power q^2 in rows {4, 6}
+PASS  CONTROL detected: E-ctl R-side 1 +1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 1 +1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 1 -1 lift: R . M != A^{-1}_pred(B); wrong power q^-2 in rows {4, 6}
+PASS  CONTROL detected: E-ctl R-side 1 -1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 1 -1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 1' +1 lift: R . M != A^{-1}_pred(B); wrong power q^2 in rows {0}
+PASS  CONTROL detected: E-ctl R-side 1' +1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 1' +1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 1' -1 lift: R . M != A^{-1}_pred(B); wrong power q^-2 in rows {0}
+PASS  CONTROL detected: E-ctl R-side 1' -1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 1' -1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 1'' +1 lift: R . M != A^{-1}_pred(B); wrong power q^2 in rows {0, 2, 4}
+PASS  CONTROL detected: E-ctl R-side 1'' +1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 1'' +1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 1'' -1 lift: R . M != A^{-1}_pred(B); wrong power q^-2 in rows {0, 2, 4}
+PASS  CONTROL detected: E-ctl R-side 1'' -1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 1'' -1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 3 +1 lift: R . M != A^{-1}_pred(B); wrong power q^2 in rows {2, 6}
+PASS  CONTROL detected: E-ctl R-side 3 +1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 3 +1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 3 -1 lift: R . M != A^{-1}_pred(B); wrong power q^-2 in rows {2, 6}
+PASS  CONTROL detected: E-ctl R-side 3 -1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 3 -1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 2 +1 lift: R . M != A^{-1}_pred(B); wrong power q^2 in rows {3}
+PASS  CONTROL detected: E-ctl R-side 2 +1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 2 +1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 2 -1 lift: R . M != A^{-1}_pred(B); wrong power q^-2 in rows {3}
+PASS  CONTROL detected: E-ctl R-side 2 -1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 2 -1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 2' +1 lift: R . M != A^{-1}_pred(B); wrong power q^2 in rows {1}
+PASS  CONTROL detected: E-ctl R-side 2' +1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 2' +1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 2' -1 lift: R . M != A^{-1}_pred(B); wrong power q^-2 in rows {1}
+PASS  CONTROL detected: E-ctl R-side 2' -1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 2' -1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 2'' +1 lift: R . M != A^{-1}_pred(B); wrong power q^2 in rows {5}
+PASS  CONTROL detected: E-ctl R-side 2'' +1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 2'' +1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl M-side 2'' -1 lift: R . M != A^{-1}_pred(B); wrong power q^-2 in rows {5}
+PASS  CONTROL detected: E-ctl R-side 2'' -1 lift: wrong power of Q in R's column, R . M != A^{-1}_pred(B)
+PASS  E-inv 2'' -1: the SAME shift on both sides (R column times Q^-2s, M row times q^2s) gives R . M = A^{-1}_pred(B) again (a consistent relabelling is invisible)
+PASS  CONTROL detected: E-ctl start-only 1 N +1: wrong power of q in A^{-1}, rows {4, 6}
+PASS  CONTROL detected: E-ctl start-only 1 N -1: wrong power of q in A^{-1}, rows {4, 6}
+PASS  CONTROL detected: E-ctl start-only 1' N +1: wrong power of q in A^{-1}, rows {0}
+PASS  CONTROL detected: E-ctl start-only 1' N -1: wrong power of q in A^{-1}, rows {0}
+PASS  CONTROL detected: E-ctl start-only 1'' N +1: wrong power of q in A^{-1}, rows {0, 2, 4}
+PASS  CONTROL detected: E-ctl start-only 1'' N -1: wrong power of q in A^{-1}, rows {0, 2, 4}
+PASS  CONTROL detected: E-ctl start-only 3 N +1: wrong power of q in A^{-1}, rows {2, 6}
+PASS  CONTROL detected: E-ctl start-only 3 N -1: wrong power of q in A^{-1}, rows {2, 6}
+PASS  CONTROL detected: E-ctl start-only 2 N +1: wrong power of q in A^{-1}, rows {3}
+PASS  CONTROL detected: E-ctl start-only 2 N -1: wrong power of q in A^{-1}, rows {3}
+PASS  CONTROL detected: E-ctl start-only 2' N +1: wrong power of q in A^{-1}, rows {1}
+PASS  CONTROL detected: E-ctl start-only 2' N -1: wrong power of q in A^{-1}, rows {1}
+PASS  CONTROL detected: E-ctl start-only 2'' N +1: wrong power of q in A^{-1}, rows {5}
+PASS  CONTROL detected: E-ctl start-only 2'' N -1: wrong power of q in A^{-1}, rows {5}
+PASS  CONTROL detected: E-ctl plateau log +1 lift (K_C+- -> K_C+- + 4 pi i): the 1_C column of A^{-1} no longer matches Part K, rows {0, 1, 2, 3, 4, 5, 6}
+PASS  CONTROL detected: E-ctl plateau log -1 lift (K_C+- -> K_C+- - 4 pi i): the 1_C column of A^{-1} no longer matches Part K, rows {0, 1, 2, 3, 4, 5, 6}
+  example: N_2 = 4 at the start of T[2] would give A^{-1}(ray 3, p6) coefficient q^4 - q^8 + q^10 + q^12 instead of q^4 + q^10
+
+=== SUMMARY   [32. s]
+[pkg] write -> G:/My Drive/Projects/TypeECRC/scripts/out/e6-iritani/route2/links/F7/data/f7-results.m
+  checks: 140 passed, 0 failed;  controls: 83 of 83 detected;  32.4 s
+ALL CHECKS PASSED

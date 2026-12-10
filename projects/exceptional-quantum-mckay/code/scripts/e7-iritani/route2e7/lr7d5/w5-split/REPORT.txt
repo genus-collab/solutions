@@ -1,0 +1,266 @@
+REPORT w5-split -- E7 LARGE RADIUS, WORKFLOW 5 (STAGE D PART 2), TASK D4: STEPS 2-4 OF THE EXACT SPLITTING, WITH THE BAND
+(the E7 analogue of lem:E6Isplit of sec16-08-bounds.tex: one piece, assembly, telescoping)                    agent w5-split, 8 Oct 2026
+==========================================================================================================================================
+Folder: E7D5/w5-split, E7D5 = <scratch>/
+scratchpad/e7lr5.  Nothing was written, moved or deleted under the project folder.  The only program run under it is the runner
+work/e6i/run-wl-par.sh (limits 300 and 540 s, one kernel at a time; the longest run took 21 s).  brk.pl is a byte copy of w5-rep/brk.pl.
+Notation as BRIEF.txt, LR7/b, w5-rep: t >= 8, h = 2/z (nu = 1), q = e^{i pi h}, ell = log Lambda, L = Re ell/t, Y = Im ell/pi; kappa_p^h =
+e^{h <varpi_p, X>}; G1, G2, G3 the Gamma factors of the A1, A2, A3 corners; regions 0..7 = C, E2&E1, E4&E5, p1, p7, E5&E6, band, p6; lines
+0..6 = S0, S1, S2, S3, S4, 113, 116 (line j separates region j below from region j + 1 above); split sets S in W* (w5-rep 2.1):
+S0 in [102 + 1/4, 102 + 7/12], S1 in (103, 103 + 11/16], S2 in (104, 105 - 1/4], S3 in (105, 107 - 1/4], S4 in (107, 110 - 1/4].
+
+==========================================================================================================================================
+0. VERDICT: DONE
+==========================================================================================================================================
+ Steps 2-4 of the E7 lem:E6Isplit are proved, with the band [113, 116] as a region without a corner, for every t >= 8, every S in W*
+ and -1/3 < Re h < 0, under the inputs of section 1 (Step 1 and MAJOR-1 of w5-rep, the exact charts of LR7D4, the corner integrals of
+ LR7/a2, the bookkeeping of LR7/b, Lemma TAILS of w5-rest).  The result (LEMMA SPLIT-E7, section 3) is
+        Rem_b(t; h) = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b            for every row b in (1, 1', 2, 2', 2'', 3, 3', 4),
+ the sums running over the 380 pieces and the 372 crossings of the eight representatives.  E7-specific points:
+   - the band pieces (41) have no corner: their form is the pure slope plus the rest, V_P = 0, and E_P = int_P Lambda^h (<gamma, dX'> -
+     s_band d ell); at the 41 crossings of 113 tau_sigma is the top tail of the E5&E6 model alone, at the 41 crossings of 116 the bottom
+     tail of the p6 (A3) model alone (the band halves vanish identically);
+   - the A3 corner p6: its passage values (LR7/a2 Lemma A3.2 read on the canonical chart (v1, v4, v2, v3)) enter V_P; its bottom Puiseux
+     order 1/3 at the 41 crossings of 116 is what limits the strip of the splitting to -1/3 < Re h < 0;
+   - one U-turn (the hairpin (2,0) of T[1'] at p1) turns downwards first, so its vertical segment lies on the LOWER line S2 and cannot be
+     moved to the top in the model plane; its root alpha6 is orthogonal to alpha1, alpha2, so its corner part vanishes identically and
+     V_P = 0 = the sum of its two passage values;
+   - the 16 U-turns at p6 are joined at Re ell = +oo; the C-turn of label 3 has connectors on S0 at different heights (w5-rest F1): they are
+     moved to +oo in the model plane of C, so V_P is still the C-turn value (the non-cancelling rest on the connector is part of E_P).
+ Every combinatorial and algebraic identity behind Steps 2-4 is machine-checked on the E7 data in exact arithmetic:
+   split-a.wls  100 passed = 77 checks + 23 controls, 0 failed (logs/split-a.log, 17 s);
+   split-b.wls   10 passed =  7 checks +  3 controls, 0 failed (logs/split-b.log): the sign conventions of the telescoping by exact integration.
+ The controls asked for are among them: a wrong slope (a stored crossing slope altered by 1/12; one bottom slope shifted by 1/12 in the
+ telescoping), a wrong event value (in the row identity and in the telescoping) and a missing crossing (one tau left out) each break the
+ identity.
+
+==========================================================================================================================================
+1. INPUTS AND HYPOTHESES (cited, not re-proved here)
+==========================================================================================================================================
+ Read (sha256 checked by split-a.wls, section A):
+   w5-rep/data/rep.m (4aca1076...): the representatives Gamma*_b: events, items (segments, crossings), pieces, crossing slopes, rest slopes;
+   LR7/b/data/b-book-a.m (ab22bfa9...): table C7 (rows of M), event lists;  LR7/a2/e7-corner-integrals.m (6f2b352f...): the closed forms;
+   LR7/a1/e7-corners.m (4c84fc01...);  LR7/p3/e7-JZ-leading.m (8d0a40f9...): the J_c;  scripts/data/e7/e7-group-data.m (a9d82bee...);
+   w5-rest/data/tails.m (9ecea812...): Lemma TAILS;  w5-band/data/band.m (175e41c7..., hash only).
+ Hypotheses (statements of other agents or earlier workflows):
+  (H1) STEP 1 (w5-rep REPORT 3): for t >= 8 and S in W*, Gamma*_b is homotopic to the canonical string among admissible paths, so
+       T_b = int over Gamma*_b of Lambda^h <gamma, dX'_can>, where X'_can is the canonical chart point of LR7/b section 2 and gamma the root
+       of the string, constant between events and transported at the events by LR7/b's rules (a1)-(a5).  This uses the canonical chart being
+       well defined and continuous between consecutive corner levels of each arm, i.e. the identifications (I1) (cubic, E2&E1/p1) and (I2)
+       (quartic, E4&E5/E5&E6) of LR7/b section 2 -- proved there by hand with numerical confirmation, their certification OPEN (w5-rep O1) --
+       and (I3) (quartic, E5&E6/p6 across the band), certified by w5-band (Lemma BAND (v)).
+  (H2) MAJOR-1 (w5-rep 4): along every Gamma*_b the canonical point lies on the node sheet; the corner charts and the node chart describe it.
+  (H3) LR7D4 Lemma D3 (a), (c): at each arm corner the corner arm is exactly the model in lamEx_p = lambda e^{theta_p} (plus the Phi terms at
+       p1, E5&E6, p6); the true critical value corresponds exactly to lambda*_p (-1/4, 4/27, -1/4, -1/4, 4/27, -27/256); at C the model is exact
+       in zeta = w3/r up to Delta_C and dL; Theta_p <= 1/3 on the usable ranges (Tier S at E4&E5, E5&E6), which contain the regions (w5-rep B2b).
+  (H4) LR7/a2: the corner integrals as exact meromorphic functions of h (A1, A2 = lem:E6Icorner; A3 = Lemma A3.2; C = the E7 plateau lemma,
+       section 7), with the finite parts of lem:E6IFP (top: continued from Re h < 0; bottom: from Re h > 0); LR7/b: the canonical chart, the
+       rules (a1)-(a5), eps_b = +1, table C7, Lemma (c), (d); LR7/p3: J_p = z kappa_p^h, J_1C = z kappa_C^h, J_omega = -x3 kappa_C^h, x3 = t - i pi/6.
+  (H5) Lemma TAILS (w5-rest section 2): density bounds of the model forms with their Puiseux orders, on the ranges A1 bottom |lambda| < 1/4,
+       A1 top |lambda| > 1/4, A2 WIDE2 bottom |lambda| <= 7/50, A2 WIDE top |lambda| > 4/27, A3 bottom |lambda| <= 1/64, C top |lambda| >= 4, and the
+       consequence for integrals along horizontal rays.
+  (H6) (only for the size of E_P in the band, not for the identity) Lemma BAND (w5-band): on the band <gamma, dX'> = s_band d ell + eps d ell.
+
+==========================================================================================================================================
+2. DEFINITIONS (eq:E6IEP and tau_sigma for E7, with the band)
+==========================================================================================================================================
+ Representatives, pieces, crossings: w5-rep 2.3 (data/rep.m).  A piece is a maximal part of Gamma*_b in one region (a U-turn is one piece;
+ a band piece holds no event); a crossing sigma is a common end, on a line, of two consecutive pieces in adjacent regions; eps_sigma = +1
+ (upwards) or -1.
+ Corner part, rest, model form.  In the region B_p of a corner p (p = C, E2&E1, E4&E5, p1, p7, E5&E6, p6) write gamma = proj_V(gamma) +
+ proj_perp(gamma), V = span of the roots of W_p (simple roots C {3}, E2&E1 {2}, E4&E5 {4}, p1 {1,2}, p7 {7}, E5&E6 {5,4}, p6 {6,5,4}),
+ orthogonal for the Cartan form.  The corner part <proj_V(gamma), dX'> is, in the exact chart, the model one-form omega^mod_p(gamma) of
+ LR7/a2 section 5 at lamEx_p (plus Phi terms); the rest <proj_perp(gamma), dX'> has a tropical slope s_p(gamma), constant on B_p.
+        omega_p(gamma) := omega^mod_p(gamma) + s_p(gamma) d ell        (s_C(gamma) = 0 for every root).
+ In the BAND (no corner): omega_band(gamma) := s_band(gamma) d ell, s_band(gamma) = the tropical slope of <gamma, dX'/d ell> on 110 < L < 122.
+ Model paths.  For a piece P in B_p, P^nat is the path of lamEx_p along P (the image of P under the exact chart; at C the zeta-chart),
+ joined at each end on a line, by a segment, to the point lambda = Lambda/kappa_p of that end; if P starts at a critical value, P^nat
+ starts at the model critical value (at C at the critical point zeta = -+1 of the model).  For a band piece P^nat := P.  hat P^nat is P^nat
+ extended by horizontal rays from its ends on lines: to the top from the upper line of its region, to the bottom from the lower line.
+        E_P := int_P Lambda^h <gamma, dX'> - ( kappa_p^h int_{P^nat} lambda^h omega^mod_p(gamma) + s_p(gamma) int_P Lambda^h d ell ),
+        V_P := FP int_{hat P^nat} Lambda^h omega_p(gamma)                                                         (eq:E6IEP);
+ for a band piece E_P = int_P Lambda^h (<gamma, dX'> - s_band(gamma) d ell) and V_P = FP int_{hat P} Lambda^h s_band(gamma) d ell.
+ Tails.  For a crossing sigma of the line between the regions of p (below) and p+ (above), at ell_sigma, with root gamma and slope s_sigma,
+        tau_sigma := int_{ell_sigma}^{ell_sigma + oo} Lambda^h (omega_p(gamma) - s_sigma d ell) + int_{ell_sigma - oo}^{ell_sigma} Lambda^h (omega_{p+}(gamma) - s_sigma d ell),
+ the first in the model plane of p, the second in that of p+, both along the horizontal line through ell_sigma (p or p+ may be the band).
+ r^J_b := kappa_C^h (c+_b rho_+ + c-_b rho_-), rho_+ := K_C+ - (x3 - 2 H_{-1-h}) = sum_{k >= 1} ((-h)_k/k!)^2 Q3^k (x3 + 2 psi(k+1) - 2 psi(k-h)),
+ rho_- := rho_+ + 2 pi i (2F1(-h,-h;1;Q3) - 1), Q3 = e^{-x3}, with c+_b, c-_b the columns of table C7 (LR7/b).
+
+==========================================================================================================================================
+3. THE STATEMENT
+==========================================================================================================================================
+ LEMMA SPLIT-E7 (the E7 lem:E6Isplit, with the band).  Assume (H1)-(H5).  Let t >= 8, S in W*, the band [113, 116], -1/3 < Re h < 0.
+ For every row b,
+        Rem_b(t; h) := T_b - sum_c M_bc(h) J_c  =  sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b,
+ the sums over the pieces and the crossings of Gamma*_b (380 pieces and 372 crossings in all; the numbers do not depend on t >= 8 or on S).
+ Every tau_sigma converges absolutely on -1/3 < Re h < 1/3.  At the 41 crossings of 113, tau_sigma = int_{ell_sigma}^{ell_sigma + oo} Lambda^h
+ (omega_E5&E6(gamma) - s_sigma d ell) (the band half vanishes); at the 41 crossings of 116, tau_sigma = int_{ell_sigma - oo}^{ell_sigma} Lambda^h
+ (omega_p6(gamma) - s_sigma d ell).  Every term is holomorphic on the strip (the poles of G1, G2, G3, H_{-1-h} and of M lie off it: those of
+ Gamma(h), Gamma(2h), Gamma(3h) at h in Z_{<=0}, (1/2)Z_{<=0}, (1/3)Z_{<=0}, those of Gamma(-2h), Gamma(-3h), Gamma(-4h) and of H_{-1-h}
+ at h >= 0; P_J n {Re h < 0} has no point in -1/3 < Re h < 0).
+
+==========================================================================================================================================
+4. THE PROOF (E6's Steps 2-4 with the E7 data; the machine-checked facts are named [A]..[F] after the sections of split-a.wls)
+==========================================================================================================================================
+ By (H1), T_b = int over Gamma*_b, and Gamma*_b is the concatenation of its pieces, a continuous path from the critical value u_b to
+ Re ell = +oo [C1: the pieces' segments are exactly the representative's segments, in order; every segment starts where the previous one
+ ends; every crossing sits at the join of its two segments], so T_b = sum_P int_P Lambda^h <gamma, dX'_can>.  The U-turns at p6 are joined
+ at +oo: the connecting segment at Re ell = X contributes O(e^{Re h X}) -> 0, so their integrals are sums of two convergent ray integrals.
+
+ STEP 2 (one piece).
+ (a) By the definition of E_P, int_P Lambda^h <gamma, dX'> = E_P + int_{P^nat} Lambda^h omega_p(gamma): for the slope part, P and P^nat have
+     the same ends (the ends on lines by the joining segments; the far ends at +oo, where e^{h ell} -> 0 for Re h < 0), except at a start,
+     where s_p(gamma) = 0 [C6: at all 8 starts the root lies in span(W_p): proj_perp = 0]; e^{h ell} is entire.  At C, s_C = 0 for every root
+     [B2], so the C pieces (starts, C-turns, connectors) have no slope part.  For a band piece this is the definition.
+ (b) The model form is holomorphic in the model plane of p off the model obstacles (the model critical values lambda*_p + lifts, and
+     lambda = 0, oo), so int_{P^nat} = V_P - FP int_{rays} (the rays: the extensions at the line ends).  V_P is the sum of the values that the
+     event rules assign to the events of P, by Cauchy's theorem in the model plane:
+     - every run of P lies on the centre line of the gap of its event (A1, A3: Y = phase/pi + 2n; A2: phase/pi + 2n + 1), so its model path is
+       that line; P^nat stays within |theta_p| <= 1/3 of it (H3), at distance >= pi - 1/3 from the model obstacles; a start run begins at the
+       critical value at the height of its local lift k (phase/pi + arg(lambda*_p)/pi + 2k), a C-turn fold at the lift (1, k) [C3];
+     - every vertical segment of P lies on the UPPER line of its region (340 of the 341 vertical segments) [C4]; in the model plane of p the
+       region beyond the upper line holds no model obstacle (|lambda*_p| < 1 < e^{(S_up - L_p) t}; at C, |1 -+ r|^2 <= (1 + 1/50)^2 < 2 < e^2 <=
+       |lambda_C| on S0) [C0], so the segment moves to Re ell = +oo, where it vanishes for Re h < 0; for the region of every corner the corner
+       level lies strictly inside and no other corner level lies in the union of the regions over W* [C0];
+     - then: a crossing or pass piece gives the full centre line of its gap (one passage value, up or down); a U-turn piece gives the two full
+       lines of the two gaps adjacent to its vertex obstacle [C3: 26 U-turns, gaps {k, k+1} (A1, A3) or {k-1, k} (A2)], traversed in opposite
+       directions (two passage values); the 16 U-turns at p6 are joined at +oo already; a start piece gives the half-line from the model
+       critical value outward (K_p) or inward (K^in_p, FP at the bottom), with the factor q^{2k} of its lift; a C-turn piece gives the folded
+       ray at the lift (1, k) with the small loop (the C-turn value -<gamma, alpha3> q^{2k} K_C+, for either orientation, LR7/b (a4)), also for
+       the C-turn of label 3, whose connectors on S0 at different heights move to +oo on the respective sheets; the final pass gives the full
+       centre line of its gap at p6;
+     - the ONE exception: the U-turn of T[1'] (piece 13, events 13-14, hairpin (2,0) at p1) turns downwards first, so its segment lies on
+       the lower line S2 [C4]; its root alpha6 has <alpha6, alpha1> = <alpha6, alpha2> = 0, so its corner part vanishes identically (all
+       coefficients 0) and its values are 0 [C5]: omega_p1(alpha6) is the pure slope, hat P^nat runs from +oo to +oo, so V_P = 0 = 0 + 0;
+     - a band piece has no event and its hat P runs from -oo to +oo (one end on 113, one on 116) [C7]: V_P = s_band FP int e^{h ell} d ell = 0.
+ (c) The slope part contributes nothing to V_P: the FP of int e^{h ell} s d ell over a path whose two ends are at infinity is
+     -s e^{h x0}/h + s e^{h x0}/h = 0 [C6, exact integration], and the extended model path of every piece except the 8 start pieces has both
+     ends at infinity [C6]; at a start s_p = 0; at a C-turn the two legs carry the same rest, proj_perp(s3 gamma) = proj_perp(gamma) [C6, 29
+     C-turns], and s_C = 0.
+ (d) The event values used for V_P are the closed forms of LR7/a2 read on LR7/b's canonical charts.  Recomputed here by an independent
+     implementation (P_0, P_n, the relabellings and K, K^in read from e7-corner-integrals.m; per-label sheet maps; the bottom chart
+     (v1, v4, v2, v3) and top chart (t0, t3, t1, t2) of p6; the start rules (a5); the C-turn rule (a4)), all 365 values and the 365 roots
+     after the events agree with rep.m (= LR7/b) [C7].  The engine reproduces a2's passRoot (A1), passRootEven/Odd (A2), passRootMod3 (A3,
+     on the labelling v_i <-> f_i) and LR7/b's (a2') (A3 on the canonical chart) for all 126 roots and gaps 0..11, and the transport tables
+     (A3 period 12, A2 period 6).
+ STEP 3 (assembly).  Summing V_P over the pieces gives, per corner, exactly the rows of table C7 (8 rows x 10 entries) [D]; so sum_P V_P =
+ V_b = sum_p C_bp G_p kappa_p^h + kappa_C^h (c+_b K_C+ + c-_b K_C-), and with K_C+ = x3 - 2 H_{-1-h} + rho_+, K_C- = x3 + 2 pi i - 2 H_{-1-h} +
+ rho_- (E7 plateau lemma: the k = 0 term of the series of K_C+ is x3 - 2 H_{-1-h}; K_C- - K_C+ = 2 pi i 2F1(-h,-h;1;Q3), 2F1 = 1 + O(Q3)) and the
+ J_c of LR7/p3 (checked along X(t) for the 8 columns), V_b = sum_c M_bc J_c + r^J_b holds identically for the 8 rows, with M_bp = C_bp G_p/z,
+ M_b1C = (2 W_b H_{-1-h} + pi R_b)/z, M_b,omega = W_b, W_b = -(c+_b + c-_b), R_b = 2 i c-_b [D, symbolic].  (R(q) M = A^{-1}_pred is LR7/b's.)
+ STEP 4 (telescoping).
+ (a) Each crossing sigma ends exactly two consecutive pieces, P_j in the region below its line and P_{j+1} above (or the reverse for
+     eps = -1), with the same root, at the same point (line and height), so their extension rays are the two halves of the horizontal line
+     through ell_sigma [E1: 372 crossings; 60, 59, 58, 61, 52, 41, 41 on S0, S1, S2, S3, S4, 113, 116].
+ (b) The top slope of omega_p(gamma) (corner part plus rest; for the band s_band) and the bottom slope of omega_{p+}(gamma) both equal the
+     tropical slope of <gamma, dX'/d ell> between the corner levels of the two regions (110 < L < 122 for both band lines), which is the
+     stored s_sigma [E2: the four-way identity at all 372 crossings, the 82 band crossings included].  The reason: each corner region
+     contains exactly one corner level and the band none [C0], the rest slope is the same on both sides of L_p [B2], and the canonical
+     slopes change only at the corner levels of their own arm [B1].
+ (c) Hence the pure-slope parts of the two rays cancel: with ex = e^{h ell_sigma}, the exit ray of the lower piece at a top end is
+     TT - s ex/h and the entry ray of the upper piece at a bottom end is TB + s ex/h (opposite signs for a downward crossing), so the two rays
+     add up to eps_sigma tau_sigma [split-b: checked by exact integration on toy forms, both directions; the residual (s_top - s_bot) ex/h
+     vanishes iff the slopes agree].  Summing N_P = int_{P^nat} = V_P - (rays of P) over the pieces, using (a), (b), Step 3 and int_P =
+     E_P + N_P, gives Rem_b = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b [E4: verified symbolically for all 8 rows with the actual
+     pieces, ends, orientations and slopes; residual 0].
+ (d) No unpaired boundary term remains: the first piece of every string is its start piece, whose model path begins at the model critical
+     value, which corresponds exactly to the true one at the six arm corners (H3); at C the shift of the critical point is part of E_P; the
+     last piece is the final pass at p6, running to Re ell = +oo (no ray); every other end of a piece is a crossing [E5].
+ (e) Absolute convergence of tau_sigma.  The top half has the Puiseux order r_top of the lower form at the top, the bottom half the order
+     r_bot of the upper form at the bottom (the band's form is the pure slope: its half vanishes identically).  Per line (r_top, r_bot):
+     S0 (C 1, E2&E1 1), S1 (E2&E1 1/2, E4&E5 1), S2 (E4&E5 1/2, p1 1/2), S3 (p1 1/3, p7 1), S4 (p7 1/2, E5&E6 1/2), 113 (E5&E6 1/3, band --),
+     116 (band --, p6 1/3).  On every extension ray the model parameter stays in the range of the density bound of Lemma TAILS, for all S in
+     W* and t >= 8 [E3, exact: C top e^{8 (S0 - 102)} >= e^2 >= 4; A1 tops |lambda| > 1; A2 top at S3 |lambda| > 1 > 4/27 (WIDE top); E5&E6 top
+     e^{3t}; A1 bottoms e^{-10/3}, e^{-5/2}, e^{-2} < 1/4; A2 bottoms at S2, S4 e^{-2} <= 7/50 (WIDE2; the range |lambda| <= 1/8 would NOT do,
+     control); A3 bottom e^{-48} <= 1/64; monotone in t].  So by Lemma TAILS every tau_sigma converges absolutely on -r_bot < Re h < r_top, and
+     all of them on -1/3 < Re h < 1/3, which contains the strip -1/3 < Re h < 0.  The bottom order 1/3 occurs only at 116 (p6), the top order
+     1/3 only at S3 (p1) and 113 (E5&E6).                                                                                              QED
+
+==========================================================================================================================================
+5. THE MACHINE CHECKS (Mathematica 13.0 through work/e6i/run-wl-par.sh; exact rational and Laurent arithmetic; no float decides)
+==========================================================================================================================================
+ split-lib.wl  my engines, written independently of w5-rep's and w5-rest's code:
+   (1) the per-label tropical slopes of the three arms DERIVED from the Newton polygons of the arm polynomials of LR7/a1 (b) (|Q_k| = delta^{d_k},
+       d = (1,1,1,2,3,4,5), |w3| = e^{(L - 102) t}); (2) the tropical slope of <gamma, dX'/d ell> in ROOT coordinates, gamma . Cart . s_w, from
+       the velocities s_w of w1 = e1, w2 = e1 e2/Q1, w3, w4 = f1 f2 f3/(Q6^2 Q5), w5 = f1 f2/Q6, w6 = f1, w7 = g1 (e^{<alpha_k, X'>} =
+       prod_j w_j^{Cart_kj}/Q_k), and independently through the split form of LR7/a1 (c); (3) corner part and rest as orthogonal projections;
+       (4) the event values and root transports from LR7/a2's closed forms and LR7/b's charts and start rules.
+ split-a.wls  (logs/split-a.log: 100 passed = 77 checks + 23 controls, 0 failed; writes data/split.m)
+   A  8 input hashes; my corner table = e7-corners.m, = rep.m corners, Puiseux orders = tails.m; regions, lines, W*, labels and dims.
+   B1 derived slopes = LR7/b's canonical chart on the 7 annuli; product relations; constancy on annuli; each arm changes slope exactly at its
+      own corner levels; TS(gamma) = gamma_3/12 above 122 and = <gamma, alpha3> on (102, 103) for all 126 roots; root-coordinate slope = split-form
+      slope (126 roots x 7 annuli).  Controls: E6's base coefficient 1/6; a wrong Newton polygon (Q6^2).
+   B2 proj_perp orthogonal to W_p; rest slope equal below and above L_p (7 x 126); s_C = 0; corner part slope 0 above every arm corner; end
+      slopes by projection = a2's one-forms with the model label slopes and LR7/b's charts; projection coefficients = a2's coefficients; my rest
+      slopes = w5-rep's stored ones on all 546 (piece, root) pairs.  Controls: A2 top slopes at the bottom; a wrong p6 bottom chart.
+   C0 one corner level strictly inside each corner region for every S in W*, none in the band; no model obstacle beyond the upper lines.
+   C1-C2 partition of the 365 events into the 380 pieces; path continuity and exact coverage (control: a wrong step height); piece kinds vs
+      events; counts startC 2, startOut 1, startIn 5, crossing 261, pass 7, final pass 8, uturn 26, cturn 29, band 41; one region per piece.
+   C3-C5 runs on the gap centre lines (control: a run moved by one gap); start runs at the lift heights; folds at the lifts; 340/341 vertical
+      segments on the upper line, the one exception located; U-turn segments on the far line (25 + 1, 16 at +oo); U-turn gaps adjacent to the
+      vertex; the exceptional U-turn's corner part 0 (control: alpha2 is refused).
+   C6 starts: proj_perp = 0 and s_p = 0 (control: a root with an invariant part); C-turns: equal rests, s_C = 0; ends at infinity; the FP identity.
+   C7 per-label P_0 (A1, A2, A3); transport tables; A1/A2/A3 closed forms; transports invertible on roots (6 corners x 126 x 12); the 365 values
+      and roots recomputed = rep.m; final roots: alpha3-coefficient dim(b), top slope dim(b)/12.  Controls (mismatches): A3 gap-0 relabelling 47;
+      A2 without the odd sheet exchange 33; C-turns one lift higher 16; naive p6 bottom chart 51.  Band pieces: V_P = 0.
+   D  rows from the pieces = table C7 (controls: one value altered; one piece dropped); W, R columns; J_c along X(t); V_b = M J + r^J
+      symbolically (control: without pi R_b); the two plateau facts.
+   E1-E5 crossings (pairing, roots, points, counts); four-way slopes at 372 crossings and at the 82 band crossings; band traversals (41)
+      (controls: a slope altered by 1/12; the wrong end; the wrong annulus); orders and strip; the Lemma TAILS ranges (control: the 1/8 range);
+      the telescoping identity for all 8 rows (controls: missing crossing, wrong eps, wrong slope, wrong value); boundary terms.
+ split-b.wls  (logs/split-b.log: 10 passed = 7 checks + 3 controls, 0 failed): the ray rules and the sign eps of the telescoping, by EXACT
+   integration on toy forms (s1 + a e^{-(x-c)} below, s2 + b e^{x-c} above): exit ray at a top end = TT - s ex/h, entry ray at a bottom end =
+   TB + s ex/h, the downward signs, N_1 + N_2 = V_1 + V_2 - eps tau up to (s1 - s2) ex/h.  Controls: the wrong sign of tau (both directions);
+   s1 != s2.
+ data/split.m (5248b958...): per piece V_P (Laurent polynomial in q) with its unit; per crossing eps, root, s_sigma, the two pieces, the
+   two Puiseux orders and what tau reduces to; the strip; the rows from the pieces; the 8 residuals (all 0).
+ RUN HISTORY (no check weakened):
+   logs/split-a-run1.log: 96 passed, 1 FAILED, 22/22 controls.  The failing check compared my table of the windows W* with rep.m's as
+     associations; rep.m stores the keys as the symbols S0..S4, mine as strings, so the comparison failed on the key type only (the values
+     agree).  Fix: compare with the keys mapped to their names (KeyMap[ToString]); the ten end points are still compared exactly.
+   logs/split-a-run2.log: 97 passed, 0 failed, 22/22 (before two checks were added: path continuity with its control, U-turn gaps).
+   logs/split-a-run3.log and logs/split-a.log: the final script, 100 passed, 23/23 (identical check lines; split-a.log is the rerun that
+     wrote the final data/split.m).
+   logs/split-b.log: the second run of split-b.wls; the first run, before a comment-only edit of the header, wrote the same check lines
+     into the same log file.
+   logs/insp1.log: inspection of the input files (insp1.wls, no checks).
+
+==========================================================================================================================================
+6. FOR THE LOCATED-BOUND AGENT (w5-loc) AND THE IDENTIFICATION
+==========================================================================================================================================
+ - The terms to bound: E_P for 380 pieces (corner errors and rest; band pieces: the band agent's eps; C pieces: the four C terms of
+   lem:E6Ilocated and the S0 connector of label 3, w5-rest F1), tau_sigma for 372 crossings, r^J_b = kappa_C^h (c+_b rho_+ + c-_b rho_-).
+   rho_+ and rho_- are power series in Q3 without constant term (checked here); the bound |rho_+-| <= C_h t e^{-t} (|Q3| = e^{-t},
+   |x3| <= t + 1) is the argument of the E6 proof of lem:E6Ilocated, not checked here.
+ - tau_sigma per line: S0 = C top (order 1) + E2&E1 bottom (1); S1 = E2&E1 top (1/2) + E4&E5 bottom (1); S2 = E4&E5 top (1/2) + p1 bottom
+   (1/2; the root near 1: 1); S3 = p1 top (1/3) + p7 bottom (1); S4 = p7 top (1/2) + E5&E6 bottom (1/2; root near 1: 1); 113 = E5&E6 top (1/3)
+   ALONE; 116 = p6 bottom (1/3; big root 1) ALONE.  At the split point S the top tail decays at r_top (S - L_p), the bottom tail at
+   r_bot (L_p+ - S): at 113 the rate (113 - 110)/3 = 1, at 116 the rate (122 - 116)/3 = 2 (the band agent's balanced choice).
+ - The strip of the splitting is -1/3 < Re h < 0 (bottom order 1/3 of p6 at 116); the located bound's strip is narrower (a* of w5-loc).
+ - The downward-first U-turn: V_P = 0 and its corner part vanishes identically, so its E_P is the rest part only (B_p1 rest lemma).
+ - The final roots carry top slope dim(b)/12 = A_0(b) (the tail normalisation, eps_b = +1).
+
+==========================================================================================================================================
+7. NOT ESTABLISHED HERE / OPEN
+==========================================================================================================================================
+ - The inputs (H1)-(H5) are cited.  In particular the certification of the identifications (I1) (cubic E2&E1/p1) and (I2) (quartic
+   E4&E5/E5&E6), on which the canonical chart of LR7/b and hence the root transport along Gamma*_b rest, is OPEN (w5-rep O1; LR7/b proves them
+   by hand with numerics); (I3) is certified by w5-band.  The splitting identity holds as stated once (H1) holds.
+ - No bound on E_P or tau_sigma is proved here (located bound, w5-loc); the identity is exact and needs none.
+ - The values of the corner integrals are LR7/a2's (verified there by quadrature); I re-derived the bookkeeping from them, not the integrals.
+ - The holomorphy of the terms on the strip is stated from the known pole sets (section 3), not machine-checked.
+
+==========================================================================================================================================
+8. FILES (E7D5/w5-split; sha256)
+==========================================================================================================================================
+ REPORT.txt          this report
+ split-lib.wl        545bf433...  engines (slopes from Newton polygons, projections, values and transports from LR7/a2, LR7/b)
+ split-a.wls         72579a22...  the certificate                                       logs/split-a.log 946b3a08...: 100 passed (23 controls)
+ split-b.wls         ae109928...  the sign conventions by exact integration             logs/split-b.log 04438bdc...: 10 passed (3 controls)
+ insp1.wls           f50663d4...  inspection, no checks                                 logs/insp1.log
+ brk.pl              3edb6aff...  bracket checker (copy of w5-rep/brk.pl)
+ data/split.m        5248b958...  pieces (V_P), crossings (eps, s_sigma, orders, tau composition), strip, rows, residuals
+ logs/split-a-run1.log, logs/split-a-run2.log, logs/split-a-run3.log   development runs (section 5)
+ RE-RUNNING (from this folder; the scripts locate themselves from First[$ScriptCommandLine] and read the inputs by absolute path):
+   bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 split-a.wls > logs/split-a.log 2>&1   (argument nowrite: no data file)
+   bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 300 split-b.wls > logs/split-b.log 2>&1

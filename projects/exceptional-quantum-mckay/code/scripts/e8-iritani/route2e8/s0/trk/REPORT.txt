@@ -1,0 +1,356 @@
+E8 IRITANI FORM, PART A, STAGE 0 -- AGENT trk: THE CRITICAL-VALUE TRACK AND THE THIMBLES FOR E8
+REPORT (9 Oct 2026; folder E8S0/trk; all runs on this desktop, Mathematica 13.0.0, $ProcessorCount 6, one kernel at a time through
+work/e6i/run-wl-par.sh, limit 540 s; 12 kernel runs in all, every final log ALL CHECKS PASSED; the earlier runs with design defects are kept as
+logs/*-run1.log, *-run2.log and explained in section 3)
+
+CONVENTIONS USED THROUGHOUT (Section 15, ssec:E8defs and ssec:E8curve): u_1..u_8 = the fundamental characters of dimensions 3875, 6696000,
+6899079264, 146325270, 2450240, 30380, 248, 147250 (chain u_1..u_7, u_8 on the trivalent node u_3; u_3 the marked node of the shift
+u_3 -> u_3 - Lambda); x_k = <alpha_k, X> (x-coordinates, as track7); z_j = <omega_j, X> (the coordinates of e8torus.wl, e^{<w, X>} = e^{w . z}
+for a weight w in Dynkin labels), x = Cart . z; x(xi) = -2 pi i marks/120, marks = (2,4,6,5,4,3,2,3); the PROVISIONAL path X(t) = xi + t d
+with d = (1,1,1,2,3,4,5,6) in x-coordinates (the E7-style choice: the E7 d was (1,1,1,2,3,4,5); lr delivers the real one).  For this d:
+<2 rho, d> = 3050, <theta, d> = 74, <omega_3, d> = 330; the levels of the nine critical values (lamP, lamC of work/eki/data/e8lg-fix.m dotted
+with d, halved): C pair 330, 330; E2&E1 331; E4&E5 332; p1 333; p8 336; E5&E6 338; E6&E7 350; p7 370 (sum 3050 = <2 rho, d>; pairwise
+distinct except the pair at the node); these are the slopes log10|u_a|/t -> level/ln 10 seen at t = 20 in trk-m6 (143.3, 143.3, 143.7,
+144.2, 144.6, 145.9, 146.8, 152.0, 160.6).
+
+=====================================================================================================================================
+0. SUMMARY
+=====================================================================================================================================
+- The E8 track can be built exactly as track7: the family model (u_i(X') = u_i(X), i != 3; the critical points on walls), the wall Newton,
+  the segment lifts at T = 1e-4, the discriminant polynomial D(Lambda; X) = P(1, Lambda; u(X)) by the Taylor series of the local inverse,
+  the checkpoints.  All of it was exercised on E8 in short runs: nine lifts at T = 1e-4 (labels {2,4,6,2',1,3',4',5,3}, walls Phi(-2) =
+  {alpha_1, alpha_3, alpha_5, alpha_7} (4A1), Phi(+2) = {theta, alpha_2, alpha_4, alpha_6, alpha_8} (5A1)), twelve real track steps with every
+  track7 acceptance rule, the product relation prod u_a = -D(0; X)/c (c = -337500) to the arithmetic floor, the bijection with the polynomial
+  roots.
+- Evaluators: E8CharsJac (power sums + TrFund formulas) costs 0.13 s (60-100 digits), 0.21 s (400), 0.39 s (1000) per {u, du/dz}; it loses
+  17.5 digits per unit t along d (measured 5.6, 20.3, 73, 162, 336 digits at t = 1, 2, 5, 10, 20; formula (5<theta,d> - <omega_3,d>)/ln 10
+  = 17.37).  cfEval (cancellation-free) loses nothing (1e-60 at 60 digits up to t = 20) but costs 0.53-0.92 s (60-400 digits).  The cheap
+  route with the precision schedule p(t) = 60 + 18 t + 30 is 2.4x cheaper than the loss-free route at 80 digits; the loss-free route is the
+  independent cross-check at the checkpoints.
+- D(Lambda; X): the Weyl-denominator series (the port of discSeries7) costs 5.5-6.2 s at 60-200 digits, 10 s at 600, 16 s at 1000; it is the
+  cheapest route (the T_k pass needs the 911 MB binaries and 317 s per point; the Steinberg determinant needs lie.m/charmap.m, which are not
+  in the archive, and is singular at mu = 1).  Its roots lose 34, 76, 168, 155, 903 digits at t = 1, 2, 4, 10, 20: the checkpoint polynomial
+  needs about 100 + 50 t digits (1100 at t = 20, 1.1 GB).
+- Costs of the track (MEASURED per step 7.2 s at 61 digits, 9 labels x 5 iterations x 0.15-0.19 s; 0.285 s per iteration at 450 digits):
+  3-4.5 kernel-hours for [1e-4, 20] with 1000-1500 steps (E7: 791; the step count is the main assumption).  Not a cluster-scale job: it
+  fits one Stanage task with the state file as checkpoint; the parallel variants (by t-segment from fresh lifts, by label with a joint
+  assembly) cut the wall clock to about 1.5 h and are described, with their risks.
+- Thimbles: the E7 integrator carries over with the E8 character layer (8 power sums, Hessian 8x8x8, 29040 exponentials); the cost per
+  thimble is E7's x 8-18 (central 12: the ratio of the fibre-solve costs on this desktop), i.e. 13 min (t = 1/1000) to 3 h (t = 3) mean,
+  4.6 h max; the tracked-thimble bundle (as e7-thim7-trk) is 180-225 tasks, 320-400 kernel-hours, 16-20 h of wall clock at 20 kernels:
+  THE large item of Stage 1.  Basis thimbles (72 tasks, 12 kernel-h), classes (20-25 tasks), verify (5 tasks x 2.8 h) follow.
+- Finding for the write-up: the leading coefficient of P(1, Lambda; u) along the family is -337500 = -A_9(1) with the sign of the text at
+  line 7646 ("A_9 = -mu^106 V") and of nb4-curve-2.log, not the sign displayed in eq:E8A9.
+- Decision points: the direction d (its loss rate 17.4/t and <2 rho, d> = 3050 are both large; lr should weigh (5<theta,d> - <omega_3,d>)
+  as well); whether the weight tables roots/Weights*.dat may be carried in a bundle (the rule says roots/ is never copied; they can be
+  regenerated from the group data instead); the double-point check against the published curve (needs the binaries: local, once).
+
+=====================================================================================================================================
+1. SOURCES READ
+=====================================================================================================================================
+Brief: E8S0/BRIEF-S0.txt (all sections).
+E7 model (PROJECT/work/route2e7):
+  track7/track7-lib.wl (whole: the character layer uOfE/evalUJ, the wall Newton, famNewton, segLift, discSeries7, polyRoots, precLoss),
+  track7/track7-run.wls (whole: the step rules, acceptance, checkpoints, state file), track7/track7-s0.wls + track7-s0.log (E1-E5: the
+  Weyl-denominator identity, the exact family at t = 0, the discriminant series, the slopes, the precision study and timings),
+  track7/track7-init.wls + track7-init-small.log (the segment lifts at T = 1e-4), track7/track7-init-big5.log (the lifts at T = 5:
+  65-678 steps, 41-410 s each on the laptop at 110 digits), track7/track7-run-A1.log and -A2.log (the run to t = 20: 791 steps, the
+  checkpoints at 70..590 polynomial digits, the digits lost 4.6 .. 182), track7/track7-events.wls (header, V1-V4) + track7-events.log (head),
+  op7/route2e7-op.wls (header, S1-S4), thim7/e7thimble-body.wl (header and the function list: e7tEval, e7tD2, e7tCritStart, e7tFibre,
+  e7tCont, e7tThimble, e7tTail, the taut-string functions), thim7/thim7-trk-body.wls (header), thim7/logs/trk-*-t32.log (nodes, panels,
+  solves, seconds per thimble), thim7/logs/run-basis-p1_10000.log (basis thimbles), thim7/logs/taut-*.log, tautq-*.log, classes-1.log,
+  analysis-5.log, t32-1.log (run times), thim7/cluster/e7-thim7-trk/{README.md, job.sbatch, submit.sh, collect.sbatch, run-guarded.sh,
+  tasks.tsv} (the bundle model), PROJECT/cluster/e7-thim7-trk (listing), PROJECT/cluster/e7-track-final/README.md (timings lines).
+Status log: PROJECT/context/plans/zippy-conjuring-pnueli.md lines 1004-1018 (5 Oct 2026: the desktop track7 run 16.45 -> 20 in 102 s,
+  thim7 costs, the cluster costs per thimble, cert7).
+E8 tools: PROJECT/work/roots/chars/e8torus.wl (whole), work/roots/chars/bench1.log, work/roots/rev/verdict/cf-eval.wl (whole),
+  v1-cfeval.log, v2-rec80.log, work/roots/rev/largeradius/lr-common.wl (whole), work/steinberg/nb/steinberg-curve.wl (whole),
+  nb/probe3-timing.log, nb/nb4-curve-2.log, nb/nb6-lam-2.log, the listings of work/steinberg/{nb,fk,review} (lie.m and charmap.m absent).
+Data: PROJECT/scripts/data/e8/e8-group-data.m (keys; Cart, marks, cfpt, LW, Mmat, Minv, wch, chi, dims), e8-orbits.m (head),
+  e8-torus-points.m (head), e8lg-sums.m (head), PROJECT/work/eki/data/e8lg-fix.m and e7lg-fix.m (whole), e8lg-rays.m (head),
+  work/eki/e8lg-rays.wls (header), work/eki/logs/e8lg-rays.log (tail).
+Draft: PROJECT/work/writeup/pristine/main_E_backup.tex lines 7274-7470 (ssec:E8defs, ssec:E8curve: eq:E8red, eq:E8P, eq:E8A9, eq:E8cfpt,
+  lem:E8OP) and 7516-7600 (lem:E8disc, cor:E8crit, rmk:E8census, the start of ssec:E8split); line 7646 (A_9 = -mu^106 V).
+Runner and launcher: PROJECT/work/e6i/run-wl-par.sh, PROJECT/scripts/tc-launch.wls.
+
+=====================================================================================================================================
+2. FINDINGS (with evidence)
+=====================================================================================================================================
+F1  THE E7 MODEL, as it must be repeated.  track7 tracks the eight critical points X'_a(t) of Lambda on the family F_X(t) as torus points on
+    fixed walls <beta_a, X'> = 2 pi i m_a (wall Newton: 6 character equations + the wall equation, rows scaled by the character scale,
+    damped steps |dx| <= 1/2), with an adaptive step (h0 = T/4, max 1/50 for t < 1 and 1/20 for t >= 1; growth 3/2 after an easy step,
+    7/10 after a hard one, halving on rejection), a quadratic predictor through the last three points, and acceptance only if all eight
+    converge, the predictor correction is < 1/50, every |Delta arg u| <= 1/10, the u_a are distinct (1e-12) and prod u_a = Disc(X)/c8 holds
+    to 1e-30 (track7-run.wls).  Precision p(t) = 60 + 10 ceil(t) (the loss 8.9 t digits, track7-s0 E5).  Checkpoints at 17 values of t:
+    the bijection with the polished roots of the discriminant polynomial (discSeries7 at 70 + 26 ceil(t) digits: its roots lose 25 t
+    digits), the stability under p + 40, the digits lost at the critical points, and the 96 mu-plane double points of the published curve.
+    The start: the segment lifts of track7-init at T = 1e-4 (continuation of X'(Lambda) along [0, u_a] from X, then the nearest wall and the
+    wall Newton; the labels by the first-order slopes c_a = (Lambda0/2) w^(a) . tau'(0), tau'(0) = M Cart^-1 d).  The events scan
+    (track7-events) runs afterwards on the state file.  Costs (logs): the laptop run A1 to t = 16.45 in 3300 s of budget (791 steps in
+    all, 0 rejected), the desktop continuation 16.45 -> 20 in 102 s (71 steps of h = 0.05 at 240-260 digits: 1.4 s per step); lifts at
+    T = 1e-4: 6.5 s each (laptop, 60 digits); at T = 5: 41-410 s each (laptop, 110 digits, 65-678 continuation steps).  On THIS desktop
+    the E7 layer costs (trk-m3): evalUJ 0.0169 / 0.0173 / 0.0232 s at 60 / 100 / 300 digits (laptop 0.0603, 0.0787), discSeries7 0.14 s
+    (laptop 0.46), the wall Newton 0.0104 s per iteration at 60 digits (5 iterations): the desktop is 3.5x the laptop.
+
+F2  HOW u(X) IS EVALUATED BY THE EXISTING TOOLS (the dimensions up to 6899079264 forbid weight sums for u_2..u_5):
+    (a) E8Chars / E8CharsJac (e8torus.wl, package E8Torus`): the 240 root exponentials e^{beta . z} (one Exp of a 240-vector); every other
+        nonzero weight of the 3875 (2400 rows with multiplicities) and of the 147250 (26400 rows, which contain the roots and the 3875's
+        weights) is a root plus an earlier weight (a breadth-first table built once at load, two rounds of 8880 and 17280 products), so all
+        26400 exponentials cost 26160 multiplications; then the eight power sums Trp[7, k] = 8 + sum_roots e^{k beta} (k = 1..5), Trp[1, 1],
+        Trp[1, 2] = 35 + the multiplicity-weighted sums over the 3875's weights (and their squares), Trp[8, 1] = 370 + the sum over the
+        147250's weights; then the TrFund polynomial formulas of E8Char.nb (u_3 is a degree-5 polynomial in Trp[7, 1], Trp[7, 2], ...,
+        u_4 degree 4, u_5 degree 3, u_6 degree 2, u_7 = Trp[7, 1], u_1 = Trp[1, 1], u_8 = Trp[8, 1], u_2 from Trp[1, 1], Trp[1, 2],
+        Trp[7, 1], Trp[8, 1]); the Jacobian by the chain rule (d Trp/dz = (mult e^{n w . z}) . W).  Fixed-precision arithmetic.  The
+        formulas CANCEL: along the path u_3 ~ e^{<omega_3, d> t} is obtained from Trp[7, 1]^5 ~ e^{5 <theta, d> t}, so the loss is
+        (5 <theta, d> - <omega_3, d>) t / ln 10 = 17.37 t digits for the provisional d (E7's d: 8.9 t); measured 5.6, 20.3, 73.1, 161.9,
+        335.6 digits at t = 1, 2, 5, 10, 20 against the cancellation-free reference (rate 17.51 per unit t between t = 5 and 20); the
+        scale bound log10(scale/|u|) (the formulas with every term replaced by its modulus: 17.2, 34.7, 86.9, 173.7, 347.4) exceeds the
+        measured loss by 12-14 digits at every t (the bignum arithmetic carries guard digits), so it is a safe upper bound (trk-m1 E5).
+        Per character at t = 1: {0, 0.5, 17.2, 11.2, 6.1, 2.2, 0, 0} (u_3 worst, then u_4, u_5, u_6).
+    (b) cfEval (cf-eval.wl): the 240 root exponentials; the elementary symmetric functions e_1..e_5 of the 248 multiset (eight 1's and the
+        240 exponentials) by the product recursion e_k <- e_k + x e_{k-1} in a loop over the 240 exponentials; e_1, e_2 of the 3875 multiset
+        (2400 direct exponentials with multiplicities) and p_1 of the 147250 (26400 DIRECT exponentials: 0.45 of its 0.85 s on the laptop;
+        bench1.log: the direct Exp of all 26400 costs 0.57 s against 0.08 s for the breadth-first products, an optimisation not made);
+        then the dominance-ordered relations of E8v5.nb (u7 = e1, u6 = e2 - e1, u5 = e3 - u6 + e2 - e1^2, u4 = e4 + u6 - u6 u7,
+        u3 = u5 (1 - u7) + e5 - h3 with h3 = e1^3 - 2 e1 e2 + e3, u1 = p1(3875), u8 = p1(147250), u2 = u1 + e2(3875) - u1 u7 + u8): every
+        subtracted term has a strictly lower highest weight, so NO cancellation on the large-radius path (measured: relative 1e-59.9 at
+        60 digits at every path point up to t = 20, trk-m1 E5; v1-cfeval.log: 1e-40 at 30 digits); forward-mode Jacobian.
+    (c) SCg / SCF / SCFinv / SCcurve / SClamRoots (steinberg-curve.wl): NO torus point at all.  u = F(c) is a polynomial map from the
+        Steinberg cross-section coordinates c (F^-1 unitriangular up to signs), g(c) = x_1(c_1) s_1 ... x_8(c_8) s_8 in the adjoint (248 x 248
+        sparse, exact), the curve P(mu, Lambda; u) = det(mu - g(F^-1(u) + Lambda e_3))/(mu - 1)^8 (nb4-curve-2.log: identical to the
+        binaries' curve at 248 values of mu and under the Lambda-shift), SClamRoots the nine Lambda-roots at one mu by the 58 x 58 low-rank
+        reduction (0.18 s per mu at machine precision, 14.6 s at 50 digits: nb6-lam-2.log; 248 eigenvalues at 50 digits: 436 s,
+        probe3-timing.log).  It is singular exactly at mu = 1 (the division by (mu - 1)^8; the reduction solves (mu - M) with the 8-fold
+        eigenvalue 1), so it cannot give D(Lambda; X) = P(1, Lambda; u) directly.  Its data files lie.m and charmap.m are NOT in the archive
+        (work/steinberg/nb and fk hold only scripts and logs); they would have to be regenerated from ade.dat by nb1-lie.wls and
+        nb3-charmap.wls.
+    (d) The T_k data (eq:E8red, the 949468 x 120 table in DictFileRed.bin / SolFileE8Red.bin): one pass at a numerical u gives all ten
+        coefficient lists A_j(mu) of P (nb4-curve-2.log: 317.6 s per pass, exact, at a Gaussian-rational point); it reads the 911 MB
+        binaries, which are never copied.
+    AGREEMENT: (a) and (b) agree to 1e-30 at three random points (u and du/dz) and to the reference at X(1) (trk-m1 E2, E3).
+
+F3  THE E8 CONVENTIONS, VERIFIED (trk-m1, trk-m4):
+    - u(xi) = (1,3,0,3,-3,3,-2,-2) = cfpt (eq:E8cfpt) by both evaluators to 1e-40 (control: the E7 normalisation marks/48 fails).
+    - det(du/dz) = prod_{beta > 0} (e^{beta/2} - e^{-beta/2}) EXACTLY (ratio 1.0 at three random points, constant to 1e-25; control: the
+      non-invariant product fails): the critical points of Lambda on the family are the torus points on walls, as lem:E8disc says.
+    - The tau convention of E7 holds for E8: du/dx(xi) = L_W . M . Cart^-1 to 50 digits (|du/dx(xi) - L_W M| = 81 for the alternative),
+      so u = cfpt + L_W tau + O(tau^2) with tau = M Cart^-1 (x - xi), x in x-coordinates, and tau'(0) = M Cart^-1 d =
+      (-30, -57.98, -45.03, -72, -58.09, -42.96, -101.55, -41.55) i for the provisional d.  det L_W = 1.
+    - Lambda0 = 2 chi_a(-1)/dim_a is +2 for {1, 3, 3', 4', 5} and -2 for {2, 2', 4, 6} (cor:E8crit); the first-order slopes
+      c_a = (Lambda0/2) w^(a) . tau'(0) are i x {1: -7040.0, 2: +869.9, 2': -138.18, 3: -139.13, 3': +262.2, 4: -38.66, 4': +117.3,
+      5: +90.24, 6: -114.1}, pairwise distinct; at T = 1e-4 they label the nine roots of D bijectively with margin 8.2 (each root 8 times
+      nearer its own prediction than any other) and |u - prediction| <= 0.12 T |c_a| (branch 1, whose slope is 5x E7's branch 1; the E7
+      figure at T = 1e-4 was 0.023); the control tau'(0) = M d is not bijective (deviation 23).  Labels in the order of the roots:
+      {2, 4, 6, 2', 1, 3', 4', 5, 3}.
+    - The segment lifts at T = 1e-4 end on the walls (root coordinates, positive form): 2 -> alpha_7, 4 -> alpha_5, 6 -> alpha_3,
+      2' -> alpha_1 (all m = 0) at Lambda0 = -2: Phi(-2) = {alpha_1, alpha_3, alpha_5, alpha_7}, mutually orthogonal (4A1); 1 -> theta =
+      (2,4,6,5,4,3,2,3) with m = -1, 3' -> alpha_8, 4' -> alpha_2, 5 -> alpha_4, 3 -> alpha_6 at Lambda0 = +2: Phi(+2) =
+      {theta, alpha_2, alpha_4, alpha_6, alpha_8}, mutually orthogonal (5A1; theta is orthogonal to every simple root but alpha_7).  The
+      same structure as E7's (5A1, 3A1; track7-s0 E2).  The lifts are unambiguous (wall distance 5e-8 .. 3e-7 against 3e-3 .. 8e-2 for
+      the next wall), the lifted values equal the polynomial roots to 1e-71 .. 1e-74, and the product relation holds.  This is numerical
+      evidence at one T along one d; the exact t = 0 family (E7's E2: the coweight H, Lambda(s) = 2 cosh) is the op agent's item.
+
+F4  D(Lambda; X) = P(1, Lambda; u(X)) (trk-m2):
+    - Route chosen: the Weyl denominator at the local inverse, D = prod_{beta in R} (1 - e^{<beta, X'(Lambda)>}) as the Taylor series of
+      X'(Lambda) (u(X') = u(X) - Lambda e_3; one 8 x 8 Jacobian solve per order; the exponential series of the 29040 weights by
+      n E_n = sum m S_m E_{n-m}), the port of track7's discSeries7 (E8S0/trk/trk-lib.wl, discSeries8).  Why: it needs only the weight
+      tables and the Jacobian; it costs 5.5-6.2 s at 60-200 digits, 10.3 s at 600, 16.2 s at 1000 (order 9; order 11 about +40%); the
+      T_k pass costs 317 s and the binaries; the Steinberg determinant is singular at mu = 1 and its data files are missing.
+    - Checks (all PASS, 8 of 8 controls): the written-out series formulas reproduce E8TrFundFormulas exactly; the recursion is consistent
+      (u(X'(Lambda)) = u(X) - Lambda e_3 through order 11 to 1e-45); D(0; xi) = prod_{beta} (1 - e^{<beta, xi>}) = 172800000 = 2^10 3^3 5^5;
+      D(Lambda; xi) = c (Lambda - 2)^5 (Lambda + 2)^4 with c = -337500 (cor:E8crit: five branches at +2, four at -2; the exchanged
+      multiplicities fail; the other shift sign gives D(-Lambda) = -c (Lambda + 2)^5 (Lambda - 2)^4); at X(1/2) and X(1) the series is a
+      polynomial of degree 9 (orders 10, 11 below 1e-107 and 1e-122 of the scale at |Lambda| = min |u_a|; the non-invariant product over
+      the positive roots is not: tails 0.016, 0.0088), with leading coefficient c and prod u_a = -D(0; X)/c (odd degree; the even-degree
+      sign fails).
+    - |c| = 337500 = 2^2 3^3 5^5 = A_9(1) of eq:E8A9, but with the MINUS sign: c = -337500.  The text of ssec:E8clean (line 7646,
+      "By eq:E8A9, A_9 = -mu^106 V") and nb4-curve-2.log ("A_9 = -mu^106 (1+mu)^2 (1+mu+mu^2)^3 (1+mu+mu^2+mu^3+mu^4)^5") agree with the
+      minus; the display eq:E8A9 shows a plus.  In the convention P(mu, Lambda; u) = P_0(mu; u - Lambda e_3), Lambda = -lambda, the
+      Lambda^9 coefficient is -[u_3^9] P_0, so the minus is right for Lambda and the plus for lambda.  For the user / the write-up.
+    - The roots (t = 1, 120 digits): log10|u_a| = {151.0, 143.9, 143.4, 142.6, 142.4, 143.4, 145.3, 145.9, 159.6}; at t = 10 all nine
+      moduli are within 0.5 of 142.5 x t (NOT yet separated); at t = 20 they follow the levels (section head).
+
+F5  PRECISION (trk-m1 E3/E5, trk-m2 D3/W1, trk-m6):
+    - TrFund route: see F2(a).  The schedule p(t) = 60 + 18 t + 30 keeps >= 60 accurate digits at X(t) up to t = 20 (450 digits there);
+      E7 used 60 + 10 ceil(t).  To be confirmed at the critical points X'_a(t) at the checkpoints (E7: 182 digits lost there at t = 20
+      against 177 at X(t)).
+    - Cancellation-free route: no schedule needed (60 digits suffice for u itself up to t = 20).
+    - The polynomial's roots at p vs p + 60 digits lose 34 (t = 1, p = 130), 76 (t = 2, 160), 168 (t = 4, 220), 155 (t = 10, 520),
+      903 (t = 20, 970) digits: NOT 42 t; at t = 20 the roots keep only 67 of 970 digits (the checks need 30).  Recommended checkpoint
+      precision p_poly(t) = 100 + 50 t (1100 at t = 20: 16 s per series, 1.1 GB), with the p vs p + 60 stability measured at every
+      checkpoint as track7 did.
+    - The wall Newton: from a 1e-6 perturbation it recovers an exact wall point (X(1) with x_1 = 0) to ALL p digits at p = 60, 100, 200
+      (TrFund) and 60, 100 (cancellation-free); the critical value there is 0 to 3e-56, 2e-98, 9e-196 relative to |u_3| (the TrFund loss
+      at t = 1: 5.6 digits).  At the nine real critical points (T = 1e-4) it returns the lifted values to 4e-60 (p = 60) and, at 450
+      digits from the 60-digit lifts, to 3.6e-60 (the lifts' own precision), in 4-5 iterations.
+
+F6  COSTS ON THIS DESKTOP (one kernel; the laptop values of v1-cfeval.log were 0.19-0.33 s for E8CharsJac and 0.85-1.64 s for cfEval):
+      p (digits)          60      100     200     400     600     1000
+      E8Chars (u)         0.064   0.052   0.070   0.095   -       -        s
+      E8CharsJac {u, J}   0.132   0.130   0.152   0.212   0.274   0.389    s
+      cfEval (u)          0.271   0.290   0.376   0.606   -       -        s
+      cfEval {u, J}       0.536   0.530   0.618   0.924   1.296   2.344    s
+      discSeries8 ord 9   5.45    5.54    6.17    -       10.3    16.2     s   (order 11 at 60-120 digits: 8.2-9.0 s)
+      wall Newton / it    0.169   0.169   0.184   0.285(450)              s   (TrFund; generic wall point, and 0.15-0.27 at the lifts)
+      wall Newton / it    0.634   0.653   -                               s   (cancellation-free)
+    Weyl denominator (240 exponentials) 0.002 s; the cancellation scale 0.03 s; NSolve + polish of the degree-9 polynomial 0.01 s.
+    One track step (9 wall Newtons + u(X) + D(0; X)) at 61 digits: 7.19 s mean (6.8-9.2; iterations 5, 7 at the first step).
+    One segment lift at T = 1e-4, 60 digits: 43-78 s (50 continuation steps, 51 famNewton solves, 0 rejections).
+    Memory (MaxMemoryUsed): tables 112 MB; E8CharsJac at 450 digits 163 MB, cfEval 201 MB, both at 1000 digits 272 MB; discSeries8 at
+    300 digits 529 MB, at 1000 digits 1065 MB; the checkpoint polynomial at 1030 digits 1091 MB.
+    E8/E7 ratios on this desktop: E8CharsJac / evalUJ = 7.6 (60-100 digits), 9.2 (400 vs 300); wall-Newton iteration 0.15-0.19 / 0.0104
+    = 15-18; discSeries8 / discSeries7 = 40 (an interpretive loop over 29040-entry vectors; irrelevant except at checkpoints).
+
+F7  THE TRACK OF THE NINE CRITICAL VALUES, t = 1e-4 .. 20 (ESTIMATE from F6):
+    - Per step: 9 labels x ~5 iterations x (0.15-0.19 s at <= 100 digits .. 0.285 s at 450 digits) + 0.1 s = 7.2 s (measured at 61
+      digits) .. ~13 s (450 digits); mean over the path ~9.5 s.
+    - Steps: E7 needed 791 (0 rejections): 400 on [1e-4, 1] (the controller) and 391 on [1, 20] (the cap h = 1/20).  E8: the dArg-limited
+      start is short (branch 1 rotates by ~1.2 rad at 0.055 per step: ~25 steps; in the twelve measured steps h stayed at 1.75e-5 because
+      dArg = 0.054-0.086 exceeds the growth threshold 0.04), the cap gives >= 380 steps on [1, 20]; the event structure (38 same-argument
+      events in E7, all below t = 1.05) is unknown for E8.  ASSUMED 1000-1500 steps (E7 x 1.25-1.9).
+    - Total: 1000-1500 x 9.5 s = 2.6-4.0 kernel-hours plus 17 checkpoints x ~1-2 min (the polynomial at 100 + 50 t digits: 6-17 s; the
+      p vs p + 60 root stability: another series; nine wall Newtons at p + 40: ~10 s; the cancellation-free cross-evaluation of the nine
+      critical points: 9 x 5 x 0.65-2.3 s = 0.5-2 min) = 3-4.5 kernel-hours.  Memory 0.3 GB on the track, 1.1-1.3 GB at the far
+      checkpoints.  This is one Stanage task (--time 8 h, --mem 4G, guard 3 GB) with the state file every 20 accepted steps as its
+      checkpoint and a resume mode, exactly as track7-run.wls (init / cont).  The precision schedule and the checkpoint precision above.
+    - Design for Stanage (bundle "e8-track"): see the table; three splits were analysed:
+      (A) by label: nine independent tracks (one per critical point, each with its own adaptive step and the per-label acceptance: Newton
+          converged, correction < 1/50, |Delta arg| <= 1/10, its <= 12), ~20-40 min each; then a joint assembly on a common grid (the nine
+          points re-solved at each common t by one wall Newton from the label's nearest sample: 1000 x 9 x 3 x 0.2 s = 1.5 h) for the
+          product relation, the separation and the checkpoints.  Wall ~2 h, ~5 kernel-h.  Risk: a label that jumps to another critical
+          point of the same wall family is caught only at the assembly (the product relation / the bijection), not at the step.
+      (B) the E7 way: one sequential job with all checks inline, 3-4.5 h, the state file as checkpoint.  No risk beyond E7's.  RECOMMENDED
+          as the baseline (the wall clock is not the issue; the 1e-30 checks at every step are).
+      (C) by t-segments from fresh lifts: segments [1e-4, 1], [1, 5], [5, 10], [10, 15], [15, 20], each started from the nine segment lifts
+          at its own T (track7-init "big" mode; the labels of the fresh lifts come from matching the end state of the previous segment:
+          the same torus points to 1e-30, E7's V3-type check), each 0.6-0.9 h; the lifts at T = 1, 5, 10, 15: 36 tasks of 5-15 min
+          (ESTIMATED from E7's 65-678 continuation steps at T = 5 x ~4 evaluations x 0.15-0.25 s).  Wall ~1.3 h at 20 kernels, ~8
+          kernel-h.  Risks: the straight segment [0, u_a] at large T passes near other critical values (E7's big5 lifts needed up to 678
+          steps and 7 rejections; no E7 lifts exist at T = 20), a lift that stalls leaves its segment to the handover from the previous
+          segment (sequential again).
+      (D) by precision tier (a low-precision pilot then a parallel polish): not useful here, the TrFund schedule already makes the
+          full-precision track cheap; the checkpoints are the only high-precision work and they are independent tasks given the state.
+
+F8  THE THIMBLE INTEGRALS AT SMALL t (thim7's e7thimble.wl -> e8thimble.wl):
+    - What changes: the character layer (e7tEval -> E8CharsJac: 29040 exponentials instead of 758, 8 power sums instead of 7, the
+      symbolic gradient and Hessian of F(S) (8 x 8 and 8 x 8 x 8, from E8TrFundFormulas), e7tD2 (the second directional derivative: one
+      more pass over the exponentials with (w . V)^2)); the fibre Newton has 8 equations (7 characters + Lambda); the local model at the
+      ray points (e7tCritStart) with the roots of Phi_* (now 4A1 / 5A1 and the special points of the nine rays: op's item); the tail
+      constants (E7: 24 A an integer, up to 12 turns; the E8 analogues from the Coxeter number 30 and the dimensions: to be derived); the
+      taut-string class code unchanged; the normalisation T[label](0) = dim e^{i pi h k0} G(-h, 0)/24 -> /30 (e8lg-rays.wls: Pi_m(0) =
+      e^{i pi h m} G(-h, 0)/30).  Precision: 60 + 18 t + 30 with the TrFund layer (E7: 60 + 10 ceil(t)).  Sign conventions of the lifts'
+      roots against op's T_beta as in E7 (fixed by trkcmp at t = 1/1000).
+    - Cost per thimble = E7's cluster cost x f, f = the ratio of the fibre-solve costs = 8 (E8CharsJac/evalUJ at 60-100 digits) .. 18
+      (wall-Newton iteration), central 12, ASSUMING the same numbers of quadrature nodes and solves as E7's classes (E7: 451-1025 nodes
+      and 1045-1496 solves at t = 1/1000; 10865-12792 nodes and 11461-13386 solves at t = 3/2, logs/trk-*-t32.log; the node count is set
+      by the class geometry, unknown for E8: +-50%).  E7 cluster means/max (s): 67/86, 177/221, 363/494, 488/752, 827/1354, 590/776,
+      640/821, 729/1122, 912/1381 at t = 1/1000, 1/4, 1/2, 3/4, 1, 5/4, 3/2, 2, 3  ->  E8 (f = 12, minutes): 13/17, 35/44, 73/99,
+      98/150, 165/271, 118/155, 128/164, 146/224, 182/276; sum of the means over the nine t: 16 kernel-hours per class.
+    - Bundle "e8-thim-trk" (as e7-thim7-trk: one array task = one thimble, result file = checkpoint, submit.sh all/todo/pilot, collect job,
+      run-guarded.sh, module load inside): tasks = classes x t-values; classes = the (label, level) pairs of the nine ray decompositions
+      (E7: 17 for eight rays; E8 ASSUMED 20-25), t-values as E7's nine (the list must extend past the last event, known only after the
+      track's event scan) -> 180-225 tasks, 320-400 kernel-hours, 16-20 h of wall clock at 20 kernels; --time 8 h (max task 4.6 h at
+      f = 12, 6.9 h at f = 18; the in-kernel limit 7.5 h), --mem 4G with a 3 GB guard (the integrator holds no series: ~0.2-0.5 GB).  No
+      intra-thimble checkpoint exists (E7 neither): a task that exceeds its limit is lost whole; a panel-level checkpoint in the
+      integrator is a development item if the pilot shows tasks near the limit.  The pilot (one class at the nine t) sizes the rest.
+    - Basis thimbles (the Richardson set, E7: t = +-1/10000, +-1/20000, +-1/40000, +-1/80000, eight labels, 35-60 s each at 60 digits on
+      the desktop): E8 9 labels x 8 values = 72 thimbles x 6-12 min = 12 kernel-hours, bundle "e8-thim-basis" (72 tasks, 1 h wall), then
+      thim7-analysis's E8 port locally (minutes).  Ray thimbles at t = 1/1000, 1/10000 (both detour sides of the special rays): ~50
+      thimbles x ~13 min, same bundle.
+    - Classes (thim7-taut / tautq along the state file: E7 36-142 s per class on the desktop with 5 kernels): E8 5-30 min per class
+      (the geometry on the samples is cheap, the wall-Newton insertions scale by f), 20-25 tasks, parallel by class; thim7-classes and
+      t32-type analyses: seconds.
+    - verify (the independent integrator v7-lib.wl -> v8: E7 839 s per spot check at t = 1/2, 13200 nodes): 2.8 h per spot check, five
+      spot checks = 14 kernel-hours, 5 tasks.
+
+F9  THE DOUBLE-POINT CHECK against the published curve (the E7 checkpoints' "96 double points").  For E8 the curve is P_0(mu; u - Lambda e_3)
+    with P_0 the characteristic polynomial of the adjoint BY CONSTRUCTION (eq:E8P, eq:E8red), so the mu-roots at Lambda = u_a are
+    e^{<beta, X'_a>} by construction once u(X) is the character map (checked: u(xi) = cfpt, the Weyl-denominator identity, two independent
+    formulas agree); the only independent content is that the T_k data represent the characters of Lambda^k(248), which nb4-curve-2.log
+    verified at one rational point (det(mu - g(c)) = (mu - 1)^8 A_0 at 248 values of mu, the Lambda-shift at 12 x 3 values).  Options:
+    (a) one T_k pass per checkpoint (17 x ~5-10 min, local: the binaries never leave the desktop; the pass at 100-300 digits is not
+    measured, the exact pass took 317 s); (b) ONE pass at one checkpoint (e.g. t = 1/2, 100 digits) checking P_0(mu; u(X)) =
+    prod_beta (mu - e^{<beta, X>}) at the base point and the 9 x 57 double points (lem:E8disc(c)): ~10 min, local, once -- PROPOSED;
+    (c) the Steinberg determinant: lie.m / charmap.m to regenerate, ~1 s per point at 50 digits by the low-rank reduction, 513 points
+    per checkpoint; (d) none (by construction).  The user decides.
+
+F10 THE PROVISIONAL d AND WHAT lr SHOULD WEIGH.  d = (1,1,1,2,3,4,5,6) gives distinct levels (except the node pair) but a TrFund loss of
+    17.4 digits per unit t (= (5 <theta, d> - <omega_3, d>)/ln 10) and <2 rho, d> = 3050 (coef's sample count).  Both are linear in d;
+    the loss rate is 4.3/t for d = (1,...,1) (not admissible: the levels 136 collide) and 17.8/t for lr-common's d2 = (3,1,4,1,5,2,6,5).
+    Suggested criterion for lr: minimise <2 rho, d> (and with it 5 <theta, d> - <omega_3, d>) subject to distinct levels and the path off
+    the walls; a smaller d also shortens the track (the levels separate earlier: here only between t = 10 and 20).  Every estimate above
+    assumes this d; the costs scale with p(t) (weakly) and with the step count (unknown).
+
+=====================================================================================================================================
+3. MEASUREMENTS (script | log | what | precision | seconds)
+=====================================================================================================================================
+All scripts in E8S0/trk (trk-lib.wl is the shared layer; brcount.pl the bracket check), logs in E8S0/trk/logs, data files trk-m*.m.
+trk-m1.wls | logs/trk-m1.log (36.5 s, 16 PASS, 5/5 controls) | u(xi), the Jacobian identity, agreement of the evaluators, costs, losses, the tau convention
+   costs at X(1), 3 repetitions: 60 digits: E8Chars 0.064, E8CharsJac 0.132, cfEval u 0.271, cfEval {u,J} 0.536; 100: 0.052, 0.130, 0.290, 0.530;
+   200: 0.070, 0.152, 0.376, 0.618; 400: 0.095, 0.212, 0.606, 0.924 (run 1, logs/trk-m1-run1.log: 0.047, 0.123, 0.274, 0.504 at 60 digits etc.)
+   losses: TrFund digits lost 5.6 (t = 1, p = 98), 20.3 (2, 115), 73.1 (5, 167), 161.9 (10, 254), 335.6 (20, 428); CF rel err 1e-59.9 at 60 digits at all t
+   (run 1 had two design FAILs: the scale evaluated |u| by the TrFund route at 30 digits, noise beyond 30 digits of cancellation; and a
+   control set at t = 1 where the loss is only 5.6 digits; both fixed, the check criteria are the loss rate and the upper bound)
+trk-m2.wls | logs/trk-m2.log (134.9 s, 19 PASS, 8/8 controls) | the discriminant series and the wall Newton
+   discSeries8 order 11 at xi, 60 digits 8.68 s; at X(1/2) 100 digits 8.95 s; at X(1) 120 digits 8.24 s; order 9 at X(1): 5.45 (60), 5.54 (100), 6.17 (200) s;
+   roots p vs p + 60: t = 1 (130) 2.3e-96, t = 2 (160) 3.3e-85, t = 4 (220) 4.2e-53 (34, 76, 168 digits lost); wall Newton TrFund 0.67/0.85/1.11 s
+   (4/5/6 its) at 60/100/200 digits = 0.169/0.169/0.184 s per iteration; cancellation-free 2.53/3.27 s (4/5 its) = 0.634/0.653 s per iteration
+   (run 1, logs/trk-m2-run1.log: a bug in my series formulas (a list added to a vector) left the kernel symbolic until the limit; run 2,
+   logs/trk-m2-run2.log: the odd-degree sign of the product relation and of the shift-sign control, and the scale evaluated inside the
+   fixed-precision block; all fixed)
+trk-m3.wls | logs/trk-m3.log (2 s, 3 PASS) | the E7 layer on this desktop: evalUJ 0.0169 (60), 0.0173 (100), 0.0232 (300) s; discSeries7 0.14 s (100);
+   wall Newton at t = 1e-4, 60 digits: 0.052 s per Newton, 0.0104 s per iteration, 5 iterations
+trk-m4.wls 1 4 | logs/trk-m4-1.log (187.8 s, 7 PASS, 1/1 control) and 5 5 | logs/trk-m4-5.log (337.9 s, 7 PASS, 1/1) | the nine segment lifts at T = 1e-4, 60 digits
+   (polynomial at 115 digits): 43.1-43.4 s (labels 2, 4, 6, 2', second run; 44.9-71 s in the first run logs/trk-m4-1-run1.log, whose one FAIL was the
+   0.05 threshold on |u - prediction|/(T |c|), 0.12 measured) and 48.8-78.3 s (1, 3', 4', 5, 3); wall Newton at the critical points from 1e-6: 5 its,
+   0.149-0.269 s per iteration
+trk-m5.wls 12 | logs/trk-m5.log (134.7 s, 6 PASS, 1/1 control) | twelve track steps from the nine lifts at 61 digits: 7.19 s per step (6.8-9.2),
+   its 7, 6, 5...; prod relation deviation 0; checkpoint bijection 1.3e-61; costs at 600 / 1000 digits: E8CharsJac 0.274 / 0.389, cfEval 1.296 / 2.344,
+   discSeries8 10.3 / 16.2 s (run 1, logs/trk-m5-run1.log: an exact == on a stored bignum; replaced by a 1e-40 tolerance)
+trk-m6.wls | logs/trk-m6.log (93.5 s, 2 PASS) | memory 112 MB (tables), 163 / 201 MB (E8CharsJac / cfEval at 450 digits), 272 MB (both at 1000),
+   529 MB (discSeries8 at 300), 1065 MB (at 1000), 1091 MB (polynomial at 1030); roots p vs p + 60: t = 10 (520) 2.6e-365 (155 lost), t = 20 (970)
+   7.2e-68 (903 lost), 9.1 / 15.1 s per series; nine wall Newtons at 450 digits from the 60-digit lifts: 4 its, 1.14 s per Newton, 0.285 s per iteration
+
+=====================================================================================================================================
+4. PARALLELISATION (one row per computational step; kernel times MEASURED on this desktop or ESTIMATED from them with the stated factors)
+=====================================================================================================================================
+STEP | what is computed | split dimension(s) | number of tasks | kernel time per task | memory per task | checkpoint unit | where | depends on | data to ship (sizes) | risks
+T0 init lifts | the nine segment lifts at T = 1e-4 (labels, walls, m, X'_a) | by label | 9 (or inline in T1) | MEASURED 43-78 s each at 60 digits (polynomial 115 digits: 8 s once) | 0.2 GB | the lift file per label | Stanage start job (or local, 10 min) | op's labels/slopes convention (verified here), lr's d | e8torus.wl + cf-eval.wl + trk-lib (50 KB), e8-group-data.m (19 KB), the weight tables (0.6 MB; see OPEN: regenerate rather than copy roots/) | a lift that stalls near another critical value (none did at T = 1e-4)
+T1 track (B, baseline) | the nine critical values on [1e-4, 20], every track7 acceptance rule, state file | none (sequential) | 1 | ESTIMATED 3-4.5 h = 1000-1500 steps x 9.5 s (MEASURED 7.2 s per step at 61 digits, 0.285 s per iteration at 450 digits; E7: 791 steps) | 0.3 GB on the track, 1.3 GB at the far checkpoints | state file every 20 accepted steps (1-5 MB), resume mode | Stanage, one task, --time 8 h, --mem 4G, guard 3 GB | T0, lr's d, op's conventions | as T0 | the step count (+-50%); the loss at the critical points may exceed the X(t) schedule (measure at the checkpoints; E7: +5 digits); a step rejection cascade near an event (E7: none)
+T1' track (C, parallel) | the same by t-segments [1e-4,1], [1,5], [5,10], [10,15], [15,20] from fresh lifts | by segment, and the lifts by label | 5 segments + 36 lifts | ESTIMATED 0.6-0.9 h per segment; lifts at T = 1, 5, 10, 15: 5-15 min each (E7 T = 5: 65-678 steps x ~4 evaluations x 0.15-0.25 s) | 0.3-1.3 GB | segment state files; lift files | Stanage, array (lifts) -> array (segments) -> assembly | T0 | as T0 | lifts at large T may stall or be slow (no E7 data at T = 20); the labels across a boundary must be matched by continuity (the same torus points to 1e-30)
+T1'' track (A, by label) | nine independent per-label tracks + a joint assembly on a common grid | by label; the assembly by t-block | 9 + ~10 | ESTIMATED 20-40 min per label; assembly 1.5 h total (1000 x 9 x 3 iterations x 0.2 s) | 0.3 GB | per-label state files | Stanage | T0 | as T0 | a label jumping branch is detected only at the assembly (product relation, bijection)
+T2 checkpoints | at 17 values of t: the polynomial at 100 + 50 t digits (roots, bijection to 1e-30, p vs p + 60 stability), nine wall Newtons at p + 40, the cancellation-free cross-evaluation of the nine points, the digits lost | by checkpoint | 17 (or inline in T1) | ESTIMATED 1-3 min each (series 6-17 s x 2, Newtons 10 s, CF cross-check 0.5-2 min) | 1.1-1.3 GB at t >= 15 | the checkpoint record | Stanage (array after T1) or inline | T1 state | state file + the T0 data | the root loss at t = 20 (903 of 970 digits): 1100 digits needed; memory 1.3 GB (request 4 GB)
+T3 curve data check | one T_k pass at one checkpoint: P_0(mu; u(X)) = prod (mu - e^beta) at the base point and the 9 x 57 double points | none | 1 | ESTIMATED 5-10 min (the exact pass 317 s, nb4-curve-2.log; numerical not measured) | ~2 GB (the 45M-entry table) | none | LOCAL only (reads the 911 MB binaries, never copied) | T1 or T2 | none | the user's decision (F9); 17 per-checkpoint passes = 3 h local if wanted
+T4 events scan | same-argument events (regula falsi with wall Newtons), anti-alignments, real-axis crossings, min |u|, asymptotic pairs, the PL bookkeeping | none (needs the whole state) | 1 | ESTIMATED 20 min (E7 96.5 s x 12) | 0.3 GB | none (reads the state file) | Stanage assembly job or local | T1 | state file | the event list sets the t-values of T9 (must extend past the last event)
+T5 fresh lifts at T = 5 | the nine lifts for the PL check of T4 (E7 V3: against track7-init-big5) | by label | 9 | ESTIMATED 5-15 min each at 180 digits (E7: 41-410 s laptop at 110 digits, 65-678 steps) | 0.2 GB | lift files | Stanage array | T1 (the polynomial roots at T = 5) | as T0 | a stalled lift (E7: 7 rejections at most); the stability check at p + 30 needs the polynomial at 100 + 50 T digits (E7 big5 FAILED it with too few polynomial digits)
+T6 classes | the taut-string classes of the (label, level) pairs along the state file, the branch q continued | by class | 20-25 | ESTIMATED 5-30 min each (E7 36-142 s on the desktop with 5 kernels; the Newton insertions x 12) | 0.3 GB | class file per class | Stanage array (or local overnight) | T1, op's ray decompositions (the pairs) | state file + T0 data | the number of pairs (E7: 17) is op's result; E7's first comparison of |q| failed spuriously (direction compared instead)
+T7 basis thimbles | T[label](t) at t = +-1e-4, +-2e-5, +-4e-5, +-8e-5 (Richardson in t^2 against op's closed forms) | by (label, t) | 72 | ESTIMATED 6-12 min each (E7 35-60 s at 60 digits x 8-18) | 0.3 GB | result file per thimble | Stanage array "e8-thim-basis" (1 h wall) | op's ray points/Phi_*, the E8 thimble port (the integrator: a development item, ~days), T0 | integrator + T0 data | the tail constants (24 A integer, 12 turns for E7) must be derived for E8 (Coxeter number 30); the normalisation /30
+T8 ray thimbles | the direct thimbles at the special points of the nine rays at t = 1/1000, 1/10000 (both detour sides) | by (ray, thimble, t) | ~50 | ESTIMATED ~13 min each (E7 67 s cluster x 12) | 0.3 GB | result file | same bundle as T7 | op's special points and e7tCritStart's E8 analogue | as T7 | the local model at the tacnode / doubled-tangency points (op's hypotheses) may differ from E7's orthogonal 5A1/3A1 case
+T9 tracked thimbles | T(label, level; t) for every class at nine t-values (level relations, the mu-plane comparison, the ray periods after the last event) | by (class, t) | 180-225 | ESTIMATED 13-280 min (E7 cluster means 67-912 s x 12; max 4.6 h at f = 12, 6.9 h at f = 18) | 0.2-0.5 GB | result file per task (no intra-thimble checkpoint) | Stanage array "e8-thim-trk", --time 8 h, 20 at once: 320-400 kernel-h, 16-20 h wall | T6, T7 (signs), T4 (the t list) | integrator, class files, state file, T0 data (a few MB) | the node counts (+-50%) and f (8-18): a pilot (one class at nine t) first; tasks near 8 h need a panel-level checkpoint
+T10 verify | the independent integrator (v7-lib port) at 5 spot checks | by spot check | 5 | ESTIMATED 2.8 h each (E7 839 s x 12) | 0.3 GB | result file | Stanage array | T9 (the values to compare) | integrator + class files | none beyond T9's
+T11 analysis | Richardson against op's closed forms and the 1-jet, level relations, the integer search, the mu-plane comparison, the t = 3/2-type level relations | none | 1 | ESTIMATED minutes (E7 11 s, 1.3 s, 2 s) | small | none | local | T7, T8, T9 | none | none
+(The stages this feeds beyond: op's basis at t = 1/10000 (e7-basis analogue, with the certificate's balls) uses T0's lifts and T7's thimbles; the
+ certificate's tracker port (coef's item) uses T1's state file (the 38 reference events, the canonical strings from T6) as E7's did.)
+
+=====================================================================================================================================
+5. OPEN
+=====================================================================================================================================
+- The direction d: every estimate assumes (1,1,1,2,3,4,5,6); lr should weigh the TrFund loss rate (5<theta,d> - <omega_3,d>)/ln 10 and
+  <2 rho, d> (both large here) against the level separation; the step count of the track is unmeasured beyond t = 3.2e-4.
+- The weight tables: e8torus.wl and cf-eval.wl read roots/Weights248.dat, Weights3875.dat, Weights147250.dat (0.6 MB), which the brief's
+  rule puts under "never copied"; a Stanage bundle needs them.  Proposed: regenerate the three tables from the group data (Weyl orbits of
+  the dominant weights with their multiplicities: a short exact script, checked against the roots/ files by sorted-row checksums before
+  packing) -- or the user allows copying these three small files (they are not the 911 MB binaries).
+- The loss schedule at the critical points (T1) and the polynomial precision at the far checkpoints (T2) are set from the base-point
+  measurements; both must be re-measured inside the run (as track7 did) and the schedules raised if needed.
+- The double-point check against the published curve (F9): local, once, or per checkpoint, or none -- the user's decision; the Steinberg
+  route would need lie.m / charmap.m regenerated.
+- The sign in the display of eq:E8A9 (F4): the computed leading coefficient is -337500 in the Lambda convention; the text at line 7646
+  already has the minus.
+- The thimble port (e8thimble.wl: the E8 character layer, d^2u, the tail constants for the Coxeter number 30, the normalisation /30, the
+  E8 analogue of e7tCritStart at the special points) is development work before T7-T10; its cost factor f = 8-18 and the node counts are
+  the main uncertainties of the Stage-1 budget (T9: 320-400 kernel-hours).
+- The cancellation-free evaluator could be made ~2x cheaper (the 26400 direct exponentials replaced by the breadth-first products: bench1.log
+  0.57 s vs 0.08 s on the laptop); not needed for the track, useful for the checkpoints and if the TrFund schedule proves insufficient.
+- Not done (out of my item): the exact t = 0 family for E8 (E7's E2: the coweight H, the phase filter, Lambda(s) = 2 cosh), op's item; the
+  nine rays' special points and the local models at the tacnodes / doubled tangencies (op); the certificate's coefficient route (coef).

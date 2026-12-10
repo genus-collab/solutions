@@ -1,0 +1,56 @@
+[tc-launch] running v-tab.wls with args {} under a hard limit of 600 s
+[pkg] e8-iritani package: script <user home>/tc-e8r2/scripts/e8-iritani/route2e8/lr8/v-int/scripts/v-tab.wls (as <user home>/tc-e8r2/scripts/e8-iritani/@project/work/route2e8/lr8/v-int/scripts/v-tab.wls); inputs <user home>/tc-e8r2/scripts/e8-iritani/data; outputs <user home>/tc-e8r2/scripts/out/e8-iritani; project read in place G:/My Drive/Projects/TypeECRC; run-list tag e8i-lr8-v-tab
+v-tab.wls  Wed 21 Oct 2026 15:28:35
+
+=== S0 inputs   [1.2 s]
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a1/e8-corners.m
+PASS  a1's corner table e8-corners.m sha256 05571af1...
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/a2/e8-corner-integrals.m
+PASS  a2's deliverable sha256 50b75013...
+PASS  group data sha256 4a106673...
+[pkg] read <- <user home>/tc-e8r2/scripts/out/e8-iritani/eki/data/e8lg-fix.m
+PASS  e8lg-fix.m sha256 e7a607f6...
+[pkg] read in place <- G:/My Drive/Projects/TypeECRC/cluster/e8-run1/e8-track/results/state-B.m
+PASS  state-B.m sha256 9a6a63d4...
+PASS  omega_3 = (10,20,30,24,18,12,6,15) in root coordinates, level <omega_3, d> = 199, phase -<omega_3, marks>/60 = -113/12
+
+=== T1 corners from the Newton polygon of the arm discriminants (exact)   [3.6 s]
+  arm quintic: Newton-polygon edges under d: {{2, 1 + 4*lam, {-1/4}}, {4, -(lam*(-4 + 27*lam)), {4/27}}, {7, -(lam^2*(27 + 256*lam)), {-27/256}}, {11, lam^3*(-256 + 3125*lam), {256/3125}}}
+  arm cubic: Newton-polygon edges under d: {{1, 1 + 4*lam, {-1/4}}, {5, -(lam*(-4 + 27*lam)), {4/27}}}
+  arm eight: Newton-polygon edges under d: {{3, 1 + 4*lam, {-1/4}}}
+  derived: {{E4&E5, {0, 0, 0, 1, 0, 0, 0, 0}, 201, -19/2, {-1/4}}, {E5&E6, {0, 0, 0, 1, 2, 0, 0, 0}, 203, -289/30, {4/27}}, {E6&E7, {0, 0, 0, 1, 2, 3, 0, 0}, 206, -587/60, {-27/256}}, {p7, {0, 0, 0, 1, 2, 3, 4, 0}, 210, -119/12, {256/3125}}, {E2&E1, {0, 1, 0, 0, 0, 0, 0, 0}, 200, -569/60, {-1/4}}, {p1, {2, 1, 0, 0, 0, 0, 0, 0}, 204, -191/20, {4/27}}, {p8, {0, 0, 0, 0, 0, 0, 0, 1}, 202, -142/15, {-1/4}}}
+PASS  T1: each arm discriminant has one lower edge per corner (quintic 4, cubic 2, {8} 1), the same count under d and every d + e_k, and each edge polynomial has exactly ONE nonzero root
+PASS  T1: lambdaStar from the edge polynomials = -1/4, 4/27, -1/4, 4/27, -27/256, 256/3125, -1/4 at E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8 (exact)
+PASS  T1: beta_p = (0,1,0..), (2,1,0..), alpha4, alpha4 + 2 alpha5, alpha4 + 2 alpha5 + 3 alpha6, alpha4 + 2 alpha5 + 3 alpha6 + 4 alpha7, alpha8 (exact, from 9 gradings)
+  {corner, varpi (mine = a1 = a2 = lamP/2), beta, level, phase, lambdaStar, kappa/kappa_C, canonical log}: {{E2&E1, True, True, True, True, True, True, True}, {p1, True, True, True, True, True, True, True}, {E4&E5, True, True, True, True, True, True, True}, {E5&E6, True, True, True, True, True, True, True}, {E6&E7, True, True, True, True, True, True, True}, {p7, True, True, True, True, True, True, True}, {p8, True, True, True, True, True, True, True}}
+PASS  T1 vs a1, a2, e8lg-fix.m: varpi, beta, level, phaseOverPi, lambdaStar, kappa_p/kappa_C and the canonical log of lambdaStar agree at all seven isolated corners
+PASS  T1 the model type and the Gamma factor: the A_m corner (m = number of colliding roots - 1 = degree of the edge polynomial's nonzero factor + ..) of each row is a1's/a2's model, with G_m: E2&E1 A1 G1, p1 A2 G2, E4&E5 A1 G1, E5&E6 A2 G2, E6&E7 A3 G3, p7 A4 G4, p8 A1 G1
+PASS  CONTROL detected: the edge polynomial of the p7 edge evaluated at slope gamma + 1 is a monomial in lambda (no nonzero root): the corner sits exactly at <beta, d> = 11
+PASS  CONTROL detected: a wrong level (p7 at 209) disagrees with the derived level
+
+=== T2 readings (exact)   [3.9 s]
+PASS  T2: -1/prod_p lambdaStar_p (node pair at r = 0) = -337500 = a1's a9
+  large-t arguments / pi: <|C- -> 7/12, C+ -> 7/12, E2&E1 -> -29/60, p1 -> 9/20, E4&E5 -> -1/2, E5&E6 -> 11/30, E6&E7 -> -47/60, p7 -> 1/12, p8 -> -7/15|>
+PASS  T2: the large-t arguments arg u_p/pi = phaseOverPi + arg lambdaStar/pi mod 2 equal a1's largeTArgOverPi at all nine corners
+  smallest nonzero differences / pi: {{E2&E1, E4&E5, 1/60}, {E2&E1, p8, 1/60}, {E4&E5, p8, 1/30}}
+PASS  T2: exactly one pair of corners has equal large-t argument, the node pair (C-, C+); every other pair differs by at least pi/60
+
+=== T3 a1's c_p, g_p, leading remainders and N_b against the run-1 track (NUM)   [3.9 s]
+PASS  T3: the track state has d = (2,1,1,2,1,1,1,3) and labels 1, 2, 2', 3, 3', 4, 4', 5, 6
+  checkpoints in state-B.m at t = {1/1000, 1/100, 1/10, 1/2, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20}
+  t = 10 (precision 186): {corner, label, |rho/c - 1|, E = |rho - c - R|/|R|, |rho - c|/delta^g, N_b}: {{C-, 6, 1.12e-5, 1.39e-2, 2.47e-1, 7.`6.}, {C+, 1, 1.15e-5, 1.30e-2, 2.53e-1, 0``19.327163543940994}, {E2&E1, 4', 2.29e-5, 2.90e-4, 1.01e0, 7.`6.}, {p1, 2', 4.54e-5, 4.03e-5, 1.50e0, 7.`6.}, {E4&E5, 5, 3.97e-5, 1.65e-4, 4.38e-1, 7.`6.}, {E5&E6, 4, 8.43e-6, 6.77e-6, 4.02e-1, 8.`6.}, {E6&E7, 3, 7.42e-6, 3.82e-4, 3.40e-1, 7.`6.}, {p7, 2, 4.40e-5, 1.71e-5, 1.21e0, 8.`6.}, {p8, 3', 4.54e-5, 4.54e-5, 2.00e0, 7.`6.}}
+  t = 20 (precision 282): {corner, label, |rho/c - 1|, E = |rho - c - R|/|R|, |rho - c|/delta^g, N_b}: {{C-, 6, 5.15e-10, 9.08e-5, 2.50e-1, 7.`6.}, {C+, 1, 5.15e-10, 9.08e-5, 2.50e-1, 0``19.327133006742315}, {E2&E1, 4', 1.04e-9, 1.32e-8, 1.01e0, 7.`6.}, {p1, 2', 2.06e-9, 1.83e-9, 1.50e0, 7.`6.}, {E4&E5, 5, 1.80e-9, 7.51e-9, 4.38e-1, 7.`6.}, {E5&E6, 4, 3.83e-10, 3.08e-10, 4.02e-1, 8.`6.}, {E6&E7, 3, 3.37e-10, 1.74e-8, 3.41e-1, 7.`6.}, {p7, 2, 2.00e-9, 7.76e-10, 1.21e0, 8.`6.}, {p8, 3', 2.06e-9, 2.06e-9, 2.00e0, 7.`6.}}
+PASS  T3: at t = 10 and 20, with a1's labels, rho_b = u_b/(kappa_p lambdaStar_p) - 1 matches a1's c_p and remainderLead: E_b <= 100 delta^{1/2} at every corner
+PASS  T3: the order g_p: |rho_b - c_p| <= 100 delta^{g_p} at t = 10 and 20, and |rho_b - c_p| >= delta^{g_p}/100 at t = 20 (the remainder is really of order g_p)
+PASS  T3: N_b from the track's continued arguments is an integer to 1e-12 and equals a1's Nb at every corner, t = 10 and 20 (E7 lift convention)
+PASS  CONTROL detected: p7 with c = -(4/3) Q7 (the A3 pattern) violates the E bound at t = 20
+PASS  CONTROL detected: p1 with c = -2 Q1 violates the E bound at t = 20
+PASS  CONTROL detected: E6&E7 with phase -587/60 + 1/60 gives |rho| of order 1 at t = 20 (not small)
+PASS  CONTROL detected: E6&E7 with lambdaStar = +27/256 gives |rho| ~ 2 at t = 20
+PASS  CONTROL detected: labels 2 and 3 swapped (p7 <-> E6&E7): rho is not small at t = 20
+PASS  CONTROL detected: p7 at level 209: rho is not small at t = 20
+
+=== SUMMARY   [7.3 s]
+[pkg] write -> <user home>/tc-e8r2/scripts/out/e8-iritani/route2e8/lr8/v-int/data/v-tab.m
+  checks: 26 passed, 0 failed;  controls: 8 of 8 detected;  run time 7.4 s
+ALL CHECKS PASSED

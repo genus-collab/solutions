@@ -1,0 +1,310 @@
+E7 LARGE RADIUS, STAGE D PART 1 (WORKFLOW 4) -- AGENT d3-quart: CERTIFIED LOCAL BOUNDS AT THE QUARTIC-ARM CORNERS
+E4&E5 (LABEL 3', LEVEL 104, A1, CHART (d3)) AND E5&E6 (LABEL 2', LEVEL 110, A2, CHART (d4)), FOR ALL t >= tD = 8         (7 Oct 2026)
+=================================================================================================================================
+
+Folder: E7D4/d3-quart (E7D4 = .../scratchpad/e7lr4).  Final files (sha256 prefixes):
+  d3q-lib.wl      library: Levi data, exact helpers, the monotone majorant language and its region evaluator, sanity solvers  (ce5badd8)
+  d3q-maj.wl      the majorants of both charts as a DAG of named nodes, the conditions, the box (piece) evaluation           (c3fc38bd)
+  d3q-a.wls       exact algebra (identities of rational functions):        47 passed, 0 failed, 12/12 controls   logs/d3q-a.log
+  d3q-b.wls       the certification (exact rationals), writes data/:      53 passed, 0 failed, 20/20 controls   logs/d3q-b.log
+  d3q-c.wls       numerical sanity (60 digits; NOT part of the proof):    17 passed, 0 failed, 6/6 controls     logs/d3q-c.log
+  d3q-search.wls  search for the widest ranges (information)              logs/d3q-search-e45.log, logs/d3q-search-e56-run3.log
+  d3q-profile.wls reads the data files, checks the keys, prints Theta on sub-ranges (information)          logs/d3q-profile.log
+  data/local-E4E5.m (573d9c9c), data/local-E5E6.m (5ac30cd1)   the records of the brief, section 6
+  NOTE-instance1.txt, REPORT-instance1.txt: written by a SECOND instance of this role (section 9); its findings agree with this report.
+Every run went through work/e6i/run-wl-par.sh with LIMIT <= 540 s.  Final run times: a 2.5 s, b 207 s, c 131 s.
+
+---------------------------------------------------------------------------------------------------------------------------------
+VERDICT
+DONE for both charts, tD = 8, with the ranges as wide as the method allows; every bound holds for ALL t >= 8 and ALL points of the
+stated (widened) ranges (all phases of lambda), by a box argument with a proved monotonicity in t per monomial, in exact rational arithmetic.
+ E4&E5  fixed ranges of the offset s = L - 104:  Tier S [-107/64, 171/64] (levels 102.33 .. 106.67), Theta <= 0.25713 (<= 1/3);
+                                                 Tier X [-59/32, 91/32]   (levels 102.16 .. 106.84), Theta <= 1.2969.
+        threshold ends: below {|lambda_C| >= 1/K} for K <= 1/3 (towards the node, level -> 102 as t -> oo); above {delta^3 |lambda| <= K}, K <= 1/4.
+        limits of the chart as t -> oo: s in (-2, 3).  No Phi term (A1).  The A1 pair is the pair of the two smallest roots (f3, f4).
+ E5&E6  fixed ranges of s = L - 110:             Tier S [-187/32, 113/32] (levels 104.16 .. 113.53), Theta <= 0.18550, PhiBar <= 0.59469;
+                                                 Tier X [-375/64, 237/64] (levels 104.14 .. 113.70), Theta <= 0.92446, PhiBar <= 0.65679.
+        threshold ends: below {|lambda_{E4&E5}| >= 1/K}, K <= 1/3; above {delta^4 |lambda| <= K}: K <= 1/5 (Cauchy radius 1/2) or 1/4 (1/4).
+        limits as t -> oo: s in (-6, 4).  The A2 triple is the three smallest roots (f2, f3, f4).
+ HANDOVERS.  E4&E5 -> E5&E6: wide overlap, levels [104.16, 106.67] (both Tier S), Theta tiny in the middle (section 4).
+             Bottom: E4&E5 reaches level 102.16 (fixed), or |lambda_C| >= 3 (threshold): overlaps the node chart's natural range.
+             E5&E6 -> p6 (A3): STRUCTURALLY TIGHT at level 114 (both charts degenerate there; |3 al'| |iota_p6| -> 1/4).  An overlap exists
+             only in threshold form, in X := delta^4 |lambda_{E5&E6}| = delta^-8 |lambda_p6| between ~1/12 (p6) and ~1/3 (E5&E6), with O(1)
+             Theta on both sides; my side is certified up to X <= 1/5 (r = 1/2, Theta <= 6.80) resp. X <= 1/4 (r = 1/4, Theta <= 4.95), with
+             intermediate values in section 4.  Whether the handover closes depends on d3-a3's lower end (section 4.3).
+ OPEN (section 8): the identification of the chart's fibre branch with the strings' sheet (an input, as in E6); Cauchy bounds for the
+   Phi terms only away from the critical value (|Phi| bounds everywhere); the E5&E6 -> p6 handover (depends on d3-a3).
+
+---------------------------------------------------------------------------------------------------------------------------------
+0. NOTATION AND INPUTS (hypotheses, not re-proved here)
+t >= 8, delta = e^{-t}; along X(t) = xi + t d: Q_k = e^{2 pi i marks_k/48} delta^dd_k, so |Q_k| = delta^dd_k EXACTLY, dd = (1,1,1,2,3,4,5).
+Base unknowns (S-index 1, 2, 4, 5, 6, 7) = (A1, A2, B3, B2, B1, G); U := 1/w3; base system B_j = sigma_{i_j} - R_{i_j}(B, U); node
+lambda_C = sigma_3 - w3 - R_3(B, U).  Quartic arm: f_i = B1 v_i, v_i the roots of P(v) = v^4 - v^3 + al2 v^2 - al3 v + bf, al2 = Q6 B2/B1^2,
+k5 := Q5 B3 B1/B2^2, al3 = k5 al2^2, bf = Q6^3 Q5^2 Q4 w3/B1^4.  lambda := Lambda/kappa_p = M_p lambda_C, M_p = Q4 (E4&E5), Q4 Q5^2 (E5&E6),
+so |lambda_C| = y/delta^m with y := |lambda|, m = 2 resp. 8.  Offset s := log(y)/t = L - L_p.  nu(x) := -log(1 - x).
+ (H1) LR7/a1 (a): S_i = s_i + R_i exactly (LR7/a1/data/e7-levi.m); d3q-a A0 re-checks polynomiality, the monomial counts 11, 95, 462, 161,
+      41, 6, 31, that every monomial contains Q3 with 2 grade - (U-degree) >= 1, and the linear parts Q_i of sigma_i.
+ (H2) LR7/a1 (b) and its converse (LR7C1 c1-quart Step 1): solutions of the base system with roots of the arm polynomials are fibre points.
+ (H3) LR7/a1 Lemma 0 (orbit-sum family = character family).
+ (H4) LR7/a1 e7-corners.m: the scales kappa_p, levels 104, 110, lambda* = -1/4, 4/27 (checked in d3q-a A0).
+ (H5) For the controls of d3q-b B7 only: the certified enclosures of LR7C1 c1-quart (data/enc-E4E5.m sha256 f060d078..., enc-E5E6.m
+      060586839...): c_b, Epoly.
+ (H6) THE BRANCH (input, as lem:E6Ilocal(b) for E6): the charts describe the branch of the fibre whose base and node data lie in
+      D = {|B_j - 1| <= 1/100} x {|w3 + lambda_C| <= nuBar}, nuBar = 1001/1000 (the node at its upper root w3 ~ -lambda_C).  On the ranges
+      below this point is unique and analytic in lambda, strictly interior to D, hence it is the base data along every path in the chart
+      region that starts in D; that the strings at these levels run on this branch is the bookkeeping's input (LR7/b), continued from the
+      node chart (agent d3-node).  At the critical points it is C1's branch (c1-quart: U = Q4 nu, resp. Q4 Q5^2 nu, polydiscs << 1/100).
+
+---------------------------------------------------------------------------------------------------------------------------------
+1. THE STATEMENTS ESTABLISHED
+Let p be E4&E5 or E5&E6, R one of the certified ranges of section 4 and R~ = R widened by 1/16 at both ends (for the threshold forms the
+regions of section 4.2).  For every t >= 8 and every lambda with offset in R~:
+ (a) (base and node) the map (B, w3) -> (sigma_base - R_base(B, 1/w3), sigma_3 - lambda_C - R_3(B, 1/w3)) maps D into itself and is a
+     contraction (constant <= 1/2, in fact <= 5.2e-3); its fixed point is analytic in lambda; |B_j - 1| <= e_j, |w3/(-lambda_C) - 1| <= q.
+ (b) (E4&E5, chart (d3)) the map F(ph, z) = (1 - Bp/ph - A z/ph + E A z^2/ph^2, 1 - C/ph + E C z/ph^2) (A = k5, Bp = bt k5^2 al2, C = bt k5,
+     E = k5 al2, bt := Q4 w3 B2/B3^2) maps {|ph - 1| <= 1/100, |z - 1| <= rz} into itself and is a contraction; at its fixed point
+     P(v) = (v^2 - SS v + PP)(v^2 - Sp v + Pr), PP = al2 ph, Sp = k5 al2 z/ph, SS = 1 - Sp, Pr = bf/PP, and the small pair is
+     v3 = Sp u, v4 = Sp (1 - u) with u^2 - u = lamEx := -bt ph/z^2: the A1 model exactly, f3/f4 = u/(1 - u) = e^{<alpha_4, X'>}.
+       theta_E45 := Log(-w3/lambda_C) + Log B2 - 2 Log B3 + Log ph - 2 Log z   (principal logs),   lamEx = lambda e^{theta}.
+     (E5&E6, chart (d4)) the map mu -> F1(mu) = (vB^2 - k5 al2 vB + al2^2 bh)/vB^3, vB = 1 - al2 mu, bh := Q5^2 Q4 w3 B1^2/B2^3, maps
+     {|mu - 1| <= 1/100} into itself and is a contraction; at its fixed point vB is a root of P, P = (v - vB) x (cubic), the cubic at
+     v = (1 - vB) y is (1 - vB)^3 (y^3 - y^2 + al' y - be'), al' = (k5 - al2 bh/vB)/(vB mu^2), be' = bh/(vB mu^3), |3 al'| < 1, and with
+     s' = sqrt(1 - 3 al') (principal), c' = (1 - s')/3 = al'/(1 + s'):  y = s' u + c', u^3 - u^2 + lamEx = 0, lamEx = (c'^2 (1 - 2c') - be')/s'^3.
+       theta_E56 := 2 Log B1 - Log vB - 3 Log mu - (3/2) Log W + Log(1 + x),   W := B2^2 (1 - 3 al'),
+       x := (-w3/lambda_C - 1) + c'^2 (1 - 2c') K'/lambda, K' := B2^3 vB mu^3/B1^2   (principal logs),   lamEx = lambda e^{theta}.
+     Phi terms: f_{i+1} = B1 (1 - vB)(s' u_i + c'), so f_{a+1}/f_{b+1} = (u_a/u_b) e^{L_a - L_b}, L_i := Log(1 + c'/(s' u_i)); a root
+     gamma's Phi_gamma is the corresponding combination of the L_i, which vanishes at the collision.
+ (c) (pointwise bounds) |theta_p| <= Theta_p(y, delta) and (E5&E6) |L_i| <= PhiBar(y, delta) for the three model roots u_i (every branch),
+     with the explicit majorants of section 2.2 (DAGs stored in the data files; non-decreasing in delta at fixed y, d3q-b B1, B4); and the
+     t-independent bounds thetaBound := max over the pieces of R~ of sup Theta_p (section 4).
+ (d) (root scales) E4&E5: |v1| > 2|v2| > 4 max(|v3|, |v4|) (certified ratios <= 1.3e-14 and <= 4.3e-6): the A1 pair is the pair of the two
+     smallest roots, f3 and f4 (as C1 at the critical point).  E5&E6: max |triple root| < |vB|/2 (ratio <= 5.9e-10): the A2 triple is the
+     three smallest roots f2, f3, f4.  So the only collision of the quartic arm in the chart region is the corner's (lamEx = -1/4,
+     resp. 4/27; lamEx = lambda e^theta is never 0).
+ (e) (Cauchy) theta_p is holomorphic in lambda on the widened annulus, so on R: |d^k theta_p/d(log lambda)^k| <= k! 2^k thetaBound (radius 1/2;
+     radius r for the threshold forms with margin e^r).  Since 2 thetaBound_S < 1, ell -> ell + theta_p is injective on every horizontal
+     strip of the Tier-S range: one corner critical value per lift.  For the L_i: |L_i| <= PhiBar everywhere; the derivative bound
+     k! 2^k phiBound holds at points whose distance in log lambda from the corner's critical value exceeds 1/2 (the u_i branch there).
+ (f) (consistency with C1, certified) at t = 8 the critical point of each chart is C1's: |theta_crit| >= |Log(1 + c_b)| - E_b(8), and the
+     majorants exceed this lower bound while the majorants with their own-rate terms dropped do not (d3q-b B7).
+
+---------------------------------------------------------------------------------------------------------------------------------
+2. PROOFS
+2.1 Exact algebra (d3q-a.wls, logs/d3q-a.log: 47 checks, 12/12 controls).
+ A1 E4&E5: the factorisation identity of 1(b) as an identity in (k5, al2, bt, ph, z); F_ph, F_z equal LR7/a1's stepFib forms; lamEx = -Pr/Sp^2
+    = -bt ph/z^2; the A1 model for the small pair and its collision at lamEx = -1/4; lamEx/lambda = (-w3/lambda_C)(B2/B3^2)(ph/z^2) for
+    lambda = Q4 lambda_C; the definitions of k5, al2, bt reproduce al3, bf; at a fixed point the LR7/a1 theta formula agrees; the big pair.
+ A2 E5&E6: P(vB) = al2 vB^3 (F1(mu) - mu); the deflation; al', be' in the C1 forms; (d2) with c' = (1 - s')/3 = al'/(1 + s'); the theta
+    identity lamEx/lambda = B1^2 (1 + x)/(B2^3 vB mu^3 s'^3); the exact identity
+      W - 1 = -Q5 + 2 d5 + (B2 - 1)^2 + 3 Q5 (1 - B3 B1/(vB mu^2)) + 3 B2^2 al2 bh/(vB^2 mu^2),   d5 := B2 - 1 - Q5,
+    (the Q5 terms of B2^2 and 3 B2^2 al' cancel to -Q5: the sharp own-rate term 3 Q5/2 of theta); the root ratios of the triple (Phi).
+ A3 the models: disc(u^3 - u^2 + lam) = -lam (27 lam - 4); the double roots; the A2 and A1 root identities; the arithmetic of the cubic
+    root bound.  A4: the Taylor coefficients of Log(1 + z) and -Log(1 - r) (|Log(1 + z)| <= nu(|z|)); the rational constants
+    (1225/1000)^2 >= 3/2, (1415/1000)^2 >= 2, (126/100)^3 >= 2; numerical sanity of the two A2 root bounds (200 random lam) and of
+    Re sqrt(w) = sqrt((|w| + Re w)/2).
+ Controls: wrong power of ph in F_z; wrong scale Q4 Q5; LR7/a1 factor with exponent -1; al2 for al2^2 in F1; vB dropped from al';
+    c' = (1 + s')/3; K' with B2^2; +Q5 in the W identity; the A2 discriminant with 27 lam + 4; 2 Q5 as linear part of sigma_5; Log(1 + z)
+    coefficients all +1/k; constants not slack beyond the third digit.
+ Branches: with |3 al'| < 1, Re(1 - 3 al') > 0, so |arg s'| < pi/4; with |B2 - 1| <= 1e-7, |arg(B2 s')| < pi/2, hence W = (B2 s')^2 is off
+    the negative axis, Log W = 2 Log(B2 s') and (B2 s')^3 = e^{(3/2) Log W}: the principal-log sums are exact logarithms of lamEx/lambda.
+
+2.2 The majorants (hand derivations; d3q-maj.wl implements them literally).  For a polynomial sum c B^a U^k Q^n on D: |.| <= sum |c|
+(1 + rho)^{|a|} Ue^k delta^{n.dd}, rho = 1/100.
+ Base and node.  On D: |w3| >= |lambda_C| - nuBar, so |U| <= Ue := (delta^m/y)/(1 - q), q := nuBar delta^m/y.  e_j := S_j + M_j with
+   S_j the majorant of |sigma_{i_j} - 1| (positive integer coefficients, |Q| -> delta^dd) and M_j that of R_{i_j}; nu := 1 + S_3 + M_3.
+   Self-map: e_j <= rho, nu <= nuBar.  Contraction in the norm N = max(|dB|_max, Ue |dw3|): |1/w - 1/w'| <= Ue^2 |w - w'|, so the
+   constants are LB_j + Ue LU_j (j <= 6) and Ue LB_3 + Ue^2 LU_3, LB = majorant of sum_k |dR/dB_k| (sum |c| |a| (1 + rho)^{|a| - 1} ..),
+   LU = majorant of |dR/dU|.  At the fixed point |-w3/lambda_C - 1| = |sigma_3 - R_3|/|lambda_C| <= q.
+ E4&E5.  |k5| <= delta^3 K5n, K5n = (1 + e3)(1 + e5)/(1 - e4)^2; |al2| <= delta^4 Ka2n, Ka2n = (1 + e4)/(1 - e5)^2; |bt| <= (y + nuBar delta^2)
+   Kbtn, Kbtn = (1 + e4)/(1 - e3)^2 (|Q4 w3| <= delta^2 (|lambda_C| + nuBar)); here e3, e4, e5 bound |B3 - 1|, |B2 - 1|, |B1 - 1|.
+   A = delta^3 K5n, C = (delta^3 y + nuBar delta^5) K5n Kbtn, Bp = (delta^10 y + nuBar delta^12) K5n^2 Ka2n Kbtn, E = delta^7 K5n Ka2n, ip = 1/(1 - rp):
+     Pp = Bp ip + (1 + E (1 + rz) ip) A (1 + rz) ip,  Pz = (1 + E (1 + rz) ip) C ip   (|F - 1| on the polydisc),
+     Lph = Bp ip^2 + A (1 + rz) ip^2 + 2 E A (1 + rz)^2 ip^3 + A ip + 2 E A (1 + rz) ip^2,  Lz = C ip^2 + 2 E C (1 + rz) ip^3 + E C ip^2.
+     Theta_E45 = nu(q) + nu(e4) + 2 nu(e3) + nu(Pp) + 2 nu(Pz).
+   Leading form: delta^2 (2 + nuBar/y) + (200/99) delta^3 y + O(delta^3)  (200/99 = 2/(1 - rp); confirmed at t = 30, d3q-c S4); own rate 2;
+   compare E6 p45: delta^2 (2 + 1/y) + delta^3 y.
+   Root scales: v1,2 = SS (1 +- sq)/2, sq = sqrt(1 - x), x = 4 PP/SS^2: |v2/v1| = |x|/|1 + sq|^2 <= |x|/(2 - |x|)^2, |v2| >= 2|PP|/(|SS| (2 + |x|/2));
+   |v3,4| <= |Sp| + |Pr|^{1/2}; |PP| >= delta^4 (1 - e4)(1 - rp)/(1 + e5)^2 (|Q6| = delta^4 exactly); bounds xBig, ratio12, ratio2 (d3q-maj).
+ E5&E6.  |bh| <= (y + nuBar delta^8) Kbhn, Kbhn = (1 + e5)^2/(1 - e4)^3; Kah = (delta^4 y + nuBar delta^12) Ka2n Kbhn >= |al2 bh|;
+   dv = delta^4 Ka2n (1 + rmu); Pmu = dv/(1 - dv) + delta^3 K5n delta^4 Ka2n/(1 - dv)^2 + delta^4 Ka2n Kah/(1 - dv)^3; Lmu (the derivative
+   of F1 times |al2|); at the fixed point mu1 = Pmu, dvF = delta^4 Ka2n (1 + mu1).
+     Kal = (delta^3 K5n + Kah/(1 - dvF))/((1 - dvF)(1 - mu1)^2) >= |al'|,  Kc = Kal/(1 + sqrt(1 - 3 Kal)) >= |c'| (|1 + s'| >= 1 + Re s'
+     >= 1 + sqrt(1 - 3|al'|)),  Kch = Kc y^{-1/2}, Kc13 = Kc y^{-1/3} (with the y-powers inside the monomials),
+     KK = (1 + e4)^3 (1 + dvF)(1 + mu1)^3/(1 - e5)^2 >= |K'|,  Px = q + Kch^2 (1 + 2 Kc) KK >= |x|,
+     w1 = delta^3 + 2 (|sigma_5 - 1 - Q5| + M_4) + e4^2 + 3 delta^3 (dvF + 2 mu1 + mu1^2 + 2 dvF mu1 + dvF mu1^2 + e3 + e5 + e3 e5)/((1 - dvF)(1 - mu1)^2)
+          + 3 (1 + e4)^2 Kah/((1 - dvF)^2 (1 - mu1)^2) >= |W - 1|   (term by term from the identity of A2),
+     Theta_E56 = 2 nu(e5) + nu(dvF) + 3 nu(mu1) + (3/2) nu(w1) + nu(Px).
+   Leading form: (3/2) delta^3 + (9/2) delta^4 y + delta^6/(4y) + O(delta^4) (confirmed at t = 30); own rate 3; compare E6 p5: (3/2) delta^3 + delta^8/y.
+   Phi: |lamEx| >= y e^{-Theta}; the roots of u^3 - u^2 + lam satisfy |lam| = |u|^2 |1 - u|, so (i) |u| >= min(1/2, sqrt(2|lam|/3)) and
+     (ii) |lam| <= |u|^2 (1 + |u|) gives 1/|u| <= max(sqrt(2/|lam|), (2/|lam|)^{1/3}).  Hence, with |1/s'| <= (1 - 3 Kal)^{-1/2},
+     xPhi = min(max(2 Kc, (1225/1000) Kch e^{Theta/2}), max((1415/1000) Kch e^{Theta/2}, (126/100) Kc13 e^{Theta/3})) (1 - 3 Kal)^{-1/2}
+     >= |c'/(s' u_i)|, and PhiBar = nu(xPhi) >= |L_i|.
+   Root scales: every root y of y^3 - y^2 + a y - b with |a| <= 1/3 has |y| < max(2, 2|b|^{1/3}) (if |y| >= 2 and |y|^3 >= 8|b| then
+     |y^2| + |a y| + |b| <= (17/24)|y|^3); so max |triple| <= dvF (2 + 2 |be'|^{1/3}) and ratioVB = that/(1 - dvF).
+ Logarithms: |Log(1 + z)| <= nu(|z|) = -log(1 - |z|) for |z| < 1.
+
+2.3 The certification method (d3q-lib.wl, d3q-maj.wl): THE MONOTONE MAJORANT LANGUAGE AND THE BOX ARGUMENT.
+ Every majorant is an expression in dl = delta and yy = y built only from non-negative rationals, +, x, positive integer powers, monomials
+ dl^al yy^be (al, be rational) and the non-decreasing heads 1/(1 - e), e/(1 - e), -log(1 - e), 1/sqrt(1 - e), 1/(1 + sqrt(1 - e)), sqrt,
+ cube root, exp, max, min (organised as a DAG of named nodes).  It is therefore a non-decreasing function of each of its monomials.
+ On a piece {t >= 8, s in [a, b]} each monomial dl^al yy^be = e^{-(al - be s) t}; the evaluator checks al - be s >= 0 at s = a and s = b
+ (so at every s of the piece the monomial is non-increasing in t) and bounds it by its supremum e^{-min(al - be a, al - be b) 8}; it refuses
+ otherwise (control B0).  Threshold pieces {s >= s1, delta^c y <= K} bound a monomial with be > 0 by K^be e^{-(al - c be) 8} (al >= c be
+ checked) and one with be < 0 at s1; likewise below.  The operations are evaluated upwards in exact rationals with outward rounding (28
+ digits), e^u by series enclosures with squaring, square and cube roots by exact integer roots, -log(1 - v) by its series with an explicit
+ tail; a head whose argument reaches its singularity makes the condition fail.  So every printed value is an exact rational upper bound of
+ the quantity's supremum over the piece and ALL t >= 8.  The widened ranges are covered by pieces (width 1/64 within 1/4 of each end, 1/8
+ in between: 64, 67, 104, 106 pieces); a bound on the range is the maximum over the pieces.  This is the lem:E6IL argument (values at the
+ ends at t = tD plus a proved monotonicity) applied piecewise; "Theta_p increasing in delta at fixed y" is checked structurally (every
+ monomial has a non-negative delta-exponent; B1, B4).
+2.4 Cauchy margin: for t >= 8 a disc of radius 1/2 in log lambda moves the offset by at most 1/(2t) <= 1/16 and |lambda| by a factor e^{+-1/2};
+ so the disc about a point of R lies in R~ (and about a point of {delta^c y <= K} in the certified threshold region {.. <= K e^{1/2}}).
+
+---------------------------------------------------------------------------------------------------------------------------------
+3. WHERE AND WHY WIDER RANGES FAIL (the binding conditions are printed by d3q-b's controls "end moved outward fails")
+ E4&E5, below: q = nuBar/|lambda_C| -> 1 at the node level 102: the upper node root w3 ~ -lambda_C ceases to be separated (the node chart
+   takes over).  Fixed ranges: q <= 1/8 binds at -107/64 (Tier S), q <= 1/2 at -59/32 (Tier X; one step further the base self-map fails as
+   q -> 1); threshold form up to |lambda_C| >= e^{-1/2}/K with K = 1/3 (K = 2/5 fails on nu <= nuBar).
+ E4&E5, above: |C| = |bt k5| ~ delta^3 y reaches 1 at offset 3 (level 107): z = 1 - bt k5/ph + .. -> 0, the small pair's sum Sp vanishes
+   and lamEx = -bt ph/z^2 has a pole (the A1 model's lambda = oo; numerically |theta| = 3.9 at s = 3, logs/d3q-explore-run2.log).  Intrinsic:
+   beyond it the A1 parameter of (f3, f4) DEcreases again (~ 1/(k5^2 bt)).  Binding: |z - 1| <= rz (1/8, 1/2) and the z-row contraction.
+ E5&E6, below: c'^2/(K' lambda) ~ delta^6/(4y) and the Phi argument ~ (delta^6/y)^{1/2} reach O(1) at the E4&E5 level 104, where the pair
+   collision of E4&E5 is lamEx = 0 of this chart.  Binding: |x| <= 1/8 (S), xPhi <= 1/2 (X), and in threshold form |lambda_{E4&E5}| >= 3 e^{-1/2}
+   (K = 1/3; K = 1/2 fails on xPhi).
+ E5&E6, above: al' ~ k5 - al2 bh ~ Q5 + Q6 lambda_{E5&E6} (al2 bh ~ -Q6 lambda; B, vB, mu ~ 1) reaches 1/3 at delta^4 y ~ 1/3 (level 114 - log 3/t): s' = 0, the three small roots
+   form an exactly equilateral triangle, which the A2 model reaches only at lambda = oo; theta has a pole there (numerically |theta| = 36
+   where 3|al'| = 1).  Intrinsic to the A2 model.  Binding: 3|al'|, w1 <= 1/8 (S), w1 <= 1/2 (X), 3|al'| < 1 (threshold).
+ Leading-order limits as t -> oo: E4&E5 s in (-2, 3), E5&E6 s in (-6, 4).  The fixed ranges at tD = 8 are these minus O(log(1/kappa)/8);
+ a larger tD would give wider fixed ranges (not computed; the threshold forms already give the t-uniform statements).
+
+---------------------------------------------------------------------------------------------------------------------------------
+4. CERTIFIED RESULTS (d3q-b.wls, logs/d3q-b.log, all t >= 8)
+4.1 Fixed ranges (certified range R; checks on R~; maxima over the pieces):
+ E4&E5 Tier S  R = [-107/64, 171/64]:  q <= 0.11955, |z - 1| <= 0.12064 (<= 1/8), z-row contraction <= 0.12186, |ph - 1| <= 4.3e-11,
+               nu <= 1.0004, base/node contraction <= 2.6e-5, |B_j - 1| <= 3.4e-4, |v2/v1| <= 1.3e-14, max|v3,4|/|v2| <= 2.2e-6;
+               Theta <= 0.25713 (<= 1/3).
+ E4&E5 Tier X  R = [-59/32, 91/32]:    q <= 0.47284, |z - 1| <= 0.47714, z-row <= 0.48196 (<= 1/2); contraction <= 1.1e-3;
+               max|v3,4|/|v2| <= 4.3e-6;  Theta <= 1.2969.
+ E5&E6 Tier S  R = [-187/32, 113/32]:  q <= 5.4e-8, |x| <= 0.11809, 3|al'| <= 0.11632, |W - 1| <= 0.11632 (<= 1/8), xPhi <= 0.44826 (<= 1/2),
+               |mu - 1| <= 1.4e-14, max|triple|/|vB| <= 3.7e-10;  Theta <= 0.18550 (<= 1/3), PhiBar <= 0.59469.
+ E5&E6 Tier X  R = [-375/64, 237/64]:  |x| <= 0.13382, 3|al'| <= 0.46006 (<= 3/4), |W - 1| <= 0.46006, xPhi <= 0.48149;
+               Theta <= 0.92446, PhiBar <= 0.65679.
+ Theta on sub-ranges (from the per-piece profiles in the data files; Tier-X chart, R~ of the sub-range; logs/d3q-profile.log):
+   E4&E5  [-3/2, 5/2] 0.0799;  [-5/4, 9/4] 0.0106;  [-1, 2] 1.44e-3;  [-3/4, 3/2] 1.59e-4;  [-1/2, 1] 2.17e-5.
+   E5&E6  [-11/2, 7/2] 0.1424 (PhiBar 0.182);  [-5, 13/4] 0.0210 (0.0226);  [-9/2, 3] 2.82e-3 (3.0e-3);  [-4, 5/2] 5.2e-5 (4.1e-4);
+          [-3, 2] 9.5e-7 (7.5e-6).
+4.2 Threshold ends (attached at the widened Tier-X ends, same chart parameters; the region is R~_X union the threshold piece; Theta on the
+union is the max of the two; the Cauchy bounds of radius r hold on {s >= lo_X, (side condition) <= K}):
+ E4&E5 lower  {s <= -61/32, delta^2/y <= K e^{1/2}} = {|lambda_C| >= e^{-1/2}/K}:  K = 1/8: Theta <= 0.23105;  1/4: 0.53204;  1/3: 0.79878.
+              K = 2/5 fails (nu > nuBar).
+ E4&E5 upper  {s >= 93/32, delta^3 y <= K e^{1/2}}:  K = 1/8: Theta <= 0.46682;  1/4: 1.0769.   K = 1/3 fails (|z - 1| 0.555 > 1/2).
+ E5&E6 lower  {s <= -379/64, delta^6/y <= K e^{1/2}} = {|lambda_{E4&E5}| >= e^{-1/2}/K}:  K = 1/4: Theta <= 0.10875 (PhiBar 0.5365);
+              1/3: 0.14780 (0.6712).   K = 1/2 fails (xPhi 0.624 > 1/2).
+ E5&E6 upper  {s >= 241/64, delta^4 y <= K e^r} (towards p6), Theta (3|al'|, PhiBar):
+              r = 1/2: K = 1/10: 1.0237 (0.4946, 1.0e-5);  1/8: 1.4446 (0.6183);  1/6: 2.6090 (0.8244);  1/5: 6.7969 (0.9892, 1.2e-3);
+                       K = 21/100 fails (3|al'| 1.039 >= 1).
+              r = 1/4: K = 1/5: 2.2072 (0.7704);  1/4: 4.9460 (0.9630);   K = 7/25 fails (3|al'| 1.079).
+4.3 The handovers.
+ Bottom of the arm (towards C, the node chart of d3-node): E4&E5 covers levels >= 102.16 (Tier X) / 102.33 (Tier S) for all t >= 8, and in
+   threshold form {|lambda_C| >= 3 e^{-1/2}..} i.e. levels >= 102 + log(3)/t (Cauchy-valid for |lambda_C| >= 3, Theta <= 0.80).  In E6 the
+   arm charts were used from S_0 = 38.5 (level L_C + 1/2) upwards; the E7 analogue S_0 in (102, 103) is covered.
+ E4&E5 -> E5&E6 (levels 104 .. 110): overlap [104.16, 106.67] (Tier S of both) or [104.14, 106.84] (Tier X).  Near a split at level 105.5 (s = 3/2 resp.
+   -9/2) the bounds are tiny: Theta_E45 <= 1.6e-4 on [-3/4, 3/2], Theta_E56 <= 2.8e-3 on [-9/2, 3] (4.1).
+ E5&E6 -> p6 (levels 110 .. 122): STRUCTURALLY TIGHT.  In X := delta^4 |lambda_{E5&E6}| = delta^-8 |lambda_p6| the E5&E6 chart needs |3 al'|
+   ~ 3X < 1, and the p6 chart of LR7/a1 (d5) needs |iota| < 1 with iota = (al2^2 - 3 al3)/(12 bf) = (1 - 3 k5)/(12 al2 bh) ~ 1/(12 X); hence
+   3 al' iota -> -1/4 (leading order; numerically |3 al'| |iota| = 1/4 at every sample point, logs/d3q-explore-run2.log).  Both models are
+   O(1)-wrong in the whole window 1/12 < X < 1/3 (level 114 - log(1/X)/t), for every t: no fixed-offset handover exists (the A2 chart is not
+   uniformly valid at offset 4, the A3 chart not at offset -8).  A t-dependent split at X_h (level 114 + log(X_h)/t) with Cauchy radius r
+   needs: my side certified on X <= X_h e^r (section 4.2 gives X_h <= 1/5 for r = 1/2 with Theta <= 6.80, X_h = 1/6 with 2.61, X_h = 1/8
+   with 1.44; X_h <= 1/4 for r = 1/4 with Theta <= 4.95, X_h = 1/5 with 2.21), and the p6 chart certified on X >= X_h e^{-r}, i.e.
+   |iota| <~ e^r/(12 X_h): 0.82 (r = 1/2, X_h = 1/6), 0.53 (r = 1/4, X_h = 1/5).  The balanced choice r = 1/4, X_h = 1/5 needs d3-a3 down to
+   X ~ 0.156.  Alternative (from the other instance, not pursued): a corner-free region around level 114 where the quartic arm's form is
+   compared directly with its tropical slope (deviation O(delta^{4/3})).
+
+---------------------------------------------------------------------------------------------------------------------------------
+5. CHECKS AND CONTROLS
+ d3q-a.wls  logs/d3q-a.log   47 passed (35 checks + 12 controls), 0 failed: section 2.1.
+ d3q-b.wls  logs/d3q-b.log   53 passed (33 checks + 20 controls), 0 failed:
+   B0 helpers (exp enclosures, integer roots, nlog1mUp, Cauchy margin, a known evaluator case); B1/B2 E4&E5 S/X; B3 E4&E5 thresholds;
+   B4/B5 E5&E6 S/X (+ PhiBar); B6 E5&E6 thresholds; B7 consistency with C1 at the critical points (t = 8).
+   Controls (each must fail and does): every fixed end moved outward by 1/8 (8 controls, each naming the failing conditions); every
+   threshold K enlarged past the certified one (E4&E5 lower 2/5, upper 1/3; E5&E6 upper 21/100 (r = 1/2), 7/25 (r = 1/4), lower 1/2);
+   the evaluator rejects a monomial increasing in t and the bounds of |bt k5|, |al2 bh| without their delta-factors; the Tier-S Theta test
+   is not vacuous (max > 1/12); 1830/10^5 >= e^{-4} refuted; Theta_E45 without its delta^2 terms (node, B3) and Theta_E56 without its
+   own-rate term (3/2) nu(w1) are below the certified lower bound of |theta_crit(8)| from C1 (2.2498e-7 resp. 5.6619e-11), so they are
+   not majorants; the full majorants are above it (consistency).
+ d3q-c.wls  logs/d3q-c.log   17 passed (11 checks + 6 controls), 0 failed (sanity only; section 6).
+ d3q-profile.wls logs/d3q-profile.log  6 passed: the data files have the keys of the brief, exact rationals, gap-free profiles.
+
+---------------------------------------------------------------------------------------------------------------------------------
+6. NUMERICAL SANITY (d3q-c.wls; 60-digit floating point; NOT part of the proof)
+ S1 the charts against NSolve's roots of the quartic at t = 8, 12: lamEx = the A1 parameter of the two smallest roots (E4&E5) and the A2
+    parameter of the three smallest (E5&E6); e^theta = lamEx/lambda; to working precision.
+ S2 at t = 8, 10, 12, 12 offsets of each widened range, 5 phases: every true quantity <= its majorant (theta, q, |ph - 1|, |z - 1|, |B_j - 1|,
+    root ratios; |mu - 1|, 3|al'|, |W - 1|, |x|, xPhi, |L_i|): max ratio 1.0000 (the majorants are sharp to leading order: |Q_k| = delta^dd_k
+    exactly), and also at the threshold ends (E5&E6 X = 0.99 K e^{1/2}, K = 1/8, 1/5; E4&E5 upper K = 1/4, lower K = 1/3).
+ S2c controls: majorants with one term dropped are exceeded (E4&E5 without 2 nu(e3): ratio 268; without nu(q) at the lower end: 2.6e8;
+    E5&E6 without (3/2) nu(w1): 1.6e5; without nu(|x|) at the lower end: 1.1e14).
+ S3 at the critical points (t = 8, 10, 12): theta_crit = -Log(1 + c_p) + O(delta^g): |.|/delta^3 = 2.000 (E4&E5, c = -2 Q4 - Q5/2), |.|/delta^5 =
+    1.500 (E5&E6, c = -3 Q5/2 - 2 Q6/3), matching the leading remainders -2 Q3 Q4 and -3 Q4 Q5/2 of the corner table; the wrong corrections
+    -Q4 - Q5/2 and -Q5 - 2 Q6/3 miss by 3e3..2e5 delta^3 resp. 4e6..1e10 delta^5 (controls).  At the critical point of E4&E5 the two smallest
+    roots coincide; of E5&E6 the 2nd and 3rd (moduli 1, 8.44e-15 (x2), 4.22e-15 at t = 8): f2 = f3, as C1.
+ S4 leading forms at t = 30: Theta_E45/(delta^2 (2 + nuBar/y) + (200/99) delta^3 y) and Theta_E56/((3/2) delta^3 + (9/2) delta^4 y + delta^6/(4y))
+    within 1e-3 of 1 at five offsets each.
+
+---------------------------------------------------------------------------------------------------------------------------------
+7. THE DATA FILES (brief, section 6): data/local-E4E5.m, data/local-E5E6.m
+ Keys: "corner", "label", "level", "model", "chart", "tD" (8), "range" (Tier X, exact), "rangeWidened", "thetaBound", "validity" ({name,
+ certified max, threshold}), "thetaProfile" ({a, b, Theta bound} per piece of the widened Tier-X range), "rangeS", "rangeSWidened",
+ "thetaBoundS", "validityS", "thetaProfileS", "thresholdEnds" (per K: region, cauchyRadius, cauchyValidOn, thetaBound, (phiBound), validity),
+ "Theta" (<|"top" -> nd[...], "nodes" -> the DAG|>: the explicit majorant as a function of yy = y and dl = delta), "ThetaLeading", "aux"
+ (the DAG of the auxiliary bounds: |w3/(-lambda_C) - 1|, |ph - 1|, |z - 1|, |B_j - 1|, |Sp|, |v2/v1|, ...; |mu - 1|, |1 - vB|, |al'|, |c'|,
+ |W - 1|, |x|, |c'/(s' u_i)|, |L_i|, ... for the rest terms of workflow 5), "auxMaxX", "auxMaxS", "language" (the heads), "parameters",
+ "symbols", "theta" (the exact formula), "PhiTerms", "rootScales", "cauchyRadius" (1/2), "derivativeBound", "scripts", "note"; E5&E6 also
+ "phiBound", "phiBoundS", "phiProfile", "PhiBar".  To evaluate a node numerically: replace nd[n] by its definition recursively, dl, yy by
+ numbers and the heads by the functions listed under "language" (d3q-lib.wl evalAt does this).
+
+---------------------------------------------------------------------------------------------------------------------------------
+8. NOT ESTABLISHED / OPEN
+ - (H6) the identification of the chart's branch (base in D, node at its upper root) with the sheet of the canonical strings at these levels:
+   an input, as in E6, to be continued from the node chart (d3-node) by uniqueness of the interior fixed point.
+ - Cauchy bounds for the Phi terms L_i in log lambda at points within distance 1/2 of the corner's critical value (the u_i branch there);
+   the bound |L_i| <= PhiBar holds everywhere (all that the integration by parts of E_P needs).
+ - The E5&E6 -> p6 handover (4.3): my side is certified; closing it needs d3-a3's lower end in threshold form near X ~ 0.1-0.2, or the
+   alternative corner-free treatment of level 114.  The relation 3 al' iota -> -1/4 is a leading-order computation with numerical evidence,
+   not certified.
+ - The rest terms (other arms, other coefficients of the quartic arm) are workflow 5 (lem:E6Irest); the auxiliary bounds are provided.
+ - Fixed ranges for tD > 8 (wider) were not computed.
+
+---------------------------------------------------------------------------------------------------------------------------------
+9. RUN HISTORY AND INCIDENTS (failed runs kept; no check weakened)
+ - TWO INSTANCES of this role wrote into this folder from about 16:47 to 17:42, with the same file names (they made the same design
+   choices).  The other instance stopped at 17:42 (NOTE-instance1.txt, REPORT-instance1.txt) and handed the folder over.  I re-read every
+   file at 17:42-17:45, kept its sound additions (the -log(1 - x) head nlog1m in d3q-lib.wl; the edit of d3q-a A4 replacing a vacuous check),
+   and every final script was (re)written or re-verified and re-run after that; all final logs date from 17:59-18:14.  Main was informed.
+   During the overlap both instances ran kernels at the same time (besides the stuck one below), i.e. more than one kernel for this role.
+ - logs/d3q-explore.log: the first exploration run (16:53).  A comment in d3q-lib.wl contained "(numFibre*)", which closed the comment early;
+   the library did not load and the script iterated on unevaluated symbolic expressions.  Its kernel (wolfram.exe PID 10732, wolframscript
+   PID 14676) ignored the 540 s limit (TimeConstrained did not fire) and is STILL RUNNING (5000 s CPU at 18:15).  Not killed (rule); main
+   was informed and asked the user.  The comment was fixed; logs/d3q-explore-run2.log (other instance) is the working exploration.
+ - logs/d3q-a-run1.log: passed (43/10); superseded after the A4 edits by d3q-a-run2.log = d3q-a.log (47/12).
+ - logs/d3q-b-run1-instance1-stale.log (35 MB, MEMORY LIMIT): the other instance's d3q-b run against a d3q-maj.wl that had just been
+   replaced (functions missing, unevaluated labels); renamed by me.  Not a mathematical failure.
+ - logs/d3q-search-e45-run2.log, d3q-search-e56-run1.log: the other instance's single-box searches (pessimistic Theta; same ends).
+ - logs/d3q-search-e45-run1.log (= d3q-search-e45.log): my piece-stepping search, with x/(1 - x) for the logs (the ends are bound by q and
+   |z - 1|, which do not depend on that choice: confirmed by d3q-b).
+ - logs/d3q-search-e56-run2.log: aborted, "def: node b2/Ue redefined".  Cause (dbg-def.wls, logs/dbg-def.log): in Mathematica 13.0
+   ValueQ[ndDef[key]] is True as soon as ndDef has ANY definition; the defined names are now tracked in an association.  run3 passed.
+   (Before the DAG, one E5&E6 piece took 9.4 s because the nested majorant trees were re-hashed at every occurrence; with the DAG 0.37 s.)
+ - logs/d3q-b-run2.log, d3q-b-run3-labels.log: passed (53/20); superseded by d3q-b.log (labels printed "e^{-1/2}/1/8" for 8 e^{-1/2};
+   profiles added).  Data identical in substance.
+ - logs/d3q-c-run1-leadingform.log: 16 passed, 1 FAILED: S4 expected the leading form delta^2 (2 + nuBar/y) + 2 delta^3 y of Theta_E45 and
+   found ratios 1.0051, 1.0101 at offsets 1, 5/2: the majorant carries 2/(1 - rp) = 200/99 on its delta^3 y term (the bound |1/ph| <= 1/(1 - rp)),
+   while the true theta has 2.  A wrong expectation in the sanity check, not in the bounds; the expected form was corrected (tolerance kept
+   at 1e-3) and the "ThetaLeading" text of the data file likewise; d3q-c.log passed (17/6).
+
+10. RE-RUNNING
+ From this folder: bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 300 d3q-a.wls > logs/d3q-a.log 2>&1; then 540 d3q-b.wls
+ (writes data/; argument "nowrite" suppresses it), 540 d3q-c.wls (reads data/), 120 d3q-profile.wls; d3q-search.wls e45|e56 (information).
+ The scripts locate this folder from First[$ScriptCommandLine]; d3q-lib.wl reads the project by the absolute path projDir = "G:/My Drive/
+ Projects/TypeECRC" (and lr7Dir); d3q-b reads LR7C1/c1-quart/data.  For packaging (CLAUDE.md rule 11) replace these by the location block.

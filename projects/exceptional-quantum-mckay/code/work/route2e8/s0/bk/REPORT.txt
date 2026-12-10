@@ -1,0 +1,303 @@
+bk REPORT -- E8 Iritani form, Stage 0, item bk: PARTS B AND K (the ray ties, the sheet lemma, exact K1)
+Agent bk, 9 Oct 2026.  Folder E8S0/bk = <scratch>/scratchpad/e8s0/bk
+(scripts, data/, logs/, this report).  Nothing was written under the project folder; the E8 root inputs were not touched.
+Machine: this desktop, Mathematica 13.0.0 (Windows), $ProcessorCount 6; one kernel at a time through work/e6i/run-wl-par.sh, limit 540 s.
+Numbers below come from the logs of my four runs (logs/e8ties.log, logs/e8sheet-bench.log, logs/e8k1-patterns.log, and the superseded
+logs/e8ties-run1.log, logs/e8sheet-bench-run1.log) or from project files and logs named in SOURCES READ.
+
+==========================================================================================================================================
+0. SUMMARY (one paragraph per item)
+==========================================================================================================================================
+(1) RAY TIES.  The E8 greedy rule of e8lg-rays.wls line 77 meets EXACT ties at every one of its nine steps (tie classes of sizes 60, 4, 2,
+    8, 8, 2, 4, 4, 4; equal 40-digit scores to a relative 10^-39), and on this desktop the machine-precision rule picks a DIFFERENT set,
+    {0, 1, 14, 18, 28, 35, 43, 50, 51}, from the certified {0, 8, 10, 17, 18, 26, 35, 49, 51} of work/eki/data/e8lg-rays.m: the certified
+    chain (e8lg-rays-num1..9.m, e8lg-k2.m) is NOT reproducible on this machine without pinning, exactly the E7 situation of decision D10,
+    but at five steps instead of one.  The certified list IS a greedy choice up to exact ties: exactly two orderings of it pass the
+    step-by-step test at the relative tolerance 10^-30 (and at every tolerance from 10^-15 to 10^-42), {0, 35, 18, 17, 49, 10, 8, 51, 26}
+    and {35, 0, 18, 17, 49, 10, 8, 51, 26}; the certified data file stores the list SORTED (line 78: Sort[sel]), so the order had to be
+    reconstructed.  A DRAFT pinning pair (rays-pin-e8-DRAFT.txt, the form of scripts/e7-iritani/tools/pairs/rays-pin.txt) pins the first
+    ordering; NOT applied.  The nine E8 ray logs already carry the forward-error measure of v3 (every log: the integrand values carry
+    absolute errors 3.5e-49 or 8.6e-50 |h Pi(0)| against the 1e-32 threshold), so no rerun is needed for the measure; a rerun of the ten
+    runs (closed + nine rays) is needed only for the regeneration comparison once the pair is applied (laptop times 23 s and 1464-3426 s
+    per ray, 22661 s = 6.3 kernel-hours in all).
+(2) SHEET LEMMA.  Everything the E7 lemma (lem:E7Isheet; e7-sheet.wls; R-E7-proof.txt Step 2a) needs is available for E8 and checked
+    here exactly: (E1) eq:E8P0 with eq:E8A9 on the orbifold-point curve of scripts/data/e8/curveE8-op.m; (E2) palindromy; (E3)/(E4) the
+    mu-windows and the all-order Lipschitz constants of the u-dependent parts of A_0..A_8 from thm:E8clean (F3) (scripts/data/e8/
+    e8lg-asv0.m, "windows": exact l^1 constants of the orders 1-3 and a row bound of the order >= 4), i.e. the Taylor data of P at xi
+    already computed in one pass over the dictionary (e8lg-asv0.wls, laptop 220 s for the pass, 3737 s for the whole script).  The
+    end-bound degree gap is 404 - 398 = 6 >= 1.  The ball certificate (vt-arith.wl, 400 bits) costs 119 ms per box measured (568 linear
+    factors |mu - zeta| per box against about 60 for E7), and the E7 rule for the tube radius gives 592141 boxes over the nine rays
+    (15723 for ray 0; 103080 for each of 8, 10, 18, 26, whose detour of radius 1/25 passes within 0.00189 of the C_5 coincidence point at
+    the angle pi/75; 38151 for 35, 51; 43898 for the two clean rays 17, 49 with their half-disc): 19.6 kernel-hours, embarrassingly
+    parallel by ray and by box block.  Two design points for the user: the two CLEAN rays (17, 49) are integrated by Part B along the real
+    axis through the critical point, where (c) of the lemma fails; the fix proposed is to certify the lemma on the detoured path plus the
+    upper half-disc and to pass to the real axis by Cauchy (the cover above includes the half-disc).  And the all-order constants
+    S_e ~ 10^31 (dominated by the row bound of the order >= 4) make the sampled Rouche radii about 10^-27 (ray 0) and 10^-34 (ray 17),
+    so r_* ~ 10^-34 against E7's 8.8e-9; stating (E4) for |y - y0| <= v0 with v0 = 10^-12 would replace S_e by the exact first-order
+    constants (1.6e11 at e = 0) and gain about 19 orders of magnitude.
+(3) EXACT K1.  For E7 (lr7/p2) K1 was redone over the exact field Q(zeta_8), M_K = the candidate = the F_p result in all 64 entries, and
+    completeness was proved twice (the hand lemma on the fixed locus; an exhaustive exact search over 1013 patterns / 15161 charts).  For
+    E8 only the F_p run exists (eklg-clustersp.wls 8: p = 1008001, the 8 predicted patterns only; 2269 s on the laptop; M_K = the
+    candidate exactly, McKay isometry), and the exact K2 identity (e8lg-k2.log, 81/81 entries) rests on it.  The exact E8 analogue is the
+    p2 pipeline over K = Q(i, sqrt5) (the quaternion generators of eklg-clustersp.wls S0 have entries in Q(i, sqrt5); all nine irreducibles
+    are symmetric powers and products of the two 2-dimensional ones, to be confirmed exactly by the build task), with the predicted
+    patterns (completeness from the hand proof of the fixed locus, Lemma A of p2 transcribed to E8: C = the trivalent-node curve and
+    eight isolated points), split by pattern (8 tasks) after a common build task; cost ESTIMATED from the F_p log and the E7 exact/F_p
+    ratio: build 16-31 min, 2-4 min per pattern, assembly 18-35 min.  The exhaustive route (ii) is far larger than E7's: the capped
+    enumeration of the admissible patterns found 75822 in 360 s (a LOWER BOUND, incomplete; 211 patterns/s, 3.84 million recursion nodes)
+    against 1013 for E7 and 62 for E6, so the completeness of the E8 clusters should rest on the hand lemma, with the exhaustive search an
+    optional Stanage job to be sized only after a complete count (the enumeration splits by the choices at the first degrees).
+
+==========================================================================================================================================
+1. SOURCES READ
+==========================================================================================================================================
+Brief: E8S0/BRIEF-S0.txt (all sections).
+Ray ties: PROJECT/work/eki/e8lg-rays.wls (whole file; the choice at lines 77-78, `Sort[sel]`); work/eki/e8rays-tail3.wl and e7rays-tail3.wl
+  (the S3 tails); scripts/e7-iritani/README.txt (decision D10, lines 203-215; the regeneration notes at 159-161); work/e7pk/pkg-tie/
+  diag-ties.wl + diag-ties.log; work/e7pk/adv-rev/diag-tail.wl; scripts/e7-iritani/tools/pairs/rays-pin.txt; work/eki/data/e8lg-rays.m
+  (the "chosen", "clean", "h" entries); work/eki/logs/e8lg-rays3-closed.log and e8lg-rays4-1..9.log (the run times and the forward-error
+  lines); scripts/logs/SUMMARY.tsv (rows e7i-eki-rays-*, e7i-eki-clustersp, e7i-eki-k2, e7i-p2-*, e7i-re7-*); scripts/e7-iritani/tools/
+  runs-e7i.txt.
+Sheet lemma: work/writeup/parts/sec17-02-partB.tex lines 120-430 (eq:E7Iiota, eq:E7Iwk, lem:E7Isheet and its proof, tab:E7Isheet, the
+  start of lem:E7Irays); work/route2e7/rE7/notes/R-E7-proof.txt sections 5-7 (the data at the orbifold point, the sheet, the forced-
+  coefficient PL lemma); work/route2e7/rE7/e7-sheet-body.wls (whole) and logs/e7-sheet-3.log; work/writeup/pristine/main_E_backup.tex
+  lines 7397-7510 (ssec:E8curve: eq:E8red, eq:E8P, eq:E8A9, eq:E8cfpt, lem:E8OP with eq:E8P0, lem:E8ins) and the (F3) paragraph of
+  thm:E8clean (lines 7660-7675) and the doubled-tangency remainder paragraph (8335-8350); scripts/e8/e8lg-asv0.wls and e8lg-prep.wls
+  (headers), scripts/logs/e8-asv0.log and e8-prep.log, scripts/data/e8/e8lg-asv0.m ("windows", "row1"), e8-prep.m (keys), e8lg-ins.m,
+  e8-group-data.m (the discrete entries), curveE8-op.m (read by the benchmark); cluster/e7-track-final/work/route2e7/cert7/tracker/
+  vt-arith.wl (header and function list; read by the benchmark).
+Exact K1: work/route2e7/lr7/p2/REPORT.txt (sections 0, 3-8) and e7k1x-lib.wl (the field layer); work/eki/eklg-clustersp.wls (header,
+  S1-S4 code) and logs/eklg-clustersp-6/7/8.log; work/eki/logs/e8lg-k2.log, e8lg-frame.log, e8lg-mkformula.log; work/eki/data/
+  e7lg-frame.m, e8lg-frame.m (Nw).
+Bundles: work/route2e7/cert7/cluster/e7-coef/README.md, tasks.tsv, job.sbatch; work/route2e7/thim7/cluster/e7-thim7-trk/README.md
+  (resource lines); work/e6i/run-wl-par.sh and scripts/tc-launch.wls (the runner).
+
+==========================================================================================================================================
+2. FINDINGS (with evidence)
+==========================================================================================================================================
+2.1 The ray ties (item (1)) -- script e8ties.wls (= lines 1-78 of e8lg-rays.wls with the project paths set + e8ties-tail.wl), log logs/e8ties.log
+F1  The certified list is stored sorted.  e8lg-rays.wls line 78 ends the greedy Module with Sort[sel]; data/e8lg-rays.m holds
+    "chosen" -> {0, 8, 10, 17, 18, 26, 35, 49, 51} (checked in the run: PASS).  The greedy ORDER, which a pinning pair must reproduce, is
+    not recorded anywhere (the closed log e8lg-rays3-closed.log prints the sorted list too).  E7 kept the order ({4,0},{4,3},{6,0},...).
+F2  On this desktop the original rule gives another set.  Replaying line 77 exactly (machine-precision rows rowN, First[MaximalBy]):
+    sequence {0, 35, 18, 43, 1, 50, 28, 51, 14}, set {0, 1, 14, 18, 28, 35, 43, 50, 51}; it differs from the certified set at the steps
+    4 (43 for 17), 5 (1 for 49), 6 (50 for 10), 7 (28 for 8) and 9 (14 for 26), every time inside the tie class of that step (log, INFO
+    lines and the step table).  So e8lg-rays.wls cannot regenerate data/e8lg-rays.m, e8lg-rays-num1..9.m or the Part K chain on this
+    machine as it stands.
+F3  The certified list is a greedy choice up to exact ties.  With the 40-digit rows (precision 40.0 for all sixty rays), a depth-first
+    search over all orderings (29 nodes) finds exactly two admissible sequences at the relative tolerance 10^-30:
+        {0, 35, 18, 17, 49, 10, 8, 51, 26}   and   {35, 0, 18, 17, 49, 10, 8, 51, 26}
+    (they differ only in the order of 0 and 35, which tie at steps 1 and 2).  Along the first (the primary sequence), the 40-digit scores
+    (the smallest singular value of the normalised rows) and the tie classes are
+        step 1: ray 0,  score 1                    tie class: all 60 rays (a single normalised row)
+        step 2: ray 35, score 0.998796088654434142  tie class {5, 25, 35, 55};  best outside: ray 37, relative margin 0.00443
+        step 3: ray 18, score 0.947586400519129131  tie class {18, 42};         best outside: 37, margin 0.00870
+        step 4: ray 17, score 0.925970161547567097  tie class {7, 13, 17, 23, 37, 43, 47, 53} (the eight clean rays of branch 2');  41, 0.0236
+        step 5: ray 49, score 0.901989143934705659  tie class {1, 11, 19, 29, 31, 41, 49, 59} (the eight clean rays of branch 2);   10, 0.1245
+        step 6: ray 10, score 0.772099886701732730  tie class {10, 50};         best outside: 32, margin 0.2768
+        step 7: ray 8,  score 0.453046967828706069  tie class {8, 28, 32, 52};  best outside: 54, margin 0.0428
+        step 8: ray 51, score 0.106638292838853458  tie class {9, 21, 39, 51};  best outside: 27, margin 0.00172
+        step 9: ray 26, score 0.067299663442111601  tie class {14, 26, 34, 46}; best outside: 4,  margin 0.0180
+    Within every tie class the 40-digit scores agree to a relative 10^-39 (the printed digits in the log), i.e. to the precision of the
+    rows: the ties are exact, as in E7 (D10: "equal scores to 39.6 digits").  The machine scores differ inside a class by 1e-16, which is
+    what decides the original rule.  The largest relative gap between the pinned ray and the best over the nine steps is 0 to 39.4 digits;
+    the smallest margin of a ray outside a tie class is 0.00172 (step 8), so the admissibility test discriminates by 27 orders of
+    magnitude; the test passes at every tolerance 10^-k, k = 15, 20, 25, 30, 33, 36, 38, 39, 40, 42.
+F4  Controls (both detected): the ray 1 in place of the ninth ray has score 0 (its row is proportional to that of ray 49, both clean rays
+    of branch 2: rank deficiency) against 0.0673; the set with the ninth ray replaced by 1 has no admissible ordering (35 DFS nodes).
+    The final run adds the sharper control: the best ray OUTSIDE the tie class at step 9, ray 4 (score 0.066089761 against the best
+    0.067299663, relative margin 0.01798), is not a greedy choice at the relative tolerance 10^-30 (detected).
+F5  The draft pinning pair (rays-pin-e8-DRAFT.txt, NOT applied) replaces lines 77-78 by pinRays = {0, 35, 18, 17, 49, 10, 8, 51, 26} taken
+    from Range[0, 59] through MaximalBy and then Sort, so that `chosen` is the same expression as before (checked: chosen by the pinned
+    rule === the certified set, and ToString[InputForm] equal to that of the plain list; the list is unpacked in both rules), and adds the
+    40-digit admissibility check with a control before the SUMMARY (the form of D10's rays-pin-check).  E7's pair pinned 8 rays with one
+    tie-break differing between the machines; E8's pins 9 with five.
+F6  No rerun is needed for the forward-error measure: the nine laptop logs e8lg-rays4-1..9.log are v3 runs ("integrand error bound",
+    "max absolute error of the integrand values along all contours ... < 1e-32 |h Pi(0)|": 3.5e-49 on the detoured rays, 8.6e-50 on the
+    clean rays 17, 49; 17-21 checks and 2-3 controls each, ALL CHECKS PASSED).  Their run times (laptop): 2939, 3298, 3294, 1464, 2724,
+    2024, 2024, 1467, 3426 s (rays 0, 8, 10, 17, 18, 26, 35, 49, 51); sum 22661 s; the closed mode 22.6 s.  A rerun is needed only for the
+    regeneration comparison after the pair is applied (as for E7, where the nine ray logs then carry two more PASS lines and one control).
+
+2.2 The sheet lemma (item (2)) -- script e8sheet-bench.wls, log logs/e8sheet-bench.log (14 checks, 3/3 controls, 141 s)
+What the E7 lemma needs (lem:E7Isheet, proof; e7-sheet.wls header; R-E7-proof.txt section 6): for a ray r = (k, m) with Part B's path
+(real axis detoured by the upper half-circle |u| = r_k) and the tube N_r of radius eps_r around it, exact facts (E1) the top coefficient
+A_3 independent of Y and P(.; Y0) = A_3 prod_j (Lambda - Lambda_j); (E2) palindromy; (E3) the mu-power windows of the Y-dependent
+coefficients; (E4) |A_n(mu; Y) - A_n(mu; Y0)| <= |Y - Y0| E_n(|mu|) with E_n = sum_i K_{n,i} R^i, K_{n,i} = the l^1 norm of the Taylor
+coefficients at Y0 (|Y - Y0| <= 1); then Rouche on |Lambda - Lambda_B| = rho <= rho_0 = min(L/5, B_j/3): a ball certificate (vt-arith.wl,
+outward rounding) of lower bounds of |A_3|, |Lambda_k - Lambda_j|, |Lambda_k| through factorisations into |mu - zeta| on a box cover of
+N_r in |Re u| <= 2 (boxes of side eps/2, each in a disc of radius 71/100 of its side; selection in machine numbers with a margin), exact
+monomial bounds at the ends |Re u| >= 2 with a decay gap >= 1, palindromy for Re u <= -2; the outputs r_*(r), C_*(r), gamma_r, the minima
+of Re((-1)^m Lambda_B) (> 1/4) and |Lambda_B -+ 2| (D_r > 0) over the cover.  Cost for E7: 38363 boxes in 1354 s on the laptop (about
+35 ms per box), e7-sheet-3.log.  Whether E8 has it:
+F7  (E1) holds exactly (PASS): on scripts/data/e8/curveE8-op.m, P at u(xi) equals (1+mu)^2 (1+mu+mu^2)^3 (1+..+mu^4)^5 C_5 C_6 C_10^2
+    C_15^2 C_30 Q of eq:E8P0 (P = +RHS; the Lambda^9 coefficient is -A_9 in the notebook's lambda = -Lambda convention of curveE8-op.m,
+    i.e. eq:E8A9 up to the overall sign, which is immaterial for |A_9|); the control with C_12^2 for C_15^2 fails.  So on a ray of C_30,
+    P(.; y0) = +-A_9 (Lambda - Lambda_30) prod over the EIGHT other sheets: Lambda_5 = -(mu^5 + mu^-5), Lambda_6, Lambda_10 (twice), Lambda_15 =
+    -(mu^15 + mu^-15) (twice), Q+- = +-(mu^15/2 + mu^-15/2).  The factorisations into linear factors: |Lambda_30 - s_j Lambda_j| =
+    |mu^(30+j) - s_j| |mu^(30-j) - s_j| / |mu|^30 (60 factors each for j = 5, 6, 10, 15), |Lambda_30 - Q+| = |nu^75 - 1| |nu^45 - 1| / |nu|^60
+    and |Lambda_30 - Q-| = |nu^75 + 1| |nu^45 + 1| / |nu|^60 with nu = mu^(1/2) = e^{i pi m/60} e^{u/2} (120 factors each), |Lambda_30| =
+    |mu^60 + 1| / |mu|^30 (60), |A_9| = |mu|^106 |mu+1|^2 (prod over the primitive cube roots)^3 (prod over the primitive fifth roots)^5
+    (28): 568 linear factors per box (E7: about 60).  The Rouche constants become (2/3)^8 = 256/6561 in place of 4/9 (eight other sheets,
+    the doubled ones squared).
+F8  (E2) holds exactly at the orbifold point (PASS) and identically in u by eq:E8red (r_{240-j} = r_j; the asv0 passes report "ten
+    palindromic coefficient lists" at every sample point).
+F9  (E3)/(E4) exist: thm:E8clean (F3) and e8lg-asv0.m "windows" give, per order m = 1, 2, 3, >= 4 and per e = 0..8, the window [nu, nu']
+    and the constant S_e^(m) (exact integers; the orders 1-3 are the exact l^1 norms of the Taylor data D1, H2, C3 of e8-prep.m, the order
+    >= 4 a row bound over the dictionary) with |Delta A_e^(m)| <= S_e^(m) |v|_inf^m max(R^nu, R^nu'), R = |mu|.  Checked (PASS): the
+    higher-order windows lie inside the order-1 windows [1,239], [7,233], [13,227], [20,220], [28,212], [38,202], [49,191], [64,176],
+    [82,158], which are symmetric about 120 and shrink with e; A_9 has no window.  So for |y - y0|_inf <= 1: |A_e(mu; y) - A_e(mu; y0)| <=
+    |y - y0|_inf S_e max(R^nu_e, R^nu'_e) with S_e = sum_m S_e^(m) = 9.05e30, 3.31e29, 5.64e27, 5.22e25, 2.56e23, 5.82e20, 5.32e17,
+    1.08e14, 6.55e9 (e = 0..8): the E8 (E4), already computed in one pass over the 949468 x 120 dictionary (e8-asv0.log: the (A) part
+    took 220 s on the laptop; the whole script 3737 s).  No new data pass is needed.
+F10 The end bounds decay: the main term on a ray of C_30 has degree 134 (A_9) + 8 x 30 (the other sheets) + 30 (rho_0 ~ L/5) = 404 in
+    R = e^{Re u}; the perturbation F = sum_e (6/5)^e |Lambda|^e S_e max(R^nu, R^nu') has degree N_F = max_e (nu'_e + 30 e) = 398 (attained
+    at e = 8: 158 + 240); gap = 6 >= 1 (PASS).
+F11 The tubes and covers (the E7 rule: eps a rational below a quarter of the least distance of a special point to the path, below r/4
+    and below 1/(10 k); r = 1/25 as in e8lg-rays.wls, k = 30; 302 distinct special angles on |mu| = 1):
+        ray   kind                 nearest special point (theta/pi - m/30)   distance    eps        boxes
+        0     special, detoured    1/60 (Lambda_30 = 0 at pi/60)            0.012360    0.003089    15723
+        8     special, detoured    1/75 (C_5: mu^25 = -1)                   0.001888    0.000471   103080
+        10    special, detoured    1/75                                     0.001888    0.000471   103080
+        17    clean                1/90 (C_15: mu^45 = -1, or C_6/Q: 45th)  0.005093    0.001273    43898 (with the half-disc)
+        18    special, detoured    1/75                                     0.001888    0.000471   103080
+        26    special, detoured    1/75                                     0.001888    0.000471   103080
+        35    special, detoured    1/90                                     0.005093    0.001273    38151
+        49    clean                1/90                                     0.005093    0.001273    43898 (with the half-disc)
+        51    special, detoured    1/90                                     0.005093    0.001273    38151
+    total 592141 boxes.  The four thin tubes come from the C_5 coincidence point at the angle pi/75 = 0.04189, just outside the detour
+    semicircle of radius 1/25 = 0.04 (which e8lg-rays.wls chose against the zeros of Lambda_30 at pi/60 = 0.0524 only).
+F12 The per-box cost: 116 ms (ray 0) and 122 ms (ray 17) per box on 60-box samples, 400-bit balls; mean 119 ms; extrapolation 31, 205,
+    205, 87, 205, 205, 76, 87, 76 min for the rays in the order above, 19.6 kernel-hours in all (the end bounds are exact: seconds).  On
+    the samples every bound is positive (PASS): r(u) >= 2.5e-27 on ray 0 and >= 6.7e-34 on ray 17 (its half-disc reaches the critical
+    point, where |Lambda_B - 2| is small), Lipschitz constants up to 6.3e25 and 5.7e31; Re((-1)^m Lambda_B) >= 2.03 and >= 1.004.  Controls:
+    a box at u = 0 of ray 0 (mu = 1: C_30 meets C_6, C_10^2, Q) gets a lower bound 0 and r = 0; a box of ray 17 at its nearest special
+    point likewise.  The first run (logs/e8sheet-bench-run1.log) bounded max(R^nu, R^nu') by max(1, R_up^nu'), which loses up to 10^71
+    for |mu| < 1 (r down to 4.7e-79); the rerun uses max(R_up^nu, R_up^nu').
+F13 Where E8 differs from E7, to decide before writing the certificate:
+    (a) the clean rays 17 and 49: Part B (e8lg-rays.wls, PiRay) integrates them along the real axis through u = 0, where Lambda_B = +-2, so
+        (c) of the lemma (|Lambda -+ 2| > D/2 on the tube) fails on that path.  E7 had no clean ray among its eight; E6 used a wall-
+        avoidance argument through |<beta, v>| <= 3 instead.  Proposal: certify the lemma on the DETOURED path of radius 1/25 for all nine
+        rays, and for the two clean rays also (a) on the closed upper half-disc |u| <= r (the cover above includes it: 43898 boxes
+        against 38151), so that the integrand Lambda(u; tau)^h is analytic there for small tau (a simple nonvanishing root) and the real-
+        axis period of Part B equals the detoured one by Cauchy.  Then (c) is taken over the tube boxes only.  The closed forms of Part B
+        (Pi_m(0), d Pi_m(0)) do not change; the numerical checks of e8lg-rays4-4/8 were along the real axis and need no repetition.
+    (b) the constants: S_e ~ 10^31 (the order >= 4 row bound; the exact first-order constants are 1.6e11 .. 1.5e9, the log says the row
+        bound exceeds them by 10^17 at e = 0) give r_* ~ 10^-34.  The lemma is only required for |y - y0| < r_* with r_* > 0 (the PL
+        domain V_1; the continuation lemma covers (t_orb, t_1]), so this is admissible, but t_orb ~ 10^-35 is ugly.  Stating (E4) for
+        |y - y0|_inf <= v0 = 10^-12 gives the Lipschitz constant S_e(v0) = S_e^(1) + S_e^(2) v0 + S_e^(3) v0^2 + S_e^(>=4) v0^3 ~ S_e^(1),
+        about 10^19 smaller, and r_* ~ 10^-15 (an estimate from the scaling of r = (2/3)^8 A prod B rho_0 / F; r_* = min(v0, ...)).
+    (c) the thin tubes of the rays 8, 10, 18, 26 (eps = 0.00047, 103080 boxes each) cost 4 x 205 min; a smaller detour radius for the
+        sheet lemma would need the same Cauchy argument as (a) on the region between the two detours, which contains no special point for
+        these rays only if checked (the C_5 point sits at 0.0419 > 0.04).  Not needed: the cost is affordable on Stanage.
+    (d) no (E5)-type trouble: all special points lie at angles in pi Q (zeros of A_9 at the cube and fifth roots of unity and -1;
+        coincidences at roots of +-1 of orders 15..75; Lambda_30 = +-2, 0 at the 60th and 120th roots), as for E7.
+F14 The size of the exact check: the exact facts (E1)-(E4) are already in the project (eq:E8P0, eq:E8A9, e8lg-asv0.m) and verified by
+    the benchmark in 1.6 s; the ball certificate is 592141 boxes x 119 ms = 19.6 kernel-hours; the exact end bounds and the assembly
+    (minima over blocks, r_*, C_*) are seconds.  Data to ship: vt-arith.wl (28 KB), the windows (a 2 KB extract of e8lg-asv0.m, or the
+    file itself, 7.2 MB), curveE8-op.m (221 KB, for (E1) in the assembly), the script.
+
+2.3 Exact K1 (item (3)) -- script e8k1-patterns.wls, log logs/e8k1-patterns.log
+F15 What p2 did for E7 (REPORT 0, 3, 4): the clusters, their fixed-point data, [R_rho] by localisation and M_K recomputed over K = Q(zeta_8)
+    with a canonical form (zet^4 = -1; no numerics, no mod p); all eight irreducibles realised over K; M_K = the candidate = the F_p result
+    in 64/64 entries, det = -q^43; completeness twice: Lemma A by hand (the fixed locus of Z is C = E_3 and six isolated points) and the
+    exhaustive exact search over all 1013 admissible patterns = 15161 Schubert charts (15153 empty by a Groebner certificate over Q, 8
+    non-empty with uniqueness certificates); the K2 identity re-verified with the exact M_K.  Desktop times (SUMMARY.tsv): build 22 s,
+    charts pred 5 s, charts all 70 s, analyse 44 s, identity 9 s; the F_p run of E7 60 s on the desktop, 280 s on the laptop.
+F16 The E8 state: eklg-clustersp.wls 8 (log eklg-clustersp-8.log, laptop, 2269 s, 20 checks, 1/1 control): over F_p, p = 1008001 = 1 mod
+    240, mode "predicted": only the 8 patterns predicted by the candidate M_K (7 isolated points off C with V(I) = {2',4'}, {2'}, {4,5},
+    {3,4}, {2,3}, {2}, {3'}, plus C) were searched: 9 raw solutions, 8 distinct isolated clusters, 1 family; the McKay matrix from the
+    clusters equals the candidate EXACTLY; the isometry holds; the Hilbert function of R/n vanishes in degree 30.  Completeness rests on
+    the fixed-point count of eklg-frame.wls (8 points and C), i.e. on the hand argument, not on a search.  Section times: S0 5.7 s, S1
+    (R_d mod p, d <= 30) to 186 s, S2 (matrix units 567 s, transfer data for 216 quadruples) to 739 s, S3 0.2 s, S4 (charts) 1.2 s, S5
+    (verification of 9 solutions) 710 s, S6 (localisation, M_K) 816 s.  The exact K2 identity (e8lg-k2.log, 2236 s laptop; S3 "entries
+    verified exactly: 81 of 81") takes M_K from this F_p run.
+F17 The exact E8 analogue: port e7k1x-lib.wl to K = Q(i, sqrt5) (basis 1, i, s, is with i^2 = -1, s^2 = 5, or Q(zeta_20) with the
+    canonical reduction by Phi_20; the quaternion generators i, (1+i+j+k)/2, (phi, (sqrt5-1)/2, 1, 0)/2 of eklg-clustersp.wls S0 have
+    entries in Q(i, sqrt5), so R_d and the nine irreducibles are defined over K; the chart coordinates are expected in Q(sqrt5), the
+    Galois-conjugate pairs of clusters (V(I) = {2} and {2'}, {3} and {3'} ...) being exchanged by sqrt5 -> -sqrt5), then build (S0-S2
+    over K, d <= 29), charts over the 8 predicted patterns with exact verification (S4-S5), analyse (S6: localisation, M_K, comparison
+    with the candidate and the F_p data), identity (the K2 identity with the exact M_K).  Completeness: the E8 transcription of Lemma A
+    (by hand; the fixed locus = C and eight isolated points, already the input of eklg-frame.wls) plus, if affordable, the exhaustive
+    search; its size is the pattern count of M3.
+F18 Pattern count (M3; exact multiplicities ms(d, rho) and the McKay adjacency from the character tables, reduced modulo the cyclotomic
+    polynomial; PASS: integrality, sum_a dim_a ms(d, a) = d + 1, the affine E_T McKay graph, the class orders).  Regression T = 7: 1013
+    patterns in 0.89 s (12655 recursion nodes), PASS; controls detected: with condition (3) dropped 266806 patterns, with the dimension
+    vector reversed 0.  T = 6: 62 patterns (444 nodes).  T = 8: the enumeration hit the 360 s time cap at 75822 patterns (a LOWER BOUND;
+    3840054 recursion nodes, 0 dead ends; 211 patterns/s, 10667 nodes/s).  E8's ms table (d <= 30, nine irreducibles) is in the log.  So
+    the exhaustive route (ii) for E8 has at least 75 times E7's pattern count, its total is unknown, and each pattern has more Schubert
+    charts than E7's (15 per pattern there): at E7's desktop rate of 4.6 ms per chart (70 s for 15161 charts) even 10^6 patterns x 15
+    charts would be 17 kernel-hours, parallel by pattern blocks -- affordable on Stanage only if the count stops near 10^6; it is open.
+F19 Cost of the exact E8 K1 (ESTIMATED): the F_p section times above scaled by the E7 exact/F_p ratio on the desktop (exact pipeline on
+    the predicted patterns 22 + 5 + 44 + 9 = 80 s against the F_p 60 s, i.e. 1.3; with the exhaustive charts 150 s, i.e. 2.5): build (S0-
+    S2) 745 s x 1.3-2.5 = 16-31 min; per pattern (S4-S5, 711 s / 9 solutions = 79 s each mod p) 2-4 min; assembly (S6 816 s + identity)
+    18-35 min; all on the laptop's clock (the E7 F_p run was 4.7 times faster on this desktop than on the laptop, 60 s against 280 s, so
+    these may be generous).  The 8 pattern tasks are independent given the build data (E7's build file e7k1x-build.m is 566 KB; E8's will
+    be larger: 30 degrees, 9 irreducibles, dims up to 6).
+
+==========================================================================================================================================
+3. MEASUREMENTS (script, log, precision, seconds; every script has PASS/FAIL lines, controls and a SUMMARY)
+==========================================================================================================================================
+M1  e8ties.wls (= e8ties-head.wl, lines 1-78 of work/eki/e8lg-rays.wls with Global`TCProj/TCWork set, + e8ties-tail.wl); no arguments
+    (nu = 1, z = -10/7 + i/7, h = -140/101 - 14i/101 as the certified run).  Rows at 40 digits (precision 40.0), scores = smallest
+    singular value of the normalised rows; machine rows as the original.  Final log logs/e8ties.log: 17 checks passed, 0 failed, 3 of
+    3 controls detected, run time 11.3 s.  Earlier runs: logs/e8ties-run1.log (10.2 s; one ill-posed check of mine failed: it compared
+    the pinned list with this machine's different machine-rule result; replaced by the plain-list byte-form check) and
+    logs/e8ties-run2.log (11.9 s, 16/0, 2/2; the third control was then added).  Outputs: data/e8ties.m, rays-pin-e8-DRAFT.txt.
+M2  e8sheet-bench.wls; no arguments; vt-arith.wl at its package default 400 bits; exact polynomial checks on curveE8-op.m; the windows of
+    e8lg-asv0.m; box covers for the nine rays (E7 rule); 60 sample boxes per ray for the rays 0 and 17.  Log logs/e8sheet-bench.log: 14
+    checks, 0 failed, 3 of 3 controls, 141.1 s (the cover construction 2-25 s per ray; the two samples 7.0 and 7.3 s; the exact checks
+    1.6 s).  Per-box rate 116 and 122 ms.  First run logs/e8sheet-bench-run1.log (112 s, 13/1, 3/3): the failed check was my wrong
+    expectation that only the special rays have u = 0 as a special point (every ray base point is a critical point of C_30), and the F
+    bound was the weaker one (F13, F12).  Output data/e8sheet-bench.m.
+M3  e8k1-patterns.wls 2000000 360 (leaf cap, time cap); exact character inner products in Q(zeta_Nw) reduced by the cyclotomic
+    polynomial of the group data; the counting form of the S3 recursion of eklg-clustersp.wls.  Log logs/e8k1-patterns.log.
+    16 checks passed, 0 failed, 2 of 2 controls detected, run time 415.7 s.  E7: 1013 patterns, 12655 recursion nodes, 0.89 s (PASS);
+    controls: 266806 without condition (3), 0 with the dimensions reversed.  E6: 62 patterns, 444 nodes.  E8: time cap of 360 s reached
+    at 75822 patterns (a lower bound), 3840054 nodes, 0 dead ends, 211 patterns/s, 10667 nodes/s (the nodes generate Tuples over up to
+    nine slots; E7 ran at 1138 patterns/s and 14200 nodes/s).  Output data/e8k1-patterns.m.
+Kernel runs made: 6 (e8ties three times, e8sheet-bench twice, e8k1-patterns once), one kernel at a time, all within 540 s (the longest 415.7 s).
+
+==========================================================================================================================================
+4. PARALLELISATION (the table of brief section 1: one row per computational step of item bk and of the stages it feeds)
+==========================================================================================================================================
+STEP | what is computed | split dimension(s) | number of tasks | kernel time per task (MEASURED or ESTIMATED: from what) | memory per task | checkpoint unit | where | depends on | data to ship (sizes) | risks
+
+bk-1 ray-tie diagnostic | the 40-digit scores along the certified sequence, the tie classes, the admissible orderings, the draft pair | none | 1 | MEASURED 11.9 s (logs/e8ties.log) | small (not measured; the script holds curveE8-op.m, 221 KB) | none | local diagnostic (done) | e8lg-rays.m, curveE8-op.m, e8lg-ins.m, e8-group-data.m | none (read only) | none
+
+bk-2 rays regeneration with the pinned pair | e8lg-rays.wls closed + the nine ray numerics with the pair rays-pin-e8 applied (the regeneration comparison of the packaging stage; two more PASS lines and one control per ray log) | by ray (mode 1..9) + closed | 10 | MEASURED on the laptop: closed 22.6 s; rays 2939, 3298, 3294, 1464, 2724, 2024, 2024, 1467, 3426 s (logs e8lg-rays4-1..9.log); 6.3 kernel-h in all | not measured (the laptop logs carry no memory line); the script holds the Taylor arrays of e8-prep.m (3.4 MB) and degree-240 lists at 100 digits: request 8 GB as e7-coef | one output file per ray (e8lg-rays-num<i>.m) | Stanage array 0-9 (%20), --time 2 h, or local (6 kernels: 1 h wall) | the user's decision on the pair (as D10) | the script + pairs, scripts/data/e8/{e8-group-data.m 19 KB, e8lg-ins.m 1.5 KB, curveE8-op.m 221 KB, e8-prep.m 3.4 MB} | the comparison tool must normalise run times; Mathematica 13.2.1 on Stanage against 13.0 (trailing digits of 40-digit quadrature may differ: compare as the E7 compare tool does); the clean rays' path stays the real axis (F13a needs no rerun)
+
+bk-3a sheet lemma, exact facts | (E1) eq:E8P0 and eq:E8A9 on curveE8-op.m, (E2) palindromy, (E3)/(E4) from e8lg-asv0.m, the end-bound gap | none | 1 (inside the assembly task) | MEASURED 1.6 s (logs/e8sheet-bench.log S1-S2) | small | none | local or the assembly job | none | curveE8-op.m 221 KB, e8lg-asv0.m 7.2 MB (or a 2 KB extract of "windows") | none
+
+bk-3b sheet lemma, box certificate | per box: lower bounds of |A_9|, the eight |Lambda_30 - Lambda_j|, |Lambda_30|, upper bound of F, r(u), C(u), Re((-1)^m Lambda_B), |Lambda_B -+ 2| (ball arithmetic, 400 bits); per block the minima | by ray (9) x box blocks of about 5000 boxes | about 120 (592141 boxes: 4 blocks for ray 0, 21 each for 8, 10, 18, 26, 8 each for 35, 51, 9 each for 17, 49) | ESTIMATED 10 min per block = 5000 x 119 ms, the rate MEASURED on 60-box samples of the rays 0 and 17 (116, 122 ms per box); 19.6 kernel-h in all; at 20 kernels about 1 h of wall time plus start-up | not measured; the E7 tracker tasks with the same ball library used about 250 MB (e7-thim7-trk README); request 4 GB with a 3 GB in-kernel guard | one result file per block (a few hundred bytes: the block minima of r, C, re, dP, dM and the box count) | Stanage array %20, --time 1 h (in-kernel 40 min), run-guarded.sh | bk-3a; the decisions F13(a) (half-disc for 17, 49) and F13(b) (v0-scaled constants) | vt-arith.wl 28 KB, the windows extract 2 KB, the script; the box lists are generated in the task from (m, eps, block index) | the thin tubes (eps 0.00047) of four rays; a block whose box crosses a special point gives r = 0 (the control shows the certificate is not vacuous); a 13.0/13.2.1 difference in the exact arithmetic is not expected (GMP rationals only)
+
+bk-3c sheet lemma, assembly | per ray: min over blocks, the exact end bounds (R0 = 7, gap 6), r_*(ray), C_*(ray), D_ray; overall r_* = min; the data file and the table for the write-up | none | 1 | ESTIMATED seconds to a minute (E7: the end bounds and summary were a few seconds of the 1354 s run) | small | none | dependent job after bk-3b | bk-3b complete (all blocks present) | the block files | a missing block must fail the assembly (not be skipped)
+
+bk-4a exact K1, build | the group over K = Q(i, sqrt5), R_d for d <= 29, invariants, multiplicities, matrix units E_ij, transfer data, all exact | none (the transfer data by (d, b, a) could be split but the matrix units dominate) | 1 | ESTIMATED 16-31 min: the F_p sections S0-S2 took 745 s on the laptop (eklg-clustersp-8.log) x the E7 desktop ratio exact/F_p 1.3-2.5 (SUMMARY.tsv rows e7i-p2-build 22 s, e7i-eki-clustersp 60 s, e7i-p2-charts-all 70 s) | not measured; E7's build data 566 KB; E8 maybe 10x; request 8 GB | the build data file | Stanage single job, --time 4 h, or local | the field layer written (e7k1x-lib.wl port) | e8-group-data.m 19 KB, e8lg-frame.m 23 KB, e8lg-fix.m 3 KB, e8lg-mkformula.m 1 KB | rational growth in the exact echelon forms (E7's canonical forms were fine); the realisation of 2 and 2' over Q(i, sqrt5) must be checked exactly (a Galois control as E7's)
+
+bk-4b exact K1, charts + verification per predicted pattern | for one of the 8 predicted patterns: the Schubert charts, the chart equations over K, Solve over Q-bar and conversion to K, the exact verification (ideal, G-stable, contains n, R/I = C[G], dimension 120), V(I), the uniqueness certificate | by pattern | 8 (7 points + C) | ESTIMATED 2-4 min each: the F_p S4-S5 took 712 s for 9 solutions on the laptop (79 s each) x 1.3-2.5 | small (the build data in memory) | one result file per pattern | Stanage array 0-7 (%20), --time 1 h, or local | bk-4a | the build data file + the group data | a chart with free parameters (the family on C) needs the K(t) layer of e7k1x-lib.wl; Solve over Q-bar may return RootSum forms that toK rejects (E7 handled zeta_8; E8 needs sqrt5)
+
+bk-4c exact K1, analyse + identity | the fixed-point data over K (fibre characters, Pluecker degrees along C), [R_rho] by localisation, M_K, the comparison with the candidate (e8lg-mkformula.m) and with the F_p data (e8lg-clustersp.m), the McKay isometry, the K2 identity with the exact M_K (eklg-k2.wls S3) | none | 1 | ESTIMATED 18-35 min: the F_p S6 took 816 s on the laptop x 1.3-2.5; the E8 K2 identity S3 took 32 s of the 2236 s k2 run (e8lg-k2.log: S3 at 2199 s, verified at 2231 s) | small | the result file | dependent job after bk-4b | bk-4b complete | the pattern files, e8lg-k2.m 8 KB (LP, LW, LR, the rays), e8lg-rays.m 31 KB | a mismatch with the candidate is a finding, not a failure of the method (the F_p run already matched)
+
+bk-4d exact K1, exhaustive completeness (route ii) | the Groebner emptiness certificate over Q of every chart of every admissible pattern not among the predicted ones | by pattern blocks | unknown: the count is >= 75822 patterns (a 360 s capped enumeration at 211 patterns/s; the complete count is not known); the enumeration itself splits by the choices at the first degrees | ESTIMATED from the count: E7's 15161 charts took 70 s on the desktop exactly (4.6 ms per chart); E8 charts are larger (more cells per pattern) | small | one file per block | Stanage array if feasible | bk-4a | the build data | the count may make it infeasible, in which case completeness rests on the hand lemma (the E8 transcription of p2's Lemma A, which the F_p run already relies on through eklg-frame.wls)
+
+K-regen Part K regeneration (packaging stage) | eklg-frame 8, eklg-mkformula 8, eklg-clustersp 8 (F_p), eklg-k2 8 after the pinned pair | by script | 4 | MEASURED on the laptop: 194 s, 39 s, 2269 s, 2236 s (logs e8lg-frame.log, e8lg-mkformula.log, eklg-clustersp-8.log, e8lg-k2.log) | not measured | none (each writes its data file) | local (6 kernels) or Stanage single jobs, --time 2 h | bk-2 (e8lg-rays.m regenerated byte-identical) | the eki data files (e8lg-*.m, together under 100 KB) and e8-group-data.m | the k2 run's 1000-point DFT (715 s to 2188 s of the run) is the long part and splits by sample block if ever needed
+
+==========================================================================================================================================
+5. OPEN
+==========================================================================================================================================
+O1  The pinning pair is a DRAFT: applying it is the user's decision (as D10 for E7), including the choice between the two admissible
+    orderings (they differ only in the order of the rays 0 and 35; the draft takes {0, 35, 18, 17, 49, 10, 8, 51, 26}).  Whether the
+    laptop's run followed this order is unknown (the order was not recorded); only the set is certified.
+O2  The two clean rays 17 and 49 in the sheet lemma: the detour-plus-Cauchy proposal (F13a) or an E6-style wall-avoidance argument; the
+    choice changes the cover (43898 against 38151 boxes each) and the statement of (c).
+O3  The constants: r_* ~ 10^-34 with the all-order row bound, or the v0-scaled statement of (E4) (F13b); a write-up decision.
+O4  The exact K1 over Q(i, sqrt5) is not written; its costs are estimates from the F_p laptop log and the E7 desktop ratio, not measured
+    rates of exact E8 arithmetic (a measured rate needs the field layer first).  The desktop/laptop factor (4.7 on the E7 F_p run) is
+    not established for E8.
+O5  The exhaustive completeness route for E8 is open: the admissible-pattern count is at least 75822 (the capped enumeration; E7 had
+    1013) and its total is unknown; the hand lemma on the fixed locus (p2's Lemma A for E8: C = the trivalent-node curve and eight
+    isolated points, the input of eklg-frame.wls) is the primary completeness argument either way and is not yet written for E8.
+O6  Memory per task was not measured in any of my runs (the logs carry no memory line); the figures in the table are requests modelled
+    on the E7 bundles.
+O7  Mathematica 13.2.1 on Stanage against 13.0 here: the sheet certificate is exact-rational and should not differ; the 40-digit
+    quadrature of the ray numerics may differ in trailing digits (the E7 package compared with a normalising tool; the same applies).

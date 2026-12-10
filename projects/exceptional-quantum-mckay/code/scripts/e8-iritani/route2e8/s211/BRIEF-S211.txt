@@ -1,0 +1,136 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T): STAGE S2.11 -- THE USER'S FIXES, THE REAL BUILD, AND ITS SHORT REVIEW
+COMMON BRIEF FOR ALL AGENTS (11 Oct 2026, desktop)
+
+SP      = <scratch>/scratchpad
+          (Git Bash: <scratch>/scratchpad)
+E8RB    = SP/e8rb (THIS stage; each agent works only in E8RB/<role>/)
+E8REV   = SP/e8rev (the rigour review S2.10, finished; READ ONLY)
+S       = E8REV/synth (S2.10's synthesis: the reviewed tree and its development side; READ ONLY)
+E8T     = SP/e8t (the rule-T stage, incl. the inventory classifier; READ ONLY)
+E8D1, E8D2 = SP/e8d1, SP/e8d2 (earlier days; READ ONLY)
+CLS     = <user home>/tc-local/cluster/e8-thim-classes (the e8-thim-classes copy-back from Stanage, unpacked locally; READ ONLY: never write,
+          move or delete anything under <user home>/tc-local)
+PROJECT = G:/My Drive/Projects/TypeECRC   (READ ONLY: never write, move or delete anything under it, and never run a script that lives under
+          it, except the runner work/e6i/run-wl-par.sh and the read-only bracket checker work/e8/brackets.pl)
+
+0. THE SETTING
+The project proves the genus-0 crepant resolution conjecture for [C^2/G], G the binary icosahedral group (E8), in the Iritani form.  One discrete
+input of the proof is the event history of the nine critical values along X(t) = xi + t d and the taut-string classes built from it, certified
+by the validated tracker tracker-v3-e8 (a port of E7's reviewed tracker-v3-e7r plus "rule T").  S2.10, the rigour review of that tracker, ended
+today with the reviewed TEST tree S/e8-track (anchor = sha256 of its CODE-SHA256SUMS.txt = 9d4160576d792e20380c16ba416e4f60443b0c629d4a95e081dc50bbf04c1f12,
+32 files; = S/dev/out/e8-track-survey; tarball S/dev/out/e8-track-survey.tar.gz e75e7aaf...).  READ FIRST: S/FINAL-REPORT-2.txt (whole; section 2 =
+how the real build is made; section 6 = the run design), then E8REV/verify-r2/REPORT.txt and E8REV/reattack-r2/REPORT.txt (the last re-review),
+S/proposals/README-MINOR2.txt.  Older context as needed: S/FINAL-REPORT.txt, E8REV/<role>/REPORT.txt, E8T/BRIEF-T.txt, E8T/inventory/REPORT.txt.
+
+1. THE USER'S DECISIONS (11 Oct 2026, verbatim: "go with (i) for minor-2. Apply R2-1, R2-N1, and the control fix")
+ D1  MINOR-2 = OPTION (i): refuse a rule-T group whose members use only two labels, in T1 (vt-events-e8.wl VTETranslateScope) and mirrored in
+     the assembler's translateRuleWhy (tag "twolabel"), with the assembler's built-in control and its positive twin, exactly as proposed in
+     S/proposals (MINOR2-option-i.diff, minor2-option-i.pl, README-MINOR2.txt incl. its ROUND 2 section and "STILL NEEDED IF CHOSEN": the rt-unit
+     III.16 control; every job result recomputed because vt-events-e8.wl changes; the bundle tests; a new CODE-SHA256SUMS.txt and anchor).
+ D2  R2-1 (reattack-r2 section 2, MAJOR): the assembler's rule-T re-check must also test COMPLETENESS of a group (every edge of bendsBefore that
+     is a 2 pi i-shifted or reversed copy of the representative's edge, its shifted obstacle not an end of that edge, is a member with that
+     obstacle), tag "complete", with the built-in control (the first group with its last member removed and every derived field recomputed).
+     Tested proposal: E8REV/reattack-r2/patch-complete.pl (applied there to BUILT assemblers in scratch trees RR/trees/FIXC, FIXCM; tests
+     RR/runs/att6, RR/logs/att6-C-*.log; the exact completeness check on real data RR/wls/rt-complete.wls, RR/logs/rt-complete-M.log).
+ D3  R2-N1 (reattack-r2 section 5, MINOR): verdict-e8.sh check (6) must take the input hashes from the LAST (top-level) "inputs"-><| of
+     assembly.m, not the first (proposal and demonstration: E8REV/reattack-r2/vt6.sh, RR/logs/vt6.txt, case V6-01; honest case V2-00).
+ D4  THE CONTROL FIX (verify-r2 VR2-N1): the built-in V-2 control of vtrack-assemble.wls (about line 281: ctl["(h) e8s2 (V-2): ...",
+     AllTrue[Append[jobsRaw, safeParse["{1, 2}"]], AssociationQ]]) re-evaluates a predicate on a constructed list and does not exercise the
+     check line (about line 227).  Make it a real control: it must run the SAME code path as the check (e.g. factor the check into one function
+     used by both the check and the control), so that it would NOT be refused if the check were reverted to FreeQ[jobsRaw, $Failed].  Show that
+     (insert the new control into a copy whose check is reverted: the control must then fail to be refused), as the synthesis' mk-ctlonly.pl did.
+ Also correct, in your own report (never in E8REV), the count verify-r2 VR2-N2 found wrong in FINAL-REPORT-2 1.1 (26 theory control lines, not 27).
+ Nothing else is to change in the code.  Every change is marked "e8s3" in a comment; changed files keep a copy <name>.s2 of the round-2 version.
+
+2. THE REAL INPUTS
+ - The 17 class files: CLS/work/route2e8/thim/data/classes/e8thim-class-<label, ' as p>-L<level>.m (1 L0, 3' L8, 5 L8, 3 L10, 3' L10, 4' L10,
+   2' L17, 3 L18, 4' L18, 5 L18, 1 L26, 3' L26, 4 L35, 6 L35, 2 L49, 2' L51, 4 L51).  Their SHA-256 and states: CLS/data/e8thim-classes-collected.m
+   ("inventory", "states") and CLS/data/e8thim-classes-inventory.txt.  Stanage array job 11790634 (17 tasks, each ALL CHECKS PASSED, 36 PASS,
+   controls 14/14: CLS/logs/task-*.log) and collection job 11790635 (ALL CHECKS PASSED, 14 PASS, controls 7/7, C5 = the Stanage 5 L8 equals the
+   desktop reference: CLS/logs/collect.log).  Library versions: e8thimble v4 (10 Oct 2026), e8thim-class v2 (11 Oct 2026); 19 sample times.
+   The main session's check O4 (PROJECT/work/route2e8/o4/README.txt, logs/o4-stanage.log): (H1) holds for 8 level pairs, ALL CHECKS PASSED.
+   The copy-back tarball: PROJECT/cluster/e8-thim-classes-back.tar.gz (sha256 cc74ed7cc4167e908f943069d2aaba06c911a05cfc74cf419b00c9f251c216c4).
+ - The run-1 track (read in place): PROJECT/cluster/e8-run1/e8-track/results/state-B.m (9a6a63d4...), e8-track-events.m (29f01043...); op's
+   slopes: the copy named in S/FINAL-REPORT-2 section 2 step 2 (ref/e8-track/work/route2e8/track/data/e8op-slopes-d.m, 0dd5db81...).
+ - Never read or copy a root input (E8SpecCurve.nb, DictFileRed.bin, SolFileE8Red.bin, E8v5.nb, ade.dat, roots/); you do not need them.
+
+3. THE STAGE (the workflow runs the agents in this order; each agent's prompt says which part is its own)
+ fix       (E8RB/fix)       Copy S/dev (the development side: dev/dev, dev/dev-mixed, tests/, bundle-src/, build.sh, pin.sh, pack-survey.sh,
+                            port-assemble.pl, ref/, T/ as present) and the harness of S (S/*.sh, S/s2, S/wls, S/patches, S/proposals) into
+                            E8RB/fix.  Apply D1-D4 to the GENERATING sources (dev/dev/work/route2e8/cert8/tracker: vt-events-e8.wl,
+                            vtrack-assemble-src.wls, e8-start-theory-body.wls if touched; dev/bundle-src for verdict-e8.sh as the build does it;
+                            dev-mixed by the same route as S did) -- not only to built files -- then rebuild the TEST tree (pin.sh, pack-survey.sh)
+                            into E8RB/fix/dev/out/e8-track-survey (+ tarball).  Test each change with a control that FAILS on the round-2 code
+                            and passes on the new code.  Regression: rt-unit (with the III.16 control), minor1-check, test-minor2 (option i),
+                            the rule-T stage's job reruns that vt-events-e8.wl affects (g1-s5, g2-s5, reg-058, reg-062, reg-071, and as many of
+                            g1-all, g2-allA, g2-allB as the budget allows; compare with the round-2 results by S/cmp-results.sh: identical up to
+                            wall-clock fields, or explain), the assembly suites (S/s2/asm-tests2.sh, S/run-ctl.sh, S/s2/run-base2.sh as adapted),
+                            the reader test (S/s2/wls/test-reader-s2.wls), the stand-in, verdict, job and unpack tests of the bundle, and the
+                            R2-1 and R2-N1 exploits end to end (now refused by the targeted check).  Write E8RB/fix/FIX-REPORT.txt and
+                            E8RB/fix/DIFF-vs-s2.txt (every changed file against S's round-2 version).  The tree's anchor = sha256 of
+                            dev/out/e8-track-survey/CODE-SHA256SUMS.txt.
+ classify  (E8RB/classify)  Step 0 and step 3 of S/FINAL-REPORT-2 section 2 on the 17 real class files: (0) every file's sha256 equals the
+                            collection's inventory and its state is done; none says "synthetic" -> True; the label, level, library versions and
+                            run-1 track SHA-256 are right.  (3) The inventory classifier (E8T/inventory: src/inv-lib.wl, inv-class-body.wls,
+                            inv-assemble-body.wls, inv-controls-body.wls, build.sh, locblock.txt; REPORT.txt; INVENTORY.txt = the result on the
+                            nine base classes made by re-evolving them) applied to the 17 REAL files: classify every multi-event step (K2, K3, K4,
+                            as there) from the files' recorded events and bend histories if they suffice (say exactly what the classifier needs
+                            and whether the files give it; re-evolving a class costs about 10-15 min of kernel time each -- do it only where the
+                            files do not suffice, and say so).  Required: K4 EMPTY; NO two-label rule-T group (under D1 the job would refuse it and
+                            the final run would FAIL); every two-label group at the far switch 1 -> 2.  Cross-checks: on the nine base classes the
+                            same partition, kinds, shifts and reversal flags as E8T/inventory/INVENTORY.txt; each of the eight translated classes
+                            (3' 10, 3 18, 4' 18, 5 18, 1 26, 3' 26, 4 51, 2' 51) has exactly its base class's steps shifted by D lifts.  Controls:
+                            a planted two-label rule-T group and a planted K4 step are detected.  Write E8RB/classify/CLASSIFY-REPORT.txt.
+ build     (E8RB/build)     Only if fix is DONE and classify is OK.  The real build, S/FINAL-REPORT-2 section 2 steps 1, 2, 4, 5, in a COPY of
+                            E8RB/fix/dev (E8RB/build/dev), with classes= the 17 real files (CLS; a copy of the 17 files in E8RB/build/classes if
+                            the script wants a folder layout of its own -- then check the copies' sha256).  Every check listed there (synthetic ->
+                            False; the inputs' hashes; canonFrom 3/2; evolve boundaries; the level-shift check; 26 tasks with the three groups
+                            inside ev-04, ev-05, ev-07; the pins; the diff against E8RB/fix's TEST tree ONLY in the pin lines of e8-def.wl and
+                            vtrack-assemble.wls, data/e8-defdata.m, tasks.tsv and the start-cls files).  Step 5 in full: the stand-in, verdict,
+                            job and unpack tests, the reader test on the built assembler and theory, and the GROUP REGRESSION on the real start
+                            files (the first subinterval of every evolve task; [29/50, 59/100] all strings; [483/500, 487/500] G1;
+                            [333/250, 167/125] G2; each assembled, partial, START none) -- about 45 min + 25 min of kernel time.  Build the tarball
+                            E8RB/build/dev/out/e8-track-survey.tar.gz.  Write E8RB/build/BUILD-REPORT.txt with THE ANCHOR CANDIDATE (sha256 of
+                            out/e8-track-survey/CODE-SHA256SUMS.txt) and the tarball's sha256.
+ verify-rN, reattack-rN (E8RB/verify-rN, E8RB/reattack-rN)  The short review of the fixes AND the real build (S/FINAL-REPORT-2 section 2 step 6
+                            and section 6.3 conditions (1)-(4)).  verify: diff every change against S's round-2 tree line by line; each fix
+                            matches the user's decision and the tested proposal; no check weakened; every new control fails on the round-2 code;
+                            re-run selected tests; check the classifier's result (re-derive it independently for at least two base classes and
+                            one translate); the real build's step-4 diff, its defdata inputs against the copy-backs (sha256 of state-B, events,
+                            slopes and all 17 class files), its step-5 logs; RECORD THE ANCHOR (sha256 of the built tree's CODE-SHA256SUMS.txt,
+                            recomputed by you from a FRESH unpack of the tarball, all files OK) and the tarball's sha256 in your report.
+                            reattack: try to make the real build certify a false statement, focusing on the changed code (the completeness check,
+                            option (i) in T1 and in the assembler, verdict (6), the new V-2 control) and on the real build (forged or swapped
+                            class or defdata inputs, tasks.tsv, start files, pins); re-run the R2-1, R2-N1 and round-1 (linear syntax) exploits
+                            end to end against the real build.
+ fix-r2    (E8RB/fix-r2)    Only if the round-1 review leaves a CRITICAL or MAJOR finding: fix it in a copy of E8RB/build/dev (sources, then pin.sh
+                            and pack-survey.sh), test each fix with a control, re-run the affected tests, write E8RB/fix-r2/FIX-REPORT-2.txt and
+                            the new anchor candidate.  Then verify-r2 and reattack-r2 review that tree.  The stage stops after round 2.
+
+4. RULES
+- Mathematica only through the parallel runner, never wolframscript directly:
+      bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" LIMIT_SECONDS <script.wls> [args...] > <log> 2>&1
+  Use LIMIT_SECONDS <= 540 and the Bash tool timeout 600000 (a foreground call).  Split longer computations into pieces under 9 minutes (the
+  all-strings regression job took 470 s: give it 540).  If something needs more than about an hour of kernel time beyond what this brief
+  plans, do not run it: describe it with its cost in your report.
+- Kernels: the desktop's budget is 6 Mathematica kernels; THIS STAGE uses at most FOUR at once in total; your prompt says how many are yours.
+  The main session runs none meanwhile.
+- The launcher evaluates a temporary copy of the script: scripts locate themselves from First[$ScriptCommandLine], not $InputFileName.
+  Arguments must not start with "-".  Write .wls files in ASCII only (13.0 on Windows mis-decodes UTF-8); perl work/e8/brackets.pl FILE.wls
+  checks brackets.  Pitfalls: And @@ / Or @@ over a nested Table stays unevaluated (Flatten first); a Module initialiser cannot refer to an
+  earlier local of the same Module; IntegerSqrt does not evaluate in 13.0; Dt is protected.  Create files with the Write tool (bash heredocs
+  only with a quoted delimiter).  In perl patch scripts use single-quoted strings for the OLD/NEW texts; each OLD exactly once.
+- Judge every run by its log (the launcher can exit 0 although the script failed): PASS/FAIL lines, RESULT lines, CERTIFIED lines, ALL CHECKS PASSED.
+- A run silent for more than a minute may be waiting for the MathLM licence: test with PowerShell Test-NetConnection MathLM.shef.ac.uk -Port 16286;
+  if unreachable, say so in your report and wait; never kill kernels.
+- Never weaken a check.  Every new check needs a control that must fail, refused for the TARGETED reason.  Beware checks that compare two
+  quantities derived from the same suspect intermediate.
+- You cannot write .md files: use .txt.  Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save your progress into
+  your folder and return "partial".  No Monitor tools, no chained background jobs, no messages to the main session.  Nothing is submitted to
+  Stanage, and no file goes to PROJECT (the main session installs the tarball after the review, with the user's agreement).
+
+5. OUTPUT
+Each agent writes its report in its folder (named in section 3; reviewers REPORT.txt): the verdict; what was done, with every command and log;
+for reviewers the findings (id, severity: CRITICAL = a route to a false certificate; MAJOR = a gap in the proof that needs a code fix or a
+written argument; MINOR = robustness or clarity; NOTE), each with file and line, evidence, the proposed fix and whether it was tested (with a
+control); arguments a human must confirm for the write-up.  Then return the structured result.

@@ -1,0 +1,1 @@
+MOCK, NOT A RESULT.  Built by v-final/scripts/vf-mock.wls from the bundle's S_4 dry run (c1-bundle/dryrun2) with the S_3 numbers substituted, to test the FORMAT accepted by asm8-a.wls's S_3 binder.  Never bind it, never ship it.

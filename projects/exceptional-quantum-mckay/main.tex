@@ -1,0 +1,639 @@
+\documentclass[11pt, reqno]{amsart}
+
+% GENUS workshop style: page geometry, hyperref, fancyhdr and the claim-status tags (genus-collab/meta)
+\usepackage{genus}
+% margins of the original note
+\geometry{margin=0.9in}
+%\usepackage{parskip}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+%-------------------------------------------------------------------------------
+% Packages
+\usepackage{subfiles}
+\usepackage{comment}
+\usepackage{float}
+\usepackage{marginnote}
+\usepackage{euscript}
+\usepackage[dvipsnames]{xcolor}   		             		
+\usepackage{graphicx}			
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{amsthm}
+\usepackage{amsmath, amsrefs}
+\usepackage[foot]{amsaddr}
+\usepackage{mathtools}
+\usepackage[cal=cm]{mathalfa}
+\usepackage{stmaryrd}
+\usepackage{upgreek}
+%\usepackage{bm}
+\usepackage{bbm}
+\usepackage{xypic, dynkin-diagrams}
+%\usepackage[all]{xy}
+%\usepackage{accents}
+%\usepackage{caption}
+%\usepackage{tabu}
+\usepackage{longtable}
+%\usepackage[hypertexnames=false,hyperfootnotes=false,colorlinks=true,linkcolor=blue, citecolor=purple,filecolor=magenta,urlcolor=cyan,unicode,linktocpage=true]{hyperref}
+% hyperref is loaded by genus.sty; the options of the original note:
+\hypersetup{hyperfootnotes=false, colorlinks=true, linktocpage=true, allcolors=highlight, bookmarksdepth=2}
+\usepackage{cleveref}
+%\usepackage{xparse}
+\usepackage{url}
+\usepackage{float}
+%\usepackage{todonotes} %\setuptodonotes{color=blue!30}
+\usepackage[full]{textcomp}
+%\usepackage{comment}
+%\usepackage{cite}
+\makeatletter
+\newcommand{\citecomment}[2][]{\citen{#2}#1\citevar}
+\newcommand{\citeone}[1]{\citecomment{#1}}
+\newcommand{\citetwo}[2][]{\citecomment[,~#1]{#2}}
+\newcommand{\citevar}{\@ifnextchar\bgroup{;~\citeone}{\@ifnextchar[{;~\citetwo}{]}}}
+\newcommand{\citefirst}{\@ifnextchar\bgroup{\citeone}{\@ifnextchar[{\citetwo}{]}}}
+\renewcommand{\cites}{[\citefirst}
+\makeatother
+
+%-------------------------------------------------------------------------------
+% Tikz Libraries  
+\usepackage{tikz,tikz-cd,tikz-3dplot}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
+\usetikzlibrary{fadings}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{patterns}
+\usetikzlibrary{arrows,shadows,positioning, calc, decorations.markings, 
+	hobby,quotes,angles,decorations.pathreplacing,intersections,shapes}
+\usepgflibrary{shapes.geometric}
+\usetikzlibrary{fillbetween,backgrounds}
+%\usetikzlibrary{hobby}
+%\tikzcdset{arrow style=tikz, diagrams={>={Computer Modern Rightarrow[width=4pt,length=5pt]}}}
+
+%--------------------------------------------------------------
+% Colours
+\usepackage{xcolor}
+
+\definecolor{highlight}{HTML}{3465a4}
+
+%-------------------------------------------------------------------------------
+% Typefaces
+\usepackage{anyfontsize}
+\usepackage[lining]{libertine}%
+\usepackage{courier}
+%\usepackage[T1]{fontenc}
+%\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\makeatletter
+\renewcommand*\libertine@figurestyle{LF}
+\makeatother
+\usepackage[libertine,libaltvw,liby]{newtxmath}
+\makeatletter
+%\renewcommand*\libertine@figurestyle{OsF}
+\makeatother
+\usepackage{microtype}
+
+%-------------------------------------------------------------------------------
+% tables
+\usepackage{array}
+\newcolumntype{H}{>{\setbox0=\hbox\bgroup}c<{\egroup}@{}}
+
+%-------------------------------------------------------------------------------
+% line spacing
+\linespread{1.0}
+
+%-------------------------------------------------------------------------------
+% paragraph skip
+\renewcommand{\familydefault}{ppl}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\BibSpec{article}{%
++{}{\sc \PrintAuthors} {author}
++{,}{ } {title}
++{,}{ \textit} {journal}
++{,}{ } {volume}
+%+{}{ \parenthesize} {date}
++{}{ \IfEmptyBibField{journal}{}{\PrintDate{date}}} {transition}
++{,}{ } {pages}
+%+{.}{ } {transition}
++{,}{ } {status}
++{.}{} {transition}
++{}{ \, Preprint available at \tt} {eprint}
++{.}{} {transition}
+}
+
+\BibSpec{book}{%
++{}{\sc \PrintAuthors} {author}
++{,}{ } {title}
++{.}{ \textit} {series}
++{,}{ } {volume}
++{.}{ } {publisher}
++{,}{ } {place}
++{,}{ } {date}
++{.}{} {transition}
+}
+
+\BibSpec{incollection}{
++{} {\sc \PrintAuthors} {author}
++{,} { } {title}
++{,} { in \textit} {booktitle}
++{,}{ } {series}
++{,}{ } {volume}
++{}{ \PrintDate } {date}
++{,} { pp.~} {pages}
++{,}{ } {publisher}
++{ }{ Preprint available at \tt} {eprint}
++{.}{} {transition}
+%+{} { \parenthesize} {language}
+%+{} { \PrintTranslation} {translation}
+%+{;} { \PrintReprint} {reprint}
+%+{.} { } {note}
+%+{} {\SentenceSpace \PrintReviews} {review}
+}
+
+\BibSpec{inproceedings}{
++{} {\sc \PrintAuthors} {author}
++{,} { } {title}
+%+{.} { } {part}
+%+{:} { \textit} {subtitle}
+%+{,} { \PrintContributions} {contribution}
+%+{,} { in \it \PrintConference} {conference}
++{,} { in \textit} {booktitle}
++{,} { pp.~} {pages}
+%+{,} { } {booktitle}
++{,} { \PrintDateB} {date}
+%+{,} { } {status}
+%+{,} { \PrintDOI} {doi}
++{,} { available at \eprint} {eprint}
+%+{} { \parenthesize} {language}
+%+{} { \PrintTranslation} {translation}
+%+{;} { \PrintReprint} {reprint}
+%+{.} { } {note}
++{.} {} {transition}
+%+{} {\SentenceSpace \PrintReviews} {review}
+}
+
+
+
+\BibSpec{collection.article}{
++{} {\sc \PrintAuthors} {author}
++{,} { } {title}
+%+{.} { } {part}
+%+{:} { \textit} {subtitle}
+%+{,} { \PrintContributions} {contribution}
++{,} { in \it \PrintConference} {conference}
++{,} { pp.~} {pages}
++{.} {\PrintBook} {book}
+%+{,} { } {booktitle}
++{,} { \PrintDateB} {date}
+%+{,} { } {status}
+%+{,} { \PrintDOI} {doi}
+%+{,} { available at \eprint} {eprint}
+%+{} { \parenthesize} {language}
+%+{} { \PrintTranslation} {translation}
+%+{;} { \PrintReprint} {reprint}
+%+{.} { } {note}
++{.} {} {transition}
+%+{} {\SentenceSpace \PrintReviews} {review}
+}
+
+\BibSpec{innerbook}{
++{.} { \emph} {title}
++{.} { } {part}
++{:} { \emph} {subtitle}
++{.} { } {series}
++{,} { } {volume}
++{.} { Edited by \PrintNameList} {editor}
++{.} { Translated by \PrintNameList}{translator}
++{.} { \PrintContributions} {contribution}
++{.} { } {publisher}
++{.} { } {organization}
++{,} { } {address}
++{,} { \PrintEdition} {edition}
++{,} { \PrintDateB} {date}
++{.} { } {note}
+%+{.} {} {transition}
+}
+
+%-------------------------------------------------------------------------------
+% toc
+\setcounter{secnumdepth}{5}
+
+%-------------------------------------------------------------------------------
+% dots in toc (COURTESEY TYLER FOSTER)
+
+%-------------------------------------------------------------------------------
+% tikz setup
+\tikzset{
+	commutative diagrams/.cd, 
+	arrow style=tikz, 
+	diagrams={>=stealth}
+}
+\tikzset{
+	arrow/.pic={\path[tips,every arrow/.try,->,>=#1] (0,0) -- +(0,4pt);},
+	pics/arrow/.default={triangle 90}
+}
+\tikzset{->-/.style={decoration={
+			markings,
+			mark=at position .6 with {\arrow{latex}}},postaction={decorate}}
+}
+\tikzset{
+	c/.style={every coordinate/.try}
+}
+%-------------------------------------------------------------------------------
+% Enumeration
+\usepackage{enumerate}
+
+
+
+%-------------------------------------------------------------------------------
+%Math operators, etc.
+\newcommand{\mc}{\mathcal}
+\newcommand{\mr}{\mathrm}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\msf}{\mathsf}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\im}{im} 
+\DeclareMathOperator{\rk}{rk} 
+\DeclareMathOperator{\vd}{vd} 
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator*{\Tot}{Tot}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Exp}{Exp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\age}{age}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\vir}{vir}
+\DeclareMathOperator{\eu}{eu}
+
+
+%-------------------------------------------------------------------------------
+% Misc commands
+\newcommand{\ol}{\overline}
+
+
+\newcommand{\mgp}[1]{\mathsf{#1}} % font for groups
+\newcommand{\mchar}[1]{\mathsf{#1}} % font for characters
+\newcommand{\invariantsfont}[1]{\mathsf{#1}}
+\newcommand{\modulifont}[1]{#1}
+\newcommand{\Mbar}{\overline{\modulifont{M}}}
+\newcommand{\Lbar}{\overline{\modulifont{L}}}
+\newcommand{\Nbar}{\overline{\modulifont{N}}}
+\newcommand{\Fbar}{\overline{\modulifont{F}}}
+
+
+\newcommand{\GW}{\invariantsfont{GW}}
+\newcommand{\PT}{\invariantsfont{PT}}
+\newcommand{\BPS}{\Omega}
+\newcommand{\MT}{\invariantsfont{MT}}
+\newcommand{\refGWgb}[4]{\GW_{#1, #4}(#2, #3 )}
+\newcommand{\refGWb}[3]{\GW_{#3}(#1, #2)}
+\newcommand{\refGWdiscb}[3]{\GW^{\bullet}_{#3}(#1, #2)}
+\newcommand{\refGWg}[3]{\GW_{#1}(#2, #3)}
+\newcommand{\refBPSb}[3]{\BPS_{#3}(#1, #2)}
+\newcommand{\refBPSbarb}[3]{\overline{\BPS}_{#3}(#1, #2)}
+\newcommand{\refMTb}[2]{\MT_{#2}(#1)}
+\newcommand{\refPTb}[3]{\PT_{#3}(#1 , #2)}
+\newcommand{\refPTnb}[4]{\PT_{#1,#4}(#2 , #3)}
+
+\newcommand{\id}{\mathord{\mathrm{id}}}
+\newcommand{\kfield}{\mathbb{C}}
+\newcommand{\Speck}{\operatorname{Spec}\kfield}
+\newcommand{\Azero}{\mathbb{C}^{0}}
+\newcommand{\Aone}{\mathbb{C}}
+\newcommand{\Aaff}[1]{\mathbb{C}^{#1}}
+\usepackage{xifthen}
+\newcommand{\Gm}[1][]{%
+	\ifthenelse{\isempty{#1}}%
+	{\mathbb{C}^\times}% if #1 is empty
+	{(\mathbb{C}^\times)^{#1}}% if #1 is not empty
+}
+\newcommand{\res}[2]{\mathord{\mathrm{res}_{#1,#2}}}
+\newcommand{\intEquiv}[1]{{}^{#1}\!\!\!\int}
+\newcommand{\ch}[1][]{\mathrm{ch}_{#1}}
+\newcommand{\Chow}{\mathsf{CH}}
+\newcommand{\hhh}{\mathsf{H}}
+\newcommand{\HodgeLambda}[2][]{\Lambda (#2)}%_{#1}
+
+\newcommand{\Tmax}{\mgp{T}_{\!\mr{M}}}
+\newcommand{\TCY}{\mgp{T}_{\!\mr{CY}}}
+
+\newcommand{\Kappa}{K}
+
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\ri}{\mathrm{i}}
+\newcommand{\re}{\mathrm{e}}
+\newcommand{\rt}{\mathrm{t}}
+\newcommand{\de}{{\partial}}
+
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbG}{\mathbb{G}}
+
+% Cal
+\newcommand{\cU}{\mathfrak{U}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\Ac}{\mathcal{A}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Bc}{\mathcal{B}} 
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+
+
+\renewcommand{\l}{\left}
+\renewcommand{\r}{\right}
+
+\newcommand{\bfz}{\mathbf{z}}
+\newcommand{\bfu}{\mathbf{u}}
+\def\beq{\begin{equation}}                     %  
+	\def\eeq{\end{equation}}                       % 
+\def\bea{\begin{eqnarray}}                     %         % 
+	\def\eea{\end{eqnarray}}
+\def\bary{\begin{array}} 
+	\def\eary{\end{array}} 
+\def\ben{\begin{enumerate}} 
+	\def\een{\end{enumerate}}
+\def\bit{\begin{itemize}} 
+	\def\eit{\end{itemize}}
+\def\nn{\nonumber} 
+
+
+%-------------------------------------------------------------------------------
+% amsthm options 
+
+%-----------------------------------------
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem*{thm*}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{algo}{Algorithm}[section]
+\newtheorem{assm}{Assumption}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem*{prop*}{Proposition}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{claim}[thm]{Claim}
+\newtheorem*{conj*}{Conjecture}
+\newtheorem{speculation}[thm]{Speculation}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{cor*}{Corollary}
+%\newtheorem{example}[thm]{Example}
+\newtheorem{ex}{Exercise}[section]
+\newtheorem{prob}{Problem}[section]
+
+
+%-----------------------------------------
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{notation}[thm]{Notation}
+% genus.sty defines an example environment on its own counter; redefine it on the counter of thm
+\let\example\relax\let\endexample\relax\expandafter\let\csname c@example\endcsname\relax\expandafter\let\csname theexample\endcsname\relax\expandafter\let\csname p@example\endcsname\relax\expandafter\let\csname cl@example\endcsname\relax
+\newtheorem{example}[thm]{Example}
+\newtheorem{handwavy}[thm]{Handwavy}
+\newtheorem{construction}[thm]{Construction}
+\newtheorem{observation}[thm]{Observation}
+
+%-----------------------------------------
+%CustomTheorem
+\theoremstyle{plain}
+\newtheorem{innercustomthm}{Theorem}
+\newenvironment{customthm}[1]
+{\renewcommand\theinnercustomthm{#1}\innercustomthm}
+{\endinnercustomthm}
+
+%-----------------------------------------
+%CustomCorollary
+\theoremstyle{plain}
+\newtheorem{innercustomcor}{Corollary}
+\newenvironment{customcor}[1]
+{\renewcommand\theinnercustomcor{#1}\innercustomcor}
+{\endinnercustomcor}
+
+%-----------------------------------------
+%CustomConjecture
+\theoremstyle{plain}
+\newtheorem{innercustomconj}{Conjecture}
+\newenvironment{customconj}[1]
+{\renewcommand\theinnercustomconj{#1}\innercustomconj}
+{\endinnercustomconj}
+
+%-----------------------------------------
+%CustomAssumption
+\theoremstyle{definition}
+\newtheorem{innercustomassumption}{Assumption}
+\newenvironment{customassumption}[1]
+{\renewcommand\theinnercustomassumption{#1}\innercustomassumption}
+{\endinnercustomassumption}
+
+%-----------------------------------------
+%CustomSpeculation
+\theoremstyle{plain}
+\newtheorem{innercustomspeculation}{Speculation}
+\newenvironment{customspeculation}[1]
+{\renewcommand\theinnercustomspeculation{#1}\innercustomspeculation}
+{\endinnercustomspeculation}
+
+%-------------------------------------------------------------------------------
+% Cleveref
+\newcommand{\crefrangeconjunction}{--}
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{eqnarray}{Eq.}{Eqs.}
+\crefname{algo}{algorithm}{algorithms}
+\crefname{conj}{conjecture}{conjectures}
+\crefname{lem}{lemma}{lemmas}
+\crefname{thm}{theorem}{theorems}
+\crefname{claim}{claim}{claims}
+\crefname{rmk}{remark}{remarks}
+\crefname{prop}{proposition}{propositions}
+\crefname{section}{section}{sections}
+\crefname{appendix}{appendix}{appendices}
+\crefname{cor}{corollary}{corollaries}
+\crefname{figure}{figure}{figures}
+\crefname{table}{table}{tables}
+\crefname{example}{example}{examples}
+\crefname{prob}{problem}{problems}
+\crefname{assm}{assumption}{assumptions}
+\crefname{defn}{definition}{definitions}
+\crefname{notation}{notation}{notations}
+\crefname{speculation}{speculation}{speculations}
+\crefname{construction}{construction}{constructions}
+\crefname{observation}{observation}{observations}
+\crefname{innercustomthm}{Theorem}{Theorems}
+\crefname{innercustomconj}{Conjecture}{Conjectures}
+\crefname{innercustomassumption}{assumption}{Assumption}
+\crefname{innerpracticalresult}{practical result}{practical results}
+
+\newcommand{\Sec}{\S}
+
+%--------------------------------------------------------------
+% Bib
+%\usepackage[
+%backend=biber,
+%		style=alphabetic,
+%		natbib=true,
+%		url=false, 
+%		doi=false,
+%		eprint=true,
+%		isbn=false,
+%		maxcitenames=5,
+%		maxbibnames=4,
+%		maxalphanames=4,
+%		useprefix=true
+%	]{biblatex}
+
+
+%\addbibresource{refs2.bib}
+
+
+%\renewbibmacro{in:}{%
+%	\ifboolexpr{%
+%		test {\ifentrytype{article}}%
+%		or
+%		test {\ifentrytype{inproceedings}}%
+%	}{}{\printtext{\bibstring{in}\intitlepunct}}%
+%}
+
+%\DeclareFieldFormat[article,inbook,incollection,inproceedings,patent,thesis,unpublished,techreport,misc,book]{title}{\mkbibquote{#1}}
+
+\newcommand{\bra}{\left\langle}
+\newcommand{\ket}{\right\rangle}
+
+\newcommand*\circleed[1]{\tikz[baseline=(char.base)]{
+		\node[shape=circle,draw,inner sep=1pt] (char) {#1};}}
+
+\newcommand{\qbinom}{\genfrac{[}{]}{0pt}{}}
+\newcommand{\sstyle}{\scriptstyle}
+
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{eqnarray}{Eq.}{Eqs.}
+\crefname{algo}{Algorithm}{Algorithms}
+\crefname{conj}{Conjecture}{Conjectures}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{thm}{Theorem}{Theorems}
+\crefname{customthm}{Theorem}{Theorems}
+\crefname{claim}{Claim}{Claims}
+\crefname{rmk}{Remark}{Remarks}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{section}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{example}{Example}{Examples}
+\crefname{prob}{Problem}{Problems}
+\crefname{assm}{Assumption}{Assumptions}
+\crefname{defn}{Definition}{Definitions}
+\crefname{customconj}{Conjecture}{Conjectures}
+
+\numberwithin{equation}{section}
+
+
+\title{On the quantum McKay correspondence in type E}
+\author{The GENUS collaboration}
+
+
+%\newcommand{\andrea}[1]{{ \bf \color{red} [Andrea]: #1}}
+%\newcommand{\jingxiang}[1]{{ \bf \color{red} [Jingxiang]: #1}}
+
+\allowdisplaybreaks
+\begin{document}
+\genusproject{solutions/exceptional-quantum-mckay}
+
+\setcounter{tocdepth}{2}
+%\tableofcontents
+
+
+\begin{abstract}
+
+% \absbreak
+\end{abstract}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\maketitle
+\genusdisclaimer
+
+%\listoftables
+
+%\listoffigures
+
+%\cleardoublepage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{sections/s01_intro}
+\input{sections/s02_d4_twisted}
+\input{sections/s03_concavity}
+\input{sections/s04_qrr}
+\input{sections/s05_gw_bg}
+\input{sections/s06_ifunction}
+\input{sections/s07_birkhoff}
+\input{sections/s08_bg_check}
+\input{sections/s09_qde}
+\input{sections/s10_jk_pullback}
+\input{sections/s11_betasum}
+\input{sections/s12_allorders}
+\input{sections/s13_e6}
+\input{sections/s14_e7}
+\input{sections/s15_e8}
+\input{sections/s16_e6_iritani}
+\input{sections/s17_e7_iritani}
+\input{sections/s18_e8_iritani}
+\input{sections/s19_higher_genus}
+
+\appendix
+
+\input{sections/a_e6_tracker}
+\input{sections/b_e7_tracker}
+\input{sections/c_e8_tracker}
+\bibliographystyle{plain}%siam-plain
+\bibliography{refs}
+
+\end{document}

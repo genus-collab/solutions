@@ -1,0 +1,50 @@
+[tc-launch] running d3a4-e.wls with args {} under a hard limit of 300 s
+d3a4-e.wls   Sat 17 Oct 2026 15:49:40   folder <scratch>/scratchpad/lr8d4/d3-a4/scripts
+
+=== E0  inputs   [0.9 s, 91 MB]
+PASS  E0: data/local-p7.m (the file of record of d3a4-b.wls tD = 8) has the pinned sha256 1fc59089
+  A = 1.00100788181393557881363917433`10., B = 1.00134395542688052673631288701`10., C = 1.00134418112810134680504102873`10., lH = 6.2543200985212174897`10., thetaBound = 4.1985e-4, KT = 1.6017516403767483168`8., RT = 8, sD = 229/12500, phiBound = 0.4506703150663189732`8.
+PASS  E0: the inputs are exact positive rationals; tD = 8, sD = 229/12500 (>= e^{-4}, certified in d3a4-b B0), RT = 8, status CERTIFIED-LOCAL, phiBound < 1/2
+
+=== E1  exact identities   [2.2 s, 111 MB]
+PASS  E1: mt(v) := v^5 - E v^4 + E^5 lam = E^5 m_lam(v/E): the roots of mt are E u_i, u_i the model roots at lam
+PASS  CONTROL detected: E1: with E^4 v^4 in place of E v^4 the identity fails (the shifted model must scale v by E)
+PASS  E1: with lambda' = lam (1 + eta) and 1 + eta = E^5: P(v) - mt(v) = (E - 1) v^4 + al2 v^3 - al3 v^2 + al4 v (the lam (1 + eta) terms cancel exactly)
+PASS  CONTROL detected: E1: against the UNSHIFTED model m_lam the residual keeps the term lam eta = lam (E^5 - 1) (it does not cancel)
+PASS  E1: on the model curve w(u) - 1/5 = -1/(25 (u - 4/5)) identically, so |w - 1/5| = 1/(25 |u - 4/5|) EXACTLY (w = dlog u/dlog lam)
+PASS  E1: m_lam(u (1 + r)) = u r q, q = u^3 [(5u - 4) + (10u - 6) r + (10u - 4) r^2 + (5u - 1) r^3 + u r^4], when m_lam(u) = 0 (lam = u^4 - u^5; d3a4-a A4 with v - u = u r)
+
+=== E2  the top certificate: Rouche against the shifted model   [2.2 s, 111 MB]
+  Y0 = 32;  |c| <= cB delta, cB = 1.2508640197042434979298257797`10.;  z0 = 1.99983206675425664683545130330207587172`12. <= (Y0 e^{-Theta})^{1/5};  R0 = 1.7998320667542566468354513033`10., x0 = 0.55560739164035397946085668291`10.
+  Kc = 0.664148924981850304220873400666`10. (kappa = Kc delta/|u|);  k0 = Kc deltaD x0 = 1.2385e-4;  Kc beta(k0, x0) - G(k0, x0, deltaD) = 0.0342470015087266718`8.;  beta(2 k0, x0) = 2.7742670278668952813`8.
+PASS  E2: z0 is a certified lower bound of (Y0 e^{-Theta})^{1/5} (z0^5 <= Y0 expLo[-Theta]) and R0 = z0 - 1/5 > 4/5: for y >= Y0 every model root at lam = lambda e^theta has |u| >= |lam|^{1/5} - 1/5 >= R0 (d3a4-c C1; |lam| >= y e^{-Theta})
+PASS  E2: monotonicity (exact coefficient signs): beta(k, x) - 5 has only negative coefficients (beta decreasing in k, x >= 0); G(k, x, dl) has only non-negative coefficients (non-decreasing); so the condition at (x0, deltaD, k0) implies it for all x <= x0, delta <= deltaD (kappa = Kc delta x <= k0)
+PASS  E2: Rouche against mt for every t >= tD, every lambda with y >= Y0 and every model root: Kc beta(k0, x0) > G(k0, x0, deltaD); beta(2 k0, x0) > 0 (mt has no other root within 2 kappa |E u|: the five discs are pairwise disjoint); k0 < 1/2.  So P has exactly one root in each disc |v - E u_i| < kappa_i |E u_i|
+
+=== E3  the labelling: these are the chart's roots   [2.2 s, 111 MB]
+  anchor: |v' - u| <= |u| delta (upsC + eC Kc x) <= |u| delta 1.3344428511170387368`8. for |u| >= RT = 8, against the top SR disc radius KT delta |u| = 1.6017516403767483168`8. delta |u|
+PASS  E3: anchor -- where every model root has |u| >= RT = 8 (e.g. |lam| >= (8 + 1/5)^5; such lambda exist in {y >= Y0}), the root v' of E2 lies in d3a4-b's top SR disc |v - u| < KT delta |u|, which holds exactly one true root: v' is the chart's root of u.  (HAND, open-closed: on the connected set {y >= Y0} (no critical disc, no bottom regime there) both rules are continuous selections of the five distinct true roots, so they agree everywhere.)
+
+=== E4  the decaying bound PhiTop   [2.2 s, 111 MB]
+  PhiTop(y, delta) = Ktop delta y^{-1/5},  Ktop = 0.738103515422061448932955346743`10.  (valid for y >= 32, every t >= tD);  |c| + Ups(k0) <= 5.4368e-4
+PASS  E4: phi_i = c + Log(1 + r_i) exactly (both are logarithms of v_i/u_i of modulus < 1/2: |phi_i| <= phiBound < 1/2 and |c| + |Log(1 + r_i)| <= cB deltaD + Ups(k0) < 1/2), so |phi_i - c| <= -log(1 - kappa_i) <= kappa_i/(1 - k0) <= Kc delta/(|u_i| (1 - k0))
+PASS  E4: 1/|u_i| <= e^{Theta/5} y^{-1/5}/(1 - 1/(5 z0)) for y >= Y0 (|u_i| >= z - 1/5 >= z (1 - 1/(5 z0)), z = |lam|^{1/5} >= (y e^{-Theta})^{1/5} >= z0); hence for every t >= tD, y >= Y0 and every i: |phi_i - c| <= PhiTop(y, delta) = Ktop delta y^{-1/5}; |Phi_ij| <= 2 PhiTop; |Phi_gamma| <= N(gamma) PhiTop for every traceless gamma (sum_i c_i = 0, so Phi_gamma = sum_i c_i (phi_i - c)).  PhiTop is non-decreasing in delta and decreasing in y (rate 1 + (L - 210)/5 at level L)
+PASS  E4: the region y >= Y0 = 32 contains the last runs beyond L1 = 210 + 1/2 for every t >= 8 (e^{t/2} >= e^4 > 32): the last-run split of E7's w5-loc (iv) is available
+
+=== E5  the model density off the critical value (corner-form densities for WF5)   [2.3 s, 111 MB]
+PASS  E5: for |lam - lamS| >= 1/400 every model root has |u - 4/5| >= r1 = 419/10000 (gHi(r1) <= 1/400 and gHi increasing; d3a4-b B4), so |w_i - 1/5| <= 1/(25 r1) = 400/419; for traceless gamma the corner-form density |sum_i c_i w_i| = |sum_i c_i (w_i - 1/5)| <= (400/419) N(gamma)
+PASS  E5: for |lam - lamS| = |mu| <= 1/400: the pair (|d| < 1/20, d3a4-b B4) has |mu| = |hDev(d)| <= |d|^2 khi, so |w - 1/5| = 1/(25 |d|) <= (khi^{1/2}/25) |mu|^{-1/2} (integrable along every ray from lamS); the other three roots have |d| >= 1/10, so |w - 1/5| <= 2/5
+PASS  CONTROL detected: E5: a density bound half as large (200/419) is FALSE: at the exact model root u = 17/20 (d = 1/20, lam = lamS - hDev(1/20), |lam - lamS| = hDev(1/20) >= 1/400) |w - 1/5| = 4/5 > 200/419
+
+=== E6  controls (must fail for the stated reason)   [2.3 s, 111 MB]
+PASS  CONTROL detected: E6: Kc halved: the Rouche condition FAILS at (x0, deltaD)
+PASS  CONTROL detected: E6: the common shift dropped (Rouche against the UNSHIFTED model, d3a4-b's top condition with kappa = Kc delta/|u|): it FAILS at |u| = 1000, since K (5 - 4x - ..) < (1 + x) H there (no decay without c)
+PASS  CONTROL detected: E6: range end moved past: Y0 = 1/2 instead of 32 (below the method's limit Y0 ~ e^Theta ~ 1, where R0 -> 4/5 and beta(0, x0) -> 0): the same construction gives R0 < 4/5 and beta(0, x0) < 0, so no Kc satisfies the condition
+PASS  CONTROL detected: E6: the anchor needs d3a4-b's top SR radius: with KT/2 the containment of E3 FAILS (upsC + eC Kc/8 >= KT/2)
+
+=== E7  the data file data/local-p7-top.m   [2.3 s, 111 MB]
+  written data/local-p7-top.m  sha256 acc8a8b39221740603ca5085b87d152bab1c3e6b6aa8d9a07e4305b7d0ad40b7
+
+=== SUMMARY   [2.3 s, 111 MB]
+  checks: 22 passed, 0 failed;  controls: 7 of 7 detected;  run time 2.3000000000000003 s;  max memory 111 MB
+ALL CHECKS PASSED

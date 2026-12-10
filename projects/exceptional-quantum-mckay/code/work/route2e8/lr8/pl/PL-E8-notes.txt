@@ -1,0 +1,536 @@
+PL-E8-notes.txt -- THE E8 FORCED-COEFFICIENT PICARD-LEFSCHETZ LEMMAS: lem:E8Icover(c) AT EVERY LINE POINT, lem:E8Iorb, lem:E8IPL (a) = PL(a)
+(the E8 write-up of O2's I10) AND (b) = PL(b), lem:E8Icont, prop:E8Idecomp.  HAND TRANSFERS OF THE E7 PROOFS WITH EVERY E8 SUBSTITUTION.
+====================================================================================================================================
+Workflow lr8 (E8 Iritani form, stage 3), agent pl, decision D-10 ("write PL(b) and the PL lemmas in WF1"), 15 Oct 2026.  No Mathematica kernel was
+run by this agent; nothing was written under P or <user home>/tc-local.  These are working notes in plain text (ASCII), the E8 counterpart of
+P/work/writeup/parts/sec17-04-lambda.tex lines 481-858 (E7) and, through it, of sec16-04-lambda.tex lines 514-747 (E6).  They are for review by
+the phase-3 verifier of lr8; until reviewed, every HAND step below is a written proof that has not been independently checked.
+
+NAMES.  P = G:/My Drive/Projects/TypeECRC.  F = P/cluster/e8-track-final/e8-track-survey (the S2.11 certified run, anchor 0e43a0cc).
+  O2 = P/work/route2e8/o2; NOTES = O2/notes/R-E8-proof.txt (lem:E8Inorm, lem:E8IRcert; sha256 4257cd28).  OP = P/work/route2e8/s0/op/REPORT.txt.
+  SHEET = P/cluster/e8-run1/e8-sheet (the certified E8 sheet lemma; results/e8-sheet.m 666a6ef0, logs/asm.log).  E7TEX = P/work/writeup/parts/
+  sec17-04-lambda.tex; E6TEX = P/work/writeup/parts/sec16-04-lambda.tex; E7PB = P/work/writeup/parts/sec17-02-partB.tex; MEB = P/main_E_backup.tex.
+  USTRUCT = the E8 character-layer proof rev-ustruct (P/work/route2e8/s210/s210-records.tar.gz, member synth/archive/coef-character-layer/;
+  log 25 PASS, 8 of 8 controls, ALL CHECKS PASSED).
+STATUS MARKS (as NOTES): [HAND] proved by hand here (a transfer where so stated); [EXACT] machine-certified in exact arithmetic; [BALL] machine-certified
+  in ball arithmetic with outward rounding; [CERT] a statement of the S2.11 certified run; [INPUT] an input of the paper; [NUM] numerical, not used;
+  [OPEN] not done.  "Rank-generic" means: the E6 or E7 proof uses no datum of the group beyond what is named.
+
+====================================================================================================================================
+0. WHAT CHANGES FROM E7 TO E8 (the substitution table; every proof below makes these substitutions and nothing else unless it says so)
+====================================================================================================================================
+  item                                E7 (E7TEX)                                       E8 (this note)                                    source of the E8 datum
+  rank, roots, |W|                    7, 126, 2903040                                  8, 240, 696729600                                 USTRUCT (A1)
+  characters, base point              Y = (Y_1..Y_7), Y_0 = (-2,3,-3,0,1,0,0)          u = (u_1..u_8), y0 = u(xi) = (1,3,0,3,-3,3,-2,-2) e8-orb (L); USTRUCT (A5)
+  marked node                         3 (trivalent)                                    3 (trivalent; node 8 is attached to node 3)       MEB eq:E8P; USTRUCT (A1)
+  sheets of the curve                 the 56 weights W(omega_6)                        the 240 roots (P_0 = char. poly. of the 248       MEB eq:E8red [INPUT H-C3, D-11]
+                                                                                        divided by (mu - 1)^8)
+  family line v                       -(a1 + 2 a3 + a5), <v,v> = 12                    -(a1 + 3 a3 + 2 a5 + a7), <v,v> = 30;             e8-orb (L); OP F2
+                                                                                        <a_l, v> = (-2,4,-6,5,-4,3,-2,3)
+  line points                         X'_j = xi + 2 pi i (2j+1) v/48, j mod 24         X'_k = xi + 2 pi i (2k-3) v/120, k mod 60          e8-orb (L); OP F5
+  cluster points                      X'_0 (over 2), X'_{-1} (over -2)                 X'_2 (over 2), X'_1 (over -2)                      e8-orb (P)
+  line identity                       Lambda(X'_j + phi v) = (-1)^j 2 cosh 12 phi      Lambda(X'_k + phi v) = (-1)^k 2 cosh 30 phi        e8-orb (L)
+  rays                                r = (k,m) on C_4, C_6; mu_r = e^{pi i m/k}        m in {0,8,10,17,18,26,35,49,51} on C_30 only;      e8lg-rays.m d7732b22; OP F7
+                                                                                        mu_* = e^{pi i m/30} = zeta120^(2m)
+  in-sheet weight                     omega^- in W(omega_6), <omega^-,v> = -12/k        beta^- a ROOT, <beta^-, v> = -1                    e8-orb (R)
+  ray lift at xi                      X'_j - (k/12) u v                                X'_k - u v                                         this note, Iorb (i)
+  m_beta = -<in-sheet, beta>          in {-1, 0, 1}                                    in {-2, .., 2}; |m_beta| = 2 only at m = 0, on    e8-orb (R), finer statement
+                                                                                        the wall of label 1 (beta^- = -+ that wall)
+  sum rule sum m_beta <beta, v>       24/k                                             2                                                  e8-orb (R) sum rules
+  tail coefficient of T^(r)_beta      <beta, v>/12; A_0(b) = dim b/12                  <beta, v>/30; A_0(b) = dim b/30                    this note, Step 3
+  labels, clusters                    8 labels; 5 over 2, 3 over -2                    9 labels; {1,3,3',4',5} over 2, {2,2',4,6} over -2 NOTES section 1
+  labels of the walls                 certified slope balls + W-transport              EXACT gradients in Q(zeta120) + W-transport        e8-orb (T); e8-s213 E3; OP F6
+  D(Lambda; xi)                       -27648 (L-2)^5 (L+2)^3                           -337500 (L-2)^5 (L+2)^4                            OP F3; e8-coef crt.log:34, 38
+  ray path                            P_k: detour radius r_k = 6/(5k) (all rays)        P_m: radius 1/25 (the 7 special rays, Part B's     SHEET README "WHAT IT COMPUTES"
+                                                                                        detour), 1/75 (the clean rays 17, 49; Part B
+                                                                                        integrates them on the real axis: Cauchy step)
+  sheet lemma                         lem:E7Isheet, r_* > 8.759e-9, D_r > 0.967         SHEET: r_* = 1.768e-39 (set 1), D_m >= 0.04657     SHEET asm.log S6; e8-sheet.m
+                                                                                        (ray 17), Re((-1)^m Lambda) > 1/4
+  d_c := (1/2) min D                  0.483 < d_c < 1/2                                d_c = D_17/2 = 6872702772933803829/2^68           e8-sheet.m "D" of ray 17
+                                                                                        = 0.023286...
+  section s on B x V_1                fixed for real phi >= 1/6 (12/6 = 2)              fixed for real phi >= 1/15 (30/15 = 2)            2 cosh 2 > 3 (both)
+  line point per ray                  one: j = 0 (m even) or j = 1 (m odd)             EVERY line point X'_k of the parity of m           e8-orb (R) CHOICE INDEPENDENCE
+  R(q)                                8 x 8, det 16 q^22                               9 x 9, det -4 q^210                               e8-orb (R); e8-s215 (3); section 5
+  simple roots along the path         (0,6] CERT; t >= 5 lem:E7Iencl(a)                 (0,6] CERT; t > 6 OPEN (stage 3, C1)               F/results/VERDICT.txt:1
+The E7 proofs never use |m_beta| <= 1, the value 12, the number of line points or of labels beyond what the table names: this is checked step by
+step below, and is the content of the word "transfers".
+
+====================================================================================================================================
+1. SETTING
+====================================================================================================================================
+1.1 Notation (NOTES section 1; MEB Section 15).  h = the Cartan subalgebra of E8 with <alpha, alpha> = 2, Q^vee = Q = P (E8 is unimodular), W = W(E8),
+  T := h/2 pi i Q^vee.  The wall of a root beta: {X' in T : e^<beta, X'> = 1}.  u = (u_1, .., u_8) the fundamental characters (dimensions 3875,
+  6696000, 6899079264, 146325270, 2450240, 30380, 248, 147250), computed by the recipe of the tracker (E8TrFundFormulas on the power sums of the
+  248, 3875, 147250).  Delta(X') := prod over the 240 roots of (1 - e^<beta, X'>), Disc in Z[y_1..y_8] with Disc(u(X')) = Delta(X'),
+  D(Lambda; X) := Disc(u(X) - Lambda e_3), Crit(X) := {D(.; X) = 0}.  F_X := {X' : u_i(X') = u_i(X), i != 3}, Lambda(X') := u_3(X) - u_3(X').
+  xi: <alpha_l, xi> = -2 pi i n_l/120, n = (2,4,6,5,4,3,2,3).  The path X(t) = xi + t d, d with x-coordinates <alpha_l, d> = (2,1,1,2,1,1,1,3)
+  (e8-s213 S1).  q = e^{i pi hbar}, Re hbar < 0 throughout.  The curve: P(mu, Lambda; u) := P_0(mu; u - Lambda e_3) = sum_{j=0}^{9} A_j(mu) Lambda^j
+  (MEB eq:E8P), A_9 independent of u (A_9 = -mu^106 (1+mu)^2 (1+mu+mu^2)^3 (1+..+mu^4)^5: SHEET asm.log S1, the sign settled in OP F3; MEB
+  eq:E8A9 lacks the minus sign, a known write-up fix).
+1.2 The path is off the walls [HAND].  At t = 0: xi is off the walls (1 <= m_beta <= 119; e8-orb (L) "xi is off the walls" [EXACT]).  For t != 0
+  real: Re <beta, X(t)> = t <beta, d> because <alpha_l, xi> is imaginary and d is real; the x-coordinates of d are positive, so <beta, d> >= 1 for
+  every positive root and <beta, X(t)> is not in 2 pi i Z.  (E7 states the same in ssec:E7Iframe.)
+1.3 The invariant ring [EXACT + HAND].  Each u_i is the W-orbit sum of omega_i plus a combination with non-negative integer coefficients of the
+  orbit sums of dominant weights mu < omega_i, and the recipe's u_i is exactly the Freudenthal character of V(omega_i) [EXACT: USTRUCT (A2)
+  "UNITRIANGULAR", (A4) "EXACT IDENTITY ... for i = 1..8", "INTEGER orbit-sum coefficients"].  Hence, by Bourbaki Lie VI sec. 3 no. 4 Thm 1, the
+  ring of W-invariant exponential polynomials with integer coefficients is Z[u_1..u_8] [HAND, as E7TEX:106-111 with rev-ustruct.wls there].
+
+LEMMA 1.4 (lem:E8Icover, the family as a W-covering).  Let X be off the walls.  Then (a)-(d) of lem:E7Icover (E7TEX:139-168) hold for E8, with 7
+  replaced by 8, the 126 roots by the 240 roots, Y by u, C^7 by C^8:
+  (a) every fibre {X' in F_X : Lambda(X') = Lambda} is one W-orbit, D(Lambda; X) = Delta(X') on it; Lambda in Crit(X) iff the fibre meets a wall;
+      0 is not in Crit(X);
+  (b) over C \ Crit(X), Lambda is a covering on whose fibres W acts freely and transitively; the same for the family {(X, X')} over
+      {(X, Lambda) : D(Lambda; X) != 0, X off the walls};
+  (c) (THE CHART) for X'_0 in T with Phi_0 := {beta : e^<beta, X'_0> = 1} = {+-beta_1, .., +-beta_r}, beta_l mutually orthogonal, writing
+      X' = X'_0 + sum_l (z_l/2) beta_l + y with y orthogonal to the beta_l, the functions f = (zeta_1, .., zeta_r, y), zeta_l := z_l^2, are
+      holomorphic coordinates on T/W (= C^8 by u) near the image of X'_0, and Disc = (-1)^r zeta_1 ... zeta_r U with U holomorphic,
+      U(f(0)) = prod_{beta not in Phi_0} (1 - e^<beta, X'_0>) != 0;
+  (d) at a simple root of D(.; X) the critical point lies on the wall of exactly one pair +-a, and Lambda - u = kappa z^2 (1 + O(z^2)), kappa != 0.
+  PROOF [HAND, transfer].  The proof of lem:E6Icover is rank-generic (E7TEX:170-177): the invariant ring (1.3), the Nullstellensatz,
+  Chevalley's theorem, the stabiliser of a point of T through the affine Weyl group (Bourbaki V sec. 3 no. 3, V sec. 5, VI sec. 2), and in (d)
+  the degrees of the basic invariants against the Coxeter number (here 30).  Nothing else changes.
+  MACHINE CONFIRMATION of (c) at the 60 line points [EXACT, not needed by the proof]: OP F6, P/work/route2e8/s0/op/logs/e8op-labels.log (23 checks,
+  6 of 6 controls): at every line point the Jacobian J = du/d(zeta, y) of the chart of (c) is invertible over Q(zeta120); at the two cluster points
+  also F/logs/start-theory.log:67, 74.
+
+LEMMA 1.5 (lem:E8Icurve) [INPUT + HAND].  For X off the walls, Lambda in C and X' in F_X over Lambda:
+        P(mu, Lambda; u(X)) = prod over the 240 roots alpha of (mu - e^<alpha, X'>).
+  So over each Lambda the 240 roots mu of P(., Lambda; u(X)) are the values e^<alpha, X'> at one point of the fibre, and along a lift X'(s) of a
+  path Lambda(s), (e^<alpha, X'(s)>, Lambda(s)) is a path on the curve with Lambda^hbar dmu/mu = Lambda^hbar <alpha, dX'>.
+  PROOF.  P_0(mu; u(X')) = prod_alpha (mu - e^<alpha, X'>) on the torus is the construction of the curve from the T_k data (MEB eq:E8red: "on the
+  torus, P_0(mu; u(X)) = prod_beta (mu - e^<beta, X>)") [INPUT: H-C3, decision D-11, as U1 for E7; checked by Schwartz-Zippel only,
+  s210 synth-FINAL-REPORT-2.txt:336].  With u(X') = u(X) - Lambda e_3 on F_X, P(mu, Lambda; u(X)) = P_0(mu; u(X')).  The rest is
+  d log e^<alpha, X'> = <alpha, dX'> [HAND].  (240 is even, so the order (mu - e) or (e - mu) does not matter.)
+
+====================================================================================================================================
+2. lem:E8Iorb (THE DATA AT THE ORBIFOLD POINT)
+====================================================================================================================================
+LEMMA 2.1 (lem:E8Iorb).  Let k in Z and Lambda_0 := (-1)^k 2.
+  (i) u(xi) = (1,3,0,3,-3,3,-2,-2).  For all phi in C, u_i(xi + phi v) = u_i(xi) for i != 3, and u_3(xi) - u_3(X'_k + phi v) = (-1)^k 2 cosh 30 phi.
+      So phi -> X'_k + phi v is a line in F_xi, X'_k lies over Lambda_0, X'_{k+60} = X'_k in T, and for a ray m with (-1)^m = (-1)^k the point
+      X'_k - u v lies over Lambda_B(mu_* e^u) = (-1)^m 2 cosh 30 u.
+  (ii) Phi_*(k) := {beta : e^<beta, X'_k> = 1} = +-Phi_*(k)^+, with Phi_*(k)^+ five (k even) or four (k odd) mutually orthogonal positive roots;
+      <beta, v> != 0 for beta in Phi_*(k); g_k := prod_{beta in Phi_*(k)^+} s_beta satisfies g_k X'_k = X'_k and g_k v = -v.
+  (iii) For each of the nine rays m with (-1)^m = (-1)^k there is exactly one root beta^-_{m,k} with <beta^-, v> = -1 and e^<beta^-, X'_k> = mu_*,
+      and exactly one root beta^+_{m,k} with <beta^+, v> = +1 and the same value; beta^+ = g_k beta^-.  The numbers m_beta := -<beta^-, beta>,
+      beta in Phi_*(k)^+, lie in {-1, 0, 1} for m != 0; for m = 0 exactly one wall has m_beta != 0, the wall of label 1, where m_beta = 2 sign<beta, v>
+      (beta^- = -sign<beta, v> beta).  In all cases g_k beta^- - beta^- = sum_beta m_beta beta and sum_beta m_beta <beta, v> = 2.
+  (iv) For X near xi the critical points of Lambda on F_X near X'_k that lie on the wall of beta in Phi_*(k)^+ lie over the critical value
+      u_{b(beta)}(X) of 2.2, with a label b(beta) in the cluster of Lambda_0; the labels of Phi_*(k)^+ are pairwise distinct and exhaust the cluster;
+      |<beta, v>| = dim b(beta) for every beta.  We write beta(k, b) for the wall with label b.  For each ray, the signed coefficients
+      m_beta sign<beta, v>, indexed by the labels, are the same at all 30 line points of its parity, and
+          sum_{beta in Phi_*(k)^+} m_beta sign<beta, v> dim b(beta) = 2.
+  PROOF.
+  (i)-(iii) [EXACT]: e8-orb (O2/orb/e8-orb.wls 10df776e; log O2/orb/logs/e8-orb.log 67dd1bef, 37 of 37 checks, 16 of 16 controls; output
+      O2/orb/data/e8-orb.m b76d0fc5), checks (L) "u(xi) = (1, 3, 0, 3, -3, 3, -2, -2) exactly", "u_i(xi + s v) = u_i(xi) for i != 3 identically in s
+      (exact Laurent polynomials in e^s over Z[zeta120])", "the 60 line points X'_k ... lie over Lambda0 = (-1)^k 2, and Lambda(X'_k + s v) =
+      (-1)^k 2 cosh 30 s identically in s"; (P) "at all 60 line points Phi_* = +-Phi_*^+ with five (k even) or four (k odd) mutually orthogonal
+      positive roots, <beta, v> != 0, g v = -v, g X'_k = X'_k (mod the lattice)"; (R) "a UNIQUE beta^- ... and a unique beta^+ ..., beta^+ = g beta^-",
+      the finer m_beta statement, the sum rules.  Independently (op's own code, no code shared with e8-orb): OP F2, F5, F7 (e8op-line.log f9306cd9,
+      28 checks, 6/6 controls; e8op-labels.log 46c9708b) and the comparison e8-orb (T) COMPARISON, (R) "COMPARISON with op's ray table at all 270 pairs".
+      By hand [HAND]: g_k X'_k = X'_k since s_beta X' = X' - <beta, X'> beta and <beta, X'_k> in 2 pi i Z for beta in Phi_*(k); g_k v = -v is
+      equivalent to v lying in the span of Phi_*(k) (g_k is -1 there and +1 on the orthogonal complement), which holds because
+      sum_{beta in Phi_*(k)^+} <beta, v>^2/2 = 30 = <v, v> (e8-orb (P), "sum <beta, v>^2/2 = 30") and the beta/sqrt2 are orthonormal;
+      g_k beta^- = beta^- - sum_beta <beta^-, beta> beta = beta^- + sum_beta m_beta beta, the beta being orthogonal (reflections commute, and
+      s_beta x = x - <x, beta> beta for <beta, beta> = 2); sum_beta m_beta <beta, v> = <g_k beta^- - beta^-, v> = <beta^-, g_k v - v> = -2 <beta^-, v> = 2.
+      The m = 0 case [HAND, given (R)]: if beta^- is itself in Phi_*(k) (as at m = 0, mu_* = 1), say beta^- = -epsilon beta_1 with beta_1 in Phi_*(k)^+
+      and epsilon = +-1, then m_{beta_1} = -<beta^-, beta_1> = 2 epsilon, and m_beta = -<beta^-, beta> = 0 for the other walls (orthogonal to beta_1);
+      <beta^-, v> = -1 gives epsilon = sign<beta_1, v>, so m_{beta_1} sign<beta_1, v> = 2.  e8-orb's INFO line {{2, 15}, {-2, 15}} and its finer
+      statement say beta_1 is the wall of label 1 at each of the 30 even line points (NOTES section 5, correction K1).  No step of the proofs below
+      uses |m_beta| <= 1 (checked at each use).
+      The last statement of (i) [HAND]: e^<beta^-, X'_k - u v> = mu_* e^u by (iii), and the line identity with phi = -u gives Lambda(X'_k - u v) =
+      (-1)^k 2 cosh 30 u = (-1)^m 2 cosh 30 u = mu^30 + mu^-30 at mu = mu_* e^u (mu_*^30 = (-1)^m), cosh being even.
+  (iv) [HAND + EXACT].  By 1.4(c) at X'_k (Phi_*(k) orthogonal by (ii)) and the implicit-function argument of the proof of lem:E7Icancoord(b)
+      (E7TEX:291-298), for X near xi the roots of D(.; X) near Lambda_0 are the zeros lambda_beta(X) of zeta_beta(y_X(.)), beta in Phi_*(k)^+,
+      y_X(Lambda) := u(X) - Lambda e_3: by 1.4(c), D(Lambda; X) = (-1)^r prod_beta zeta_beta(y_X(Lambda)) U near (xi, Lambda_0), and D(.; xi) vanishes
+      to order EXACTLY r at Lambda_0 (r = 5 at 2, 4 at -2: D(Lambda; xi) = -337500 (Lambda - 2)^5 (Lambda + 2)^4 [EXACT: OP F3; e8-coef crt.log:38]);
+      each zeta_beta(y_xi(.)) vanishes at Lambda_0 (X'_k lies on every wall of Phi_*(k)), so each has a SIMPLE zero there, and the implicit function
+      theorem gives exactly one zero lambda_beta(X) near Lambda_0, holomorphic in X; the fibre points near X'_k over lambda_beta(X) have z_beta = 0,
+      so lie on the wall of beta.  By (i) and 1.4(a), X'_k lies in W.X'_2 (k even) or W.X'_1 (k odd): the fibre over Lambda_0 at xi is one W-orbit.
+      If w X'_2 = X'_k, w maps the chart at X'_2 onto the chart at X'_k and the walls of Phi_*(2) onto those of Phi_*(k), preserving Lambda; so the
+      critical value on the wall of w beta near X'_k is the one on the wall of beta near X'_2, independently of w (s_beta' beta = +-beta for
+      beta, beta' in Phi_*(2)); likewise for odd k with X'_1.  [HAND: E7TEX:593-600 verbatim, with X'_0, X'_{-1} replaced by X'_2, X'_1.]
+      The labels at the cluster points are the certified ones: the gradient of the critical value on the wall of label b equals (Lambda_0/2) M^T w^(b)
+      [EXACT: F/logs/start-theory.log:70, 77; with I2, I4 of NOTES section 2], and the meaning of the labels is H3 of the start review [HAND (human),
+      NOTES section 7].  At all 60 line points: W-transport [EXACT: e8-orb (T) "W-TRANSPORT ... every wall gets a label of the right cluster, pairwise
+      distinct"], equal to op's exact-gradient labels at all 270 walls [EXACT: e8-orb (T) COMPARISON; e8-s213 E3; OP F6].  The equality
+      |<beta, v>| = dim b(beta), the choice independence of the signed rows and the sum rule are exact checks given these labels [EXACT: e8-orb (T)
+      "TAIL COEFFICIENT", (R) "CHOICE INDEPENDENCE", (R) "the sum rules at every pair"].  The labels at one point exhaust the cluster: 5 walls and 5
+      labels over 2, 4 and 4 over -2, pairwise distinct.
+  Difference from E7: the labels are exact (E7: ball slope tests); (iv) holds at every line point by an exact transport, not only at the points
+  used by R.
+
+LEMMA 2.2 (the roots near xi, the part of lem:E8Icancoord used here).  There are a neighbourhood V of xi and holomorphic functions u_b on V, one per
+  label, with D(Lambda; X) = c_9 prod_b (Lambda - u_b(X)), c_9 = -337500, u_b(xi) = Lambda_{0,b}; u_b is the root lambda_{beta(k,b)} of 2.1(iv) at
+  every line point of its cluster's parity.
+  PROOF [HAND + EXACT].  2.1(iv) at the cluster points gives the nine holomorphic roots; the leading coefficient c_9 = a_9 = -337500 is constant
+  [EXACT: e8-coef crt.log:34; the degree bound deg_Lambda Disc(u - Lambda e_3) <= 9 is H-C2 of S2.10, s210 synth-FINAL-REPORT.txt:288].
+  (Independently, cor:E8crit, MEB:7570-7589, gives the analyticity and the first-order terms from the Frobenius framework; OP F6 shows the two
+  routes agree exactly.)  The identification of lambda_beta with u_b at the other line points is 2.1(iv).
+
+====================================================================================================================================
+3. THE SETTING OF THE SMALL-t DECOMPOSITION (E7TEX:614-641, transferred)
+====================================================================================================================================
+Fix a ray m in {0, 8, 10, 17, 18, 26, 35, 49, 51}, Lambda_0 := (-1)^m 2, and a line point X'_k with k = m mod 2 (ANY such k; E7 fixed one).
+3.1 The sets [HAND].  U_m := {Lambda : Re((-1)^m Lambda) > 1/4} and B_m := {Lambda : Re((-1)^m Lambda) > 3, |Im Lambda| < Re((-1)^m Lambda)}, convex,
+  B_m inside U_m.  On U_m, l := Log((-1)^m Lambda) + i pi m, so that e^{hbar l} = e^{i pi hbar m} ((-1)^m Lambda)^hbar is Part B's branch on the ray
+  [INPUT: e8lg-rays.wls header ("branch Lambda^h := e^{i pi h m} ((-1)^m Lambda)^h"), e8lg-rays.m d7732b22; OP F7; NOTES I11].
+3.2 The sheet lemma [BALL + EXACT; CERT on Stanage, SHEET].  For each ray m, the path P_m in the u-plane is (-oo, -r] + the upper half-circle |u| = r
+  + [r, oo), r = 1/25 for the seven special rays and r = r_c = 1/75 for the clean rays 17, 49; N_m = {dist(u, P_m) < eps_m}, eps_m < r/4 (SHEET
+  README; e8-sheet-table.txt).  For |y - y0|_inf < r_*(m) (r_* := min_m r_*(m) = 1.768e-39, set 1):
+    (a) P(mu_* e^u, .; y) has exactly one zero Lambda(u; y) with |Lambda - Lambda_B| < rho0(u) (rho0 <= |Lambda_B|/5), simple, holomorphic on
+        N_m x {|y - y0| < r_*}, Lambda(u; y0) = Lambda_B = mu^30 + mu^-30; in particular |Lambda/Lambda_B - 1| < 1/5 on N_m; for the clean rays (a)
+        holds also on the closed upper half-disc H_m = {|u| <= r_c, Im u >= 0};
+    (b) |Lambda/Lambda_B - 1| <= C_* |y - y0| on N_m, and <= C_end |y - y0| e^{-6 |Re u|} for |Re u| >= 2;
+    (c) Re((-1)^m Lambda) > 1/4 and |Lambda -+ 2| > D_m/2 on N_m.
+  [SHEET logs/asm.log 0e701b87: 35 checks, 8 of 8 controls, "LEMMA CERTIFIED (both constant sets)"; 113 of 113 blocks valid; results/e8-sheet.m
+  666a6ef0 with the exact rationals; e8-sheet-table.txt 2d382666.  The library's Rouche statement, e8sheet-lib.wl header, as extracted here from
+  P/scripts/e8-sheet.tar.gz 86ba339f.]  Constants used below: D_m >= D_17 = 6872702772933803829/2^67 = 0.046572... (the least; D_49 = 0.08637,
+  the special rays 0.967 to 1.226), so
+        d_c := (1/2) min_m D_m = 6872702772933803829/2^68 = 0.023286...,   0 < d_c < 1/2.
+  The tacnodes (m = 8, 35), the doubled tangencies (m = 26, 51), the points of lem:E8OP(d) (m = 0, 10, 18) and the double-root points of C_30 inside
+  Part B's 1/25 half-disc on the clean rays (u = i pi/90; u = i pi/150 on ray 49) enter the PL lemma ONLY through (a)-(c) on the tubes N_m and
+  the half-discs H_m: the sheet lemma separates the ray's sheet from every other sheet there (OP F11 H8; SHEET README "the closed half-disc
+  |u| <= 1/25 contains points where C_30 meets another sheet ... r_c = 1/75 keeps the half-disc and its boxes clear").
+3.3 The domains V_1, V_0 [HAND].  Let V_1 be an open ball around xi such that: X is off the walls; |u(X) - y0|_inf < r_*; the nine roots of D(.; X)
+  lie in the open discs |Lambda -+ 2| < d_c (five near 2, four near -2); V_1 inside the neighbourhood V of 2.2.  Such a ball exists: xi is off the
+  walls (1.2), u is entire with u(xi) = y0, and the roots of D(.; X) depend continuously on X with a constant leading coefficient c_9 != 0 and
+  D(Lambda; xi) = c_9 (Lambda - 2)^5 (Lambda + 2)^4.  Then:
+    - B_m cap Crit(X) is empty (a root has |Lambda| < 2 + d_c < 3);
+    - the convex set B_m x V_1 carries a trivial covering (1.4(b)); let s_{m,k}(Lambda; X) be its continuous section with
+          s_{m,k}((-1)^m 2 cosh 30 phi; xi) = X'_k + phi v        for real phi >= 1/15
+      (the points (-1)^m 2 cosh 30 phi, phi >= 1/15, lie in B_m since 2 cosh 2 = 7.52 > 3; X'_k + phi v is a continuous lift over them by 2.1(i);
+      the condition is the one of NOTES section 2, "chosen PER LINE POINT X'_k"); every other section over B_m x V_1 is w s_{m,k}, w in W (1.4(b)).
+  Let V_0 be the set of X in V_1 such that, within each cluster, the roots of D(.; X) are simple and have pairwise distinct imaginary parts.  V_0 is
+  open.  It contains X(t) for 0 < t < t_orb, some t_orb in (0, 1/10000]: X(t) lies in V_1 for small t (continuity), the nine roots are simple on
+  (0, 6] [CERT: F/results/VERDICT.txt:1], and within each cluster the imaginary parts are pairwise distinct on all of (0, 1/10000] [BALL: e8-s214b P3;
+  NOTES I5].  t_orb is not explicit (the shrinking of V_1 in Step 3 below is not quantified); nothing below needs an explicit value.
+3.4 The rays rho_beta and the integrals [HAND].  For X in V_0 and beta in Phi_*(k)^+ let rho_beta := u_{b(beta)}(X) + (-1)^m [0, oo).  The rays
+  are pairwise disjoint and contain no other root: roots of the same cluster have other imaginary parts (V_0); the roots of the other cluster have
+  Re((-1)^m Lambda) < -2 + d_c < 0, while Re((-1)^m Lambda) >= 2 - d_c on rho_beta.  rho_beta lies in U_m, and rho_beta cap B_m is a half-line.  Let
+  X'_beta be the lift of rho_beta that agrees with s_{m,k} on rho_beta cap B_m, continued along rho_beta towards u_{b(beta)} (it exists on the
+  open ray: rho_beta minus its start avoids Crit(X), 1.4(b)), and put
+        T^(m,k)_beta(X) := integral over rho_beta of e^{hbar l} <beta, dX'_beta>                                                    (eq:E8IPL)
+  (NOTES writes T^(m)_beta, the line point being understood.)
+3.5 The ray period near xi (the parts (a), (b) of the E8 analogue of lem:E7Irays that PL needs; the rest of that lemma, (c) the twisted-period
+  property and (d) the continuation to the tube, is Lemma P1, agent p1 of lr8) [HAND, transfer of E7PB:292-306].
+  For X in V_1 and Re hbar < 0 put Pi_m(X) := integral over P_m of Lambda(u; u(X))^hbar du with the branch 3.1.
+    (a) By 3.2(a), (c) the integrand is holomorphic on N_m x V_1 ((-1)^m Lambda stays in Re > 1/4, where Log is holomorphic).
+    (b) On the real parts of P_m, (-1)^m Lambda_B = 2 cosh 30 u > 0 and |Log(Lambda/Lambda_B)| <= -log(4/5) < 1/4 (|Lambda/Lambda_B - 1| < 1/5), so
+        |Lambda^hbar| <= e^{pi |m| |hbar| + |hbar|/2} e^{30 Re(hbar) |u|} there; the integrand is continuous on the compact half-circle; so Pi_m
+        converges absolutely, is holomorphic in (X, hbar) on V_1 x {Re hbar < 0}, and may be differentiated under the integral sign (Step 3 of the
+        proof of thm:E6analyticV, as lem:E7Irays(b)).
+    (c) THE CLEAN RAYS (new for E8; the analogue of E6's odd rays, E6TEX:554-556).  Part B integrates the rays 17 and 49 along the real axis
+        (e8lg-rays.m "clean"; SHEET README (a)).  By 3.2(a) on the closed half-disc H_m, Lambda(u; u(X)) is holomorphic on a neighbourhood of
+        H_m together with N_m; on H_m, w = 30 u has |w| <= 2/5, so Re cosh w = cosh(Re w) cos(Im w) >= cos(2/5) > 0.921 and |cosh w| <= cosh(2/5)
+        < 1.082, hence Re((-1)^m Lambda_B) > 1.842, |Lambda_B| < 2.164 and, with |Lambda - Lambda_B| < |Lambda_B|/5 < 0.433, Re((-1)^m Lambda) > 1.4;
+        so the branch 3.1 is holomorphic there too, and by Cauchy's theorem on the half-disc the real-axis period of Part B equals the period over
+        P_m.  For the seven special rays Part B's own path is P_m (radius 1/25).  So in every case Pi_m is Part B's ray period.
+  [The twisted-period property of Pi_m and its continuation along the path are Lemma P1, OPEN at the time of writing (p1 of lr8, in parallel).
+  PL needs neither.]
+
+====================================================================================================================================
+4. lem:E8IPL: THE DECOMPOSITION AT THE ORBIFOLD POINT (A FORCED-COEFFICIENT PICARD-LEFSCHETZ LEMMA).  (a) = PL(a) = O2's I10; (b) = PL(b)
+====================================================================================================================================
+LEMMA 4.1 (lem:E8IPL).  After shrinking V_1, and with V_0 as in 3.3, for every ray m, every line point X'_k of the parity of m, X in V_0 and
+  Re hbar < 0:
+  (a) [PL(a)] X'_beta(Lambda) converges, as Lambda -> u_{b(beta)}(X) along rho_beta, to a point of the wall of beta and of no other wall.  In
+      particular T^(m,k)_beta is a thimble integral in the sense of lem:E8Ithimble (= lem:E7Ithimble, rank-generic; with the graph-tail extension
+      H-i FIX (ii) of NOTES section 3), and its tail coefficient is <beta, v>/30.
+  (b) [PL(b)] Pi_m(X) = sum_{beta in Phi_*(k)^+} m_beta T^(m,k)_beta(X), with the integers m_beta = -<beta^-_{m,k}, beta> of 2.1(iii).
+      In particular Pi_0 = 2 sign<beta_1, v> T^(0,k)_{beta_1}, beta_1 the wall of label 1 at X'_k (2.1(iii), the m = 0 case).
+  The coefficients are forced: the proof uses no information on how the projection of the ray winds around the critical values, only the
+  sheets beta^- and beta^+ = g_k beta^- in which it starts and ends.  By 2.1(iii) exactly two m_beta are nonzero for m = 8, 26, 35, 51, three for
+  m = 10, 18, one for m = 17, 49, and one (of absolute value 2) for m = 0 (e8-orb.log, the per-ray lines; the support of R, NOTES section 4).
+  (The shrinkings of V_1 in 2.1(iv) and in Step 3 are made once for each of the finitely many pairs (m, k), 9 rays x 30 line points, so one ball
+  V_1 serves all of them.)
+  PROOF.  The five steps of the proof of lem:E7IPL (E7TEX:666-732), i.e. of lem:E6IPL (E6TEX:553-646), transfer; each step with the E8 data:
+
+  STEP 1 (the ray period on the family) [HAND; inputs 3.2 (BALL), 2.1(i), (iii) (EXACT), 1.4(a), (b) (HAND), 1.5 (INPUT H-C3)].
+    Let N' be a thin tubular neighbourhood of P_m, simply connected, contained in N_m (e.g. the union of the open discs of radius eps' < eps_m
+    centred on P_m; it retracts onto P_m because eps' < r and P_m is embedded).  At X = xi the map u -> X'_k - u v sends N' into F_xi (2.1(i):
+    xi + s v lies in F_xi for every s, and X'_k is on the line), over Lambda_B(mu_* e^u) = (-1)^m 2 cosh 30 u, with e^<beta^-, X'_k - u v> = mu_* e^u,
+    beta^- := beta^-_{m,k} (2.1(iii); <beta^-, v> = -1).  It avoids the walls: a point of F_xi on a wall lies over Crit(xi) = {2, -2} (1.4(a) and
+    D(Lambda; xi) = c_9 (Lambda - 2)^5 (Lambda + 2)^4), while |Lambda_B -+ 2| > D_m/2 > 0 on N_m (3.2(c) at y = y0, where Lambda = Lambda_B).  [This
+    replaces E6's argument through |<beta, v>| <= 3, E6TEX:560-564, which fails for E8 (|<beta, v>| <= 6, OP F4), as E7 already replaced it.]
+    For X in V_1 the sheet Lambda(u; X) := Lambda(u; u(X)) of 3.2 satisfies |Lambda/Lambda_B - 1| < 1/5, Re((-1)^m Lambda) > 1/4 and
+    |Lambda -+ 2| > D_m/2 >= d_c on N_m; the roots of D(.; X) lie in the open discs of radius d_c about +-2 (3.3), so Lambda(u; X) is not in Crit(X)
+    and lies in U_m for u in N'.  For real u with |u| >= 1/2, (-1)^m Lambda_B = 2 cosh 30 u >= 2 cosh 15 > 6.5 x 10^6, so Re((-1)^m Lambda) >
+    (4/5)(-1)^m Lambda_B > 3 and |Im Lambda| < (1/5)|Lambda_B| < Re((-1)^m Lambda): Lambda(u; X) lies in B_m.  (Any threshold beyond the detour radius
+    would do; 1/2 > 1/25 > 1/75 as in E7.)  The map (u, X) -> (X, Lambda(u; X)) from the simply connected N' x V_1 into {(X, Lambda) : D != 0, X off
+    the walls} lifts through the covering of 1.4(b) to a holomorphic X'(u; X) in F_X with Lambda(X'(u; X)) = Lambda(u; X) and X'(u; xi) = X'_k - u v.
+    By 1.5,
+        prod over the 240 roots alpha of (e^<alpha, X'(u; X)> - mu_* e^u) = P(mu_* e^u, Lambda(u; X); u(X)) = 0    on N' x V_1.
+    The holomorphic functions on the connected set N' x V_1 form an integral domain, so one factor vanishes identically: e^<alpha, X'(u; X)> =
+    mu_* e^u for some root alpha.  At X = xi this reads e^<alpha, X'_k> e^{-u <alpha, v>} = mu_* e^u for all u in N', i.e. <alpha, v> = -1 and
+    e^<alpha, X'_k> = mu_*, so alpha = beta^- by the uniqueness in 2.1(iii).  [For E8 the "weights" are the roots; the roots with <alpha, v> = 0
+    (28 of them, OP F4) give the vertical lines mu = e^<alpha, X'_k> of the curve at xi, the others with <alpha, v> != -1 do not vanish
+    identically in u.  At m = 0, beta^- happens to be a wall root at X'_k (mu_* = 1); the argument does not use that beta^- is off the walls.]
+    Hence <beta^-, d_u X'> = 1 and
+        Pi_m(X) = integral over P_m of Lambda(u; X)^hbar du = integral over P_m of e^{hbar l} <beta^-, dX'(u; X)>,
+    with Pi_m as in 3.5 (Part B's period, by the Cauchy step 3.5(c) for the clean rays).
+
+  STEP 2 (the two ends) [HAND; 2.1(i), (ii) EXACT].  The lift of the connected set P_m cap (-oo, -1/2], which maps into B_m (Step 1), lies on one
+    section of the covering over B_m; at X = xi it is X'_k - u v = X'_k + |u| v = s_{m,k}(Lambda_B; xi) (|u| >= 1/2 >= 1/15), so by continuity in X
+    it is s_{m,k}(.; X).  The lift of P_m cap [1/2, oo) lies on w(X) s_{m,k}(.; X) with w(X) in W continuous, hence constant, in X; at X = xi, for
+    real u >= 1/2, X'_k - u v = g_k (X'_k + u v) = g_k s_{m,k}(Lambda_B; xi) by 2.1(ii) (g_k X'_k = X'_k in T, g_k v = -v).  So w = g_k: the lift of
+    the ray starts on s_{m,k} and ends on g_k s_{m,k}.
+
+  STEP 3 (where the rays land; (a) = PL(a), the E8 write-up of O2's I10) [HAND; 1.4(c) at X'_k, 2.1(i), (ii), (iv), properness].
+    At X = xi the continuation of s_{m,k} along rho := Lambda_0 + (-1)^m [0, oo), from B_m towards Lambda_0, is phi -> X'_k + phi v with phi decreasing
+    to 0 (2.1(i): Lambda(X'_k + phi v) = (-1)^m 2 cosh 30 phi decreases strictly in (-1)^m-direction to Lambda_0 as phi decreases to 0, and for real
+    phi > 0 the point avoids the walls since (-1)^m 2 cosh 30 phi != +-2); it converges to X'_k.  Let N(X'_k) be an open neighbourhood of X'_k,
+    stable under the stabiliser W_{X'_k}, on which the chart f = (zeta_beta (beta in Phi_*(k)^+), y) of 1.4(c) is defined, which meets no wall of a
+    root outside Phi_*(k), and whose images under W/W_{X'_k} are pairwise disjoint (possible: the W-orbit of X'_k is finite).  Let r_1 > 0 be small.
+    The map u: T -> C^8 is proper (T -> T/W is finite and T/W = C^8 by 1.3), and the fibre of F_xi over Lambda_0 is the single orbit W.X'_k (1.4(a)
+    and 2.1(i)); hence, after shrinking V_1 (and r_1), for X in V_1 the part of F_X over the disc |Lambda - Lambda_0| < r_1 lies in the union of the
+    w N(X'_k), w in W, and the roots of D(.; X) near Lambda_0 lie in |Lambda - Lambda_0| < r_1/2.  On the part of rho_beta outside the disc the
+    continuation of s_{m,k} (no root on it) depends continuously on X; at xi it reaches the circle |Lambda - Lambda_0| = r_1 at a point X'_k + phi_1 v
+    of N(X'_k) (phi_1 > 0 small, by the convergence above, once r_1 is small); so for X in V_1 near xi (shrinking V_1 again) X'_beta enters the disc
+    at a point of N(X'_k), and the rest of the lift, the lift of the connected segment rho_beta cap {|Lambda - Lambda_0| < r_1} minus its start,
+    stays in the component N(X'_k) of the disjoint union.  In the chart, the points of F_X cap N(X'_k) over Lambda are the W_{X'_k}-orbit of the
+    point with f = f(y_X(Lambda)); as Lambda -> u_{b(beta)}(X) = lambda_beta(X) (2.1(iv), 2.2) along rho_beta, zeta_beta(y_X(Lambda)) -> 0 and
+    zeta_beta'(y_X(lambda_beta)) != 0 for beta' != beta (lambda_beta' != lambda_beta: the labels are distinct, 2.1(iv), and the roots are simple, X in
+    V_0); y and the zeta_beta' converge, and z_beta = sqrt(zeta_beta) along the continuous lift converges to 0.  So X'_beta(Lambda) converges to a
+    point of N(X'_k) with z_beta = 0 and z_beta' != 0, i.e. on the wall of beta and of no wall of Phi_*(k) other than +-beta, and of no wall outside
+    Phi_*(k) (choice of N(X'_k)): the wall of beta only.  [E7TEX:707-718 verbatim with X'_j -> X'_k, chart at EVERY line point by 1.4(c) and 2.1(ii)
+    (E7 used one j per ray), labels by 2.1(iv).]
+    The integral is a thimble integral: rho_beta, mapped by l, is a path from the obstacle l(u_{b(beta)}) (a lift of the critical value) avoiding
+    every other obstacle (3.4: no root on rho_beta but its start), whose tail Log((-1)^m u_b + y) + i pi m, y -> +oo, is the graph of a function of
+    Re l with bounded slope, tending to the height pi m, inside H(X) for large y; by H-i with FIX (ii) of NOTES section 3 (HAND; rank-generic) it
+    may be replaced by a horizontal tail without changing the integral.
+    The tail coefficient of (beta, X'_beta) is that of (beta, s_{m,k}) (the two lifts agree on rho_beta cap B_m).  At X = xi, along X'_k + phi v with
+    l = Log(2 cosh 30 phi) + i pi m, dl/dphi = 30 tanh 30 phi -> 30, so the coefficient is lim <beta, v> dphi/dl = <beta, v>/30 (E7: /12, E6: /6).
+    It does not depend on X in V_1, by the integrality argument of the proof of lem:E6Icont(a) (E6TEX:709-713): along N turns of a large circle
+    the change of <beta, X'> is 2 pi i N A and lies in 2 pi i <beta, Q^vee> (subset of 2 pi i Z, since <beta, Q> lies in Z for E8), so A lies in
+    (1/N) Z and depends continuously on X; s_{m,k} is continuous on the convex set B_m x V_1.  By 2.1(ii), <beta, v> != 0, so the tail coefficient is
+    nonzero, of absolute value dim b(beta)/30 (2.1(iv)).
+
+  STEP 4 (the decomposition of the loop) [HAND; 2.1(ii), (iii); 1.4(b), (d)].  Fix X in V_0 and Re hbar < 0; U* := U_m \ Crit(X).  U_m is convex
+    and does not contain 0, so e^{hbar l} is single valued on it, and e^{hbar l} <alpha, dX'> is a closed holomorphic form on the covering over U*.
+    U_m contains: the cluster at Lambda_0 (the roots in |Lambda - Lambda_0| < d_c < 1/2, where Re((-1)^m Lambda) > 3/2), the projection of the path
+    (Step 1), B_m and the rays rho_beta; it excludes the other cluster (Re((-1)^m Lambda) < -2 + d_c < 1/4).  So U* is U_m minus the r points
+    u_{b(beta)}, beta in Phi_*(k)^+ (r = 5 or 4, the labels being a bijection onto the cluster, 2.1(iv)).  Choose b_* in B_m with Im b_* larger than
+    the imaginary parts of the roots, and for each beta a path c_beta from b_*: first a segment in B_m to a point p_beta of rho_beta cap B_m, then
+    along rho_beta to a point near u_{b(beta)}; with the p_beta on one vertical line closer to Lambda_0 than b_*, the c_beta are disjoint except at
+    b_*.  Let o_beta := c_beta, a small circle about u_{b(beta)}, c_beta^-1; these loops generate pi_1(U*, b_*) (U* is a convex set minus r points).
+    For u_* > 1/2 let gamma' be the loop: the segment in B_m from b_* to Lambda(-u_*; X), the projection of P_m cap {|Re u| <= u_*}, the segment in
+    B_m from Lambda(u_*; X) back to b_*.  By Step 2 its lift from s_{m,k}(b_*) ends at g_k s_{m,k}(b_*), and gamma' ~ o_{beta_1}^{+-1} ...
+    o_{beta_M}^{+-1} in pi_1(U*, b_*).  Letter by letter (E6TEX:610-631 verbatim, with G_k := <s_beta : beta in Phi_*(k)^+> = (Z/2)^r): the lift of the
+    j-th letter from w_j s_{m,k}(b_*), w_j in G_k, contributes
+        integral over c_{beta_j} of e^{hbar l} <beta^- - s_{beta_j} beta^-, d(w_j X'_{beta_j})> = <beta^-, beta_j> integral of e^{hbar l}
+        <w_j^-1 beta_j, dX'_{beta_j}> = epsilon_j m_{beta_j} Theta_{beta_j},
+    with Theta_beta := integral over c_beta^-1 (from u_{b(beta)} to b_*) of e^{hbar l} <beta, dX'_beta>, w_j^-1 beta_j = epsilon_j beta_j,
+    epsilon_j = (-1)^{#{i < j : beta_i = beta_j}} (orthogonality), and w_{j+1} = s_{beta_j} w_j.  [The identity beta^- - s_beta beta^- =
+    <beta^-, beta> beta holds for every root beta (<beta, beta> = 2); it does not use |<beta^-, beta>| <= 1.  At m = 0, beta = beta_1 = -+beta^-,
+    <beta^-, beta_1> = -+2, and the letter contributes epsilon_j m_{beta_1} Theta_{beta_1} with |m_{beta_1}| = 2: the same formula.]  Summing,
+    each beta contributes m_beta Theta_beta if it occurs an odd number of times and 0 otherwise, and the lift ends at prod_{beta odd} s_beta
+    s_{m,k}(b_*).  This equals g_k s_{m,k}(b_*); W acts freely on the fibre over b_* (1.4(b)) and the elements prod_{beta in S} s_beta,
+    S a subset of Phi_*(k)^+, are pairwise distinct (each acts by -1 exactly on the span of S); so every beta occurs an odd number of times, and
+        integral over gamma' of e^{hbar l} <beta^-, dX'> = sum_{beta in Phi_*(k)^+} m_beta Theta_beta.
+
+  STEP 5 (the tails; (b) = PL(b)) [HAND; 2.1(iii); lem:E8Ithimble(a) (rank-generic Puiseux bound)].  The two segments of gamma' in B_m carry the lifts
+    s_{m,k} and g_k s_{m,k}.  On B_m every <alpha, d s_{m,k}/dLambda> is O(|Lambda|^-1) (the Puiseux expansion of the proof of lem:E6Ithimble(a),
+    E7TEX:374-378: X' is algebraic over C(Lambda) since F_X is finite over the Lambda-line), so e^{hbar l} <alpha, d s_{m,k}> is integrable to
+    infinity inside B_m and its integral from b_* to infinity does not depend on the path in B_m (the arcs |Lambda| = R in B_m contribute
+    O(R^{Re hbar})).  Letting u_* -> oo in Step 4 and using Step 1,
+        Pi_m = sum_beta m_beta Theta_beta + integral_{b_*}^{oo} e^{hbar l} <g_k beta^- - beta^-, d s_{m,k}>
+             = sum_beta m_beta ( Theta_beta + integral_{b_*}^{oo} e^{hbar l} <beta, d s_{m,k}> ),
+    by <beta^-, d(g_k s_{m,k})> = <g_k beta^-, d s_{m,k}> (W-invariance of < , >, g_k^-1 = g_k) and g_k beta^- - beta^- = sum_beta m_beta beta (2.1(iii)).
+    The bracket is the integral of e^{hbar l} <beta, dX'> from u_{b(beta)} along c_beta^-1 to b_* and then to infinity in B_m, on the lift X'_beta;
+    c_beta runs along rho_beta and B_m is convex and free of roots, so this path is homotopic, with fixed start and ends in B_m, to rho_beta, and
+    the bracket is T^(m,k)_beta.  This is (b).  For m = 0: Pi_0 = m_{beta_1} T^(0,k)_{beta_1} = 2 sign<beta_1, v> T^(0,k)_{beta_1}.  QED
+
+REMARK 4.2 (a check at X = xi; consistent, NOT used).  At X = xi the integrals eq:E8IPL are taken along rho itself, on X'_k + phi v, and equal
+  <beta, v> q^m integral_0^oo (2 cosh 30 phi)^hbar dphi; with sum m_beta <beta, v> = 2 their combination is 2 q^m integral_0^oo (2 cosh 30 phi)^hbar
+  dphi = q^m integral over R of (2 cosh 30 u)^hbar du = Pi_m(0) (the detour of P_m is invisible at xi: the integrand is holomorphic on the strip
+  |Im u| < pi/60, which contains the half-disc since 1/25 < pi/60).  Equivalently sum_beta m_beta sign<beta, v> dim b(beta) = 2 (2.1(iv)).  With the
+  E7 value integral_0^oo (2 cosh w)^hbar dw = Gamma(-hbar/2)^2/(4 Gamma(-hbar)) (E7TEX:736-738) this is Pi_m(0) = q^m Gamma(-hbar/2)^2/(60 Gamma(-hbar));
+  Part B's closed form is e^{i pi h m} G(-h, 0)/30 (e8lg-rays.wls S2).  [Their equality is an optional exact check, N-6 of section 8; it is not an
+  input of anything here.]
+
+REMARK 4.3 (what enters and what does not).  The proof uses: the sheet lemma 3.2 on the tubes (and the half-discs of the clean rays); the
+  exact orbifold data 2.1 (i)-(iii); the exact labels 2.1(iv) only in Step 3 (to know that the zeros lambda_beta are distinct and which critical value
+  rho_beta starts at) and for the names in (b); the input H-C3 in Step 1 only; the rank-generic lemmas 1.4, lem:E8Ithimble.  It does NOT use: the
+  winding of the projected ray, the local models of the tacnodes or doubled tangencies (Section 15), |m_beta| <= 1, the number 12, the certified
+  run beyond V_0 (I5) and the simple roots (for t_orb), the event history.
+
+====================================================================================================================================
+5. lem:E8Inorm (O2) AND WHAT IT NOW HAS
+====================================================================================================================================
+5.1 lem:E8Inorm is proved in NOTES section 2 (with section 3, the class step on all of (0, 1/10000]), for 0 < t < t_PL := min(t_orb, 1/10000):
+      T^(m,k)_beta = sign<beta, v> q^(m - k0(b)) T_b    at X(t), and on a neighbourhood of X(t) when both sides are continued,
+  for every ray m, every line point X'_k of the parity of m, beta = beta(k, b), T_b the thimble of the straight string S_b with the positive tail
+  coefficient dim b/30.  Its hypothesis I10 (PL(a)) was "a HAND transfer whose E8 write-up is OPEN" (NOTES:98-111, :533).  Lemma 4.1(a) above is that
+  write-up: (i) the chart of lem:E7Icover(c) at every line point is 1.4(c) with 2.1(ii) (and op F6 as an exact confirmation); (ii) the section
+  s_{m,k} per line point is 3.3; (iii) the landing on the wall of beta only is Step 3; the tail coefficient <beta, v>/30 and its X-independence are
+  Step 3.  With this, the sign step of lem:E8Inorm has all its inputs written.  [The rest of NOTES is unchanged and is not re-proved here.]
+5.2 The "Neighbourhoods" step of lem:E8Inorm ("as for E6 and E7", NOTES:126) [HAND]: for X in V_0 near X(t) the rays rho_beta and the straight string
+  S_b move without meeting obstacles (V_0 is open; the start piece's obstacles move continuously), so T^(m,k)_beta(X) is holomorphic in X (Step 3,
+  differentiation under the integral sign, E6TEX:704-707) and T_b(X) is the thimble along the transported class (lem:E8Icont(a)); the identity at
+  X(t) for the classes, being an equality of classes of paths that persists under small motion, holds on a ball around X(t).
+
+====================================================================================================================================
+6. lem:E8Icont (CONTINUATION) AND prop:E8Idecomp (THE DECOMPOSITION OF THE RAY PERIODS)
+====================================================================================================================================
+LEMMA 6.1 (lem:E8Icont).  Let J be an open interval in (0, oo) such that the nine roots of D(.; X(t)) are simple for t in J, and for each label b let
+  [gamma_b(t)] (t in J) be a continuous family of classes of admissible paths from a lift of u_b(t) at X(t), with nonzero tail coefficient at some
+  t in J.
+  (a) The tail coefficient is constant on J.  There are a connected open neighbourhood W_J of {X(t) : t in J}, off the walls, and holomorphic
+      functions T_b on W_J x {Re hbar < 0} with T_b(X(t)) = T_b[gamma_b(t)] for t in J, T_b(X) being the thimble along the class transported from
+      X(t) for X in a ball around X(t).
+  (b) If for some ray m and functions R_{m,b} of hbar the identity Pi_m = sum_b R_{m,b} T_b holds on a nonempty open subset of W_J, and Pi_m extends
+      to a holomorphic function on W_J, then the identity holds on W_J.
+  PROOF [HAND, rank-generic; E6TEX:701-715, E7TEX:807-817].  (a): for t' in J take a convex ball B(t') about X(t') on which the nine roots stay
+  simple (and which is off the walls: the path is off the walls, 1.2); there the obstacles move holomorphically, a representative at a fixed
+  positive distance from the obstacles except at its start represents the transported class on a smaller ball, and differentiation under the
+  integral sign (at the start after Lambda = u_b(X) + (Lambda_1 - u_b(X)) s^2; at the far end by the uniform Puiseux bound of lem:E8Ithimble(a))
+  shows holomorphy; transport inside a convex ball is path-independent, so the local functions agree on intersections (convex, containing a path
+  point); W_J := the union of the balls, consecutive balls meeting.  The tail coefficient: the integrality argument of Step 3 (2 pi i N A in
+  2 pi i <a, Q^vee>), continuous in t, hence constant.  (b): sum_b R_{m,b} T_b and the extension of Pi_m are holomorphic on the connected W_J and agree
+  on an open subset.  [E8 changes: nine roots; Q^vee = Q.  For E7 the tube of ssec:E7Iframe and lem:E7Irays(d) supply the extension of Pi_r in (b);
+  for E8 that is Lemma P1 (d), OPEN at the time of writing; see 6.2.]
+
+PROPOSITION 6.2 (prop:E8Idecomp).  For b a label let T_b be the thimble, normalised by the positive tail coefficient dim b/30, along the continued
+  class of the straight string S_b of 0 < t <= 1/10000 (6.1 with J = J_0 := (0, 6 + delta_0), delta_0 > 0 below).  Rows m = 0, 8, 10, 17, 18, 26, 35,
+  49, 51; columns 1, 2, 2', 3, 3', 4, 4', 5, 6:
+        R(q) = ( 2,     0,     0,      0,      0,      0,      0,     0,     0    )     m = 0
+               ( 0,     0,     0,      0,     -q^8,    0,      0,     q^8,   0    )     m = 8
+               ( 0,     0,     0,      q^10,   q^10,   0,     -q^10,  0,     0    )     m = 10
+               ( 0,     0,     q^16,   0,      0,      0,      0,     0,     0    )     m = 17
+               ( 0,     0,     0,      q^18,   0,      0,      q^18, -q^18,  0    )     m = 18
+               (-q^26,  0,     0,      0,      q^26,   0,      0,     0,     0    )     m = 26
+               ( 0,     0,     0,      0,      0,     -q^34,   0,     0,     q^34 )     m = 35
+               ( 0,     q^48,  0,      0,      0,      0,      0,     0,     0    )     m = 49
+               ( 0,     0,    -q^50,   0,      0,      q^50,   0,     0,     0    )     m = 51
+  with det R = -4 q^210.  Entrywise R_{m,b} = m_{beta(k,b)} sign<beta(k,b), v> q^(m - k0(b)) for b in the cluster of (-1)^m 2 (any line point X'_k of
+  the parity of m), and 0 otherwise.  Then:
+  (i) [HAND, given the inputs of section 8] for 0 < t < t_PL and X in an open set containing X(t), Pi_m(X) = sum_b R_{m,b} T_b(X) for every ray m;
+  (ii) [HAND] R T is holomorphic on the connected set W_{J_0}, and along the path Pi_m denotes the analytic continuation of Part B's ray period that
+      R T supplies (as for E7 before Lemma P1, R-E7-proof.txt:149-155; NOTES lem:E8IRcert(b));
+  (iii) [CONDITIONAL on Lemma P1 (d)] if Pi_m continues (as a twisted period) to a holomorphic function on a tube containing W_{J_0}, that
+      continuation equals (R T)_m on W_{J_0} (6.1(b));
+  (iv) [CONDITIONAL on stage 3, C1] if the nine roots of D(.; X(t)) are simple and pairwise distinct for every t >= t0 (some t0 <= 6, the E8
+      analogue of lem:E7Iencl(a)), then (i)-(iii) hold with J_0 replaced by (0, oo): Pi = R(q) T for every t > 0;
+  (v) for t in [3/2, 6] the continued class of S_b is the class of the canonical bend list of b (lem:E8IRcert(a), NOTES section 4, resting on the
+      human items H-rT, H-E3, H-HP, H-E5 and on H-TRUST, H-READ; not used by (i)-(iv)).
+  PROOF.  The nine roots are simple and nonzero on (0, 6] [CERT: F/results/VERDICT.txt:1; 0 not in Crit(X) off the walls, 1.4(a), 1.2]; simplicity
+  is an open condition and the roots depend continuously on t, so they are simple on (0, 6 + delta_0) for some delta_0 > 0 [HAND]: so 6.1 applies
+  with J_0, the obstacles stay pairwise distinct and the continued classes exist on J_0 (lem:E8Itaut / the definition after lem:E7Ithimble), and
+  their tail coefficients are those of lem:E8Inorm, dim b/30.  (i): for 0 < t < t_PL, X(t) lies in V_0 (3.3); by 4.1(b) and lem:E8Inorm (5.1, 5.2),
+  on an open set containing X(t),
+        Pi_m = sum_{beta in Phi_*(k)^+} m_beta sign<beta, v> q^(m - k0(b(beta))) T_{b(beta)},
+  which is the entrywise formula; reading m_beta, sign<beta, v> and b(beta) off the exact table gives R(q) above [EXACT: e8-orb (R) "R EQUALS op's R in
+  all 81 entries", CHOICE INDEPENDENCE at all 30 line points of each parity; e8-s215 (3); the support = the 17 (m, label) classes of the defdata;
+  OP F7].  (m - k0(b) is even on every nonzero entry: (-1)^m = (-1)^k0(b) on the cluster of (-1)^m 2, e8-orb (R).)  (ii): R T is holomorphic on W_{J_0}
+  (6.1(a)), connected, and equals Pi_m near X(t), t < t_PL.  (iii): 6.1(b).  (iv): 6.1 with J = (0, oo).
+  THE DETERMINANT [HAND; the exact value is also EXACT: e8-orb (R) "det R = -4 q^210", e8-s215 (3)].  The rows over 2 (m = 0, 8, 10, 18, 26) meet only
+  the columns 1, 3, 3', 4', 5, and the rows over -2 (m = 17, 35, 49, 51) only the columns 2, 2', 4, 6.  Bringing the rows into the order (0, 8, 10, 18,
+  26 | 17, 35, 49, 51) moves the row 17 past 18 and 26: two transpositions, even.  The column order (1, 3, 3', 4', 5 | 2, 2', 4, 6) is the permutation
+  (1, 4, 5, 7, 8, 2, 3, 6, 9) of (1, .., 9), with 2 + 2 + 3 + 3 = 10 inversions: even.  So det R = det(block over 2) det(block over -2).  Block over 2:
+  expanding along the row m = 0, (2, 0, 0, 0, 0), gives 2 q^(8+10+18+26) det [[0,-1,0,1],[1,1,-1,0],[1,0,1,-1],[0,1,0,0]] (rows 8, 10, 18, 26; columns
+  3, 3', 4', 5); expanding the 4 x 4 along its last row, (0,1,0,0) with sign (-1)^(4+2) = +1, gives det [[0,0,1],[1,-1,0],[1,1,-1]] = 1 (1 + 1) = 2;
+  so the block is 4 q^62.  Block over -2 (rows 17, 35, 49, 51; columns 2, 2', 4, 6): q^(16+34+48+50) det [[0,1,0,0],[0,0,-1,1],[1,0,0,0],[0,-1,1,0]];
+  expanding along the first row (its only entry, 1 at column 2, cofactor sign -1) gives -det [[0,-1,1],[1,0,0],[0,1,0]]; that 3 x 3
+  determinant, expanded along its middle row (1,0,0) (cofactor sign -1, minor det [[-1,1],[1,0]] = -1), is (-1)(-1) = 1; so the 4 x 4
+  determinant is -1 and the block is -q^148.  Hence det R =
+  4 q^62 (-q^148) = -4 q^210.  So R(q) is invertible for every hbar, with R and R^-1 entire in hbar (R^-1 has entries in Z[q, 1/q]/4).
+
+====================================================================================================================================
+7. THE CONDITIONAL STATUS (what M6 rests on, exactly)
+====================================================================================================================================
+7.1 THE CHAIN.  "R(q) of e8-s215 (83a5311a) is the ray matrix R_E8" means Pi = R(q) T on W_{J_0} (6.2 (i)-(ii)), and on the whole path with 6.2(iv).
+  Its parts and their status after these notes:
+   - lem:E8Icover (a)-(d)                          HAND (rank-generic) + EXACT (1.3, USTRUCT); (c) confirmed EXACT at all 60 line points (OP F6)
+   - lem:E8Icurve                                  INPUT (H-C3, D-11) + HAND
+   - lem:E8Iorb (i)-(iii)                          EXACT (e8-orb (L), (P), (R); OP F2, F5, F7) + HAND (the derived identities)
+   - lem:E8Iorb (iv), 2.2                           HAND + EXACT (labels, e8-orb (T), e8-s213 E3, start-theory.log:70, 77) + HAND (human: H3 the meaning
+                                                   of the labels; W-transport statement, NOTES section 7)
+   - the sheet lemma 3.2                           BALL + EXACT (SHEET; CERT run on Stanage; not archived under work/route2e8: bind by sha256,
+                                                   decision D-12)
+   - 3.5 (a), (b), (c): Pi_m near xi, the Cauchy step for the clean rays     HAND (written here)
+   - lem:E8IPL (a) = PL(a) = I10                   HAND (written here; was OPEN in O2)
+   - lem:E8IPL (b) = PL(b)                         HAND (written here; was NOT CLAIMED in O2)
+   - lem:E8Inorm                                   HAND + CERT + BALL + EXACT (O2, NOTES sections 2-3), now with I10 written
+   - lem:E8Icont                                   HAND (rank-generic)
+   - prop:E8Idecomp (i), (ii) on J_0 = (0, 6 + delta_0)          HAND, given the above and CERT (simple roots on (0, 6]), BALL (I5)
+   - prop:E8Idecomp (iii): Pi_m along the path = its twisted-period continuation       CONDITIONAL on Lemma P1 (OPEN; agent p1 of lr8)
+   - prop:E8Idecomp (iv): t > 6                    CONDITIONAL on the stage-3 simple-root certificate for t >= t0 (C1, WF2 lr8c1; OPEN)
+   - the human items inherited by every CERT/BALL statement: H-READ, H-TRUST, the start review's H1-H9 (NOTES section 7); for 6.2(v) also H-rT, H-E3,
+     H-HP, H-E5 (not needed by R's entries, which depend only on kStart = k0, the labels and the orbifold table: NOTES section 4 (c)).
+7.2 SO, after these notes and pending their review: "R is R_E8" on (0, 6 + delta_0) is no longer conditional on PL(b) and PL(a) as unwritten
+  steps; it rests on the HAND proofs here (to be reviewed: phase 3 of lr8), the INPUT H-C3, the certified sheet lemma (bound by sha256), the
+  certified run with its human items, and the exact orbifold data.  M6 (U_K = M_K, workflow 6) additionally needs, from this side: Lemma P1 (for
+  Pi = B J^X near tau = 0 and for 6.2(iii)), the simple roots for t > 6 (6.2(iv)) and the large-radius analysis (A^-1 = R M on Omega, workflows 1-5).
+  Until the review of these notes, M6 should be stated as conditional on "PL-E8-notes sections 1-6 (HAND, unreviewed)".
+7.3 NOT CLAIMED here: an explicit t_orb or t_PL; Lemma P1; anything for t > 6 + delta_0 unconditionally; the content of the certified events
+  (H-TRUST); a TeX write-up (stage 4); any NUM statement as an input.
+
+====================================================================================================================================
+8. THE EXACT FACTS THAT MUST BE MACHINE-CHECKED (with input files).  DONE = already checked by a script of record; TO RUN = for a later agent
+====================================================================================================================================
+DONE (a consumer should bind each by its sha256; script sha256 / output sha256 as in O2/README.txt section 2):
+  D-1  2.1(i): u(xi), u_i(xi + s v) = u_i(xi) (i != 3), Lambda(X'_k + s v) = (-1)^k 2 cosh 30 s, X'_k over (-1)^k 2, xi off the walls.  e8-orb (L)
+       [O2/orb/e8-orb.wls 10df776e; log 67dd1bef; data b76d0fc5]; inputs scripts/data/e8/e8-orbits.m f4eb6bb4, e8-group-data.m 4a106673, the pinned
+       formulas (F/.../e8-start-theory.wls 854a5d3c lines 132-143).  Second implementation: OP F2 (s0/op/logs/e8op-line.log f9306cd9).
+  D-2  2.1(ii): orthogonality, <beta, v> != 0, g v = -v, g X'_k = X'_k, sum <beta, v>^2/2 = 30, at all 60 points.  e8-orb (P); OP F5.
+  D-3  2.1(iii): unique beta^-, beta^+ = g beta^-, the m_beta range and the finer m = 0 statement, the sum rules, at all 270 (ray, point) pairs.
+       e8-orb (R); OP F7; e8-orb (R) COMPARISON with op.
+  D-4  2.1(iv): labels by W-transport from the certified cluster points, pairwise distinct; |<beta, v>| = dim b; equal to op's exact-gradient labels;
+       choice independence of the signed rows.  e8-orb (T), (R); e8-s213 E3 [O2/s213, data dffa7f80]; OP F6 [e8op-labels.log 46c9708b]; certified
+       cluster labels F/logs/start-theory.log:70, 77.
+  D-5  R(q), det R = -4 q^210, the m = 0 row, the support.  e8-orb (R); e8-s215 (3) [data 83a5311a, read rule O2/README.txt section 3].
+  D-6  D(Lambda; xi) = -337500 (Lambda - 2)^5 (Lambda + 2)^4 and the constant leading coefficient.  OP F3 (e8op-line); P/cluster/e8-run1/e8-coef/logs/
+       crt.log:34, 38 (e8-coef.m 6d98e6c6...).
+  D-7  1.3: the recipe's u_i are the Freudenthal characters, integral, unitriangular.  USTRUCT: rev-ustruct.wls fb653352, rev-ustruct.log 9d3a0b0e (25
+       PASS, 8 controls, ALL CHECKS PASSED), rev-ustruct-out.m ccc91453 (members of P/work/route2e8/s210/s210-records.tar.gz e22cb3de).
+  D-8  3.2: the sheet lemma with its constants, the half-disc (a) of the clean rays, the double-root points (S4).  SHEET logs/asm.log 0e701b87,
+       results/e8-sheet.m 666a6ef0, e8-sheet-table.txt 2d382666; bundle P/scripts/e8-sheet.tar.gz 86ba339f (code CODE-SHA256SUMS a8476021...).
+  D-9  1.4(c) at all 60 points (confirmation): OP F6, e8op-labels.log.
+  D-10 3.3: V_0 along the path: e8-s214b P3 [BALL; data 4288f7b1]; simple roots on (0, 6]: F/results/VERDICT.txt:1 [CERT, anchor 0e43a0cc].
+TO RUN (all exact, seconds; one script, say pl-e8-chk.wls, with the project's conventions: ASCII, location block, every input bound by sha256
+  before it is read, one PASS/FAIL line per check, every check with a control that must fail, fail-closed output):
+  N-1  d_c from SHEET results/e8-sheet.m (666a6ef0; read through a whitelisting reader, it is plain data): the nine "D" values; d_c := min/2 =
+       6872702772933803829/2^68 (ray 17); check d_c < 1/2, 2 - d_c > 3/2, d_c > 0, D_m/2 >= d_c for all m, min_m reMin > 1/4, r_* = min_m r_*(m)
+       (set 1) and r_* <= 1.  Controls: d_c taken as max/2 (ray 8's 1.226/2) must fail "D_m/2 >= d_c for all m"; a reMin replaced by 1/5 must fail.
+  N-2  The real-axis and section thresholds of Steps 1-3 (exact inequalities with rational bounds): 2 cosh 15 (4/5) > 3, (1/5) < (4/5), 2 cosh 2 > 3,
+       30/25 < pi/2 (the strip of Remark 4.2), and on H_m: cos(2/5) > 921/1000, cosh(2/5) < 1082/1000, 2 (921/1000) - (1/5)(2)(1082/1000) > 7/5 (3.5(c)).
+       Controls: the radius 1/25 in place of 1/75 for the clean rays must make "|w| <= 2/5" false (30/25 = 6/5 > 2/5).
+  N-3  From e8-orb.m (b76d0fc5; keys betaMinus, betaPlus, mb, walls, bv, labels per (ray, point)): at all 270 pairs, g_k beta^- - beta^- =
+       sum_beta m_beta beta EXACTLY (g_k computed as the product of the reflections in "walls"), the Gram matrix of the walls is 2 Id, beta^- - s_beta beta^-
+       = <beta^-, beta> beta for every wall, and at m = 0: beta^- = -sign<beta_1, v> beta_1 for the label-1 wall beta_1.  Controls: one m_beta sign
+       flipped must break the first identity; beta^+ in place of beta^- must break the m = 0 statement.
+  N-4  The path is off the walls: <beta, d> >= 1 for all 120 positive roots (posRoots of e8-group-data.m 4a106673, d = (2,1,1,2,1,1,1,3) in
+       x-coordinates).  Control: d with one coordinate 0 must fail for the corresponding simple root.
+  N-5  The determinant by blocks (section 6): the row and column parities (even, even), det(block over 2) = 4 q^62, det(block over -2) = -q^148, from
+       R in e8-s215.m (83a5311a, after its read rule) and independently from e8-orb.m "Rcoef"/"Rpow".  Control: the m = 0 entry 2 -> 1 gives 2 q^62.
+  N-6  (optional, NOT an input) Remark 4.2: Gamma(-hbar/2)^2/(60 Gamma(-hbar)) against Part B's G(-h, 0)/30 of e8lg-rays.wls S2 (the definition of G
+       read from that script), as an identity of meromorphic functions (exact Gamma reflection/duplication), with a control (/30 in place of /60).
+  None of N-1 .. N-5 is a proxy: each is the exact inequality or identity used in the step named.  Cost: estimated below 30 s in all (they are a few
+  hundred exact comparisons on files of 150-210 KB; ASSUMES the read of e8-orb.m and e8-sheet.m takes seconds, as e8-s215's 8 s run did).
+
+====================================================================================================================================
+9. INPUTS READ (path, sha256)
+====================================================================================================================================
+  P/work/writeup/parts/sec17-04-lambda.tex     419b09258f95f71ca670c0df1cdcd757d79535bc00d291652079ef501ad905d6   (E7 lemmas, lines 139-177, 351-383, 481-858)
+  P/work/writeup/parts/sec16-04-lambda.tex     c57b31b093af65cc4ba3b8aef3529c6c8284504224583a1e07bf7bd252816d75   (E6 lem:E6IPL Steps 1-5, Icont, Inorm, Idecomp)
+  P/work/writeup/parts/sec17-02-partB.tex      7a7885078a864574b6cf8c4d2c4d3afa43a9b5082d5f0fa9f1f794ee8aa8514f   (def:E7Irays, lem:E7Isheet, lem:E7Irays)
+  P/main_E_backup.tex                          6c46ced6048405151e7f06a95575475a461a96494c572c475efcb87cb9c82890   (Section 15: eq:E8red, eq:E8P, eq:E8A9, lem:E8OP,
+                                                                                                                    lem:E8disc, cor:E8crit; lines 7418-7617)
+  P/work/route2e8/o2/README.txt                0eb516c27868b95f5d22b2602cc953bc56c0d9138b2b3fe4d208ad574d00a289
+  P/work/route2e8/o2/notes/R-E8-proof.txt      4257cd284a57d1a2036fd3cf96d95a959a12cca24f2b17ff13da22cec9f7a665
+  P/work/route2e8/o2/orb/logs/e8-orb.log       67dd1bef37dd6cbd493267d4eaadc1d72d57619a0659c20384288f19d63fbc5d
+  P/work/route2e8/o2/orb/data/e8-orb.m         b76d0fc5d471d2841ad869e4aae3459e375ef58d7a38401e17a3c5c273320280   (keys listed only)
+  P/work/route2e8/o2/s215/data/e8-s215.m       83a5311a94052cc4d750bbe153c7c63e7610e29f492ed44adfa67fcdb8a5836a   (hashed only)
+  P/work/route2e8/s0/op/REPORT.txt             e553172eeb587b67e85e6513b5b522cec00075deaf5e71726b536374bcf13a9d
+  P/work/route2e8/s0/op/logs/e8op-labels.log   46c9708b8f150e60d72ec2b24cc0b551a7b7e603054726b179e176f94571fb00   (hashed only)
+  P/work/route2e8/s0/op/logs/e8op-line.log     f9306cd9eaff7dd7d3a0b2faab92fdff636ec7462402fc9a27ed5d90abd11912   (hashed only)
+  P/cluster/e8-run1/e8-sheet/logs/asm.log      0e701b879656703d03a028009741d4e266b2151e82a50271f531c12b68e1c8e5
+  P/cluster/e8-run1/e8-sheet/results/e8-sheet.m 666a6ef0cc4619fc11eeae2f4c056a8d6b9fa7b13875546b50cf4bb9bc691fb4  (the "D" values read)
+  P/cluster/e8-run1/e8-sheet/results/e8-sheet-table.txt 2d3826666eaead31dba3adc934e17d419879ab9f376ab8a0e43da3ff1626f087
+  P/scripts/e8-sheet.tar.gz                    86ba339f87a3c6481eb8765ae2ddd59edd018766045f0856f130edee02e2e61f   (README.txt, e8sheet-lib.wl extracted to
+                                                                                                                    LR8/pl/inputs/sheet)
+  P/work/route2e8/s210/s210-records.tar.gz     e22cb3de02de4fd71bd104985ac217db62a970b3721da0224f6aa7405e610157   (rev-ustruct.* extracted to LR8/pl/inputs/s210)
+  P/work/eki/e8lg-rays.wls                     cab5ae097d3ab6a8b164620f71361c42dc080e02e37e319c54bfad65f9cf2911   (header lines 1-25)
+  P/work/eki/data/e8lg-rays.m                  d7732b22b7a4d00181f129343b93798c59274ef15c965c15c4d3ecc7520238e8   (hashed only)
+  SP/s3s/main/{plan.txt, critic-plan.txt, e8-deps.txt, e7-lr-b.txt (lines 195-329)}; SP/lr8/BRIEF-LR8.txt.

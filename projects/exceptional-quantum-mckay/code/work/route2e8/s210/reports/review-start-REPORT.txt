@@ -1,0 +1,314 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 + rule T), RIGOUR REVIEW S2.10 -- REVIEWER "start" (11 Oct 2026, desktop)
+Question: is the E8 start regime (0, 1/10000] rigorous, and does e8-start-theory.wls prove what the start needs?
+
+Paths: E8REV = <scratch>/scratchpad/e8rev
+       my folder = E8REV/start; my copy of the frozen bundle tree = E8REV/start/e8-track (all 34 hashes of frozen/SHA256SUMS-e8-track.txt OK;
+       the tarball's sha256 = c82b04be..., as the brief says).  Line numbers below are those of the FROZEN files (identical to my copy).
+       vtrack-start.wls 5163cc2e..., e8-start-theory.wls 7830d2a6..., vt-arith 06132762, vt-core 244e714f, vt-events ee8fb94c, vt-wall 1caa5219
+       (all four byte-identical to tracker-v3-e7r, checked against the frozen hashes).
+Nothing under PROJECT was written; the only PROJECT script run was the runner work/e6i/run-wl-par.sh.  PROJECT files read in place: the run-1
+state-B.m, E7's REPORT-start.txt, op's REPORT.txt (F5/F6 text).  One kernel at a time, every run under 540 s, judged by its log.  No licence wait.
+
+=====================================================================================================================================================
+0. VERDICT
+=====================================================================================================================================================
+RIGOROUS.  No CRITICAL or MAJOR finding.  One MINOR (the (A3) calibration of the shipped theory script does not exercise the code path the
+cluster points use; I calibrated that path independently and the cluster points' result is also proved by a short hand argument) and four NOTEs.
+
+- vtrack-start.wls certifies (0, 1/10000] correctly for E8.  It differs from the reviewed E7 file only in file names, the version and the header
+  (DIFF-vs-e7r.txt lines 50-98, checked).  On E8 data: step 1 in S_{m,i} and in the tail bound is right (the start's balls contain the theory's
+  EXACT e_{j,i} for 120 triples up to i = 65; step 1/2 and reversed exponents are refused); it drops from Q EXACTLY the pairs {i + j < k} that
+  part (C) proves zero (15 pairs over +2, 10 over -2; checked programmatically on the verbatim lines, with controls); root TMs, the log branch,
+  the same-argument exclusion, the straight strings and the state at R/2 are sound and each test can fail (controls K1-K4; R = 1/2500 STOPs).
+- R = 1/5000 is what E8 needs: label 1 (slope -4086.7 i) has ||V_1|| = 4705 on the disc |t| <= R, so ||x|| = ||R s V/L0|| = 0.4705 <= 15/16
+  (tmLog1p's condition); at R = 1/2500, ||V_1|| = 5406 and ||x|| = 1.081: STOP "log series for 1" (control T5).  R/2 = 1/10000 = t0 exactly.
+- e8-start-theory.wls proves what the start needs.  (C) is an exact proof in Q(zeta120) on the exact coefficients (non-vacuous: 7 perturbations
+  of the exact file, each seen exactly where predicted, and NOT seen when it lies on the Newton line, where the exact edge identity sees it).
+  (A1)/(A2) are exact; (A3) is right (|W_x0| = 32, 16), proved by -1 in W(E8) plus Bourbaki and confirmed by an orbit-stabiliser brute force
+  on T[2], T[3], T[4], T[5] that is independent of Bourbaki; (B) is exact and its label identification by ball disjointness is sound.
+  Five control variants of the theory (wrong walls within / across clusters, a wrong m, a W-conjugate point, the same torus point on another
+  lift) are each refused by the intended checks.  E7's local-model argument transfers (section 2.3).
+- Branch conventions agree EXACTLY: the start certifies the logs principal on all of (0, 1/10000]; its end balls (radius <= 2.7e-50) lie
+  strictly inside -pi < Im < pi (smallest margin 0.00048, label 4) and equal the run-1 track's logs at its first sample t = 1/10000 and the
+  defdata's reference table to < 1e-19 (the track's args have 20 digits); the real class 5-L8's start vertex at level 8 is the certified
+  ell_5 + 2 pi i nb (nb = 4, nb - D = 0 = nStart), its 260 obstacles at t0 are the certified lifts, its far end is the tracker's.  E6's defect
+  (R/2 < the classes' t0) does not occur.
+- Reruns reproduce the dev tree: start.m identical in content (endBalls, slopes, sigma, checks 74/0) apart from the manifest's DEF/defdata
+  hashes (the dev run was round 0) and the recorded coef path; start-theory.m identical in x0, slopes, slope balls, stabiliser (65 -> 67 checks
+  since e8r1; manifest = the frozen hashes).
+- E7's start findings F1-F8 in E8: F1 (binding) FIXED, F2 partly (NOTE S-2), F3 replaced by a calibration that misses the path (MINOR S-1),
+  F4, F5, F6 FIXED (stronger: exact), F7 open (NOTE S-5), F8 no anomaly in E8 (section 2.5).
+
+=====================================================================================================================================================
+1. TESTS RUN (one kernel at a time; runner work/e6i/run-wl-par.sh; logs in E8REV/start/logs)
+=====================================================================================================================================================
+T1 start-rerun.log: vtrack-start.wls e8-def.wl 1/5000 n=60 on my copy: 74 PASS 0 FAIL, 200 s.  out/start.m = dev runs/start.m in content (only
+   the manifest's DEF 0c0d8f81 -> 6e9789b1 and defdata b0f52cfa -> a0966cad, the dev run being round 0, and the coef path differ; whitespace-
+   stripped diff in out/tmp-*.txt).  The printed eta, kappa, ||V||, ||x||, ranges, min |c| and state at 1/10000 are line-for-line those of
+   dev logs/start-1_5000.log.
+T2 theory-rerun.log: e8-start-theory.wls START=out/start.m: 67 PASS 0 FAIL (its 17 controls refused), 18 s.  out/start-theory.m: x0, slopes,
+   slope balls, stabiliser = dev runs/start-theory.m; manifest = frozen hashes (theory 7830d2a6, defdata a0966cad, exactCoef 6d98e6c6, orbits
+   f4eb6bb4, weights 516185a1, groupData = groupDataScripts 4a106673).
+T3 rev-start-checks.log (wls/rev-start-checks.wls; code under test extracted VERBATIM by line number from the frozen files, each extraction
+   verified by its first characters): 44 PASS 0 FAIL, 231 s.
+   S2 index sets.  Lines 114-117 evaluated verbatim with a recording e[j, i] (n = 60): the pairs used are 600 (k = 5) / 595 (k = 4); the pairs
+      with i <= n + k - j NOT used are exactly {i + j < k} = 15 / 10 pairs = the set of theory line 202 (evaluated verbatim) = the set of start
+      line 110 (the in-code necessary test).  For every j the remainder (line 116) starts at i0 = n + k - j + 1 = (largest kept i) + 1: no gap.
+      Controls refused: the dropped set = {i + j <= k}; a mutated line (d + k - j >= i0 + 1) drops the (C) set.
+   S3 the ball file: deg 9, step 1, K = (1824, ..., 0), sourceHash = sha256 of the exact file (6d98e6c6).  The start's ball e_{j,i} (lines 99-103,
+      109, verbatim) contains (bSubset) the theory's EXACT e_{j,i} (lines 198-199, verbatim, embedded with zeta = e^{2 pi i/120}) for all 120
+      triples L0 = +-2, j in {0,1,3,5,8,9}, i in {0,1,2,3,4,7,20,41,64,65}.  Controls refused: step 1/2 (E7's) in Smi; the exact sums with the
+      exponents reversed (k -> -k).  So the start and the theory read the same coefficients with the same exponent convention.
+   S4 tailB (line 105, verbatim) >= the exact partial tails sum_{i=i0}^{i0+24} |S_{m,i}| R^i (m = 0, 4, 8; i0 = 56, 66; e.g. m = 0, i0 = 56:
+      9.0e-104 <= 1.5e-93).  Control refused: tailB with step 1/2.
+   S5 (A3): the alcove points of x0(+2), x0(-2) are -x0(+2), -x0(-2), J = {0, 2, 4, 6, 8} (affine node included) and {1, 3, 5, 7}, orders 32, 16;
+      -x0 is in the closed alcove (theta.(-q0p) = 1, theta.(-q0m) = 59/60); -1 in W(E8) (8 mutually orthogonal roots, product of their
+      reflections = -Id, exact).  The script's calibration points omega_j^vee/100 need NO reflection and never have node 0 in J.  The alcove code
+      (lines 155-179 verbatim) = |W(Phi(q))| (independent: components of Phi(q) = {beta : beta.q in Z} typed by rank and size) at 2505 points
+      (5 special + 2500 random; 2503 moved by reflections, 804 with node 0 in J; components A1-A8, D4-D8, E6, E7, E8).  Controls refused: the
+      independent route with D_n counted as A_n; the alcove code without s_0.
+   S6 part (C), lines 198-208 evaluated VERBATIM on perturbed EXACT coefficients, plus the exact edge identity (theory lines 250-254 re-coded)
+      against the exact slopes of T2; outcomes {low+2, lead+2, low-2, lead-2, edge+2, edge-2} vs the prediction from the perturbation's own
+      expansion:   unperturbed {T,T,T,T,T,T};
+        Pa (L+2)^4 (L-2) (q-1/q)^3   {F,T,T,T,F,T}       Pb (L+2)^4 (L-2) (q-1/q)^4 [+2 Newton line]  {T,T,T,T,F,T}
+        Pc (L-2)^5 (L+2) (q-1/q)^2   {T,T,F,T,T,F}       Pd (L-2)^5 (L+2) (q-1/q)^3 [-2 Newton line]  {T,T,T,T,T,F}
+        Pe (L-2)^5 (L+2)^4            {T,F,T,F,F,F}       Pf (q-1/q)^2 in a_0  {F,T,F,T,T,F}            Pg (q-1/q)^5 in a_0  {T,T,T,T,F,T}
+      all exactly as predicted.  So (C) sees every coefficient below the Newton line and stops exactly at i + j = k, and the edge identity sees
+      every coefficient on it: together they test all of D(L0 + tv; t) = t^k [Q(v; 0) + O(t)].
+   S1 branch (section 2.4).
+T4 start-controls.log: e8-track/.../tracker/vtrack-start-ctl.wls = frozen vtrack-start.wls lines 1-196 VERBATIM (cmp-checked) + wls/ctl-block.txt,
+   so the controls act on the certified FTM/FtTM of the run: 88 PASS 0 FAIL (73 certificate checks + 15 reviewer lines), 270 s.
+   K1 six same-cluster pairs (2,2'), (4,6), (2',6), (1,3), (4',5), (3,3') decided WITHOUT the division by s: the range of Im(F_a - F_b) on
+      [0, 1/2] contains 0 (e.g. [-0.0398, 4.3e-6]): refused.  The Schwarz division is what makes the in-cluster exclusion work.
+   K2 strings 1, 2, 6, 5 with the far end turned towards a same-level obstacle (3, 4, 2', 4') as seen at s = 1/4: c ranges over e.g.
+      [-0.00183, 0.00183]: refused.  The obstacle test detects an obstacle on the string inside (0, R/2].
+   K3 the ball of e_{1,1} at +2 (radius 8.8e-95) and of e_{0,3} at -2 (radius 5.0e-91) contain 0; moved by 1e-80 they do not: refused.
+   K4 the level identity with nStart + 1 (string 2'): refused.
+   Report: ||F_b|| <= 0.437 (label 1), the others <= 0.067; end-ball radii <= 2.7e-50.
+T5 start-1_2500-control.log: vtrack-start.wls e8-def.wl 1/2500 n=60: exit 1; the four -2 roots and root 1 certified, then ||V_1|| = 5405.7,
+   ||x|| = 1.0811 > 15/16: "STOP (v2): log series for 1", out/start-1_2500.m written with ok -> False.  (T1: ||V_1|| = 4705.2, ||x|| = 0.4705.)
+T6 theory-ctl-{A..E}.log: e8-start-theory.wls in five sibling folders of my tree (tctlA..E: the theory, vt-arith, the group data, the defdata),
+   START = out/start.m.  Each exits 1; the FAIL lines are exactly the intended ones:
+   A walls of 3 and 3' exchanged (same cluster, both m = 0): A1-A3, (C), dS = 0, edge identity PASS (set-level data unchanged); FAIL: (B) EXACT
+     LABELS at +2, the slope identity (cor:E8crit), the slope consistency, LABELS (and the LABELS control, now an un-swap).  5 FAIL.
+   B walls of 2 (alpha7) and 3 (alpha6) exchanged (across clusters): A2 set, orthogonality and m at BOTH clusters, dS = 0, labels, slopes, edge
+     identities, LABELS: 16 FAIL.
+   C the m of label 1's wall theta set to 0: only the A2 m-check FAILs (1 FAIL).
+   D x0(+2) replaced by its W-conjugate s_1 x0(+2): A1 PASSES (u is W-invariant); FAIL: op's points, A2 set and m, dS = 0, labels, slope,
+     edge +2, slope consistency, LABELS (9 FAIL).
+   E x0(+2) + 2 pi i alpha_1^vee (the SAME torus point): A1, A2 set, A3, (C), (B) all PASS; FAIL only op's-points and the A2 m-check (2 FAIL).
+     So the lift of x0 (its m) is pinned by the m-check alone; the m is not used by the start itself (it names the wall's lift for the classes).
+T7 rev-a3-torsion.log (wls/rev-a3-torsion.wls): 16 PASS 0 FAIL, 217 s.  (A3) WITHOUT Bourbaki: on the finite W-set T[N] = (1/N)Z^8/Z^8
+   (q-coordinates; Cart symmetric and unimodular, so Q^vee = Z^8), W acts by s_j(q) = q - q_j Cart_j mod Z^8 (checked: involutive
+   permutations); orbits by min-label propagation; |Stab| = |W|/|orbit|.  The alcove code (verbatim) agrees at ALL points of T[2] (256; orbits
+   1, 120, 135 -- the known split) and T[3] (6561; 5 orbits) and at 3000 random points of T[4] (65536 points, 10 orbits) and T[5] (390625, 15
+   orbits); 253/256, 6556/6561, 3000, 3000 of the tested points move under reflections and 255, 4160, 1800, 1522 have the affine node 0 in J.
+   Control refused at each N: orbit sizes + 1.  Proposed calibration points: -omega_7^vee/2 -> 120 (J = {0,1,...,6,8}: A1 x E7) and
+   -omega_1^vee/2 -> 135 (J = {0,2,...,8}: D8), both moved by reflections, both with node 0 in J.
+
+=====================================================================================================================================================
+2. ANSWERS, ITEM BY ITEM
+=====================================================================================================================================================
+2.1 vtrack-start.wls
+ - Q(v; s) = D(L0 + R s v; R s)/(R s)^k = sum_j v^j Q_j(s), Q_j(s) = sum_{d>=0} e_{j,d+k-j} R^d s^d, v = (Lambda - L0)/t unscaled (V_b(0) = the
+   slopes, ~ -4086.7 i ... 9.54 i).  Line 115 keeps (j, i = d + k - j) for 0 <= d <= n with i >= 0; the pairs with i + j < k (d < 0) never occur:
+   they are the dropped set, exactly theory line 202's {i + j < k} (T3 S2, verbatim).  j > k: nothing dropped; i > n + k - j: the remainder.
+ - S_{m,i} = (1/i!) [B_0 delta_{i0} + sum_{M=1..K} M^i (B_M + (-1)^i conj B_M)] (lines 99-103, st = 1): right because b_{m,-k} = conj b_{m,k}
+   (exact, e8-coefballs), confirmed against the exact file for 120 aggregated e_{j,i} (T3 S3).  fgvDotInt with integer weights M^i is
+   rigorous (exact dot product, error sum|w| r).
+ - tailB (line 105): sum_{i>=i0} |S_{m,i}| r^i <= 2 sum_{M>=1} |B_M| (M r)^i0/i0! e^{M r} (Taylor remainder of e^x; i0 >= 56 so B_0 does not
+   enter).  Remainder of Q_j (line 116): R^(j-k) sum_m binom(m,j) |L0|^(m-j) tailB(m, n+k-j+1, R), valid for |s| <= 1.  Values 3e-85 and below.
+ - Root TMs (lines 120-144, E6/E7 machinery): Krawczyk on |s| <= 1: eta <= 5.3e-64, kappa <= 3.4e-51 (label 1); the others eta <= 1.1e-66
+   (label 2), most about 1e-101.  The V_b(0) balls pairwise disjoint (line 158).
+ - Why R = 1/5000: x = R s V(s)/L0 must satisfy ||x|| <= 15/16 on |s| <= 1 (tmLog1p, vt-arith line 312).  ||x|| = 0.4705 for label 1
+   (||V_1|| = 4705 includes the variation of V over |t| <= R), 0.065 or less for the others.  R = 1/2500 gives 1.081 and STOPs (T5); and R/2 must
+   be >= t0 = 1/10000 (section 2.4).  So R = 1/5000 is essentially forced and works with a factor-2 margin.
+ - F = log(1 + x) (lines 146-151): x = (R/L0) * (s V) with the top coefficient of s V moved into the remainder; F(0) = 0 since x(0) = 0, so
+   tmShiftDiv (Schwarz) is legitimate.  Branch (line 152): for L0 = -2, u = -2(1 + x), x = -tV/2; sign Im x = -sigma, sigma = sign Im V certified
+   constant on [0, 1/2]; Im ell = sigma pi + arg(1 + x) in (-pi, pi): principal on (0, R/2].  For L0 = 2, |x| < 1 gives the principal log.
+   sigma = (0, +1, -1, 0, 0, +1, 0, 0, -1) for (1, 2, 2', 3, 3', 4, 4', 5, 6) = sign Im of the slopes over -2 (T3 S1).
+ - Same-argument exclusion (lines 164-174): Im(ell_a - ell_b) - 2 pi n = Im(F_a - F_b) + pi c_n, c_n = sig_a - sig_b - 2n.  Across clusters c_n
+   is odd and |Im(F_a - F_b)| <= 0.2125 < pi - 1/10.  Within a cluster c_n is even: the zero lift by Im(Ft_a - Ft_b) != 0 on [0, 1/2] (smallest
+   |.| 0.0052, pair (3', 4')), the others |c_n| >= 2 with |Im(F_a - F_b)| < 2 pi - 1/10.  This also proves the nine roots DISTINCT on (0, R/2],
+   hence all the roots of D (degree 9, a_9 = -337500 exactly: K_9 = 0 checked at line 90, and a_9 = e_{5,0}/4^4 by (C)).  K1 shows the division
+   by s is necessary.
+ - Straight strings (lines 176-194): A = ell_jo + 2 pi i nStart, far end B = log 50 + max_j Re ell_j + i pi k0 (= VTEFarEnd, vt-events line 96;
+   all nine candidates js checked, so a far-end switch inside (0, R/2] is covered); with |L0| = 2 in both clusters (checked, line 94) and the
+   level identity k0 - sigma - 2 nStart = 0 (line 178): B - A = log 50 + Re F_js - F_jo, O - A = F_j - F_jo + i pi const.  c = Im((O - A)
+   conj(B - A)) != 0 means O is off the LINE AB (sufficient).  Same-level obstacles of the own cluster (const = 0; only there, since const is odd
+   across clusters) via the division by s.  |n - ns| <= 3 explicitly (558 obstacle-edge pairs x 9 far ends per string); |n - ns| > 3: |const| >= 6,
+   |c| >= 6 pi reBA - nF nBA > 15 reBA - nF nBA > 0 (line 192).  min |c| on [0, 1/2]: 1.53 (string 1), 0.013 (4', 5), 0.020 - 0.088 (others).
+   K2 shows the test detects an obstacle on the string.
+ - State at R/2 (line 196, 198-199): balls of ell_b(1/10000), radius <= 2.7e-50, empty bend lists, ok, manifest (incl. "defdata"), params n = 60,
+   bits = 400.  The assembler requires ok, tEnd = R/2, the manifest keys incl. defdata, n = 60, bits = 400, straight end lists (lines 164-170,
+   381).
+ - Header: see NOTE S-2.
+
+2.2 e8-start-theory.wls
+ (A1) x0(+2) = X'_2 = xi + 2 pi i v/120: q = (-1/30, 0, -1/10, 0, -1/15, 0, -1/30, 0); x0(-2) = X'_1 = xi - 2 pi i v/120: q = (0, -1/15, 0, -1/12,
+      0, -1/20, 0, -1/20), v = (-2,4,-6,5,-4,3,-2,3), xi: q = -marks/120 (recomputed by hand).  Exact in Q(zeta120): the exponents 120 c.q are
+      checked integral (line 133), elements are reduced mod Phi_120 (canonical representatives, so "=== 0" is "= 0"), u = the E8Char formulas
+      of the power sums (Newton-type polynomials; cross-checked: u(xi) = cfpt and du/dx(xi) = the group data's Lx, exactly).  A1 sees the point
+      of T/W only; by Chevalley/Steinberg (simply connected E8, u = the fundamental characters, C[T]^W = C[u]) the fibre is one W-orbit, so any
+      preimage has the same local structure; the specific lift is pinned by A2 and its m-check (controls D, E).
+ (A2) Phi(x0(+2)) = +-{theta (m = -1), alpha6, alpha8, alpha2, alpha4} (5A1), Phi(x0(-2)) = +-{alpha7, alpha1, alpha5, alpha3} (4A1) in THIS
+      numbering (chain 1-2-...-7, node 8 on node 3; marks (2,4,6,5,4,3,2,3); alpha1 and alpha3 are NOT adjacent here); as sets = the walls of the
+      cluster's labels; m as in the defdata.  A2 does not fix which wall belongs to which label inside a cluster (control A passes A2); (B) does.
+ (A3) Stabiliser.  Hypotheses of Bourbaki Lie V sec. 3 no. 3 (the fundamental-domain theorem and the stabiliser statement the script cites
+      as Prop. 1 -- the exact numbering is for the human to confirm, H2; applied as in Lie VI sec. 2 nos. 1-2): W_aff = W x| t(Q^vee)
+      acts on the REAL Euclidean affine space h_R as the group generated by the orthogonal reflections in the hyperplanes H_{beta,m} = {beta = m},
+      a locally finite W_aff-stable family; the open alcove C = {q_j > 0, theta.q < 1} is a chamber (Phi irreducible, reduced); then C-bar is a
+      fundamental domain and the stabiliser of a point of C-bar is generated by the reflections in the walls of C through it.  They apply: q is
+      real (rational), E8 is simply connected so T = h/(2 pi i Q^vee), and Q^vee = Z^8 in q-coordinates (Cart unimodular, checked in T7).
+      Stab_W(x0 in T) = {w : w q - q in Q^vee} ~ Stab_{W_aff}(q) (t_{-lambda} w; injective because the translation is determined by w).
+      SHORT PROOF for the two points (all steps checked exactly, T3 S5): -1 is in W(E8); -x0 lies in C-bar (all q_j >= 0; theta.(-q0p) = 1,
+      theta.(-q0m) = 59/60); the walls of C through -x0 are {0, 2, 4, 6, 8} resp. {1, 3, 5, 7}, pairwise non-adjacent in the extended diagram
+      (node 0 joins node 7 only); so W_x0 ~ (Z/2)^5 resp. (Z/2)^4, |W.x0| = 21772800 resp. 43545600, generated by the reflections in the walls of
+      A2.  This is what the code computes (its reduction lands exactly on -x0).  The code itself: |W_J| from the component types of J in the
+      extended diagram (A_n (n+1)!, D_n 2^(n-1) n!, E6, E7, E8); the termination of the reduction is the usual separating-hyperplanes count, and the
+      result is checked to lie in C-bar.  CALIBRATION in the script: 240, 2160, 6720, 17280 at omega_j^vee/100 -- these points are already in C-bar
+      and never put node 0 in J, so the reflection loop, s_0 and the isolated-node branch used by the cluster points are not exercised (MINOR S-1);
+      the control "stabiliser of the identity is (Z/2)^5" is trivially false.  T3 S5 and T7 close the gap (2505 random points vs |W(Phi(q))|;
+      all of T[2], T[3] and samples of T[4], T[5] vs a brute-force orbit-stabiliser count that does not use Bourbaki).
+ (C)  e_{j,i} = sum_m binom(m,j) L0^(m-j) S_{m,i}, S_{m,i} = (1/i!) sum_{k=-K..K} k^i b_{m,k} over ALL k of the exact file (no symmetry assumed),
+      as 32-coordinate vectors (power basis of Q(zeta120), so zero vector <=> zero element): exact zero for the 15 / 10 low pairs; e_{5,0} =
+      -86400000 = -337500 * 4^4 and e_{4,0} = 345600000 = -337500 * (-4)^5 exactly.  Hence D(Lambda; 0) = -337500 (Lambda - 2)^5 (Lambda + 2)^4
+      EXACTLY (orders 5 and 4 at +-2 and degree <= 9 fix it; the lead then gives a_9(0) = -337500).  Non-vacuous: T3 S6.
+ (B)  Exact in Q(zeta120) (E7: balls).  J = du/d(zeta, w) invertible: exact Gauss-Jordan with nonzero pivots (invMatZ).  dS[Cart.beta_l](x0) = 0
+      exactly (control: a non-wall simple root).  du/dx(xi) = the group data's Lx.  The gradient of the critical value on wall l,
+      grad = (du/dx(xi))^T row_l(J^-1) / row_l(J^-1)_3 (the third entry is inverted by invZ, which aborts on 0, so it is nonzero), equals
+      (L0/2) M^T w^(alpha) for exactly one irrep alpha, = the wall's label in the defdata; the slope grad . (Cinv d) = (L0/2) w^(b) . (M Cinv d);
+      the slopes of a cluster pairwise distinct; the EDGE POLYNOMIAL IDENTITY sum_j e_{j,k-j} v^j = e_{k,0} prod_b (v - s_b) in Q(zeta120)[v] at
+      both clusters (the exact coefficients of the coefficient pipeline against the slopes from the characters at x0).
+      LABELS (lines 263-272): the certified V_b(0) of the start meets the ball of s_b and misses the balls of s_c, c != b in its cluster.  The
+      logic: V_b(0) is a certified enclosure of a root of Q(.; 0) = sum_j e_{j,k-j} v^j (the TM coefficients enclose the true ones at s = 0, the
+      terms j > k vanish there); by the exact identity that root is one of the s_c; the s_c-balls of c != b miss V_b(0); hence the root is s_b.
+      (The "meets" half is consistency.)  Controls in the script (3/3', 2/2' exchanged) and T6 A-E.
+ 2.3 RE-DERIVATION FOR E8 (E7's Steps 1-6 transfer)
+  Setting.  G = E8 simply connected = adjoint; T = h/2 pi i Q^vee; u = the eight fundamental characters = F(S), S = the power sums p_1..p_5 of
+  the 248, p_1, p_2 of the 3875, p_1 of the 147250 (W-invariant exponential sums), F polynomial (E8Char.nb).  Delta(X) = prod_{beta in Phi}
+  (1 - e^{beta(X)}); D(Lambda; t) = Disc(y), y(Lambda, t) = u(X(t)) - Lambda e3, Disc(u(X)) = c Delta(X) with the normalisation c9 = -337500
+  (the coefficient pipeline's statement).
+  Step 1 (A1, A3): y(L0, 0) = u(xi) - L0 e3 = u(x0); W_x0 = (Z/2)^k, so T/W_x0 -> T/W is a local biholomorphism at [x0] (slice for a finite group).
+  Step 2 (A2): chart x = x0 + sum_l z_l e_l + sum_m w_m f_m, e_l = beta_l^vee/2 (x-coordinates Cart.beta_l/2), f_m with <beta_l, f_m> = 0
+   (code: F = NullSpace[ps.cart], directions Cart.f).  beta_l(x) = 2 pi i m_l + z_l; s_{beta_l}(x0 + z e_l) = x0 - 2 pi i m_l beta_l^vee - z e_l
+   = x0 - z e_l in T, so W_x0 acts by z_l -> -z_l and fixes w; the invariant germs are holomorphic in (zeta_l = z_l^2, w); u = G(zeta, w).
+  Step 3: h(z) = u(x0 + z e_l) is even, so dG/dzeta_l = h''(0)/2 = (1/8) d^2u[Cart.beta_l]; d^2u = grad F . d^2S + d^2F(dS, dS) and dS[Cart.beta_l]
+   (x0) = 0 (evenness; checked exactly), so dG/dzeta_l = (1/8) grad F . d^2S[Cart.beta_l]; dG/dw_m = grad F . dS[Cart.f_m]: the code (lines 225-226).
+  Step 4: for each wall (1 - e^{z})(1 - e^{-z}) = -zeta (1 + O(zeta)); the other roots give P0 + O(x - x0), P0 = prod over non-walls of
+   (1 - e^{beta(x0)}) != 0.  So Delta = (-1)^k P0 prod_l zeta_l (1 + O(zeta, w)), W_x0-invariant corrections.
+  Step 5: zeta_l(Lambda, t) := zeta_l(G^-1(y(Lambda, t))) is holomorphic near (L0, 0) and vanishes there; d zeta_l = row_l(J^-1) . (Jroot dRoot
+   dt - e3 dLambda).  Hence D(L0 + t v; t) = c (-1)^k P0 prod_l (t (a_l v + b_l) + O(t^2)) (1 + O(t)) = t^k [e_{k,0} prod_l (v - s_l) + O(t)],
+   s_l = grad_l . dRoot, uniformly for v in compact sets.  D(L0 + tv; t) = O(t^k) forces e_{j,i} = 0 for i + j < k (the t^n coefficient,
+   n < k, is a polynomial in v vanishing identically); the t^k coefficient is Q(v; 0).  Both are verified EXACTLY ((C) and the edge identity).
+  Step 6 (labels): the root with slope s_l is the critical value on which the wall beta_l (with its m) vanishes; its label is the irrep with
+   gradient (L0/2) M^T w^(alpha) (op F6 / cor:E8crit, recomputed exactly); s_l simple (distinct slopes), so V_b(s) is the analytic branch.
+  Transfer from E7: Steps 1-2 and 4-6 as E7 with Q(zeta96) -> Q(zeta120), 5A1 + 3A1 -> 5A1 + 4A1, c8 = -27648 -> c9 = -337500; (A3) by the
+  affine Weyl group (E7: orbit enumeration of 2.9 million elements; here 21.8 million would be too many) -- proved as above; (B) exact
+  instead of balls (stronger); the label is now also tied to the irrep by the exact gradient identity (E7: by the walls only).  Step 3 as E7.
+  The argument transfers.
+ 2.4 Branch convention (item 3)
+  The start certifies "ell_b principal on (0, R/2]", R/2 = 1/10000 = t0 of the run-1 track (its first sample, args unwrapped from the principal
+  value there; make-e8-defdata line 170 checks the args at t0 principal with the sign sigma) and of the classes (e8thim-class.wl header: at
+  t0 = 1/10000 the string is straight from ell_b = i pi V + log((-1)^V u_b), obstacles ell_j + 2 pi i n with the track's continued logs).  T3 S1:
+   - end balls strictly inside -pi < Im < pi; pi - |Im| - radius = 2.94 (1), 0.0316 (2), 0.0081 (2'), 3.13 (3, 3'), 0.00048 (4), 3.14 (4', 5),
+     0.0042 (6).  Control (4 and 2' moved by 2 pi i) refused;
+   - = the run-1 track's first sample (state-B.m, t = 1/10000, same label order) to < 1e-19 (20-digit args); = defdata ref[[1]] (< 1e-19).
+     Control (label 4 on the lift -2 pi i) refused;
+   - the real class 5-L8 (E8D2 classes bundle): nb = 4 at level 8, D = 4, nb - D = 0 = nStart of string 5 at k0 = 0 (frozen defdata); its start
+     vertex at t0 = certified ell_5 + 8 pi i (0 at 40 digits); its 260 obstacles at t0 = certified ell_j + 2 pi i n (< 1e-19); its far end =
+     log 50 + max Re ell + 8 pi i (0 at 39 digits); bendHist starts {1/10000, {}} (straight).  Control (nb + 1) refused;
+   - every string of the defdata: sigma_jo (certified) + 2 nStart = k0 with k0 = 0 over +2, 1 over -2 (nStart = 1 for 2' and 6, 0 otherwise),
+     sigma = sign Im(slope) over -2.  By hand: for L0 = -2 and odd V, Log(-u_b) = log 2 + log(1 + x) (|x| < 1), so the class vertex is
+     ell_b + i pi (V - sigma) and nb - (V - 1)/2 = (1 - sigma)/2; for L0 = 2 and even V, nb - V/2 = 0.  So the classes' basis levels and start
+     lifts are the start's (make-e8-defdata checks the same with op's sigma, vtrack-start with the certified one).
+  So the conventions agree exactly.  E6's defect cannot occur: the start's end point IS t0, and the start proves the logs principal on all of
+  (0, t0], so "principal as t -> 0+" and "principal at t0" are the same continuous logs.  (The assembler does not pin tEnd = 1/10000 itself:
+  NOTE S-3.)
+ 2.5 E7's start findings in E8
+  F1 (binding) FIXED: theoryOK (vtrack-assemble lines 372-375) compares exactCoef = certExact, defdata = the assembly's, orbits = certOrbits, weights,
+     groupDataScripts = certGroup, with controls (lines 461-465); the start/job manifests carry "defdata" (start line 65; startKeys line 153).
+  F2 (stale header) PARTLY: an E8 header was added (lines 1-10, correct facts); the E6/E7 text below it is marked as history but contains
+     statements false for E8 (NOTE S-2).
+  F3 (A3 calibration) -> MINOR S-1.   F4 (whole edge polynomial) FIXED, exact.   F5 (dS = 0 checked) FIXED, exact with control.
+  F6 (|L0| equal) FIXED (start lines 94-96, PASS in T1).   F7 (straight string at 0+ = the small-t thimble class) OPEN (NOTE S-5).
+  F8 (dependencies): the start is rigorous given (i) the exact file work/route2e8/cert8/data/e8-coef.m (sha 6d98e6c6) holds the coefficients of
+     D = Disc(u(X(t)) - Lambda e3) (coefficient pipeline; (C) and the edge identity are exact first-order confirmations at both clusters) and
+     (ii) tracker/data/e8-coef.m encloses it (e8-coefballs-cert, 20 PASS in dev logs; my S3 confirms 120 aggregated e_{j,i}).  The E8
+     e8-coefballs log ends cleanly (no memory-limit tail as in E7).
+
+=====================================================================================================================================================
+3. FINDINGS
+=====================================================================================================================================================
+S-1 MINOR (calibration does not test the code path of the cluster points)
+    File: e8-start-theory.wls lines 185-191 (the calibration and its two controls), used by lines 178-184.
+    The four calibration points omega_j^vee/100 already lie in the alcove (no reflection) and their J never contains the affine node 0; their
+    W_J are E7, D7, E6 x A1, A7 (the branch-node path of weylOrder).  x0(+2) needs reflections (toAlcove's loop), reaches the affine wall (s_0,
+    node 0 in J) and uses the isolated-node path; x0(-2) needs reflections.  The control "the stabiliser of the identity is (Z/2)^5" is trivially
+    false (|W_0| = |W|).  So the shipped calibration would not catch an error in the code that the cluster points actually run.
+    No defect in the result: the orders 32 and 16 are proved by the short argument of 2.2 (A3) (-1 in W, -x0 in the closed alcove, the walls
+    through it pairwise non-adjacent) and agree with A2 + Steinberg; the code path is validated by T3 S5 (2505 points vs |W(Phi(q))|) and T7
+    (orbit-stabiliser brute force on T[2] .. T[5], independent of Bourbaki), with controls.
+    Fix (tested in T7 and T3 S5, each with a control): add to the calibration (a) -omega_7^vee/2 -> |W|/|W_J| = 120 and -omega_1^vee/2 -> 135
+    (both moved by reflections, both with node 0 in J; 120 + 135 + 1 = 256 = |T[2]|), or the brute-force census of T[2] (2 s); (b) the check
+    s["alcovePoint"] === -q0 for both cluster points together with "-1 in W" (product of 8 orthogonal reflections = -Id; < 1 s); (c) replace the
+    identity control by "the alcove code without s_0 disagrees" (T3 S5).  Rerun only the theory (about 25 s) and the assembly.
+
+S-2 NOTE (header text)
+    File: vtrack-start.wls lines 7-8 ("|R V/L0| = 0.41 < 1 for the log series at R = 1/5000"): the certified quantity is the TM norm
+    ||x|| = ||R s V(s)/L0|| on the unit disc, 0.4705 for label 1, and the condition is ||x|| <= 15/16 (tmLog1p); 0.41 = |R V_1(0)/L0| only.
+    Lines 17-21, 25-54 (E7/E6 history) still say e.g. "R = 1/500 fails ... slope ~ -1337 i", "principal at t0 = 1/1000 only if R >= 1/500", "(checked
+    here only as a necessary condition)": marked as history by line 9-10, but a reader of the certificate could take them for E8 statements.
+    Fix: correct the sentence (0.47 on the disc, condition 15/16, R = 1/2500 STOPs with 1.08); optionally prefix the history block with "E6/E7
+    HISTORY (not E8 facts)".  No code change.
+
+S-3 NOTE (binding robustness, not a defect)
+    File: vtrack-assemble.wls lines 164-170.  The assembler checks st["tEnd"] === st["R"]/2 and the tiling with the job records, not
+    tEnd = 1/10000 (the classes' and the track's t0) or R = 1/5000; R/2 = t0 is enforced only through the job/task list (tasks.tsv pinned by
+    CODE-SHA256SUMS).  For the actual data there is no gap (the start proves principal logs on all of (0, 1/10000]).
+    Fix (untested, one line + control): chk["(f) e8: the start ends at the classes' t0 = 1/10000 (R = 1/5000)", st["R"] === 1/5000 &&
+    st["tEnd"] === 1/10000] and ctl[... with "tEnd" -> 1/20000].
+
+S-4 NOTE (cosmetic)
+    File: e8-start-theory.wls line 274: "stabiliser" -> {32, 16} is written as a literal; the computed orders are checked (lines 183-184) but not
+    recorded.  Fix: record {stabInfo[q0p]["order"], stabInfo[q0m]["order"]}.
+
+S-5 NOTE (outside the tracker's claims; for C4 / R_E8; carried over from E7 F7)
+    The start certifies that the STRAIGHT ell-string is obstacle-free on (0, 1/10000].  That it is the class of the small-t thimble path
+    (the image of the straight Lambda-ray (-1)^V of the small-t thimbles) is checked numerically only (e8thim-class.wl header).  All nine E8
+    slopes are purely imaginary, so E7's suggested certified argument (a thin, almost horizontal sliver between the ray image and the segment at A;
+    same-level obstacles approaching A vertically, i (V_j - V_jo) R/L0) has the same shape here; it can be done with the start's TMs.
+
+=====================================================================================================================================================
+4. ARGUMENTS A HUMAN MUST CONFIRM FOR THE WRITE-UP
+=====================================================================================================================================================
+H1 The local model at x0 (section 2.3, Steps 1-6): T/W_x0 -> T/W a local isomorphism; (zeta_l = z_l^2, w) coordinates on T/W_x0;
+   Delta = (-1)^k P0 prod zeta_l (unit); hence D(L0 + tv; t) = O(t^k) and Q(v; 0) = e_{k,0} prod_l (v - s_l), and the root with slope s_l is the
+   critical value on which the wall beta_l (with its m) vanishes.  It assumes D = Disc(u(X(t)) - Lambda e3) with Disc(u) = c Delta (c9 = -337500).
+H2 (A3): Bourbaki Lie V sec. 3 no. 3 for W_aff = W x| Q^vee on h_R (hypotheses in 2.2), Stab_W(x0 in T) ~ Stab_{W_aff}(q) for real q, and the
+   short proof: -1 in W(E8), -x0 in the closed alcove, the walls {0,2,4,6,8} / {1,3,5,7} pairwise non-adjacent in the extended diagram.
+H3 The labels: the critical value whose gradient at xi is (L0/2) M^T w^(alpha) is the one the paper labels alpha (cor:E8crit / op F6).  This is
+   the link between the tracker's labels and the irreps that R_E8 uses; the theory proves the gradient identity exactly, not its meaning.
+H4 Counting: the certified exclusions make the nine enclosed roots distinct on (0, 1/10000]; D has degree 9 with a_9 = -337500, so they are all
+   its roots; labels are continuous (analytic TMs).
+H5 Branch: for L0 = -2, ell = log 2 + i pi sigma + log(1 + x), x = -tV/2, sign Im x = -sigma for t > 0; for L0 = 2, |x| < 1.  So the logs are
+   principal on (0, 1/10000], equal to the track's and the classes' convention at t0 = R/2.  The class vertex at level V is ell_b + 2 pi i nb with
+   nb = (V - sigma)/2 over -2, V/2 over +2; shifted by D = (V - k0)/2: nStart = (1 - sigma)/2 resp. 0.
+H6 The exclusion arguments: the parity of c_n and the division by s (Schwarz, F(0) = 0); non-collinearity suffices for the straight strings;
+   same-level obstacles only within a cluster; the bound for |n - nStart| > 3 with |const| >= 6 and 15 < 6 pi; |L0| = 2 in both clusters.
+H7 The Taylor tail with |M| = k (step 1) and the TM remainder of Q_j for |s| <= 1; tmLog1p's condition ||x|| <= 15/16 (0.4705 here).
+H8 The exact consequences of (C): e_{j,i} = 0 for i + j < k (15 / 10 pairs) and D(Lambda; 0) = -337500 (Lambda - 2)^5 (Lambda + 2)^4.
+H9 The level shift between the classes (level V) and the tracker's basis level k0: the classes are translated by (V - k0)/2 periods; the
+   obstacle set is invariant under 2 pi i translation (make-e8-defdata).
+
+=====================================================================================================================================================
+5. FILES IN MY FOLDER (E8REV/start)
+=====================================================================================================================================================
+REPORT.txt (this file).
+logs/: start-rerun.log (T1), theory-rerun.log (T2), rev-start-checks.log (T3), start-controls.log (T4), start-1_2500-control.log (T5),
+  theory-ctl-A..E.log (T6), rev-a3-torsion.log (T7).
+wls/: rev-start-checks.wls, rev-a3-torsion.wls, ctl-block.txt (appended to vtrack-start lines 1-196 as e8-track/.../tracker/vtrack-start-ctl.wls),
+  brackets.pl.
+out/: start.m, start-theory.m (reruns), start-1_2500.m (ok -> False), theory-ctl-A..E.m (ok -> False), tmp-*.txt (whitespace-stripped
+  comparison copies).
+e8-track/: my copy of the frozen tree (hashes OK) + vtrack-start-ctl.wls and the control folders work/route2e8/cert8/tctlA..E.

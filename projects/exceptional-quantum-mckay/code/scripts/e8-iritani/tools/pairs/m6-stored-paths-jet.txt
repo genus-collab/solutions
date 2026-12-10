@@ -1,0 +1,6 @@
+@@@ OLD m6-stored-paths-jet (decision Q15 (b), finding m1 of v-rev6): the per-ray files jet-r<m>.m key their "inputs" by the absolute path of the folder they ran in; the keys are mapped to the package at read time (the data files are not edited)
+R = Association[Table[m -> Get[fRay[m]], {m, rayList}]];
+@@@ NEW
+R = Association[Table[m -> Get[fRay[m]], {m, rayList}]];
+R = Map[If[AssociationQ[#] && AssociationQ[#["inputs"]], Append[#, "inputs" -> KeyMap[Global`pkgMapStored, #["inputs"]]], #] &, R];   (* [pkg] pair m6-stored-paths-jet: stored paths -> the package (identity on the paths a regenerated jet-r<m>.m stores) *)
+@@@ END

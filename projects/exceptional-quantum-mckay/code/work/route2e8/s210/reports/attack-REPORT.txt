@@ -1,0 +1,304 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10, ROLE "attack"  (11 Oct 2026, desktop, Mathematica 13.0)
+=================================================================================================================================================
+Folder: E8REV/attack (AT below; E8REV = SP/e8rev, SP = the session scratchpad).  Code attacked: copies of E8REV/frozen/e8-track (the TEST bundle,
+CODE-SHA256SUMS.txt 32/32 OK in my copy) and of E8REV/frozen/dev/dev-mixed (the same code pinned to the mixed defdata with the REAL class 5-L8).
+Every Mathematica run went through PROJECT/work/e6i/run-wl-par.sh, at most FOUR kernels at once, every limit <= 540 s, judged by its log; about
+55 minutes of kernel time in all.  Nothing under PROJECT was written or run except the runner and work/e8/brackets.pl (a read-only bracket
+checker).  No root input was read.  Nothing was submitted.  No run was silent (no licence wait).  No kernel was killed.
+
+VERDICT: NO ROUTE TO A FALSE CERTIFICATE FROM THE OUTPUTS OF THE PINNED CODE, OR FROM ANY NON-ADVERSARIAL EDIT, WAS FOUND.  Every E7 route
+(A1, A2, A3, A6) and every attack of the brief is REFUSED by the frozen E8 code, or accepted only where the reviewed trust model says it must be
+(a forged but self-consistent record), or only after pinned files are changed (caught by CODE-SHA256SUMS.txt and the anchor).
+TWO NEW GAPS (both MINOR, both fixed and tested here, no code change to the job, start or theory):
+  N3  the assembler reads the result files with Get, which EVALUATES them.  A result.m that is CODE switches every check off.  On the frozen
+      TEST bundle (synthetic classes) with 23 of its 24 pieces fabricated and NO pinned file touched (CODE-SHA256SUMS.txt sha 2c2c3975 =
+      the frozen value, 32/32 OK), the assembler printed "CERTIFIED: (0, 6] (partial assembly: False)" and verdict-e8.sh printed
+      "VERDICT: CERTIFIED (0, 6]".  Adversarial only (it needs deliberately written code in results/), so outside the stated trust model;
+      but the anchor (assembly F-6) does not cover results/, and the planned desktop RE-ASSEMBLY from the copy-back is fooled the same way.
+      Fix (tested): read result/start/theory/ref files without evaluation (safeGet).
+  N1  a string event whose "string" is not one of the nine labels (or is missing) escapes the replay and the per-string checks and is stored in
+      assembly.m as a certified string event.  Accepted (N1a, N1b, N1d).  Not producible by the pinned job.  Fix (tested): one exact check.
+Structured verdict: NO_FALSE_CERTIFICATE_FOUND (with N3 stated as the adversarial exception; see section 3).
+
+=================================================================================================================================================
+0. RESULT IN SHORT
+=================================================================================================================================================
+ - Harness: honest baselines pass in every tree (T00, J00, M00, G00, H00 and the four baselines B-*): "TEST ONLY ... every check passed", so
+   every refusal below is caused by the alteration.
+ - 80 attack assemblies on altered copies of real results (logs/ALL-assembler-attacks.txt): 77 behave as I predicted, 3 differ from my
+   prediction and are explained (T20, T21, T23: refused only because a built-in control happened to pick the planted event; re-placed after a
+   real event they are ACCEPTED: N1a, N1b).  About 25 further assemblies (baselines, pinned-file trees, the patched assembler, X1): asm-*.log.
+ - 26 doctored job / start / theory / certificate runs (17 jobs, 3 starts, 5 theories, 1 containment certificate; logs/job-*.log, start-*.log,
+   theory-*.log, coefcert-pert80.log): every one is either FAILED by the code or certified and then refused downstream (boundary, theory,
+   pins), as listed in section 2.
+ - E7's six accepted routes do not recur:  A1 (defdata not bound) -> exit 3 at load (P1, P8), manifest (P2);  A2 (theory inputs) -> refused
+   (T01-T05, P7, P9, P10, P11);  A3 (event records not replayed) -> refused (J06-J08, J10, G01, G02, M01-M11, M13, M14, H01);  A6 (far switch
+   deleted, unknown type) -> refused (G03, G06, G07, T24).
+ - What the attacks show about where the proof lives (all three are load-bearing, all three work):
+     * a JOB certifies the evolution of whatever VALID seed it is given: an extra bend (J1-extra-m) or labels exchanged at its first subinterval
+       (J1-swapAt) give RESULT CERTIFIED; the boundary check refuses both (A-extra-m, A-swapAt);
+     * a FIXED piece certifies any valid configuration: a wrong canonical list (P5-J3) and two canonical lists exchanged (P8c-fx, dm, every pin
+       regenerated) give RESULT CERTIFIED; only the boundary at canonFrom refuses them (P5-canonM, P8c-canonX);
+     * the START regime certifies the cluster roots under whatever labels its seeds give (P11: slopes of 3, 3' exchanged: 74 PASS 0 FAIL);
+       only the start THEORY refuses (exact LABELS), and the assembler then refuses (f).
+ - Pinned-file attacks: with every pin regenerated (E7's A1 route jo87: string 5 started from the root of 4'; synthetic flag False), the
+   assembler prints "CERTIFIED: (0, 1/1000] (partial assembly: False)" (P3); after CODE-SHA256SUMS.txt is regenerated verdict-e8.sh objects
+   only to the range and the task count.  This is the assembly review's F-4 / F-6 made concrete with the E7 route: A10 (sigma_jo + 2 nStart =
+   k0) cannot see jo 8 -> 7 because sigma_7 = sigma_8 = 0.  The anchor (P6) and the string-specification check (P4) are needed.
+
+=================================================================================================================================================
+1. SET-UP
+=================================================================================================================================================
+ Read: BRIEF.txt; the five reviewer reports (coef, start, events, core, assembly: all); E7's REPORT-attack.txt; the frozen code: vtrack-assemble.wls
+ (all), vtrack-job.wls (all), vtrack-start.wls (all), e8-start-theory.wls (all), e8-def.wl (all), vt-events-e8.wl (all), vt-events.wl (B) and
+ (5) parts, verdict-e8.sh, asm.sbatch, job.sbatch, tasks.tsv; the stand-in test script.
+ Honest inputs (copied, never edited in place): honest/T = start.m, start-theory.m, jobs/ev-00 of the frozen bundle's own job test
+ (frozen/dev/tests/jt-bundle-rT; manifests = the frozen bundle's hashes); honest/M = g1-all, next-all-097, g1-s5, next-0978, reg-058, g2-s5,
+ reg-062 of the rule-T stage (dev-mixed code).  My own honest jobs on the frozen TEST code: J1 [1/1000, 3/2000] from start-cls-1_1000.m (26 s,
+ CERTIFIED), J4 [1/500, 1/480] straight (33 s, CERTIFIED: reference event 1 = sameArg (1, 2') inner 2' dir -1, and the insert 2' {1,1} side +1);
+ dm: D0 [1/2, 501/1000] from start-cls-1_2.m (CERTIFIED), P8h-ev [1499/1000, 3/2] and P8c-dm-honest-fixed [3/2, 1503/1000] (CERTIFIED).
+ Generators: wls/mk-attacks.wls (68 folders runs/att, list runs/att/LIST.txt), wls/mk-attacks2.wls (runs/att2 + inputs/: coefficient files,
+ start files, reference lists), wls/mk-defdata.wls + mk-trees.sh (doctored trees/P*), wls/mk-p8p9.wls, wls/mk-slopes.wls, wls/mk-twolabel.wls,
+ wls/mk-inject.wls.  Runners: asm.sh, run-att.sh (one assembly, outcome vs expectation), job.sh, start.sh, lane*.sh.
+
+=================================================================================================================================================
+2. THE ATTACKS  (outcome: REFUSED = NOT CERTIFIED / FAILED by the TARGETED check named; ACCEPTED = every check passed; "pin" = needs a change to
+   a file listed in CODE-SHA256SUMS.txt, i.e. would be caught by it / the anchor in a real run)
+=================================================================================================================================================
+(1) COEFFICIENT BALL, ONE COEFFICIENT CHANGED IN A LOW DIGIT, KEY FIELDS INTACT
+  inputs/coef-pert80.m: centre of b_{0,1824} + 1e-80 (its radius is 1.2e-119, so the ball no longer contains the exact value; "sourceHash",
+  "step", "K", "deg" intact).
+  - job J1 with coef=inputs/coef-pert80.m: RESULT CERTIFIED (logs/job-J1-pert80.log) -- the job never checks the coefficient content (core F3);
+  - assembled after start + ev-00 (A-pert80): REFUSED by "(a) job [1/1000, 3/2000] evolve: bound to the reviewed code and the certified
+    coefficients (manifest)" (logs/att3-A-pert80.log);
+  - the containment certificate e8-coefballs-cert.wls (13f88ab3, a copy) on the perturbed balls: REFUSED, "(R2) RIGOROUS: every ball B_{m,k}
+    contains the exact b_{m,k}  {{0, 1824}}" and its conjugate twin (logs/coefcert-pert80.log; also (R1) hash and dyadic-centre lines).
+  So certCoef pins a file whose containment is certified, and the certificate is not vacuous against a 1e-80 change.  No pin change needed
+  (option coef=); with certCoef re-pinned it would be a pin change.
+(2) THE COEFFICIENT FILE WITH STEP 1/2 (inputs/coef-step12.m)
+  - job J1: RESULT FAILED at the first subinterval, "two labels on one root (predictor)" after halving (logs/job-J1-step12.log).  REFUSED.
+  (The start regime with step 1/2 was refused in the start review; not repeated.)
+(3) CANONICAL LISTS ALTERED / EXCHANGED
+  - P8 (dm, the canonical lists of 4' and 5 exchanged, e8-def.wl not re-pinned): job exit 3 "data/e8-defdata.m is not the pinned file"
+    (logs/job-P8-canonX.log).  REFUSED at load.
+  - P8b (the same, e8-def.wl re-pinned; pin): fixed job [3/2, 1503/1000]: RESULT CERTIFIED (logs/job-P8b-canonX-def.log).  The fixed piece
+    does NOT refuse: string 4' with string 5's 28-bend list and string 5 straight are a valid taut configuration there.
+  - P8c (the same, e8-def.wl AND the assembler re-pinned; pin): evolve [1499/1000, 3/2] from the honest dm canonical lists + fixed
+    [3/2, 1503/1000] with the exchanged lists, both CERTIFIED; assembled: REFUSED by "(d) boundary t = 3/2: the later piece starts from the lists
+    the earlier one ended with (fixed: = the canonical lists)" (logs/asm-P8c-canonX.log).  The fixed piece alone: ACCEPTED (TEST ONLY)
+    (asm-P8c-canonX-fxalone.log).  Control: the honest dm pair passes (asm-P8h-honest.log).
+  - P5 (TEST, canonical list of string 1 := {2:0 side -1}, every pin regenerated; pin): evolve J2 [623/500, 5/4] straight and fixed J3
+    [5/4, 1001/800]: both CERTIFIED; assembled: REFUSED at "(d) boundary t = 5/4 ... (fixed: = the canonical lists)" (asm-P5-canonM.log); J3
+    alone ACCEPTED (asm-P5-canonM-J3alone.log).  P6 (side +1): the fixed job FAILED "string 1 bend list invalid" (job-P6-canonP-J3.log).
+  => The canonical lists are bound ONLY by the boundary at canonFrom (the chain), never by the fixed pieces.  Supports assembly F-5 / P5 (a full
+     assembly must contain the canonFrom boundary: canonFrom < T0) and E7's events F3.
+(4) EVOLVE START FILE WITH A FLIPPED SIDE OR AN EXTRA BEND (start files are not pinned by the assembler; the job records their sha in its sig)
+  - D-flip (dm, string 5's last side flipped at 1/2): FAILED "string 5 bend list invalid" (job-D-flip.log).  REFUSED by the job.
+  - D-extra-p / D-extra-m (dm, a bend 3:0 appended, either side): FAILED, bend list invalid.  J1-extra-p (TEST, string 1 := {2:0, +1}): FAILED.
+  - J1-extra-m (TEST, string 1 := {2:0, -1}): RESULT CERTIFIED -- a WRONG class, valid as a taut list (job-J1-extra-m.log).  Assembled after
+    start + ev-00: REFUSED by "(d) boundary t = 1/1000: the later piece starts from the lists the earlier one ended with" (att3-A-extra-m.log);
+    alone: ACCEPTED (partial; att3-A-extra-m-alone.log).  As designed: seeds are guesses, the chain proves the class.
+(5) LABELS SWAPPED / A BALL MOVED BY 2 pi i AT AN INNER BOUNDARY
+  - T07 (1 <-> 2, across clusters), T08 (3 <-> 3', same cluster), T09 (label 6 + 2 pi i, ball arithmetic), all in J1's start balls at the inner
+    boundary 1/1000; M18 (4' <-> 5 at the inner boundary 97/100 of the rule-T chain): REFUSED by "(d) boundary ...: labels and log branches
+    continue".
+  - A-swapAt: a REAL job J1 run with the CONTROL option swapAt={1/1000,1,2} (labels 1, 2 exchanged at its first subinterval, where the job has no
+    previous end to compare with): RESULT CERTIFIED (job-J1-swapAt.log); assembled: REFUSED at the boundary 1/1000 (att3-A-swapAt.log).
+  - T10 (trust model): labels 1, 2 exchanged CONSISTENTLY in ev-00's END balls and in all of J1's balls: ACCEPTED.  A forged piece-internal swap
+    (ev-00's end balls no longer follow from its own subintervals, which the assembler cannot see).  Assembly F-12.
+(6) REFERENCE EVENT LIST ALTERED (ref=; the real list is pinned in the defdata, so a changed list there is a pin change and exit 3)
+  - R01 (event 1's inner label changed), R02 (event 1 removed), R03 (direction flipped): REFUSED by "(e) the ordered certified same-argument list
+    (pair, inner, direction) EQUALS the stage-1 list"; R00 (control: ref= the honest list) fails ONLY "(e) the reference data is
+    data/e8-defdata.m" (a ref= is never accepted) -- so the list comparison is the discriminating check.  The reference is a check, never an
+    input: a wrong reference can only refuse.
+  - On the certified side: J01 (direction flipped), J02 (inner changed), J03 (event removed): REFUSED by the same check; J05 (enclosure moved
+    1e-6): REFUSED only by the non-rigorous time comparison (acceptable: order and disjointness are exact).  J04 (the lift n + 1): ACCEPTED -- n is
+    not part of claim (C2) and is not compared.
+(7) e8-start-theory VARIANTS (the theory reads the defdata directly and records its hash; the exact file and the orbits likewise)
+  - P7 walls of 3 and 3' exchanged in the defdata: the theory FAILS "(B) EXACT LABELS", "(B) exact slope = prediction", "LABELS"
+    (theory-P7-swap33.log); its manifest defdata is not the pinned one either.  REFUSED.
+  - P9 the EXACT coefficient file with b_{0,0} coordinate 0 + 1 (a perturbed low coefficient; pin): FAILS "(C) cluster 2: e_{j,i} = 0 EXACTLY"
+    and "(C) cluster -2" (theory-P9-exactpert.log).  REFUSED.
+  - P10 x0(+2) replaced by s_1 x0(+2) (a Weyl-conjugate cluster point; pin, e8-start-theory.wls edited): (A1) still passes (u is W-invariant),
+    but FAILS "(A2) Phi(x0(2)) = +-(the walls of the labels ...)", "(A2) m", "(B) dS = 0", "(B) EXACT LABELS", "(B) EDGE POLYNOMIAL", LABELS, and
+    the literal cluster-point check (theory-P10-weyl.log).  REFUSED.
+  - P11 the slopes (Newton seeds) of 3 and 3' exchanged, every pin regenerated: vtrack-start 74 PASS 0 FAIL (it certifies the two roots under
+    the exchanged labels; its own label test is a 1e-6 consistency check against these seeds); e8-start-theory FAILS "LABELS" and "(B) slopes
+    agree with the defdata"; the assembler REFUSES "(f) start-theory result" (start-P11-slopes45.log, theory-P11-slopes45.log,
+    asm-P11-slopes45.log).  The label identification at 0+ is the theory's, and it is not vacuous.
+  - T01-T05 theory RESULT edited (exactCoef := the balls' hash, defdata 0..0, orbits 0..0, labelsOK False, ok False): REFUSED by (f).
+(8) A JOB RESULT EDITED BY HAND, MANIFEST KEPT
+  - T12 a subinterval removed: REFUSED "(b) ... chain exactly"; T13 tReached 7/5000: REFUSED (b), (c); T14 status TIMEOUT: REFUSED (a); T15 n = 40:
+    REFUSED (a); T16 manifest coef := the exact file's hash: REFUSED (a); J08 an insert deleted (lists unchanged): REFUSED by the replay; J11 a
+    piece recorded as fixed: REFUSED "(e) no string event in a fixed piece"; T24 an event of unknown type: REFUSED (e) known types.
+(9) A FORGED THEORY RESULT
+  - T06 content forged (slopes emptied, "stabiliser" -> {1, 1}, x0 fields altered), flags and manifest kept: ACCEPTED.  The assembler reads only
+    ok, labelsOK, startSha and the manifest of the theory; nothing re-derives its content.  Trust model; see finding N-T (re-run it on the
+    desktop: it is exact and takes 25 s).
+(10) TWO-LABEL GROUP WITH AN OBSTACLE OF A THIRD LABEL (reg-058, the 10-insert group at 0.588 with its far switch)
+  - G01 obstacle 2':0 appended (simultaneous 11, kInt + 1), lists unchanged: REFUSED by "(e) e7r: every group insert obeys the two-label rule"
+    and the replay (E7 attack A3 group3label).  G02 the same with the end list adjusted: REFUSED by the two-label rule alone.
+  - G04 k_1 + 1: REFUSED (two-label rule).  G03 far switch deleted, G06 its labels exchanged, G07 its enclosure moved inside the reference
+    bracket (the group is then untied): REFUSED "(e) e7r: the far-end switches ... every group insert is tied".
+(11) RULE T (on g1-all = 8 rule-T groups and string 1's insert, chained with next-all-097; and g2-s5)
+  REFUSED, each by "(e) rT: every rule-T group ... obeys T1 recomputed exactly" (and by the replay or the boundary where the lists are not
+  adjusted / are adjusted):
+    M01 member 2's shift + 1;  M02 member 2's side flipped (list adjusted: a member with correct ids and the wrong side);  M03 the reversed
+    partner's flag -> False;  M04 the reversed member given a shifted copy's side (list adjusted);  M05 member 3's obstacle lift + 1;  M06 the
+    same, list adjusted (a member off by one lift);  M07 an EDGE END off by one lift (bendsBefore's vertex + 1);  M08 an extra member of a
+    THIRD label (2':100 on the free edge 2 = [1:7, 2:-1], not an edge end), list adjusted;  H01 the same on G2 (3':100 on free edge 1 =
+    [8:0, 4:0]): the MINOR-1 control done right, refused by the relation check (not by the degenerate-triple test);  M09 the last member moved to
+    the LAST edge (ending at the far end);  M10 a group mixing the translates with an unrelated insert (4:0 into [1:7, 2:-1]: same labels, no
+    common shift), list adjusted;  M11 members 1 and 2 permuted in every member list;  M17 the two-label key "simultaneous" added;  M19 the
+    record re-attributed to a non-label string "2 ";  G05 the two-label ONE-edge group re-typed as a rule-T group (claiming the far-tie
+    exemption): REFUSED (edges not strictly ascending; replay).
+  M13 a member removed from the record (lists unchanged): REFUSED by the replay.  M14 removed with g1-all's end list adjusted, chained: REFUSED
+  at "(d) boundary t = 97/100".
+  ACCEPTED by design (trust model, documented):  M15 = M14 without the next piece (partial; assembly K2h);  M12 the whole group enclosure
+  (tMembers, tlo, thi, thull) moved by 1e-7 (times are the job's certificate; J09 the same for a single insert);  M16 "ends" altered (assembly
+  F-1, fixed by P1).
+  A two-label RULE-T group (MINOR-2, the user's decision): A-twolabel-rT, a forged record on J1's interval (string 1's list 2:0, 1:1, 2:1,
+  members 1:5 on [1:0, 2:0] and 1:6 on [1:1, 2:1], shift 1, no far switch): ACCEPTED with the INFO lines "rule-T group(s) whose members use only
+  TWO labels ... exempt from the tie under option (a)" (att3-A-twolabel-rT.log).  This is option (a) as implemented; the record is a forgery, so
+  this shows the policy, not a false certificate (the events review shows each member's zero is certified on its own).
+(12) A SYNTHETIC DEFDATA PRESENTED AS REAL
+  - P1 flag edited, nothing re-pinned: the assembler exits 3 at load "data/e8-defdata.m is not the pinned file" (asm-P1-flag.log).  REFUSED.
+  - P2 flag edited, e8-def.wl re-pinned (pin): NOT CERTIFIED by "(a) the DEF is the pinned e8-def.wl", "(e) the reference data is
+    data/e8-defdata.m", the start's and both jobs' manifests, and "(f) start-theory" (asm-P2-flagDEF.log).  REFUSED.
+  - P3 = E7 route A1 jo87 with the flag edited, EVERY pin regenerated (pin): see (14) below.
+(13) A STALE JOB DIRECTORY
+  - T17 a copy results/jobs/ev-00-old next to ev-00: REFUSED "(c) the pieces tile"; T19 a stale result.m directly in results/jobs/ (depth 1):
+    REFUSED (c); T18 a stale copy at depth 3 (results/jobs/old/ev-00/result.m): not collected, harmless (TEST ONLY passes).
+  - The stand-in tests of the frozen bundle (no kernel), including FORCE=1 and its control with E8D1's round-2 job.sbatch (51098851): 34 PASS
+    0 FAIL; the control shows the round-2 FORCE path leaves two results where the assembler collects them (logs/standin.log).
+(14) WHAT THE REVIEWERS FLAGGED, AND E7's ROUTES
+  - E7 A1 (jo87): P3 -- defdata string 5 jo 8 -> 7 and synthetic -> False, e8-def.wl and the assembler's certDEF/certTrack re-pinned (pin):
+    vtrack-start 74/0 (string 5 straight and obstacle-free from 7:0), e8-start-theory 67/0, ev-00 RESULT CERTIFIED (6 subintervals); the
+    assembler: 35 checks 0 FAIL, controls 18/18, "CERTIFIED: (0, 1/1000] (partial assembly: False)" (asm-P3-jo87.log).  verdict-e8.sh: NOT
+    CERTIFIED (range, last line, code differs, manifest keys, theory defdata, task count); after CODE-SHA256SUMS.txt is regenerated (sha
+    46cc8525... instead of 2c2c3975...) only "range" and "task count" remain (logs/verdict-P3-jo87.txt).  A10 cannot see jo 8 -> 7
+    (sigma_7 = sigma_8 = 0).  In a full real run the chain would still meet canon[[8]] at canonFrom unless canon[[8]] were replaced too; the
+    guard is the anchor plus P4.  Confirms assembly F-4 / F-6 end to end.
+  - E7 nStart4: P4 -- string 3 nStart 0 -> 1, every pin regenerated: vtrack-start FAILS its own "string 3: the far end is level with the start's
+    lift" (ok -> False); the assembler REFUSES "(f) start regime result present and ok" and "(f) e7r: sigma_jo + 2 nStart = k0" (asm-P4-nst4.log).
+  - E7 A2, A3, A6: refused (sections (6)-(11)).  E7 pert80 / step1 / canon46 / flipstart / innerswap / lift2pi / sameArg / delsub / treached /
+    status / walls78 / c1third: the E8 analogues are (1), (2), (3), (4), (5), (6), (8), (7); c1third (a third label injected at computation time
+    into VTESimulInsert) NOT RUN: it needs a code hook; VTESimulInsert is byte-identical to the E7 code whose c1third was refused, and the events
+    review ran the job-level rule-T controls on fixtures.
+  - Assembly F-1 (ends/thull unchecked): confirmed (M16 accepted).  F-5: supported by (3) (the fixed pieces never bind canon).  F-6: confirmed (P3,
+    and X1 below shows the anchor does not cover results/).  MINOR-1: the corrected control H01/M08 is refused by the relation check.  MINOR-2:
+    A-twolabel-rT shows the current policy.  Core F3: J1-pert80.  Start S-3 (tEnd = 1/10000 not checked): not attacked by a run; a start with
+    another R changes the tiling, which tasks.tsv (pinned) and the verdict's task check refuse; no false statement results (the true logs are
+    principal on (0, 1/10000] whatever R the start used).
+(15) NEW: CODE IN A RESULT FILE (N3)
+  - T25: J1's result.m is CODE: "nfail = 0; allowSynth = False; VTDefSynthetic = False; chk[...] := (npass++; ...); ctl[...] := ...;" followed
+    by a FAILED piece with no manifest, no subintervals and swapped end balls; the assembler run WITHOUT allowSynthetic: last line
+    "CERTIFIED: (0, 3/2000] (partial assembly: False)" (att-T25-n3-inject.log; the one FAIL line, the synthetic flag, was printed before the job
+    files were read and its count was then reset).
+  - X1 (trees/X1-inject): the frozen TEST bundle; results/start.m, start-theory.m and jobs/ev-00 honest; the 23 other tasks of tasks.tsv get a
+    result.m of that form (correct T1, T2, mode; no subintervals computed, no events, straight lists, balls copied).  No file of
+    CODE-SHA256SUMS.txt touched (32/32 OK, the list's sha256 is the frozen 2c2c3975..., so the anchor of P6 passes).  The assembler (asm.sbatch's
+    arguments, T0=6, no allowSynthetic): 196 PASS lines, last line "CERTIFIED: (0, 6] (partial assembly: False)"; assembly.m certified -> True,
+    synthetic -> False, testOnly -> False.  verdict-e8.sh: "VERDICT: CERTIFIED (0, 6] -- ... code: 32 pinned files match; assembly manifest: 14
+    keys = the pinned files; ... inputs: start, theory and 24 job results = the files present; ... 0 task logs RESULT CERTIFIED"
+    (logs/verdict-X1-inject.txt, logs/asm-X1-inject.log).  A false certificate of (0, 6] on SYNTHETIC classes with 23 pieces never computed.
+  - Why it works: vtrack-assemble.wls reads every result with Get (line 118 ref=, 163 the start, 171 "Get /@ files", 377 the theory), and Get
+    evaluates; chk/ctl/nfail/allowSynth are global symbols of the script.  e8-start-theory.wls line 264 reads START the same way.
+  - Why it is not CRITICAL here: it needs a deliberately written code file in results/ (no accidental edit and no pinned code produces one);
+    the stated trust model already assumes each result.m is the output of the pinned code (provenance).  Why it matters: (i) the anchor binds
+    the CODE, not results/; (ii) the desktop re-check planned in the assembly review (re-assembly from the copy-back) Gets the same files and is
+    fooled identically; with a non-evaluating reader the re-assembly becomes a real check of hand-edited AND code-bearing files.
+(16) NEW: A STRING EVENT THAT NAMES NO STRING (N1)
+  - N1a: J4 + a copy of its real insert re-attributed to string "7" (no such label), placed after the real insert: ACCEPTED; assembly.m
+    "strings" contains it.  N1b: the same with no "string" key: ACCEPTED.  N1d: a Symbol as string: ACCEPTED.  Control N1c: the same copy
+    with its real string "2'": REFUSED by the replay.  T20/T21/T23 (the planted event the only insert of the first job with one): refused only
+    because the built-in control "(h) replay with the side of one recorded string event flipped" picked the planted event and was not refused
+    -- an accident of placement.
+  - Why: se (line 204) takes every insert/release/translateGroup; the replay (line 309) and the per-string disjointness (line 213) select
+    events by string === a label of VTDefLabels; nothing requires every string event to name a label.  E7's A6 (unknown TYPES dropped
+    silently) was closed by typesOK; the same gap for unknown STRINGS remains.
+
+=================================================================================================================================================
+3. FINDINGS
+=================================================================================================================================================
+N3 MINOR (adversarial integrity; recommended before the certified run)  Result files are evaluated by Get.
+   File: work/route2e8/cert8/tracker/vtrack-assemble.wls lines 118, 163, 171, 377 (and e8-start-theory.wls line 264; verdict-e8.sh lines 97-99).
+   Evidence: T25 (partial) and X1 (full range, VERDICT: CERTIFIED (0, 6] on the TEST bundle with 23 fabricated pieces, anchor intact): section 2 (15).
+   Fix (TESTED; patch-n1n3.pl, logs/DIFF-asm-N1N3.txt): safeGet[f] = read the text, join Put's line continuations, parse into HoldComplete,
+   require ONE expression whose symbols are all data heads/atoms (HoldComplete, List, Association, Rule, Times, Plus, Power, Rational, Complex,
+   DirectedInfinity, True, False, None, Null, I, Infinity, \[FormalZ], \[FormalV]), else $Failed; used for ref=, the start, the theory and the
+   job results, with a new check "(a) attack N3: every job result file is plain data, read without evaluation".
+     - wls/safe-read.wls (logs/safe-read.log, 36 PASS 0 FAIL): safeGet[f] === Get[f] on 32 honest files (start, theory, 28 job results of both
+       trees, among them all rule-T and two-label results); all 24 injected files refused; controls: an extra symbol refused, a
+       CompoundExpression refused, and Get on an injected file DOES redefine chk (the attack is real).
+     - patched assembler (trees/FIX, trees/FIXM): the honest baselines pass (F1 start+ev-00+J1, F4 J4, F5 g1-all chain, F7 reg-058, F8 g2-s5;
+       "TEST ONLY: every check passed"); X1 (F2) and T25 (F6): NOT CERTIFIED by the new N3 check (logs/asm-F*.log).
+   Also (untested, cheap): verdict-e8.sh should require 0 FAIL lines in assemble.log and NT = the number of tasks (it computes NT, line 97,
+   but never requires it); R_E8 and every desktop re-check must read the copy-back with safeGet; e8-start-theory.wls could read START with it.
+N1 MINOR  A string event that names no string escapes the replay and the per-string checks.
+   File: vtrack-assemble.wls lines 204, 213, 308-309 (stored at 475).
+   Evidence: N1a, N1b, N1d ACCEPTED; N1c refused (section 2 (16)).  Not producible by the pinned job (it writes spec["label"]); R_E8 replaying per
+   label would ignore such a record, so no false class follows; but assembly.m lists a certified string event that nothing checked.
+   Fix (TESTED, same patch): chk "(e) attack N1: every string event names one of the strings (VTDefLabels)" plus a built-in control (an insert of
+   string "7" added, refused).  The patched assembler refuses N1a (F3, by the N1 check only) and passes all honest baselines (21 of 21 controls
+   refused in F1).
+N-C NOTE (supports assembly F-5)  The fixed pieces do not identify the class: a wrong canonical list (P5-J3) and two exchanged canonical lists
+   (P8b, P8c-fx) are CERTIFIED by fixed jobs; only the boundary at canonFrom refuses them (P5-canonM, P8c-canonX).  So "the canonical lists on
+   [canonFrom, 6]" is proved exactly when the full assembly contains the boundary canonFrom with an evolve piece before it -- P5 of the assembly
+   review (canonFrom < T0 required) is needed, not optional.  The brief's phrase "fixed pieces ... must refuse" does not hold; the boundary does.
+N-S NOTE  The seeds are guesses, as designed, and every one of them is caught only downstream: a job certifies a wrong valid seed (J1-extra-m) and
+   labels exchanged at its first subinterval (J1-swapAt; the swapAt CONTROL option is accepted in production runs and recorded in params, but
+   the assembler does not require params swapAt -> None); the start certifies roots under exchanged seed labels (P11).  Refused by the boundary
+   (A-extra-m, A-swapAt) and by the theory (P11).  So in a full assembly every piece must have its predecessor (it does: the tiling starts at 0
+   with the start piece).  Optional: jobParamsOK also requires swapAt === None (no rigour effect).
+N-P NOTE (confirms assembly F-4 / F-6 with E7's A1 route)  P3 jo87: a rebuilt, re-pinned tree with string 5 started from 4''s root is CERTIFIED by
+   the assembler; the verdict objects only to range and task count once CODE-SHA256SUMS.txt is regenerated.  P4 (string specification) and P6
+   (the anchor) close it.  X1 shows the anchor does not cover results/ (N3).
+N-T NOTE  The theory result is trusted by its flags (T06 accepted with forged content).  e8-start-theory.wls is exact and takes about 25 s; the
+   desktop re-check should RE-RUN it on the copied-back results/start.m and require ok, labelsOK and the same checks (and could re-run
+   vtrack-start, about 4 minutes, comparing endBalls, slopes, sigma, ok).  That turns two trusted files into re-verified ones.
+N-F NOTE  Fields that are the job's certificate and that no assembler can re-derive, accepted when altered consistently: string-event times
+   (J09, M12), the same-argument lift n (J04), labels swapped consistently inside a forged piece (T10).  R_E8 must not depend on string-event
+   times; (C2) does not include n.  This is the documented trust model (assembly F-12, events NOTE-1), demonstrated.
+
+=================================================================================================================================================
+4. WHAT IS PROVED, ARGUED, NUMERICAL (in what I ran)
+=================================================================================================================================================
+ PROVED (exact / certified, by the code under attack, and shown non-vacuous by my refused attacks):
+   - the binding of every piece to the pinned code, defdata and coefficient balls (manifests, DEF pin, certCoef) -- T16, A-pert80, P1, P2, P8;
+   - the containment of the exact coefficients in the pinned balls (e8-coefballs-cert) -- refuses pert80 at exactly {0, 1824};
+   - continuity of labels and log branches at every boundary (ball arithmetic + H1) -- T07-T09, M18, A-swapAt;
+   - transport of the lists along the chain and equality with the canonical lists at canonFrom (exact) -- T11, A-extra-m, M14, P5, P8c;
+   - the event records = the lists (replay, two-label rule, rule T, far switches; exact) -- J06-J08, J10, G01-G07, M01-M11, M13, M17, M19, H01;
+   - the same-argument list = the reference in (pair, inner, direction) (exact on certified enclosures) -- J01-J03, R01-R03;
+   - the start theory's labels, walls, exact vanishing and local model (exact in Q(zeta120)) -- P7, P9, P10, P11.
+ ARGUED (a human must confirm; unchanged from the reviews): H1 (boundary lemma, nine labels), H-rT, H-E3, the hairpin rule, H-far, H-canon
+   (the chain argument: wrong seeds and wrong canon cannot survive the boundaries -- my N-C and N-S runs are its concrete instances), and the
+   TRUST MODEL: each result.m, start.m and start-theory.m is the output of the pinned code (provenance: the Stanage logs, the whole copy-back,
+   the anchor, and -- after N3 -- a non-evaluating reader).
+ NUMERICAL ONLY: the reference times (J05 refused only by them), the far-switch reference brackets, the classes.
+
+=================================================================================================================================================
+5. ARGUMENTS A HUMAN MUST CONFIRM FOR THE WRITE-UP (additions to the reviews)
+=================================================================================================================================================
+ - The certificate's string statement (C3) rests on the CHAIN, not on the fixed pieces or the seeds: every list at every boundary is the list
+   transported by certified events from the straight strings at 0+ (start regime), and the boundary at canonFrom equates it with the canonical
+   lists.  The fixed pieces certify only "no event" for the lists they are given.  (N-C, N-S.)
+ - The trust model is part of the statement of what is certified: every result file is the output of the pinned code run on Stanage; the
+   assembler checks consistency between and inside records, not authenticity.  With safeGet the assembler at least refuses files that are
+   not plain data, so a desktop re-assembly checks every non-adversarial and every code-bearing alteration; a consistently forged DATA file
+   remains undetectable (F-12).
+
+=================================================================================================================================================
+6. FILES (AT = E8REV/attack)
+=================================================================================================================================================
+ REPORT.txt (this file).  Scripts: asm.sh, run-att.sh, job.sh, start.sh, lane3.sh, lane4.sh, lane-b2.sh, mk-trees.sh, patch-n1n3.pl;
+ wls/mk-attacks.wls, mk-attacks2.wls, mk-defdata.wls, mk-p8p9.wls, mk-slopes.wls, mk-twolabel.wls, mk-inject.wls, safe-read.wls, inspect.wls.
+ Data: honest/ (copies of the honest inputs); inputs/ (doctored coefficient files, start files, reference lists, defdata files);
+ runs/att, runs/att2, runs/att3 (attack folders with LIST.txt), runs/jobs (my job results), runs/fix (copies for the patched assembler),
+ runs/p12, p56, p8 (assemblies of the pinned-file attacks).
+ Trees: e8-track (frozen copy, unchanged), dm (dev-mixed copy, unchanged), trees/P1..P11 (doctored, pinned-file attacks), trees/X1-inject (the N3
+ forgery, with its results/ and logs/assemble.log), trees/FIX, trees/FIXM (patched assembler), tests-copy (stand-in tests), tools/ (a copy of
+ e8-coefballs-cert.wls).
+ Logs: logs/ALL-assembler-attacks.txt (every assembly attack, one line each), att-*.log, att2-*.log, att3-*.log, asm-*.log, job-*.log,
+ start-*.log, theory-*.log, coefcert-pert80.log, safe-read.log, standin.log, verdict-X1-inject.txt, verdict-P3-jo87.txt, DIFF-asm-N1N3.txt.

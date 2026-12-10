@@ -1,0 +1,461 @@
+M6-ASM REPORT -- E7 (G = 2O, binary octahedral), IRITANI FORM, WORKFLOW 6: THE ASSEMBLY OF THE MAIN THEOREM
+(the E7 analogue of thm:E6Imain: U_K = M_K and the symplecticity of U)                                agent m6-asm, 8 Oct 2026
+==========================================================================================================================================
+Folder: E7M6/m6-asm = <scratch>/scratchpad/e7lr6/m6-asm
+PROJECT = G:/My Drive/Projects/TypeECRC was only read; nothing was written, moved or deleted there.  The only program run under it is the
+runner work/e6i/run-wl-par.sh (limit <= 540 s, one kernel at a time; the longest run took 21 s).
+Notation as the E6 model (work/writeup/parts/sec16-*.tex) with the E7 data: nu = the equivariant parameter, hbar = 2 nu/z, q = e^{pi i hbar};
+in the proofs nu = 1 and hbar = h = 2/z (rmk:E6Ihomog); the machine checks keep nu symbolic.  Suggested labels for the write-up are given
+in brackets, e.g. [lem:E7Iconn].
+
+==========================================================================================================================================
+0. SUMMARY (VERDICT: DONE; the assembly has no open step of its own; the inherited inputs are listed in section 7)
+==========================================================================================================================================
+(1) LEMMA E7-CONN [lem:E7Iconn] (section 2), proved by hand: for EVERY hbar in Omega = {Re hbar < 0} minus P_J, P_J = (Z/2 u Z/3) minus {0},
+    the large-radius matrix A^{-1} is invertible, U := A B is the unique matrix with J^Z = U(J^X) on the tube W, it does not depend on the
+    eight solutions used, and it is holomorphic on Omega.  There is NO exceptional set from B: det B != 0 on all of {Re hbar < 0}
+    (m6-B Prop. B(iii): det B = -sqrt2 q^25 Gamma(rho)^2 prod_c Gamma(rho+f1(c)) Gamma(rho+f2(c))/(1152 z Gamma(-hbar)^8), rho = -hbar/2).
+(2) THEOREM E7-MAIN [thm:E7Imain] (i) (sections 3, 4): U_K = M_K as meromorphic functions on Omega, hence identically (an entire function,
+    a Laurent polynomial in q); U Gamma_X ch_X = Gamma_Z ch_Z M_K; U_K in GL_8(Z[q, 1/q]), det U_K = -q^43; U continues meromorphically to
+    hbar in C^x; every Gamma, digamma and trigonometric function of nu/z cancels in U_K.  Proof: Steps 1-6 of sec16-10 with the E7 inputs.
+    The reduction (Step 2) holds on Omega' := Omega minus the odd quarters {-(2n+1)/4}, the only points of Omega where a framing matrix is
+    singular; Steps 3-5 are Theorem E7-IDENT of LR7D5/w5-ident (A^{-1} = R(q) M(hbar) = A^{-1}_K on all of Omega).  NO labelling hypothesis.
+(3) COROLLARY E7-SYMPL [cor:E7Isympl] = Theorem E7-MAIN (ii) (section 5): U(-z)^T eta_Z U(z) = eta_X identically in z in C^x, from the two
+    framing isometries and the McKay isometry (m6-K K-FR, K-MCKAY).
+(4) REMARKS (sections 6-8): the labelling [rmk:E7Ilabelling] (one labelling; the identification of the curves is forced, not a convention);
+    the inputs with their kinds [rmk:E7Iinputs]; the scope [rmk:E7Iscope].
+(5) MACHINE CHECK OF THE ASSEMBLED STATEMENT (section 9; own reducer and own field, independent of m6-K's two routes):
+      asm-a.wls (EXACT), final log logs/asm-a.log: 97 PASS lines = 71 checks + 26 controls, 0 FAIL, ALL CHECKS PASSED, 21 s.  Highlights:
+       - the large-radius output composed with the two ends: (R M) Gamma_Z ch_Z M_K = B Gamma_X ch_X in all 64 entries, with R from the
+         certified run (rE7/data/e7-R.m), M the bookkeeping matrix (d12.m), B m6-B's closed form, M_K the exact matrix of LR7/p2;
+       - U_K COMPUTED from the exact objects: V := ((R M) Gamma_Z ch_Z)^{-1} (B Gamma_X ch_X) = P^{-1} Q with P, Q in GL_8(Q(q)) (the common
+         factor F = pi^2/(z Gamma(-hbar)) cancels), solved exactly over Q(q): V = M_K in 64/64 entries; V in GL_8(Z[q, 1/q]), det V = -q^43;
+       - symplecticity of the assembled U, exactly: Y(-z)^T eta_Z Y(z) = Gamma_X(-z) eta_X Gamma_X(z) for Y = Gamma_Z ch_Z V ch_X^{-1}; the two
+         framing isometries; the McKay isometry for the computed V;
+       - m6-B's det B and m6-K's det A^{-1}_K against the reduced matrices; the exceptional sets (S_X, the odd quarters, P_J); the labelling
+         facts; the audit of 82 final logs of the chain and of workflow 6, and CERT's verdict.
+      asm-b.wls (NUMERICAL SANITY, not used), final log logs/asm-b.log: 22 PASS lines = 18 checks + 4 controls, 0 FAIL: U = A B against
+       Gamma_Z ch_Z M_K (Gamma_X ch_X)^{-1}, U_K = M_K and symplecticity at three points of Omega to 75-80 digits; at the odd quarter -1/4,
+       where both framings have poles of size 1e19 at distance 1e-20, U = A B is finite and the factorised form agrees with it to 4e-19.
+    One failed development run (asm-a run 1, one check): an incompleteness of my reducer's sine pairing, diagnosed and fixed; no check weakened
+    (section 9.3).
+
+==========================================================================================================================================
+1. SETTING (the E7 analogue of ssec:E6Iframe; every item is quoted from the input it names)
+==========================================================================================================================================
+1.1 The orbifold.  X = [C^2/2O], |2O| = 48.  H(X) := H_orb,C*(X) (x) C(nu) with the sector basis  [eq:E7Ibases]
+       (1_0, 1_[-1], 1_[4], 1_[3], 1_[6], 1_[8], 1_[8'], 1_[4'])
+    (the classes in the order of scripts/data/e7/e7-group-data.m), age fractions (f1, f2) = (1/2,1/2), (1/4,3/4), (1/3,2/3), (1/6,5/6),
+    (1/8,7/8), (3/8,5/8), (1/4,3/4); f1 + f2 = 1, so every twisted sector has age 1 and rmk:E6Ihomog applies verbatim (statements at
+    lambda = nu are those at lambda = 1 with z replaced by z/nu).  Every class of 2O is self-inverse, so the Chen-Ruan pairing is DIAGONAL:
+       eta_X = diag(1/(48 nu^2), 1/48, 1/8, 1/6, 1/6, 1/8, 1/8, 1/4)   (eta_X(1_c, 1_c) = 1/|C(g_c)|, |C(g_c)| = 48, 8, 6, 6, 8, 8, 4).
+    J^X = sum_c J^X_c 1_c, the C*-equivariant J-function on the twisted span (tau_0 = 0).  By eq:twistedidentification and Tseng's theorem
+    J^X = J^tw, and by thm:E7main (main_E_backup.tex line 7125) with rmk:E6Ihomog, J^tw = J^OP: the J^X_c are the solutions of eq:QDEtau
+    (constants C^0_gk = 48 eta_gk, C^m_gk of eq:E6cres with |G| = 48, at lambda = nu) with the 1-jets  [eq:E7IJX]
+       J^X_0(0) = z,  d_g J^X_0(0) = 0,  J^X_c(0) = 0,  d_g J^X_c(0) = delta_gc   (g, c twisted).
+1.2 The resolution (LR7/p3 Lemma P3.1 = LR7/p2 Lemma A, by hand).  Z the minimal resolution, chain E1-E2-E3-E4-E5-E6 with E7 on the
+    trivalent E3, marks (2,3,4,3,2,1,2).  C := E3 is fixed pointwise, N_C = O(-2) of weight 2 nu; six isolated fixed points with tangent
+    weights/nu (a1, a2) = (-2j, 2j+2):  E2&E1 = E2 n E1 (-2, 4), p1 in E1 (-4, 6), E4&E5 (-2, 4), E5&E6 (-4, 6), p6 in E6 (-6, 8),
+    p7 in E7 (-2, 4)  (j = 1, 2, 1, 2, 3, 1).  H(Z) := H_C*(Z) (x) C(nu) with the localised basis
+       (P_{E2&E1}, P_{p1}, P_{E4&E5}, P_{E5&E6}, P_{p6}, P_{p7}, 1_C, omega_C),
+    eta_Z = diag(-1/8, -1/24, -1/8, -1/24, -1/48, -1/8)/nu^2 (+) [[1/(2 nu^2), 1/(2 nu)], [1/(2 nu), 0]].  J^Z: eq:E6IJZdef with the E7 data,
+    tau'_X = -sum_k <alpha_k, X> phi_k, int_{E_j} phi_k = delta_jk (LR7/p3 section 4); leading terms J_e = z kappa_e^h, J_omega = -x_3 kappa_C^h
+    with levels (103, 105, 104, 110, 122, 107; 102, 102) (LR7/p3 section 5).
+1.3 The path and the solution spaces (LR7/p1 section 4; LR7D4/d12 Prop. D2).  X(t) = xi + t d, <alpha_j, xi> = -2 pi i marks_j/48,
+    <alpha_j, d> = (1,1,1,2,3,4,5); 1 <= m_beta <= 47 and <beta, d> >= 1 for all 63 positive roots, so the path meets no wall and
+    |Q_beta(X(t))| -> 0.  W := {X(t) + Y : t >= 0, |<beta, Y>| < 2 pi/48 for all beta > 0}: open, convex, wall-free, containing a
+    neighbourhood of xi (D2(a)).  V_W(hbar) := holomorphic solutions of eq:QDEtau on W; dim V_W(hbar) = 8 and Phi -> (Phi/z, dPhi)(X) is an
+    isomorphism onto C^8 for each X in W and hbar != 0 (D2(a); flatness: potentiality, commutativity, associativity -- cited [MR2411404]
+    AND machine-proved, d12-a S2).
+       P_J = (Z/2 u Z/3) minus {0}  (the resonance set, LR7/p3 Lemma P3.2(d)),   Omega := {Re hbar < 0} minus P_J,
+    a connected open set; P_J n {Re hbar < 0} = (Z/2 u Z/3)_{<0}, max = -1/3.
+1.4 The ray periods (Part B; LR7/p1).  Rays r = (k, m) in the order (4,0), (4,3), (6,0), (6,6), (6,9), (4,4), (4,1), (4,2): mu = e^{pi i m/k} e^u
+    on the component C_k: Lambda = mu^k + mu^-k of eq:E7P0, along Part B's path (-oo, -r_k] + the upper half-circle |u| = r_k + [r_k, oo),
+    r_k = 6/(5k), with the branch Lambda^hbar := e^{pi i hbar m} exp(hbar Log((-1)^m Lambda)) on the certified sheet of LR7/p1 Lemma P1(a);
+    Pi_r(tau) := int Lambda(u; tau)^hbar du.  (All eight rays are detoured: six at a vertical line of the orbifold-point curve, (4,1) and
+    (4,3) at a collision of C_4 with C_12.)
+1.5 [def:E7IU] The matrices.  For Re hbar < 0:
+    (i)   B: B_{r,0} := Pi_r(0)/z, B_{r,c} := d Pi_r/d tau_c (0)  (rows the rays, columns the sector basis);
+    (ii)  for hbar in Omega, A^{-1}: Pi_r = sum_e (A^{-1})_{re} J^Z_e on W (exists and is unique since the J^Z_e form a basis, D2(b),(d));
+    (iii) for hbar in Omega, U := A B with A := (A^{-1})^{-1} (A^{-1} is invertible by Lemma E7-CONN), the matrix of 1_c -> sum_e U_ec e.
+1.6 The closed forms used.
+    B (m6-B Prop. B(ii)): B = Gamma(-hbar)^{-1} D_q D_k Xi G, D_q = diag(q^m) = diag(1, q^3, 1, q^6, q^9, q^4, q, q^2), D_k = diag(1/(2k)),
+      G = diag(Gamma(rho)^2/z, (Gamma(rho + f1(c)) Gamma(rho + f2(c)))_c), Xi CONSTANT with rows (1, -w^[k,m]), w^[k,m]_c = (-1)^m iota^(k)_c(e^{pi i m/k}),
+      entries in Z[sqrt2]; det Xi = -49152 sqrt2.
+    The framings (eq:E6Iframings with the E7 data; work/eki/data/e7lg-frame.m, rebuilt exactly by m6-K):
+      Gamma_X = diag(Gamma(1 + nu/z)^2, (Gamma(f1(c) + nu/z) Gamma(f2(c) + nu/z)/z)_c),  (ch_X)_{c,rho} = chi_rho(g_c^-1) = chi_rho(g_c) (real);
+      Gamma_Z = diag((Gamma(1 + a1(p) nu/z) Gamma(1 + a2(p) nu/z))_p) (+) Gamma(1 + hbar) [[1, 0], [-(2/z) H_hbar, 1]] on (1_C, omega_C),
+      H_x = psi(1 + x) + gamma;  ch_Z: (ch_Z)_{P_p, O(phi_k)} = q^{-(lambda_p)_k}, (ch_Z)_{1_C, O(phi_k)} = q^{-(lambda_C)_k},
+      (ch_Z)_{omega_C, O(phi_k)} = (2 pi i/z) delta_k3 q^-24; the column O_Z is 1 at the points and at 1_C, 0 at omega_C.
+      K-bases: K_C*(X): O_rho = O_{C^2} (x) rho, rho in (1, 1', 2, 2', 2'', 3, 3', 4); K_C*(Z): (O(phi_1), ..., O(phi_7), O_Z).
+      [eq:E7IUKdef]   U_K := ch_Z^{-1} Gamma_Z^{-1} U Gamma_X ch_X.
+    The McKay matrix [eq:E7Imckay] (LR7/p2, exact clusters over Q(zeta_8); = the candidate of eklg-mkformula.wls, = the F_p result):
+      M_K := the matrix of O_rho -> [R_{rho^*}] = [R_rho] (rho^* = rho for 2O):
+        O_1 -> O_Z,  O_1' -> O(phi_6),  O_2 -> q O(phi_1) + q^-1 O_Z,  O_2' -> q^5 O(phi_5) + q^-5 O_Z,  O_2'' -> q^4 O(phi_7) + q^-4 O_Z,
+        O_3 -> q^8 O(phi_2) + (q^-2 + q^-6) O_Z,  O_3' -> q^10 O(phi_4) + (q^-4 + q^-6) O_Z,  O_4 -> q^15 O(phi_3) + (q^-3 + q^-5 + q^-7) O_Z;
+      M_K in GL_8(Z[q, 1/q]), det M_K = -q^43 (the rows O(phi_1), ..., O(phi_7) have one entry each, q, q^8, q^15, q^10, q^5, 1, q^4 in the
+      columns 2, 3, 4, 3', 2', 1', 2''; with the entry 1 of the row O_Z in the column 1 the row-to-column permutation is (1 3 8)(2 6)(4 7 5),
+      odd, and the exponents add up to 43; m6-K K-MK).  The nodes E1..E7 carry the characters 2, 3, 4, 3', 2', 1', 2'' (nodeChar).
+    The predicted matrix: A^{-1}_pred := B Gamma_X ch_X M_K^{-1} (Gamma_Z ch_Z)^{-1}; its closed corner form A^{-1}_K [eq:E7IAK]:
+      (A^{-1}_K)_{rp} = L_rp(q) Gamma(-a1(p) hbar/2) Gamma(-a2(p) hbar/2)/(z Gamma(-hbar)),  (A^{-1}_K)_{r,1_C} = (2 W_r(q) H_{-1-hbar} + pi R_r(q))/z,
+      (A^{-1}_K)_{r,omega_C} = W_r(q), with the Laurent polynomials of [tab:E7ILWR] (work/eki/data/e7lg-k2.m; table in m6-K/REPORT.txt 2.2(b)).
+    The large-radius chain: R(q) (R_E7, notes/R-E7-proof.txt item 10; det R = 16 q^22) with Pi = R(q) T, and M(hbar) (LR7/b table C7):
+      M_{b,p} = C_{b,p}(q) G_p(hbar)/z, M_{b,1C} = (2 W_b H_{-1-hbar} + pi R_b)/z, M_{b,omega} = W_b, with T_b = sum_c M_bc J_c + (smaller).
+1.7 The exceptional sets.  S_X := -((1/4) Z_{>0} u (1/3) Z_{>0}): the poles of the entries of Gamma_X and of Gamma_Z in {Re hbar < 0}
+    (asm-a S8, exact on the window [-6, 0), and by hand: Gamma(f + hbar/2) has poles at -2(f + Z_{>=0}), Gamma(1 + (j+1) hbar) at
+    -(1/(j+1)) Z_{>0}, Gamma(1 + hbar) and H_hbar at -Z_{>0}).  S_X n Omega = Q_odd := {-(2n+1)/4 : n >= 0}, the odd quarters; they come from
+    the sectors [8], [8'] (Gamma(1/8 + hbar/2), ..., Gamma(5/8 + hbar/2)) and from the point p6 (Gamma(1 + 4 hbar)), each source alone giving
+    all of them (asm-a S8).  Omega' := Omega minus Q_odd = {Re hbar < 0} minus S_X, connected and open.
+
+==========================================================================================================================================
+2. LEMMA E7-CONN (the E7 lem:E6Iconn)  [lem:E7Iconn]
+==========================================================================================================================================
+LEMMA.  For every hbar in Omega the matrix A^{-1} is invertible, and U = A B is the unique matrix with
+      J^Z_e = sum_c U_ec J^X_c on W for every e,   that is,   J^Z = U(J^X),
+J^X and J^Z being continued along W.  In particular U does not depend on the eight solutions used to define it, and it is a holomorphic
+function of hbar on Omega.  (The zero set of det B in {Re hbar < 0} is EMPTY, so no point of Omega is excluded.)
+PROOF.  Let hbar in Omega.
+ (1) The J^X_c form a basis of V_W(hbar), for every hbar in C^x: they are holomorphic solutions of eq:QDEtau near tau = 0 (Step 1(a) below),
+     they continue along the convex wall-free W (D2(a)), and their vectors (J^X_c/z, d_g J^X_c) at tau = 0 are, by eq:E7IJX, the standard
+     basis of C^8; since Phi -> (Phi/z, dPhi)(xi) is an isomorphism (D2(a)), they form a basis.
+ (2) The J^Z_e form a basis of V_W(hbar) (D2(b): hbar in Omega).  So there is a unique invertible U' with J^Z = U'(J^X) on W.
+ (3) Pi = B J^X on W (m6-B Prop. B(i)), the Pi_r lying in V_W(hbar) (LR7/p1 Lemma P1(d), D2(c)).  Hence Pi = B U'^{-1} J^Z, and the
+     uniqueness in 1.5(ii) gives A^{-1} = B U'^{-1}.
+ (4) det B != 0 for every hbar with Re hbar < 0 (m6-B Prop. B(iii)); hence det A^{-1} = det B/det U' != 0, A^{-1} is invertible, and
+     A B = U'.  The same computation applies to any eight solutions S = B_S J^X with invertible 1-jet matrix B_S: S = A_S^{-1} J^Z with
+     A_S^{-1} = B_S U'^{-1}, and A_S B_S = U'.
+ (5) A^{-1} is holomorphic on Omega (D2(d)), B is holomorphic on {Re hbar < 0} (m6-B Cor. B3(a)), and det A^{-1} vanishes nowhere on Omega;
+     so U = (A^{-1})^{-1} B is holomorphic on Omega.                                                                                QED
+Inputs: D2(a), (b), (d) (LR7D4/d12; through LR7/p3 Lemma P3.2 and the cited associativity, also machine-proved), LR7/p1 Lemma P1(d),
+m6-B Prop. B(i), (iii), Cor. B3(a), and Step 1(a).  [HAND]
+
+==========================================================================================================================================
+3. THEOREM E7-MAIN (the Iritani form of the crepant resolution conjecture for [C^2/2O])  [thm:E7Imain]
+==========================================================================================================================================
+THEOREM.  Let U be the matrix of def:E7IU, a holomorphic function of hbar on Omega = {Re hbar < 0} minus ((1/2)Z_{<0} u (1/3)Z_{<0})
+(Lemma E7-CONN), and U_K the matrix eq:E7IUKdef.
+ (i)  U_K = M_K, as meromorphic functions of hbar on Omega.  Consequently U_K extends to an entire function of hbar, U continues
+      meromorphically to all hbar in C^x, and U_K = M_K identically in hbar.  Equivalently,
+            U Gamma_X ch_X = Gamma_Z ch_Z M_K:
+      the transformation U, which sends the J-function of X continued along X(t) to the J-function of Z, is induced through the
+      Gamma-integral structures by the equivariant McKay correspondence O_rho -> [R_rho] (= [R_{rho^*}], all representations of 2O being
+      self-dual).  In particular every Gamma, digamma and trigonometric function of nu/z in A and B cancels in U_K, U_K in GL_8(Z[q, 1/q]),
+      and det U_K = -q^43.
+ (ii) U is symplectic: U(-z)^T eta_Z U(z) = eta_X.
+No labelling hypothesis enters (rmk:E7Ilabelling (b)): unlike E6, the identification of the exceptional curve E_k of the node k with the
+curve that Ito and Nakamura attach to chi_k is forced.  Since M_K preserves the equivariant Euler pairings (m6-K K-MCKAY), part (i) provides,
+for the path X(t), the lift of U to an isometry of equivariant K-groups predicted by Iritani's conjecture, in the equivariant form of the
+companion draft; the compatibility with the tensor product by line bundles on the coarse space is not considered.  In the limit q -> 1,
+O_rho -> O(phi_{k(rho)}) + (dim rho - 1) O_Z for rho != 1 and O_1 -> O_Z (Gonzalez-Sprinberg-Verdier; asm-a S6).
+REMARK (E7-specific).  U is holomorphic on all of Omega (Lemma E7-CONN), including the odd quarters Q_odd, where Gamma_X (sectors [8], [8'])
+and Gamma_Z (point p6) have poles; in U = Gamma_Z ch_Z M_K (Gamma_X ch_X)^{-1} these singularities cancel (removable singularities, since the
+two sides agree on Omega' and U is holomorphic on Omega).  Numerically confirmed at -1/4 (asm-b N4).
+
+==========================================================================================================================================
+4. PROOF OF THEOREM E7-MAIN (i)  (sec16-10 Steps 1-6 with the E7 inputs)
+==========================================================================================================================================
+Let E := {hbar : -1/70 < Re hbar < 0}, the identification strip of the E7 large-radius analysis.  E is a nonempty open subset of Omega'
+(max P_J^- = -1/3, max S_X = -1/4; asm-a S8), and it contains no pole of the Gamma and harmonic-number factors of A^{-1}_K and of M(hbar),
+which in {Re hbar < 0} lie in P_J (D2(e)).
+
+STEP 1: THE OBJECTS ARE DEFINED.  Let hbar in Omega.
+ (a) By rmk:E6Ihomog for E7 (all twisted sectors of 2O have age 1; checked, asm-a S1, m6-B S0) and thm:E7main with Tseng's theorem, the
+     components J^X_c are the solutions of eq:QDEtau with the 1-jets eq:E7IJX.  They converge near tau = 0: for each z != 0 the QDE is flat on
+     convex wall-free neighbourhoods of tau = 0 (D2(a)), the analytic solution with the 1-jet eq:E7IJX exists there, and its Taylor series is
+     the formal solution with that 1-jet, which is J^X (a formal solution is determined by its 1-jet) (m6-B, proof of Prop. B(i), step (1)).
+     Continued along W they form a basis of V_W(hbar) (Lemma E7-CONN (1)).
+ (b) By LR7/p1 Lemma P1, the eight ray periods Pi_r are holomorphic solutions of eq:QDEtau near tau = 0 in all seven twisted directions; they
+     continue to elements of V_W(hbar) (Lemma P1(d), D2(c)), and their 1-jets at tau = 0 are the Beta integrals of m6-B Lemma B2.  Hence B is
+     the matrix of m6-B Prop. B (1.6), holomorphic in hbar on {Re hbar < 0}, with det B != 0 there (Prop. B(iii)), and Pi = B J^X on W
+     (Prop. B(i)).
+ (c) By LR7/p3 Lemma P3.2 the J^Z_e converge along the path for every t > 0 and |J^Z_e - J_e| <= C' t e^{-t} |kappa_C^hbar| column by column.
+     By D2(b), (d), continued along W they form a basis of V_W(hbar), and the large-radius matrix A^{-1} exists, does not depend on X, and is
+     holomorphic in hbar on Omega.
+ (d) By Lemma E7-CONN, which uses (a)-(c), A^{-1} is invertible on Omega and U = A B is holomorphic on Omega, with J^Z = U(J^X).  The framing
+     matrices are meromorphic in hbar, holomorphic and invertible on Omega' (Step 2); hence U_K is holomorphic on Omega' and meromorphic on
+     Omega.
+
+STEP 2: REDUCTION TO THE LARGE-RADIUS MATRIX.  On Omega' = {Re hbar < 0} minus S_X:
+   - Gamma_X ch_X is holomorphic and invertible: det ch_X = 9216 sqrt2 ((det ch_X)^2 = prod_c |C(g_c)|), det Gamma_X = Gamma(1 + hbar/2)^2
+     prod_c Gamma(f1(c) + hbar/2) Gamma(f2(c) + hbar/2)/z^7 (Gamma has no zeros, 1/z = hbar/(2 nu) != 0), poles exactly in S_X;
+   - Gamma_Z ch_Z is holomorphic and invertible: det ch_Z = (2 pi i/z) PZ(q), PZ = q^-116 Phi_1^6 Phi_2^6 Phi_4^2 Phi_3 Phi_6 (Phi_n the
+     cyclotomic polynomials in q), which vanishes exactly when q^4 = 1 or q^6 = 1, i.e. hbar in (1/2)Z u (1/3)Z, a set whose negative part lies
+     in S_X; det Gamma_Z = Gamma(1 + hbar)^2 prod_p Gamma(1 + a1(p) hbar/2) Gamma(1 + a2(p) hbar/2), poles in S_X;
+   - M_K is invertible, det M_K = -q^43
+   (m6-K K-PRED (i), (ii), K-MK; asm-a S8, S6, all exact).  Put
+         A^{-1}_pred := B Gamma_X ch_X M_K^{-1} (Gamma_Z ch_Z)^{-1}   on Omega',   so that   B Gamma_X ch_X = A^{-1}_pred Gamma_Z ch_Z M_K.   [eq:E7Ireduction]
+   By m6-K K-PRED (iv), which rests on the exact identity K-ID (B Gamma_X ch_X = A^{-1}_K Gamma_Z ch_Z M_K, 64/64, two routes; the
+   Gamma-reflection reductions K-RED, certified exactly), A^{-1}_pred = A^{-1}_K on Omega': the explicit matrix eq:E7IAK with the Laurent
+   polynomials of tab:E7ILWR, whose entries are Gaussian-integer Laurent polynomials in q times Gamma(c hbar) ratios, (2 W H_{-1-hbar} + pi R)/z
+   or W.  A^{-1}_K is meromorphic on C and holomorphic AND invertible on all of Omega (K-PRED (iii): det A^{-1}_K = (2 pi i/z) PA(q)
+   prod_p Gamma(-a1 hbar/2) Gamma(-a2 hbar/2)/(z^6 Gamma(-hbar)^6), PA = -16 q^78 Phi_1^6 Phi_2^6 Phi_4^2 Phi_3 Phi_6; checked again in asm-a S8).
+   At every hbar in Omega', multiplying the equivalent form U Gamma_X ch_X = Gamma_Z ch_Z M_K of U_K = M_K on the left by A^{-1}, and using
+   A^{-1} U = B and the invertibility of A^{-1} (Step 1(d)), gives
+         U_K = M_K   <=>   B Gamma_X ch_X = A^{-1} Gamma_Z ch_Z M_K   <=>   A^{-1} = A^{-1}_pred (= A^{-1}_K),
+   the second equivalence by eq:E7Ireduction and the invertibility of Gamma_Z ch_Z M_K.  The set Omega is connected, and A^{-1} and A^{-1}_K are
+   holomorphic on it; so it suffices to prove A^{-1} = A^{-1}_K on the nonempty open set E (identity theorem).  Steps 3 to 5 prove it on all
+   of Omega.  (In E6 the framings were invertible "off a discrete set"; for E7 that set is explicit: inside Omega it is Q_odd.)
+
+STEP 3: THE RAY PERIODS AS THIMBLE PERIODS, FOR ALL t > 0.  Let Re hbar < 0.
+ (a) Small t (R_E7, notes/R-E7-proof.txt items 2-8, 10).  By the forced-coefficient Picard-Lefschetz lemma for E7 (item 7) and the
+     normalisation (item 8), there is t_PL > 0 with Pi_r = sum_b R_rb(q) T_b near X(t), 0 < t < t_PL, the T_b along the straight strings
+     (valid on (0, 1/10000], CERT), R(q) the matrix of item 10 (det R = 16 q^22; e7-R.wls recomputes it from the certified files of the final
+     run).  The hypotheses at small t come from the exact data at the orbifold point (item 5, e7-orb.wls [EXACT]), the sheet lemma (item 6,
+     e7-sheet.wls [EXACT + BALL]), the labels by certified slope balls of the start piece (item 3), and the class identification at
+     t = 1/10000 (e7-basis.wls [BALL]); they rest on the user input (U1) (item 2).
+ (b) Transport of the classes.  CERT (cluster/e7-track-final, VERDICT CERTIFIED (0, 6]) certifies the history of the strings on (0, 6]:
+     61 string-event records (60 inserts, 7 of them group inserts with p = 2 and p = 4 obstacles, and one release), the far-end switch
+     1 -> 1' at t* = 0.28628, the canonical strings at 5/4 and no event on [5/4, 6].  LR7C1 certifies enclosures of the eight critical values
+     for every t >= 5 (simple, nonzero); LR7C23 certifies the link at t1 = 5 (labels, N = (5,4,4,0,4,4,4,4)) and stability for every t >= 5
+     (1746 conditions, two implementations): the canonical classes for all t >= 5/4 and the combinatorial type (S1)-(S5) for t >= 5 (with the
+     corrections F1, F2 of v-rev3).  By the taut-string lemma (rank-generic, item 4; insert, release, far-end switch) the classes are
+     carried consistently.
+ (c) Continuation (item 9, lem:E6Icont for E7; D2(c), (d)): both sides of (a) are holomorphic near the path and continue along the continued
+     classes, so Pi_r = sum_b R_rb(q) T_b near every point X(t), t > 0, with T_b along the canonical strings for t >= 5/4.
+ This discharges the hypotheses on the strings and the lifts made in the bookkeeping, the splitting, the located bound and the
+ identification: for t >= 8 the thimble T_b is the integral along the canonical class, which contains the representative Gamma*_b with
+ the combinatorial type and lifts of LR7/b (w5-rep, with the band of w5-band and MAJOR-1); and Pi = R(q) T with R invertible, the input of D2(d).
+
+STEP 4: THE LEADING COEFFICIENTS.  By LR7/a1 (the Levi form, the arm polynomials, exact charts including the A3 chart at p6) and LR7/a2 (the
+ corner and plateau integrals, exact in hbar: A1, A2 as lem:E6Icorner, A3 at p6 with Gamma(3 hbar) Gamma(-4 hbar)/Gamma(-hbar)), the
+ bookkeeping of LR7/b along the canonical strings (365 events: 8 starts, 261 crossings, 96 vertex events) gives the matrix M(hbar) of
+ leading coefficients, meromorphic on C and holomorphic on Omega, with the canonical chart's label identifications (I1), (I2) (w5-ident
+ Lemma ID12, certified for all t >= 8) and (I3) (w5-band).  And
+         R(q) M(hbar) = A^{-1}_K(hbar)   identically in hbar, in all 64 entries   [eq:E7IRM]
+ (exact algebra on explicit matrices: LR7/b, two implementations; LR7/v, an independent engine; d12-a S6; ident-a A5; asm-a S2).
+
+STEP 5: THE IDENTIFICATION (LR7D4/d12, LR7D5).  Let hbar in E.
+ (a) By D1 and D2(c), (d), the thimbles are solutions of eq:QDEtau near the path, and T_b = sum_c N_bc J^Z_c exactly with N := R(q)^{-1} A^{-1},
+     independent of t and holomorphic on Omega.
+ (b) By LR7/p3 Lemma P3.2(c), J^Z_c = J_c (1 + O(e^{-t})) along the path, column by column (|J^Z_c - J_c| <= C' t e^{-t} |kappa_C^hbar|).
+ (c) By the splitting (w5-split: Rem_b = sum_P E_P - sum_sigma eps_sigma tau_sigma + r^J_b for t >= 8, -1/3 < Re hbar < 0), resting on the local
+     bounds D3 (LR7D4), the band (w5-band), the representatives (w5-rep) and the tails and rest (w5-rest), and by the located bound (w5-loc
+     Lemma LOC), there are K'_b(hbar) independent of t with
+         |Rem_b(t)| <= K'_b t e^{-c_S(a) t} |kappa_C^hbar(X(t))|   (t >= 8),   c_S(a) = 1/4 + 5a/2,  a = -Re hbar,
+     and c_S(a) > 20 a exactly when a < 1/70; 20 is the level gap of the column p6 (level 122) over the columns of C (level 102).
+ By Lemma IDENT-E7 of w5-ident ((a) peeling: for Re hbar < 0, if |sum_c D_c J_c(X(t_n))| = o(|J_p6(X(t_n))|) along some t_n -> oo then
+ D = 0, the six point levels being distinct integers > 102 and the two columns of C sharing the level 102; (b) identification: a bound
+ |Rem_b| <= K t^m e^{-c t} |kappa_C^hbar| with c > 20 |Re hbar| on a set with an accumulation point in {-1/20 < Re hbar < 0} gives N = M on
+ Omega; (c) conclusion: the located bound of item (c) above is that hypothesis on E, with m = 1), N = M on E, hence on Omega by the
+ identity theorem.  Therefore, with eq:E7IRM,
+         A^{-1} = R(q) N = R(q) M(hbar) = A^{-1}_K   on Omega   (Theorem E7-IDENT, w5-ident section 4),
+ the right-hand side being meromorphic on C and the meromorphic continuation of A^{-1}.
+
+STEP 6: CONCLUSION.  By Steps 2-5, U_K = M_K on Omega', hence as meromorphic functions on Omega (Omega' is dense and open in Omega, U_K is
+ meromorphic there).  M_K is a Laurent polynomial in q = e^{pi i hbar}, so U_K extends to an entire function of hbar, equal to M_K, and
+ U = Gamma_Z ch_Z M_K (Gamma_X ch_X)^{-1} continues meromorphically to hbar in C^x (det(Gamma_X ch_X) is not identically zero); on Omega the
+ continuation is U itself, holomorphic (Lemma E7-CONN).  The remaining assertions are those of M_K: M_K in GL_8(Z[q, 1/q]), det M_K = -q^43
+ (m6-K K-MK; asm-a S6 for the computed V).  The cancellation of the special functions: on Omega,
+         B Gamma_X ch_X = F Q(q),     A^{-1} Gamma_Z ch_Z = (R M) Gamma_Z D chZq = F P(q),     F := pi^2/(z Gamma(-hbar)),
+ with D = diag(1, ..., 1, pi/z), ch_Z = D chZq, and P, Q in GL_8(Q(q)) (the Gamma-reflection reductions K-RED, m6-K; asm-a S4: B Gamma_X/F
+ has coefficients in Q(sqrt2), (R M) Gamma_Z D/F in Q(i), both products in Q(q)); so U_K = P^{-1} Q, which is computed EXACTLY in asm-a S5
+ and equals M_K in all 64 entries.                                                                                                  QED
+(In E6 the large-radius analysis also decided between labellings A and B; for E7 there is nothing to decide, rmk:E7Ilabelling.)
+
+==========================================================================================================================================
+5. COROLLARY E7-SYMPL (Theorem E7-MAIN (ii))  [cor:E7Isympl]
+==========================================================================================================================================
+COROLLARY.  U(-z)^T eta_Z U(z) = eta_X identically in z in C^x.
+PROOF (the argument of the companion draft for type D, as cor:E6Isympl).  Let chi_X and chi_Z be the matrices of the C*-equivariant Euler
+pairings in the K-bases, chi_X(rho, sigma) = (1/48) sum_g chi_rho(g) conj(chi_sigma(g))/det(1 - g q^-1) and chi_Z(V, W) = chi_C*(Z, V^v (x) W)
+(by localisation), and c(z) := -4 pi^2/(z^2 q).  By m6-K K-FR (proved by hand; exact 64 + 64 entries) the framings are isometries,
+      (Gamma_Z ch_Z)(-z)^T eta_Z (Gamma_Z ch_Z)(z) = c(z) chi_Z,      (Gamma_X ch_X)(-z)^T eta_X (Gamma_X ch_X)(z) = c(z) chi_X,
+and by m6-K K-MCKAY (the Bridgeland-King-Reid argument with rho^* = rho; exact 64 entries) M_K(q^-1)^T chi_Z M_K(q) = chi_X.  By Theorem
+E7-MAIN (i), U(z) = (Gamma_Z ch_Z)(z) M_K(q) (Gamma_X ch_X)(z)^{-1} as meromorphic functions on C^x, and z -> -z sends q to 1/q.  With
+F_X := Gamma_X ch_X,
+      U(-z)^T eta_Z U(z) = (F_X(-z)^{-1})^T M_K(q^-1)^T c(z) chi_Z M_K(q) F_X(z)^{-1} = (F_X(-z)^{-1})^T c(z) chi_X F_X(z)^{-1} = eta_X,
+the first equality by the isometry for Z, the second by the McKay isometry, the third by the isometry for X.  These are identities of
+meromorphic functions of z, valid off the discrete set where a framing matrix is not invertible, hence everywhere.                QED
+Machine checks: m6-K S7, S8 (exact); asm-a S7 (exact, own reducer: both framing isometries, the McKay isometry for the COMPUTED U_K = V,
+and the assembled form Y(-z)^T eta_Z Y(z) = Gamma_X(-z) eta_X Gamma_X(z), Y := Gamma_Z ch_Z V ch_X^{-1}, which is U(-z)^T eta_Z U(z) = eta_X
+since U = Y Gamma_X^{-1} with Gamma_X diagonal); asm-b N3 (numerical, also with U = A B on the right).
+
+==========================================================================================================================================
+6. REMARK: THE LABELLING  [rmk:E7Ilabelling]  (the E7 form of rmk:E6Ilabelling; m6-K 2.8, asm-a S9)
+==========================================================================================================================================
+ (a) Conventions.  As in E6: 2O acts on C[x, y] by g.x = g11 x + g21 y, g.y = g12 x + g22 y, so that the linear forms carry the natural
+     representation V = 2; C* gives x and y the weight -nu; clusters, R_rho with fibre Hom_2O(rho, C[x,y]/I), the Ito-Nakamura module
+     I/(mI + n).  With these conventions the curve attached to chi_k is E_k, nodeChar = (2, 3, 4, 3', 2', 1', 2'') (LR7/p2 Prop. B).
+ (b) THERE IS ONE LABELLING.  Every element of 2O is conjugate to its inverse (invClass = identity), so every irreducible character is real and
+     rho^* = rho: the matrix of O_rho -> [R_rho^*] (labelling B) and that of O_rho -> [R_rho] (labelling A, the Gonzalez-Sprinberg-Verdier
+     correspondence at q = 1) are the same matrix M_K, and P_* is the identity.  The E7 Dynkin diagram has no automorphism other than the
+     identity (1 of 5040 permutations preserves the Cartan matrix; control: the A6 chain of nodes 1..6 has its flip), so the intersection
+     graph identifies the exceptional curves with the nodes in exactly one way; and the only automorphism of the McKay graph fixing the trivial
+     character is the identity (the other one is rho -> rho (x) 1', which moves 1).  Hence the identification of the curve E_k, which carries
+     the Novikov variable Q_{alpha_k}, with the Ito-Nakamura curve of chi_k is not a convention for E7, it coincides with that of chi_k^*, no
+     analogue of the flip sigma of lem:outer, of P_sigma or of P'_sigma arises, and Theorem E7-MAIN needs no labelling hypothesis.  The
+     Galois conjugation sqrt2 -> -sqrt2 exchanges the representations 2 and 2' and the classes [8] and [8'] (g -> g^5); it moves V, so it is not
+     a relabelling of the McKay correspondence: M_K with the columns 2 and 2' exchanged breaks the identity, the McKay isometry and the
+     symplecticity (controls: m6-K S4, S8; asm-a S4, S7; asm-b N2).
+ (c) The functor F -> (R pr_Z*(O_Zuniv (x) pr^* F))^{2O} sends O_rho to R_{rho^*} = R_rho; M_K is the matrix of the map it induces.
+ (d) The weights of the curve.  The curve is built from the 56 weights W(omega_6) (project labelling; omega_7 in Bourbaki's) of the minuscule
+     representation; -1 lies in W(E7), so W(omega_6) = -W(omega_6) (m6-K S9), and the alternative orbit of rmk:E6Ilabelling (d)
+     (W(omega_1) versus W(omega_5) = -W(omega_1)) does not exist for E7: the ray periods, the Lambda-plane and the certificate use the same,
+     unique orbit.
+
+==========================================================================================================================================
+7. REMARK: THE INPUTS OF THEOREM E7-MAIN  [rmk:E7Iinputs]  (kinds as in sec:E6I; ROUTE = PROJECT/work/route2e7)
+==========================================================================================================================================
+ (a) ASSUMED: nothing.  USER INPUT: (U1) the curve P(mu, Lambda; X) at Lambda = 0 is the characteristic polynomial of the 56 weights BY
+     CONSTRUCTION (user, 5-6 Oct 2026; R-E7-proof.txt item 2).  It enters LR7/p1 Lemma P1 (the flow of -d/du_3 is the curve's Lambda; the
+     identity theorem over the 56 branches), hence Prop. B(i) and D2(c), and Pi = R(q) T (R-E7 items 2, 7, 10).  The Schwartz-Zippel check
+     (rev-ustruct.wls) and the exact checks at three torus points (LR7/p1 S7) are consistency evidence only.  CHOICES: (U2) the closure (A)
+     of the quartic-arm gap at level 114 by the corner-free band [113, 116] (user, 7 Oct 2026; a choice of method); (U4) the path X(t).
+     There is no labelling convention (rmk:E7Ilabelling (b)).
+ (b) CITED: thm:E7main with its inputs (rmk:E7inputs: thm:E6main with its inputs; the mirror theorem of [brini2025dubrovin] for E7 in the form
+     lem:E7shift; the chain lem:E6shift, lem:E6sheet, lem:E6exact behind thm:E7tpp; the associativity of eq:cres; thm:jk with Tseng's
+     theorem), and the degree axiom in rmk:E6Ihomog; Tseng's theorem with eq:twistedidentification; for the E7 sheet lemma behind Lemma P1 and
+     D1: the Frobenius manifold of Dubrovin-Zhang [MR1606165] (E7, trivalent node 3), its Dubrovin duality with the quantum cohomology of Z
+     [brini2025dubrovin], the shift of twisted periods [MR2070050]; the equivariant quantum product of Z, Bryan-Gholampour [MR2411404, Thm 1]
+     (its associativity is also machine-proved, d12-a S2); the string and divisor equations [MR1408320], [MR1677117, 10.3]; Graber-Pandharipande
+     virtual localisation (LR7/p3 (e)); the classical convergence of formal solutions at a regular singular point (LR7/p3 (b)); Bourbaki
+     (Ch. VI 3.4 Thm 1, V.3.3, VI.2, V.5.3 Thm 3 and no. 5, V.6.2), Chevalley and Steinberg in lem:E6Icover for E7 (R-E7 item 1), with the
+     Nullstellensatz and Riemann's extension theorem; Euler's Beta integral (DLMF 5.12.3), the reflection, recurrence and duplication formulas
+     of Gamma, the reflection and recurrence of psi, and the connection formula of 2F1 [MR0058756] (Lemma B2, K-RED, LR7/a2); Rouche's
+     theorem and the argument principle (the sheet lemma, w5-rep MAJOR-1); holomorphic dependence of solutions of linear ODEs on parameters
+     (D2(e)); the integral structures [MR2553377, MR2683208]; from the companion draft, the framework (the definition of U, the matrix form of
+     the framings) and the argument of the McKay isometry; Bridgeland-King-Reid [MR1824990]; Ito-Nakamura [ItoNakamura1999] (see also
+     [MR1886756]); Thomason localisation (chi_Z); Gonzalez-Sprinberg-Verdier [MR740077] (the classical limit, a remark only).
+ (c) PROVED BY HAND: rmk:E6Ihomog for E7; Lemma E7-CONN; the reduction of Step 2; Corollary E7-SYMPL (this report); LR7/p1 Lemma P1 given its
+     cited and certified inputs; m6-B Lemma B2, Prop. B(i)-(iii), Cor. B3; m6-K K-RED (by hand and certified), K-FR (including the
+     contribution of the fixed curve), K-MCKAY, the hand determinant of M_K, K-LAB; LR7/p2 Lemma A and LR7/p3 Lemma P3.1 (the fixed locus),
+     Lemma P3.2, Cor. P3.4; R_E7 items 1, 4, 7, 8, 9 (rank-generic transfers: covering, thimbles, taut-string lemma, the forced-coefficient
+     Picard-Lefschetz lemma, continuation); the corner and plateau integrals (LR7/a2); the rules of the bookkeeping (LR7/b); D1, D2 (LR7D4/d12);
+     the hand steps of LR7C1 (the enclosure argument), LR7C23 (the link, stability; the two hand arguments of v-rev3 F3), LR7D4 D3, w5-band,
+     w5-rep, w5-rest (Lemma DENS), w5-split, w5-loc; Lemma IDENT-E7 and the continuity argument of Lemma ID12 (w5-ident).
+ (d) MACHINE-CERTIFIED, EXACT: m6-B m6B-exact.wls (B, Xi, det B, the insertions); m6-K k-main.wls (the reductions, the identity K-ID by two
+     routes, the determinants, the isometries, the labelling); LR7/p2 (K1: the 2O-clusters and M_K exactly over Q(zeta_8), the exhaustive
+     search); LR7/p1 exact (the E7 normalisation of the cited chain, the exact form); LR7/p3 (fixed locus, leading terms, recursion); d12-a, b, c
+     (associativity, the sheet equation to order 4, tube, levels, P_J, R, R M = A^{-1}_pred); R_E7 e7-orb, e7-R and the exact discriminant
+     coefficients (cert7 e7coef-crt); LR7/a1 (Levi form, charts); LR7/b (R M = A^{-1}_K, two implementations) and LR7/v (independent engine);
+     w5-split; ident-a (the finite facts of Lemma IDENT-E7); asm-a.wls (this report: the assembled identity, U_K computed = M_K, GL_8(Z[q, 1/q]),
+     det, symplecticity, the determinant formulas of m6-B and m6-K, the exceptional sets, the labelling facts).
+ (e) MACHINE-CERTIFIED, INEQUALITIES (exact rationals with outward rounding, interval, ball or Taylor-model arithmetic): e7-sheet (ball),
+     e7-basis; CERT, the validated tracker on (0, 6] (its correctness rests on that of the tracker's code, reviewed by automated passes, not
+     formally verified -- the same caveat as rmk:E6Iinputs (e)); LR7C1 (enclosures for t >= 5, Krawczyk confirmations); LR7C23 (1746
+     stability conditions, two implementations); LR7D4 D3 (local bounds for t >= 8); w5-band (Lemma BAND), w5-rep, w5-rest, w5-loc
+     (a* = 1/70, optimal over the admissible split sets); ident-b (Lemma ID12: (I1), (I2) for all t >= 8).
+ (f) NUMERICAL CONFIRMATIONS, NOT USED: m6-B m6B-num, m6B-jet (Pi_r = sum_c B_rc J^OP_c order by order through degree 4); m6-K S6; LR7/p1
+     p1-num, p1-num2; LR7/p3 e7-jz-d (Pi_k = sum_e (A^{-1}_pred)_ke J^Z_e to 1e-35 at hbar = -1/50 - i for t in [1/4, 3], from the cluster thimbles);
+     LR7/v (the thimbles at t = 8, 10, 12 and four hbar against M J^Z to 1.3e-24); band-c, rep-c, w5r-d, loc-c, ident-c; asm-b.wls (this report).
+ THE ORDER OF THE ARGUMENT (each line discharges a hypothesis of the next): thm:E7main + Tseng + rmk:E6Ihomog => J^X; LR7/p1 + m6-B => Pi = B J^X,
+ det B != 0; LR7/p3 + d12 => J^Z basis, A^{-1}; Lemma E7-CONN => U holomorphic on Omega; Part K (m6-K, LR7/p2) => Step 2 reduction on Omega';
+ R_E7 + CERT + LR7C1 + LR7C23 => Pi = R T for all t > 0; LR7/a1, a2, b, ID12, band => M, R M = A^{-1}_K; D3 + workflow 5 => N = M =>
+ A^{-1} = A^{-1}_K on Omega => U_K = M_K (Step 6) => symplecticity (with K-FR, K-MCKAY).
+
+==========================================================================================================================================
+8. REMARK: SCOPE  [rmk:E7Iscope]
+==========================================================================================================================================
+Theorem E7-MAIN concerns the path X(t) = xi + t d; another path changes U by a monodromy matrix, which we have not computed.  Beyond the identity
+J^Z = U(J^X) of Lemma E7-CONN we do not discuss the Lagrangian cones, and of Iritani's conjecture we do not consider the compatibility with
+the tensor product by line bundles on the coarse space.  Bare surface case, genus zero: [C^2/2O] and its minimal resolution only.  The statements
+hold for every nu != 0 with z = 2 nu/hbar (rmk:E6Ihomog; the exact checks keep nu symbolic).  The group 2I (E8) is not treated here.
+
+==========================================================================================================================================
+9. MACHINE CHECKS OF THIS AGENT (Mathematica 13.0 through PROJECT/work/e6i/run-wl-par.sh, limit 540 s, one kernel at a time)
+==========================================================================================================================================
+9.1 asm-lib.wl: the check framework (one PASS/FAIL line each; a control is a false claim that must be refuted), sha256, the log audit (a log
+ passes iff its last non-empty line is ALL CHECKS PASSED, no line starts with FAIL, and SOME CHECKS FAILED does not occur), the conversion of
+ the data to common symbols (z -> 2 nu/hh, exponentials e^{pi i c hh} -> q^c), and an exact REDUCER, independent of m6-K's: every entry X that
+ should be N times a rational function of q (N = F, c(z) or F^8) is multiplied by 1/N, expanded, grouped by its special part (the product of
+ its Gamma, harmonic-number and trigonometric factors), and each special part is transformed only by instances of
+   (G) Gamma(u) Gamma(s - u) = (pi/sin(pi u)) (1 - u)_{s-1} for an integer s (reflection and recurrence); a part whose Gamma factors do not pair
+       off is REFUSED;
+   (H) H_x = H_{x-1} + 1/x and H_{-v} = H_v - 1/v + pi cot(pi v) (H_x := psi(1 + x) + gamma); the harmonic numbers are brought to the arguments
+       b hbar (b > 0) and their coefficients must vanish;
+   (T) sin A sin B = (cos(A - B) - cos(A + B))/2 and e^{pi i (a + b hbar)} = zeta_8^{4a} q^b; sines with half-integer hbar-coefficient are
+       paired (a backtracking search) so that every cosine stays in Q(zeta_8);
+ the result must be free of hbar, nu, pi and lies in Q(zeta_8)(q); zero tests reduce the numerator modulo Phi_8 = zt^4 + 1 (denominator
+ nonzero), and an element of Q(q) is brought to a zeta-free form by multiplying with the three conjugates of its denominator.  (m6-K used
+ Phi_24 with hand formulas in q and Phi_48 with a mechanical reducer in q^{1/2}; LR7/p2 and eklg-k2 used Phi_48 in q^{1/2}.)
+9.2 asm-a.wls (EXACT; sha256 5ee2624a...; final log logs/asm-a.log c36e8884...: 97 PASS = 71 checks + 26 controls, 0 FAIL, ALL CHECKS
+ PASSED, 20.6 s).
+  S0  sha256 of the nine inputs: m6-B/data/B.m d317517b, m6-K/data/K.m 4706fe88, ROUTE/lr7d4/d12/data/d12.m cbfc89bc, ROUTE/rE7/data/e7-R.m
+      ebd6f9a6, work/eki/data/e7lg-k2.m 72cc9c05, e7lg-frame.m 81c03ae3, ROUTE/lr7/p2/data/e7k1x-result.m d81a5dbb, work/eki/data/e7lg-rays.m
+      f4a72d23, scripts/data/e7/e7-group-data.m a9d82bee (control: a wrong hash refused).
+  S1  conventions: the ray order in five files; sector, point and representation orders; the weights; the ages (all ages 1); R of the
+      certified run = R of d12.m, det R = 16 q^22; M_K of LR7/p2 = M_K of K.m; ch_X (Sqrt[2] form) = ch_X of the frame (RootReduce);
+      ch_Z = D chZq; eta, chi of the frame = those of K.m; c(z); the converted framings contain only Gamma, H, pi, hbar, nu, q
+      (control: a permuted ray order).
+  S2  R M = A^{-1}_K in all 64 entries (independent symbols), = A^{-1}_pred of d12.m; the special functions of A^{-1}_K are Gamma(c hbar),
+      c in {-4,...,3} minus {0}, and H_{-1-hbar} (controls: two rows of R exchanged; one coefficient of M changed).
+  S3  m6-B's closed B: BofNuZ = BofHbarZ; = Part B's Beta-integral recipe (e7lg-rays.m iotaB) in all 64 entries with Gamma(1-h) = -h Gamma(-h),
+      coefficients reduced modulo Phi_8; nonzero entries per column (8, 8, 3, 3, 3, 4, 4, 2) (control: the columns [8], [8'] exchanged).
+  S4  reducer unit tests (Gamma(-h/2)^2 Gamma(1 + h/2)^2/pi^2 = -4q/(q-1)^2; Gamma(-h) Gamma(1+h) (H_{-1-h} - H_h)/pi^2 = 2q(q^2+1)/(q^2-1)^2;
+      controls: a wrong value refuted; the pairing search refuses sin pi(1/8 - h/2) sin pi(1/6 - h/2); the Gamma pairing refuses
+      Gamma(1/8 - h/2) Gamma(1/6 + h/2)).  B Gamma_X = F OP (all 64 entries reduce) with OP = m6-K's OPside and = the q-form
+      F (-2 q^{m+1}/k) Xi'_{r,c}/(q^2 - chi_V(g_c) q + 1) [the E7 eq:E6IOPside], chi_V(g_c) = 2 cos(2 pi f1(c)); (R M) Gamma_Z D = F LR (the
+      harmonic numbers cancel) with LR = m6-K's LRside [the E7 eq:E6ILRside, computed here from R M rather than from A^{-1}_K];
+      THE ASSEMBLED IDENTITY LR chZq M_K = OP ch_X, i.e. (R M) Gamma_Z ch_Z M_K = B Gamma_X ch_X, 64/64; all 64 entries nonzero; fields:
+      OP in Q(sqrt2)(q), LR in Q(i)(q), both sides in Q(q) (Galois tests), OP not in Q(q).  Controls: Gamma_X with the factors of [8], [8']
+      exchanged (refused); Gamma_Z without its harmonic entry (H does not cancel); M_K with the columns 2, 2' exchanged; R(1) for R(q); the
+      omega_C entry 2i of chZq replaced by 2.  Example (ray {4,0}, rho = 1): OP ch_X = -8 q^5/((q^2 - 1)(q^8 - 1)) = 2/(sin(pi h) sin(4 pi h)).
+  S5  P = LR chZq and Q = OP ch_X in Q(q) (canonical zeta-free forms), det P != 0, V := solution of P V = Q over Q(q) = M_K in all 64 entries
+      [U_K COMPUTED]; P M_K = Q (control: one entry of R perturbed, q^2 -> q^4).
+  S6  every entry of V in Z[q, 1/q], det V = -q^43, V^{-1} in Z[q, 1/q], det Q = det P det M_K, the classical limit O_rho ->
+      O(phi_{k(rho)}) + (dim rho - 1) O_Z, O_1 -> O_Z (control: a changed entry of M_K gives det -q^44).
+  S7  the two framing isometries (64 + 64 entries, every entry reduces); the McKay isometry V(1/q)^T chi_Z V(q) = chi_X for the computed V;
+      U(-z)^T eta_Z U(z) = eta_X in the form Y(-z)^T eta_Z Y(z) = Gamma_X(-z) eta_X Gamma_X(z), Y = Gamma_Z ch_Z V ch_X^{-1} (64 entries);
+      Gamma_X(-z) eta_X Gamma_X(z)/c(z) = diag(1/(48 (1 - 1/q)^2), 1/(|C(g_c)| det(1 - g_c/q))) (controls: eta_Z without its off-diagonal;
+      c(z) without 1/q; V(q)^T for V(1/q)^T; U from M_K with the columns 2, 2' exchanged).
+  S8  det chZq = 2i PZ with PZ = q^-116 Phi_1^6 Phi_2^6 Phi_4^2 Phi_3 Phi_6; det ch_X = 9216 sqrt2; m6-B's closed det B: det(B) det(Gamma_X ch_X)
+      = F^8 det Q (32 Gamma factors paired); Gamma_Z block lower-triangular; m6-K's det A^{-1}_K: det(A^{-1}_K) det(Gamma_Z ch_Z) = F^8 det P;
+      PA = -16 q^78 Phi_1^6 Phi_2^6 Phi_4^2 Phi_3 Phi_6 (control: a wrong PA); the poles of the framings in [-6, 0) = S_X (36 points); the
+      zeros of det ch_Z and P_J lie in S_X, S_X minus P_J = the odd quarters; E meets neither S_X nor P_J; each of the two sources ([8], [8'] in
+      Gamma_X; p6 in Gamma_Z) alone gives all odd quarters (control: with both removed, -1/4 is not a pole).
+  S9  invClass = identity; no Dynkin automorphism of E7 (5040 permutations); nodeChar (control: the A6 chain has its flip).
+  S10 the audit: all 82 final logs end with ALL CHECKS PASSED and have no FAIL line -- the 75 logs of ident-a's audit (LR7: p1, p2, p3, a1,
+      a2, b, v; R_E7: e7-orb, e7-sheet-3, e7-basis, e7-R; LR7C1; LR7C23; LR7D4: d12, d3-asm; workflow 5 from the project copy ROUTE/lr7d5),
+      w5-ident's ident-a, ident-b, ident-c, m6-B's m6B-exact-2, m6B-num-2, m6B-jet-2 and m6-K's k-main; CERT's VERDICT CERTIFIED (0, 6]
+      (controls: the development logs m6B-jet-1, k-main-run1, ident-b-run1, d12-a-1 are rejected by the same audit).
+9.3 Run history (all logs kept; no check weakened).
+  logs/asm-a-run1.log: 91 passed, 1 FAILED, 23/23 controls.  The failed check: S8 "m6-B's closed det B".  Diagnosis (diag1.wls,
+   logs/diag1.log): the Gamma pairing (G) succeeded (all 32 factors, pi^16), but in (T) my greedy pairing of the sixteen half-integer
+   cosecants of that single term paired sin pi(1/8 - h/2) with sin pi(1/6 - h/2), whose cosine of the sum needs e^{7 pi i/24}, not in
+   Q(zeta_8); the reduction returned "failed".  An incompleteness of my reducer, not a mathematical failure; all other reductions have one
+   sector's two sines per term.  Fix: a backtracking search for a pairing with both cosines in Q(zeta_8) (the same identity, other partners);
+   the run-1 code and the change are recorded in asm-lib-run1-pairing.txt.  logs/asm-a-run2.log: 92 passed, 0 failed, 23/23 (the same
+   checks).  Run 3 added the two reducer unit tests with one control and two refusal controls: 97 passed, 26/26; logs/asm-a.log is the final
+   run of the same script (identical check lines).
+  logs/asm-b-run1.log: 22 passed, 4/4; the number format (ScientificForm over two lines) was replaced by a one-line format for logs/asm-b.log;
+   the criteria are unchanged.
+  diag1.wls (diagnostic, no checks); insp1-3.wls (inspection of the input files, no checks).
+9.4 asm-b.wls (NUMERICAL SANITY, not used; sha256 640deecf...; logs/asm-b.log f67924d2...: 22 PASS = 18 checks + 4 controls, 3 s).  80 digits,
+  nu = 1, tolerances fixed before the run.  N1: B Gamma_X = F OP, (R M) Gamma_Z D = F LR and the Z framing isometry at h1 = -1/50 - i/3: 0 to
+  80 digits.  N2, N3: at h1, h2 = -3/10 + i/7, h4 = -7/10 - i/5: (R M)^{-1} B = Gamma_Z ch_Z M_K (Gamma_X ch_X)^{-1}, U_K = M_K and
+  U(-z)^T eta_Z U(z) = eta_X (with U2 and with U1 = A B on the right): 0 to 75-79 digits (controls: M_K with 2, 2' exchanged; eta_Z without
+  off-diagonal; R(1)).  N4: at h = -1/4, U1 = (R M)^{-1} B is finite (max 1.07); at -1/4 + 1e-20 the framings have entries of size 2.3e19
+  (Gamma(1 + 4h)) and 3.1e19 (Gamma(1/8 + h/2)), and Gamma_Z ch_Z M_K (Gamma_X ch_X)^{-1} agrees with U1(-1/4) to 4.1e-19 (control: the
+  factor Gamma_Z ch_Z M_K alone is of size > 1e15).
+
+==========================================================================================================================================
+10. NOT ESTABLISHED HERE, CAVEATS, POINTS FOR THE USER
+==========================================================================================================================================
+ - The assembly itself has no open step.  It rests on the inputs of section 7: the cited theorems of (b), the user input (U1), the hand
+   proofs of (c) in the folders named there (not re-derived by me), and the correctness of the validated tracker's code behind CERT
+   (reviewed by automated passes, not formally verified; the same caveat as E6).
+ - Lemma E7-CONN and Steps 1, 2 and 6 are my hand proofs following lem:E6Iconn and sec16-10; Steps 3-5 are quoted from Theorem E7-IDENT
+   (w5-ident sections 4, 5) and its chain, which I audited by log (S10) and by the exact identity R M = A^{-1}_K (S2), not re-derived.
+ - The constants of Lemma P1 (the radius r of U_r), of Lemma P3.2, of Lemma REST, LOC and DENS are finite but not evaluated sharply, as in E6;
+   only their finiteness is used.  Independence of the detour of Part B's paths is not claimed (not needed: Lemma P1 and the sheet lemma are
+   certified for Part B's own paths).
+ - Inherited wording point (LR7/p1 6(c), WRITEUP-NOTES item 1): the draft's thm:E7tpp fixes the shift constant "at mu = i", a collision point;
+   the constant is fixed at the clean point mu_0 = e^{5 pi i/12} (c = 2).  It does not affect this theorem.
+ - Differences from E6 for the write-up: (1) no labelling hypothesis (rmk:E7Ilabelling); (2) det B has the monomial q^25 and no zeros in
+   Re hbar < 0; D_k = diag(1/(2k)) is not scalar (rays on C_4 and C_6); (3) the framings' singular set inside Omega is explicit, Q_odd, and U is
+   holomorphic there; (4) the whole identity lives in Q(q): no root of q is needed (tangent weights even), although the two sides separately
+   need Q(sqrt2) and Q(i); (5) rank 8, det M_K = -q^43, the A3 corner at p6 and the strip -1/70 < Re hbar < 0 (E6: -1/22).
+ - The workflow-6 folders (m6-B, m6-K, m6-asm) live in the session scratchpad (temporary, not backed up); they should be copied into the project
+   (for instance work/route2e7/lr7m6, as was done for workflows 1-5) by the main session; packaging into scripts/ (e7-iritani) and the LaTeX
+   write-up are not part of this task.  asm-lib.wl hard-codes the scratchpad path E7M6 (for the m6-B, m6-K inputs and logs) and the project
+   path: convert to the location-block form before re-running from the project.
+ - RE-RUNNING (Git Bash, from this folder): bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 asm-a.wls > logs/asm-a.log 2>&1;
+   likewise asm-b.wls.  The scripts write nothing.
+
+==========================================================================================================================================
+11. FILES (E7M6/m6-asm; full sha256 in SHA256SUMS.txt)
+==========================================================================================================================================
+ REPORT.txt (this file); SHA256SUMS.txt; asm-lib.wl 652df55a; asm-a.wls 5ee2624a; asm-b.wls 640deecf; asm-lib-run1-pairing.txt 3830b2ff
+ (the run-1 pairing code and the change); brk.pl (byte copy of w5-ident/brk.pl, bracket checker); diag1.wls; insp1-3.wls;
+ logs/asm-a.log c36e8884 (final), logs/asm-b.log f67924d2 (final), logs/asm-a-run1.log (1 FAILED, section 9.3), logs/asm-a-run2.log,
+ logs/asm-a-run3.log, logs/asm-b-run1.log, logs/diag1.log, logs/insp1-3.log.

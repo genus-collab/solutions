@@ -1,0 +1,312 @@
+E8 VALIDATED TRACKER (tracker-v3-e8 WITH RULE T) -- RIGOUR REVIEW S2.10 -- REVIEWER "events" (11 Oct 2026, desktop, Mathematica 13.0)
+=================================================================================================================================================
+Question: are the E8 definitions, the E8 uses of the unchanged event code, and RULE T sound?
+Folder: EVF = SP/e8rev/events (SP = the session scratchpad).  Code reviewed: EVF/e8-track (a copy of E8REV/frozen/e8-track, unmodified) and
+EVF/dm (a copy of E8REV/frozen/dev/dev-mixed: the same code, pinned to the mixed defdata with the REAL class 5-L8).  vtrack-job.wls e110bf21,
+vt-events-e8.wl 8568340a, vtrack-assemble.wls 8d0b6325 (bundle) / 738d5d68 (dm: differs only in the two pins certDEF, certTrack, diffed).
+Every Mathematica run went through PROJECT/work/e6i/run-wl-par.sh, ONE kernel at a time, limit <= 540 s, judged by its log.  Nothing under
+PROJECT was written; no root input was read or copied; MathLM answered throughout (no silent run).  Nothing was submitted.  No kernel killed.
+
+VERDICT: RIGOROUS (for the question asked).  I found no route to a false certificate and no gap that needs a code fix.  Open: MINOR-1 (a
+test defect, confirmed, a corrected control given and run here), MINOR-2 (the user's decision; I show the certificate is sound under the
+current code, under option (i) and under option (ii)), and the written arguments of section 7, which the write-up must state.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+0. RESULT IN SHORT
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ - The four reviewed E7 files are byte-identical to PROJECT/cluster/e7-track-final: vt-arith.wl 06132762, vt-core.wl 244e714f, vt-events.wl
+   ee8fb94c, vt-wall.wl 1caa5219 (sha256 checked by me).
+ - RULE T: the code implements EXACTLY T1-T5 (section 3).  The identities are proved symbolically (exact, real variables); T1 is decided by
+   integer comparisons only; each member's zero is certified on its own; the predicted sides, the far-end exclusion, the order of application,
+   the T4 re-check and the exact replay are as specified.  T2's "one instant" argument is correct (I re-derived it against crossDecide).
+ - The two-label rule (VTESimulInsert, unchanged) is valid for k = 10 and 12: it is vectorised (no k <= 4 anywhere); k_i and the new-bend
+   turn integers K_i recomputed EXACTLY from the ids: k_i = 5,-1,4,-2,3,-3,2,-4,1,-5 (10) and 6,-1,...,1,-6 (12), K_i = -1,+1 alternating,
+   sign(K_i) dirX = side_i, so the inserted chain is exactly taut just after t*; the far switch 1 -> 2 is certified in the same subinterval
+   with the same enclosure (switch enclosure = zeroX, exactly).
+ - My own runs (dev-mixed code, my fixtures; section 5) CERTIFY: G1 string 5 (7 members incl. the hairpin partner), G2 string 5 (6), G1
+   string 2 (8 members, k = 0..6 + partner, first member on edge 1 from the own start) with string 1's simultaneous single insert, the 10-insert
+   group + far switch (string 5), the 12-insert group + far switch on string 2's FIRST edge, the hairpin formation at 0.6288 (k0 = 0) and at
+   0.6227 (k0 = 1), and string 1's last-edge insert at 0.6182.  Every end list = the class's list (E8D2's reference 5-L8, the inventory's 2-L49
+   and 1-L0) shifted to the basis level, and every certified (expanded) event list = the class's, as multisets.
+ - Controls (each refused, and for the TARGETED reason, which I match): member off by one lift (obstacle; edge end), wrong side, third
+   label (done right: no degenerate triple), reversed member with a copy's side, far-end edge, partly rule T + release / + second insert on a
+   member's edge / + unrelated insert, a real-number lift or edge index, an enclosure apart or inexact; in the assembler: the same as
+   consistent altered result files (each refused by the rT check ONLY); an altered canonical list (the DEF pin stops the job at load, exit 3;
+   re-pinned, the assembler refuses by its pins); a flipped side in a start file (the job fails: bend list invalid); a mutation of T3
+   (application without the offset) is caught by T4.  Positive twins pass (identity copy, representative moved).
+ - The definitions: the mixed defdata is reproduced BYTE-IDENTICALLY by make-e8-defdata.wls (8f1da750, its 7 start files and the task list).
+   Classification in section 1.  Nothing in e8-def.wl/defdata is trusted beyond the conventions (labels/walls, k0, the far-end formula and
+   the obstacle set); canon, canonFrom, nStart, the boundaries, the reference events and the far-switch reference are certified or refuted.
+ - The far-end constant 50: no CLASS depends on it; the representatives and the string-event list do (E8 has last-edge events); R_E8 must be
+   computed as a class invariant (section 4).
+ - Completeness (section 6): all lifts of all nine labels, 36 pairs, no E6/E7 size on the certified path; every E7 events finding checked.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+1. THE DEFINITIONS (Q1): e8-def.wl, data/e8-defdata.m, make-e8-defdata.wls
+-------------------------------------------------------------------------------------------------------------------------------------------------
+e8-def.wl (63 lines, read in full) refuses to load unless data/e8-defdata.m has the pinned sha256 (line 19-21, exit 3); VTDefSynthetic
+defaults to TRUE when the key is missing (line 25: fail-safe); VTDefPairs is computed (line 37: all a < b over 9, 36 pairs); everything else
+is read from the defdata.  VTDefGroup/VTDefLead/VTDefKm/VTDefDegree are not used on any certified path (grep: no use in vtrack-job, -start,
+-assemble, e8-start-theory, vt-*.wl); the job takes deg and K from the coefficient file and checks nLab = deg = 9 (vtrack-job.wls 114-117).
+make-e8-defdata-body.wls (231 lines) read in full; reproduced: logs/make-defdata-mixed.log (18 s, 22 PASS 0 FAIL), output
+runs/defdata/e8-defdata-mixed.m = 8f1da7509df64f08... = dm's pinned defdata, the 7 start-cls files and e8-tasks.tsv identical (cmp).
+
+TRUSTED (part of the statement; the certificate cannot refute them -- definitions and conventions):
+ D1 labels (names, order) and walls: the label b IS the critical value on the wall of beta_b.  Source: run-1 state-B (names, betasRC, ms),
+    checked by make-e8-defdata against op's exact walls (hard-coded opWalls, E8S0/op F5) and against the events file.  The start theory
+    identifies the certified start roots with the walls exactly ((A2), (B)): start reviewer's area.
+ D2 k0 = 0 over +2, 1 over -2 (the basis level = the height of the far end): a convention (H-E1).  make-e8-defdata assigns it by cluster
+    from op's data ("clusterOf" of e8op-slopes-d.m, not by name), checked against the expected sets.
+ D3 jo = the label index; VTDefPairs = all 36 pairs (computed in e8-def.wl).
+ D4 the far end ef = log 50 + max_j Re ell_j + i pi k0 and the obstacle set (all lifts of all labels; own start an obstacle for edges >= 2):
+    code (vt-events.wl 152-180).  Classes independent of 50 (section 4).
+VERIFIED (guesses certified or refuted by the tracker):
+ V1 nStart = the class's nb - D: make-e8-defdata checks sigma0 + 2 nStart = k0 numerically ({0,1,-1,0,0,1,0,0,-1} + 2 {0,0,1,0,0,0,0,0,1});
+    CERTIFIED by vtrack-start (line 178) and the assembler (f) with the start regime's certified sigma.
+ V2 canonical lists = the class's "bendHist" entry at T1 = 6 (not finalBends at t = 20), shifted by -D = -(level - k0)/2 lifts (exact
+    translation: obstacles to obstacles, far end at level k0 + 2D to level k0, start nb to nb - D).  CERTIFIED through the chain: straight at
+    0+ (start regime), certified events, each piece starts from the previous end lists ((d) okBFun), the evolve -> fixed switch exactly at
+    canonFrom, the fixed pieces start from the pinned canon and must have NO event.  A wrong canon makes (d) fail at canonFrom (E7 F3: the
+    fixed pieces alone do not identify the class; the assembler's built-in canonFrom control (h) exists, lines 413-419).  Bound by the DEF
+    pin (tested: control C1/C2 below).
+ V3 canonFrom = Max[5/4, Ceiling[4 (lastEv + 1/100)]/4], lastEv = the latest RECORDED class event on (0, 6] (recorded >= true time, so the
+    margin from the true event is >= 1/100); mixed set: 1.35081 -> 3/2 (G2's true t* 1.3349).  Certified: too early -> a fixed piece finds the
+    event (EVENT-FOUND, not CERTIFIED); the assembler requires the switch exactly at VTDefCanonFrom.
+ V4 evolve boundaries: candidates 1/1000, 1/10, 1/4, ... kept only at >= 1/200 from every class event INTERVAL [previous qHist sample,
+    recorded t] (e8r1 MAJOR-3 fix; reproduced margins 0.0062245, 0.0262435, 0.0380635, 0.08391, 0.02809, 0.02209, 0.06511).  ROBUSTNESS only:
+    a start list taken inside an event interval is a wrong guess, and okBFun at that boundary refuses it (the earlier piece's certified end
+    list differs).  Not load-bearing for soundness.
+ V5 the level-shift check: numerical consistency of the classes at levels k0 + 2D (labels 2 and 6 have ONE level only: no cross-check for
+    them).  Not used by the certificate (only basis levels are tracked); R_E8's use of other levels rests on the exact translation (H-S4).
+ V6 trackEvents (67 run-1 events, all in (0.00204, 1.97038), so all 67 lie in (0, 6]): the assembler compares the certified list with
+    EXACTLY the reference events inside the covered pieces (closed [T1, T2]; full assembly: all 67), rank by rank, both lengths equal.  A
+    missing or extra event -> NOT CERTIFIED.  The run-1 scan covers samples to t = 20 (state-B), no event after 1.97.
+ V7 $VTDefRef (1049 rows, t 1e-4 .. 20): predictor seeds, and the far-switch reference: its argmax sequence has ONE change, 1 -> 2 between
+    0.58391 and 0.59591 (logs/ev-farref.log), which the assembler requires the certified switches to equal.  Wrong -> refused.
+ V8 clusters (membership, k = 4 and 5): from op's clusterOf; used by the start regime; verified exactly by the start theory (A1)/(A2) (start
+    reviewer).  slopes: seeds; the theory recomputes them exactly.
+ V9 the synthetic flag: a GUARD against shipping test data (e8-def warns, the assembler fails (a) unless allowSynthetic=1 and then never
+    certifies, verdict and submit refuse).  Not load-bearing for soundness: canon is certified by the chain anyway (V2); in the TEST build the
+    empty canon makes (d) fail at canonFrom (job-tests K7).
+ classesEarly: a report only.
+WHAT MUST BE RE-CHECKED WHEN THE 17 REAL CLASS FILES ARRIVE:
+ R1 make-e8-defdata WITHOUT synthetic=1: ALL CHECKS PASSED, "synthetic" -> False, 17 of 17, the cross-level check (and, cheaply, the shifted
+    event histories across levels: NOTE-r2-3), the far-end constant at the class samples, sigma0 + 2 nStart = k0.  Expected (inventory):
+    canonFrom = 3/2 and boundaries {1/1000, 1/10, 1/4, 1/2, 3/4, 1, 5/4}.
+ R2 the canonical lists and events = the inventory's (nine base classes on the 1049 run-1 samples); the Stanage files insert requested times
+    (E8D2's 5-L8: 1058 qHist samples against day 1's 1053, same events, bendHist, finalBends: logs/ev-inspect.log), so only the margins of V4
+    can move.
+ R3 the inventory classifier on the real files: K4 empty; NO two-label rule-T group (MINOR-2's case); every K2 group at the far switch 1 -> 2
+    (option (a)); hairpins as listed; no event after canonFrom.
+ R4 pin.sh (DEF, DEFDATA, certDEF, certTrack), CODE-SHA256SUMS, tasks.tsv regenerated; no allowSynthetic.
+ R5 the evolve tasks then hold: the eight K2 groups (10/12 inserts) + the far switch + the hairpin formations in [1/2, 3/4]; G1 (8 groups +
+    string 1's insert) in [3/4, 1]; G2 in [5/4, 3/2].  The all-strings subinterval at 0.588 has never been run (cost unknown; G1 all strings
+    took 377-520 s on the desktop); budget 18000 s on Stanage.  The full chain (d) then certifies V2-V4.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+2. THE TWO-LABEL ONE-EDGE RULE ON E8 DATA (Q2): 10 and 12 inserts at t* ~ 0.5880 with the far switch 1 -> 2
+-------------------------------------------------------------------------------------------------------------------------------------------------
+Argument (vt-events.wl 223-272, read in full), re-derived:
+ (a) every point P in {A, B, O_i} is ell_a + eps_P delta + 2 pi i n_P (eps in {0, 1}), so c_i = Im[(O_i - A) conj(B - A)] = 2 pi k_i Re(delta)
+     with k_i = m2 e1 - m1 e2 (B - A = e1 delta + 2 pi i m1, O_i - A = e2 delta + 2 pi i m2).  PROVED symbolically for all 8 eps patterns
+     (ev-exact I.8).  The code's k (line 245, eps(A) = 0) is this integer.
+ (b) ONE certified zero s* of x = Re(L_b - L_a) on [sa, 1/2], with piece signs consistent with its direction; k_i != 0 => each c_i vanishes
+     exactly at s* and nowhere else on the segment; 0 < f_i < q on the zero enclosure; pairwise disjoint foot ranges (consecutive check after
+     sorting = pairwise); sides = sign(k_i)(-dirX) = crossDecide's sides; every event enclosure meets [zlo, zhi].
+ (c) the job inserts the k obstacles in foot order (Take/Transpose/Drop), expects k tauten zeros (each EXACTLY once) and refuses any other
+     event up to the hull.  The new bends' turns: T_i = 2 pi K_i Re(delta), K_i = m2 e1 - m1 e2 of the neighbours (PROVED symbolically, I.9).
+ NO k <= 4 ANYWHERE: every step is vectorised over the group; "guard < 12" counts processed events per string and subinterval (a group counts
+ once); nothing else bounds k.  Exact on my certified records (ev-exact V.1-V.8):
+   reg-058 (string 5, edge 3 = [2:-1, 1:1], nb 3, so NOT the last edge): k = 10, k_i {5,-1,4,-2,3,-3,2,-4,1,-5}, K_i {-1,1,-1,...,1}, dirX -1;
+   k2-s2 (string 2, edge 1 = [2:0 (own start), 1:1], nb 1): k = 12, k_i {6,-1,5,-2,4,-3,3,-4,2,-5,1,-6}, K_i alternating -1, 1;
+   kInt = recomputed; sides = sign(k_i)(-dirX); sign(K_i) dirX = side_i for every new bend (taut just after t*, EXACT); feet strictly ordered;
+   CONTROL: the reversed foot order is not taut by the same test.
+ The far switch and the tie (option (a)): the switch 1 -> 2 is certified in the same subinterval, enclosure = zeroX exactly
+   (t in [0.58800525626706803, 0.58800525626706985] for both); the K2 edge ends at the last bend 1:1, the last edge [1:1, F] and the last
+   turn are checked with BOTH far ends on [zlo, zhi], exclusions only (flagSwitch).  Assembler: P4 (reg-058) and Y0 (k2-s2) pass with "1
+   switch(es), 1 group inserts"; Y1 (the switch record deleted) is NOT CERTIFIED (far-end check: tie and reference) and the INFO e8r1 line
+   names the untied group.  The tie is a consistency check (E7 assembly A6, MINOR), not part of the proof (a)-(c).
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+3. RULE T (Q3): T1-T5 against the code (vt-events-e8.wl 108 lines; vtrack-job.wls 232-279; vtrack-assemble.wls 265-325, 429-456)
+-------------------------------------------------------------------------------------------------------------------------------------------------
+THE IDENTITIES (ev-exact I.1-I.7, symbolic, real variables, exact): with u = O - A, w = B - A, c = Im(u conj w), f = Re(u conj w), q = |w|^2:
+ a common shift 2 pi i m of A, B, O leaves c, f, q unchanged; the reversed edge [B, A] gives c' = -c, f' = q - f, q' = q; reversal then shift
+ the same; 0 < f' < q' iff 0 < f < q (Reduce); CONTROL: a non-common shift changes c.  The turn of a new bend O in A, O, B is -c identically;
+ at a hairpin A, O, H, O, A the second O's turn is +c.
+T1 (VTETranslateScope, lines 64-84) = the specification, decided ONLY from integers: k >= 2, every event an insert, edge indices integers in
+ 1..nb+1 and pairwise different, every end and obstacle MatchQ {_Integer, _Integer} ("far" fails: an edge ending at the far end makes the WHOLE
+ group fail), no degenerate triple (stricter than the spec, harmless), every member related to the representative (lowest edge) by
+ relation[] (=== on labels, SameQ on three integer differences); "both" only for A0 = B0 (excluded before).  No N[], no tolerance: a real lift
+ or a real edge index is refused (III.10, III.11).  The relation is an equivalence: my own T1 (normal forms modulo a common shift, EVERY pair
+ related) agrees on all records (II.1-II.3); the assembler accepts the representative moved to member 2 (IV.8, X7).
+T2 (VTETranslateGroup, 86-105): each member's event is crossDecide's own certified insert (one zero on a strictly monotone piece, 0 < f < q on
+ the enclosure, side = -dir); added exact checks: sides +-1, exact enclosures, predicted sides (rep's for copies, opposite for reversals),
+ every enclosure meets the rep's, non-empty intersection = the group enclosure; hull returned.  WHY ONE INSTANT, re-derived: e1's enclosure
+ holds its zero z with 0 < f < q; by the identity every member has a zero at z with 0 < f < q; crossDecide is complete on [sa, 1/2] (every
+ piece containing z is neither excluded by c, nor by f < 0, nor by f > q; a decided piece reports an event whose enclosure contains z; else
+ bisection or undecided -> the subinterval fails; an exact zero on a dyadic piece end gives sign 0 and is never decided: fail-safe); the box
+ filter cannot drop the obstacle (it lies on the edge at z); so every member has an event with slo <= z <= e1.shi, i.e. in the group (the
+ job's grp = events with slo <= e1.shi, sorted by slo); T1's distinct edges make it the member's only event in the group.  So t* = z lies in
+ every member enclosure and in the recorded [tlo, thi].  A T1 group failing T2 is refused without noRule: halved, then FAILED (fail-safe).
+T3 (job 265): Fold Insert over Reverse[ascending] = from the highest edge down; my own application (ascending with offset e_i + i - 1)
+ reproduces every end list; without the offset it differs (II.5, II.6); the assembler's replay sorts by -edge independently.
+T4 (job 211-227, 271-279): ignore = one tauten zero per member at bend e_i + i - 1 with its obstacle, enclosure meeting the HULL, each found
+ EXACTLY once (Length[ignore] >= 2), ignHull = the hull (stricter than "the group enclosure"), sa = the hull's lower end, any other event with
+ slo <= hull hi refused, bad pieces before the first genuine event refused.  Mutation M3 (application without the offset, copy dmut3): the
+ G1 subinterval is refused by T4 ("did not find exactly one expected turn zero at each new bend"), logs/job-mut-M3.log (the run then hit the
+ 540 s limit in the halved subinterval: no result.m).  review-ruleT-r1's M1 (member dropped) and M2 (side flipped) show the other two T4 paths.
+T5: one record (type translateGroup; edges, obstacle, side, shift, reversed, rep, members, ends, slo/shi = intersection, hullS, memberS,
+ tlo/thi, thull, tMembers, bendsBefore).  The assembler (its OWN code, which I evaluated verbatim, IV) recomputes the triples from VTDefStrings
+ and bendsBefore, requires strictly ascending edges <= nb (never the far edge), lifts, no degenerate triple, the relation of every member =
+ the recorded shift and flag, rep {0, False}, the predicted sides, exact enclosures meeting the rep's with [tlo, thi] = their intersection,
+ no two-label keys; the replay applies from the highest edge down.  The replay binds bendsBefore to the running list, so the ids are those
+ of the certified list.
+THE HAIRPIN: G1's partner is the reversed pair with m = 0 against the k = 6 copy (A = 2:-6, H = 1:1, O = 4:-6), result 2:-6, 4:-6, 1:1,
+ 4:-6, 2:-6 (= the class's).  A LATER crossing of [O, H] and [H, O] is a T1 reversed pair with m = 0 with opposite sides (III.14; CONTROL
+ III.15 equal sides refused).  The inventory has no such later event.
+GROUPS OF 8: g1-s12 string 2: 8 members, shifts {0,...,-6,-6}, the 8th reversed, the first on edge 1 = [2:0 (start), 1:7]: CERTIFIED (5.).
+PARTLY RULE T: refused with the targeted reason: + a release ("not every event is an insert"), + a second insert on a member's edge ("two
+ inserts on one edge"), + an insert of the right labels without a common shift ("not a 2 pi i-shifted copy") (III.7-III.9); in the job such a
+ group fails both the two-label branch (one edge) and the rule-T branch and meets the noRule refusal (e8r1 stop).
+MINOR-1 (brief 4b) CONFIRMED: the assembler's built-in third-label control (lines 439-447: free edge ne = first non-member edge, obstacle
+ {third, 0}) is DEGENERATE for a G2 record: edge 1 = [8:0, 4:0], obstacle 4:0 (IV.3 info: True for g2-s5, False for g1-s5 and g1-s12), so
+ it is refused by the DuplicateFreeQ test, not by the relation; rt-unit (B) the same (5 G2 groups, why "an edge with equal end ids...").
+ Done right here: obstacle lift 100 on a free non-last edge; the variant satisfies every other T1 condition (IV.1) and is refused (IV.2), so
+ by the relation; the job's function gives the targeted why (III.5); a consistent result file is refused by the rT check only (X2).
+ OTHER CONTROLS REFUSED FOR A DIFFERENT REASON THAN THEIR NAME (all NOTES, the targeted check is exercised elsewhere):
+  - rt-unit (A) "an extra member with a third label at an EDGE END: 4:1 into [4:0, 1:7]": index 4 (label 3) is G1's OWN obstacle label, not
+    a third label; refused by the relation (the extra member becomes the representative on edge 2 and every real member is "not a copy").
+  - rt-unit (B) G1 groups: the third-label member on edge 1 becomes the representative; refused by the relation, reported against all others.
+  - assembler "(h) rT: first two edges exchanged": refused by the ascending-order test, not by the relation; the relation against a permuted
+    edge/obstacle assignment is exercised by the replay control and by my IV.5 / X1.
+  - rt-unit's ctl[] and the assembler's ctl[] accept any refusal (no reason matched); translateRuleOK returns only True/False.
+MINOR-2 (brief 4b), assessed, NOT implemented:
+ - Physics: a rule-T group whose triples use only two labels a, b has c_i = 2 pi k_i Re(ell_b - ell_a) (I.8): it sits at a modulus crossing
+   |u_a| = |u_b|, each member a single two-label insert (one obstacle per edge, else T1 refuses "two inserts on one edge").  T1 admits it
+   (III.16: [1:0, 2:0] O 1:1 and its shift by 5 accepted); option (a) exempts it with an INFO line.  None occurs (inventory; all runs).
+ - Current code: SOUND.  The identity, the certified member zeros and T4 do not use the far end or the number of labels; single two-label
+   inserts at a modulus crossing are not tied either (E7 ties only k >= 2 one-edge groups); the last edge is excluded from rule T and the last
+   edge/turn at a switch are checked with both far ends (exclusions only).
+ - Option (i), refuse two-label groups in T1: SOUND (only refuses more).  Cost: one condition in VTETranslateScope (and its mirror in
+   translateRuleOK) -> new vt-events-e8.wl and assembler hashes, CODE-SHA256SUMS, verdict key check; reruns of the rule-T jobs/regressions
+   (~40 min desktop) and the bundle tests (~25 min); controls: a constructed two-label group refused with the targeted reason in the job and in
+   the assembler.  Effect if such a group ever occurs: the job stops (noRule, e8r1) and the survey fails early, before assembly.
+ - Option (ii), admit and tie in the assembler: SOUND (adds a check).  Cost: assembler only (job and vt-events-e8.wl unchanged, no job
+   rerun); controls: a two-label rule-T record with a matching certified switch accepted, without one refused.  Effect: a two-label group away
+   from the far switch is refused only at assembly, after the Stanage run.
+ - Evidence: none of the three changes soundness; (i) matches BRIEF-T STEP 3's wording ("three labels, not modulus crossings") and fails
+   early; (ii) keeps E7's consistency tie.  The tie itself carries no rigour (E7: MINOR consistency check A6).  The user decides.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+4. THE FAR END (Q4): ef = log 50 + max_j Re ell_j + i pi k0
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ - Classes do not depend on 50 (E7's H-E2, unchanged in E8): every obstacle has Re <= M(t) = max_j Re ell_j, the half-plane Re > M(t) is
+   obstacle-free and convex, so far ends ef(c), c > 1, are joined there horizontally: class(c) = class(50) . [ef(50), ef(c)]; continuity in t
+   carries this from t -> 0+, where the triangle (start, ef(50), ef(c)) has its part with Re <= M of size O(t) x O(t^2) near the start and
+   the certified straight strings (start regime, all nine far-end candidates) leave it obstacle-free generically.  A human must confirm it
+   (H-E2); for E8 all nine |u_b(0)| = 2, as in E7 (both clusters at |Lambda| = 2).  ef(t) is continuous at the switch (max of continuous).
+ - What DOES depend on 50: the representatives (the canonical lists, which make-e8-defdata checks were computed with log 50: 103 class
+   samples to 1e-10) and the string-event list.  E8 has last-edge events, e.g. certified here: the hairpin-forming 2:-6 into [1:1, F] at
+   [0.6288130429618795, 0.6288130429618832] (string 5) and [0.6226817205699590, 0.6226817205699627] (string 2), and string 1's 2:-7 into
+   [1:0, F] at [0.6181517085296291, 0.6181517085296328]; the early inserts into the straight strings' only edge too.  Their times and existence
+   change with the constant.  Not affected: same-argument events, the far switch time (the max-label change), the two-label and rule-T groups
+   (edges between lifts; the K2 edge [2:-1, 1:1] is the second-to-last edge).  R_E8 must be computed as a class invariant (check: c = 1000).
+ - Last edge / last turn with 9 labels: VTEFarSpec (one candidate by the box test, or two with a certified sign/one switch; three or more ->
+   the subinterval fails and halves: fail-safe); in the switch subinterval the last edge and turn are checked with the far end of 1 on
+   [sa, min(sb, zhi)] and of 2 on [max(sa, zlo), sb], so on [zlo, zhi] with both, exclusions only (the true far end is one of the two at
+   every t).  The reference argmax has exactly one change on (0, 20], 1 -> 2 (ev-farref); between top two labels the gap is >= 0.30 away from
+   0.588 on [1/1000, 6] (numerical).  The start regime checks the straight strings against all nine far-end candidates (vtrack-start 193).
+ - The far switch 1 -> 2: certified in reg-058 and k2-s2 at [0.58800525626706803, 0.58800525626706985], from 1 to 2; equals the reference.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+5. WHAT I RAN (logs in EVF/logs; seconds = runner wall time; one kernel at a time; results in EVF/runs)
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ ev-inspect.wls (7 s): both defdata sets (labels, clusters, strings, canonFrom, 67 reference events all in (0, 6], start files); class 5-L8
+   day 1 (e707bf25) vs E8D2 reference (13881d2e): label, level, nb, events, bendHist, finalBends EQUAL; qHist 1053 vs 1058 samples (the one
+   FAIL of that log is this information check, expected); mixed canon of string 5 = the class at t = 6 shifted by -4 (control -3 differs).
+ ev-fixtures.wls (5 s, 6/0): my start files from E8D2's 5-L8 and the inventory's 2-L49/1-L0; string 5's equal the rule-T fixtures made from
+   day 1's file; a control file with one side flipped.
+ make-e8-defdata (18 s, 22/0): byte-identical reproduction of the mixed defdata (section 1).
+ JOBS (runjob.sh: my dm copy, bundle defaults rho 1/250, n 60, maxHalve 6, budget 470 s):
+   g1-s5   [479/500, 489/500] string 5          165 s CERTIFIED 5 subint.: translateGroup 7, edges {4,6,8,10,12,14,15}, shifts {0..-5,-5},
+                                                       last reversed, t* in [0.96765812408807323663, 0.96765812408807687461]
+   g2-s5   [133/100, 134/100] string 5          115 s CERTIFIED: translateGroup 6, edges {3,...,18}, t* in [1.33490383601836583694, 1.33490383601836947491]
+   reg-058 [29/50, 59/100] string 5             232 s CERTIFIED: farSwitch 1 -> 2 + 10 inserts (one edge), same enclosure
+   reg-062 [31/50, 16/25] string 5              170 s CERTIFIED: 2:-6 into the last edge, side +1, "hairpinAt" 1:1 (E7's hairpin rule)
+   g1-s12  [483/500, 485/500] strings 1, 2      102 s CERTIFIED 1 subint.: string 2 translateGroup 8 (edge 1 from the start), string 1's 4:-7
+                                                       (single, the same enclosure); string 5 (straight test string) 1:7 at 0.96979 (artefact)
+   k2-s2   [29/50, 59/100] string 2             223 s CERTIFIED: farSwitch 1 -> 2 + 12 inserts on edge 1 [2:0, 1:1]
+   hp-s12  [77/125, 79/125] strings 1, 2        136 s CERTIFIED: string 1 2:-7 into [1:0, F]; string 2 2:-6 hairpin formation (hairpinAt 1:1);
+                                                       2' and 5 (straight test strings) artefacts
+   ctl-flip [479/500, 481/500] flipped side      60 s FAILED as required: "string 5 bend list invalid" (maxHalve 1)
+   mut-M3  (dmut3, T3 without offset)           544 s refused by T4 at the G1 subinterval, then the hard limit (no result.m)
+ ev-exact.wls (8 s): 152 PASS 0 FAIL, 39 of 39 controls refused for the TARGETED reason (I identities; II my T1 and the class comparison:
+   every end list = the class's, events = the class's as multisets, non-vacuous; III the job's functions; IV the assembler's own text; V the
+   two-label groups).
+ ev-attacks.wls + asm.sh (125 s, 14 PASS 0 FAIL; partial assemblies START none, allowSynthetic=1, logs/asm/): P1-P5 honest (every check,
+   every control); X0 identity copy passes; X1 obstacle lift, X2 third label, X3 reversed member with a copy's side, X4 far edge -- each
+   consistent -- NOT CERTIFIED by the rT check ONLY; X6 two members on one edge: rT check and replay; X7 representative moved: passes; Y0
+   passes, Y1 switch deleted: NOT CERTIFIED (far-end check).
+ ALTERED CANONICAL LIST (dmctl: string 5's 3rd canonical side flipped, defdata b1083f84): C1 the job exits 3 at load ("data/e8-defdata.m is
+   not the pinned file"), no output; C2 with e8-def.wl re-pinned: the assembler fails (a) the DEF pin, (e) the reference-data pin and the
+   job's manifest: NOT CERTIFIED (logs/asm/C2-altcanon.log).
+ KERNEL TIME about 1900 s.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+6. COMPLETENESS AND E7's FINDINGS (Q5)
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ - Obstacles: stringPart enumerates j = 1..Length[Ls] = 9 and every n in liftRange (pi ball, monotone, +-1) of the edge box, then the box
+   filter (an obstacle whose box misses the edge box cannot touch it); own start an obstacle for edges >= 2.  Same-argument: every n with
+   2 pi n in the certified range, all 36 VTDefPairs.  Generic in the size; bound by the DEF hash.
+ - Hard-coded sizes on the E8 path: none in code (perl scan of vtrack-job/-start/-assemble, e8-def): the 1/2's are s-segment ends, the 8's
+   N[] digits or StringTake, Cycles[{{7, 8}}] and index 9 in (h) are E8 labels 4', 5 (same cluster) and 6.  quickEvolve's lift range -8..11
+   is non-rigorous and unused with start files.  vt-core.wl's header comments still state E6/E7 counts (unchanged file; comments only).
+ - E7 events findings, checked for E8: F1 (defdata unbound) FIXED: DEF pin (exit 3, tested C1) + manifest key "defdata" + theoryOK; F2
+   (constant 50) holds as above; F3 (class on [canonFrom, 6] rests on the chain) holds, the canonFrom control exists; F4 (nLab = deg) FIXED
+   in job and start (9 = 9); F5 stale text: only vt-core.wl comments; F6 clusters/k0 now from op's data (clusterOf); F7, F8 process.  H1-H6
+   carried (section 7).  E7's "(c) group completeness" is not relied on: a missing member is refused (overlap / re-check).
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+7. FINDINGS
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ MINOR-1 (confirmed; test defect, not code)  vtrack-assemble.wls lines 439-447 and dev tests/rt-unit-body.wls (B), the "third label"
+   control: for a G2 record the extra triple {8:0, 4:0, 4:0} is degenerate, so the control is refused by the degenerate-triple test, not by
+   the relation (ev-exact IV.3 info; frozen T/logs/rt-unit.log).  FIX (tested here): obstacle {third, 100} on a free non-last edge, and count a
+   control as refused only with the targeted reason (job: match the why text, as ev-exact ctlR; assembler: return the failing condition from
+   translateRuleOK, or test single-condition variants with a positive twin, as IV.1/IV.2).  Also correct the rt-unit (A) control name "third
+   label at an EDGE END" (index 4 is G1's obstacle label) and ruleT REPORT 4.4.
+ MINOR-2 (user's decision)  section 3: sound under the current code, (i) and (ii); costs stated; implement neither here.
+ NOTE-1  The assembler cannot see the sides: every side flipped consistently passes translateRuleOK (IV.7) and a partial assembly (review X5);
+   a member removed with the lists adjusted passes a partial assembly (B4).  A FULL assembly refuses both at the next boundary and at canonFrom
+   (pinned canon).  The sides and zeros are the job's certificate (H-A3).
+ NOTE-2  The real all-strings subinterval at 0.588 (eight two-label groups of 10/12 inserts, the switch) is unmeasured; a wrong list can make a
+   subinterval very slow (M3: > 400 s after the refusal); the job's budget is checked only between subintervals.  Cost, not rigour.
+ NOTE-3  INFO line of the assembler prints "?" as label set for a record with a far-end member (X4): cosmetic.
+ NOTE-4  Class 5-L8: day 1's and E8D2's files differ in qHist/samples (1053 vs 1058), not in events or bendHist; only V4's margins depend on it.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+8. ARGUMENTS A HUMAN MUST CONFIRM FOR THE WRITE-UP; WHAT IS PROVED, ARGUED, NUMERICAL
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ H-rT  Just after t*, the class is represented by inserting each O_i into its own edge with its certified side: (1) the identity (exact);
+       (2) one instant (T2 argument above, with crossDecide's completeness); (3) different edges are local and independent; coincident strands
+       (a reversed pair or a copy with m = 0 on the SAME segment) are pushed by one obstacle from one physical side, hence sides s and -s for a
+       reversal (s, s for a copy); at a hairpin A, H, A the result is A, O, H, O, A with H structural and its side unchanged; (4) T4 certifies the
+       new list valid after t*, and H-E5 makes it the taut representative.
+ H-E3  the k-group insertion for k = 10, 12: c_i = 2 pi k_i Re(delta), T_i = 2 pi K_i Re(delta), one certified simple zero of Re(delta), disjoint
+       feet => the class is A -> O_(1) .. O_(k) -> B in foot order; E8: K_i = -1, +1 alternating, sign(K_i) dirX = side_i (exact, V.4).
+ H-HP  the hairpin-forming rule (E7): the crossing function of P into [H, F] equals the turn at H identically, one event, result P, H, P, F.
+ H-E1  basis convention (straight string level with the far end at 0+, k0 = 0 over +2, 1 over -2); H-E2 far-end independence of the classes;
+       H-E4 (C3) via (d) at canonFrom; H-E5 taut-string uniqueness; H-A3 the replay proves only consistency of records and lists; H-S4 levels.
+ PROVED exactly in my checks: the identities (symbolic); T1 relations, predicted sides, applications, k_i, K_i and their sign relations
+ (integers); the assembler's checks on altered records; the defdata reproduction (byte-identical); the pins.  CERTIFIED (outward-rounded TMs,
+ by the jobs): each member's zero, 0 < f < q and side, the zero of Re(delta), the far switch, the re-checks, the end lists.  NUMERICAL only:
+ the class lists and events (agreement with the certified results is consistency), the reference far-label sequence, the inventory.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+9. FILES (EVF = SP/e8rev/events)
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ REPORT.txt; runjob.sh, asm.sh; wls/ev-inspect.wls, ev-fixtures.wls, ev-exact.wls, ev-attacks.wls, ev-altcanon.wls, ev-farref.wls;
+ logs/ (ev-*.log, job-*.log, make-defdata-mixed.log, ctl-*.log, asm.log, asm/*.log); runs/jobs/<name>/result.m, runs/asm/<name>/,
+ runs/defdata/; e8-track/ (frozen bundle copy, unchanged), dm/ (dev-mixed copy + my fixtures data/ev-*.m), dmctl/ (altered-canon control
+ tree), dmut3/ (mutation M3 tree, vtrack-job.wls altered).

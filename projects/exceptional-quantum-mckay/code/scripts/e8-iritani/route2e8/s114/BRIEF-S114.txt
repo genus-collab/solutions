@@ -1,0 +1,115 @@
+BRIEF-S114 -- E8 IRITANI FORM, PART A, ROUTE 2, STAGE 1, STEP S1.14 ("analysis + numerical R"): THE AGREED PLAN (user, 13 Oct 2026:
+"happy with all recommendations").  Written by the main session.  Read this whole file before acting.
+
+NAMES
+  P    = G:/My Drive/Projects/TypeECRC   (Git Bash: "/g/My Drive/Projects/TypeECRC"; quote it, it has a blank).  READ ONLY.
+  SP   = <scratch>/scratchpad
+  S114 = SP/s114 (this folder).  DEV = S114/dev: the unpacked bundle e8-thim-basis (P/scripts/e8-thim-basis.tar.gz) with the fix2 overlay
+         (P/scripts/e8-thim-basis-fix2.tar.gz) on top, so DEV/work/TCWORK-ROOT.txt marks the work root (TCWork = DEV/work, TCProj = DEV).
+         The library: DEV/work/route2e8/thim/e8thimble.wl (sha256 a15ae28a072b93597bfce90bd8da7756f52777816962968720d966d8a6216d55), which Gets
+         DEV/work/route2e8/coef/e8weights.wl (516185a1...), DEV/scripts/data/e8/e8-group-data.m (4a106673...), e8-orbits.m (f4eb6bb4...),
+         DEV/work/route2e8/thim/data/e8thim-input.m (5d9ce9b9..., holds op's exact R as Rcoef/Rpow, the labels, k0, ...).
+         The S1.14 script goes in DEV/work/route2e8/s114/ (with data/ and logs/ there).  CLS = S114/classes-back/work/route2e8/thim/data/classes
+         (the 17 class files from P/cluster/e8-thim-classes-back.tar.gz, sha256 cc74ed7c...; inventory S114/classes-back/data/e8thim-classes-inventory.txt).
+  Reports go in S114/reports/ as .txt (subagents cannot write .md).
+
+RULES (strict, from the user's CLAUDE.md; they apply to every agent)
+  - Never modify, create or delete anything in P or in <user home>/tc-local.  Inputs from P are read in place, read only.  Work only under S114.
+  - Never call wolframscript directly.  Run Mathematica only through the runner:
+        bash "/g/My Drive/Projects/TypeECRC/scripts/run-wl-tc.sh" LIMIT_SECONDS <script.wls> [args...] > <log> 2>&1
+    It takes a machine-wide lock (one kernel at a time through the runner; other agents may hold it: wait, do not break it).  Use LIMIT 900 at most.
+    Judge every run by its LOG (ALL CHECKS PASSED / SOME CHECKS FAILED / the SUMMARY line), never by the exit code (Windows can return 0 on failure).
+    At most 6 kernels on this machine in total; you need one.  Never kill a kernel.  If a run prints nothing for over a minute, the MathLM licence
+    server may be unreachable: test  powershell -Command "Test-NetConnection MathLM.shef.ac.uk -Port 16286"  and report; do not reconnect anything.
+  - Scripts locate themselves from First[$ScriptCommandLine] (tc-launch.wls evaluates a temporary copy), not $InputFileName.  Copy the [work]
+    location block (line 2 of DEV/work/route2e8/thim/e8thim-collect-basis.wls) as the first lines of any new .wls under DEV/work.
+    wolframscript arguments must not start with "-".  Check brackets before every run:  perl "/g/My Drive/Projects/TypeECRC/work/e8/brackets.pl" FILE.wls
+  - Mathematica 13.0 pitfalls: And @@ / Or @@ over a NESTED Table stays unevaluated (neither True nor False): Flatten first, and make every check
+    predicate return a literal True or False (TrueQ); a Module initialiser cannot refer to an earlier local of the same Module; IntegerSqrt does not
+    evaluate; Dt is protected; 13.0 on Windows mis-decodes UTF-8 characters in scripts: ASCII ONLY in .wls/.wl files.
+  - Checks: one PASS or FAIL line per check; negative controls that MUST FAIL, printed as "PASS CONTROL detected: ..." or "FAIL CONTROL NOT detected";
+    a SUMMARY with counts; "ALL CHECKS PASSED" and Exit[0] only if every check passed and every control was detected, else "SOME CHECKS FAILED" and
+    Exit[1].  NEVER weaken a check, a tolerance or a control to make it pass; report a failure as it is and diagnose it.  Beware checks that compare
+    two quantities derived from the same intermediate (they pass while both are wrong); say which checks are independent and which are bookkeeping.
+  - No proxy checks: do exactly what the plan below says.  No unrequested machinery.  If something in the plan is impossible or ill-posed, stop at
+    that item, keep the rest, and report it precisely (it goes back to the user).
+  - Never call EnterPlanMode or ExitPlanMode; if you find yourself in plan mode, save progress and return "partial".  No Monitor tools, no background
+    or chained jobs.  Python is available as  py  (3.14) for file handling only; all mathematics in Mathematica.
+  - Create files with the Write tool, or with bash heredocs whose delimiter is quoted; never use $'\r' in bash.  LF line ends.
+
+BACKGROUND (facts established by a read-only research round, wf_b01291d7-923; the full fact sheet is SP/s114r/critic.txt, the E7 precedent
+SP/s114r/e7-precedent.txt; read both)
+  - h = -1/50 - I, q = Exp[I Pi h] (|q| = e^Pi).  Path X(t) = xi + t d with d = (2,1,1,2,1,1,1,3).  Labels (columns of R) 1, 2, 2', 3, 3', 4, 4', 5, 6;
+    rays (rows) m = 0, 8, 10, 17, 18, 26, 35, 49, 51.  k0 = 0 for 1, 3, 3', 4', 5 (over +2) and 1 for 2, 2', 4, 6 (over -2).
+  - op's exact R(q): P/work/route2e8/s0/op/data/e8op-labels.m (sha256 d06c07e4a814b2ffa228ff8a0917367785496e7bdd74078742e00154ec4fa4c6) and
+    Rcoef/Rpow in DEV/work/route2e8/thim/data/e8thim-input.m; the matrix is printed in P/work/route2e8/s0/op/REPORT.txt:29-40 (det R = -4 q^210;
+    m = 0 row: entry 2 on label 1).  Entry = m_beta sign<beta,v> q^(m - k0(b)).
+  - Normalisation: the ONE-BRANCH label thimble T[L](0) = dim(L) e^(I Pi h k0) G(-h,0)/60 (library e8tT0, e8thimble.wl:503); Part B's RAY period
+    Pi_m(0) = e^(I Pi h m) G(-h,0)/30 (e8tPi0, :502).  (PARALLEL-PLAN.txt:132 writes /30 for the T target: that is the plan's slip.)
+    Part B's 1-jet along d: library e8tPiJet (:502-507, from Part B's iotaB data); e8tTJet = LinearSolve[R, Pi'(0)] (:510) USES R.
+  - Thimble data (all at h = -1/50 - I):
+      * basis + ray thimbles: P/cluster/e8-thim-fix2/e8-thim-basis/data/e8thim-basis-collected.m (sha256
+        863e4808b8b874e2862f2b5807d55d9a780d96223918a8f0eb7a92c078fde220; keys basis, rays, levelRelations, richardson, c4, jets), the per-task
+        files under P/cluster/e8-thim-fix2/e8-thim-basis/work/route2e8/thim/data/{basis (85 files), rays (51 files)}; the collection log
+        P/cluster/e8-thim-fix2/e8-thim-basis/logs/collect.log (ALL CHECKS PASSED; C2 level relation of 51 ray thimbles 1.79e-59; C3 Richardson).
+        Basis thimbles at t = +-1/10000, +-1/20000, +-1/40000, +-1/80000 (label 1 also +-1/160000, +-1/320000) and 1/1000; ray thimbles at
+        t = 1/1000 (tasks 85-101 = the 17 nonzero entries of R), 1/10000 and -1/10000.  Ray files carry beta, bv (= <beta, v>), mb (= m_beta), T.
+        Use the fix2 copy-back ONLY (run 1's tasks 97 and 100 failed there).  The collector's Richardson rule: DEV/work/route2e8/thim/
+        e8thim-collect-basis.wls lines ~60-75 (the four smallest +-t pairs, InterpolatingPolynomial in t^2 at 0, even part and odd part / t).
+      * tracked class thimbles: P/cluster/e8-thim-trk-v3/data/e8thim-trk-collected.m (sha256
+        f47d04e58de4884789f965109e636a9bab569ccd6a8968d3026cb43672e5af0c; "scope" -> "bundle"; key "T" -> <|{label, level} -> <|t -> T|>|> for the
+        ten classes {1,0}, {3',8}, {5,8}, {3,10}, {4',10}, {2',17}, {1,26}, {4,35}, {6,35}, {2,49} at t = 1/1000, 233/1000, 12/25, 4/5, 11/10, 3/2,
+        5/2, 3, 4).  Per-task results: P/cluster/e8-thim-trk-v2/work/route2e8/thim/data/trk/*.m (each has "classSHA256").  The bundle code (README,
+        tlist.txt, classes.txt) is unpacked read-only in SP/s114r-critic/trk/ (or SP/trkpilot/e8-thim-trk/).  Its README "THE LEVEL RELATION":
+        T(L, k + 2D; t) = q^(2D) T(L, k; t) with the + sign; the seven classes NOT integrated are 3' L10, 3 L18, 4' L18, 5 L18, 3' L26, 4 L51,
+        2' L51, each from its lowest integrated level (classes.txt).
+      * class files CLS: key "rootV" (= <root, v> of the class's root) and "root".  Bind each by sha256 = the classSHA256 recorded in the trk results
+        (for the seven translates: by the sha256 in the classes inventory file).
+  - Part B: P/work/eki/data/e8lg-rays.m (sha256 d7732b22b7a4d00181f129343b93798c59274ef15c965c15c4d3ecc7520238e8): iotaB, Bclosed, BclosedX,
+    h_B = -140/101 - 14 I/101.  E7's version of S4 is P/work/route2e7/thim7/thim7-analysis-body.wls lines ~62-84 (log analysis-5.log:24-37); E7
+    found there that Part B's BclosedX x-columns are derivatives along ROOT coordinates, so the direction is Cart^-1 d (status log line 1009).
+  - Certified events (P/cluster/e8-track-final/e8-track-survey/logs/assemble.log): (0, 1/1000] free of events (first same-argument event
+    0.00204, first string event 0.00208); last class (string) event t ~ 1.33490 (G2); last same-argument event t ~ 1.97038.  Used only for statements.
+  - Observed (12 digits, NOT a check yet): T_ray/T_trk at 1/1000 = -1 for 1 L0, 3' L8, 5 L8, 3 L10, 4' L10, 1 L26 and +1 for 2' L17, 4 L35, 6 L35,
+    2 L49, = sign(rootV) sign(bv) in all ten; predicted s for the translates: -1 for 3' L10, 3 L18, 4' L18, 5 L18, 3' L26; +1 for 4 L51, 2' L51.
+
+THE AGREED PLAN (one script DEV/work/route2e8/s114/e8-s114.wls, one kernel, under a minute; output DEV/work/route2e8/s114/data/e8-s114.m)
+  S0 INPUTS.  Read every input above in place and check its SHA-256 against the full hash pinned in the script (FileHash[..., "SHA256"]); a mismatch
+     is a FAIL and stops the script.  Pin: the trk collected file, the basis collected file (and any per-task basis/ray files the script reads),
+     e8op-labels.m, e8thim-input.m, e8lg-rays.m, e8thimble.wl, e8weights.wl, the class files it reads.  Checks: op's R from e8op-labels.m equals
+     Rcoef/Rpow of e8thim-input.m entry by entry; det R = -4 q^210 exactly (as a polynomial identity in q, or exactly in the field the data use);
+     the 17 ray tasks at 1/1000 reproduce R's nonzero entries as mb sign(bv) q^(m - k0) with (beta, bv, mb) taken from ONE source (the ray files),
+     and their (m, label) pairs are exactly R's nonzero pattern.  Control: a deliberately altered entry (e.g. one sign) is detected.
+  S1 SIGNS AT t = 1/1000, TEN INTEGRATED CLASSES.  s = T_ray(m, L; 1/1000) / T_trk(L, m; 1/1000) for the ten classes against their ray tasks
+     (the ray task with the same m and label).  PASS if |s - 1| < 1e-25 or |s + 1| < 1e-25 for every class (state the working precision of each
+     ratio).  Then s := Round[Re[s]].  Second check: s = Sign[rootV] Sign[bv] for every class (rootV from the class file, bv from the ray file).
+     Controls: (i) each class against the ray thimble of the NEXT class (cyclically) misses +-1 by more than 1e-3; (ii) the sign prediction with
+     one factor dropped (s = Sign[bv] alone) fails for at least one class.
+  S2 SIGNS OF THE SEVEN TRANSLATES.  s = T_ray(m, L; 1/1000) / (q^(2D) T_trk(L, m - 2D; 1/1000)) with D from classes.txt / the README (m - 2D the
+     lowest integrated level of L), against the seven ray tasks of the translates (89, 92-95, 100, 101 per the fact sheet; derive them from the
+     files, do not trust the numbers).  Same tolerance; also s = Sign[rootV] Sign[bv].  State in the log that this FIXES the signs and is not an
+     independent test of the level relation (it follows from basis C2 and S1).
+  S3 INTEGER SEARCH CONFIRMING R (a confirmation: R is exact already).  For each ray m: every integer vector n in {-3,...,3}^cluster (cluster
+     {1, 3, 3', 4', 5} if the ray is over +2, i.e. k0 = 0 rows m = 0, 8, 10, 18, 26; {2, 2', 4, 6} over -2, rows 17, 35, 49, 51 -- derive the cluster
+     of each row from R's pattern / k0 and check it), fac = q^(m - k0) IMPOSED, residual
+        res(n) = |fac n.T(0)/Pi_m(0) - 1| + |fac n.T'(0)/Pi'_m(0) - 1|,
+     T(0), T'(0) = the Richardson limits per label, RECOMPUTED from the basis thimble values with the collector's own rule (copy its code); first
+     check the recomputed T(0) equals the collection's stored E0 (to the stored precision) and T(0) equals e8tT0 (1e-12, as basis C3); Pi_m(0),
+     Pi'_m(0) = Part B's closed value and 1-jet along d (e8tPi0, e8tPiJet), which must NOT use R (verify in the library source and say so).
+     PASS if for every ray the unique best vector is op's row (op's entry / fac), with best residual < 1e-7 and second best > 1e-3.  Print, per ray,
+     the best and second-best residual and the second-best vector (the margins; the user wants them reported).  Note in the log: within a cluster
+     all T_a(0) share one phase, so the value equation alone is satisfied on the hyperplane sum n_a dim_a = const; separation rests on the 1-jet.
+     Control: with the imposed power shifted by one (q^(m - k0 + 1)) no vector reaches residual < 1e-7 for any ray (or another control that must
+     fail for the right reason; say why it is the right one).
+  S4 PART B IDENTITY (E7 A2).  At Part B's h_B: the library's closed value and 1-jet (e8tPi0, e8tPiJet along d) equal Part B's stored Bclosed and
+     BclosedX . Cinv d (1e-30), for all nine rays, with the direction convention found in E7 (root coordinates: Cinv d; check the E8 sector rate
+     LW^-1 J(xi) d = M Cinv d if the library exposes LW, J, M, as E7 did).  Control: with M d (x read as x-coordinates) in place of M Cinv d the
+     identity fails (E7: "M d is not the rate").  Port from E7's thim7-analysis-body.wls; inspect e8lg-rays.m's array structure first.
+  S5 RAY PERIODS.  Pi_m(t) = Sum over the nonzero entries of row m of  mb s T(L, m; t),  at all nine t, with T(L, m; t) = T_trk for the ten
+     integrated classes and q^(2D) T_trk(L, m - 2D; t) for the seven translates.  Check at t = 1/1000: Pi_m equals the direct-ray sum Pi^direct_m(1/1000)
+     (sum of mb T_ray over the row's ray thimbles, from the basis collection) to 1e-25, every ray.  Control: one s flipped makes that ray miss by more
+     than 1e-3.  Print Pi_m(t) for t > 1/1000 as INFORMATION ("no independent comparison exists in E8: no mu-plane data, large-radius link O1 OPEN");
+     note which t lie after the last class event (3/2, 5/2, 3, 4) and after the last same-argument event (5/2, 3, 4).
+  OUTPUT e8-s114.m: <|"inputs" -> {file -> sha256 ...}, "signs" -> {class -> s}, "search" -> per ray {op row, best res, second res, second vector},
+     "richardson" -> per label {T0, T1}, "Pi" -> <|m -> <|t -> value|>|>, "notes" -> ...|>.  Plus a SUMMARY and the verdict lines.
+  THE mu-PLANE ITEM: NOT DONE for E8 (user decision 13 Oct: deferred); the log says so in one INFO line.  S1.13 (e8-verify): not part of S1.14.

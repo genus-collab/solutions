@@ -1,0 +1,66 @@
+[tc-launch] running w5r-c.wls with args {} under a hard limit of 540 s
+w5r-c.wls   Wed 7 Oct 2026 22:27:50   (MAJOR-2: the true C pieces in the zeta-plane; exact)   numerical sanity: True
+
+=== C0  inputs: eB and the node-chart majorant DeltaBar (LR7D4/d3-node/data/local-C.m)   [0.9 s]
+PASS  C0: eB = 1832/10^5 >= e^{-4}
+  local-C.m sha256 955bbaa55a83460ee2a9b1aa48d6ec2d94319920b87468975d661ede3c09a125
+PASS  C0: local-C.m is the file certified by d3-node and re-run byte-identically by v-rev4 (sha256 955bbaa5...)
+PASS  C0: DeltaBar is a function of (ep, zz = |w3|) only; as a function of (ep, YY = 1/zz) it is a polynomial with non-negative rational coefficients (so non-decreasing in ep and non-increasing in |w3|)
+PASS  C0: etaBar(rho) and etaBarP(rho) (rho = 3/4) are polynomials in ep with non-negative coefficients and exponents (non-decreasing in ep): their values at eB bound all t >= 8
+  min ep-exponents: etaBar(3/4) 2, etaBarP(3/4) 2
+PASS  C0: the Cauchy bound for eta' is used only at |zeta| >= 3/4 >= 33/80 (the disc of radius 1/2 in log w3 stays in |w3| >= ep/4)
+  at t = 8: etaBar(3/4) <= 4.6537e-4,  etaBarP(3/4) <= 2.0692e-3
+
+=== C1 (M1)  the critical points of the node in the chart: Rouche for G' = 1 - 1/zeta^2 + eta'   [6.7 s]
+PASS  C1: on |zeta -+ 1| = 1/4: |1 - 1/zeta^2| >= 2.8000e-1 > etaBarP(3/4) = 2.0692e-3: G' has exactly one zero in each B(+-1, 1/4), all t >= 8
+  Kc = 2: lhs/ep^2 >= 3.9932947544652494156`8., rhs/ep^2 <= 3.4474689746327`8.
+PASS  C1: on |zeta -+ 1| = Kc e^{-t} (Kc = 2): lhs > rhs for all t >= 8 (lhs/ep^2 non-increasing, rhs/ep^2 non-decreasing in ep): the zero zeta_c of G' in B(+-1, 1/4) satisfies |zeta_c -+ 1| <= 2 e^{-t}
+PASS  CONTROL detected: C1: Kc = 3/2 is too small for this Rouche argument (lhs/ep^2 = 2.99623 < rhs/ep^2 = 3.44630)
+  (d3-node N5 certifies the alpha_3-wall points within 1.08008 e^{-t} of +-1; the wall points are the critical points, so both bounds hold.)
+
+=== C2 (M2)  the local part D_c = B(+-1, 1/4)   [8.1 s]
+PASS  C2: algebra: J(zeta) - J(zeta_c) = (zeta - zeta_c)(zeta zeta_c - 1)/(zeta zeta_c); J(zeta) -+ 2 = (zeta -+ 1)^2/zeta; zeta zeta_c - 1 = zeta (zeta_c -+ 1) +- (zeta -+ 1) (for zeta_c near +-1)
+  m_c >= 0.0496650530010128727`8.,  2 etaBar(3/4) <= 9.3073e-4,  h_c := m_c - 2 etaBar >= 0.0487343213386040607`8.
+PASS  C2: m_c > 2 etaBar(3/4) (m_c non-increasing in eps_c = 2 e^{-t}, etaBar non-decreasing in ep): Rouche gives exactly two zeros of H in D_c, counted with multiplicity; H(zeta_c) = H'(zeta_c) = 0, so zeta_c is the only zero
+PASS  C2: |H| >= h_c on the boundary of D_c, and s_1 = 1/50 < h_c: for 0 < s <= s_1 the equation H = s u has exactly two solutions in D_c (Rouche with |s u| = s < h_c), both simple (G' vanishes in D_c only at zeta_c, where H = 0), and a solution path cannot reach the boundary
+PASS  CONTROL detected: C2: s_1 = 1/10 is not below h_c (the local part cannot be continued that far by this argument)
+
+=== C3  the target M(s) = M_0 + s u: the small quantities   [8.1 s]
+PASS  C3: etaBar(1 - Kc eB^2) is a polynomial in ep with non-negative coefficients and exponents (and etaBar(1 - Kc ep^2) <= etaBar(1 - Kc eB^2) since etaBar is non-increasing in rho)
+  m0 <= 3.4914e-4,  kap0 <= 0.0369820185579834`8.,  kapU <= 0.0370073341214927`8.,  Im u >= sigU = 0.222895473435346`8.,  |Re u| <= cu = 0.974842350291591`8.
+PASS  C3: kapU < pi/12 (so 11 pi/12 + arg lambda* lies in (pi/2, pi)), sigU > 0, cu < 1
+PASS  C3: the arcsin bound arcsin(x) <= x/sqrt(1 - x^2) (tan y >= y) and sin(pi/12 - k) >= sin(pi/12)(1 - k^2/2) - cos(pi/12) k: certified rational bounds sin(pi/12) >= 0.2588190451, cos(pi/12) <= 0.9659258263
+
+=== C4 (M3, M4)  the exterior lift for s >= s_1: the contraction T(zeta) = phi(M(s) - eta(zeta)) on D(s) = B(phi(M(s)), R(s))   [8.6 s]
+PASS  C4: algebra: phi' = phi/sqrt(m^2 - 4) for phi = (m + sqrt(m^2 - 4))/2, and |phi| <= (|m| + |m^2 - 4|^(1/2))/2 gives |phi'| <= 1/2 + |m|/(2|m^2 - 4|^(1/2)); (phi -+ 1)^2 = (m -+ 2) phi
+PASS  C4 (b0): s_1 sigU > m0 + etaBar(3/4): Im(M(s) - eta) > 0 for all s >= s_1 (M(s) - eta never meets the cut [-2, 2])
+PASS  CONTROL detected: C4 (b0): s_1 = 1/400 is too small for the positivity of Im(M - eta)
+  37 boxes from s_1 = 1/50 to 77.0371977754894341222`6. (ratio 5/4), and the tail s >= 77.0371977754894341222`6.;  max Phi' = 4.1679591345535207423`6.,  max R = 1.9396e-3,  max contraction Phi' etaBarP = 8.6242e-3
+PASS  C4 (b1, b2): on every box and on the tail: the disc D(s) lies in |zeta| >= 1 - R(s) >= rho_b = 3/4, T maps D(s) into itself (|T(zeta) - phi(M)| <= etaBar(3/4) Phi'(s) = R(s)) and contracts (Phi' etaBarP(3/4) <= 1/2)
+PASS  C4: on the tail s >= S_end the bound 1/2 + (2 + mP + s)/(2 (s - 4 - mP)) (using |m -+ 2| >= s - mP >= s - 4 - mP) is non-increasing in s, so its value at S_end bounds it
+  matching at s_1: |phi(M(s_1)) -+ 1| + R(s_1) <= 0.1551269798454479984`8. (against rho_c = 1/4)
+PASS  C4 (M4): D(s_1) lies in D_c = B(+-1, 1/4): g(m0 + s_1) + R(s_1) < rho_c (with |phi -+ 1|^2 <= |m -+ 2| (1 + |phi -+ 1|)); together with s_1 < h_c the lift is matched
+PASS  CONTROL detected: C4 (M4): with rho_c = 1/10 the matching fails (the exterior preimage at s_1 is 0.1532 from +-1)
+PASS  CONTROL detected: C4: an eta inflated by 200 (bounds etaBar, etaBarP x 200) fails the certificate (b0, b1 or b2 on some box)
+  CONCLUSION (M4): along every C piece |zeta| >= min(1 - rho_c, rho_b) = 3/4 (so |w3| >= (3/4) e^{-t/2} > e^{-t/2}/4, and every Cauchy disc of radius 1/2 in log w3 about the piece lies in |w3| >= (3/4) e^{-1/2} e^{-t/2} >= (33/80) e^{-t/2}); for s >= s_1 the lift is within R(s) <= 1.9396e-3 of the exterior Joukowski preimage phi(M(s)).
+PASS  C4: 3/4 e^{-1/2} >= 33/80 (Cauchy discs about the piece stay where the d3-node Cauchy bounds hold) and 3/4 > 1/4 (node sheet)
+
+=== C5 (M5)  the length of the lift in log zeta (for the C-piece estimates of the located bound)   [8.6 s]
+  log-length of the lift on [s_1, S_end] <= 36.51471006`8.;  on [S_end, s]: <= Kt log(s/S_end), Kt = 2.16656755`8.
+  so up to s_2 = (2 - |lambda*|)/ep <= (1 + kap0)/ep (|lambda_C| = 2): log-length <= 36.51471006`6. + 2.16656755`6. (t/2 + log((1 + kap0)/S_end)); beyond, the upper root has |dlog w3/dlog lambda_C| <= 1 + Kw/2
+PASS  C5: the log-length bounds are finite and Kt <= 5/2 (so the length of a C piece in log zeta is <= 5t/4 + O(1) below |lambda_C| = 2)
+  In D_c (s <= s_1) the path may be replaced, for integrands analytic on D_c, by the segment from zeta_c to zeta(s_1) (Cauchy), of length <= rho_c + 2 e^{-t}.
+
+=== C6  numerical sanity (NOT part of the proof): the true lift from the exact Levi form, t = 8 and 12 (machine precision, compiled)   [8.6 s]
+  t = 8, zeta_c near 1: |zeta_c -+ 1| e^t = NumberForm[0.48276051615546256, 5], |dF(zeta_c)| = ScientificForm[1.071422919516172*^-17, 3];  along the lift (37 points) min |zeta| = NumberForm[1.0001637449545913, 6], max |zeta - phi(M(s))| (s >= s_1) = ScientificForm[0.0011520655244898462, 3] (bound R(s_1) = 1.9396e-3)
+  t = 8, zeta_c near -1: |zeta_c -+ 1| e^t = NumberForm[0.5181568977897012, 5], |dF(zeta_c)| = ScientificForm[2.572755830053671*^-19, 3];  along the lift (37 points) min |zeta| = NumberForm[1.000259179494553, 6], max |zeta - phi(M(s))| (s >= s_1) = ScientificForm[0.0012223986596810337, 3] (bound R(s_1) = 1.9396e-3)
+  t = 12, zeta_c near 1: |zeta_c -+ 1| e^t = NumberForm[0.4976140948958798, 5], |dF(zeta_c)| = ScientificForm[1.7736350993952035*^-18, 3];  along the lift (37 points) min |zeta| = NumberForm[1.0000159427835593, 6], max |zeta - phi(M(s))| (s >= s_1) = ScientificForm[0.00002167418332718052, 3] (bound R(s_1) = 1.9396e-3)
+  t = 12, zeta_c near -1: |zeta_c -+ 1| e^t = NumberForm[0.5024027092773169, 5], |dF(zeta_c)| = ScientificForm[2.790716505526918*^-19, 3];  along the lift (37 points) min |zeta| = NumberForm[1.0001020082257086, 6], max |zeta - phi(M(s))| (s >= s_1) = ScientificForm[0.000021774662854337586, 3] (bound R(s_1) = 1.9396e-3)
+PASS  C6 (sanity): at t = 8, 12 (148 lift points) the true critical points lie within 2 e^{-t} of +-1, the true lifts stay in |zeta| >= 3/4, inside D_c for s <= s_1, and within R(s_1) of phi(M(s)) for s >= s_1
+
+=== C7  data/major2.m (written only if every check so far passed)   [10.8 s]
+PASS  C7: data/major2.m written and re-read
+
+=== SUMMARY   [10.8 s]
+  checks: 27 passed, 0 failed;  controls: 5 of 5 detected;  run time 10.8 s
+ALL CHECKS PASSED

@@ -1,0 +1,137 @@
+LR8C1 / c1-bundle -- THE STANAGE BUNDLE e8-lr-c1 (workflow lr8c1, E8 Iritani form, stage 3, C1), 15 Oct 2026, desktop
+=====================================================================================================================================
+VERDICT: DONE.  The bundle is built, self-contained, dry-run from an unpacked copy of its final tarball, and NOT submitted (the user submits).
+It runs the only Stanage task of the workflow (c1-pre's levi-S3: the S_3 Levi identity, hypothesis H1 for i = 3 of every corner), a
+regression and two controls that must fail, and a dependent check job.  No corner is PENDING-STANAGE, so there is no assembly job.
+This role establishes no mathematics: H1 (i = 3) stays PENDING-STANAGE until the bundle returns VERIFIED.
+
+1. THE DELIVERABLES
+  <scratch>/scratchpad/lr8c1/c1-bundle/
+    e8-lr-c1.tar.gz       b9f66341a844550fcd24e0f945279228f6e6ae875b76ae628d7bd737b781445c  (24 entries)  THE BUNDLE (final)
+    e8-lr-c1/             the unpacked bundle (identical to the tarball); e8-lr-c1/SHA256SUMS.txt ffad25ec... (16 files)
+    REPORT.txt            this report;  SHA256SUMS.txt  the sha256 of the deliverables of this folder
+    e8-lr-c1-dryrun2.tar.gz  494df9e1...  the build every task was dry-run from (dryrun2/); it differs from the final tarball ONLY in
+                          README.txt (the measured rates of dryrun2 written in: a4f380ad -> f3cfee92) and SHA256SUMS.txt (4514ecb0 ->
+                          ffad25ec); the other 15 files are byte-identical (diff of the two SHA256SUMS lists: one line)
+    e8-lr-c1-v1.tar.gz    0541e429...  the first build, dry-run first (differs from dryrun2 only in README.txt, check-c1.wls,
+                          check.sbatch: the verdict wording, the out= argument of check-c1.wls, the header comment of check.sbatch)
+    dryrun1/, dryrun2/    the dry runs of v1 and of the dryrun2 build (logs, outputs); final-unpack/ (the final tarball unpacked, sums
+                          checked, submit.sh with stand-ins); mockcheck/, mockcheck2/ (MOCK outputs for testing the
+                          checker only; each holds MOCK-NOT-RESULTS.txt); shtest/, shtest2/ (submit.sh with stand-ins); copyback-test/;
+                          tools/ (the local stand-ins, not shipped); tmpl/ (read-only extractions of P/scripts/e8-coef, e8-track-survey,
+                          e8-thim-trk, the templates)
+  The bundle's files (SHA256SUMS.txt):
+    README.txt f3cfee92, check-c1.wls ea41b5a2, check.sbatch adf871a3, job.sbatch 43f9b23b, lib.sh ef00f6ce, resume.sh 5d56fe2c,
+    run-guarded.sh 64c6350f (= the E8 bundles'), status.sh aa4a16ee, submit.sh 04ad0185, tasks.tsv b4de935e, tc-launch.wls f43b05e2
+    (= the E8 bundles', with TC_MEM_BYTES), tasks/levi-S3/levi-S3.wls cbd952ba (c1-pre, frozen), tasks/levi-S3/README-TASK.txt f749bf63
+    (c1-pre), tasks/levi-S3/data/e8-levi-3.m f28d8e18 and e8-levi-4.m f87586e3 (byte copies of P/work/route2e8/s0/lr/data, = LR8/a1
+    REPORT section 1), tasks/levi-S3/data/e8-group-data.m 4a106673 (the project's).  Empty logs/, lists/, results/.
+
+2. WHAT THE BUNDLE RUNS (rule 13 point by point)
+  - Collected Stanage tasks: c1-pre/stanage/levi-S3 (the only one).  c1-a3 (NO-STANAGE-TASK.txt) and c1-a4 (NO-TASK.txt) recorded none; c1-node,
+    c1-cub, c1-quint have no stanage/ folder (final runs 31-104 s locally).  E7's lr7c1 had no bundle role to mirror (E7 C1 needed none); the
+    templates were the E8 bundles e8-track-survey and e8-coef.
+  - ARRAY JOB job.sbatch, one task per line of tasks.tsv, --array=0-3%THROTTLE (THROTTLE 20 counting every bundle; this one uses at most 4):
+      0 levi-S3      orbit 3 PASS     THE TASK (args orbit=3,block=500,maxswell=200000,merge=10,ckpt=2000)
+      1 levi-S4      orbit 4 PASS     regression on 13.2.1 (S_4, proved by LR8/a1)
+      2 levi-S4-ctl  orbit 4 CONTROL  block 2 skipped: the identity check MUST FAIL
+      3 levi-S3-ctl  orbit 3 CONTROL  the same on S_3 itself (non-vacuity of THE TASK's comparison on its own orbit)
+    Paths from SLURM_SUBMIT_DIR only (datadir, outdir results/<name>/out, ckptdir results/<name>/ckpt); stagger 20 s x index; run-guarded.sh
+    (3 attempts, STARTUP 600 s); tc-launch.wls in-kernel hard limit = TASK_BUDGET (8400 s) - used - stagger - 2075 s start-up reserve
+    (about 6300 s), soft budget for the script = hard limit - 600 s (about 5700 s; the script checkpoints and exits 3); TC_MEM_BYTES 6.5 GB.
+    Outcome judged from the LOG (lib.sh classify), not from the exit code alone; DONE / FAILED markers; resumable outcomes exit 3.
+  - CHECKPOINTS AND RESUME: levi-S3.wls's own (every 2000 / 1000 monomials; verified orbit, block parameters, Levi sha256, monomial-list hash,
+    partial-sum hash and term count; refused on mismatch).  resume.sh = submit.sh todo.
+  - DEPENDENT CHECK JOB check.sbatch (afterany) -> check-c1.wls: K0 the frozen sha256 of the task script and inputs, tasks.tsv; K1 a self-test
+    of its predicates (for i = 3, 4: the expected PASS and CONTROL record and log are accepted, 64 mutations rejected); K2 per task the result
+    fields (identity, control, monomials, orbitTerms, expandedTerms, swell, leviSha, groupSha, scriptSha) and the log lines (ALL CHECKS PASSED
+    / SOME CHECKS FAILED, the two L2 lines, "difference: 0" or a nonzero difference, the script's sha256, no FAIL other than the L2 ones for a
+    control, no launcher-limit line), plus 1-2 mutations of each real output.  Writes results/VERDICT.txt (VERIFIED / NOT COMPLETE / NOT
+    VERIFIED, with the sha256 of levi-S3-result.m and logs/levi-S3.log), results/check-c1.m, results/OUTPUT-SHA256SUMS.txt.  Exit 0 only
+    when VERIFIED.  Expected numbers: S_3 12134 monomials, 483840 terms, swell 59082082 (c1-pre's pilot log); S_4 3855, 241920, 6829475
+    (c1-pre's validation run and this dry run); orbit sizes checked as 696729600/1440 and 696729600/2880.
+  - MODULE: job.sbatch and check.sbatch: MODULE_LOAD="${MODULE_LOAD:-Mathematica/13.2.1}", module load (MODULE_LOAD=none skips),
+    WOLFRAMSCRIPT override, command -v check with an immediate exit; submit.sh runs the same lines before submitting and refuses otherwise.
+    The README says no module needs loading by hand.
+  - submit.sh WHICH = all | todo | pilot (the two S_4 tasks) | check | ids.  Refuses on: TC_DRYRUN_ARGS set; any file differing from
+    SHA256SUMS.txt; malformed tasks.tsv; jobs of the bundle queued or running; wolframscript missing after the module load; any guard not
+    below its request (--time JOB_TIME 02:30:00 vs TASK_BUDGET + 300 s; the smallest soft budget >= 900 s; TC_MEM_BYTES < 85 % of JOB_MEM 8G;
+    the check job's CHECK_TIME 01:00:00, CHECK_BUDGET 3000 s, CHECK_MEM 4G, 3 GB guard).  --time and --mem are passed explicitly on the
+    sbatch line (the #SBATCH lines are the same values as fallbacks).  Partition and account via SBATCH_EXTRA.
+  - status.sh (no kernel), README.txt (what it runs, measured costs and the projection with its assumption, requests, what to adjust, submit /
+    status / resume, the outcomes, the copy-back tar command and its unpack line into P/cluster/, the desktop steps after the copy-back).
+
+3. THE STANAGE TASK: COST (measured) AND PROJECTION (with its assumption)
+  Measured.  c1-pre's pilot on S_3 (first 3000 of 12134 monomials = 19.7 % of the 59,082,082 generated terms; desktop 13.0 with 3-4 other
+  kernels): 1.9e-5 and 2.07e-5 s per generated term, <= 370 MB, checkpoint and resume tested.  This bundle's dry runs (desktop 13.0, no other
+  kernel running): S_3 blocks 6-12 1.64e-5 (v1) and 1.59e-5 (dryrun2) s/term; the S_3 control 1.60e-5 and 1.56e-5; S_4 1.66e-5 and 1.58e-5;
+  S_4 complete in one run 127.7 s / 122.5 s (expansion 113.0 / 108.1 s for 6,829,475 terms, orbit sum 10.2 / 10.0 s, comparison 1.9 / 2.0 s),
+  at most 587 MB; S_4 control 124.2 s / 119.7 s, 591 MB.
+  Projection per S_3 task (THE TASK and its control): 59,082,082 x (1.56 .. 2.07)e-5 s = 922-1223 s of expansion, at most about 1530 s with
+  c1-pre's +25 % for the larger partial sums, plus 25-40 s orbit sum and comparison, set-up and checkpoints: 16-27 desktop-kernel minutes.
+  ASSUMPTION: time linear in the generated terms at the measured rates.  The Stanage per-kernel speed for this computation was not measured
+  (e8-coef: Stanage 0.76 x desktop; if it holds, 12-21 min).  Memory of a complete S_3 run: 1-2 GB, INFERRED from S_4, not measured.
+  Wall clock on Stanage: the four tasks run concurrently, about the S_3 time plus <= 60 s stagger and the queue; check job about 1 min.
+  Kernel total about 37-58 min.  The hard limit (about 6300 s) and soft budget (about 5700 s) are 3.5x or more the upper projection.
+
+4. THE DRY RUNS (local, one kernel at a time through the runner, every in-kernel limit <= 540 s; Bash timeout 600 s)
+  Method: unpack the tarball into a fresh folder; run job.sbatch / check.sbatch with SLURM_SUBMIT_DIR = that folder and SLURM_ARRAY_TASK_ID set
+  by hand, MODULE_LOAD=none, WOLFRAMSCRIPT = tools/wolframscript-dryrun.sh (b2d5ebbe), which turns "-file tc-launch.wls LIM TARGET ARGS" into
+  bash work/e6i/run-wl-par.sh 540 <bundle>/tc-launch.wls LIM TARGET ARGS: so the whole chain job.sbatch -> run-guarded.sh (marker, retry) ->
+  the bundle's tc-launch.wls (marker, TC_MEM_BYTES, its own limit) -> levi-S3.wls ran, with the runner's 540 s limit outside.  Pilot-size
+  options only through TC_DRYRUN_ARGS (refused by submit.sh and inside SLURM).  No wolframscript was called directly.
+  THE BUILD OF THE FINAL CODE (dryrun2/, tarball 494df9e1 = the final tarball b9f66341 except README.txt and SHA256SUMS.txt):
+    levi-S3      TC_DRYRUN_ARGS limit=1000,ckpt=400,stopAfter=600: TEST-STOP after block 5 (603 monomials), checkpoints 2.6-2.7 MB, 30 s wall;
+                 then limit=1000,ckpt=400: RESUMED from results/levi-S3/ckpt/...-6.mx at block 6, PILOT-DONE, 34 s wall.
+                 Logs dryrun2/e8-lr-c1/logs/levi-S3.log.prev-20261015-194051 and levi-S3.log, slurm-local-levi-S3-a.out, -b.out.
+    levi-S4      full: PASSED (7 checks, difference 0, 241920 terms), 122.5 s in the kernel, 130 s wall, DONE marker.
+    levi-S4-ctl  full: FAILED-AS-REQUIRED (5 passed, 2 failed: the two tagged L2 lines; difference 31453 terms), 119.7 s, 129 s wall, DONE.
+    levi-S3-ctl  limit=1000: "CONTROL: block 2 (monomials 205..344) deliberately SKIPPED", PILOT-DONE, 46 s wall.
+    check job    82 passed (67 controls), 2 failed = the two S_3 tasks NOT COMPLETE (pilot runs): verdict NOT COMPLETE, exit 1, as it must
+                 (logs/check-c1.log, check-local.out); in-kernel 1.4 s, 10 s wall.
+  FIRST BUILD (dryrun1/, v1; job.sbatch, lib.sh, run-guarded.sh, tc-launch.wls, the task files byte-identical to the final build): the same
+  runs (S_3 stop 30 s + resume 36 s; S_4 127.7 s; S_4 control 124.2 s; S_3 control pilot 47 s; check NOT COMPLETE), and in addition the S_4
+  CONTROL stopped at 1516 monomials (stopAfter) and resumed: the same difference (31453 terms) and expanded-term count (253353) as the
+  uninterrupted control, so a resumed control equals an uninterrupted one (logs levi-S4-ctl.log.prev-20261015-193254, levi-S4-ctl.log).
+  CHECKER TESTS (mockcheck2/, final check-c1.wls; MOCK = the S_3 outputs are sed-edited copies of the real S_4 dry-run outputs, a test of the
+  checker only): all four as expected -> VERIFIED, exit 0 (87 passed, 70 controls); levi-S3 identity -> False -> NOT VERIFIED, exit 1; the S_3
+  control's log ending ALL CHECKS PASSED -> NOT VERIFIED (control not detected), exit 1; the shipped task script altered -> K0 FAIL, NOT
+  VERIFIED, exit 1; through the runner with out=<folder>: VERIFIED, and the root's verdict file untouched.
+  SHELL TESTS (shtest/, shtest2/; stand-ins tools/sbatch-stub.sh and squeue-stub.sh record the sbatch lines; NOTHING was submitted):
+    'all' -> sbatch --parsable --array=0-3%20 --time=02:30:00 --mem=8G --export=ALL [SBATCH_EXTRA] job.sbatch lists/<stamp>.lst and
+    sbatch --parsable --dependency=afterany:<id> --time=01:00:00 --mem=4G --export=ALL [SBATCH_EXTRA] check.sbatch; refusals for
+    TC_DRYRUN_ARGS, a missing wolframscript, a busy queue, an altered file, TASK_BUDGET 8800, TC_MEM_BYTES 8e9, ATTEMPTS 5 (check budget);
+    pilot = ids 1, 2; ids with DONE (skipped) and FAILED (left out with a warning) markers; RETRY_FAILED=1; a reversed range; all DONE ->
+    check job only; all DONE and VERIFIED -> nothing.  job.sbatch: refused with TC_DRYRUN_ARGS inside SLURM, refused outside the bundle
+    directory (126), wolframscript missing (2), DONE -> skipped.
+  COPY-BACK: the README's command (tar czf e8-lr-c1-results.tar.gz --exclude='e8-lr-c1/results/*/ckpt' e8-lr-c1) on dryrun2 left no
+    checkpoint in the archive (235 KB); its unpack line (relative archive name, -C <folder>) recreated the folder and
+    sha256sum -c results/OUTPUT-SHA256SUMS.txt passed.
+  Kernel time used by this role: about 18 min, one kernel at a time (no other kernel of the workflow was running at those times).
+
+5. FINDINGS
+  B1 [MINOR, c1-pre README-TASK section 6]  The recommended requests (--time 01:45:00 = 6300 s with a tc-launch hard limit of 5400 s) do not
+     leave room for run-guarded.sh's start-up retries (up to 2075 s with STARTUP 600 s, 3 attempts): after two failed start-ups the kernel's
+     limit would end after --time, against the rule "in-kernel guards below the requests".  Fixed in the bundle: the limits are computed in
+     the job from the time left (TASK_BUDGET 8400 s inside --time 02:30:00) and submit.sh checks the fit.
+  B2 [NOTE]  The CONTROL tasks checkpoint and resume (each in its own ckptdir) instead of c1-pre's resume=no, so every array task checkpoints.
+     Consistency: a control's checkpoint is written by a control run, so it already lacks block 2; resumed at block > 2 the skip is not
+     reached again, resumed at block <= 2 it skips block 2 as before; no PASS task reads a control's ckptdir.  Shown in the dry run (section 4).
+  B3 [NOTE]  "monHash" (Hash[list, "SHA256"] of an expression) may differ between 13.0 and 13.2.1 (README-TASK lists the desktop's af0e4642);
+     it only matches checkpoints within one version; the check job does not bind it.
+  B4 [NOTE]  Added beyond the single task: the regression levi-S4 and the two controls (S_4 and S_3).  The S_3 control costs one more S_3-sized
+     kernel run (16-27 desktop-min), concurrent with THE TASK, so the wall clock is unchanged.
+  B5 [NOTE, pitfall]  Git Bash tar cannot open an archive given with a drive letter ("tar (child): Cannot connect to C: resolve failed"); use
+     a relative archive name, a /c/ or /g/ path, or 'cat archive | tar -xz' (the README's commands do).
+  B6 [NOTE, packaging]  The bundle and all of lr8c1 are in the session scratchpad (not backed up; v-ver F6).  The main session copies
+     e8-lr-c1.tar.gz into P/scripts/ (with the other bundles) and archives lr8c1; this role writes nothing under P.
+  B7 [NOTE]  The dry-run rates (1.60-1.66e-5 s per generated term, no other kernel) are faster than c1-pre's pilot (1.9-2.07e-5 under 3-4
+     other kernels); the projection keeps the whole range.
+
+6. OPEN ITEMS
+  O1  The user submits the bundle on Stanage (cd ~/TypeECRC/scripts && tar xzf e8-lr-c1.tar.gz && cd e8-lr-c1 && SBATCH_EXTRA="--partition=...
+      --account=..." bash submit.sh all), and copies back with the README's tar command into P/cluster/e8-lr-c1.
+  O2  After the copy-back: sha256sum -c results/OUTPUT-SHA256SUMS.txt; re-run check-c1.wls on the copy (out= a scratch folder); c1-asm (or the
+      main session) binds identity True, scriptSha cbd952ba, leviSha f28d8e18, the log's PASS L2 lines and ALL CHECKS PASSED, and the VERDICT
+      line.  Only then is H1 (i = 3) discharged and C1 unconditional (with its cited inputs).
+  O3  If the result is CHECKS-FAILED for levi-S3, the identity S_3 = w3 + R_3 as given is false (or a count differs): report; do not rerun.

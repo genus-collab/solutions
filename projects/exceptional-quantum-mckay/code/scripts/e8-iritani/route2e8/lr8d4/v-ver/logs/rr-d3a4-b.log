@@ -1,0 +1,126 @@
+[tc-launch] running d3a4-b.wls with args {8, full} under a hard limit of 540 s
+d3a4-b.wls   Sat 17 Oct 2026 16:58:06   tD = 8   mode = full   folder <scratch>/scratchpad/lr8d4/v-ver/copies/d3-a4/scripts
+
+=== B0  constants and inputs   [0.9 s, 91 MB]
+  sD = 229/12500, sLo = 1831/100000 (e^{-tD/2} = 0.01831563888873418029371802127324124221`12.);  deltaD = sD^2 = 3.3562e-4
+PASS  B0: sD >= e^{-tD/2} (sD times a certified lower bound of e^{tD/2} is >= 1)
+PASS  B0: sLo <= e^{-tD/2} (sLo times a certified upper bound of e^{tD/2} is <= 1)
+PASS  CONTROL detected: B0: sD - 1/10^5 is NOT >= e^{-tD/2} (the test is not vacuous)
+  inputs: {levi1 9afc349f, levi2 4cd6d009, levi3 f28d8e18, levi4 f87586e3, levi5 0c188f6c, levi6 3eb2101c, levi7 e791ad6f, levi8 886e6e24, groupData 4a106673, corners 05571af1, c1Compact 120d2e87, c1P7 01ea2293}
+PASS  B0: all twelve inputs (Levi forms 1-8, group data, corner table, C1 compact file of record, C1 p7 file) have the pinned sha256
+  C1 (file of record, compact): E_2(t) = (13000911*s^4)/10000000 + (57754189*s^6)/10000000 for t >= t0 = 5;  c_2 = (-5*Qv[7])/4;  status: UNCONDITIONAL
+PASS  B0: C1 label 2 = p7: E_2 = c4 s^4 + c6 s^6 with c4, c6 > 0 rational; t0 = 5 <= tD; c_2 = -(5/4) Q7; level 210; phase -119/12; log lambdaS = -log(3125/256); UNCONDITIONAL
+PASS  B0: the corner table row p7: model A4, arm {4,5,6,7}, collision f1 = f2, lambdaS = 256/3125, level 210, c = -(5/4) Q7, kappa_p/kappa_C = 1/M_p, Puiseux (1/4, 1/5), own rate 1
+PASS  B0: the C1 p7 file: status CERTIFIED-LOCAL, t0 = 5, seven base radii {K, n} (centre sigma), region rho(D1) < 1/100 (|vS - 4/5| <= rho for the double root at the C1 fixed point)
+
+=== B1  orbit sums; the base system along the fibre for |lambda| >= s^10 (o >= -5), all t >= tD   [2.5 s, 111 MB]
+PASS  B1: the majorants of |sigma_i - 1| are s-polys with non-negative rational coefficients and lowest exponents 2 d_i (compressed above s^60, valid on (0, sD])
+  |sigma_i - 1| at sD: {1.1268e-7, 3.3574e-4, 3.3574e-4, 1.1272e-7, 3.3574e-4, 3.3585e-4, 3.3574e-4, 3.7818e-11}
+  Levi skeletons of R_i and of their 64 first derivatives: 5.9 s
+PASS  B1: the regrouped (skeleton) majorant equals the monomial-by-monomial majorant exactly (R_1, R_3, R_7, R_8 and dR_8/dB1, dR_3/dUu; test bounds)
+PASS  CONTROL detected: B1: the skeleton comparison on altered input (R_8 skeleton with one coefficient doubled) fails
+  base radii {K_j, n_j} (A1, A2, B4, B3, B2, B1, G): {{2.0000002255117241791`8., 20.`8.}, {2.0000004514016284032`8., 16.`8.}, {2.0013447434316581415`8., 18.`8.}, {2.0013433917981942268`8., 20.`8.}, {2.0013431658328569317`8., 22.`8.}, {2.000671470236113574`8., 24.`8.}, {2.000671695672252516`8., 20.`8.}}
+PASS  B1: base self-map: |F_j - sigma_j| = |R_j(base, Uu)| <= M_j(s) <= K_j s^n_j / 1.9 for all s <= sD (min exponent of M_j >= n_j; M_j(s)/s^n_j non-decreasing)
+PASS  B1: |T3| = |M_p| |sigma_3 - R_3| <= KT0 s^22: 1 + |sigma_3 - 1| + |R_3| <= 1.0003 <= KT0 = 101/100 (majorants non-decreasing in s)
+PASS  B1: nh row: |F_nh + 1| = |T3/lambda|/|1 - T3/lambda| <= q/(1 - q) =: r_nh with q = KT0 s^22/y <= KT0 sD^12 < 1 (self-map of the nh disc)
+PASS  B1: domain: |B1 - 1| <= 3.3574e-4 < 1/10 (b1 != 0)
+  weighted Lipschitz rows: min exponent 12; values at sD: {7.2177e-22, 7.2177e-22, 7.2177e-22, 7.2177e-22, 7.2177e-22, 7.2177e-22, 7.2177e-22, 6.8582e-46}
+PASS  B1: the fibre map (base, nh) -> (sigma - R(base, M_p nh/lambda), lambda/(T3 - lambda)) is a contraction of the polydisc for every |lambda| >= s^10 and t >= tD (weighted Lipschitz <= 7.2177e-22 < 1/2, all row exponents >= 0): a UNIQUE fixed point, holomorphic in lambda
+PASS  B1: consistency with C1 (c1-a4): K_j s^n_j >= K_j^C1 s^(n_j^C1) for all s <= sD and j = 1..7 (same centre sigma); C1's |Uu| <= 13.30 s^22 <= KU s^12; so the C1 fixed point at lambda = lambda_c lies in our polydisc and IS our fibre point there (uniqueness): P has the top double root vS at lambda_c (C1 Prop. P7 (iii))
+  |b1 - 1|, |b2 - 1|, |b3 - 1|, |b4 - 1| at sD: {3.3574e-4, 3.3585e-4, 3.3574e-4, 1.1272e-7};  orders {2, 2, 2, 4}
+
+=== B2  the arm constants and theta   [33.4 s, 362 MB]
+  |al2| <= A delta, A = 1.00100788181393557881363917433`10. (>= 0.998993245518005974120190956831`10. delta);  |al3| <= B delta^3, B = 1.00134395542688052673631288701`10.;  |al4| <= C delta^6, C = 1.00134418112810134680504102873`10.
+  |x| <= XB s^14 = 7.9878e-25 at sD;  Theta(deltaD) = 4.1985e-4 (= 1.2509616203492352098`8. delta);  |Log(1 + eta)| <= lH delta, lH = 6.2543200985212174897`10.;  |eta| <= H delta, H = 6.2674760944263629328`10.
+PASS  B2: the majorants: A, B, C, XB, lH, H are exact rationals; eB1 increasing s-poly (so |al2| <= A s^2 etc. for every s <= sD); |x| <= 1/8, |b1 - 1| <= 1/8, Theta <= 1/3, lH deltaD <= 1/8 (principal logs valid)
+PASS  B2: theta (constant along the fibre): |theta| <= Theta(delta) := (5/4) delta/(1 - (5/4) deltaD) + c4 delta^2 + c6 delta^3, a polynomial in delta with non-negative coefficients (increasing); t-independent bound Theta(deltaD) = 4.1985e-4 <= 1/3
+PASS  B2: the first correction: |theta - (5/4) Q7| <= Theta2(delta) = (25/32) delta^2/(1 - (5/4) deltaD) + c4 delta^2 + c6 delta^3 (own rate 1, remainder delta^2), Theta2(deltaD) = 2.3470e-7
+PASS  CONTROL detected: B2: the wrong first correction (4/3) Q7 (the A3 pattern) is REJECTED at t = tD: |(4/3 - 5/4) Q7| = delta/12 >= deltaLo/12 > 2 Theta2(deltaD), so |theta - (4/3) Q7| > Theta2
+
+=== B3  the tuned residual Z = lambdaS eta + E(4/5)   [33.4 s, 362 MB]
+  |vS - 4/5| <= rho* = 0.7520157365741370389`8. delta = 2.5239e-4 at sD
+  |Z| <= Z delta^2, Z = 2.17011402117162853627531218424`10.  (terms: rho*^2 |mC| + rho* |Et| dominate; base variation of order 14 in s)
+PASS  B3: |Z| <= Z delta^2 for every s <= sD and every lambda in the base region: an s-poly with non-negative coefficients and exponents >= 4 (the cancellation N(4/5) = (125/64) Z = O(delta^2))
+
+=== B4  model facts (exact rational arithmetic, the model u^5 - u^4 + lam only)   [33.4 s, 362 MB]
+PASS  B4: mCub has no zero in |v - 4/5| <= 3/10 (mCub(4/5 + e) = 32/25 + (16/5) e + 3 e^2 + e^3 and 32/25 - (16/5)(3/10) - 3 (3/10)^2 - (3/10)^3 > 0): m_{lamS} = (v - 4/5)^2 mCub has exactly the double zero 4/5 in |v - 4/5| <= 3/10
+PASS  B4: gLo is increasing on [0, 1/5] (gLo'(r)/r = 64/25 - (48/5) r - 12 r^2 - 5 r^3 >= 64/25 - 48/25 - 12/25 - 1/25 > 0) and |hDev(d)| >= gLo(|d|), |hDev(d)| <= gHi(|d|)
+PASS  B4: r1 = 419/10000: gHi(r1) <= 1/400: for |lam - lamS| >= 1/400 no model root has |u - 4/5| < r1; on |lam - lamS| = 1/400 the pair has |d| >= r1
+PASS  CONTROL detected: B4: r1 + 1/10000 violates gHi(r) <= 1/400 (r1 is the grid optimum)
+PASS  B4: gLo(r2) > 1/400 with r2 = 1/20 and gLo increasing on [r2, 1/10]: for |lam - lamS| <= 1/400 the two roots in |v - 4/5| < 1/10 have |d| < r2
+PASS  B4: Rouche counts for every lam with |lam - lamS| <= 1/400: on |v - 4/5| = 3/50 and = 1/10, |m_lam - m_{lamS}| = |lam - lamS| <= 1/400 < gLo(R) <= |m_{lamS}|: exactly two roots (the pair u1, u2) in |v - 4/5| < 3/50, the other three have |u - 4/5| >= 1/10
+  pair on |lam - lamS| = 1/400: |d1 + d2| <= 0.00643466992924778573172622149168`8., |u1 - u2| >= 0.0773653300707522143`8.
+PASS  B4: on |lam - lamS| = 1/400: |d1 + d2| <= sPlus (the bound map sends [0, sPlus] into itself: sPlusIt(sPlus) <= sPlus), |u1 - u2| >= 2 r1 - sPlus = DeltaMin > 0
+PASS  B4: for |lam - lamS| <= 1/400 every model root has 9/20 <= |u| < 11/10 (|lam| <= |u|^4 (1 + |u|) and (9/20)^4 (29/20) < lamS - 1/400; |lam| >= |u|^4 (|u| - 1) and (11/10)^4/10 > lamS + 1/400)
+PASS  B4: bottom, |mu| <= yB (1 + H deltaD) (mu = lam or lambda'): the map u -> omega mu^{1/4} (1 - u)^{-1/4} (omega^4 = 1, principal branch) maps |u| <= rhoS = 101/10000 into itself (|mu|/(1 - rhoS) <= rhoS^4) and contracts (Lipschitz rhoS/(4 (1 - rhoS)) < 1): four small roots, one per omega, in sectors of half-width <= arcsin(rhoS)/4 <= rhoS/3 about arg(omega mu^{1/4}); v -> 1 - mu/v^4 maps |v - 1| <= (11/10)|mu| into itself (contraction): the big root
+PASS  B4: for |lam| >= yB every model root has |u| >= rhoML = 9/1000 (|lam| <= |u|^4 (1 + |u|) and rhoML^4 (1 + rhoML) < yB e^{-Theta} (1 - ...))
+
+=== B5  single-root Rouche certificates (SR) on cells; the top   [33.4 s, 362 MB]
+  cells: ML 72 (|u| in [9/1000, 1/4]), MH 3450 (|u| in [1/4, 8], |u - 4/5| >= r1);  3.6 s
+  ML: kappa <= c0 delta + c1 zeta + c2 delta zeta^2 + c3 delta^3 zeta^3, c = {1.8016144918705599631`6., 0.3712829234364415601`6., 0.3714075761946975044`6., 0.3714076599093321359`6.};  min slack 0.0007114646437454549`4.
+  MH: kappa <= K delta, max K = 2.3815150269866786568`6. (cell <|R -> {0.25, 0.3}, d -> {1., 1.025}, which -> untuned|>);  min slack 0.009100935498804918`4.;  tuned cells 3019
+PASS  B5: every ML cell certifies SR (Rouche on |v - u| = kappa |u| with kappa = (k/D0) S(delta, zeta), zeta = delta/|u|, for every delta <= deltaD) with kappa_max < 1/2
+PASS  B5: every MH cell certifies SR with kappa = K delta for every delta <= deltaD (tuned or untuned residual bound), kappa_max < 1/2
+PASS  B5: coverage: gridR covers [rhoML, RT] with Rcut a break point, gridD covers [r1, RT + 1] (every model root with rhoML <= |u| <= RT, |u - 4/5| >= r1 lies in a feasible cell)
+PASS  B5: the top |u| >= RT = 8: SR with kappa = KT delta, KT = 1.60175 (the condition is monotone in 1/|u| and delta: checked at (1/RT, deltaD)); Brk(2 kappa) > 0
+  max kappa over all SR certificates at deltaD: 1.0617e-2
+
+=== B6  the critical piece |lam - lamS| <= 1/400   [37. s, 367 MB]
+PASS  B6: Rouche on |v - 4/5| = 3/50 for every lam in the disc and every t >= tD: |pert| <= 3.9127e-4 < gLo(3/50) - 1/400 = 1.3771e-3 <= |m_lam|: P has exactly two roots (the true pair v1, v2) in |v - 4/5| < 3/50
+  boundary: 12 MH cells meet |d| in [r1, r2], |u| in [3/4, 17/20]; Kb = 1.2104886315224786231`6. (kappa <= Kb delta there)
+PASS  B6: zero count of D_v = (v1 - v2)^2 in the disc: on the boundary |v_i - u_i| <= kappa_i |u_i|, so |D_v - D_u| <= E (2 Delta + E) < Delta^2 = |D_u| with E <= 2 (4/5 + r2) Kb deltaD = 6.9065e-4 < (sqrt2 - 1) DeltaMin: D_v has exactly one zero, as D_u (the model pair collides only at lamS); at lam = lamS (lambda = lambda_c) D_v = 0 (B1 consistency, C1 (iii)): it is the only zero
+PASS  B6: the other three model roots (|u - 4/5| >= 1/10, 9/20 <= |u| < 11/10) are SR-certified (ML/MH cells, |u| >= 9/20 >= rhoML) and their discs (radius <= kappa_max |u| <= 1.1678e-2) avoid |v - 4/5| < 3/50: the five true roots are v1, v2 (in the pair disc) and three SR roots
+PASS  B6: inside the disc |phi_1|, |phi_2| <= (max_bdry |phi_1 + phi_2| + max_bdry |phi_1 - phi_2|)/2 <= 2 Ups(Kb delta) <= PhiCritK delta, PhiCritK = 2.42196; Phi_12 = 0 at the critical value (v1 = v2, u1 = u2)
+
+=== B7  the bottom |lam| <= 10^-8: the four small roots (zero-free boundary + Schwarz)   [37. s, 367 MB]
+  zero-free boundary: 2402 exact points on |z| = 1/2: min |e^z - e^{-3z}|^2 >= 1.99003632662230097990988140811129510326`10. (|.| >= 1.4106864735377244624`8.);  9.3 s;  sup perturbation 0.027402711707452897`6., arc loss 0.0125781570680952689`6.
+PASS  B7: F(X) = X^4 - w X^4 (X - 1) - al X^3 + be X^2 - ga X - 1 has NO zero on |log X| = 1/2 for every |al| <= R_al = 1.3697056, |be| <= 1/100, |ga| <= 10^-6, |w| <= Rw: (R_al + sup pert + arc loss)^2 < min over the samples of |X - X^{-3}|^2 (certified enclosures of exp and cos)
+PASS  B7: hence F has exactly one zero X in D_X = exp({|z| <= 1/2}) for all parameters of the polydisc (constant count; X = 1 at al = be = ga = 0 for every w: the other roots +-i, -1 of X^4 - 1 have |log| >= pi/2 > 1/2); X is holomorphic in (al, be, ga), |log X| < 1/2; Schwarz: |log X| <= (1/2) max(|al|/R_al, |be|/R_be, |ga|/R_ga)
+  |al'| <= 1.0141903989184689748`8. yh^{1/4}, |be'| <= 1.0175097991927257451`8. delta yh^{1/2}, |ga'| <= 1.020497676788957266`8. delta^3 yh^{3/4};  sup |w| on |u| <= rhoS: 0.255753892897835169`8.
+PASS  B7: the parameters lie in the polydisc for yh <= e^{1/2} (o >= -4 - 1/(2t)) and t >= tD: Kal e^{1/8} < R_al, Kbe deltaD e^{1/4} < 1/100, Kga deltaD^3 e^{3/8} < 10^-6, |w'| = |u'/(1 - u')| <= Rw
+PASS  B7: the four regions u'_k D_X are pairwise disjoint (|arg X| <= 1/2 and the small roots lie in sectors of half-width rhoS/3 about four directions pi/2 apart: 2 (1/2) + 2 rhoS/3 < pi/2) and disjoint from the big-root SR disc (|v| <= rhoS e^{1/2} < 1/2): bijection for |lam| <= 10^-8
+PASS  B7: the model shift: |Log(u'/u)| <= sup|w| |Log(1 + eta)| <= wBar lH delta (the small root continued along lam (1 + eta)^s, s in [0, 1], stays in |u| <= rhoS; w = (u - 1)/(5u - 4))
+PASS  B7: on the certified set (yh <= e^{1/2}, delta <= deltaD): mu := max(|al'|/R_al, |be'|/R_be, |ga'|/R_ga) <= yh^{1/4} max(Kal/R_al, Kbe deltaD e^{1/8}/R_be, Kga deltaD^3 e^{1/4}/R_ga) = (Kal/R_al) yh^{1/4}, so the bottom bound is |phi| <= wBar lH delta + (1/2)(Kal/R_al) yh^{1/4}
+PASS  B7: at |lam| = 10^-8 both certificates apply (SR for |lam| >= 10^-8, the bottom for |lam| <= 10^-8) and select the same true root: the SR disc |v - u| < kappa |u| lies in u' D_X (-log(1 - kappa_max) + wBar lH deltaD <= Ups(kappa_max) + wBar lH deltaD < 1/2): the labelling is continuous across the regimes
+
+=== B8  assembly: PhiBar(y, delta), validity, t-independent bounds, Cauchy bounds   [46.3 s, 367 MB]
+  PhiBar(y, delta) = 2.4219612262078765267`6. delta + 0.3968381563492602956`6. yh^{1/4} + 0.4197901990246752495`6. delta yh^{1/2} + 0.4439207858436189863`6. delta^3 yh^{3/4},  yh = delta^4/y
+     contributions: delta: ML 1.8209466703570508893`5., MH 2.4070698134172457013`5., top 1.618939195618182111`5., critical 2.4219612262078765267`5., bottom shift 1.5995667126259733603`5.;  yh^{1/4}: ML 0.3968381563492602956`5., bottom Schwarz 0.3702220372729525798`5.
+PASS  B8: PhiBar is a b-poly with non-negative coefficients and exponents (non-decreasing in s and yh: non-increasing in t at fixed offset and in the offset at fixed t), and dominates every regime's bound (SR: -log(1 - kappa) <= kappa/(1 - kappa_max); critical; bottom)
+  PhiBar at t = tD: lower end of the certified set (yh = e^{1/2}) 4.5067e-1;  at L = 206 (yh = 1) 3.9779e-1;  upper end (yh -> 0) 8.1286e-4
+PASS  B8: t-independent bound: PhiBar <= PhiBar(sD, e^{1/2}) = 4.5067e-1 < 1/2 on the whole range (o >= -4 - 1/(2t)); Theta <= 4.1985e-4 <= 1/3
+  VALIDITY TABLE (t = tD; lower end yh = e^{1/2} | upper end yh -> 0 | threshold):
+     base contraction (weighted Lipschitz)       7.2177e-22  |  7.2177e-22  |  0.5`6.
+     |T3|/s^22                                   1.0003  |  1.0003  |  1.01`6.
+     |x| = |T3/lambda|                           7.9878e-25  |  0  |  0.125`6.
+     |b1 - 1|                                    3.3574e-4  |  3.3574e-4  |  0.125`6.
+     Theta (|theta|)                             4.1985e-4  |  4.1985e-4  |  0.3333333333333333333`6.
+     SR kappa_max (all cells and the top)        1.0617e-2  |  1.0617e-2  |  0.5`6.
+     critical: |pert| + 1/400 vs gLo(3/50)       2.8913e-3  |  2.8913e-3  |  0.0038771424`6.
+     critical: E (2 Delta + E)/Delta^2           1.7934e-2  |  1.7934e-2  |  1.`6.
+     bottom: |al'|/R_al                          8.3903e-1  |  0  |  1.`6.
+     bottom: |be'|/R_be                          4.3849e-2  |  0  |  1.`6.
+     bottom: |ga'|/R_ga                          5.6134e-5  |  0  |  1.`6.
+     PhiBar                                      4.5067e-1  |  8.1286e-4  |  0.5`6.
+PASS  B8: every validity quantity is below its threshold at both range ends (each is a monotone b-poly or constant in (s, yh), so this holds on the whole range for all t >= tD)
+PASS  B8: Cauchy range = pointwise range [-4, oo): a disc of radius 1/2 in log lambda about a point with o >= -4 stays in yh <= e^{1/2}, where PhiBar holds (PhiBar(y e^{-1/2}) <= PhiBar(sD, e^{1/2}) at the worst point)
+
+=== B9  certified lower bounds: why the range cannot start below L = 206   [46.3 s, 367 MB]
+PASS  B9: at L = 206 (yh = 1, |lam| <= delta^4 e^Theta <= yB) for EVERY t >= tD and every arg lambda: max_i |phi_i| >= (1/2) log(1 + z) >= 0.108986 (z = 0.248963): Phi does not decay at 206 (rate 0); the majorant is consistent: PhiBar(sD, 1) = 3.9779e-1 >= it
+PASS  B9: at o = -4 - 1/16, t = 64 (yh = e^4, inside the base region o >= -5): max_i |phi_i| >= 0.223913 (larger than at L = 206: growth); and for every fixed o < -4, max_i |phi_i| >= (1/2) log(1 + (ALo/4.01) e^{(-4 - o) t/4}) -> oo as t -> oo: no t-uniform bound below L = 206 for ANY A4 chart (the identity holds for every parameter and labelling)
+
+=== B10  controls (must fail for the stated reason)   [46.3 s, 367 MB]
+PASS  CONTROL detected: B10: majorant term dropped: PhiBar without the yh^{1/4} term is BELOW the certified lower bound at L = 206 (it would be violated)
+PASS  CONTROL detected: B10: range end moved past: lower end o = -4 - 1/16: at t = 64 (yh = e^4) the bottom parameter condition |al'| <= R_al FAILS (Kal e^{1} > R_al: the zero-free polydisc does not contain the parameters)
+PASS  CONTROL detected: B10: SR radius halved in the binding MH cell: the Rouche condition fails (K/2 instead of K)
+PASS  CONTROL detected: B10: the UNTUNED residual bound alone in a boundary cell of the critical disc (|u| in [3/4, 31/40], |u - 4/5| in [r1, 1/20]) does not certify K = 2 Kb (the tuning is essential near the critical point)
+PASS  CONTROL detected: B10: the critical disc radius 1/100 (instead of 1/400) breaks the analytic pair count: gLo(3/50) <= 1/100
+PASS  CONTROL detected: B10: the zero-free boundary at |log X| = 1/2 fails for R_al = 3/2 (> min |X - X^{-3}|)
+PASS  CONTROL detected: B10: theta's first correction dropped (Theta2 with the delta-term (5/4) delta added back) is not of order delta^2
+
+=== B11  the data file data/local-p7.m   [46.3 s, 367 MB]
+  written data/local-p7.m  sha256 1fc590898df9a48e0de721a484696bdac0182fffc37ee4a6f794d365479d4d88
+
+=== SUMMARY   [46.4 s, 367 MB]
+  checks: 59 passed, 0 failed;  controls: 11 of 11 detected;  run time 46.400000000000006 s;  max memory 367 MB
+ALL CHECKS PASSED

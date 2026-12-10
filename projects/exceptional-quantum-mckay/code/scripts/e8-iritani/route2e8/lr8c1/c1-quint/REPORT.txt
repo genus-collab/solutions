@@ -1,0 +1,291 @@
+E8 LARGE RADIUS, STAGE C1 (WORKFLOW lr8c1) -- AGENT c1-quint: CERTIFIED ENCLOSURES AT THE QUINTIC-ARM CORNERS
+E4&E5 (LABEL 5, A1, COLLISION f4 = f5, LEVEL 201) AND E5&E6 (LABEL 4, A2, COLLISION f3 = f4, LEVEL 203), FOR ALL t >= t0 = 5   (15 Oct 2026, desktop)
+=====================================================================================================================================================
+Folder C1Q = SP/lr8c1/c1-quint (SP = <scratch>/scratchpad).
+  scripts/c1qi-lib.wl   shared library (majorant calculus in s, graded Taylor models, outward rounding, certified pi/cos; exact rationals only)
+  scripts/c1qi-a.wls    the exact algebra (symbolic identities): 65 passed = 51 checks + 14 controls, 0 failed     logs/c1qi-a.log      57.0 s
+  scripts/c1qi-b.wls 5  the certified inequalities at t0 = 5, writes data/: 57 passed = 26 + 31 controls, 0 failed   logs/c1qi-b-t5.log   60.5 s
+  scripts/c1qi-c.wls    numerical sanity (NOT part of the proof) + one exact inspection (S7): 63 passed = 55 + 8 controls  logs/c1qi-c.log  210.5 s
+  scripts/c1qi-probe.wls, c1qi-probe2.wls   exploration without checks (s-orders of R_i at the two corners; structure of a1's fibre file)
+  data/enc-E4E5.m, data/enc-E5E6.m   the enclosure records (format of the brief, section 6); SHA256SUMS.txt (all scripts, data, final logs)
+  logs/c1qi-b-t4-info.log, logs/c1qi-b-t3-info.log   information runs below t0 = 5 ("nowrite"); logs/dev/ = development runs (section 7)
+Every run went through P/work/e6i/run-wl-par.sh, one kernel at a time, LIMIT <= 540 s, foreground (one exception: a Bash call that chained
+two information runs exceeded the 600 s tool timeout and finished in the background; the kernel ran alone, nothing else was started meanwhile).
+Nothing was written under P or <user home>/tc-local; no script under P was run except the runner.  Kinds: HAND, EXACT, BALL (certified
+rational enclosures), NUM; OPEN = not established.
+
+VERDICT.  DONE at t0 = 5 for both corners (the target; 21/4 .. 6 not needed).  The C1 statement restricted to the labels 5 and 4 -- for every
+t >= 5 the set D_b(t) contains a root of D(.; t), with an explicit E_b of the required form -- is proved with every inequality decided in exact
+rational arithmetic (transcendental constants only through certified rational bounds); c_b is certified exactly (all path orders < 4 cancel as
+polynomials in independent Q's, the exact order-4 part equals the table's leading remainder, and no Q-degree-1 term survives through order 8);
+the colliding pairs are certified by Rouche on explicit circles plus the explicit double root (label 5: the two SMALLEST roots f4 = f5; label 4:
+the 3rd and 4th roots f3 = f4, with f5 the smallest).
+   label 5 (E4&E5):  E_b(t) <= 0.45014 e^{-2t} for t >= 5,  E_b(s0) = 2.04370e-5   (numerically |Log rho| = 2.041e-5 at t = 5: ratio 0.99883)
+   label 4 (E5&E6):  E_b(t) <= 0.40857 e^{-2t} for t >= 5,  E_b(s0) = 1.85496e-5   (numerically |Log rho| = 1.850e-5 at t = 5: ratio 0.99763)
+   (the leading coefficients are the certified moduli |z_4| of the path values of the leading remainders: the bounds are sharp to 0.1-0.3 %).
+Hypotheses (inputs, section 0): H1 (Levi identities; for i = 3 this is c1-pre's Stanage task, so the result is CONDITIONAL on S_3 until that task
+has run), H2-H4 as in E7/E6.  Steps 5-6 (disjointness of the nine sets, "exactly one root", all roots simple, continuity, lifts) need all nine
+labels and are the assembly's (section 6).  No Stanage task from this role: the final certified run takes 61 s locally.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+0. NOTATION AND HYPOTHESES
+s = e^{-t/2}; along X(t) = xi + t d, d = (2,1,1,2,1,1,1,3), marks = (2,4,6,5,4,3,2,3): Q_k = e^{pi i marks_k/60} s^{2 d_k}, so |Q_k| = s^{2 d_k}
+EXACTLY: |Q1| = |Q4| = s^4, |Q2| = |Q3| = |Q5| = |Q6| = |Q7| = s^2, |Q8| = s^6 (c1qi-a A6).  Base unknowns (S-index 1, 2, 4, 5, 6, 7, 8) =
+(A1, A2, B4, B3, B2, B1, G) = (aS[1], aS[2], bS[4], bS[3], bS[2], bS[1], gS); sigma_i = S_i(Q, 1) (orbit sums, coefficients 1, constant term 1);
+Uu := 1/w3; R_i = R_i(base, Uu, Q) the Levi remainders of agent lr (polynomials, integer coefficients, every monomial contains Q3).
+The quintic arm {4,5,6,7} (LR8/a1 2.2): the roots f1..f5 of mu^5 - B1 mu^4 + Q7 B2 mu^3 - Q7^2 Q6 B3 mu^2 + Q7^3 Q6^2 Q5 B4 mu - Q7^4 Q6^3 Q5^2 Q4 w3;
+at mu = B1 v this is B1^5 P(v), P(v) = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - bf, al2 = Q7 B2/B1^2, al3 = k6 al2^2, al4 = k5 k6^2 al2^3,
+k6 = Q6 B3 B1/B2^2, k5 = Q5 B4 B2/B3^2, bf = Q4 Q5^2 Q6^3 Q7^4 w3/B1^5 (c1qi-a A1).
+lambda := Lambda/kappa_p = M_p lambda_C, lambda_C = sigma_3 - w3 - R_3, M_p = Q^{varpi_p - omega_3} = Q4 (E4&E5), Q4 Q5^2 (E5&E6); nu := Uu/M_p;
+rho_b := u_b/(kappa_p lambda*_p (1 + c_p)) = lambda/(lambda* (1 + c)).
+ H1 (LR8/a1 2.1 (L2); lr's data P/work/route2e8/s0/lr/data/e8-levi-1..8.m): S_i(Q, w) = s_i + R_i as Laurent polynomials, EXACT (full
+    expansion) for i = 1, 2, 4, 5, 6, 7, 8; for i = 3 it is the OPEN Stanage task of c1-pre (LR8/a1 O1).  c1qi-a A0 re-evaluates all eight
+    identities modulo the prime 2147483629 at a random point (all 881760 orbit weights): a DATA-INTEGRITY check, not a proof.
+ H2 (LR8/a1, the E8 form of E7 c1-quart Step 1, written out below): solutions of the base system plus roots of the arm polynomials give
+    points X' of the fibre with Lambda = kappa_C lambda_C.
+ H3 (LR8/a1 2.5 F0, HAND + EXACT data): Lemma 0 (characters = orbit sums for the family u_i(X') = u_i(X), i != 3; Lambda = Y_3(X) - Y_3(X')).
+ H4 (E6/E7, Bourbaki VI.3.4): Lambda is a root of D(.; t) iff the fibre over Lambda contains a point on a reflection wall (Delta(X') = 0).
+ H5 the corner table LR8/a1/e8-corners.m (sha256 05571af1...; checked entry by entry in c1qi-a A6: varpi, M_p, level 201/203, phaseOverPi
+    -19/2, -289/30, lambda* -1/4, 4/27, log lambda*_can, c_p, g_p = 2, cornerArm f4 = f5 / f3 = f4, label 5 / 4, leading remainders).
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+1. THE STATEMENT ESTABLISHED
+Let t0 = 5, s0 = 41043/500000; e^{-5/2} < s0 (certified: sum_{k<=60} (5/2)^k/k! > 1/s0, all terms positive; control: s0 - 2e-6 fails).
+E_b (records "Epoly"; exact rationals, non-negative, all exponents >= 2 g_b = 4):
+  E_5(s) = 43760682259/10^11 s^4 + 906312824637/(5 10^11) s^6 + 1659728798913/10^12 s^8 + 147354755253579/(2 10^11) s^10
+           + 5064383978320269/10^12 s^12
+         = 0.43760682259 s^4 + 1.812625649274 s^6 + 1.659728798913 s^8 + 736.773776267895 s^10 + 5064.383978320269 s^12
+  E_4(s) = 402106651839/10^12 s^4 + 50732972929/(6.25 10^10) s^6 + 787359517749/(2.5 10^11) s^8 + 2463744876307651/10^12 s^10
+           + 8610956840145077/(2 10^11) s^12
+         = 0.402106651839 s^4 + 0.811727566864 s^6 + 3.149438070996 s^8 + 2463.744876307651 s^10 + 43054.784200725385 s^12
+THEOREM (c1-quint; under H1-H5).  For every t >= 5 and b in {5, 4} (corner p = E4&E5 resp. E5&E6):
+ (i)   D(.; t) has a root u_b(t) with |Log rho_b(t)| <= E_b(t) (principal Log; |rho_b - 1| <= epsBar_b(s) <= epsBar_b(s0) < 1/2), i.e. u_b(t) lies in
+       D_b(t) = exp(ell1_b(t) + closed disc(0, E_b(t))), ell1_b(t) = L_p t + i pi phaseOverPi_p + log lambda*_can,p + Log(1 + c_p(t)):
+         label 5: L = 201, phaseOverPi = -19/2,   log lambda*_can = -log 4 + i pi, c = -2 Q4 - Q5/2      (record: ell1 = -17 i pi/2 + 201 t - log 4 + Log(1 + c))
+         label 4: L = 203, phaseOverPi = -289/30, log lambda*_can = log(4/27),    c = -3 Q5/2 - 2 Q6/3  (record: ell1 = -289 i pi/30 + 203 t - log(27/4) + Log(1 + c))
+       (the record's ell1 is the same exact expression, with i pi phaseOverPi + i pi combined by Mathematica.)
+ (ii)  u_b(t) = Lambda(X') for a point X' of the fibre on the reflection wall of alpha_4 (label 5) resp. alpha_5 (label 4).  The roots v of the
+       arm quintic P at the fixed point satisfy, for every s <= s0:
+         label 5: |v1| > s > |v2| > s^3 > |v3| > s^5 > |v4| = |v5| = |p1/2|  (double root p1/2, multiplicity exactly 2): f4 = f5 = the two SMALLEST;
+         label 4: |v1| > s > |v2| > s^3 > |v3| = |v4| = |t1 y_d| > |v5| = |t1 y_3| (double root t1 (1 + s')/3, multiplicity exactly 2): f3 = f4,
+                  the 3rd and 4th roots in modulus (the A2 triple f3, f4, f5);  f_i = B1 v_i.
+ (iii) E_5(t) <= E_5(5) <= 2.04370e-5 and E_5(t) <= K e^{-2t}, K = 0.450131688...; E_4(t) <= E_4(5) <= 1.85496e-5, K = 0.408561625...
+       (K exact rationals in the records); E_b(6) <= 2.717e-6 / 2.484e-6, E_b(8) <= 4.932e-8 / 4.529e-8, E_b(10) <= 9.03e-10 / 8.29e-10.
+ (iv)  (certification of c_b) In the graded Taylor model of rho_b - 1 (general independent Q's) all terms of path order < 4 cancel EXACTLY and the
+       exact order-4 part is  Q5^2/16 - Q5 Q6/2  (label 5)  resp.  3 Q5^2/16 + 5 Q5 Q6/6 + Q6^2/27 - 2 Q6 Q7/3  (label 4), the leading remainders
+       of the table.  The exact part through order 8 (record "rhoExactPart") has NO monomial of Q-degree 1 (c1qi-c S7, an exact inspection of the
+       certified record), and every Q_k has path order <= 6: so c_b = -2 Q4 - Q5/2 resp. -3 Q5/2 - 2 Q6/3 is the complete first (uniform-degree-1)
+       correction.  Any change of a coefficient of c_b, of the sign of lambda*, or of the branch b_+ is detected (controls).
+The polydisc radii (record "polydisc") are in section 2, Step 3.  Data for Step 5: |c_b(t)| <= cbarS0 for t >= 5 with cbarS0 = 3.460e-3 (label 5),
+1.460e-2 (label 4) (exact rationals in the records), |Log(1 + c)| <= cbar/(1 - cbar).
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+2. PROOF
+STEP 1 (exact reduction).  Let (base, w3), w3 != 0, solve the base system base_j = sigma_{i_j} - R_{i_j}(base, 1/w3), j over (1,2,4,5,6,7,8).  Take
+roots (e1,e2,e3) of mu^3 - A1 mu^2 + Q1 A2 mu - Q1^2 Q2 w3, (f1..f5) of the quintic of section 0, (g1,g2) of mu^2 - G mu + Q8 w3 (all nonzero:
+their products are Q-monomials times w3).  Put w1 = e1, w2 = e1 e2/Q1, w4 = f1f2f3f4/(Q7^3 Q6^2 Q5), w5 = f1f2f3/(Q7^2 Q6), w6 = f1f2/Q7,
+w7 = f1, w8 = g1, and X' with e^{<omega_j, X' - X>} = w_j (x' - x = Cart . log w).  The arm variables of lr's conventions of these w's are the
+e, f, g again (c1qi-a A1: e.g. Q7 Q6 Q5 Q4 w3/w4 = f5), so by Vieta their normalised symmetric functions are the base values; by H1,
+Y_i(X') = Y_i(X) for i != 3 and Lambda := Y_3(X) - Y_3(X') = kappa_C (sigma_3 - w3 - R_3); by H3, X' lies in the fibre over Lambda.  With
+e^{<alpha_4, X'>} = f4/f5, e^{<alpha_5, X'>} = f3/f4, e^{<alpha_6, X'>} = f2/f3, e^{<alpha_7, X'>} = f1/f2 (c1qi-a A1, EXACT), a double root
+f4 = f5 (f3 = f4) puts X' on the wall of alpha_4 (alpha_5), so Delta(X') = 0 and, by H4, Lambda is a root of D(.; t).
+STEP 2 (the wall maps; LR8/a1 a1-corner-lib.wl "E4&E5", "E5&E6", re-derived by coefficient matching and checked EXACTLY in c1qi-a A2, A3).
+ E4&E5 (label 5).  Unknowns (v, x2, x3, y1), base = sigma + v.  P = C(v)(v^2 - p1 v + p2) with C = v^3 - T1 v^2 + T2 v - T3, T1 = 1 - p1,
+   T2 = al2 x2, T3 = al3 x3 = k6 al2^2 x3, p1 = al2 k5 k6 y1, p2 = p1^2/4; matching v^3, v^2, v^1 gives the fixed-point equations
+     x2 = Fx2 := 1 - T1 k5 k6 y1 - al2 k5^2 k6^2 y1^2/4,  x3 = Fx3 := 1 - x2 k5 y1 - T1 k5^2 k6 y1^2/4,  y1 = Fy1 := (1 - x2 k5 y1^2/4)/x3,
+   and the constant term bf = T3 p2 gives 1/w3 = Uu = Q4 nu, nu = 4 B3/(B4^2 x3 y1^2).  The map: F(v, x2, x3, y1) = (-R(sigma + v, Uu), Fx2, Fx3, Fy1).
+   EXACT (A2): bf (with Uu = Q4 nu) = al2^4 k5^2 k6^3 x3 y1^2/4 = T3 p1^2/4, and
+     P(v) - C(v) (v - p1/2)^2 = al2 (Fx2 - x2) v^3 - k6 al2^2 (Fx3 - x3) v^2 + k5 k6^2 al2^3 x3 (Fy1 - y1) v   identically,
+   so at a fixed point P = C (v - p1/2)^2.  Controls: a wrong B4 power in nu; 1/2 for 1/4 in Fy1.
+ E5&E6 (label 4).  Unknowns (v, p, q, ap).  P = (v^2 - D1 v + D2)(v^3 - t1 v^2 + t2 v - t3), D1 = 1 - t1, D2 = al2 p, t1 = al2 k6 q, t2 = t1^2 ap,
+   t3 = t1^3 bep, bep = b_+(ap):  p = Fp := 1 - D1 k6 q - al2 k6^2 q^2 ap,  q = Fq := (1 - D1 k6 q^2 ap - al2 k6^2 q^3 bep)/p,
+   ap = Fap := k5/(p q^2) - D1 k6 q bep/p,  Uu = Q4 Q5^2 nu, nu = B2^2/(B3^3 p q^3 bep).
+   EXACT (A3): bf = al2^4 k6^3 p q^3 bep = D2 t3;  P - quad cub = al2 (Fp - p) v^3 - k6 al2^2 p (Fq - q) v^2 + k6^2 al2^3 p q^2 (Fap - ap) v identically;
+   at v = t1 y the cubic is t1^3 (y^3 - y^2 + ap y - bep); with s'^2 = 1 - 3a and b_+(a) = (9a - 2 - 2 s'^3)/27:
+   y^3 - y^2 + a y - b_+(a) = (y - (1 + s')/3)^2 (y - (1 - 2s')/3).  Controls: wrong M_p = Q4 Q5; D1 = 1 + t1; b_- has the double root (1 - s')/3.
+   b_+(a) = -4/27 + (2/3) a - (1/4) a^2 h(a), h(a) = 4 b_-(a)/a^2 = sum_{k>=2} hCoef[k] a^(k-2), hCoef[k] = (8/27)|binom(3/2,k)| 3^k (A4: Taylor
+   coefficients to order 30; positivity; hCoef[k+1] <= 3 hCoef[k]); principal branch, analytic for |a| < 1/3.
+ SERIES AND TAIL BOUNDS USED (all explicit):
+   h: |sum_{k>m} hCoef[k] a^(k-2)| <= hCoef[m+1] |a|^(m-1)/(1 - 3|a|) for |a| < 1/3 (A4).  Self-map: m = 3, |h| <= 1 + |a|/2 + (9/16)|a|^2/(1-3|a|) (hCoef[4] = 9/16).
+      Taylor models: h = sum_{k=2}^{Kh} hCoef[k] a^(k-2) exactly plus the tail, and (1/4) a^2 (tail) is majorised by
+      (1/4) hCoef[Kh+1] Ma^(Kh+1)/(1 - 3 a0) (Ma the s-majorant of |ap|, of order m_a = 2); Kh = Ceiling[(NMAX + 1)/m_a] - 1 = 4 at NMAX = 8, so
+      this tail has order (Kh + 1) m_a = 10 > NMAX and is pure remainder.
+   geometric: 1/(1 + y) = sum_{k<=K} (-y)^k + (-y)^(K+1)/(1 + y), |tail| <= M^(K+1)/(1 - M(s0)) for |y| <= M(s) <= M(s0) < 1, (K + 1) m > NMAX.
+   exponential: the s0 certificate uses a partial sum of positive terms (a lower bound of e^{t0/2}; no tail needed).
+   pi: Machin (A7: (5 + i)^4 (239 - i) = 114244 (1 + i)) with alternating arctan partial sums (decreasing terms): width 2.3e-45.
+   cos(pi m/60), m <= 57: alternating Taylor partial sums (term ratio x^2/((2k+1)(2k+2)) <= 9/12 for k >= 1, x <= 3), cos decreasing on [0, pi].
+   square root: |sqrt(1 - x) - 1| = |x|/|1 + sqrt(1 - x)| <= |x| (principal, Re > 0) for |x| < 1 (A4).  Logarithm: |Log(1 + z)| <= |z|/(1 - |z|).
+STEP 3 (existence; c1qi-b B1, B4).  MAJORANT PRINCIPLE: a bound |q| <= M(s), M a polynomial in s with non-negative rational coefficients and all
+exponents >= m, holds on (0, s0] once M(s0)/s0^m <= K, since M(s)/s^m is non-decreasing; constants from non-polynomial factors are evaluated at
+s0 (largest argument bounds); upper constants rounded UP (30 digits), terms of exponent > 40 lumped by monotonicity (both enlarge the bounds).
+|sigma_i - 1| is bounded by the exact histogram of the orders 2 (omega_i - omega).d (coefficients 1; A0); at s0 (A1, A2, B4, B3, B2, B1, G):
+4.571e-5, 6.784e-3, 4.602e-5, 6.784e-3, 6.829e-3, 6.784e-3, 3.080e-7 (leading orders 4, 2, 4, 2, 2, 2, 6).
+ Minimal s-orders of R_1..R_8 with the base of order 0 (probe, EXACT on the data): (12, 8, 6, 10, 12, 14, 16, 12) at |Uu| ~ s^4 (E4&E5) and
+ (16, 12, 10, 14, 16, 18, 20, 16) at |Uu| ~ s^8 (E5&E6): all base deviations have order > 2 g_b = 4.
+ E4&E5 polydisc P(s): |v_j| <= K_j s^n_j, (K_j, n_j) for (A1, A2, B4, B3, B2, B1, G) = (8.73010325, 12), (8.7305023, 8), (8.8485476, 10),
+   (8.84894395, 12), (8.84854488, 14), (8.78892242, 16), (8.7893242, 12) [exact: 34920413/4000000, 87305023/10^7, 22121369/2500000,
+   176978879/(2 10^7), 110606811/12500000, 439446121/(5 10^7), 43946621/(5 10^6)];  |x2 - 1| <= 2.16592657 s^4, |x3 - 1| <= 2.10798183 s^2,
+   |y1 - 1| <= 4.82875501 s^2.  Derived: |al2| <= 1.021 s^2, |k6| <= 1.028 s^2, |k5| <= 1.021 s^2, |Uu| <= 4.365 s^4, max |base - 1| <= 6.829e-3.
+   Self-map for every s <= s0 (each image component bounded by an exact majorant of the right order; margins 1 - bound/radius = 0.49999 for all
+   ten): PASS; |base - 1|, |x2 - 1|, |x3 - 1|, |y1 - 1| < 1/10 (F continuous: B_j, x3, y1 nonzero).  Brouwer: a fixed point for every t >= 5.
+ E5&E6 polydisc: (K_j, n_j) = (16.78662101, 16), (16.78738833, 12), (17.01437068, 14), (17.01513277, 16), (17.01436541, 18), (16.89972076, 20),
+   (16.90049332, 16) [exact in the record];  |p - 1| <= 2.11523751 s^2, |q - 1| <= 4.32957008 s^2, |ap| <= 2.53967786 s^2 (1.711e-2 at s0).
+   Derived: |t1| <= 1.079 s^4, |b_+(ap)| in [0.136666, 0.159630], |Uu| <= 8.393 s^8.  Self-map: PASS (margins 0.49998); |p - 1|, |q - 1| < 1/10,
+   |ap| < 1/9 (so 3|ap| < 1/3: h converges, b_+(ap) != 0, the ordering of Step 3' holds).  Brouwer: a fixed point for every t >= 5.
+STEP 3' (which roots collide; c1qi-b B2, B5).  ROUCHE (HAND): if |a_k| R^k > sum_{j != k} |a_j| R^j on |v| = R, the polynomial has exactly k zeros
+in |v| < R and none on the circle.  Each inequality is reduced to a polynomial in s with non-negative coefficients (worst case at s0); lower bounds
+use |Q7| = |Q6| = s^2 exactly along the path.
+ E4&E5: P = C (v - p1/2)^2 at the fixed point.  |T1| in [0.99999966, 1.00000034], |T2| in [0.979735, 1.020730] s^2, |T3| in [0.921013, 1.085642] s^6,
+   |p1/2| <= 0.552659 s^6.  C on |v| = s: 0.99999966 > 0.16592 (2 zeros inside); on |v| = s^3: 0.97974 > 0.17125 (1 zero inside); on |v| = s^5:
+   0.92101 > 0.08383 (no zero inside); |p1/2| s^-5 <= 0.04537 < 1.  Hence |v1| > s > |v2| > s^3 > |v3| > s^5 > |v4| = |v5|; the double root is
+   distinct from C's roots (multiplicity exactly 2); p1 != 0 since bf != 0.  Control: the same test on |v| = s^4 (near v3 ~ T3/T2) fails.
+ E5&E6: P = (v^2 - D1 v + D2) t1^3 (y^3 - y^2 + ap y - b_+(ap))|_{y = v/t1}.  The quadratic on |v| = s: 0.99995 > 0.16706 (1 zero inside);
+   on |v| = s^3: 0.96587 > 0.08214 (none inside).  The cubic's roots t1 y_d (double), t1 y_3: |t1 y| <= 0.73807 s^4 < s^3 (s0 * 0.73807 = 0.0606 < 1);
+   t1 != 0; |s' - 1| <= 3|ap| <= 0.05134, so |y_d| >= (2 - e)/3 = 0.649554 > 0.367559 = (1 + 2e)/3 >= |y_3|.  Hence
+   |v1| > s > |v2| > s^3 > |v3| = |v4| > |v5|.  Control: for the branch b_- the ordering test fails (its double root (1 - s')/3 is the smallest).
+STEP 4 (the value; c1qi-b B3, B6).  Exact identities (A5): lambda = M_p (sigma_3 - R_3) - 1/nu, and
+   label 5: (rho - 1) B3 (1 + c) = -4 (Q4 B3 (sigma_3 - R_3) - B4^2 x3 y1^2/4) - B3 (1 + c);
+   label 4: (rho - 1) B2^2 (1 + c) = (27/4)(Q4 Q5^2 B2^2 (sigma_3 - R_3) - B3^3 p q^3 b_+) - B2^2 (1 + c).
+ GRADED TAYLOR MODELS (exact part of path order <= NMAX = 8 in the graded symbols Q_k (order 2 d_k), the polydisc symbols v_j (orders n_j), the
+ aux symbols (x2 - 1: 4, x3 - 1, y1 - 1: 2; p - 1, q - 1, ap: 2), R3s (|R_3| at the fixed point <= 4.395 s^6 resp. 8.451 s^10); remainder an
+ s-majorant of everything discarded).  rho - 1 = num * (1/den) with 1/den by the geometric series.  The corner unknowns are SUBSTITUTED by their
+ fixed-point equations (exact identities at the fixed point) 10 times (Jacobi): the aux symbols disappear from the exact part after 8 levels
+ (both corners; logs print the symbols left per level); one level is not enough (control).
+   label 5: exact part of rho - 1 (orders <= 8) = -2 Q3 Q4 - 2 Q2 Q3 Q4 + Q4^2 + Q4 Q5/2 - Q3 Q4 Q5/2 + Q5^2/16 + Q4 Q5^2/8 + Q5^3/16 + 5 Q5^4/128
+     - Q5 Q6/2 - Q4 Q5 Q6/2 + Q5^2 Q6/8 + Q5^3 Q6/32 + Q5^2 Q6^2/16 - Q5 Q6 Q7/2 + Q5^2 Q6 Q7/8;  remainder of order >= 10.
+   label 4: exact part = -3 Q4 Q5/2 - 3 Q3 Q4 Q5/2 + 3 Q5^2/16 + 3 Q4 Q5^2/8 + 7 Q5^3/16 + 195 Q5^4/256 + 5 Q5 Q6/6 - Q4 Q5 Q6/6 + 11 Q5^2 Q6/8
+     + 75 Q5^3 Q6/32 + Q6^2/27 + 14 Q5 Q6^2/27 + 187 Q5^2 Q6^2/108 + 38 Q6^3/729 + 175 Q5 Q6^3/486 + 115 Q6^4/2187 - 2 Q6 Q7/3 - Q5 Q6 Q7/6
+     - Q5^2 Q6 Q7/4 + 2 Q6^2 Q7/27 - 17 Q5 Q6^2 Q7/27 + 8 Q6^3 Q7/243 + Q6^2 Q7^2/27;  remainder of order >= 10.
+   Both exact parts are polynomials in the Q's only (no unknowns), all orders < 4 vanish, and the order-4 parts are the leading remainders: PASS.
+   They equal, as polynomials in independent Q's, LR8/a1's independent exact corner series ((1 + rel)/(1 + c) - 1 through path order 8):
+   c1qi-c S6 (EXACT comparison, in the sanity script).
+ LEADING COEFFICIENTS ALONG THE PATH [BALL]: each Q-homogeneous part of order n equals z_n s^n with z_n = sum_j c_j e^{i pi n_j/60}; an exact
+ rational U_n >= |z_n|^2 = sum c_j c_k cos(pi (n_j - n_k)/60) from the certified cos enclosures, zU_n >= sqrt(U_n) rational (zU^2 >= U checked):
+   label 5: |z_4| <= 0.4375978794 (triangle 0.5625), |z_6| <= 1.8125886 (3.1875), |z_8| <= 1.6596949 (4.3828);
+   label 4: |z_4| <= 0.4020991931 (triangle 1.7245), |z_6| <= 0.8117125 (4.1239), |z_8| <= 3.1493797 (8.2409).
+   Control: a bound 10^-6 below the numerical |z_4| fails the exact test.
+ epsBar(s) = sum_n zU_n s^n + remainder majorant; epsBar(s0) = 2.04365e-5 resp. 1.85492e-5 < 1/2; E_b(s) := epsBar(s)/(1 - epsBar(s0)) >= |Log rho_b|.
+ The records' Epoly is the exact majorant compacted (orders <= 10 rounded up to 10^-12, the tail lumped into one s^12 monomial by monotonicity;
+ dominance checked, B8; the full majorants, 20 terms, orders 4..42, are stored as "EpolyFull").
+ Hence u_b = kappa_p lambda* (1 + c) rho_b = exp(ell1_b + Log rho_b) lies in D_b(t) for every t >= 5.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+3. THE CERTIFIED CHECKS (frozen code; sha256 in the records' "scripts" field and in SHA256SUMS.txt)
+ c1qi-lib.wl 05277ec480519a66c191a7191c6353fe3728872799d395fe360bac665b05f1f8 (library)
+ c1qi-a.wls  deca6bbb4b8988a636d940c630090266c84be87c4c4efd122437db8986cc8b99   logs/c1qi-a.log (d73e1afc...): 65 passed (51 checks + 14 controls),
+   0 failed, 14/14 controls, 57.0 s, 333 MB.  A0 input data (polynomiality, counts 61, 1312, 12133, 3854, 944, 158, 15, 311, Q3 in every monomial,
+   grade-0 parts, orbit sizes and exponent histograms, the Levi identities mod a prime: data integrity; control: R_3 + Q3 Uu detected in S_3 only);
+   A1 the frame (Dynkin diagram, root ratios f4/f5 .. f1/f2, Vieta, the normalised quintic, al3 = k6 al2^2, al4 = k5 k6^2 al2^3); A2 E4&E5
+   factorisation; A3 E5&E6 factorisation, the cubic, the A2 double root; A4 b_+-, h, tail bounds, sqrt and Log bounds; A5 value identities;
+   A6 the corner data against e8-corners.m (sha256 checked); A7 Machin, the alternating-series enclosures (and pi, cos sanity).
+   Controls: perturbed R_3; alpha_4 monomial without 1/Q4; al4 with k6^1; nu with B4^1; 1/2 for 1/4 in Fy1; M_p = Q4 Q5; D1 = 1 + t1; b_- double
+   root; b_-(0) != -4/27; M = Q4 Q5 and lambda* = +1/4 in A5 (E4&E5); lambda* = -4/27 (E5&E6); E4&E5's level differs from E2&E1 and p8; shifted pi.
+ c1qi-b.wls  aa5ffc90e3e58b01579cd89bb643e358b30036f5b95a0a51524cc748893eaa09   "5" (logs/c1qi-b-t5.log): 57 passed (26 checks + 31 controls),
+   0 failed, 31/31 controls, 60.5 s, 333 MB; writes data/enc-E4E5.m a9630c0b65120eb33d76e97c2bc8f35a31dc6b1e7c82a673867a52e6b152f683,
+   data/enc-E5E6.m 67e5e9d3087abe731af2190637753071b46807e048c1e862669f04c0fce70eb5.
+   B0 s0; B1/B4 self-maps; B2/B5 root scales (Rouche); B3/B6 values (cancellation, leading remainders, certified |z_n|, E_b); B7 controls;
+   B8 compact forms (dominance, E_b(t0) < 10^-3, non-negative coefficients) and the records.
+   Controls (each makes the corresponding check FAIL, for its stated reason): s0 - 2e-6; Rouche on |v| = s^4; the double-root inclusion for
+   |v| < s^7; the cubic-root inclusion for |v| < s^5; the quadratic Rouche on |v| = s^2; the t1 lower bound with |q - 1| <= 1; the size test for
+   100 E_b (both corners); |z_4| - 1e-6 (both corners);
+   label 5: c = -Q4 - Q5/2 (order-4 part wrong), c = -2 Q4 - Q5 (order 2 survives), lambda* = +1/4, one substitution level, radii x3/4, y1/4, x2/4,
+   B3/4; label 4: c = -Q5 - 2 Q6/3, c = -3 Q5/2 - Q6/3, lambda* = -4/27, b_- in the value, one substitution level, b_- in the self-map (no lower
+   bound of |b_-|), radii p/4, q/4, ap/4, B2/4, the b_- root ordering; the dominance test against a compact form rounded down (both).
+ c1qi-c.wls  3dd9b832dd28bc263b254ba5593381ee57ef72cb7b695443d17afc7c7b292a8b   logs/c1qi-c.log: 63 passed (55 + 8 controls), 0 failed, 210.5 s;
+   numerical sanity S0-S6 and the exact inspection S7 (section 4), on the records of the run of record.
+ Non-vacuity: the exact order-4 parts are nonzero and equal the table's leading remainders; the radius-too-small controls show the self-map
+ inequalities are not slack beyond a factor 4; the numerical fixed points sit at 0.40-0.47 of the radii; the bounds E_b are sharp to 0.1-0.3 %.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+4. NUMERICAL SANITY (c1qi-c.wls; NOT part of the proof; 80-digit floats; except S6, S7 which are exact)
+ S1 the fixed points iterated with the full sigma_i (all 881760 weights) and R_i at t = 5, 11/2, 6, 8, 10, 20 lie in the certified polydiscs (max
+    ratios: base 0.460 / 0.408, aux 0.474 / 0.476 at t = 5);
+ S2 |Log rho_b|/E_b(t) = 0.99883, 0.99948, 0.99972, 0.99995, 0.99998, 0.99998 (label 5) and 0.99763, 0.99936, 0.99978, 0.99997, 0.99998, 0.99998
+    (label 4) at those t;
+ S3 the quintic at the fixed point: label 5 moduli 0.9933, 6.69e-3, 4.51e-5, 1.517e-7 (x2) at t = 5 (two smallest coincide to 1e-38 relative);
+    label 4: 0.9933, 6.69e-3, 3.009e-5 (x2), 1.479e-5 (3rd and 4th coincide);
+ S4 INDEPENDENT of the Levi reduction: the nine roots of D(.; t) from the certified tracker's EXACT coefficient file (P/cluster/e8-track-final/
+    e8-track-survey/work/route2e8/cert8/data/e8-coef.m, sha256 6d98e6c6...; a_9 = -337500) at t = 5, 6, 8: exactly one root lies in each D_b(t),
+    equal to u_b of the fixed point to < 1e-74; the nearest other root differs in Re log by >= 5.003 (label 5) / 4.462 (label 4) at t = 5,
+    6.001 / 5.471 at t = 6, 8.000 / 7.476 at t = 8 (the neighbours: levels 200 and 202 with lambda* = -1/4 for label 5, Re gap t; level 202
+    (p8, lambda* = -1/4) for label 4, Re gap t - log(27/16)); control: a centre shifted by 2 E_b finds no root;
+ S5 lambda at t = 10, 20 agrees with LR8/a1's fibre values (a1-fibre-10/20 data, F3) to 2e-78 relative;
+ S6 [EXACT] LR8/a1's exact corner series (e8-corner-series-*.m, 04634d3f.., 73720e36..) give (1 + rel)/(1 + c) - 1 equal to the certified exact
+    part through path order 8 (difference 0 as polynomials; even powers of r only); control: c + Q5/100 fails;
+ S7 [EXACT inspection of the certified records] no Q-degree-1 monomial in the exact part (statement (iv)); control: an added Q8 term is detected.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+5. t0 (the target 5 holds; information on lower t0, "nowrite" runs of the same frozen c1qi-b.wls)
+ t0 = 5: ALL CHECKS PASSED (above).  21/4, 11/2, 23/4, 6 are not needed (the statement for t0 = 5 implies it for every larger t0).
+ t0 = 4 (s0 = 135337/10^6; logs/c1qi-b-t4-info.log): 56 passed, 1 FAILED: B1 E4&E5, only through the design threshold |y1 - 1| < 1/10 of the
+   continuity clause: Ky1 s0^2 = 5.54587 x 0.0183161 = 0.10158 > 1/10 (all ten self-map inequalities hold with margin 0.4996; mathematically only
+   y1 != 0, x3 != 0, i.e. < 1, is needed).  Everything else passes: E_5(4) = 1.599e-4, E_4(4) = 1.472e-4.  Not pursued (not needed; the threshold
+   is NOT relaxed).
+ t0 = 3 (s0 = 55783/250000; logs/c1qi-b-t3-info.log): 14 passed, 3 FAILED: the same threshold for E4&E5 (|y1 - 1| bound larger), E_5(3) = 1.706e-3 > 10^-3
+   (design target), and the E5&E6 radius iteration breaks down (the bound of |ap| grows until 4/27 - (2/3) a0 - .. <= 0: no lower bound of |b_+|).
+ So these two corners are not the bottleneck for the global t0.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+6. NOT ESTABLISHED HERE (OPEN; for the assembly and later stages)
+ - H1 for i = 3: S_3 = w3 + R_3 by full expansion is c1-pre's Stanage task (LR8/a1 O1).  Until it runs, the enclosures are conditional on it
+   (the mod-p random-point check of c1qi-a A0 and S4/S5 are evidence only).  The other inputs H2-H5 are as in E7/E6 (LR8/a1 F0, Bourbaki).
+ - Step 5 (all roots): pairwise disjointness of the nine D_b(t), "each contains exactly one root", "all roots, simple": needs all nine labels,
+   deg D = 9, a_9 = -337500 and D(0; t) != 0 (the assembly).  Inputs from here: ell1 and E_b in the records, cbarS0 (|c| bound for t >= 5).
+   (The two sets of this report are disjoint from each other for t >= 5 by their real parts: Re(ell1_4 - ell1_5) = 2t - log(27/16) + O(cbar)
+   >= 10 - 0.53 - 0.04 > 9, minus E_4 + E_5 < 4e-5; by hand, not a check.)
+ - Step 6 (continuity of u_b in t, the lifts): needs Step 5.  Uniqueness of the fixed point in the polydisc is not proved (not needed).
+ - Labels and N_b (C2).  My labels are the table's (H5).
+ - Statement (ii) uses |Q7| = |Q6| = s^2 (the path); (i), (iii), (iv) except the certified |z_n| (path phases) hold for every Q with
+   |Q_k| <= s^{2 d_k}.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+7. RUN HISTORY (failed runs kept in logs/dev/; no check was weakened)
+ - c1qi-a run1 (logs/dev/c1qi-a-run1.log): 63 passed, 1 FAILED: the numerical cos sanity evaluated 0^0 at m = 0 (Power::indet) in the cos partial
+   sums; fixed in the library (k = 0 term written as 1; check added that the m = 0 enclosure is exactly {1, 1}).  The control of that run passed
+   for the wrong reason (the sanity failed for every input); after the fix the control (a shifted pi enclosure) is meaningful.  The cos range
+   was then widened to m <= 57 (x <= 3; term-decrease argument for k >= 1 stated and checked), the h coefficients moved into the library.
+ - c1qi-b pilot1 (nowrite, NMAX 4; logs/dev/c1qi-b-pilot1.log): E4&E5 passed; E5&E6 crashed: a Module local named Map shadowed the built-in
+   Map (my bug); the run then hit the 540 s HARD TIME LIMIT.  Local renamed.
+ - pilot2 (NMAX 4): B4 FAILED on |ap| < 1/100 (a0 = 1.711e-2), then an abort (hCoef undefined in c1qi-b: my bug, moved into the library).
+   The 1/100 threshold had been copied from E7 c1-quart's al'-bound; it is not a requirement of the proof here.  The requirement is 3|ap| < 1/3
+   (h converges for 3|ap| < 1; the root ordering of B5 needs e = 3 a0 < 1/3), so the condition was replaced by a0 < 1/9 BEFORE any run of record,
+   and the check text says so.  (This is a correction of an ill-chosen condition, not a weakening: every inequality the proof uses is checked.)
+ - pilot3 (NMAX 4): ALL CHECKS PASSED (50, 25/25), 74.5 s, 333 MB: E_b(5) = 4.86e-5, 1.415e-4.  pilot4 (NMAX 6): 81.4 s: 2.096e-5, 2.077e-5.
+   pilot5 (NMAX 8): 73.9 s: 2.044e-5, 1.855e-5.  NMAX = 8 chosen (the order-10 remainder contributes 1e-8 / 3.4e-8).
+ - c1qi-b final run 1 (logs/dev/c1qi-b-t5-run1.log): ALL CHECKS PASSED; then the record field rhoExactPart, the t1 != 0 check, nLev = 10 and a
+   clean failure path for the E5&E6 radius iteration were added; the run of record (logs/c1qi-b-t5.log) is from the frozen final code.
+   The information runs of run 1 (logs/dev/c1qi-b-t4-info-run1.log; t3-info-run1: E5&E6 iteration crash, 540 s limit) were repeated with the
+   final code (section 5).
+ - c1qi-b final run 2 (logs/dev/c1qi-b-t5-run2.log, ALL CHECKS PASSED, 51 = 26 + 25) was superseded only to give six more checks their own
+   controls (double-root and cubic-root inclusions, quadratic Rouche, t1 lower bound, the two size tests); the inequalities and all numbers are
+   unchanged; the run of record (logs/c1qi-b-t5.log, 57 = 26 + 31), the two information runs and c1qi-c were rerun on that frozen code.
+ - c1qi-c run1 (logs/dev/c1qi-c-run1.log): 4 FAILED in S5 only: my lookup of a1's fibre values used the wrong nesting (Missing); fixed
+   (results[t]["F3"][corner]).  run2 passed (59); run3 stopped on a syntax error of mine (the characters "*)" inside a comment closed it);
+   the final run (logs/c1qi-c.log) adds S7.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+8. INPUTS (read only; sha256)
+ P/work/route2e8/s0/lr/data/e8-levi-1..8.m: 9afc349f0624d80fe586c5bf4f26ed1968f008c524a84936ffe7032d73eba805, 4cd6d009abc4143835ddf7b4f41dc58dc4dc79cfbd3b9524446749bdb3f04707,
+   f28d8e189a2640ede54dff45b9e213516ae9da2763606775d0782687deab6b5a, f87586e3db6732733f0c684eae81b338a5b8ae9046eade1cb6199e21aeab15c0,
+   0c188f6c15069551cadd260b6dee7c4005a249dfea2757f347a3be5441f38930, 3eb2101cdb893f9bfb6d33b540f21230da2add709a3d3ec5e1ca8f1b1d09c9c7,
+   e791ad6ff8bed7598fa5a425a9ddefa7c834fe4b64cb39d58de6ed7f0ad793d2, 886e6e24a14db5aa55451c48bd449df256b10c036e04da22531cf5172ea0ebea (= LR8/a1's)
+ P/scripts/data/e8/e8-group-data.m 4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+ P/work/route2e8/lr8/a1/e8-corners.m 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896 (checked in c1qi-a A6)
+ Sanity only: P/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/data/e8-coef.m 6d98e6c668c6761d21fb77a3dff5fe8a29e399de6c943934b5247480f4ea7dd1;
+   LR8/a1/data/a1-fibre-10_o1-..-8.m 9e014b05.., a1-fibre-20_o1-..-8.m 6685336d.., e8-corner-series-*.m 04634d3f.., 73720e36.. (LR8/a1 REPORT 5).
+ Read for the method: E7C1/c1-quart (REPORT, c1q-lib.wl, c1q-a.wls, c1q-b.wls), E7C1/c1-a12 REPORT (path-phase bound of the leading
+   coefficient), E7C1/BRIEF.txt, LR8/a1 REPORT and a1-lib.wl, a1-corner-lib.wl (orbitRoot copied verbatim; the maps re-derived), LR8/BRIEF-LR8.txt.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+9. MEASURED COSTS (desktop, one kernel)
+ c1qi-b final (NMAX 8): 60.5 s, 333 MB (pilot at NMAX 4: 74.5 s, 333 MB; NMAX 6: 81.4 s; the cost is dominated by the orbit data and the controls,
+ not by NMAX).  c1qi-a 57 s (Levi identities mod p over 881760 weights: 7.6 s).  c1qi-c 209 s (12 fixed points at 80 digits with all weights:
+ ~205 s; the nine roots of D at three t from the 8 MB coefficient file: ~2 s).  All runs of this role: about 3100 kernel s (52 min), of which
+ 1080 s are the two development runs that hit the 540 s limit.  No Stanage task: everything fits locally.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+10. RE-RUNNING AND PACKAGING
+ From C1Q: bash "G:/My Drive/Projects/TypeECRC/work/e6i/run-wl-par.sh" 540 scripts/c1qi-a.wls > logs/c1qi-a.log 2>&1; the same with
+ "scripts/c1qi-b.wls 5" (writes data/; "5 nowrite" suppresses the files; a third argument sets NMAX, default 8) and then scripts/c1qi-c.wls (reads
+ data/).  The scripts locate their folder from First[$ScriptCommandLine]; c1qi-lib.wl reads P by the absolute path projDir = "G:/My Drive/Projects/
+ TypeECRC".  For packaging (CLAUDE.md rule 11) replace that line by the location block of work/README.md.  The scratch folder is temporary.

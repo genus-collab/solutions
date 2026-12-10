@@ -1,0 +1,30 @@
+BRIEF-LR8-FIX.txt -- lr8 FIX ROUND (agreed with the user on 15 Oct 2026 at check-in 1: "yep, go ahead").  Read together with BRIEF-LR8.txt
+(names, rules: all stay in force in full).  WF1 = workflow wf_898e4107-cbf: 11 agents, GO 81/81 (b1, b2, v-book), reviews RIGOROUS,
+0 CRITICAL, 0 MAJOR, 6 MINOR, 15 NOTE.
+
+THE FIXES (the six MINORs; read each finding in full at the cited report section, and the files it names)
+ F1 (LR8/v-rev/REPORT.txt:191 ff, p1)  p1 cites the certified sheet lemma for Re > 1/4 and the C_* ratio bound on the clean rays' closed upper
+    half-disc, where the certificate gives only the Rouche part (a).  Fix p1's REPORT (and any note) to derive the needed bound by hand from
+    rho0 <= |Lambda_B|/5, as pl's notes do (Re > 1.4), cite the exact check (v-rev ran it; port it into p1/scripts with a control as a check of
+    record), and restate what the certificate does give there.
+ F2 (v-rev :202 ff, a1)  The A1e overlap test: state the genericity hypothesis and the coefficient-correction step that are not argued; prove
+    the rates identically in the coefficients wherever feasible (v-rev did five levels symbolically; try the quintic E4&E5/E5&E6 cases at 201.5
+    and 203 with a longer per-case limit, <= 540 s per run); where not feasible, say exactly what the narrow 201->203 overlap rests on.
+ F3 (v-rev :210 ff, a1)  Replace the two controls that are arithmetic constants (a1-levi L0, a1-table T3) by controls that run the check's
+    code on altered input and fail for the stated reason; rerun the two scripts as runs of record.
+ F4 (v-rev :213 ff, a4d)  a4d's NUM logs print ALL CHECKS PASSED with 0 checks (a4d-crit, a4d-p7c, a4d-scan): make them print an explicit
+    "NUM EXPLORATION, no checks" verdict (or real checks with controls) and rerun; never leave a PASS verdict with 0 checks.
+ M1 (LR8/v-book/REPORT.txt:277 ff, b1)  (S4): state the start wedge with its radius (local), in b1's REPORT and in the (S1)-(S5) lists for C3
+    (b1/data/b1-skeleton.txt or the file that carries them).
+ M2 (v-book :284 ff, b2)  b2's control "U-turn gaps exchanged" also swaps the pass gaps: split it into two controls (U-turn gaps only; pass gaps
+    only), each detected, and rerun b2's book script as the run of record.
+
+HOW
+ - Keep every original: before changing a file in LR8/<role>/, copy it to LR8/<role>/r1/<same relative path>.  Superseded logs move to
+   LR8/<role>/r1/logs/.  Write a DIFF file per changed script or report: LR8/fix/DIFF-<role>-<file>-r1-r2.txt.
+ - Only the six fixes: no other change to any check; never weaken a check.  A rerun must reproduce every mathematical output of the run it
+   replaces (compare data files field by field; only time stamps and timings may differ) -- say so explicitly.
+ - Report LR8/fix/fix-REPORT.txt: per fix, what changed, the new script/log sha256s, check/control counts, the comparison with r1.
+ - Verifier: works in LR8/fix-verify/; checks each fix applied exactly as stated, reruns the changed scripts from byte copies (one kernel,
+   <= 540 s), confirms the new controls fail for their stated reasons, that outputs are unchanged, and that no new error is introduced.
+   Report LR8/fix-verify/verify-REPORT.txt; RIGOROUS only with no CRITICAL or MAJOR (and say whether any MINOR remains).

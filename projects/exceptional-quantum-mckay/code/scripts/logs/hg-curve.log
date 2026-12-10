@@ -1,0 +1,41 @@
+[tc-launch] running hg-curve.wls with args {} under a hard limit of 1200 s
+[hg] root G:/My Drive/Projects/TypeECRC   out G:/My Drive/Projects/TypeECRC/scripts/out/hg
+hg-curve.wls   Fri 23 Oct 2026 17:00:09
+
+=== S1  the curve-block equation is the hypergeometric equation of the plateau integral   [t = 1. s]
+PASS  S1a the curve-block equation (A, B of hg-lrc L1) times (1-Q)/(Q z^2) equals Q(1-Q) f'' + (1 - Q + 2 hbar Q) f' - hbar^2 f, the hypergeometric equation with a = b = -hbar, c = -2 hbar in x = 1 - Q (symbolic f)
+PASS  S1b K_{C+} = Gamma(-hbar)^2/Gamma(-2hbar) 2F1(-hbar,-hbar;-2hbar;1-Q) solves it (symbolic)
+PASS  S1c F = 2F1(-hbar,-hbar;1;Q) = Sum_k ((-hbar)_k/k!)^2 Q^k solves it (symbolic), so K_{C-} = K_{C+} + 2 pi i F does
+PASS  S1d the same for F as a series: the equation holds to order Q^12 with the explicit coefficients ((-hbar)_k/k!)^2
+  (the hypergeometric form of K_{C+} is lem:E6Iplateau(a); its Q -> 0 limit x_3 - 2 H_{-1-hbar} is the plateau column of A^{-1}_pred)
+PASS  CONTROL: with A doubled the equation is no longer hypergeometric with these parameters (K_{C+} fails it)
+
+=== S2  the saddles of the Euler integral and the canonical coordinates   [t = 1.5 s]
+PASS  S2a the saddles are u = 1/(1 - s) and 1/(1 + s)
+PASS  S2b phi(1/(1 + s)) = 2 log(1 + s), phi(1/(1 - s)) = 2 log(1 - s) + i pi (the second saddle lies on the other sheet of the log)
+PASS  S2c hence e^{hbar phi} = e^{u_+-/z} with u_+- = 4 nu log(1 +- s) (times a phase): the canonical coordinates of hg-lrc L2
+PASS  S2d phi'' at the saddles is +2(1 + s)^2/s at u = 1/(1 + s) (a minimum of phi on (0,1): the Laplace point for Re hbar < 0) and -2(1 - s)^2/s at u = 1/(1 - s); both nondegenerate for 0 < s < 1
+  phi''(1/(1+s)) = (2*(1 + s)^2)/s,  phi''(1/(1-s)) = (-2*(-1 + s)^2)/s
+PASS  CONTROL: a moved saddle (u = 1/(1 + 2s)) is not critical
+
+=== S3  Laplace expansions at the two saddles and the WKB recursion   [t = 1.6 s]
+  saddle 1/(1+s): c_0 = 2 + s^(-1) + s,  c_1 = ((1 + s)^2*(1 - 4*s + s^2))/(16*s^2),  c_2 = ((1 + s)^2*(3 - 4*s + 3*s^2)^2)/(512*s^3)
+  saddle 1/(1-s): c_0 = -((-1 + s)^2/s),  c_1 = ((-1 + s)^2*(1 + 4*s + s^2))/(16*s^2),  c_2 = -1/512*((-1 + s)^2*(3 + 4*s + 3*s^2)^2)/s^3
+PASS  S3a c_0 = g(u_s) = 1/(u_s(1 - u_s)) at both saddles: (1 + s)^2/s and -(1 - s)^2/s
+  alpha(s) = -phi'' at the saddles: (-2*(1 + s)^2)/s, (2*(-1 + s)^2)/s
+  residual (saddle +) to order h^-4: 0
+  residual (saddle -) to order h^-4: 0
+PASS  S3b the Laplace expansion at u = 1/(1+s), with its prefactor alpha(s)^-1/2, satisfies the curve-block equation order by order (residual 0 through order hbar^-4, which tests c_0..c_3)
+PASS  S3c the Laplace expansion at u = 1/(1-s) satisfies it as well
+PASS  S3d with c_0 alone the residual starts at order h^-2: the eikonal equation (order h^0, 4 nu^2 phi_s'^2 ... ) and the transport equation of alpha^-1/2 c_0 (order h^-1) hold
+PASS  S3e multiplying the expansion by the constant series 1 + kappa/h^2 (or 1 + kappa/h) leaves the residual zero through order hbar^-4: the formal solutions are fixed up to a constant series, the ambiguity that the exact integral removes
+PASS  CONTROL: a bare constant shift of c_2 alone is not a formal solution: the residual is nonzero at order h^-4 (the second-order part of the operator acting on the amplitude)
+PASS  CONTROL: c_2 perturbed by the s-dependent term s/100 at the saddle +: the residual is nonzero (at order h^-3, through the transport operator)
+PASS  CONTROL: the prefactor alpha(s)^-1/2 dropped: the residual is nonzero at order h^-1 (the s-dependence of the Gaussian width is part of the amplitude)
+  the two expansions are the Morse-theoretic solutions of the LR_C curve block, fixed to all orders by the exact integral;
+  their comparison with Givental's canonical solution (R_C = R_P1 D_(2nu - 2 omega_C), TypeDCRC prop:curve_block) is C5b, not done here.
+
+=== SUMMARY   [t = 19. s]
+  checks: 18 passed, 0 failed;  controls: 5 of 5 detected;  run time 19. s
+  messages: 0 {}
+ALL CHECKS PASSED

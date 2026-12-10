@@ -1,0 +1,93 @@
+[tc-launch] running c1qi-a.wls with args {} under a hard limit of 540 s
+c1qi-a.wls  Thu 15 Oct 2026 17:07:59
+
+=== A0  the input data (P/work/route2e8/s0/lr/data/e8-levi-*.m, the orbits)   [3.8 s]
+PASS  A0: R_i (W3 -> 1/Uu) is a polynomial in (a1, a2, b4, b3, b2, b1, g, Uu, Q1..Q8) with integer coefficients, i = 1..8
+PASS  A0: numbers of monomials of R_1..R_8 are 61, 1312, 12133, 3854, 944, 158, 15, 311 (= LR8/a1's Levi-form counts minus the grade-0 term; R_3: 12133 as LR8/a1 REPORT 6)
+PASS  A0: every monomial of every R_i contains Q3 to a positive power (and the base symbols, Uu with non-negative exponents: R_i is a polynomial)
+PASS  A0: the grade-0 parts are s = (a1, a2, w3, b4, b3, b2, b1, g)
+PASS  A0: orbit sizes 2160, 69120, 483840, 241920, 60480, 6720, 240, 17280 (total 881760); omega_i - omega >= 0 in root coordinates on every orbit (so sigma_i is a polynomial in Q)
+PASS  A0: in each orbit the exponent vectors omega_i - omega are pairwise distinct and exactly one is 0, so sigma_i - 1 has coefficients 1 and its s-poly on |Q_k| = s^(2 d_k) is the histogram of the orders 2 (omega_i - omega).d
+PASS  A0: d = (2,1,1,2,1,1,1,3) > 0 componentwise (so the order 2 (omega_i - omega).d vanishes only at omega = omega_i)
+PASS  A0: pr = 2147483629 is prime
+  S_i(Q, w) - (s_i + R_i) mod pr at a random point: {0, 0, 0, 0, 0, 0, 0, 0}   (10.4 s)
+PASS  A0: S_i(Q, w) (orbit sums of all 881760 weights) = s_i + R_i(base, 1/w3, Q) MODULO pr at a random point of F_pr (arm variables e, f, g of lr's conventions), i = 1..8 [data-integrity check, not a proof; the identity is LR8/a1 (i != 3) and c1-pre's Stanage task (i = 3)]
+PASS  CONTROL detected: A0: the same check with R_3 perturbed by Q3 Uu fails (for i = 3 only)
+
+=== A1  the frame on the quintic arm {4,5,6,7}   [54.1 s]
+PASS  A1: Cart . fw = 1 (alpha_j = sum_k Cart[j,k] omega_k) and the torus point with prescribed w_j = e^{<omega_j, X' - X>} exists (x' - x = Cart . log w)
+PASS  A1: the Dynkin diagram: chain 1-2-3-4-5-6-7 and node 8 on 3 (Cart off-diagonal -1 exactly at these edges)
+PASS  A1: with w4 = f1f2f3f4/(Q7^3 Q6^2 Q5), w5 = f1f2f3/(Q7^2 Q6), w6 = f1f2/Q7, w7 = f1, f5 = Q7^4 Q6^3 Q5^2 Q4 w3/(f1f2f3f4): e^{<a4,X'>} = f4/f5, e^{<a5,X'>} = f3/f4, e^{<a6,X'>} = f2/f3, e^{<a7,X'>} = f1/f2
+PASS  A1: the arm variables of these w's are the f's: w7 = f1, Q7 w6/w7 = f2, Q7 Q6 w5/w6 = f3, Q7 Q6 Q5 w4/w5 = f4, Q7 Q6 Q5 Q4 w3/w4 = f5 (lr's conventions)
+PASS  CONTROL detected: A1: the alpha_4 monomial without the factor 1/Q4 is not f4/f5
+PASS  A1: the roots f1..f5 have e_1 = b1, e_2 = Q7 b2, e_3 = Q7^2 Q6 b3, e_4 = Q7^3 Q6^2 Q5 b4 (lr's definitions of b_k) and e_5 = Q7^4 Q6^3 Q5^2 Q4 w3 (the product of the five f's of A1)
+PASS  A1: at mu = b1 v the quintic is b1^5 P(v), P = v^5 - v^4 + al2 v^3 - al3 v^2 + al4 v - bf, al2 = Q7 b2/b1^2, al3 = Q7^2 Q6 b3/b1^3, al4 = Q7^3 Q6^2 Q5 b4/b1^4, bf = Q4 Q5^2 Q6^3 Q7^4 w3/b1^5
+PASS  A1: with al2 = Q7 B2/B1^2, k6 := Q6 B3 B1/B2^2, k5 := Q5 B4 B2/B3^2: al3 = k6 al2^2 and al4 = k5 k6^2 al2^3
+PASS  CONTROL detected: A1: al4 = k5 k6 al2^3 (a wrong power of k6) fails
+
+=== A2  E4&E5: the wall map and the factorisation   [54.2 s]
+PASS  A2: bf = Q4 Q5^2 Q6^3 Q7^4 w3/B1^5 with 1/w3 = Q4 nu, nu = 4 B3/(B4^2 x3 y1^2), equals al2^4 k5^2 k6^3 x3 y1^2/4 = T3 p2 (al2, k5, k6 in terms of B, Q)
+PASS  CONTROL detected: A2: the same with nu = 4 B3/(B4 x3 y1^2) (a wrong power of B4) fails
+PASS  A2: P(v) - (v^3 - T1 v^2 + T2 v - T3)(v - p1/2)^2 = al2 (Fx2 - x2) v^3 - k6 al2^2 (Fx3 - x3) v^2 + k5 k6^2 al2^3 x3 (Fy1 - y1) v identically (bf = T3 p1^2/4); so at a fixed point (x2, x3, y1) = (Fx2, Fx3, Fy1) P = C(v) (v - p1/2)^2: a double root p1/2
+PASS  CONTROL detected: A2: with 1/4 replaced by 1/2 in Fy1 the factorisation identity fails
+PASS  A2: (orientation) the formal fixed point to first order in k5: x3 = 1 - k5 + .., y1 = 1 + (3/4) k5 + .., so nu = 4 B3/B4^2 (1 - k5/2 + ..)
+
+=== A3  E5&E6: the wall map, the factorisation and the A2 double root   [54.2 s]
+PASS  A3: bf = Q4 Q5^2 Q6^3 Q7^4 w3/B1^5 with 1/w3 = Q4 Q5^2 nu, nu = B2^2/(B3^3 p q^3 bep), equals al2^4 k6^3 p q^3 bep = D2 t3
+PASS  CONTROL detected: A3: the same with M_p = Q4 Q5 (a wrong power of Q5) fails
+PASS  A3: P(v) - (v^2 - D1 v + D2)(v^3 - t1 v^2 + t2 v - t3) = al2 (Fp - p) v^3 - k6 al2^2 p (Fq - q) v^2 + k6^2 al2^3 p q^2 (Fap - ap) v identically (bf = D2 t3); so at a fixed point P = quad * cub
+PASS  CONTROL detected: A3: with D1 = 1 + t1 (wrong sign) the factorisation identity fails
+PASS  A3: at v = t1 y: v^3 - t1 v^2 + t2 v - t3 = t1^3 (y^3 - y^2 + ap y - bep)
+PASS  A3: with s^2 = 1 - 3a and b_+(a) = (9a - 2 - 2 s^3)/27 = (1 - 3 s^2 - 2 s^3)/27: y^3 - y^2 + a y - b_+(a) = (y - (1+s)/3)^2 (y - (1-2s)/3) (identity in s)
+PASS  CONTROL detected: A3: with b_- = (1 - 3 s^2 + 2 s^3)/27 (the other branch) the double root is (1 - s)/3, not (1 + s)/3
+PASS  A3: (orientation) the formal fixed point to first order: p = 1 - k6 + .., q = 1 + k6 + .., ap = k5 + (4/27) k6 + ..; Fap at p = q = 1, ap = 0, bep = -4/27, D1 = 1 is k5 + (4/27) k6
+
+=== A4  b_+-(a), h(a) = 4 b_-(a)/a^2 and its tail bounds; the square root and Log bounds   [54.2 s]
+PASS  A4: disc_y(y^3 - y^2 + a y - b) = -(27 b^2 + (4 - 18 a) b - a^2 + 4 a^3)
+PASS  A4: b_-+ = (9a - 2 +- 2 (1 - 3a)^(3/2))/27 are the two roots in b
+PASS  A4: b_+ = -4/27 + (2/3) a - b_-
+PASS  A4: h(a) = 4 b_-(a)/a^2 = sum_{k>=2} hCoef[k] a^(k-2), hCoef[k] = (8/27)|binom(3/2,k)| 3^k: Taylor coefficients to order 30 agree
+PASS  A4: hCoef[2..5] = 1, 1/2, 9/16, 27/32
+PASS  A4: binom(3/2,k) (-1)^k > 0 for 2 <= k <= 60 (two positive factors 3/2, 1/2, then k - 2 negative ones; all k by the same count), so h has positive coefficients
+PASS  A4: binom(3/2,k+1)/binom(3/2,k) = (3/2 - k)/(k + 1) (symbolic identity in k) of modulus (k - 3/2)/(k + 1) < 1 for k >= 2: so hCoef[k+1] <= 3 hCoef[k], and for m >= 1, |a| < 1/3: |sum_{k>m} hCoef[k] a^(k-2)| <= hCoef[m+1] |a|^(m-1)/(1 - 3|a|)
+  (the identity binom(3/2,k+1) = binom(3/2,k) (3/2 - k)/(k + 1) holds for all k by the definition binom(x,k) = x(x-1)...(x-k+1)/k!; checked exactly for k = 2..200)
+PASS  A4: numerical sanity of the tail bound with m = 3, 4 at a = 1/100, 1/10, 3/10 (sampled, not a proof)
+PASS  CONTROL detected: A4: the other root b_- does not satisfy b(0) = -4/27 (b_-(0) = 0): the branch matters
+PASS  A4: the principal square root: for |x| < 1 and s = sqrt(1 - x) (principal, Re s > 0), s - 1 = -x/(1 + s) (identity), |1 + s| > 1, so |s - 1| <= |x| and 2 - |x| <= |1 + s| <= 2 + |x|
+PASS  A4: |Log(1 + z)| <= sum_k |z|^k/k <= |z|/(1 - |z|) for |z| < 1 (termwise 1/k <= 1)
+
+=== A5  the value identities den_b (rho_b - 1) = num_b   [54.2 s]
+PASS  A5 E4&E5: lambda = Q4 lambda_C = Q4 (sigma_3 - R_3) - 1/nu = Q4 (sigma_3 - R_3) - B4^2 x3 y1^2/(4 B3)
+PASS  A5 E4&E5: (rho - 1) B3 (1 + c) = (1/lambda*)(Q4 B3 (sigma_3 - R_3) - B4^2 x3 y1^2/4) - B3 (1 + c), lambda* = -1/4, c = -2 Q4 - Q5/2
+PASS  CONTROL detected: A5 E4&E5: with the wrong scale M = Q4 Q5 the identity fails
+PASS  CONTROL detected: A5 E4&E5: with lambda* = +1/4 the identity fails
+PASS  A5 E5&E6: lambda = Q4 Q5^2 lambda_C = Q4 Q5^2 (sigma_3 - R_3) - B3^3 p q^3 bep/B2^2
+PASS  A5 E5&E6: (rho - 1) B2^2 (1 + c) = (27/4)(Q4 Q5^2 B2^2 (sigma_3 - R_3) - B3^3 p q^3 bep) - B2^2 (1 + c), lambda* = 4/27, c = -3 Q5/2 - 2 Q6/3
+PASS  CONTROL detected: A5 E5&E6: with lambda* = -4/27 the identity fails
+
+=== A6  the corner data against LR8/a1/e8-corners.m (05571af1) and the brief's table   [54.2 s]
+  e8-corners.m sha256 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896
+PASS  A6: the corner table file is the archived one (sha256 05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896)
+  E4&E5: <|label -> 5, model -> A1, arm -> {4, 5, 6, 7}, varpi -> {10, 20, 30, 25, 18, 12, 6, 15}, varpiMinusOm3 -> {0, 0, 0, 1, 0, 0, 0, 0}, kappaOverKappaC -> Qv[4]^(-1), level -> 201, phaseOverPi -> -19/2, cornerArm -> f4 = f5, lambdaStar -> -1/4, logLambdaStarCanonical -> I*Pi - Log[4], c -> -2*Qv[4] - Qv[5]/2, g -> 2, remainderLead -> Qv[5]^2/16 - (Qv[5]*Qv[6])/2|>
+  E5&E6: <|label -> 4, model -> A2, arm -> {4, 5, 6, 7}, varpi -> {10, 20, 30, 25, 20, 12, 6, 15}, varpiMinusOm3 -> {0, 0, 0, 1, 2, 0, 0, 0}, kappaOverKappaC -> 1/(Qv[4]*Qv[5]^2), level -> 203, phaseOverPi -> -289/30, cornerArm -> f3 = f4, lambdaStar -> 4/27, logLambdaStarCanonical -> -Log[27/4], c -> (-3*Qv[5])/2 - (2*Qv[6])/3, g -> 2, remainderLead -> (3*Qv[5]^2)/16 + (5*Qv[5]*Qv[6])/6 + Qv[6]^2/27 - (2*Qv[6]*Qv[7])/3|>
+PASS  A6: omega_3 = (10, 20, 30, 24, 18, 12, 6, 15) in root coordinates; marks = (2,4,6,5,4,3,2,3)
+PASS  A6 E4&E5: label 5, model A1, arm {4,5,6,7}, cornerArm f4 = f5, varpi = omega_3 + alpha_4 (M_p = Q4; kappaOverKappaC = 1/Q4), level <varpi, d> = 201, phaseOverPi = -<varpi, marks>/60 = -19/2
+PASS  A6 E4&E5: lambda* = -1/4, log lambda*_can = -log 4 + i pi, c = -2 Q4 - Q5/2, g = 2, leading remainder Q5^2/16 - Q5 Q6/2
+PASS  A6 E5&E6: label 4, model A2, arm {4,5,6,7}, cornerArm f3 = f4, varpi = omega_3 + alpha_4 + 2 alpha_5 (M_p = Q4 Q5^2), level 203, phaseOverPi -289/30
+PASS  A6 E5&E6: lambda* = 4/27, log lambda*_can = log(4/27), c = -3 Q5/2 - 2 Q6/3, g = 2, leading remainder 3 Q5^2/16 + 5 Q5 Q6/6 + Q6^2/27 - 2 Q6 Q7/3
+PASS  A6: along the path Q_k = e^{pi i marks_k/60} s^(2 d_k): Q4 = e^{pi i/12} s^4, Q5 = e^{pi i/15} s^2, Q6 = e^{pi i/20} s^2, Q7 = e^{pi i/30} s^2; Q3 = e^{pi i/10} s^2 = r^2 with r = e^{pi i/20} s
+PASS  A6: the corner names of the brief and the label map of the table agree (cornerOfLabel 5 -> E4&E5, 4 -> E5&E6)
+PASS  CONTROL detected: A6: the E4&E5 level is not that of E2&E1 (200) or p8 (202): the A1 corners of nearby argument are separated by their levels
+
+=== A7  the constants: pi and cos(pi m/60)   [55.8 s]
+PASS  A7: Machin's identity (5 + i)^4 (239 - i) = 114244 (1 + i), i.e. 4 arctan(1/5) - arctan(1/239) = pi/4 (arguments; both factors in the right half plane, sum of arguments in (-pi, pi))
+PASS  A7: the arctan and cos series used are alternating with decreasing term moduli (x^-(2k+1)/(2k+1) for x = 5, 239: all k; x^(2k)/(2k)! for 0 <= x <= 3: ratio x^2/((2k+1)(2k+2)) <= 9/12 < 1 for k >= 1), so consecutive partial sums (from S_1 on) enclose the value
+PASS  A7: cos enclosure at x = 0 is exactly {1, 1} (the k = 0 term is written as 1)
+  pi in [3.1415926535897932384626433832795028841971489438089620913357`30., 3.1415926535897932384626433832795028841971693993715830412447`30.], width 2.342e-45
+PASS  A7: the certified pi enclosure has width < 10^-40 and lies in [3.14159, 3.1416] (exact rational comparison)
+PASS  A7: numerical sanity: N[Pi] lies in the enclosure, and cos(pi m/60) lies in its certified enclosure for m = 0..57 (sampled, not a proof)
+PASS  CONTROL detected: A7: the same sanity test detects a pi enclosure shifted by 10^-35
+
+=== SUMMARY   [57. s]
+  checks: 65 passed, 0 failed;  controls: 14 of 14 detected;  run time 57. s;  max memory 332.5 MB
+ALL CHECKS PASSED

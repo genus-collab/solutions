@@ -1,0 +1,324 @@
+REPORT v-book -- E8 LARGE RADIUS (STAGE 3), WORKFLOW lr8, PHASE 3: V-c (THIRD ENGINE) AND THE ATTACK ON STAGE B          (agent v-book, 15 Oct 2026)
+=====================================================================================================================================================
+Folder VB = SP/lr8/v-book (SP = <scratch>/scratchpad).
+Nothing was written under P or <user home>/tc-local.  The only project script run is the runner P/work/e6i/run-wl-par.sh, one kernel at a
+time, limit <= 540 s, foreground.  No plan mode, no Monitor, no SendMessage.  Kinds: HAND, EXACT, BALL (none here), NUM; OPEN.
+Notation as in BRIEF-LR8: h = 2/z, q = e^{i pi h}, Re h < 0.  Labels in R(q)'s column order = the tracker order 1, 2, 2', 3, 3', 4, 4', 5, 6, with
+the corners C+, p7, p1, E6&E7, p8, E5&E6, E2&E1, E4&E5, C- (a1).
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+0. VERDICT
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+RIGOROUS for what this role checks.  No CRITICAL and no MAJOR finding.  Two MINOR findings and four NOTEs (section 6).
+
+ (1) b1 and b2 give the same M(h), exactly, entry by entry (81 of 81).  Their C, c+, c-, W, R, eps and final roots also agree exactly.  Their
+     874 events agree one by one (type, corner, gap or lift, direction, root before, value, root after).
+ (2) A third engine, written here from the files without b1's or b2's code, gives the same rows and the same 874 events.  With these rows
+     R(q) M(h) = A^{-1}_pred(h) holds EXACTLY in all 81 entries, in four forms:
+     - as 81 Laurent identities;
+     - as 81 meromorphic entries, each simplified to 0;
+     - as rows equal to R^{-1} A^{-1}_pred;
+     - numerically at five h with 40 digits: deviation 0, and a control is detected.
+ (3) The attack.  The identity fails for each of the following wrong inputs:
+     - 63 single wrong rules or inputs;
+     - all 36 exchanges of two labels' rows;
+     - eps_b = -1 for any one label;
+     - q^2 added to any one of the 81 Laurent entries.
+     Trying to make GO pass on wrong input, I searched:
+     - every pair of two wrong rules (465 pairs);
+     - every bijective identification at the four handovers (576);
+     - every bottom chart of every corner (162);
+     - two-parameter families of A4 and A3 transport rules (375 + 300, each with two chart conventions).
+     The only wrong inputs that pass GO are relabellings that are conventions: cyclic renamings of p7's top labels, which is NOTE N1.  In
+     particular GO selects the identifications (I1)-(I4), the derived charts, the A4 drift and the A4 sheet map uniquely.
+ (4) The combinatorial inputs check out against the defdata and against the exact t -> oo limit:
+     - the skeleton is the same at all 281 samples in [6, 20];
+     - the exact limit, computed here from a1's exact data, gives the same events;
+     - all 582 limiting crossings are regular (smallest margin 23/1320 x 2 pi = 0.109 rad);
+     - all 221 non-hairpin bends are taut in the limit.
+     The C-turn partners, start wedges and far end are as b1 and b2 state.  Every input the bookkeeping uses appears in b1's and b2's
+     (S1)-(S5) lists for C3, with one wording to fix: the radius of the start wedge (MINOR M1).
+ These are checks of stage B.  The large-t type stays NUM until C3 certifies it, and the labels and N_b until C2.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+1. THE THIRD ENGINE (vb-lib.wl; how it differs from b1 and b2)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Written from the definitions and a2's file; b1-lib.wl and b2-lib.wl were not read before my results.  I read them afterwards only for finding M2.
+ - The one-form coefficients c_s of a root at a corner come from LinearSolve of the system
+       c_s - c_{s+1} = <gamma, beta_s>,  sum c = 0.
+   b1 used a FoldList closed form; b2 used a closed form.  At p7 the LinearSolve values equal a2's cA4 for all 120 roots.
+ - The transport of a passage is applied as a reduced word of simple reflections: a bubble sort of the slot permutation, with each adjacent
+   swap done as s_{beta_r} on the full root.  Each distinct transport is checked against the required coefficient vector.  b1 and b2 used
+   partial sums of c' - c.
+ - The A3 and A4 rules are taken by evaluating a2's stored expressions: PnExpr, relabelTopExpr, K and Kin.  A1 and A2 are transcribed from
+   a2's text.  All four are compared with a2's passRoot closed forms for all 120 positive roots in the gaps -6..25: 3840 cases per corner,
+   0 differ.
+ - The canonical charts are DERIVED mechanically from two inputs.  The first is the identification rule: t_k of A_m is v_{k+2} of A_{m+1}, and
+   for A1, v+ -> v2 and v- -> v3.  The second is the convention T = rho_0(B).  The result matches b1's recorded charts:
+       E6&E7  (v1, v4, v2, v3) / (t0, t3, t1, t2)
+       p7     (v1, v2, v5, v3, v4) / (t4, t0, t3, t1, t2)
+ - The events at a vertex are READ OFF the arc of the path around the obstacle, by the crossings of theta = pi/2 and 3 pi/2 in the order met
+   (E7 v-book's geometric reading).  They are compared with the side-flag rule at every sample.
+ - The skeleton is derived from the defdata's bend lists and ref table.  The lift offsets N_j are re-derived from the ref table.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+2. ESTABLISHED (statement -- kind -- where)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ E1 [EXACT] b1's and b2's deliverables agree.  Inputs: b1/e8-M.m 92263c06 and b2/e8-M.m 6daf941b.
+     - M(h): Together[M_b1 - M_b2] = 0 in all 81 entries.
+     - C (63 entries), c+, c-, W, R: equal.
+     - eps: +1 for all nine labels in both.
+     - Final roots: equal.
+     - Labels and columns: equal.
+     (vb-book S5)
+ E2 [EXACT] b1's and b2's event lists agree, and both agree with this engine's.  Inputs: b1-book.m a2415cd3, b2-book.m 9f9edb98.
+     - 874 events in all.  Per string: 8, 105, 108, 104, 108, 109, 110, 109, 113.
+     - Equal one by one in type, corner, gap or lift, direction, root before, value and root after.
+     - The only difference is b1's tag "Cturn(hairpin)" against "Cturn" (naming).
+     (vb-book S5; three controls: one altered M entry, one altered value, one altered root after)
+ E3 [EXACT] This engine's rows, eps and final roots.
+     - Rows = b1's = b2's (table C8).
+     - With eps = +1 every final root has alpha_3-coefficient dim(b), so eps_b = +1 for all nine.
+     - String 6 ends on the highest root (2,4,6,5,4,3,2,3).
+     - All entries are integer Laurent polynomials.
+     - c- = q^16 for label 6 only; R_6 = 2i q^16 is the only nonzero R entry.
+     (vb-book S4)
+ E4 [EXACT] R(q) M(h) = A^{-1}_pred(h) with this engine's rows.  Inputs: R = e8-s215.m 83a5311a, after the four O2 consumer checks;
+     A^{-1}_pred = e8lg-k2.m 75efd75d.
+     (i)   81 of 81 Laurent identities in Z[i][q^+-1] (63 point, 9 W, 9 R).
+     (ii)  81 of 81 meromorphic entries of R M - A^{-1}_pred simplify to 0, with q = e^{i pi h}, z = 2/h, the Gamma factors and H_{-1-h}.
+           The column factors G_p are built from e8lg-k2's tangent weights, and each equals a2's Gamma factor.
+     (iii) (C | W, R) = R^{-1} (LP^T | LW, LR), row by row.
+     (iv)  [NUM control] Deviation 0 at h = -1/50 - i, -3/10 + i/5, -37/100 + 81i/100, -123/100 - 2i/5 and -271/100 + 13i/10 (40 digits).
+           Exchanging the rows of 2 and 2' gives deviation 1; exchanging 4 and 4' breaks 32 Laurent entries.
+     AinvClosed has the stated column structure, exactly.  det R = -4 q^210.  R's rows are e8lg-k2's rays in order.  (vb-book S0, S6)
+ E5 [EXACT] Facts about the local rules as read from a2's file (vb-book S1, S2).
+     - Sheet sums vanish for A1..A4, n = -10..30.
+     - rho_n is bijective for n = -10..40.
+     - The exact relabelling periods are 2, 6, 12, 20 (A1, A2, A3, A4).
+     - P_{n+p} = q^{2p} P_n with sheet periods 2, 3, 4 (A2, A3, A4).
+     - The K and K^in Laurent factors are as stated (A4: q^4 - q^-4 and q^4 + q^2 + 1 + q^-2 + q^-4).
+     - Every slot map sigma_n is a permutation, and sigma_0 = id.
+     - Transport by reflections sends roots to roots, and down o up = id, for 240 roots x 41 gaps x 7 corners.
+ E6 [NUM + EXACT limit] The skeleton (vb-geom G1, G2; vb-book S3).
+     At all 281 ref samples in [6, 20]:
+     - the same events as at t = 10;
+     - the arc reading equals the side-flag reading;
+     - N = (0,8,7,7,7,8,7,7,7); the deviation from an integer is 3.0e-6, 2.0e-8, 1.4e-10 at the arm corners at t = 10, 15, 20, and 3.4e-4,
+       2.8e-5, 2.3e-6 at C;
+     - counts: 582 crossings, 54 U-turns, 119 passes, 56 C-turns (all counterclockwise, all at C+, 8 hairpins), 874 events;
+     - one C-level crossing, inside the start of T_6, and no other;
+     - every bend taut (min turn x side 0.00538, at the p1 passes);
+     - smallest crossing margin 0.1167 rad, at t = 20.
+     (S3) At every C-turn and every sample, the partner (9, k-7):
+     - lies at distance 4e^{-t/2} x [1.0000000017, 1.0020];
+     - lies in the direction -19 pi/20 + [4e-10, 5.1e-4];
+     - lies behind both legs (u_in >= 1.0000013, u_out <= -1.3e-6).
+     (S4) The starts:
+     - outward for 1, 2', 3', 4, 4', 5, 6 and inward for 2, 3;
+     - first-edge angles from the start ray lie in [0.0026, 0.114];
+     - no obstacle lies in the start wedge out to the nearest other corner level;
+     - at T_1 the partner lies behind the start (angle -2.984);
+     - at T_6 the partner lies at +0.157 (= pi/20) against a falling edge (angle -0.024..-0.007), so it is not swept.
+     (S5) The far end lies log 50 beyond every obstacle.
+     The exact limit, computed here from a1's exact levels, phases and log lambda* with the integer N:
+     - all 582 limiting crossings are regular; the limiting heights are exact rationals, none an integer;
+     - the smallest limiting margin is exactly 23/1320 of 2 pi (first edge of T_6 at E5&E6);
+     - the limit events equal the t = 10 events; the C-level crossing inside T_6's start becomes a point of the start;
+     - all 221 non-hairpin bends are taut, each decided by the leading coefficient in t;
+     - the partner direction is exactly arg(-r) = -19 pi/20.
+     Controls: an artificial lift jump of p1 at t = 13; a reversed side flag; a wrong limiting height (E5&E6 + pi).
+ E7 [EXACT] Non-vacuity: one rule or input altered at a time, 63 cases (vb-attack A1, A2).  The eps of each altered run is re-fixed by the
+     normalisation.  Each breaks R M = A^{-1}_pred; the number of failing entries out of 81 is given in brackets.
+     Gap parities, sheets and relabellings:
+       - A1 without the odd relabelling (65)
+       - A2 gap-0 relabelling (64), A2 gap-0 sheets (16)
+       - A3 gap-0 relabelling (64), A3 gap-0 sheets (8), A3 sheet map reversed (8)
+       - A4 gap-0 relabelling (64), A4 gap-0 sheets (8), A4 sheet map reversed (8), A4 drift sign (38), A4 without the drift (64),
+         A4 off by one (64), A4 P[v1] in the A3 form (9)
+     All passages:
+       - relabelling of the gap n+1 (59), one lift higher (55), opposite sign (63), no transport (65)
+     U-turns and passes:
+       - U-turn same gap (64), U-turn one lift higher (43), U-turn reverse order (64)
+       - pass on the other side (65)
+     Node turns:
+       - opposite sign (8), lift +1 (8), lift -1 (8), no s3 (64), s4 for s3 (64)
+     Starts:
+       - one lift higher (54), no lift relabelling (43)
+       - A4 inward start with the next lift's small label (8), A3 likewise (16)
+       - A4 K^in with the A3 factor (1)
+     Charts and identifications:
+       - p7 naive (65), I4 shifted (44)
+       - E6&E7 naive (54), I3 shifted (54)
+       - I2 signs exchanged (57), I1 signs exchanged (43)
+     Lift offsets (each corner N_j +- 1, 18 cases): 2 to 60 entries.
+     Start directions: each of the seven arm starts reversed: 2 to 16 entries.
+     Labels 1 and 6 exchanged at the node (K_C+ <-> K_C- in the starts): 3 entries.
+ E8 [EXACT] Swapped labels, signs and single entries (vb-attack A3).
+     - All 36 exchanges of two rows fail (8 to 40 entries).
+     - eps_b = -1 for any one label fails (8 to 24 entries).
+     - q^2 added to any one of the 81 Laurent entries (C, c+, c-) fails (1 to 6 entries).
+     So the comparison sees every entry.
+ E9 [EXACT] Symmetries, which must leave the rows unchanged; they do (vb-attack A4).
+     - Reading every U-turn with the gaps of its two passages exchanged: an involution around a simple critical value.
+     - Each of the seven top charts replaced by rho_1(B), with the next bottom chart induced, and all seven at once.
+ E10 [EXACT] Attempts to make GO pass on wrong input (vb-search).
+     ident:
+       - Of the 576 bijective identifications at the four handovers (I1: 2, I2: 2, I3: 6, I4: 24) exactly ONE passes: b1/b2's (I1)-(I4).
+       - Of the bottom charts of one corner (others true, next chart induced) only the derived one passes: p7 120, E6&E7 24, E5&E6 6, p1 6,
+         E4&E5 2, E2&E1 2, p8 2.
+     pairs:
+       - None of the 465 pairs of two wrong rules passes.
+       - Positive check: the runner reports a pass for the U-turn symmetry, so the search can see a pass.
+     famA4: rules v1 -> t_{Mod[4 + d n + e, 5]}, v_{j+2} -> t_{Mod[Mod[j + c n, 4] + d n + e, 5]}, sheets v_{Mod[j + s n, 4] + 2}, with
+       c, d in -2..2, e in Z/5 and s in -1..1 (every rule of this shape is bijective).
+       - 5 of 375 pass: (c, d, s) = (1, -1, 1) with e = 0..4.
+       - e = 0 is a2's rule.
+       - e = 1..4 are cyclic renamings of p7's top labels: the true rule read in another top-chart convention.  With the chart rebuilt from
+         the altered rho_0, their slot maps and values coincide with the truth for all gaps 0..39 (NOTE N1).
+     famA3: the same family at E6&E7 (e in Z/4).
+       - 2 of 300 pass: (1, -1, 1, 1) = a2's rule, and (-2, -1, 1, 1), which is the same rule because -2 = 1 mod 3.
+       - Here even the top naming is pinned: it feeds p7's bottom chart through (I4).
+ E11 [HAND, short] On reading E10.  GO is a necessary test of the bookkeeping, and E10 shows that it is a sharp one.  Within these families,
+     every element of the bookkeeping that is not a pure convention is fixed by the identity:
+     - the four identifications;
+     - every bottom chart;
+     - the A4 drift and the A4 sheet map;
+     - the A3 rule including its top naming.
+     This corroborates the HAND identifications (I1)-(I4) of b1/b2 exactly, but does not prove them.  Their certified form (chart regions,
+     |theta_p| small, the band at 203 -> 206, the 206 -> 210 handover) stays stage C/D, as b1/b2 state.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+3. TASK (4): THE COMBINATORIAL INPUTS AND THE C3 LIST
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Each input the bookkeeping uses, the check here, and where b1/b2 list it for C3:
+ - Bend lists and sides of the nine strings (no insert or release for t >= 6), and the tautness of every bend.
+   Here: G1, at every sample, plus the limit.  The arc reading equals the flag reading, so the side of EVERY bend matters.  This includes the
+   turning ones (E7 v MINOR-2); b1 lists "vertices and sides".  Listed: (S1).
+ - Lift interval (gap) of each of the 582 crossings, and their order along the edge (by level, automatic).
+   Here: G1 and G2; the limit is regular, smallest margin 0.109.  Listed: (S2).
+ - Vertex types (U-turn, pass, C-turn), local lifts, hairpins.
+   Here: G1 and G2.  Listed: (S1).
+ - No passage through the C level except inside T_6's start.
+   Here: G1.  Listed: (S2).
+ - C-turn partner outside the turn, at -19 pi/20.
+   Here: G1, plus the exact limit direction.  Listed: (S3).
+ - Start directions, start wedge, partner at the C starts.
+   Here: G1.  Listed: (S4); see MINOR M1 on the wedge radius.
+ - Far end above every obstacle; last vertex a pass at p7.
+   Here: G1.  Listed: (S5).
+ - Labels of the corners and N_b.
+   Here: N re-derived from the ref table and equal to a1's.  Listed: (S5) as a1's, NUM, certified in C2.
+I found no input outside these lists.  The gap conventions (A1/A3 against A2/A4), the local rules and the charts are not combinatorial
+inputs: they are HAND/EXACT (a2, b1/b2; E5 and E10 here).
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+4. MACHINE CHECKS
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Mathematica 13.0, through P/work/e6i/run-wl-par.sh, one kernel at a time.  Judged by the logs.  Final runs:
+  script (sha256)                                         log (sha256)                          checks  controls  kernel s  content
+  vb-book.wls   b184510b37bc706a574fd7d4848e749716ede1d2f439743eaeff2aef480ba2d0   vb-book.log   8e11d28c...    59      6/6       45.4      S0-S6: tasks (1), (2)
+  vb-attack.wls 885ab04f41b9efffcf8ab5cff1d5d00adc5a835930cfb3d820f9138532b0cbab   vb-attack.log e43879e3...    79      66/66     22.4      E7-E9
+  vb-search.wls cb77be857b81b9920079da6515d0018325b39740bbc2e5aa87f87e21d0e64ba2   ident  3c625cd0...  10      1/1      179.8      E10 ident
+                                                                                  pairs  f4dc966e...    3      (465 failing pairs)  116.6  E10 pairs
+                                                                                  famA4  faf377c3...    5      2/2      205.0      E10 famA4
+                                                                                  famA3  ef6c7e6d...    5      2/2      161.7      E10 famA3
+  vb-geom.wls   8582ad7aef14ac2d2495ceaa82bf23795f654c26b3a630c07179a66d70014e03   vb-geom.log   4ada5709...    20      3/3       34.4      E6, task (4)
+  Libraries: vb-lib.wl ee8fcfdef4025baa9d63708ef9b8ce9cc1462c5c505bf6a60e4a8cefc0a6c2e0 (engine), vb-common.wl 387c77f480e5f945d85218a828380d7822c828a8c838b7024b31455fd0733e8e
+  (inputs, hashes, the identity test).
+  Totals of the final runs: 181 checks, 0 FAIL, 80 of 80 controls detected, about 765 kernel s.  Every final log ends ALL CHECKS PASSED.
+  Development: vb-explore.wls, vb-explore2.wls and vb-prof.wls print the input structure and timings; they give no verdict.
+  Data (each carries a note field):
+    data/vb-book.m           19f4e306838bd69984dd35208aff8fc3b425a50b8a106e5e6aaddfe699abb1a2  rows, final roots, normalised events, N, counts, charts
+    data/vb-attack.m         e799907f670aca0db7c8aa012cb09b2b81015a8c9c43aca00bdd30733087b570  per alteration: failing entries, rows changed, dim check
+    data/vb-geom.m           c0ebd6b248898fbd0fac936182d73421f6a5d7f9b794cefbfe3b530ca16b565f  per-sample summary, the exact limit events
+    data/vb-search-ident.m   29ce14ddd3792fdfdc4fdfa04c1e2303dbee0b96b5d6968cea86b5579f33a826
+    data/vb-search-pairs.m   7231fd55ba8480f03b1477d2d6fa2034ea20506d18c37fe115576c98914ed029
+    data/vb-search-famA4.m   81c4fe8ed54bccbe3226483164bb502bc4aeafc83bd091123c239b2293d1941a
+    data/vb-search-famA3.m   dbaf85574a5388d9f78c8b02c1ad664ecf416967cbac071d3200bb3583852b0f
+INCIDENTS (failed runs kept as they were).  No check was weakened; each change is explained here and in a comment in the script.
+ - vb-book run 1 (logs/vb-book-run1.log, 4 FAIL).  Two bugs in my checks:
+   - zeroQ tested Expand[matrix] === 0, which is False for a zero matrix; it now tests every entry.
+   - b1's tag "Cturn(hairpin)" was not normalised to "Cturn".
+   After the fix the same data agree (run 2, logs/vb-book-run2.log, 56/56).  The final run adds three comparison controls.
+ - vb-attack run 1 (logs/vb-attack-run1.log): 2 controls NOT detected, "start of string 1 / 6 read in the other direction".  The engine has
+   no inward start at C: K_C+- are the outward integrals over lambda*_+- [1, oo).  So these controls were vacuous by construction.  They were
+   replaced by the positive check that both C starts are outward; the reversal remains as a control for the seven arm starts.
+ - vb-search famA4 run 1 (logs/vb-search-famA4-run1.log): 1 FAIL.  The classification "same slot maps as the truth with the geometric
+   chart" rejected the four renamings e = 1..4.  They are the true rule in another top-chart convention: with the chart rebuilt from the
+   altered rho_0 their slot maps and values are those of the true rule for all gaps 0..39.  The check now requires "no passing rule that is
+   genuinely different, i.e. different under both charts".  The run-1 criterion is still printed, as information.
+ - vb-geom run 1 (logs/vb-geom-run1.log): 1 FAIL.  The wedge test counted obstacles out to the full length of the first edge.  It found one,
+   on T_6: p1's obstacle (3, 1), local lift 8, which the edge passes below (gap 7) while a horizontal ray would pass above it.  That obstacle
+   lies on a level CROSSED by the first edge, and its passage is an event of the edge.  (S4) concerns the start's local model, so the wedge
+   is now taken out to the nearest other corner level.  The long-wedge obstacles are listed and required to lie on crossed levels.  This
+   gave finding M1.
+ - vb-search ident and pairs were rerun with the final script; their run-1 logs gave the same results.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+5. INPUTS (read only; sha256 verified in vb-common.wl)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ P/cluster/e8-track-final/e8-track-survey/work/route2e8/cert8/tracker/data/e8-defdata.m   cf25a98763f63b085c9d7a9df43bdf903db0d0f27ab0b5aa4384d8722a8518a0
+ P/work/route2e8/o2/s215/data/e8-s215.m                                                83a5311a94052cc4d750bbe153c7c63e7610e29f492ed44adfa67fcdb8a5836a
+ P/work/route2e8/o2/s215/e8-s215.wls (hash only)                                       999da24dbbc6b1380ca66a1fa70baf83338b6bbd46ae50299115ae6ee5e37034
+ P/work/eki/data/e8lg-k2.m                                                             75efd75d0c87c94edefad320f3075e7e16192d63ad1601a652b5b133e57e801f
+ P/scripts/data/e8/e8-group-data.m                                                     4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550
+ SP/lr8/a1/e8-corners.m                                                                05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896
+ SP/lr8/a2/e8-corner-integrals.m                                                       50b7501377020c3383458885ccd3e29f33998bd8246ae508cb342065fb12d8f2
+ SP/lr8/p3/e8-JZ-leading.m (hash only)                                                 3f1f791a3864972c77c4b57f8305c9cbc29526a623df06932ecd42219c52554a
+ Under comparison: SP/lr8/b1/e8-M.m 92263c06..., b1/data/b1-book.m a2415cd3..., SP/lr8/b2/e8-M.m 6daf941b..., b2/data/b2-book.m 9f9edb98....
+ Read for the method: BRIEF-LR8.txt; S3S plan.txt, e7-lr-a.txt; P/work/route2e7/lr7/v/REPORT.txt, v-book.wl and v-book.wls (the E7 precedent of
+ this role); b1 and b2 REPORTs.  After my results, b1-lib.wl and b2-lib.wl were read only for M2.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+6. FINDINGS (severity)
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ CRITICAL: none.  MAJOR: none.
+ M1 MINOR (b1 (S4) wording, for drafting C3).  b1's (S4) says "the wedge between it [the first edge] and the horizontal ray of the start
+    contains no obstacle".  Read out to the first vertex, this is false for T_6.  The start is (9,1) at C-; the first edge runs to (2,0) at
+    p7.  p1's obstacle (3,1) at local lift 8 lies in that long wedge: at the p1 level the exact limiting heights are
+        edge 6.356 pi, horizontal ray 6.583 pi, obstacle 6.45 pi.
+    The edge passes in gap 7; a horizontal ray would pass in gap 8.  The statement is true, and is what the bookkeeping needs, for the wedge
+    out to the nearest other corner level: the start's local region.  There the only obstacles are other lifts of the start label and, at C,
+    the partner (checked at all 281 samples).  b2's wording is implicitly local.  Fix: state the radius in the C3 item (S4).
+ M2 MINOR (b2 B6, as E7 v MINOR-1).  b2's control "U-turn gaps exchanged" (uSwap; 64 entries) also swaps the gaps of the PASSES
+    (b2-lib.wl:148).  For U-turns alone the exchange is an exact symmetry, checked here (E9: 0 entries change), so the 64 failing entries come
+    from the passes.  The control therefore tests the pass rule, not the U-turn rule.  b1's description of the same control is accurate:
+    "arm U-turns and passes with the two gaps exchanged" (b1-lib.wl:167).  The U-turn rule itself is tested here by "same gap",
+    "one lift higher" and "reverse order" (64, 43, 64 entries).  No effect on M.
+ N1 NOTE.  GO does not test the absolute naming of p7's top labels in a2's A4 relabelling: any cyclic renaming e = 1..4 passes.  Those top
+    labels enter only through the final root's arm components, and eps reads only the alpha_3-coefficient.  This is exactly the top-chart
+    convention freedom of b1/b2 B5; the drift (d = -1) and the sheet map (c = s = 1) ARE pinned.  No string has an outward A4 start, so a2's
+    outward ends (t0, t4) are not used.
+ N2 NOTE.  b2's REPORT section 4 says "delta_1 = delta_6 = 0", and its T3 check covers the point columns only.  In the u = (1..1 | -1, 0)
+    form, delta_6 has the R component 2i q^16, as b1 states ("delta_6 = R_6 = 2i q^16").  Wording only; the tables agree (E1).
+ N3 NOTE.  The dim(b) test of the final roots alone misses many wrong rules (E7: "still holds" for 22 of the 63 alterations, e.g. the A2/A3/A4
+    sheets, the C-turn sign and lift, and three of the C- lift changes).  Some wrong rules break very few of the 81 entries:
+      - A4 K^in with the A3 factor: 1 entry;
+      - C- offset +- 1: 2 entries;
+      - three arm-start reversals: 2-3 entries.
+    GO detects all of them; it is the dim test that is weak.  This matters for any later stage that relies on dim(b) alone.
+ N4 NOTE.  E10 shows that GO is SHARP: it selects (I1)-(I4) and the derived charts uniquely.  This is a strong consistency check of b1/b2's
+    hand identifications, but GO is the test, not an independent proof of them (section 2, E11).
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+7. NOT ESTABLISHED HERE / OPEN
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ - C3: certify (S1)-(S5) for all t >= t0, with the S4 wedge radius stated (M1).  The tight margins are:
+     - the limiting crossing margin 0.109 rad (T_6, first edge, E5&E6);
+     - the turns ~ c/t at the p1 passes (0.0054 at t = 20);
+     - the partner projections (u_out = -1.3e-6 at the smallest; leg directions -> horizontal).
+   Here: NUM on [6, 20] plus the exact limit.
+ - C2: the labels and N_b (a1, NUM; re-derived here from the same ref table, so not independent).
+ - C/D: the certified identifications and charts (p7 has no chart; the 203 -> 206 band), and the analytic comparison T_b = V_b + small.
+   Hypotheses H-b and H-theta (a1/a2).
+ - CONDITIONAL: R = op's R is EXACT.  "R is the ray matrix R_E8" rests on lem:E8Inorm and PL(b).
+ - Not done (out of this role's scope, or deferred by D-6): thimbles at large t (E7 v's V-d), the A4 integrals by an independent quadrature,
+   and the plateau lemma.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+8. MEASURED COSTS
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ Final runs: about 765 kernel s.  All runs, including development and the failed runs: about 1600 kernel s, longest run 205 s.  Launcher
+ start-up adds about 60-100 s of wall time per run.  Most of the time goes to the searches: 0.15-0.3 s per full nine-string run once
+ vbCoef and vbPermuteRoot are memoised.  No Stanage task is needed.

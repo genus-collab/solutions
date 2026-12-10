@@ -1,0 +1,20 @@
+@@@ OLD s212-proj: PROJ = the package's data/project (its verbatim copy of cluster/e8-track-final, decision Q2; nothing else is read under PROJ)
+P="${PROJ:-G:/My Drive/Projects/TypeECRC}"
+@@@ NEW
+P="$(CDPATH= cd "$PKG_IROOT/data/project" && (pwd -W 2>/dev/null || pwd))"   # [pkg] pair s212-proj: F = PROJ/cluster/e8-track-final/e8-track-survey is the package's verbatim copy (Q2); the Windows form, as the original G:/... (the comparator checks that the driver log names this PROJ)
+@@@ END
+@@@ OLD s212-o2: O2 (the folder five levels above the driver in the O2 tree layout) = scripts/out/e8-iritani/route2e8/o2: the copy of F goes to O2/b-s212
+O2="$(CDPATH= cd "$D/../../../../.." && (pwd -W 2>/dev/null || pwd))"
+@@@ NEW
+mkdir -p "$PKG_OUT/route2e8/o2/b-s212"; O2="$(CDPATH= cd "$PKG_OUT/route2e8/o2" && (pwd -W 2>/dev/null || pwd))"   # [pkg] pair s212-o2: O2 = out/e8-iritani/route2e8/o2 (O2 README section 6 LAYOUT: X; step 2 makes X/b-s212)
+@@@ END
+@@@ OLD s212-paths: the runner (the project's, read only), screen.pl (the shipped s211-records member) and the driver's logs/ and data/ (in out/)
+RUN="$P/work/e6i/run-wl-par.sh"; SCREEN="$O2/inputs/s211rec/fix/s2/screen.pl"; LOGS="$D/logs"; DATA="$D/data"; LIM=540
+@@@ NEW
+RUN="$PKG_PROJECT/work/e6i/run-wl-par.sh"; SCREEN="$PKG_IROOT/data/route2e8/o2/inputs/s211rec/fix/s2/screen.pl"; LOGS="$PKG_OUT/route2e8/o2/s212/logs"; DATA="$PKG_OUT/route2e8/o2/s212/data"; LIM=540   # [pkg] pair s212-paths
+@@@ END
+@@@ OLD s212-manifest: the manifest hashes the ORIGINAL texts of the driver and of tamper.pl (their verbatim copies; the comparator pins them)
+  for r in s212-run.sh tamper.pl; do printf '%s  TCWork:route2e8/o2/s212/%s\n' "$(sha256sum "$D/$r" | cut -c1-64)" "$r"; done
+@@@ NEW
+  for r in s212-run.sh tamper.pl; do printf '%s  TCWork:route2e8/o2/s212/%s\n' "$(sha256sum "$PKG_IROOT/data/route2e8/o2/s212/$r" | cut -c1-64)" "$r"; done   # [pkg] pair s212-manifest: the verbatim copies
+@@@ END

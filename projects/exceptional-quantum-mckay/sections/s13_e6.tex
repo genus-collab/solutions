@@ -1,0 +1,1308 @@
+\section{The binary tetrahedral group: type \texorpdfstring{$E_6$}{E6}}\label{sec:E6}
+
+This section applies the framework of \Cref{sec:allorders} to $\cX = [\bbC^2/2T]$, where $2T\subset SU(2)$ is the
+binary tetrahedral group, and to the minimal resolution $Y\to\bbC^2/2T$, of type $E_6$. The outcome is as follows.
+The comparison in all degrees for $[\bbC^2/2T]$ is equivalent to forty-two identities between the $1$-jets of the
+amplitudes of seven exponential solutions and the series $F_c$ (\Cref{thm:E6allorders}); the canonical coordinates
+needed for this are produced from the structure constants alone (\Cref{lem:canonical}), with no mirror. Two
+symmetries of the resolution, proved for every finite subgroup of $SU(2)$ (\Cref{lem:twist}, \Cref{lem:outer}),
+reduce the twenty-eight $1$-jets along the classes of order $3$ and $6$ to four series (\Cref{prop:E6reduce}). The
+fourteen $1$-jets along $[-1]$ and $[4]$ are evaluated at all orders on the slice attached to the normal subgroup
+$Q_8$, which is the triality diagonal of the resolution of type $D_4$ (\Cref{thm:E6slice}). The four remaining series
+are evaluated through the Landau--Ginzburg mirror of \cite{brini2025dubrovin}: for two contours we prove the
+analytic statements that play the role of \Cref{assm:analytic} (\Cref{thm:E6analyticV}, \Cref{thm:E6analyticF}),
+and we prove the twisted-period property on them (\Cref{thm:tppE6}), from the Frobenius structure of
+\cite{MR1606165}, its Dubrovin duality with the quantum cohomology of $Y$ \cite{brini2025dubrovin}, and the shift
+property of twisted periods \cite{MR2070050}. Hence all forty-two identities hold at all orders, so that the comparison in
+all degrees holds for $[\bbC^2/2T]$ (\Cref{thm:E6main}), given the cited results. The status of every input is collected
+in \Cref{rmk:E6status}.
+
+Throughout this section $\lambda = 1$, $h = 2/z$ and $\varrho = -1/z$ as in \eqref{eq:varrho}. The characters of
+$2T$ take values in $\bbQ(\omega)$, $\omega := \re^{2\pi\ri/3}$, and series have complex coefficients: $\bbC[[\tau]]$
+and $\bbC((z))[[\tau]]$ replace $\bbQ[[\tau]]$ and $\bbQ((z))[[y]]$. The statements of \Cref{sec:allorders} quoted
+below hold, with the same proofs, over $\bbC$; \Cref{rmk:E6verbatim} lists which of them are used and which are
+specific to $2D_4$.
+
+\subsection{Definitions and conventions}\label{ssec:E6defs}
+
+\emph{The group.} Identify $SU(2)$ with the unit quaternions. Then $2T = Q_8\cup\{\tfrac12(\pm1\pm\ri\pm\mathrm j\pm
+\mathrm k)\}$, of order $24$, where $Q_8 = \{\pm1,\pm\ri,\pm\mathrm j,\pm\mathrm k\}$ is the group $2D_4$ of
+\Cref{sec:allorders}. Put $c_3 := \frac12(-1+\ri+\mathrm j+\mathrm k)$ and $c_6 := \frac12(1+\ri+\mathrm j+\mathrm k)$,
+so that $c_6^2 = c_3$, of orders $3$ and $6$. The seven conjugacy classes are always listed in the order
+\beq\label{eq:E6classes}
+\gamma_0,\dots,\gamma_6 \;=\; \{1\},\ \{-1\},\ [4],\ [3],\ [3'],\ [6],\ [6'],
+\eeq
+where $[4] = \{\pm\ri,\pm\mathrm j,\pm\mathrm k\}$, $[3]$ and $[3']$ contain $c_3$ and $c_3^{-1}$, and $[6]$ and $[6']$
+contain $c_6$ and $c_6^{-1}$. The class $[3]$ consists of the four elements $\frac12(-1\pm\ri\pm\mathrm j\pm\mathrm k)$
+with an even number of minus signs among $\ri,\mathrm j,\mathrm k$, and $[6]$ of the four elements
+$\frac12(1\pm\ri\pm\mathrm j\pm\mathrm k)$ with an even number of minus signs. The class sizes are $(1,1,6,4,4,4,4)$,
+the centraliser orders $(24,24,4,6,6,6,6)$ and the orders of the elements $(1,2,4,3,3,6,6)$. Inversion fixes
+$\gamma_0,\gamma_1,\gamma_2$ and exchanges $[3]\leftrightarrow[3']$ and $[6]\leftrightarrow[6']$; for a class $c$ we
+write $\bar c$ for the class of inverses. The normal subgroups of $2T$ are $1$, $\{\pm1\}$, $Q_8$ and $2T$, and the
+classes meeting $Q_8$ are $\gamma_0,\gamma_1,\gamma_2$.
+
+\emph{Characters.} The irreducible characters, labelled $1,1',1'',2,2',2'',3$, are
+\begin{center}\small
+\begin{tabular}{r|ccccccc}
+& $\{1\}$ & $\{-1\}$ & $[4]$ & $[3]$ & $[3']$ & $[6]$ & $[6']$\\
+\hline
+$\chi_1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$\\
+$\chi_{1'}$ & $1$ & $1$ & $1$ & $\omega$ & $\omega^2$ & $\omega^2$ & $\omega$\\
+$\chi_{1''}$ & $1$ & $1$ & $1$ & $\omega^2$ & $\omega$ & $\omega$ & $\omega^2$\\
+$\chi_2$ & $2$ & $-2$ & $0$ & $-1$ & $-1$ & $1$ & $1$\\
+$\chi_{2'}$ & $2$ & $-2$ & $0$ & $-\omega$ & $-\omega^2$ & $\omega^2$ & $\omega$\\
+$\chi_{2''}$ & $2$ & $-2$ & $0$ & $-\omega^2$ & $-\omega$ & $\omega$ & $\omega^2$\\
+$\chi_3$ & $3$ & $3$ & $-1$ & $0$ & $0$ & $0$ & $0$
+\end{tabular}
+\end{center}
+Here $\chi_{1'},\chi_{1''}$ factor through $2T/Q_8\cong\bbZ_3$; $V := \chi_2$ is the defining representation;
+$\chi_{2'} = \chi_2\chi_{1'}$, $\chi_{2''} = \chi_2\chi_{1''}$; and $\chi_3 = \chi_2^2-1$ is the character of the
+symmetric square of $V$. We write $d_\alpha$ for the degrees and $\chi(c) := \chi(\gamma_c)$.
+
+\emph{McKay data.} The McKay graph of $V$ is the affine Dynkin diagram of type $E_6$. Its nodes $E_1,\dots,E_6$, the
+simple roots $\alpha_1,\dots,\alpha_6$, carry the characters $1',2',3,2'',1'',2$: the nodes $E_1,\dots,E_5$ form a
+chain, $E_6$ is attached to $E_3$, and the trivial character is the affine node, attached to $E_6$. The marks are
+$n = (n_1,\dots,n_6) = (1,2,3,2,1,2)$, the degrees of these characters, so that the highest root is
+$\theta = \sum_kn_k\alpha_k$. Let $C$ be the Cartan matrix and $R^+$ the $36$ positive roots. For
+$\beta = \sum_kb_k\alpha_k$ put $m_\beta := \sum_kb_kn_k$; then $1\le m_\beta\le23$ for $\beta\in R^+$.
+
+\emph{Sectors, ages, and the series $F_c$.} The age fractions (\Cref{def:Fc}) are $(\tfrac12,\tfrac12)$ for $[-1]$,
+$(\tfrac14,\tfrac34)$ for $[4]$, $(\tfrac13,\tfrac23)$ for $[3]$ and $[3']$, and $(\tfrac16,\tfrac56)$ for $[6]$ and
+$[6']$; so $f_1+f_2 = 1$ in every twisted sector, and \Cref{lem:gammadelta} applies to every twisted sector of $2T$.
+The series $F_c$ of \eqref{eq:Fc} satisfy $F_{[3]} = F_{[3']}$ and $F_{[6]} = F_{[6']}$, and there are four distinct
+ones: $F_{[-1]}$ and $F_{[4]}$, which are the series $F_{[-1]}$ and $F_{[a]}$ of \Cref{rmk:gammadelta}(c), and
+\[
+F_{[3]} = \tfrac29+\tfrac{2z}{81}-\tfrac{14z^2}{2187}-\tfrac{34z^3}{19683}+\cdots,\qquad
+F_{[6]} = \tfrac5{36}+\tfrac{25z}{2592}-\tfrac{775z^2}{279936}-\tfrac{17375z^3}{40310784}+\cdots .
+\]
+
+\emph{The class algebra.} The state space is $\hhh = \bigoplus_{i=0}^6\bbC\,\unit_i$ with the pairing
+\eqref{eq:pairing}, which is \emph{not} diagonal: $\eta(\unit_{[3]},\unit_{[3']}) = \eta(\unit_{[6]},\unit_{[6']}) =
+\tfrac16$, and $\eta(\unit_i,\unit_i) = 1/|C(\gamma_i)|$ for $i = 0,1,2$. \Cref{lem:classalgebra} and its proof hold
+for every finite group. The central idempotents are
+$f_\alpha = \frac{d_\alpha}{24}\sum_{i}\overline{\chi_\alpha(\gamma_i)}\,\unit_i$, the complex conjugate replacing
+$\chi_\alpha$ in \eqref{eq:idempotents} because $\chi_\alpha(g^{-1}) = \overline{\chi_\alpha(g)}$, and
+\eqref{eq:sectortoidem} holds: $\unit_i = \sum_\alpha w^{(\alpha)}_if_\alpha$ with
+$w^{(\alpha)}_i = |\gamma_i|\chi_\alpha(\gamma_i)/d_\alpha$. In the order $([-1],[4],[3],[3'],[6],[6'])$,
+\beq\label{eq:E6w}
+\begin{aligned}
+w^{(1)} &= (1,6,4,4,4,4), & w^{(1')} &= (1,6,4\omega,4\omega^2,4\omega^2,4\omega), &
+w^{(1'')} &= (1,6,4\omega^2,4\omega,4\omega,4\omega^2),\\
+w^{(2)} &= (-1,0,-2,-2,2,2), & w^{(2')} &= (-1,0,-2\omega,-2\omega^2,2\omega^2,2\omega), &
+w^{(2'')} &= (-1,0,-2\omega^2,-2\omega,2\omega,2\omega^2),
+\end{aligned}
+\eeq
+$w^{(3)} = (1,-2,0,0,0,0)$, and $w^{(\alpha)}_0 = 1$. The $7\times7$ matrix $[\,\unit\,|\,w\,]$ has determinant of
+absolute value $110592 = 2^{12}\cdot27$. The group-theoretic data above are classical; all of them, including the
+determinant and the first coefficients of $F_{[3]}$ and $F_{[6]}$, are checked by machine
+(\Cref{rmk:E6verification}(a)).
+
+\emph{The dictionary and the structure constants.} As in \eqref{eq:Mdict}, $\tau_j = \sum_{k=1}^6M_{jk}x_k$ with
+$M_{jk} = \ri\,s_j\,\chi_k(\gamma_j)$, where $\chi_k$ is the character of the node $E_k$ and
+$(s_1,\dots,s_6) = (2,\sqrt2,\sqrt3,\sqrt3,1,1)$, $s_j = \sqrt{2-\chi_V(\gamma_j)}$; the Novikov variables are
+specialised to $q_k = \re^{2\pi\ri n_k/24}$, and the \emph{orbifold point} is $\tau = 0$. For $\beta\in R^+$ put
+$u_\beta := \sum_l(C\beta)_lx_l$, a linear form in $\tau$, $\ell_{\beta,g} := \partial u_\beta/\partial\tau_g$,
+$Q_\beta := q^\beta\re^{-u_\beta}$ with $q^\beta = \re^{2\pi\ri m_\beta/24}$, and $\Theta(Q) := (1+Q)/(1-Q)$. Transported
+to $\tau$, the structure constants \eqref{eq:cres} of the resolution of type $E_6$ (with $|G| = 24$) are, for twisted
+sectors $g,k,m$,
+\beq\label{eq:E6cres}
+C^m_{gk}(\tau) \;=\; \sum_{\beta\in R^+}\ell_{\beta,g}\,\ell_{\beta,k}\,(M\beta)_m\,\Theta\big(Q_\beta(\tau)\big),
+\qquad C^0_{gk} = 24\,\eta_{gk},\qquad C^\gamma_{0k} = \delta^\gamma_k ,
+\eeq
+the unit component by \Cref{lem:E6dict}(ii) below. They are exact functions of $\tau$ near $0$, since $1\le m_\beta\le23$.
+
+\emph{Conventions.} Throughout, $\tau_0 = 0$ and $\bbC[[\tau]] = \bbC[[\tau_1,\dots,\tau_6]]$, the coordinate $\tau_c$
+belonging to the sector $c$; the indices $g,k,l,m$ run over the six twisted sectors; $e_c$ is the coordinate vector of
+$\tau_c$ and $\partial_c = \partial/\partial\tau_c$. The quantum differential equation \eqref{eq:QDEtau}, the eikonal and
+transport systems \eqref{eq:eikonal} and \eqref{eq:transport}, the string equation $\partial_0\Phi = \Phi/z$, and
+\Cref{def:expsol} and \Cref{def:jet} are read with the six twisted sectors of $2T$ and the constants
+\eqref{eq:E6cres}. An identity holds \emph{in all degrees} when it holds in $\bbC((z))[[\tau]]$, and \emph{at all
+orders in $z$} when it holds in $\bbC[[z]]$ or $\bbC((z))$. $J^{\mathrm{OP}}$ is defined by \Cref{def:JOP} for this
+dictionary; writing $J^{\mathrm{OP}} = \sum_jJ_{(j)}z^j$, the recursion following \Cref{def:JOP} determines
+$J_{(j-1)}$ from $J_{(j)}$ and $J_{(j+1)}$ by integrating twice, starting from $J_{(1)} = \unit_0$ and
+$J_{(0)} = \sum_g\tau_g\unit_g$, so by induction $J_{(j)}$ has no terms of degree less than $1-j$ in $\tau$; hence the
+coefficient of $\tau^n$ in $J^{\mathrm{OP}}$ is a Laurent polynomial in $z$ with powers between $z^{1-|n|}$ and $z$, as
+in \Cref{rmk:yadic}(a).
+
+\emph{Local symbols.} The following symbols are local to this section, and unrelated to their uses in
+\Cref{sec:allorders} and in the notation table: $c_3$, $c_6$, $\omega$, $\bar c$, $u_\beta$, $\ell_{\beta,g}$, $Q_\beta$,
+$\Theta$, $\pi$, $w_\chi$, $\chi_\beta$, $\epsilon_\beta$, $\beta'$ (\Cref{lem:twist}); $\phi$, $\sigma$, $u$ in
+\Cref{lem:outer}; $\iota$, $E$, $\partial_E$, $\star'$, $J'^{\mathrm{OP}}$ (here for type $D_4$), $p_\beta$, $r_\beta$, $\nu_\beta$, $X_1$,
+$X_2$, $\zeta$, $Q_0$ (\Cref{ssec:E6slice}); $\Omega$,
+$\Omega_A$, $\Omega_B$, $\Omega_C$ (\Cref{lem:E6conetransfer}); $X$, $\xi$, $Y_i$, $Q$, $Q^{[1]}$, $P$, $\Lambda$,
+$p_a$, $p_b$, $p_c$, $\Lambda_A$, $\Lambda_B$, $\iota_c$, $R_\gamma$ (\Cref{ssec:E6curve}); $\Sigma$, $S$, $T$, $L$,
+$R_N$, $K_0$, $K_1$, $\beta$, $\gamma$, $\varsigma$, $\rho$, $u_c$, $\mathsf G$, $v$, $\kappa$, $\delta_1$, $\theta_0$,
+$\epsilon_1$, $a_k$, $E_N$, $q_b$, $q_c$, $b_k$, $b'_k$ (\Cref{thm:E6analyticV}, \Cref{thm:E6analyticF} and their proofs);
+$\mathsf e$, $\mathsf e_\sharp$, $\mathsf c$, $\mathcal M_{\rm AW}$, $e_{\rm AW}$, $E_{\rm AW}$, $\star_{\rm AW}$, $y^j$, $x_7$,
+$X'$, $\vartheta$, $\vartheta_\sharp$, $f_n$, $v_g$, $\varpi$, $\dot v_g$, $\mathsf H_{gk}$, $l_g$, $D$, $\mathcal R_{gk}$,
+$\Psi_{gk}$, $\mathcal E_{gk}$ (\Cref{ssec:E6main}); $\mathcal S_m$, $\mathrm{ht}$, $M_\lambda$, $\mathbf k$, $\mathsf B$, $\mathsf B_m$,
+$\mathcal V_m$, $i^*$ (\Cref{lem:E6mu3}).
+
+\subsection{What carries over from \texorpdfstring{\Cref{sec:allorders}}{Section 12}}\label{ssec:E6transfer}
+
+\begin{rmk}\label{rmk:E6verbatim}
+The following statements of \Cref{sec:allorders} and of the earlier sections hold for $[\bbC^2/2T]$ with the proofs
+given there, read with the seven sectors of $2T$ and over $\bbC$; none of these proofs uses a property of $2D_4$
+beyond those restated in \Cref{ssec:E6defs}.
+\ben
+\item[(a)] \Cref{lem:classalgebra}, \Cref{thm:jk}, \Cref{prop:Jfunction} (for $2T$,
+$\eta(f_\alpha,f_\beta) = \delta_{\alpha\beta}(d_\alpha/24)^2$), \Cref{lem:tangent}, \Cref{prop:birkhoff}, and
+\Cref{lem:JKcriterion}: these are stated there for $2D_4$ but are proved for an arbitrary finite group.
+\item[(b)] \Cref{rmk:QDEscope}, which uses only Tseng's theorem, \Cref{prop:birkhoff} and the invertibility of $M$.
+\item[(c)] \Cref{thm:compat}, which is stated for an arbitrary constant nondegenerate symmetric pairing; in step (4)
+of its proof the normalised idempotent frame exists over $\bbC[[\tau]]$.
+\item[(d)] \Cref{lem:gammadelta}, which uses only $f_1+f_2 = 1$, and \Cref{def:phialpha}, \eqref{eq:phijet},
+\Cref{def:expsol}, \Cref{def:jet} and \Cref{rmk:jetreason}.
+\een
+The following are specific to $2D_4$ and are not used: the mirror coordinates $y$ and the closed form of
+\Cref{prop:isum}; the superpotential $\mathsf W$ and everything built on it (\Cref{lem:cluster}, \Cref{def:branch},
+\Cref{lem:eikonal}, \Cref{lem:jet0}, \Cref{def:Alap}, \Cref{prop:Alap}, \Cref{thm:poles}, \Cref{ssec:period});
+\Cref{prop:triality}, \Cref{prop:lines}, \Cref{lem:m1line} and \Cref{lem:sliceA3}; and the proofs of
+\Cref{lem:mckaydict} and \Cref{prop:hypotheses}(ii), which use real characters, a diagonal pairing and
+\Cref{lem:eikonal}. \Cref{lem:E6dict}, \Cref{lem:canonical} and \Cref{prop:E6hyp} replace them.
+\end{rmk}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:E6dict}
+Let $G\subset SU(2)$ be finite, with the McKay labelling of the nodes by the nontrivial irreducible characters, and
+let $M$ and the pairing $\eta$ of \eqref{eq:pairing} be as above. Then, for nodes $k,m$ and twisted sectors $g,j$:
+\ben
+\item[(i)] $\sum_j|\gamma_j|\,(2-\chi_V(\gamma_j))\,\chi_k(\gamma_j)\,\overline{\chi_m(\gamma_j)} = |G|\,C_{km}$;
+\item[(ii)] $M^T\eta M = -C$, with $\eta$ restricted to the twisted sectors;
+\item[(iii)] $\ell_{\beta,g} = -\eta_{g\bar g}\,(M\beta)_{\bar g}$ for every root $\beta$; consequently the lowered
+constants $C_{gkl} := \sum_m\eta_{lm}C^m_{gk}$ equal
+$-\sum_{\beta\in R^+}\ell_{\beta,g}\ell_{\beta,k}\ell_{\beta,l}\,\Theta(Q_\beta)$.
+\een
+\end{lem}
+
+\begin{proof}
+(i) By orthogonality, $\sum_j|\gamma_j|\chi_k\overline{\chi_m} = |G|\delta_{km}$ and
+$\sum_j|\gamma_j|\chi_V\chi_k\overline{\chi_m} = |G|a_{km}$, with $a_{km}$ the multiplicity of $V_m$ in $V\otimes V_k$;
+and $2\delta-a$, restricted to the nodes, is $C$ by McKay. (ii) $\eta_{jj'}\ne0$ only for $j' = \bar j$, and
+$s_{\bar j} = s_j$, $\chi_k(\gamma_{\bar j}) = \overline{\chi_k(\gamma_j)}$. Hence
+$(M^T\eta M)_{km} = \sum_jM_{jk}\eta_{j\bar j}M_{\bar jm} = -\sum_js_j^2\chi_k(\gamma_j)\overline{\chi_m(\gamma_j)}/|C(\gamma_j)|$,
+which is $-C_{km}$ by (i), since $1/|C(\gamma_j)| = |\gamma_j|/|G|$; the untwisted sector drops out as $s_0 = 0$.
+(iii) $\ell_{\beta,g} = \big((C\beta)^TM^{-1}\big)_g$, and by (ii) $\eta M = -(M^{-1})^TC$, so
+$(\eta M\beta)_g = -\ell_{\beta,g}$; the left-hand side is $\eta_{g\bar g}(M\beta)_{\bar g}$. Lowering \eqref{eq:E6cres}
+with $\eta$ replaces $(M\beta)_m$ by $(\eta M\beta)_l = -\ell_{\beta,l}$.
+\end{proof}
+
+For $2D_4$, (i) and (ii) are \Cref{lem:mckaydict}(i) and (iii). For $2T$, (i) fails without the complex conjugate and
+(ii) fails for the diagonal pairing (\Cref{rmk:E6verification}).
+
+\begin{lem}[canonical coordinates]\genusstatus{AI-verified, awaiting human check}\label{lem:canonical}
+Let $C^\gamma_{\alpha\beta}(\tau)\in\bbC[[\tau]]$, $\alpha,\beta,\gamma = 0,\dots,n$, satisfy the hypotheses of
+\Cref{thm:compat}, and let $\psi_0,\dots,\psi_n$ be the distinct unital algebra homomorphisms from the algebra at
+$\tau = 0$ to $\bbC$. Then for each $a$ there is a unique $L_a\in\bbC[[\tau]]$ with $L_a(0) = 0$ which satisfies
+\eqref{eq:eikonal}, extended by $\partial_0L_a = 1$, and has $\partial_gL_a(0) = \psi_a(\partial_g)$ for every $g$.
+Every solution $L$ of \eqref{eq:eikonal} with $L(0) = 0$ is one of the $L_a$, and the $1$-forms $\rd L_a$, extended by
+$1$ in the unit direction, are exactly the unital $\bbC[[\tau]]$-algebra homomorphisms from the product to
+$\bbC[[\tau]]$.
+\end{lem}
+
+\begin{proof}
+\emph{(1) Idempotents.} Let $\mathcal A = \bbC[[\tau]]^{n+1}$ with the product; it is commutative, associative, unital
+and free of rank $n+1$. Choose $X = \sum_\gamma c_\gamma\partial_\gamma$ with the values $\psi_a(X)$ pairwise distinct.
+At $\tau = 0$ multiplication by $X$ is diagonalisable with eigenvalues $\psi_a(X)$, so its characteristic polynomial,
+which has coefficients in $\bbC[[\tau]]$, has simple roots at $\tau = 0$, and by the formal implicit function theorem it
+equals $\prod_a(t-t_a)$ with $t_a\in\bbC[[\tau]]$, $t_a(0) = \psi_a(X)$. By Cayley--Hamilton $\prod_a(X-t_a) = 0$ in
+$\mathcal A$, and since the $t_a-t_b$, $a\ne b$, are units, the Lagrange polynomials
+$e_a := \prod_{b\ne a}(X-t_b)/(t_a-t_b)$ are orthogonal idempotents with $\sum_ae_a = 1$. Each $e_a\mathcal A$ is free of
+rank one, as it is at $\tau = 0$, so $\mathcal A = \bigoplus_a\bbC[[\tau]]\,e_a$, and $Z\star e_a = u_a(Z)\,e_a$ defines
+unital homomorphisms $u_a\colon\mathcal A\to\bbC[[\tau]]$ reducing to $\psi_a$. A unital homomorphism to the domain
+$\bbC[[\tau]]$ sends each $e_a$ to $0$ or $1$, hence is one of the $u_a$.
+
+\emph{(2) Closedness.} Let $\Psi$ be the invertible matrix whose columns are the $e_a$ in the basis $\partial_\gamma$, let
+$(C_g)^\gamma_\delta = C^\gamma_{g\delta}$, and $E_g = \diag\l(u_a(\partial_g)\r)_a$, so that $C_g\Psi = \Psi E_g$.
+Potentiality gives $\partial_gC_k = \partial_kC_g$, since $\sum_\epsilon\eta_{\gamma\epsilon}\partial_gC^\epsilon_{k\delta}
+= \partial^4_{gk\delta\gamma}F$ and $\eta$ is constant and invertible. Conjugating by $\Psi$, with
+$\Omega_g := \Psi^{-1}\partial_g\Psi$,
+\[
+\partial_gE_k-\partial_kE_g+[\Omega_g,E_k]-[\Omega_k,E_g] \;=\; 0 .
+\]
+A commutator with a diagonal matrix has zero diagonal, so $\partial_g\l(u_a(\partial_k)\r) = \partial_k\l(u_a(\partial_g)\r)$
+for all $g,k$; in the unit direction $u_a(\partial_0) = 1$ and nothing depends on $\tau_0$.
+
+\emph{(3) Integration.} By the formal Poincar\'e lemma there is a unique $L_a$ with $L_a(0) = 0$ and
+$\partial_gL_a = u_a(\partial_g)$. Since $u_a$ is a unital homomorphism, $\rd L_a$ satisfies \eqref{eq:homo}, which
+together with $C^\gamma_{0k} = \delta^\gamma_k$ is \eqref{eq:eikonal}. Conversely, if $L$ solves \eqref{eq:eikonal}
+with $L(0) = 0$, then $\rd L$, extended by $1$, is a unital homomorphism by \eqref{eq:homo}, hence equals $u_a$ for
+the $a$ with $\psi_a(\partial_g) = \partial_gL(0)$, and $L = L_a$.
+\end{proof}
+
+For $2D_4$ the canonical coordinates were obtained from the mirror, in \Cref{lem:eikonal} and in
+\Cref{lem:jet0}. Here \Cref{lem:canonical} gives them from the structure constants alone, together with the
+description of the unital homomorphisms that is used in the proof of \Cref{thm:allorders}.
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:E6hyp}
+The constants \eqref{eq:E6cres} are commutative with unit $\partial_0$ and independent of $\tau_0$, and:
+\ben
+\item[(i)] \emph{(potentiality)} the lowered constants $C_{gkl}$ are totally symmetric and equal
+$\partial^3_{gkl}F$ for a single $F\in\bbC[[\tau]]$;
+\item[(ii)] \emph{(associativity)} the product is associative;
+\item[(iii)] \emph{(semisimplicity)} at $\tau = 0$ the unital homomorphisms to $\bbC$ are exactly the seven maps
+$\partial_c\mapsto w^{(\alpha)}_c$ of \eqref{eq:E6w}, and the algebra at $\tau = 0$ is the class algebra of $2T$,
+isomorphic to $\bbC^7$.
+\een
+Part (i) is proved, part (ii) is cited, and part (iii) is verified by machine.
+\end{prop}
+
+\begin{proof}
+(i) By \Cref{lem:E6dict}(iii), $C_{gkl} = -\sum_\beta\ell_{\beta,g}\ell_{\beta,k}\ell_{\beta,l}\,\Theta(Q_\beta)$ with
+constant $\ell_{\beta,g}$ and $\partial_mQ_\beta = -\ell_{\beta,m}Q_\beta$, so that
+$\partial_mC_{gkl} = \sum_\beta\ell_{\beta,g}\ell_{\beta,k}\ell_{\beta,l}\ell_{\beta,m}\,Q_\beta\Theta'(Q_\beta)$ is symmetric
+in all four indices; the components with a unit index are the constants $C_{gk0} = \eta_{gk}$. This is the argument
+of \Cref{prop:hypotheses}(i).
+(ii) \eqref{eq:cres} is the $\Gm$-equivariant quantum product of $Y$ \cite[Thm.~1]{MR2411404}, transported by the
+linear change of variables \eqref{eq:Mdict}, and a quantum product is associative (the WDVV equations). The proof of
+\Cref{prop:hypotheses}(ii) does not transfer, as it rests on \Cref{lem:eikonal}.
+(iii) The degree-zero eikonal system $u_gu_k = C^0_{gk}+\sum_mC^m_{gk}(0)\,u_m$ has exactly seven solutions, the vectors
+$w^{(\alpha)}$; this is an exact computation over $\bbQ(\re^{2\pi\ri/24})$ (\Cref{rmk:E6verification}). A solution,
+extended by $u_0 = 1$, is a unital homomorphism. The seven vectors together with the unit are linearly independent,
+so $Z\mapsto\l(u^{(\alpha)}(Z)\r)_\alpha$ is an algebra isomorphism onto $\bbC^7$ with the componentwise product, and the
+constants at $\tau = 0$ are determined by the $w^{(\alpha)}$; by \eqref{eq:sectortoidem} they are those of the class
+algebra.
+\end{proof}
+
+\begin{defn}[branches, amplitudes, and the comparison for $2T$]\label{def:E6branch}
+For an irreducible character $\alpha$ of $2T$, the \emph{canonical coordinate} $L_\alpha\in\bbC[[\tau]]$ is the series of
+\Cref{lem:canonical}, applied to \eqref{eq:E6cres} by \Cref{prop:E6hyp}, with $\partial_cL_\alpha(0) = w^{(\alpha)}_c$ for
+every twisted sector $c$; $\alpha$ is the \emph{branch}, $A_\alpha\in\bbC[[\tau]][[z]]$ with $A_\alpha(0;z) = 1$ its
+\emph{amplitude} (\Cref{def:expsol}), which exists and is unique by \Cref{thm:compat}(ii), and
+$\Phi_\alpha := \re^{L_\alpha/z}A_\alpha$. We write $L_V := L_2$ and $A_V := A_2$. The \emph{forty-two $1$-jets} are the
+series $\partial_cA_\alpha(0;z)\in\bbC[[z]]$ for the seven branches and the six twisted sectors. The \emph{comparison in
+all degrees} for $[\bbC^2/2T]$ is the statement $J^{\mathrm{OP}} = J^{\mathrm{tw}}$ componentwise in
+$\bbC((z))[[\tau]]$, where $J^{\mathrm{tw}}$ is given by \Cref{prop:birkhoff} with $\Delta$ of \eqref{eq:Deltafinal}
+for the seven sectors of $2T$. By \Cref{rmk:QDEscope} it is the genus-zero crepant resolution conjecture for
+$[\bbC^2/2T]$ in the form $\tilde c_{ab}^{\,c} = c_{ab}^{\,c}$; by the argument of \Cref{def:alldeg} it holds if and only if
+$[z^{-k}]\log(\varphi_\alpha/z) = 0$ for every $\alpha$ and every $k\ge2$, where
+$\varphi_\alpha = \sum_iw^{(\alpha)}_i\Delta_i(z)^{-1}J^i$ as in \eqref{eq:phialpha}.
+\end{defn}
+
+\begin{thm}\genusstatus{AI-verified, awaiting human check}\label{thm:E6allorders}
+The following are equivalent.
+\ben
+\item[(a)] The comparison in all degrees for $[\bbC^2/2T]$ holds (\Cref{def:E6branch}).
+\item[(b)] For every branch $\alpha$ and every twisted sector $c$,
+\beq\label{eq:E6onejet}
+\partial_cA_\alpha(0;z) \;=\; w^{(\alpha)}_c\,F_c(z) .
+\eeq
+\een
+\end{thm}
+
+\begin{proof}
+The proof of \Cref{thm:allorders} applies with the following replacements and no other change:
+\Cref{prop:E6hyp} for \Cref{prop:hypotheses}; \Cref{lem:canonical} for \Cref{lem:eikonal}, \Cref{lem:jet0} and the
+isomorphism $\Lambda$ of the proof of \Cref{prop:hypotheses}(ii), so that the unital homomorphisms from the product to
+$\bbC[[\tau]]$ are the seven $\rd L_\alpha$, each determined by its value at $0$; the independence of the seven $1$-jets
+$j^1\Phi_\alpha = \l(1,\ w^{(\alpha)}_c/z+\partial_cA_\alpha(0;z)\r)_c$, which follows from the invertibility of
+$[\,\unit\,|\,w\,]$; \eqref{eq:phijet}, which holds because $J^c = \tau_c+O(\tau^2)$ by \Cref{def:JOP}; and $\bbC$ in
+place of $\bbQ$.
+\end{proof}
+
+As in \Cref{rmk:jetreason}, \eqref{eq:E6onejet} is a system of forty-two identities in $\bbC[[z]]$.
+
+\subsection{Two symmetries of the resolution}\label{ssec:E6symm}
+
+For a one-dimensional character $\chi$ of a finite $G\subset SU(2)$ write $\chi_c := \chi(\gamma_c)$ and
+$(\bar\chi.\tau)_c := \overline{\chi_c}\,\tau_c$, and let $\alpha\otimes\chi$ denote the irreducible character
+$\chi_\alpha\chi$. The structure constants below are those of \eqref{eq:cres} for $G$, transported as in
+\eqref{eq:E6cres}.
+
+\begin{lem}[the twist]\genusstatus{AI-verified, awaiting human check}\label{lem:twist}
+Let $G\subset SU(2)$ be finite and $\chi$ a one-dimensional character of $G$. Then, identically in $\tau$, for twisted
+sectors $g,k,m$,
+\beq\label{eq:E6twist}
+C^m_{gk}(\bar\chi.\tau) \;=\; \chi_g\,\chi_k\,\overline{\chi_m}\;C^m_{gk}(\tau),\qquad
+C^0_{gk}(\bar\chi.\tau) = C^0_{gk} .
+\eeq
+\end{lem}
+
+\begin{proof}
+Let $\pi$ be the permutation of the irreducible characters with $\chi\chi_k = \chi_{\pi(k)}$, the trivial character
+being labelled $0$, with $n_0 = 1$. Tensoring with $\chi$ preserves degrees and commutes with tensoring by $V$, so $\pi$ is
+an automorphism of the affine McKay graph preserving the marks; it may move the node $0$. The affine root lattice
+modulo the null root $\alpha_0+\sum_kn_k\alpha_k$ is the finite root lattice, with $\alpha_0\mapsto-\theta$, and the
+Cartan form descends; since $\pi$ preserves the affine Cartan matrix and the null root, it induces an isometry $w_\chi$
+of the finite root lattice, $w_\chi(\alpha_k) = \alpha_{\pi(k)}$ if $\pi(k)\ne0$ and $w_\chi(\alpha_k) = -\theta$ if
+$\pi(k) = 0$. An isometry permutes the roots, so $w_\chi(\beta) = \epsilon_\beta\beta'$ with $\epsilon_\beta = \pm1$ and
+$\beta\mapsto\beta'$ a permutation of $R^+$.
+
+\emph{(1) Characters.} For $\beta = \sum_kb_k\alpha_k$ put $\chi_\beta := \sum_kb_k\chi_k$. On a nontrivial class
+$\gamma$ the regular character vanishes, $1+\sum_jn_j\chi_j(\gamma) = 0$, so $\chi_{-\theta}(\gamma) = 1 = \chi_0(\gamma)$,
+and therefore $\chi(\gamma)\chi_\beta(\gamma) = \chi_{w_\chi\beta}(\gamma)$ on every nontrivial class.
+
+\emph{(2) Marks.} Extend $m$ linearly; then $m_{-\theta} = -\sum_{j\ge1}n_j^2 = 1-|G|$, so
+$m_{w_\chi\alpha_k}\equiv n_{\pi(k)} = n_k$ modulo $|G|$, and $\epsilon_\beta m_{\beta'}\equiv m_\beta$; hence
+$q^\beta = (q^{\beta'})^{\epsilon_\beta}$.
+
+\emph{(3) Output factors.} $(M\beta)_m = \ri s_m\chi_\beta(\gamma_m)$, so by (1)
+$(M\beta)_m = \overline{\chi_m}\,\epsilon_\beta\,(M\beta')_m$. By \Cref{lem:E6dict}(iii),
+$\ell_{\beta,g} = -\eta_{g\bar g}(M\beta)_{\bar g} = \epsilon_\beta\,\chi_g\,\ell_{\beta',g}$, as
+$\overline{\chi(\bar g)} = \chi(g)$.
+
+\emph{(4) Exponentials.} Since $u_\beta(\tau) = \sum_g\ell_{\beta,g}\tau_g$, (3) gives
+$u_\beta(\bar\chi.\tau) = \epsilon_\beta u_{\beta'}(\tau)$, and with (2) $Q_\beta(\bar\chi.\tau) = Q_{\beta'}(\tau)^{\epsilon_\beta}$;
+as $\Theta(Q^{-1}) = -\Theta(Q)$, $\Theta(Q_\beta(\bar\chi.\tau)) = \epsilon_\beta\Theta(Q_{\beta'}(\tau))$.
+
+\emph{(5) Summation.} By (3) and (4) the $\beta$-term of $C^m_{gk}(\bar\chi.\tau)$ is $\chi_g\chi_k\overline{\chi_m}$ times
+the $\beta'$-term of $C^m_{gk}(\tau)$; summing over the permutation gives \eqref{eq:E6twist}. The unit component
+$|G|\eta_{gk}$ is nonzero only for $k = \bar g$, where $\chi_g\chi_{\bar g} = 1$.
+\end{proof}
+
+\begin{cor}\genusstatus{AI-verified, awaiting human check}\label{cor:twist}
+Let $\chi$ be one-dimensional. Then:
+\ben
+\item[(i)] $J^{\mathrm{OP}}_c(\bar\chi.\tau) = \overline{\chi_c}\,J^{\mathrm{OP}}_c(\tau)$ for every sector $c$;
+\item[(ii)] $L_{\alpha\otimes\bar\chi}(\tau) = L_\alpha(\bar\chi.\tau)$ and $A_{\alpha\otimes\bar\chi}(\tau) = A_\alpha(\bar\chi.\tau)$
+for every branch $\alpha$, so that, at all orders in $z$,
+$\partial_cA_{\alpha\otimes\bar\chi}(0;z) = \overline{\chi_c}\,\partial_cA_\alpha(0;z)$; and
+$w^{(\alpha\otimes\bar\chi)}_c = \overline{\chi_c}\,w^{(\alpha)}_c$;
+\item[(iii)] if $\alpha\otimes\chi = \alpha$, then $\partial_cA_\alpha(0;z) = 0$ for every $c$ with $\chi_c\ne1$.
+\een
+\end{cor}
+
+\begin{proof}
+If $\Phi$ solves \eqref{eq:QDEtau}, so does $\tilde\Phi(\tau) := \Phi(\bar\chi.\tau)$: since
+$\partial_g\tilde\Phi = \overline{\chi_g}\,(\partial_g\Phi)(\bar\chi.\tau)$, \Cref{lem:twist} gives
+$z\partial_g\partial_k\tilde\Phi = \overline{\chi_g\chi_k}\l[C^0_{gk}\Phi/z+\sum_mC^m_{gk}\partial_m\Phi\r](\bar\chi.\tau)
+= C^0_{gk}\tilde\Phi/z+\sum_mC^m_{gk}(\tau)\,\partial_m\tilde\Phi$. (i) The components $\chi_cJ^{\mathrm{OP}}_c(\bar\chi.\tau)$
+are solutions with the normalisation \eqref{eq:JOPnorm}, hence equal $J^{\mathrm{OP}}_c$. (ii) The same computation shows
+that $L_\alpha(\bar\chi.\tau)$ solves \eqref{eq:eikonal} and $A_\alpha(\bar\chi.\tau)$ solves \eqref{eq:transport} for
+it; the first derivatives at $0$ are $\overline{\chi_c}w^{(\alpha)}_c = |\gamma_c|\overline{\chi_c}\chi_\alpha(\gamma_c)/d_\alpha
+= w^{(\alpha\otimes\bar\chi)}_c$, so these are $L_{\alpha\otimes\bar\chi}$ and $A_{\alpha\otimes\bar\chi}$ by
+\Cref{lem:canonical} and \Cref{thm:compat}(ii). (iii) is (ii) with $\alpha\otimes\bar\chi = \alpha$.
+\end{proof}
+
+For $2T$, tensoring with $\chi_{1'}$ maps $1\mapsto1'\mapsto1''\mapsto1$ and $2\mapsto2'\mapsto2''\mapsto2$ and fixes $3$,
+and $\chi_{1'}$ takes the values $1,1,\omega,\omega^2,\omega^2,\omega$ on $[-1],[4],[3],[3'],[6],[6']$. By
+\Cref{cor:twist}, $\partial_cA_{\alpha\otimes1'}(0;z) = \chi_{1'}(c)\,\partial_cA_\alpha(0;z)$ and
+$\partial_cA_{\alpha\otimes1''}(0;z) = \chi_{1''}(c)\,\partial_cA_\alpha(0;z)$, and $\partial_cA_3(0;z) = 0$ for
+$c\in\{[3],[3'],[6],[6']\}$. For $2D_4$ and $\chi\in\{\chi_2,\chi_3,\chi_4\}$, \Cref{lem:twist} and \Cref{cor:twist}(ii)
+are the identity and the symmetry asserted in \Cref{lem:signinv}, whose proof in \Cref{sec:allorders} is a sketch.
+
+\begin{lem}[automorphisms preserving $V$]\genusstatus{AI-verified, awaiting human check}\label{lem:outer}
+Let $G\subset SU(2)$ be finite and $\phi$ an automorphism of $G$ with $\chi_V\circ\phi = \chi_V$. Let $\sigma$ act on
+classes by $\gamma\mapsto\phi(\gamma)$, on irreducible characters by $\chi_{\sigma k} := \chi_k\circ\phi^{-1}$, and on
+coordinates by $(\sigma.\tau)_{\sigma c} := \tau_c$. Then $\sigma$ fixes the trivial character and $V$, induces an
+automorphism of the Dynkin diagram preserving the marks, and, identically in $\tau$,
+\beq\label{eq:E6outer}
+C^{\sigma m}_{\sigma g,\sigma k}(\sigma.\tau) \;=\; C^m_{gk}(\tau),\qquad C^0_{\sigma g,\sigma k} = C^0_{gk} .
+\eeq
+\end{lem}
+
+\begin{proof}
+$\chi_{\sigma k}(\sigma\gamma) = \chi_k(\gamma)$, and $\chi_V\circ\phi^{-1} = \chi_V$, so the multiplicity of $V_{\sigma m}$
+in $V\otimes V_{\sigma k}$ equals that of $V_m$ in $V\otimes V_k$: $\sigma$ is an automorphism of the affine McKay graph
+fixing the trivial character, hence a diagram automorphism preserving $C$ and the marks, and it permutes $R^+$ with
+$m_{\sigma\beta} = m_\beta$. As $\phi$ preserves $\chi_V$, class sizes and inversion, $s_{\sigma j} = s_j$,
+$M_{\sigma j,\sigma k} = M_{jk}$ and $\eta_{\sigma g,\sigma k} = \eta_{gk}$. Hence $(M\sigma\beta)_{\sigma m} = (M\beta)_m$,
+$\ell_{\sigma\beta,\sigma g} = \ell_{\beta,g}$ by \Cref{lem:E6dict}(iii), $u_{\sigma\beta}(\sigma.\tau) = u_\beta(\tau)$ and
+$q^{\sigma\beta} = q^\beta$. Reindexing the sum by $\beta\mapsto\sigma\beta$ gives \eqref{eq:E6outer}.
+\end{proof}
+
+\begin{cor}\genusstatus{AI-verified, awaiting human check}\label{cor:outer}
+In the situation of \Cref{lem:outer}, $J^{\mathrm{OP}}_{\sigma c}(\sigma.\tau) = J^{\mathrm{OP}}_c(\tau)$,
+$L_{\sigma\alpha}(\sigma.\tau) = L_\alpha(\tau)$ and $A_{\sigma\alpha}(\sigma.\tau) = A_\alpha(\tau)$; hence
+$\partial_{\sigma c}A_{\sigma\alpha}(0;z) = \partial_cA_\alpha(0;z)$ at all orders, $w^{(\sigma\alpha)}_{\sigma c} = w^{(\alpha)}_c$
+and $F_{\sigma c} = F_c$.
+\end{cor}
+
+\begin{proof}
+As for \Cref{cor:twist}: $\Phi(\sigma.\tau)$ solves \eqref{eq:QDEtau} when $\Phi$ does, by \eqref{eq:E6outer}, and the
+normalisations correspond. $F_{\sigma c} = F_c$ because $\phi(g)$ and $g$ have the same eigenvalues on $V$.
+\end{proof}
+
+For $2T$ let $\phi$ be conjugation by $u := (1+\ri)/\sqrt2\in2O\setminus2T$, which normalises $2T$ and preserves traces.
+It fixes $\ri$ and maps $\mathrm j\mapsto\mathrm k\mapsto-\mathrm j$, so $c_3\mapsto\frac12(-1+\ri-\mathrm j+\mathrm k)\in[3']$
+and $c_6\mapsto\frac12(1+\ri-\mathrm j+\mathrm k)\in[6']$. Thus $\sigma$ acts on classes as inversion, on characters as
+complex conjugation ($1'\leftrightarrow1''$, $2'\leftrightarrow2''$, fixing $1,2,3$), and on the nodes as the flip
+$E_1\leftrightarrow E_5$, $E_2\leftrightarrow E_4$. For $2D_4$, the automorphisms induced by $2O$ permute
+$[a],[b],[ab]$ and preserve $\chi_V$, and \eqref{eq:E6outer} is the $S_3$-equivariance of \eqref{eq:cres} asserted in
+\Cref{prop:triality}(ii).
+
+\begin{prop}[reduction to four series]\genusstatus{AI-verified, awaiting human check}\label{prop:E6reduce}
+For $2T$, the identity \eqref{eq:E6onejet} holds for the branch $3$ in each of the four sectors $[3]$, $[3']$, $[6]$
+and $[6']$. The forty-two identities
+\eqref{eq:E6onejet} hold if and only if the fourteen with $c\in\{[-1],[4]\}$ hold and
+\beq\label{eq:E6four}
+\partial_{[3]}A_1 = 4F_{[3]},\qquad \partial_{[6]}A_1 = 4F_{[6]},\qquad
+\partial_{[3]}A_V = -2F_{[3]},\qquad \partial_{[6]}A_V = 2F_{[6]},
+\eeq
+all jets taken at $\tau = 0$.
+\end{prop}
+
+\begin{proof}
+Let the twist by $\chi_{1'}$ and $\sigma$ act on the twenty-eight pairs $(\alpha,c)$ with $c\in\{[3],[3'],[6],[6']\}$. By
+\Cref{cor:twist}(ii) and \Cref{cor:outer}, both sides of \eqref{eq:E6onejet} are multiplied by the same factor along an
+orbit, so the identity for one pair of an orbit implies it for the whole orbit. The orbits are
+$\{3\}\times\{[3],[3']\}$ and $\{3\}\times\{[6],[6']\}$, where both sides vanish by \Cref{cor:twist}(iii) and
+$w^{(3)}_c = 0$, and the four orbits $\{1,1',1''\}\times\{[3],[3']\}$, $\{1,1',1''\}\times\{[6],[6']\}$,
+$\{2,2',2''\}\times\{[3],[3']\}$, $\{2,2',2''\}\times\{[6],[6']\}$, of six pairs each, which contain the four pairs of
+\eqref{eq:E6four}; the targets there are $w^{(1)}_{[3]} = w^{(1)}_{[6]} = 4$, $w^{(2)}_{[3]} = -2$, $w^{(2)}_{[6]} = 2$.
+\end{proof}
+
+\begin{rmk}[an observation on $E_7$]\label{rmk:E6E7}
+\Cref{lem:sliceA3} and \Cref{lem:E6sliceD4} below have a common form: the slice attached to a normal subgroup
+$N\subset G$ is identified with the locus of the theory of $N$ fixed by the automorphisms induced by $G$ (inversion for
+$\bbZ_4\subset2D_4$, triality for $Q_8\subset2T$). No proper normal subgroup of $2T$ contains an element of order $3$ or
+$6$, so no slice of this kind contains the directions $[3]$ or $[6]$; the $\sigma$-fixed locus
+$\mathrm{Fix}(\sigma) = \{\tau_{[3']} = \tau_{[3]},\ \tau_{[6']} = \tau_{[6]}\}$ does. For $2T\subset2O$ the same form
+would identify $\mathrm{Fix}(\sigma)$ with the slice of the resolution of type $E_7$ on which the coordinates of the
+three classes of $2O$ not contained in $2T$ vanish. This has been compared only through total degree $4$: there
+$J^{\mathrm{OP}}$ of type $E_7$ on that slice equals $J^{\mathrm{OP}}$ of type $E_6$ on $\mathrm{Fix}(\sigma)$, with
+$\unit^{2O}_{[3]}\mapsto\unit_{[3]}+\unit_{[3']}$ and $\unit^{2O}_{[6]}\mapsto\unit_{[6]}+\unit_{[6']}$
+(\Cref{rmk:E6verification}). Nothing below uses it.
+\end{rmk}
+
+\subsection{The slice of \texorpdfstring{$Q_8$}{Q8} and the triality diagonal of \texorpdfstring{$D_4$}{D4}}\label{ssec:E6slice}
+
+The \emph{slice} of $2T$ is $\{\tau_{[3]} = \tau_{[3']} = \tau_{[6]} = \tau_{[6']} = 0\}$, with coordinates
+$(\tau_{-1},\tau_{[4]})$; its directions are $[-1]$ and $[4]$, the sectors of the classes meeting $Q_8$. The
+\emph{triality diagonal} of the resolution of type $D_4$ is $\{\tau_a = \tau_b = \tau_{ab}\}$ in the coordinates of
+\Cref{sec:allorders}. Put $E := \unit_{[a]}+\unit_{[b]}+\unit_{[ab]}$ and $\partial_E := \partial_a+\partial_b+\partial_{ab}$,
+and define
+\beq\label{eq:E6iota}
+\iota\colon\ \unit_0\mapsto\unit_0,\quad \unit_{[-1]}\mapsto\unit_{[-1]},\quad \unit_{[4]}\mapsto E,\qquad
+(\tau_{-1},\tau_{[4]})\mapsto(\tau_{-1},\tau_a,\tau_b,\tau_{ab}) = (\tau_{-1},\tau_{[4]},\tau_{[4]},\tau_{[4]}) .
+\eeq
+Under \Cref{lem:classalgebra}, $\iota$ is the inclusion of the class sums $K_{[-1]}$ and $K_{[4]} = K_{[a]}+K_{[b]}+K_{[ab]}$
+of $Q_8 = 2D_4$ into $\bbC[2T]$.
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:E6sliceD4}
+For $g,k\in\{[-1],[4]\}$ and every $(\tau_{-1},\tau_{[4]})$,
+\beq\label{eq:E6sliceD4}
+\iota\big(\unit_g\star\unit_k\big)\big|_{(\tau_{-1},\tau_{[4]},0,0,0,0)} \;=\;
+\iota(\unit_g)\star'\iota(\unit_k)\big|_{(\tau_{-1},\tau_{[4]},\tau_{[4]},\tau_{[4]})},
+\eeq
+where $\star$ is the product \eqref{eq:E6cres} of the resolution of type $E_6$ and $\star'$ the product of the resolution of
+type $D_4$ in the coordinates of \Cref{sec:allorders}. Both sides lie in the span of $\unit_0$, $\unit_{[-1]}$ and $E$, and
+\eqref{eq:E6sliceD4} is an identity of functions; in particular it holds in all degrees.
+\end{lem}
+
+\begin{proof}
+\emph{Spans.} On the slice $\bar\chi.\tau = \tau$ for $\chi = \chi_{1''}$, and $\chi_g = \chi_k = 1$, so by \Cref{lem:twist}
+$C^m_{gk} = \overline{\chi_m}\,C^m_{gk}$ there, which vanishes for $m\in\{[3],[3'],[6],[6']\}$. On the diagonal, $\iota(\unit_g)$
+and $\iota(\unit_k)$ are invariant under the permutations of $[a],[b],[ab]$, so by \Cref{lem:outer} for $2D_4$ their
+product has equal $[a]$-, $[b]$- and $[ab]$-components; we call this common value the $E$-component.
+
+\emph{Unit components.} They are $24\eta$ and $8\eta$: $1$ and $6$ on $\unit_{[-1]}$ and $\unit_{[4]}$, and $1$ and
+$8\,\eta(E,E) = 6$ on $\unit_{[-1]}$ and $E$, with no mixed term.
+
+\emph{Roots.} Put $X_1 := \re^{\ri\tau_{[4]}/2\sqrt2}$ and $X_2 := \re^{\ri\tau_{-1}/12}$. For each positive root
+$\beta$ of $E_6$ there are integers $p_\beta$ and $r_\beta$ such that
+\[
+\ell_{\beta,[4]} = \frac{\ri p_\beta}{2\sqrt2},\qquad \ell_{\beta,[-1]} = \frac{\ri r_\beta}{12},\qquad
+\nu_\beta := \Big(\frac{(M\beta)_{[-1]}}{2\ri},\ \frac{(M\beta)_{[4]}}{\ri\sqrt2}\Big)\in\bbZ^2 ,
+\]
+so that $Q_\beta = q^\beta X_1^{-p_\beta}X_2^{-r_\beta}$ on the slice. For each positive root $\beta$ of $D_4$ the same holds
+on the diagonal, with $\ell_{\beta,a}+\ell_{\beta,b}+\ell_{\beta,ab}$ in place of $\ell_{\beta,[4]}$ and with
+\[
+\nu_\beta := \Big(\frac{(M\beta)_{[-1]}}{2\ri},\ \frac{(M\beta)_{[a]}+(M\beta)_{[b]}+(M\beta)_{[ab]}}{3\ri\sqrt2}\Big) .
+\]
+The $[-1]$- and $[4]$-components of the term of $\beta$ in $C^m_{gk}$ (for $D_4$: its $[-1]$-component and the mean of its
+$[a]$-, $[b]$- and $[ab]$-components, which after summation over the roots is the $E$-component) are
+$\ell_{\beta,g}\ell_{\beta,k}\,\Theta(Q_\beta)$ times $2\ri\nu_{\beta,1}$ and $\ri\sqrt2\,\nu_{\beta,2}$, and the factor
+$\ell_{\beta,g}\ell_{\beta,k}$ is a quadratic form in $(p_\beta,r_\beta)$. Replacing $\beta$ by $-\beta$ changes
+$(p,r,q^\beta,\nu)$ into $(-p,-r,1/q^\beta,-\nu)$ and, by $\Theta(Q^{-1}) = -\Theta(Q)$, not the term; so each root may be
+normalised to $p>0$, or $p = 0\le r$. With $\zeta := \re^{2\pi\ri/24}$, the roots of $E_6$ (coefficients of
+$\alpha_1,\dots,\alpha_6$) and of $D_4$ (coefficients of $\alpha_1,\dots,\alpha_4$, central node first) fall into seven
+rows by $(p,r)$, the subscript being the exponent of $\zeta$ in the normalised $q^{\pm\beta}$:
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|>{\raggedright\arraybackslash}p{0.43\textwidth}|c|>{\raggedright\arraybackslash}p{0.2\textwidth}|c}
+$(p,r)$ & roots of $E_6$ & $\nu$ & roots of $D_4$ & $\nu$\\
+\hline
+$(0,0)$ & $001111_8$, $011110_8$, $111001_8$, $111100_8$, $112211_{16}$, $122111_{16}$ & $(0,0)$ & none & \\
+$(1,-3)$ & $001000_3$ & $(3,-1)$ & $0001_3$, $0010_3$, $0100_3$ & $(1,-\frac13)$\\
+$(1,3)$ & $011101_9$ & $(-3,-1)$ & $1001_9$, $1010_9$, $1100_9$ & $(-1,-\frac13)$\\
+$(2,0)$ & $012101_{12}$ & $(0,-2)$ & $1011_{12}$, $1101_{12}$, $1110_{12}$ & $(0,-\frac23)$\\
+$(0,2)$ & $000001_2$, $000100_2$, $010000_2$, $011111_{10}$, $111101_{10}$, $112111_{10}$, $001110_{18}$, $111000_{18}$,
+$122211_{18}$ & $(-2,0)$ & $1000_6$, with $(p,r) = (0,6)$ & $(-2,0)$\\
+$(1,-1)$ & $001001_5$, $001100_5$, $011000_5$, $012111_{13}$, $111111_{13}$, $112101_{13}$, $000110_{21}$, $110000_{21}$,
+$123211_{21}$ & $(1,-1)$ & $1111_{15}$, with $(p,r) = (3,-3)$ & $(1,-1)$\\
+$(1,1)$ & $001101_7$, $011001_7$, $011100_7$, $012211_{15}$, $111110_{15}$, $122101_{15}$, $000010_{23}$, $100000_{23}$,
+$123212_{23}$ & $(-1,-1)$ & $2111_{21}$, with $(p,r) = (3,3)$ & $(-1,-1)$
+\end{tabular}
+\end{center}
+In the row $(0,0)$, $\ell_{\beta,[-1]} = \ell_{\beta,[4]} = 0$ and the row contributes nothing. In each of the three rows
+with one root of $E_6$, that root and the three roots of $D_4$ have the same $(p,r)$ and the same $Q_\beta$, and the $\nu$
+of the root of $E_6$ is the sum of the three $\nu$ of $D_4$, so the contributions agree. In each of the three rows with nine
+roots, the roots of $E_6$ have a common $(p,r)$ and $\nu$, and their $Q_\beta$ are $Q_0$, $\omega Q_0$, $\omega^2Q_0$,
+three times each, where $Q_0 = \zeta^mX_1^{-p}X_2^{-r}$ for the smallest subscript $m$ (note $\zeta^8 = \omega$); the root of
+$D_4$ has $(3p,3r)$, the same $\nu$, and $Q = \zeta^{3m}X_1^{-3p}X_2^{-3r} = Q_0^3$, and its quadratic factor is nine times
+that of the row. Since
+\[
+\Theta(Q_0)+\Theta(\omega Q_0)+\Theta(\omega^2Q_0) \;=\; 3\,\Theta(Q_0^3),
+\]
+which follows from $\sum_{j=0}^2(1-\omega^jQ)^{-1} = 3(1-Q^3)^{-1}$, the nine roots contribute
+$3\cdot3\,\Theta(Q_0^3)$ times their common factor, which is the contribution of the root of $D_4$. So each row contributes
+equally to each component of \eqref{eq:E6sliceD4}.
+\end{proof}
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:E6sliceid}
+In $\bbC((z))[[\tau_{-1},\tau_{[4]}]]$,
+\beq\label{eq:E6sliceid}
+\iota\Big(J^{\mathrm{OP}}\big|_{(\tau_{-1},\tau_{[4]},0,0,0,0)}\Big) \;=\; J'^{\mathrm{OP}}\big|_{(\tau_{-1},\tau_{[4]},\tau_{[4]},\tau_{[4]})},
+\eeq
+where $J'^{\mathrm{OP}}$ is the series of \Cref{def:JOP} for $2D_4$. In particular the components of $J^{\mathrm{OP}}$ along
+$[3],[3'],[6],[6']$ vanish on the slice.
+\end{prop}
+
+\begin{proof}
+The vanishing is \Cref{cor:twist}(i) on the slice, where $\bar\chi.\tau = \tau$. By \Cref{cor:outer} for $2D_4$ the
+$[a]$-, $[b]$- and $[ab]$-components of $J'^{\mathrm{OP}}$ agree on the diagonal. By the spans in \Cref{lem:E6sliceD4},
+each component of $J^{\mathrm{OP}}$ on the slice, together with its derivatives $\partial_{[-1]}$ and $\partial_{[4]}$,
+satisfies a closed first-order linear system (step (1) of the proof of \Cref{thm:compat}), with initial data given by
+\eqref{eq:JOPnorm}; and each component of $J'^{\mathrm{OP}}$ on the diagonal, with $\partial_{[-1]}$ and $\partial_E$,
+satisfies the system built from the right-hand side of \eqref{eq:E6sliceD4}, with initial data $z\unit_0$,
+$\unit_{[-1]}$, $E$. By \Cref{lem:E6sliceD4} the two systems and the two sets of initial data correspond under $\iota$.
+\end{proof}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}\label{lem:E6conetransfer}
+Let $\Omega = \Omega_0\unit_0+\Omega_{-1}\unit_{[-1]}+\Omega_4\unit_{[4]}$, and put $\Omega_A := \Omega_0+\Omega_{-1}+6\Omega_4$,
+$\Omega_B := \Omega_0+\Omega_{-1}-2\Omega_4$ and $\Omega_C := \Omega_0-\Omega_{-1}$. The idempotent components of $\Omega$ for
+$2T$, in the order $1,1',1'',2,2',2'',3$, are $(\Omega_A,\Omega_A,\Omega_A,\Omega_C,\Omega_C,\Omega_C,\Omega_B)$, and those of
+$\iota(\Omega)$ for $2D_4$, in the order $\chi_1,\dots,\chi_5$, are $(\Omega_A,\Omega_B,\Omega_B,\Omega_B,\Omega_C)$. The sectors
+$\unit_{[-1]}$, $\unit_{[4]}$ of $2T$ have the age fractions of $\unit_{[-1]}$, $\unit_{[a]},\unit_{[b]},\unit_{[ab]}$ of $2D_4$,
+so $\Delta\circ\iota = \iota\circ\Delta$ on these vectors. Consequently a family of such vectors satisfies the criterion of
+\Cref{lem:JKcriterion} after $\Delta^{-1}$ if and only if its image under $\iota$ does.
+\end{lem}
+
+\begin{proof}
+The components are given by \eqref{eq:sectortoidem}, \eqref{eq:E6w} and \eqref{eq:wlist}. The criterion is a condition on
+each component separately, and the two lists contain the same three series.
+\end{proof}
+
+\begin{thm}[the fourteen slice jets]\genusstatus{AI-verified, awaiting human check}\label{thm:E6slice}
+On the slice, $\Delta^{-1}J^{\mathrm{OP}}$ lies on $\LL^{\mathrm{un}}$ in all degrees in $(\tau_{-1},\tau_{[4]})$, and for
+every branch $\alpha$, at all orders in $z$,
+\beq\label{eq:E6slicejets}
+\partial_{[-1]}A_\alpha(0;z) = w^{(\alpha)}_{[-1]}F_{[-1]}(z),\qquad \partial_{[4]}A_\alpha(0;z) = w^{(\alpha)}_{[4]}F_{[4]}(z) .
+\eeq
+The proof uses the comparison in all degrees for $[\bbC^2/2D_4]$ restricted to the triality diagonal. That comparison is
+\Cref{thm:allorders}(a), which holds by \Cref{thm:onereduce} and \Cref{thm:lastseries}; it is also a consequence of Hu's
+theorem \cite{MR3096798}.
+\end{thm}
+
+\begin{proof}
+\emph{(1) The cone.} By \Cref{thm:allorders}(a) each idempotent component of $\Delta^{-1}J'^{\mathrm{OP}}$ has the form
+\eqref{eq:JKform} with $t,h$ power series in $\tau$, and restriction to the diagonal preserves that form. By
+\Cref{prop:E6sliceid} and \Cref{lem:E6conetransfer}, the idempotent components of $\Delta^{-1}J^{\mathrm{OP}}$ on the slice
+are among them.
+
+\emph{(2) The slice system.} By the spans in \Cref{lem:E6sliceD4}, \eqref{eq:QDEtau} with $g,k\in\{[-1],[4]\}$ restricts
+to a closed system on the slice. Its constants are commutative with unit, associative (the product of slice vectors stays in
+their span), potential (the pairing does not pair $[-1]$ or $[4]$ with the other twisted sectors, so the lowered restricted
+constants are third derivatives of the restriction of $F$), and semisimple at $0$, with the three characters $(1,6)$,
+$(-1,0)$, $(1,-2)$ of $(w_{-1},w_{[4]})$. So \Cref{thm:compat} and \Cref{lem:canonical} apply to it. For every branch
+$\alpha$ the restriction of $\rd L_\alpha$ to the slice directions is a unital homomorphism of the restricted product; hence
+$L_\alpha$ restricted to the slice is the restricted canonical coordinate with first derivatives
+$(w^{(\alpha)}_{-1},w^{(\alpha)}_{[4]})$, and $A_\alpha$ restricted to the slice is its amplitude.
+
+\emph{(3) The jets.} Run the proof of \Cref{thm:lastseries}(ii) for the branch $\alpha$ and the slice system: by (1),
+$\varphi_\alpha$ restricted to the slice is $z\,\re^{t/z}h$ with $t(0) = 0$ and $h(0;z) = \Delta_0(z)^{-1}$; by step (3) of
+the proof of \Cref{thm:compat}, $\rd t$ is a unital homomorphism of the restricted product, whose value at $0$ is
+$(w^{(\alpha)}_{-1},w^{(\alpha)}_{[4]})$ by \eqref{eq:phijet}; so $t$ is the restriction of $L_\alpha$, and $\Delta_0h$ is the
+restriction of $A_\alpha$ by \Cref{thm:compat}(ii). Comparing the coefficients of $\tau_{-1}$ and $\tau_{[4]}$, as at the end of
+the proof of \Cref{thm:allorders}, gives \eqref{eq:E6slicejets}.
+\end{proof}
+
+\subsection{The Landau--Ginzburg curve, the contours and the periods}\label{ssec:E6curve}
+
+\emph{The curve.} Let $W(\omega_i)$ be the Weyl orbit of the fundamental weight $\omega_i$ of $E_6$, of size
+$27,216,720,216,27,72$ for $i = 1,\dots,6$. Let $\xi$ be defined by $\bra\alpha_k,\xi\ket = -2\pi\ri n_k/24$ and put
+$X := x+\xi$, with $x = \sum_kx_k\alpha_k$ and $x = M^{-1}\tau$, the pairing being the Cartan form; then
+$Q_\beta = \re^{-\bra\beta,X\ket}$. Put
+\beq\label{eq:E6Q}
+Y_i(\tau) := \sum_{\omega\in W(\omega_i)}\re^{\bra\omega,X\ket},\qquad
+Q(\mu;\tau) := \prod_{\omega\in W(\omega_1)}\l(\re^{\bra\omega,X\ket}-\mu\r),
+\eeq
+and let $Q^{[1]}(\mu;Y) = \sum_{k=0}^{21}c_k(Y)\mu^k$ be the polynomial of \cite{brini2025dubrovin} with
+\[
+\begin{aligned}
+&c_0 = 1,\quad c_1 = 0,\quad c_2 = -2Y_1,\quad c_3 = 3Y_6+20,\quad c_4 = Y_1^2-2Y_2-13Y_5,\quad
+c_5 = -(Y_1Y_6+9Y_1+Y_4),\\
+&c_6 = 2Y_3+12Y_1Y_5-21Y_6-150,\quad c_7 = 5Y_2-10Y_1^2-Y_1Y_4+24Y_5-Y_5Y_6,\\
+&c_8 = Y_1^2Y_5+3Y_1Y_6+26Y_1-13Y_5^2+Y_4-2Y_2Y_5,\quad c_9 = 6Y_1Y_5-Y_1^3+3Y_1Y_2-6Y_3+3Y_4Y_5+48Y_6+343,\\
+&c_{10} = 4Y_5-4Y_1^2-2Y_1Y_5^2-Y_1Y_4-3Y_2+3Y_5Y_6,\qquad c_{21-k}(Y) = -c_k(\bar Y)\ \ (0\le k\le10),
+\end{aligned}
+\]
+where $\bar Y := (Y_5,Y_4,Y_3,Y_2,Y_1,Y_6)$. The \emph{curve} is $P(\Lambda,\mu;\tau) = 0$, where
+\beq\label{eq:E6P}
+P := p_a\Lambda^2+p_b\Lambda+p_c,\qquad p_a := \mu^9(\mu^3-1)^3,\quad p_b := \mu^3\,Q^{[1]}(\mu;Y(\tau)),\quad p_c := Q(\mu;\tau).
+\eeq
+
+\begin{rmk}[the curve of \cite{brini2025dubrovin}]\label{rmk:E6curve}
+\ben
+\item[(a)] The mirror theorem of \cite{brini2025dubrovin} identifies the quantum cohomology of $Y$ with the Dubrovin dual of
+a Landau--Ginzburg model on the curve obtained from $Q$, written as a polynomial in the orbit sums $Y_i$, by the shift
+$Y_3\mapsto Y_3-\Lambda$ at the trivalent node (at $y_7 = 0$ in the notation there). The expansion printed there is
+$Q+\Lambda Q^{[1]}+\Lambda^2\mu^9(\mu^3-1)^3$, without the factor $\mu^3$ in the linear term. With that factor the shifted
+polynomial is exactly $P$, by \Cref{lem:E6mu3} below; without it, it is not.
+\item[(b)] Near $\tau = 0$ the function $\Lambda$ on the curve has $42$ critical points close to $\Lambda = \pm2$, six for
+each branch, and $2\log(\Lambda_\bullet(\tau)/\Lambda_\bullet(0))$ agrees with the canonical coordinates $L_\alpha$, known
+through degree $5$ in $\tau$, to $10^{-12}$ along three directions (\Cref{rmk:E6verification}). This is not used below.
+\een
+The results of this subsection and of \Cref{ssec:E6analytic} concern the explicit curve \eqref{eq:E6P}. The Dubrovin
+duality of \cite{brini2025dubrovin} enters only through \Cref{lem:E6shift}.
+\end{rmk}
+
+\begin{lem}[the shift at the trivalent node]\genusstatus{AI-verified, awaiting human check}\label{lem:E6mu3}
+The coefficients of $Q(\mu;\tau)$ are polynomials in $Y_1,\dots,Y_6$; write $Q(\mu;Y)$ for the resulting polynomial. Then, as
+identities of polynomials in $(\mu,Y_1,\dots,Y_6)$,
+\[
+\frac{\partial Q}{\partial Y_3} \;=\; -\mu^3Q^{[1]},\qquad \frac{\partial^2Q}{\partial Y_3^2} \;=\; 2\mu^9(\mu^3-1)^3,\qquad
+\frac{\partial^3Q}{\partial Y_3^3} \;=\; 0 .
+\]
+Consequently $Q(\mu;Y-\Lambda e_3) = P(\Lambda,\mu;Y)$, with $P$ as in \eqref{eq:E6P} and $e_3$ the third coordinate vector.
+\end{lem}
+
+\begin{proof}
+Write $Q = \sum_{j=0}^{27}(-\mu)^j\,\mathcal S_{27-j}$, where $\mathcal S_m$ is the $m$-th elementary symmetric function of the $27$
+values $\re^{\bra\omega,X\ket}$, $\omega\in W(\omega_1)$. Each $\mathcal S_m$ is a Weyl-invariant exponential polynomial, hence a
+polynomial in the orbit sums \cite[Ch.~VI, \S3, no.~4, Thm.~1]{B02}.
+
+\emph{A degree bound.} Let $\mathrm{ht}$ be the linear form with $\mathrm{ht}(\alpha_k) = 1$ for every $k$; then
+$\mathrm{ht}(\omega_i) = 8,15,21,15,8,11$ for $i = 1,\dots,6$. For a dominant weight $\lambda = \sum_ik_i\omega_i$ the monomial
+$Y^{\mathbf k} := \prod_iY_i^{k_i}$ is the orbit sum $M_\lambda$ of $\lambda$ plus an integer combination of orbit sums $M_\nu$ of dominant
+weights $\nu<\lambda$, and these have $\mathrm{ht}(\nu)<\mathrm{ht}(\lambda)$. By induction on the dominance order, a Weyl-invariant
+exponential polynomial all of whose weights have height at most $\mathsf B$ lies in the span of the monomials $Y^{\mathbf k}$ with
+$\sum_ik_i\,\mathrm{ht}(\omega_i)\le\mathsf B$. The weights of $\mathcal S_m$ are sums of $m$ distinct weights of $W(\omega_1)$, whose
+heights, with multiplicities, are $8$, $7$, $6$, $5$; $4$, $3$, $2$, $1$ twice each; $0$ three times; $-1$, $-2$, $-3$, $-4$ twice
+each; and $-5$, $-6$, $-7$, $-8$. So $\mathcal S_m$ lies in the span $\mathcal V_m$ of the
+monomials with $\sum_ik_i\,\mathrm{ht}(\omega_i)\le\mathsf B_m$, where $\mathsf B_m$ is the sum of the $m$ largest of these heights;
+for $m = 0,\dots,13$ the dimensions of $\mathcal V_m$ are $1,3,6,12,23,33,50,61,86,98,109,121,134,134$.
+
+\emph{The coefficients $\mathcal S_m$, $m\le13$.} We evaluate $\mathcal S_m$ and a basis of $\mathcal V_m$ exactly at $174$ points of the
+torus with rational coordinates $\re^{\bra\omega_i,X\ket}$. For each $m$ the matrix of values of the basis has full column rank modulo
+a prime $p$ near $10^{18}$ (its entries are rational numbers with denominators prime to $p$), hence over $\bbQ$; so an element of
+$\mathcal V_m$ is determined by its values at these points. The unique element of $\mathcal V_m$ with the values of $\mathcal S_m$ has integer
+coefficients and agrees with $\mathcal S_m$ exactly at every point, so it is $\mathcal S_m$. For instance $\mathcal S_1 = Y_1$,
+$\mathcal S_2 = Y_2+5Y_5$ and $\mathcal S_3 = Y_3+4Y_1Y_5-9Y_6-63$.
+
+\emph{The coefficients $\mathcal S_m$, $m\ge14$.} The weights of $W(\omega_1)$ sum to $0$, so the $27$ values have product $1$ and
+$\mathcal S_{27-m}(X) = \mathcal S_m(-X)$. Moreover $-W(\omega_i) = W(\omega_{i^*})$ with $(1^*,\dots,6^*) = (5,4,3,2,1,6)$, so that
+$Y(-X) = \bar Y(X)$. Hence $\mathcal S_{27-m}(Y) = \mathcal S_m(\bar Y)$.
+
+\emph{The identities.} The polynomial $Q(\mu;Y)$ so obtained has $478$ monomials and degree $2$ in $Y_3$, and the three identities
+are verified by expanding both sides. Since $Q$ is quadratic in $Y_3$, its Taylor expansion in $Y_3$ gives
+$Q(\mu;Y-\Lambda e_3) = Q+\Lambda\mu^3Q^{[1]}+\Lambda^2\mu^9(\mu^3-1)^3 = P$. All these computations are exact
+(\Cref{rmk:E6verification}(m)).
+\end{proof}
+
+\begin{lem}[the orbifold point]\genusstatus{AI-verified, awaiting human check}\label{lem:E6OP}
+At $\tau = 0$, $Y = (0,0,-6,0,0,-8)$, $Q = (1-\mu^3)^3(1+\mu^6)(1+\mu^{12})$, $Q^{[1]} = (1-\mu^3)^5(1+\mu^3+\mu^6)$, and
+\beq\label{eq:E6P0}
+P \;=\; p_a\,(\Lambda-\Lambda_A)(\Lambda-\Lambda_B),\qquad \Lambda_A := -(\mu^3+\mu^{-3}),\quad \Lambda_B := \mu^6+\mu^{-6},
+\eeq
+so the curve at the orbifold point consists of the lines $\mu^3 = 1$, counted three times, and the two rational components
+$\Lambda = \Lambda_A$ and $\Lambda = \Lambda_B$. On the component $\Lambda = \Lambda_B$ the first-order insertions
+$\iota_c := -\l(\partial_{\tau_c}P/\partial_\Lambda P\r)|_{\tau = 0,\ \Lambda = \Lambda_B}$ are the Laurent polynomials
+\beq\label{eq:E6insertions}
+\iota_{[-1]} = 1,\quad \iota_{[4]} = 3(\mu^3+\mu^{-3}),\quad \iota_{[3]} = -2\mu^{-2},\quad \iota_{[3']} = -2\mu^2,\quad
+\iota_{[6]} = -2\mu^{-4},\quad \iota_{[6']} = -2\mu^4 .
+\eeq
+These statements are verified by machine, as exact identities over $\bbQ(\zeta)[\mu,\mu^{-1}]$.
+\end{lem}
+
+\emph{Contours and directions.} Let $\Sigma := \{u\in\bbC : |\operatorname{Im}u|<\pi/36\}$. The contour $C_V$ is
+$\mu = \ri\re^u$ and the contour $C_1$ is $\mu = \re^u$, with $u\in\bbR$. At $\tau = 0$,
+$\Lambda_B = -2\cosh6u$ and $\Lambda_A = 2\ri\sinh3u$ on $C_V$, and $\Lambda_B = 2\cosh6u$ and $\Lambda_A = -2\cosh3u$ on
+$C_1$; $C_V$ avoids the lines $\mu^3 = 1$, while $C_1$ meets them at $\mu = 1$. The \emph{$\sigma$-fixed locus}
+$\mathrm{Fix}(\sigma) = \{\tau_{[3']} = \tau_{[3]},\ \tau_{[6']} = \tau_{[6]}\}$ of \Cref{lem:outer} is spanned by $e_{[-1]}$,
+$e_{[4]}$, $e^\sigma_3 := e_{[3]}+e_{[3']}$ and $e^\sigma_6 := e_{[6]}+e_{[6']}$; we write $\partial^\sigma_3 := \partial_{[3]}+\partial_{[3']}$,
+$\partial^\sigma_6 := \partial_{[6]}+\partial_{[6']}$, $\iota^\sigma_3 := \iota_{[3]}+\iota_{[3']}$, $\iota^\sigma_6 := \iota_{[6]}+\iota_{[6']}$,
+$F^\sigma_3 := F_{[3]}$ and $F^\sigma_6 := F_{[6]}$, and for a branch $\alpha$, $w^{(\alpha)}_{\sigma3} := w^{(\alpha)}_{[3]}+w^{(\alpha)}_{[3']}$
+and $w^{(\alpha)}_{\sigma6} := w^{(\alpha)}_{[6]}+w^{(\alpha)}_{[6']}$. The periods $\Pi_V$ on $C_V$ and $\Pi_1$ on $C_1$,
+$\Pi = \int\Lambda^h\,\rd\mu/\mu$ on the sheet of the curve continuing $\Lambda_B$, are defined in
+\Cref{thm:E6analyticV}(a) and \Cref{thm:E6analyticF}(a).
+
+\begin{prop}[the master identity for $2T$]\genusstatus{AI-verified, awaiting human check}\label{prop:E6master}
+For $\gamma\in\{C_V,C_1\}$ and an insertion $\iota$ from \eqref{eq:E6insertions}, or $\iota^\sigma_3$, $\iota^\sigma_6$, put
+\[
+R_\gamma[\iota] \;:=\; \frac{h\int_\bbR(2\cosh6u)^h\,\iota\big/\Lambda_B\,\rd u}{\int_\bbR(2\cosh6u)^h\,\rd u},
+\]
+with $\mu = \ri\re^u$ on $C_V$ and $\mu = \re^u$ on $C_1$. Then, for $\operatorname{Re}h<0$,
+\beq\label{eq:E6master}
+R_\gamma[\iota_c] \;=\; \frac{w_c}{z}\cdot\frac{\Gamma(\varrho+f_1)\,\Gamma(\varrho+f_2)}{\varrho\,\Gamma(\varrho)^2}
+\;=\; \frac{w_c}{z}\,\frac{\Delta_0(z)}{\Delta_c(z)} ,
+\eeq
+with $(f_1,f_2)$ the age fractions of $c$, in the following cases: $\gamma = C_V$, every twisted sector $c$, and
+$(w_c)_c = w^{(2)} = (-1,0,-2,-2,2,2)$; $\gamma = C_1$, the insertions $\iota_{[-1]},\iota_{[4]},\iota^\sigma_3,\iota^\sigma_6$, and
+$(w_{-1},w_{[4]},w_{\sigma3},w_{\sigma6}) = (1,6,-4,-4)$, the common values of $w^{(1')}$ and $w^{(1'')}$ in these
+directions. The second equality in \eqref{eq:E6master} is an identity of asymptotic series by \Cref{lem:gammadelta}.
+\end{prop}
+
+\begin{proof}
+On $\gamma$, $\Lambda_B = s\,2\cosh6u$ with $(\mu_0,s) = (\ri,-1)$ on $C_V$ and $(1,1)$ on $C_1$, and $\mu = \mu_0\re^u$. With
+$G(s',b) = \int_\bbR(2\cosh\sigma)^{-s'}\re^{b\sigma}\rd\sigma = \Gamma(\frac{s'+b}2)\Gamma(\frac{s'-b}2)/2\Gamma(s')$ as in the
+proof of \Cref{prop:master} and $\sigma = 6u$, a monomial $c_n\mu^n$ with $|n|\le4$ gives
+\[
+R_\gamma[c_n\mu^n] \;=\; \frac hs\,c_n\mu_0^n\,\frac{G(1-h,n/6)}{G(-h,0)}
+\;=\; -\frac{c_n\mu_0^n}{s}\cdot\frac{\Gamma\l(\varrho+\frac{1+n/6}2\r)\Gamma\l(\varrho+\frac{1-n/6}2\r)}{\Gamma(\varrho)^2},
+\]
+using $\varrho = -h/2$ and $\Gamma(1-h) = -h\,\Gamma(-h)$. For each insertion in question every monomial has
+$|n|/6 = 1-2f_1$, so the Gamma factor is $\Gamma(\varrho+f_2)\Gamma(\varrho+f_1)$, and $s^{-1}\sum_nc_n\mu_0^n$ equals $w_c$:
+on $C_V$ the values are $-1$, $-3(\ri^3+\ri^{-3}) = 0$, $-2$, $-2$, $2$, $2$, and on $C_1$ they are $1$, $6$, $-4$, $-4$. Since
+$1/(z\varrho) = -1$, the right-hand side is $-w_c\Gamma(\varrho+f_1)\Gamma(\varrho+f_2)/\Gamma(\varrho)^2$, which is
+\eqref{eq:E6master}.
+\end{proof}
+
+\subsection{The analytic statements on the two contours}\label{ssec:E6analytic}
+
+The next two theorems play the role that \Cref{assm:analytic} plays for $2D_4$; unlike it, they are proved. We write
+$|\tau| := \max_c|\tau_c|$ and $u = x+\ri y$.
+
+\begin{thm}[the contour $C_V$]\genusstatus{AI-verified, awaiting human check}\label{thm:E6analyticV}
+There is $r>0$ such that, with $U := \{\tau\in\bbC^6 : |\tau|<r\}$, the following hold.
+\ben
+\item[(a)] There is a unique function $\Lambda(u;\tau)$, holomorphic on $\Sigma\times U$, with
+$P(\Lambda(u;\tau),\ri\re^u;\tau) = 0$, $|\Lambda/\Lambda_B-1|\le\frac15$ and $\Lambda(u;0) = \Lambda_B = -2\cosh6u$. Put
+$S := \log(2\cosh6u)+\log(\Lambda/\Lambda_B)$, with principal branches, so that $\Lambda = -\re^S$, and
+$\Lambda^h := \re^{\ri\pi h}\re^{hS}$. For $\operatorname{Re}h<0$ the period
+\[
+\Pi_V(\tau) \;:=\; \int_{C_V}\Lambda^h\,\frac{\rd\mu}{\mu} \;=\; \re^{\ri\pi h}\int_\bbR\re^{hS(u;\tau)}\,\rd u
+\]
+converges absolutely, is holomorphic in $(\tau,h)$, and every $\tau$-derivative may be taken under the integral sign.
+\item[(b)] For $|\tau|$ small, $\partial_uS(\cdot\,;\tau)$ has a unique zero $u_c(\tau)$ in a fixed disc around $0$; it is
+holomorphic, with $u_c(0) = 0$. Put $\Lambda_V(\tau) := \Lambda(u_c(\tau);\tau)$ and
+$L(\tau) := 2\log(\Lambda_V(\tau)/\Lambda_V(0))$. For every $\theta_0<\pi/2$ and $N\ge1$, after shrinking $r$, there are
+holomorphic functions $A_0,\dots,A_{N-1}$ on $\{|\tau|<r/2\}$, with
+$A_0 = \l(36/\partial_u^2S(u_c(\tau);\tau)\r)^{1/2}$, $A_0(0) = 1$ and $A_k(0) = 0$ for $k\ge1$, such that
+\beq\label{eq:E6LapV}
+\frac{\Pi_V(\tau)}{\Pi_V(0)} \;=\; \re^{L(\tau)/z}\Big(\sum_{k<N}A_k(\tau)\,z^k+R_N(\tau,z)\Big),\qquad
+\big|\partial^m_\tau R_N(\tau,z)\big|\le C_{N,m}\,|z|^N ,
+\eeq
+for $|\tau|\le r/2$, $0<|z|\le1$, $|\arg(-z)|\le\theta_0$ and every multi-index $m$.
+\een
+\end{thm}
+
+\begin{proof}
+\emph{Step 1: three facts on the strip.} Let $u\in\Sigma$.
+\ben
+\item[(F1)] $t := \mu^3 = -\ri\re^{3u}$ has $|\arg t-\frac{3\pi}2|<\frac\pi{12}$, so $\cos\arg t\le\sin\frac\pi{12}$ and
+$|t-1|^2\ge(1-\sin\frac\pi{12})(|t|^2+1)$. Hence $|\mu^3-1|\ge0.86\max(1,\re^{3x})$ and
+$|p_a|\ge0.63\max(\re^{9x},\re^{18x})$; in particular $p_a$ has no zeros on $\Sigma$.
+\item[(F2)] $\operatorname{Re}(\Lambda_B-\Lambda_A) = -2\cosh6x\cos6y+2\cosh3x\sin3y$ and
+$\operatorname{Re}\Lambda_B = -2\cosh6x\cos6y$. As $|6y|<\frac\pi6$, $|3y|<\frac\pi{12}$ and $\cosh3x\le\cosh6x$,
+$|\Lambda_B-\Lambda_A|\ge2(\cos\frac\pi6-\sin\frac\pi{12})\cosh6x\ge1.2\cosh6x$ and
+$1.7\cosh6x\le|\Lambda_B|\le2\cosh6x$; so $|\Lambda_B|\le\frac53|\Lambda_B-\Lambda_A|$.
+\item[(F3)] $p_b$ and $p_c$ have degrees $24$ and $27$ in $\mu$, with coefficients entire in $\tau$. The coefficients of
+$Q^{[1]}$ at $\mu^0,\mu^1,\mu^{20},\mu^{21}$ are $1,0,0,-1$, independent of $Y$; the constant coefficient of $Q$ is
+$\prod_\omega\re^{\bra\omega,X\ket} = 1$, since the weights of $W(\omega_1)$ sum to $0$, and the top coefficient is $-1$.
+So $\delta p_b := p_b-p_b|_{\tau=0} = \sum_{k=5}^{22}b_k(\tau)\mu^k$ and
+$\delta p_c := p_c-p_c|_{\tau=0} = \sum_{k=1}^{26}b'_k(\tau)\mu^k$, with $|b_k|,|b'_k|\le K_0|\tau|$ for $|\tau|\le1$.
+\een
+
+\emph{Step 2: the sheet.} By \eqref{eq:E6P0}, $P/p_a = (\Lambda-\Lambda_A)(\Lambda-\Lambda_B)+\beta\Lambda+\gamma$ with
+$\beta := \delta p_b/p_a$ and $\gamma := \delta p_c/p_a$. By (F1) and (F3), $|\beta|\le29K_0|\tau|\re^{4|x|}$ and
+$|\gamma|\le42K_0|\tau|\re^{8|x|}$, so by (F2) and $\cosh6x\ge\frac12\re^{6|x|}$,
+\[
+\varsigma \;:=\; \max\l(\frac{|\beta|}{|\Lambda_B-\Lambda_A|},\ \frac{|\gamma|}{|\Lambda_B|\,|\Lambda_B-\Lambda_A|}\r)
+\;\le\; 83K_0|\tau|\,\re^{-2|x|} .
+\]
+Let $|\tau|\le1/(1660K_0)$, so that $\varsigma\le\frac1{20}$. On a circle $|\Lambda-\Lambda_B| = \rho$ with
+$\rho\le|\Lambda_B|/5$, (F2) gives $|\Lambda-\Lambda_A|\ge\frac23|\Lambda_B-\Lambda_A|$, hence
+$|(\Lambda-\Lambda_A)(\Lambda-\Lambda_B)|\ge\frac23\rho\,|\Lambda_B-\Lambda_A|$, while
+$|\beta\Lambda+\gamma|\le\frac65|\beta||\Lambda_B|+|\gamma|\le2.2\,\varsigma\,|\Lambda_B||\Lambda_B-\Lambda_A|$. For
+$\rho = 4\varsigma|\Lambda_B|$ and for $\rho = |\Lambda_B|/5$ the first bound is the larger, so by Rouch\'e's theorem $P$ has
+exactly one zero in each of the two discs, the same one, and it is simple. It is therefore holomorphic in $(u,\tau)$, and
+$|\Lambda/\Lambda_B-1|<4\varsigma\le332K_0|\tau|\re^{-2|x|}\le\frac15$; this gives the uniqueness in (a). Consequently
+$T := \log(\Lambda/\Lambda_B)$ satisfies $|T|\le415K_0|\tau|\re^{-2|x|}\le\frac14$, and $S = \log(2\cosh6u)+T$ is
+holomorphic on $\Sigma\times U$, since $\operatorname{Re}\cosh6u = \cosh6x\cos6y>0$ there.
+
+\emph{Step 3: part (a).} For real $u$, $\operatorname{Re}S\ge6|u|-\frac14$ and $|\operatorname{Im}S|\le\frac14$, so
+$|\re^{hS}|\le\re^{|h|/2}\re^{-6|\operatorname{Re}h|\,|u|}$ for $\operatorname{Re}h<0$. This majorant is integrable,
+uniform for $\tau\in U$ and for $h$ in compact subsets of $\{\operatorname{Re}h<0\}$, and the integrand is holomorphic in
+$(\tau,h)$; so $\Pi_V$ is holomorphic. On a polydisc of radius $r_1$ in $U$, Cauchy's estimates bound $\partial^m_\tau\re^{hS}$
+by $m!\,(2/r_1)^{|m|}$ times the same majorant on the concentric polydisc of radius $r_1/2$, so every derivative may be
+taken under the integral sign.
+
+\emph{Step 4: part (b).}
+(i) \emph{The critical point.} $S_0 := \log(2\cosh6u)$ has $S_0'(0) = 0$ and $S_0''(0) = 36$, and $S_0'$ has no other zero in
+$|u|<\pi/12$. By Cauchy's estimates $|\partial_u^jT|\le C_j|\tau|$ on $|u|\le\pi/144$. By Rouch\'e's theorem and the
+implicit function theorem, for $|\tau|$ small $\partial_uS$ has a unique zero $u_c(\tau)$ in $|u|<\pi/288$, holomorphic in
+$\tau$, with $u_c = O(|\tau|)$ and $\partial_u^2S(u_c) = 36+O(|\tau|)$.
+
+(ii) \emph{The tails.} Fix $\delta_1\in(0,\pi/288)$. For real $|u|\ge\delta_1$,
+$S(u)-S(u_c) = \log\cosh6u+\epsilon_1$ with $|\epsilon_1|\le C|\tau|$. For $h = -|h|\re^{\ri\phi}$ with $|\phi|\le\theta_0$,
+$\operatorname{Re}\l(h(S(u)-S(u_c))\r)\le-|h|\l(\cos\theta_0\log\cosh6u-2C|\tau|\r)
+\le-\frac12|h|\cos\theta_0\log\cosh6u$ once $2C|\tau|\le\frac12\cos\theta_0\log\cosh6\delta_1$. As
+$\log\cosh6u\ge6|u|-\log2$, the integral of $|\re^{h(S-S(u_c))}|$ over $|u|\ge\delta_1$ is $O(\re^{-c|h|})$, uniformly in
+$\tau$, with $c>0$.
+
+(iii) \emph{The Morse chart.} Write $S(u)-S(u_c) = (u-u_c)^2\mathsf G(u;\tau)$, with $\mathsf G$ holomorphic near
+$[-\delta_1,\delta_1]$ and $\mathsf G(u_c) = \frac12\partial_u^2S(u_c)$ close to $18$. For $|\tau|$ small, and $\delta_1$
+small, $v := (u-u_c)\,\mathsf G^{1/2}$ is a biholomorphism, depending holomorphically on $\tau$, from a neighbourhood of
+$[-\delta_1,\delta_1]$ onto a region that contains the image of $[-\delta_1,\delta_1]$, a path from $v_-$ to $v_+$ with
+$v_\pm^2 = S(\pm\delta_1)-S(u_c)$, together with the segments $[v_-,0]$ and $[0,v_+]$. Since
+$\arg(v_\pm^2) = O(|\tau|)$, by Cauchy's theorem the path may be replaced by these segments, along which
+$\operatorname{Re}(hv^2)\le-\frac12|h|\cos\theta_0\,|v|^2$.
+
+(iv) \emph{Watson's lemma.} Let $\kappa := \rd u/\rd v = \sum_{j<2N}\kappa_j(\tau)v^j+O(|v|^{2N})$, uniformly in $\tau$ by
+Cauchy's estimates. Up to $O(\re^{-c|h|})$, $\int_0^{v_\pm}\re^{hv^2}v^j\rd v = (\pm1)^{j+1}\frac12\Gamma(\frac{j+1}2)(-h)^{-(j+1)/2}$,
+so the odd powers cancel between the two segments, and
+\[
+\int_{-\delta_1}^{\delta_1}\re^{h(S(u)-S(u_c))}\,\rd u \;=\; \sum_{k<N}\kappa_{2k}(\tau)\,\Gamma(k+\tfrac12)\,(-h)^{-k-1/2}
++O\big(|h|^{-N-1/2}\big),
+\]
+uniformly in $\tau$ and in $|\arg(-h)|\le\theta_0$, with $\kappa_0 = \mathsf G(u_c)^{-1/2}$.
+
+(v) \emph{Normal form.} By (ii)--(iv),
+$\Pi_V(\tau) = \re^{\ri\pi h}\re^{hS(u_c(\tau);\tau)}(-h)^{-1/2}\l(\sum_{k<N}a_k(\tau)h^{-k}+E_N(\tau,h)\r)$ with
+$a_k = (-1)^k\Gamma(k+\frac12)\kappa_{2k}$, $a_0 = \l(2\pi/\partial_u^2S(u_c)\r)^{1/2}$ and $|E_N|\le C_N|h|^{-N}$; $E_N$ is
+holomorphic in $\tau$, so Cauchy's estimates give the same bound for $\partial^m_\tau E_N$ on a smaller polydisc. Divide by the
+value at $\tau = 0$, where $a_0(0) = (2\pi/36)^{1/2}\ne0$, and expand the quotient of the two brackets in $h^{-1} = z/2$:
+this gives holomorphic $A_k$ and a remainder with the bounds of \eqref{eq:E6LapV}, and $A_0 = a_0(\tau)/a_0(0)$. Since
+$-\Lambda_V = \re^{S(u_c)}$ and $\Lambda_V(0) = -2$, $h\l(S(u_c(\tau);\tau)-S(0;0)\r) = L(\tau)/z$. Finally, at $\tau = 0$ the
+left-hand side of \eqref{eq:E6LapV} is $1$ for all $z$, which forces $A_0(0) = 1$ and $A_k(0) = 0$ for $k\ge1$.
+\end{proof}
+
+\begin{thm}[the contour $C_1$ on $\mathrm{Fix}(\sigma)$]\genusstatus{AI-verified, awaiting human check}\label{thm:E6analyticF}
+There is $r>0$ such that, with $U_\sigma := \{\tau\in\mathrm{Fix}(\sigma) : |\tau|<r\}$, the following hold.
+\ben
+\item[(o)] For $\tau\in\mathrm{Fix}(\sigma)$ the polynomials $p_a,p_b,p_c$ are divisible by $(\mu-1)^3$, and
+$\tilde P := P/(\mu-1)^3 = \tilde p_a\Lambda^2+\tilde p_b\Lambda+\tilde p_c$ has $\tilde p_a = \mu^9(\mu^2+\mu+1)^3$,
+$\tilde P = \tilde p_a(\Lambda-\Lambda_A)(\Lambda-\Lambda_B)$ at $\tau = 0$, and
+$\tilde P(\Lambda,\mu;\tau) = \mu^{24}\,\tilde P(\Lambda,\mu^{-1};\tau)$.
+\item[(a)] There is a unique function $\Lambda(u;\tau)$, holomorphic on $\Sigma\times U_\sigma$, with
+$\tilde P(\Lambda(u;\tau),\re^u;\tau) = 0$, $|\Lambda/\Lambda_B-1|\le\frac15$ and $\Lambda(u;0) = \Lambda_B = 2\cosh6u$; it is
+even in $u$. With $S := \log(2\cosh6u)+\log(\Lambda/\Lambda_B)$ and $\Lambda^h := \re^{hS}$, for $\operatorname{Re}h<0$ the
+period
+\[
+\Pi_1(\tau) \;:=\; \int_{C_1}\Lambda^h\,\frac{\rd\mu}{\mu} \;=\; \int_\bbR\re^{hS(u;\tau)}\,\rd u
+\]
+converges absolutely, is holomorphic in $(\tau,h)$, and every derivative along $\mathrm{Fix}(\sigma)$ may be taken under the
+integral sign.
+\item[(b)] The statement of \Cref{thm:E6analyticV}(b) holds on $U_\sigma$ for $\Pi_1$, with derivatives along
+$\mathrm{Fix}(\sigma)$, with $u_c\equiv0$, $L(\tau) := 2\log(\Lambda(0;\tau)/2)$ and $A_0 = \l(36/\partial_u^2S(0;\tau)\r)^{1/2}$.
+\een
+\end{thm}
+
+\begin{proof}
+\emph{(o), the constant term $p_c$.} Three weights $\omega\in W(\omega_1)$ have $\re^{\bra\omega,\xi\ket} = 1$, and for each of them
+the linear form $\tau\mapsto\bra\omega,M^{-1}\tau\ket$ vanishes on $\mathrm{Fix}(\sigma)$; this is an exact computation
+(\Cref{rmk:E6verification}). So three factors of $Q$ equal $1-\mu$ on $\mathrm{Fix}(\sigma)$.
+
+\emph{(o), the $\sigma$-equivariance of $Y$.} Let $\sigma$ act on $x = \sum_kx_k\alpha_k$ by the flip of the nodes. Since
+$M_{\sigma j,\sigma k} = M_{jk}$ (\Cref{lem:outer}), $x(\sigma.\tau) = \sigma.x(\tau)$; the flip is an isometry fixing $\xi$ and
+mapping $W(\omega_i)$ to $W(\omega_{\sigma i})$, so $Y_i(\sigma.\tau) = Y_{\sigma i}(\tau)$, that is $Y(\sigma.\tau) = \bar Y(\tau)$. In
+particular $\bar Y = Y$ on $\mathrm{Fix}(\sigma)$, and for $\tau\in\mathrm{Fix}(\sigma)$ the eigenvalues
+$\re^{\bra\omega,X\ket}$, $\omega\in W(\omega_1)$, and $\re^{-\bra\omega,X\ket}$ form the same multiset, as $W(\omega_5) = -W(\omega_1)$ is
+the image of $W(\omega_1)$ under the flip.
+
+\emph{(o), the linear term $p_b$.} The Jacobian of $\tau\mapsto Y(\tau)$ at $\tau = 0$ has determinant $1$ (an exact computation,
+\Cref{rmk:E6verification}). So $Y$ is a $\sigma$-equivariant local biholomorphism at $0$, and it maps a neighbourhood of $0$ in
+$\mathrm{Fix}(\sigma)$ onto a neighbourhood of $Y(0)$ in the linear subspace $\{\bar Y = Y\}$, which contains the direction of
+$Y_3$. For $\tau\in\mathrm{Fix}(\sigma)$ near $0$ and $\Lambda$ small, $Y(\tau)-\Lambda e_3 = Y(\tau')$ with
+$\tau'\in\mathrm{Fix}(\sigma)$, and by \Cref{lem:E6mu3} $P(\Lambda,\mu;\tau) = Q(\mu;Y(\tau)-\Lambda e_3) = p_c(\mu;\tau')$, which
+is divisible by $(\mu-1)^3$. A polynomial in $\Lambda$ whose values at all small $\Lambda$ are divisible by $(\mu-1)^3$ has all its
+coefficients divisible; this gives $p_b$ near $0$, and on all of $\mathrm{Fix}(\sigma)$ because the remainders modulo
+$(\mu-1)^3$ are entire in $\tau$. Finally $p_a = \mu^9(\mu-1)^3(\mu^2+\mu+1)^3$, and the value at $\tau = 0$ follows from
+\eqref{eq:E6P0}.
+
+\emph{(o), the reflection.} Since the weights of $W(\omega_1)$ sum to $0$,
+\[
+\prod_{\omega\in W(\omega_1)}\l(\re^{-\bra\omega,X\ket}-\mu\r) \;=\; -\mu^{27}\prod_{\omega\in W(\omega_1)}\l(\re^{\bra\omega,X\ket}-\mu^{-1}\r),
+\]
+so by the equivariance step $p_c(\mu) = -\mu^{27}p_c(\mu^{-1})$ on $\mathrm{Fix}(\sigma)$. The rule
+$c_{21-k}(Y) = -c_k(\bar Y)$ gives $Q^{[1]}(\mu;Y) = -\mu^{21}Q^{[1]}(\mu^{-1};\bar Y)$, hence
+$p_b(\mu) = -\mu^{27}p_b(\mu^{-1})$ where $\bar Y = Y$; and $p_a(\mu) = -\mu^{27}p_a(\mu^{-1})$. So
+$P(\Lambda,\mu) = -\mu^{27}P(\Lambda,\mu^{-1})$ on $\mathrm{Fix}(\sigma)$, and dividing by $(\mu-1)^3 = -\mu^3(\mu^{-1}-1)^3$ gives
+the stated symmetry of $\tilde P$.
+
+\emph{(a) and (b).} The proof of \Cref{thm:E6analyticV} applies, for $\tau\in U_\sigma$, to $\tilde P$ on $C_1$, with the
+following replacements.
+\ben
+\item[(F1)] $\operatorname{Re}(\mu^2+\mu+1) = \re^{2x}\cos2y+\re^x\cos y+1\ge\cos\frac\pi{18}\,(\re^{2x}+1)$, so
+$|\mu^2+\mu+1|\ge0.98\max(1,\re^{2x})$ and $|\tilde p_a|\ge0.94\max(\re^{9x},\re^{15x})$.
+\item[(F2)] $\operatorname{Re}(\Lambda_B-\Lambda_A) = 2\cosh6x\cos6y+2\cosh3x\cos3y$ and
+$\operatorname{Re}\Lambda_B = 2\cosh6x\cos6y$, so $|\Lambda_B-\Lambda_A|\ge1.73\cosh6x$ and
+$1.73\cosh6x\le|\Lambda_B|\le2\cosh6x$; again $|\Lambda_B|\le\frac53|\Lambda_B-\Lambda_A|$.
+\item[(F3)] $q_b := \tilde p_b-\tilde p_b|_{\tau=0} = \delta p_b/(\mu-1)^3$ and $q_c := \delta p_c/(\mu-1)^3$ are polynomials by
+(o). Division by $(\mu-1)^3$, whose constant term is $-1$, keeps the lowest power and lowers the degree by $3$, so
+$q_b = \sum_{k=5}^{19}b_k\mu^k$ and $q_c = \sum_{k=1}^{23}b'_k\mu^k$, with $|b_k|,|b'_k|\le K_1|\tau|$ for $|\tau|\le1$.
+\een
+Then $|q_b/\tilde p_a|\le16K_1|\tau|\re^{4|x|}$ and $|q_c/\tilde p_a|\le25K_1|\tau|\re^{8|x|}$: the growth rates at both ends of the
+contour are those of Step 2 for $C_V$, and $\varsigma\le34K_1|\tau|\re^{-2|x|}$. Steps 2 and 3 apply verbatim, with no phase
+factor, and give the holomorphic sheet and part (a). By the symmetry in (o), $\Lambda(-u;\tau)$ is a zero of
+$\tilde P(\cdot,\re^u;\tau)$ in the disc $|\Lambda-\Lambda_B|<|\Lambda_B|/5$, as $\Lambda_B$ is even; by uniqueness
+$\Lambda(-u;\tau) = \Lambda(u;\tau)$. So $S$ is even in $u$ and $\partial_uS(0;\tau) = 0$, and the unique critical point of Step 4(i)
+is $u_c\equiv0$. Step 4 then applies verbatim, along $\mathrm{Fix}(\sigma)$, with $\Lambda(0;0) = 2$. At $\mu = 1$ nothing special
+happens, since $\tilde p_a(1) = 27$.
+\end{proof}
+
+\subsection{The twisted-period property, and the forty-two jets}\label{ssec:E6main}
+
+The periods $\Pi_V$ and $\Pi_1$ satisfy the quantum differential equation. The proof uses three published results: the
+Frobenius structure of \cite{MR1606165} on the orbit space of the extended affine Weyl group of type $E_6$ with the trivalent
+node marked; its Dubrovin duality with the quantum cohomology of $Y$, which is a theorem of \cite{brini2025dubrovin}; and the
+shift property of twisted periods under almost duality \cite{MR2070050}. It also uses \Cref{lem:E6mu3}:
+$P(\Lambda,\mu;\tau) = Q(\mu;Y(\tau)-\Lambda e_3)$. We use functions of $(\tau_0,\tau)$, $\tau_0$ the coordinate of the unit,
+and call $f$ \emph{twisted of weight $\nu$} if
+\beq\label{eq:E6twisted}
+\partial_\alpha\partial_\beta f \;=\; \nu\sum_{\gamma=0}^6C^\gamma_{\alpha\beta}\,\partial_\gamma f\qquad(\alpha,\beta = 0,\dots,6),
+\eeq
+with the constants \eqref{eq:E6cres}. For $f = \re^{\tau_0/z}\Pi(\tau)$ and $\nu = 1/z$, the components of \eqref{eq:E6twisted}
+with a unit index hold identically, and the $(g,k)$ component is the $(g,k)$ component of \eqref{eq:QDEtau} for $\Pi$. Let
+$\mathsf e := \partial/\partial Y_3$ be the coordinate vector field of $Y_3$ in the coordinates $Y_1,\dots,Y_6$ of \eqref{eq:E6Q},
+a holomorphic vector field on the complement of the walls $\{Q_\beta = 1\}$ in the $\tau$-space, and $\mathsf e_\sharp :=
+\re^{-\tau_0/2}\,\mathsf e$.
+
+\begin{lem}[the shift]\genusstatus{AI-verified, awaiting human check}\label{lem:E6shift}
+If $f$ is holomorphic on an open set of $(\tau_0,\tau)$ off the walls and twisted of weight $\nu$, then $\mathsf e_\sharp(f)$ is
+twisted of weight $\nu-\frac12$.
+\end{lem}
+
+\begin{proof}
+\emph{The Frobenius manifold.} Let $\mathcal M_{\rm AW}$ be the Frobenius manifold of \cite[Thm.~2.1]{MR1606165} for the root
+system $E_6$ and its trivalent node $k$; it has charge $1$. In its coordinates $y^j = \re^{2\pi\ri d_jx_7}Y_j$, $j\le6$, and
+$y^7 = 2\pi\ri x_7$, where the $Y_j$ are the Weyl orbit sums of the fundamental weights and $x_7$ is the extra coordinate
+\cite[(1.4), Lemma~1.1, (2.1)]{MR1606165}, the unit is $e_{\rm AW} = \partial/\partial y^k$, the Euler vector field is
+$E_{\rm AW} = (2\pi\ri d_k)^{-1}\partial/\partial x_7$, and the intersection form is flat in the Cartan coordinates and $x_7$
+\cite[Thm.~2.1]{MR1606165}. Its almost dual \cite[\S3]{MR2070050} has the product $u\star_{\rm AW}v := E_{\rm AW}^{-1}\cdot u\cdot v$,
+with unit $E_{\rm AW}$, and the intersection form as metric. By the Dubrovin duality of \cite{brini2025dubrovin} this almost dual
+Frobenius manifold is the quantum cohomology of $Y$, the Cartan coordinates matching $X$ of \eqref{eq:E6Q} and the Euler
+direction the unit direction. So there is a constant $\mathsf c\ne0$ with $C = \mathsf c\,\star_{\rm AW}$ in the coordinates
+$(\tau_0,\tau)$, and $E_{\rm AW} = \mathsf c\,\partial_0$.
+
+\emph{Twisted periods.} In the flat coordinates of the intersection form, the twisted periods of $\mathcal M_{\rm AW}$ with parameter
+$\nu'$ are the solutions of $\partial_\alpha\partial_\beta f = \nu'\sum_\gamma(\star_{\rm AW})^\gamma_{\alpha\beta}\,\partial_\gamma f$
+\cite[\S3]{MR2070050}, that is, the functions twisted of weight $\nu'/\mathsf c$; and the unit of $\mathcal M_{\rm AW}$ maps twisted
+periods with parameter $\nu'$ to twisted periods with parameter $\nu'-1$ \cite[\S3]{MR2070050}. Dubrovin's derivation of these two
+statements does not use $d\ne1$. So $e_{\rm AW}$ lowers the weight by $1/\mathsf c$.
+
+\emph{The unit.} On $x_7 = 0$ one has $y^j = Y_j$ for $j\le6$, so there $e_{\rm AW} = \mathsf e$, with no component along
+$\partial/\partial x_7$. As $E_{\rm AW}$ is a constant multiple of $\partial/\partial x_7$ and $[e_{\rm AW},E_{\rm AW}] = e_{\rm AW}$
+in every Frobenius manifold, $\mathsf c\,\partial_0e_{\rm AW} = -e_{\rm AW}$; so $e_{\rm AW} = \re^{-\tau_0/\mathsf c}\,\mathsf e$, with
+$\tau_0 = 0$ on $x_7 = 0$.
+
+\emph{The constant.} Let $\eta = \partial g/\partial y^k$ be the metric of $\mathcal M_{\rm AW}$, $g$ its intersection form
+\cite[(2.9)]{MR1606165}. The canonical coordinates of $\mathcal M_{\rm AW}$ at a semisimple point are the roots $u$ of
+$\det(g-u\eta) = 0$ \cite[\S2]{MR2070050}. Since $g^{ij}(y)$ is affine in $y^k$ \cite[Cor.~2.1]{MR1606165},
+$\det(g-u\eta)(y) = \det g(y-u\,e_k)$, so these are the values of $u$ for which $Y-u\,e_3$ lies on the discriminant
+$\{\det g = 0\}$, the image of the walls \cite[Lemma~2.1]{MR1606165}. In canonical coordinates
+$\partial_{u_i}\star_{\rm AW}\partial_{u_j} = \delta_{ij}u_i^{-1}\partial_{u_i}$, because $E_{\rm AW} = \sum_iu_i\partial_{u_i}$;
+hence the functions $\mathsf c\log u_i$ satisfy \eqref{eq:eikonal} for $C = \mathsf c\,\star_{\rm AW}$, extended by
+$\partial_0(\mathsf c\log u_i) = 1$. Now let $\Lambda_V(\tau)$ be the critical value of \Cref{thm:E6analyticV}(b). At a
+nondegenerate critical point of $\Lambda$ on the curve $Q(\mu;Y-\Lambda e_3) = 0$, the local inverse of $X\mapsto Y$ at
+$Y-\Lambda e_3$ is branched, so $Y-\Lambda_Ve_3$ lies on the discriminant and $\Lambda_V$ is a canonical coordinate of
+$\mathcal M_{\rm AW}$, for $\tau$ off a proper analytic subset. Therefore $L := \mathsf c\log(\Lambda_V/\Lambda_V(0))$ satisfies
+\eqref{eq:eikonal}, by continuity also at $\tau = 0$, and by \Cref{prop:E6hyp}(iii) the vector $(\partial_cL(0))_c$ is one of the
+$w^{(\alpha)}$. By the envelope theorem and \eqref{eq:E6insertions} at $\mu = \ri$, where $\Lambda_B = -2$,
+$\partial_{[-1]}L(0) = -\mathsf c/2$ and $\partial_{[4]}L(0) = -\frac{\mathsf c}2\cdot3(\ri^3+\ri^{-3}) = 0$. The vectors of
+\eqref{eq:E6w} with $[4]$-entry $0$ are $w^{(2)},w^{(2')},w^{(2'')}$, all with $[-1]$-entry $-1$. Hence $\mathsf c = 2$, and
+$e_{\rm AW} = \mathsf e_\sharp$ lowers the weight by $\frac12$.
+\end{proof}
+
+\begin{lem}[the sheet equation]\genusstatus{AI-verified, awaiting human check}\label{lem:E6sheet}
+Let $\tau$ be off the walls, $\omega\in W(\omega_1)$, and, for $|\Lambda|$ small, let $X'(\tau,\Lambda)$ be the solution of
+$Y(X') = Y(\tau)-\Lambda e_3$ with $X'(\tau,0) = X$, where $Y(X')$ denotes the orbit sums of \eqref{eq:E6Q} at the point $X'$.
+Then $\vartheta(\tau,\Lambda) := \bra\omega,X'(\tau,\Lambda)\ket$, the branch of $\log\mu$ on the curve
+$Q(\mu;Y(\tau)-\Lambda e_3) = 0$ through $\mu = \re^{\bra\omega,X\ket}$, satisfies, for all twisted sectors $g,k$,
+\beq\label{eq:E6sheet}
+\mathcal E_{gk}(\vartheta) \;:=\; \partial_g\partial_k\vartheta-\frac\Lambda4\,C^0_{gk}\,\partial_\Lambda(\Lambda\,\partial_\Lambda\vartheta)
++\frac\Lambda2\sum_mC^m_{gk}\,\partial_m\partial_\Lambda\vartheta \;=\; 0 .
+\eeq
+\end{lem}
+
+\begin{proof}
+Put $\vartheta_\sharp(\tau_0,\tau,\Lambda) := \vartheta(\tau,\Lambda\re^{-\tau_0/2})$. Then
+$\partial_0\vartheta_\sharp = -\frac12\Lambda\,\partial_\Lambda\vartheta_\sharp$, and, since $C^\gamma_{0k} = \delta^\gamma_k$,
+\eqref{eq:E6sheet} is, at $\tau_0 = 0$, the equation $\partial_g\partial_k\vartheta_\sharp = \sum_{\gamma=0}^6C^\gamma_{gk}\,
+\partial_0\partial_\gamma\vartheta_\sharp$. In the coordinates $Y_i$ the time-$\Lambda$ flow of $-\mathsf e$ is $Y\mapsto Y-\Lambda e_3$,
+so $X'(\tau,\Lambda)$ is that flow applied to $X$, and $\vartheta = \sum_{n\ge0}\frac{(-\Lambda)^n}{n!}\,\mathsf e^n\bra\omega,X\ket$,
+convergent for $|\Lambda|$ small. Hence $\vartheta_\sharp = \sum_n\frac{(-\Lambda)^n}{n!}f_n$ with
+$f_n := \mathsf e_\sharp^{\,n}\bra\omega,X\ket$. The function $f_0 = \bra\omega,X\ket$ is affine in $\tau$ and independent of
+$\tau_0$, so it is twisted of weight $0$; by \Cref{lem:E6shift}, $f_n$ is twisted of weight $-\frac n2$; and
+$\partial_0f_n = -\frac n2f_n$, as $\mathsf e$ has no component along $\partial_0$. So
+$\partial_g\partial_kf_n = -\frac n2\sum_\gamma C^\gamma_{gk}\,\partial_\gamma f_n = \sum_\gamma C^\gamma_{gk}\,\partial_0\partial_\gamma f_n$
+for every $n$, and summing over $n$ gives the claim.
+\end{proof}
+
+\begin{lem}[an exact form]\genusstatus{AI-verified, awaiting human check}\label{lem:E6exact}
+On the curve $Q(\mu;Y(\tau)-\Lambda e_3) = 0$ put $l_g := \partial_g\log\Lambda$ at fixed $\mu$, $D := \mu\,\rd/\rd\mu$ at fixed
+$\tau$, $\mathcal R_{gk} := 4l_gl_k-C^0_{gk}-2\sum_mC^m_{gk}\,l_m$ and $\Psi_{gk} := \mathcal R_{gk}/(2D\log\Lambda)$. Then, with
+$h = 2/z$,
+\beq\label{eq:E6exact}
+\Big[z\,\partial_g\partial_k-\frac{C^0_{gk}}z-\sum_mC^m_{gk}\,\partial_m\Big]\Lambda^h \;=\; D\big(\Lambda^h\Psi_{gk}\big)
+\eeq
+as meromorphic functions on the family of curves over a neighbourhood of any point of the $\tau$-space off the walls, for all
+twisted sectors $g,k$. For $g,k$ among $e_{[-1]},e_{[4]},e^\sigma_3,e^\sigma_6$ the same holds on the family of reduced curves
+$\tilde P = 0$ over $\mathrm{Fix}(\sigma)$, with the sum over $m$ restricted to these four directions.
+\end{lem}
+
+\begin{proof}
+The left side is $\Lambda^h\big[\mathcal R_{gk}/z+2\,\partial_g\partial_k\log\Lambda\big]$ and the right side is
+$\Lambda^h\big[\mathcal R_{gk}/z+D\Psi_{gk}\big]$, so the claim is $D\Psi_{gk} = 2\,\partial_g\partial_k\log\Lambda$. On a branch
+$\log\mu = \vartheta(\tau,\Lambda)$ put $v_g := \partial_g\vartheta$, $\varpi := \partial_\Lambda\vartheta$,
+$\mathsf H_{gk} := \partial_g\partial_k\vartheta$ and $\dot v_g := \partial_\Lambda v_g$. Then $l_g = -v_g/(\Lambda\varpi)$,
+$D\log\Lambda = 1/(\Lambda\varpi)$, $D = \varpi^{-1}\partial_\Lambda$, the derivative at fixed $\mu$ is
+$\partial_g-(v_g/\varpi)\,\partial_\Lambda$, and $\Psi_{gk} = 2v_gv_k/(\Lambda\varpi)-\frac12\Lambda\varpi\,C^0_{gk}+\sum_mC^m_{gk}v_m$.
+Differentiating,
+\[
+\begin{aligned}
+2\,\partial_g\partial_k\log\Lambda &= -\frac{2\mathsf H_{gk}}{\Lambda\varpi}+\frac{2(v_g\dot v_k+v_k\dot v_g)}{\Lambda\varpi^2}
+-\frac{2v_gv_k}{\Lambda^2\varpi^2}-\frac{2v_gv_k\,\partial_\Lambda\varpi}{\Lambda\varpi^3},\\
+D\Psi_{gk} &= \frac{2(v_g\dot v_k+v_k\dot v_g)}{\Lambda\varpi^2}-\frac{2v_gv_k}{\Lambda^2\varpi^2}
+-\frac{2v_gv_k\,\partial_\Lambda\varpi}{\Lambda\varpi^3}-\frac12\Big(1+\frac{\Lambda\,\partial_\Lambda\varpi}\varpi\Big)C^0_{gk}
++\frac1\varpi\sum_mC^m_{gk}\,\dot v_m ,
+\end{aligned}
+\]
+so $D\Psi_{gk}-2\,\partial_g\partial_k\log\Lambda = \frac2{\Lambda\varpi}\,\mathcal E_{gk}(\vartheta)$, which vanishes by
+\Cref{lem:E6sheet}. Near $\Lambda = 0$ the curve is the union of the graphs of the branches $\vartheta$, $\omega\in W(\omega_1)$, so
+\eqref{eq:E6exact} holds on an open subset of every irreducible component of the total space of the family, on which $\Lambda$ is
+not constant; by the identity theorem it holds on all of it. For $\tau\in\mathrm{Fix}(\sigma)$ and $g,k$ as stated, the coefficients
+$C^m_{gk}$ of the directions anti-invariant under $\sigma$ vanish by \Cref{lem:outer}, so \eqref{eq:E6sheet} restricts to
+$\mathrm{Fix}(\sigma)$ with only derivatives along it, and the same computation applies to the reduced curves, whose graphs near
+$\Lambda = 0$ are those of the $24$ weights with $\re^{\bra\omega,\xi\ket}\ne1$.
+\end{proof}
+
+\begin{thm}[the twisted-period property for $2T$]\genusstatus{AI-verified, awaiting human check}\label{thm:tppE6}
+Let $U$, $U_\sigma$, $\Pi_V$ and $\Pi_1$ be as in \Cref{thm:E6analyticV} and \Cref{thm:E6analyticF}, and $\operatorname{Re}h<0$.
+\ben
+\item[(a)] For $\tau\in U$ and all twisted sectors $g,k$,
+$z\,\partial_g\partial_k\Pi_V = C^0_{gk}\,\Pi_V/z+\sum_mC^m_{gk}(\tau)\,\partial_m\Pi_V$, with the constants \eqref{eq:E6cres}.
+\item[(b)] For $\tau\in U_\sigma$ and $a,b\in\{e_{[-1]},e_{[4]},e^\sigma_3,e^\sigma_6\}$,
+\[
+z\,\partial_a\partial_b\Pi_1 \;=\; C^0_{ab}\,\frac{\Pi_1}z+C^{[-1]}_{ab}\,\partial_{[-1]}\Pi_1+C^{[4]}_{ab}\,\partial_{[4]}\Pi_1
++C^{[3]}_{ab}\,\partial^\sigma_3\Pi_1+C^{[6]}_{ab}\,\partial^\sigma_6\Pi_1 ,
+\]
+where $C^m_{ab}$ denotes the bilinear extension of \eqref{eq:E6cres} to the directions $a,b$.
+\een
+\end{thm}
+
+For $\tau\in\mathrm{Fix}(\sigma)$ and $a,b$ as in (b), \Cref{lem:outer} gives $C^{[3']}_{ab} = C^{[3]}_{ab}$ and
+$C^{[6']}_{ab} = C^{[6]}_{ab}$, so (b) is the restriction of \eqref{eq:QDEtau} to $\mathrm{Fix}(\sigma)$; it involves only
+derivatives along $\mathrm{Fix}(\sigma)$, which exist by \Cref{thm:E6analyticF}(a). Nothing is asserted for $\Pi_1$ in other
+directions.
+
+\begin{proof}
+For $r$ small, $U$ contains no point of the walls, since $Q_\beta(0) = q^\beta\ne1$. By \Cref{lem:E6mu3} the curve $P = 0$ is the
+curve $Q(\mu;Y(\tau)-\Lambda e_3) = 0$, so \Cref{lem:E6exact} applies to it.
+
+(a) By \Cref{thm:E6analyticV}(a) the derivatives may be taken under the integral sign, so by \eqref{eq:E6exact} the residual of the
+$(g,k)$ component is $\int_{C_V}D(\Lambda^h\Psi_{gk})\,\rd\mu/\mu = \int_\bbR\partial_u(\Lambda^h\Psi_{gk})\,\rd u$, on the sheet of
+\Cref{thm:E6analyticV}(a); it is the difference of the limits of $\Lambda^h\Psi_{gk}$ as $u\to\pm\infty$. On $\Sigma$ the sheet is
+holomorphic and nonvanishing and $\mu$ is a coordinate, so $l_g$ and $D\log\Lambda$ are holomorphic there, and $\Psi_{gk}$ has no
+pole: at a zero of $D\log\Lambda$ a pole of $\Psi_{gk}$ would give a pole of higher order of $D\Psi_{gk}$, which equals the holomorphic
+function $2\,\partial_g\partial_k\log\Lambda$. At the ends, $T = \log(\Lambda/\Lambda_B)$ is holomorphic on $\Sigma\times U$ with
+$|T|\le415K_0|\tau|\re^{-2|x|}$ (Step 2 of the proof of \Cref{thm:E6analyticV}), and $\Lambda_B$ does not depend on $\tau$; Cauchy's
+estimates in $\tau$ and in $u$ give $l_g = \partial_gT = O(\re^{-2|x|})$ and $D\log\Lambda = \partial_uS = 6\tanh6u+\partial_uT\to\pm6$
+as $x\to\pm\infty$. So $\Psi_{gk}$ is bounded at the ends, while $|\Lambda^h| = O(\re^{6\operatorname{Re}h\,|x|})\to0$, and the
+residual vanishes.
+
+(b) The same argument applies with \Cref{thm:E6analyticF}, the reduced curve $\tilde P$ and the restricted form of \Cref{lem:E6exact}:
+on $\Sigma$ the reduced sheet is holomorphic, nonvanishing and unramified, and the estimates at the ends are those of (a).
+\end{proof}
+
+\begin{rmk}\label{rmk:tppE6}
+\ben
+\item[(a)] For $2D_4$, \Cref{lem:pfcert} is an identity of the shape \eqref{eq:E6exact}, checked there as an identity of rational
+functions. Here \eqref{eq:E6exact} is reduced to the linear equation \eqref{eq:E6sheet} for the branches of $\log\mu$, which is a
+consequence of the Dubrovin duality through \Cref{lem:E6shift}. \Cref{lem:E6sheet} and \Cref{lem:E6exact} hold, with the same
+proofs, for the branches of $\prod_{\omega\in S}(\re^{\bra\omega,X'\ket}-\mu)$, for any Weyl-invariant set of weights $S$ in place of
+$W(\omega_1)$.
+\item[(b)] Before this proof, the property was confirmed numerically: $\Pi_V$ satisfies all $21$ components of (a) at
+$\tau = (1,-2,3,1,-1,2)/30$, with relative residuals between $5\cdot10^{-12}$ and $1.4\cdot10^{-9}$, and $\Pi_1$ the $10$ components of
+(b) at $\tau = (1,-2,3,3,-1,-1)/30$, with residuals at most $1.1\cdot10^{-9}$; the median residual is between $0.2$ and $0.5$ when $z$
+is replaced by $2z$ or the constants are evaluated at $-\tau$ (\Cref{rmk:E6verification}). These checks are not used.
+\een
+\end{rmk}
+
+\begin{prop}\genusstatus{AI-verified, awaiting human check}\label{prop:E6periodjets}
+\ben
+\item[(i)] $\partial_cA_V(0;z) = w^{(2)}_cF_c(z)$ for every twisted sector $c$, at all orders in $z$.
+\item[(ii)] For $\partial_d\in\{\partial_{[-1]},\partial_{[4]},\partial^\sigma_3,\partial^\sigma_6\}$,
+\[
+\partial_dA_{1'}(0;z) \;=\; \partial_dA_{1''}(0;z) \;=\; w_d\,F_d(z),\qquad (w_d)_d = (1,6,-4,-4),\quad
+(F_d)_d = (F_{[-1]},F_{[4]},F_{[3]},F_{[6]}),
+\]
+at all orders in $z$.
+\een
+\end{prop}
+
+\begin{proof}
+(i) By \Cref{thm:E6analyticV}(b), $\Pi_V/\Pi_V(0) = \re^{L/z}B$ with $B = \sum_{k<N}A_kz^k+R_N$, and the bounds on the
+derivatives of $R_N$ allow $B$ to be substituted into \Cref{thm:tppE6}(a). Dividing by $\Pi_V(0)\,\re^{L/z}/z$, the equation
+becomes
+\[
+R_{gk}[L]\,B+z\Big(\partial_gL\,\partial_kB+\partial_kL\,\partial_gB+B\,\partial_g\partial_kL-\sum_mC^m_{gk}\,\partial_mB\Big)
++z^2\,\partial_g\partial_kB \;=\; 0,
+\]
+with $R_{gk}$ the eikonal residual \eqref{eq:Rdef}. As $z\to0$ in the sector, the uniqueness of asymptotic expansions gives,
+at order $z^0$, $R_{gk}[L]A_0 = 0$, hence \eqref{eq:eikonal} for $L$, as $A_0(0) = 1$; and at the orders $z^j$, $j\ge1$,
+\eqref{eq:transport} for the formal series $A := \sum_kA_kz^k$, the $A_k$ not depending on $N$. Thus the Taylor series of $L$
+solves \eqref{eq:eikonal} with $L(0) = 0$, and $A\in\bbC[[\tau]][[z]]$ solves \eqref{eq:transport} with $A(0;z) = 1$. At
+$\tau = 0$, \eqref{eq:E6LapV} gives $z\,\partial_c\log\Pi_V(0) = \partial_cL(0)+z\,\partial_cA(0;z)$ as asymptotic series, since
+$R_N(0,z) = 0$. On the other hand, by \Cref{thm:E6analyticV}(a) the derivative may be taken under the integral sign, where
+$\partial_c(\Lambda^h) = h\Lambda^h\,\partial_c\Lambda/\Lambda$ and $\partial_c\Lambda|_{\tau=0} = \iota_c$ on the sheet
+$\Lambda = \Lambda_B$; so $\partial_c\log\Pi_V(0) = R_{C_V}[\iota_c]$, and by \Cref{prop:E6master}
+$z\,\partial_c\log\Pi_V(0) = w^{(2)}_c\Delta_0/\Delta_c = w^{(2)}_c\,(1+zF_c)$ as asymptotic series. Comparing,
+$\partial_cL(0) = w^{(2)}_c$ and $\partial_cA(0;z) = w^{(2)}_cF_c$. By \Cref{lem:canonical}, $L = L_V$; by \Cref{thm:compat}(ii),
+$A = A_V$.
+
+(ii) By \Cref{lem:outer}, at a point of $\mathrm{Fix}(\sigma)$ the product of two of the vectors $\unit_{[-1]}$, $\unit_{[4]}$,
+$\unit_{[3]}+\unit_{[3']}$, $\unit_{[6]}+\unit_{[6']}$ lies in their span together with $\unit_0$. The restricted constants are
+commutative, associative, potential (the pairing restricted to this span is nondegenerate, with
+$\eta(\unit_{[3]}+\unit_{[3']},\unit_{[3]}+\unit_{[3']}) = \frac13$, and the lowered restricted constants are third derivatives of
+the restriction of $F$), and semisimple at $0$: the seven characters restrict, along
+$(e_{[-1]},e_{[4]},e^\sigma_3,e^\sigma_6)$, to the five distinct vectors $(1,6,8,8)$ for $1$, $(1,6,-4,-4)$ for $1'$ and $1''$,
+$(-1,0,-4,4)$ for $2$, $(-1,0,2,-2)$ for $2'$ and $2''$, and $(1,-2,0,0)$ for $3$. So \Cref{thm:compat} and \Cref{lem:canonical}
+apply on $\mathrm{Fix}(\sigma)$, and, as in step (2) of the proof of \Cref{thm:E6slice}, the restrictions of $L_\alpha$ and
+$A_\alpha$ are the restricted canonical coordinate and amplitude with the restricted first derivatives; by \Cref{cor:outer},
+$L_{1'} = L_{1''}$ and $A_{1'} = A_{1''}$ on $\mathrm{Fix}(\sigma)$. For $\tau\in\mathrm{Fix}(\sigma)$ and $\mu\ne1$ the sheet of
+$\tilde P$ is a sheet of $P$, so $\partial_d\Lambda|_{\tau=0}$ is $\iota_{[-1]}$, $\iota_{[4]}$, $\iota^\sigma_3$ or $\iota^\sigma_6$,
+Laurent polynomials that are regular at $\mu = 1$. The argument of (i), with \Cref{thm:E6analyticF}, \Cref{thm:tppE6}(b) and
+\Cref{prop:E6master} for $C_1$, identifies $L$ with the restricted canonical coordinate with first derivatives $(1,6,-4,-4)$
+and gives (ii).
+\end{proof}
+
+\begin{thm}\genusstatus{AI-verified, awaiting human check}\label{thm:E6main}
+The identities \eqref{eq:E6onejet} hold for all seven branches and all six twisted sectors, at all orders
+in $z$. Consequently, by \Cref{thm:E6allorders}, the comparison in all degrees holds for $[\bbC^2/2T]$:
+$J^{\mathrm{OP}} = J^{\mathrm{tw}}$ in $\bbC((z))[[\tau]]$, which is the genus-zero crepant resolution conjecture for
+$[\bbC^2/2T]$ in the form of \Cref{rmk:QDEscope}.
+\end{thm}
+
+\begin{proof}
+All jets are taken at $\tau = 0$.
+\ben
+\item[(1)] The branch $2$, all six sectors: \Cref{prop:E6periodjets}(i).
+\item[(2)] The branches $2'$ and $2''$: by \Cref{cor:twist}(ii), $\partial_cA_{2'} = \chi_{1'}(c)\,\partial_cA_2$ and
+$w^{(2')}_c = \chi_{1'}(c)\,w^{(2)}_c$, and likewise for $2''$ with $\chi_{1''}$.
+\item[(3)] The branches $1'$ and $1''$ along $[-1]$ and $[4]$: \Cref{prop:E6periodjets}(ii); the branch $1$ along $[-1]$ and
+$[4]$: \Cref{cor:twist}(ii), as $\chi_{1'} = 1$ there.
+\item[(4)] The branch $1$ along $[3],[3'],[6],[6']$: by \Cref{cor:twist}(ii), $\partial_{[3]}A_{1'} = \omega\,\partial_{[3]}A_1$ and
+$\partial_{[3']}A_{1'} = \omega^2\partial_{[3']}A_1$, and by \Cref{cor:outer}, as $\sigma$ fixes the branch $1$ and exchanges $[3]$
+and $[3']$, $\partial_{[3']}A_1 = \partial_{[3]}A_1$. So $\partial^\sigma_3A_{1'} = (\omega+\omega^2)\,\partial_{[3]}A_1 = -\partial_{[3]}A_1$, and
+\Cref{prop:E6periodjets}(ii) gives $\partial_{[3]}A_1 = 4F_{[3]} = w^{(1)}_{[3]}F_{[3]}$. In the same way
+$\partial^\sigma_6A_{1'} = (\omega^2+\omega)\,\partial_{[6]}A_1$ gives $\partial_{[6]}A_1 = 4F_{[6]}$. The sectors $[3']$ and $[6']$ follow by
+\Cref{cor:outer}.
+\item[(5)] The branches $1'$ and $1''$ along $[3],[3'],[6],[6']$: from (4) by \Cref{cor:twist}(ii).
+\item[(6)] The branch $3$: along $[-1]$ and $[4]$ by \Cref{thm:E6slice}; along $[3],[3'],[6],[6']$ both sides vanish
+(\Cref{prop:E6reduce}).
+\een
+This covers all $42$ pairs.
+\end{proof}
+
+\begin{rmk}[the inputs of \Cref{thm:E6main}]\label{rmk:E6inputs}\sloppy
+\ben
+\item[(a)] \emph{Assumed:} no statement of this paper. The inputs are the results cited in (d) and the exact finite
+computations listed in (c).
+\item[(b)] \emph{Proved here:} \Cref{lem:E6dict}, \Cref{lem:canonical}, \Cref{prop:E6hyp}(i), \Cref{thm:E6allorders},
+\Cref{lem:twist}, \Cref{lem:outer} and their corollaries, \Cref{prop:E6reduce}, \Cref{lem:E6sliceD4}, \Cref{prop:E6sliceid},
+\Cref{lem:E6conetransfer}, \Cref{thm:E6slice}, \Cref{prop:E6master}, \Cref{thm:E6analyticV}, \Cref{thm:E6analyticF},
+\Cref{lem:E6shift}, \Cref{lem:E6sheet}, \Cref{lem:E6exact}, \Cref{thm:tppE6}, \Cref{prop:E6periodjets}.
+\item[(c)] \emph{Verified by machine, as exact finite computations:} the group data of \Cref{ssec:E6defs};
+\Cref{prop:E6hyp}(iii); the root data in the table of the proof of \Cref{lem:E6sliceD4}; \Cref{lem:E6OP}; the vanishing of the
+linear forms of the three weights with $\re^{\bra\omega,\xi\ket} = 1$ on $\mathrm{Fix}(\sigma)$ and the Jacobian determinant $1$ of
+$Y$ at $0$, used in \Cref{thm:E6analyticF}(o); and the computations in the proof of \Cref{lem:E6mu3}, on which the
+divisibility of $p_b$ in \Cref{thm:E6analyticF}(o) and the identification of the curve $P = 0$ with the shifted curve in
+\Cref{thm:tppE6} rest.
+\item[(d)] \emph{Cited:} the associativity in \Cref{prop:E6hyp}(ii) \cite[Thm.~1]{MR2411404}; Tseng's theorem and the
+Jarvis--Kimura theorem, through \Cref{rmk:E6verbatim}; the polynomial $Q^{[1]}$ \cite{brini2025dubrovin}; and the
+comparison in all degrees for $[\bbC^2/2D_4]$, used in \Cref{thm:E6slice}, which is \Cref{thm:allorders}(a) as established in
+\Cref{sec:allorders}, resting in turn on \cite[Appendix~A, Thm.~A.1]{MR2510741}, and which is also a consequence of
+\cite{MR3096798}; and, in \Cref{lem:E6shift}, the Frobenius structure on the orbit space of the extended affine Weyl group of
+type $E_6$ \cite[Lemma~1.1, Lemma~2.1, Cor.~2.1, (2.9), Thm.~2.1]{MR1606165}, its Dubrovin duality with the quantum cohomology of
+$Y$ \cite{brini2025dubrovin}, and the description of twisted periods and their shift under almost duality \cite[\S\S2--3]{MR2070050}.
+\een
+\Cref{thm:E6slice} is used in the proof only for the $[-1]$- and $[4]$-jets of the branch $3$; every other jet along $[-1]$ or
+$[4]$ is also given by \Cref{prop:E6periodjets} and \Cref{cor:twist}.
+\end{rmk}
+
+\subsection{Verification and status}\label{ssec:E6status}
+
+\begin{rmk}[verification]\label{rmk:E6verification}\sloppy
+The computations behind this section are made by the scripts in the folder \texttt{scripts/e6} of the project, which read
+their data from \texttt{scripts/data} and are run, one kernel at a time, by \texttt{scripts/run-all.sh}; the file
+\texttt{scripts/README.md} lists every run with its arguments, its log and its counts. Each script prints \texttt{PASS} or
+\texttt{FAIL} per check; the counts below are those of the logs of that run, and every control listed is detected.
+\ben
+\item[(a)] \texttt{verify-E6-group.wls}, $82$ checks: $2T$ from unit quaternions, its classes and character table with both
+orthogonality relations; the McKay graph and the labelling of the nodes; the marks, the $36$ positive roots and
+$1\le m_\beta\le23$; the ages, the Bernoulli series and \Cref{lem:gammadelta} for the six twisted sectors, and the four series
+$F_c$; the class algebra, the pairing, the idempotents, \eqref{eq:E6w} and $|\det[\,\unit\,|\,w\,]| = 110592$;
+\Cref{lem:E6dict}(i) and (ii) for $2T$; $\sigma$ and its action on classes, characters and nodes; the normal subgroups. Its
+eight controls include \Cref{lem:E6dict}(i) without the complex conjugate and (ii) with the diagonal pairing.
+\item[(b)] \texttt{e6-jets.wls}, merge run: the degree-zero eikonal system has exactly seven solutions, the vectors
+$w^{(\alpha)}$ (\Cref{prop:E6hyp}(iii)).
+\item[(c)] \texttt{verify-E6-SliceD4.wls}, $35$ checks, no Mathematica message: the table of the proof of
+\Cref{lem:E6sliceD4} row by row, with the relation for $\Theta$; \eqref{eq:E6sliceD4} as six exact identities of rational
+functions of $X_1,X_2$ over $\bbQ(\zeta)$, and the two span statements; \Cref{lem:E6conetransfer}; six controls.
+\item[(d)] \texttt{verify-E6-twist.wls}, $36$ checks: $\pi$, $w_\chi$ (an isometry permuting the $72$ roots), the character
+identity of step (1) ($216$ cases per character, and its failure at the identity class), the congruence of step (2), the
+relations of steps (3) and (4), and $7776$ term-by-term identities per character, for $\chi_{1'}$ and $\chi_{1''}$; the same
+ingredients for the three sign characters of $2D_4$; four controls.
+\item[(e)] \texttt{verify-E6-outer.wls}, $25$ checks: $\phi$ derived from $2O$; $\sigma$ on classes, characters and nodes; the
+invariance of $M$, $C$, the marks and $R^+$; $432$ identities for the factors of \eqref{eq:E6cres}; the orbit count of
+\Cref{prop:E6reduce}; the case of $2D_4$; five controls.
+\item[(f)] \texttt{e6lg-curve.wls}, $19$ checks, no Mathematica message: the first identity of \Cref{lem:E6mu3} at
+three rational points of the torus, superseded by (m); \Cref{lem:E6OP} exactly; and \Cref{rmk:E6curve}(b)
+numerically, each of
+the seven branches being matched, in three directions, by six critical values $2\log(\Lambda/\Lambda(0))$ agreeing with
+$L_\alpha$ to $10^{-12}$. The check recorded earlier as a failing control was mis-specified: it asked the model built
+from the dual representation of dimension $27$ \emph{not} to reproduce the seven branches, which is impossible, that
+representation being isomorphic to the one used. It now records that the two give the same branches, and two controls
+that do fire replace it: matching against $\log(\Lambda/\Lambda(0))$ instead of $2\log(\Lambda/\Lambda(0))$, and against
+$L_\alpha$ at $\tau(1+10^{-3})$ instead of $\tau$; each leaves no match at all in any direction. The second needs the
+shift $10^{-3}$, since in one direction the linear term of $L_\alpha$ nearly vanishes on three branches and a shift of
+$10^{-6}$ moves it by less than the tolerance. The $162$ messages of the earlier run, warnings raised at candidate roots
+that the search discards, are quieted inside that search.
+\item[(g)] \texttt{e6lg-op.wls}, $8$ checks: \eqref{eq:E6insertions} exactly, and the values $w_c$ of
+\Cref{prop:E6master} at every critical point of $\Lambda_B$.
+\item[(h)] \texttt{e6lg-periods.wls}, run 3: its first three parts pass ($5$ checks), comparing the insertions with finite
+differences of $\Lambda$, $\Pi_V(0)$ with the Beta integral, and the central differences of $\Pi_V$ in all six directions
+with \Cref{prop:E6master} (to $10^{-10}$); its fourth part, on $C_1$ before the division by $(\mu-1)^3$, did not complete and is
+superseded by \texttt{e6lg-c1.wls}.
+\item[(i)] \texttt{e6lg-c1diag.wls}: the exact linear forms of the weights with $\re^{\bra\omega,\xi\ket}\in\{1,\omega,\omega^2\}$;
+those with $\re^{\bra\omega,\xi\ket} = 1$ vanish along $e_{[-1]},e_{[4]},e^\sigma_3,e^\sigma_6$ and not along $e_{[3]}$ or $e_{[6]}$
+alone.
+\item[(j)] \texttt{e6lg-c1.wls}, $9$ checks, and \texttt{e6lg-qde.wls}, $4$ checks: the numerical confirmation of
+\Cref{thm:tppE6} recalled in \Cref{rmk:tppE6}(b), with its controls; divisibility by $(\mu-1)^3$ at a point of $\mathrm{Fix}(\sigma)$ and not
+off it; $\Pi_1(0)$, \Cref{prop:E6master} on $C_1$, and central differences along $\mathrm{Fix}(\sigma)$.
+\item[(k)] \texttt{e6lg-asv.wls}, $14$ checks, and \texttt{e6lg-asv1.wls}, $17$ checks: the explicit ingredients of the proofs
+of \Cref{thm:E6analyticV} and \Cref{thm:E6analyticF}, namely the extreme coefficients, the inequalities on $\Sigma$ (exact
+identities, the constants, and a grid of $2005$ points), the Rouch\'e data at $|\tau| = 10^{-3}$
+($\varsigma\,\re^{2|x|}/|\tau|\le6.2$ and $3.2$), the Jacobian determinant of $Y$ at $0$, the $\sigma$-equivariance of $Y$,
+divisibility at random points of $\mathrm{Fix}(\sigma)$ and the reflection symmetry; and, as a numerical confirmation of
+(b) of both theorems at $\tau = (1,-2,3,1,-1,2)/300$ and $(1,-2,3,3,-1,-1)/300$, the leading Laplace term (the ratio
+extrapolates to $1-8\cdot10^{-9}$) and the first derivatives (to $7\cdot10^{-9}$ and $1.3\cdot10^{-8}$), with controls.
+\item[(l)] \texttt{probe-E7slice.wls}, $8$ checks: the comparison of \Cref{rmk:E6E7} through total degree $4$.
+\item[(m)] The computations of the proof of \Cref{lem:E6mu3} are made by \texttt{verify-E6-mu3.wls} ($15$ checks, no
+Mathematica message): the heights and the bounds $\mathsf B_m$, the rule $-W(\omega_i) = W(\omega_{i^*})$, the full column rank modulo $p$ and the exact agreement for
+$m\le13$, $Q(\mu;Y)$ against the product at five further points, and the three identities; that $Q^{[1]}$ as printed in
+\Cref{rmk:E6curve} coincides with the polynomial used in the other scripts; the values of \Cref{lem:E6OP}; and four controls,
+namely the expansion without $\mu^3$, a perturbed $c_6$, the rule for $\mathcal S_{27-m}$ without the bar, and the bound
+$\mathsf B_6-1$.
+\een
+Finite computations from the structure constants alone were also carried out: $J^{\mathrm{OP}}$ through total degree $6$
+($29$ checks), the criterion of \Cref{lem:JKcriterion} through degree $4$ ($16$ checks), and the transport recursion in all
+six variables, which gives \eqref{eq:E6onejet} for all $42$ pairs through $z^3$ ($20$ checks). They serve as independent data
+in (d) and (e); nothing in this section depends on them.
+\end{rmk}
+
+\begin{rmk}[status]\label{rmk:E6status}\sloppy
+\ben
+\item[(a)] \emph{Proved:} the equivalence of the comparison in all degrees with the forty-two identities
+(\Cref{thm:E6allorders}); the two symmetries and the reduction to four series (\Cref{lem:twist}, \Cref{lem:outer},
+\Cref{prop:E6reduce}); the fourteen slice jets at all orders (\Cref{thm:E6slice}), given the comparison for $[\bbC^2/2D_4]$;
+the master identity at the orbifold point (\Cref{prop:E6master}); the analytic statements on $C_V$ and on $C_1$ along
+$\mathrm{Fix}(\sigma)$ (\Cref{thm:E6analyticV}, \Cref{thm:E6analyticF}); the form of the curve (\Cref{lem:E6mu3}); the
+twisted-period property on these contours (\Cref{thm:tppE6}); and all forty-two identities and the comparison in all degrees for $[\bbC^2/2T]$ (\Cref{thm:E6main}). The
+inputs of each are listed in
+\Cref{rmk:E6inputs}.
+\item[(b)] \emph{Taken as input:} the results cited in \Cref{rmk:E6inputs}(d), among them the Dubrovin duality of
+\cite{brini2025dubrovin}.
+\item[(c)] \emph{Open:} nothing in this section. The scripts of \Cref{rmk:E6verification} are packaged in the folder
+\texttt{scripts} of the project, with the control of (f) replaced; and the relation with type $E_7$ recorded in
+\Cref{rmk:E6E7} is \Cref{lem:E7slice}, proved in all degrees.
+\een
+The comparison for $[\bbC^2/2D_4]$ used in \Cref{thm:E6slice} is established in \Cref{sec:allorders}, where it also rests on
+\Cref{prop:triality} and \Cref{prop:lines}, stated there without proof (\Cref{rmk:statusproved}); \Cref{lem:outer} proves the
+equivariance in \Cref{prop:triality}(ii), and \Cref{lem:twist} the vanishing at the start of \Cref{prop:lines}. Hu's theorem
+\cite{MR3096798} gives the same input independently.
+\end{rmk}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,0 +1,171 @@
+REPORT v-int -- E8 LARGE RADIUS (STAGE 3), WORKFLOW lr8, PHASE 3, VERIFICATION V-a                       (agent v-int, 15 Oct 2026)
+=====================================================================================================================================
+Folder: LR8/v-int = <scratch>/scratchpad/lr8/v-int
+(scripts/, data/, logs/).  Nothing was written under P or <user home>/tc-local; no E8 root input was opened; the only project script run
+is the runner P/work/e6i/run-wl-par.sh (limit 540 s, one kernel at a time, foreground).  No plan mode, no Monitor, no SendMessage.
+Kinds: HAND, EXACT (machine identity), BALL (none here), NUM (confirmation only, never an input).  h = 2/z, q = e^{i pi h},
+G_m = Gamma(m h) Gamma(-(m+1) h)/Gamma(-h).
+
+0. VERDICT
+----------
+RIGOROUS (for the scope of V-a, which is NUM by the plan, plan.txt:26): no CRITICAL, no MAJOR, no MINOR finding; four NOTEs (section 5).
+Every quantity re-derived with my own code agrees with a2's and a1's files, and every deliberate alteration (one Gamma factor, one
+relabelling, one label swap, one lift, a wrong c, level, phase, sign of lambdaStar, label assignment) is detected.
+Final runs: 4 scripts, 85 PASS lines (24 of them detected controls), 0 FAIL, 0 kernel messages, 178.5 kernel s.
+  (1) A4 corner p7, by an independent integrator (log-plane Newton continuation + exact Lagrange-inversion finite parts): K_A4, K_A4^in,
+      P_n[v1..v5] for n = 0..19, the relabelling (period exactly 20), the sheet sums, the relations, the hairpins k = 1..19 and the passage of
+      all 120 positive roots of E8 (n = 0..19) equal a2's closed forms at seven h to <= 3.7e-42 (tolerance 1e-30); the canonical half-thimble
+      ends (v^(0), v^(4)) / (v1, v2); my own one-form coefficients (Cartan pairing) equal a2's cA4 exactly.  A3 at E6&E7 (n = 0..11, K, K^in,
+      passages of the E8 roots), A2 and A1 likewise (<= 2.3e-44).  Number to number, my values equal a2's quadrature values at six common h to
+      <= 4.0e-37 and a2's tracked relabelling table equals mine.
+  (2) Node plateau with E8's node data (x3 = t - i pi/10, arg r = pi/20): K_C+, K_C- from their definitions at t = 5, 8, 20 and four h equal
+      a2's series, K_C- = K_C+ + 2 pi i F, and a2's Euler form to working precision (60 digits); the C-level passage 2 q^{2k+1} Gamma(-h)
+      Gamma(1+h) F (k = 0, 1; t = 5, 8); the leading terms x3 - 2 H_{-1-h} (+ 2 pi i) with remainder <= 2.3 |Q3| (1 + |x3|); one turn around
+      lambdaStar_+ exchanges the node roots; the hand angle bounds of a2's proof (b) hold.
+  (3) Corner table: from the Newton polygons of the arm discriminants alone [EXACT] I derive, for the seven isolated corners, beta_p,
+      varpi_p, level, phaseOverPi, kappa_p/kappa_C, lambdaStar_p, the model A_m and G_m; all agree with a1's e8-corners.m, a2's "corners" and
+      lamP/2 of e8lg-fix.m.  a_9 = -337500 and the large-t arguments (only the node pair coincides; next pi/60) [EXACT].  Against the run-1
+      TRACK (state-B.m, not a1's Levi maps) at t = 10, 20 [NUM]: a1's c_p, g_p and leading remainders hold at all nine corners
+      (E = |rho - c - R|/|R| <= 1.4e-2 at t = 10, <= 9.1e-5 at t = 20, scaling as delta^{1/2} or delta), and a1's N_b and labels are reproduced.
+
+1. SOURCES READ
+---------------
+BRIEF-LR8.txt (all); S3S/plan.txt (all); critic-plan.txt, e8-lr.txt, e7-lr-a.txt (V-a rows); the E7 precedent P/work/route2e7/lr7/v
+(REPORT.txt section 1, v-a3.wls in full, logs/v-a3.log).  LR8/a2/REPORT.txt (all) and e8-corner-integrals.m (all); LR8/a1/REPORT.txt (all),
+e8-corners.m (all), a1-fibre.wls header (for the layout of state-B.m); the results of p1, p3, a1, a2, a4d, pl, b1, b2 given in the task.
+
+2. INPUTS (read only; sha256 checked in the scripts)
+---------------------------------------------------
+  LR8/a2/e8-corner-integrals.m                     50b7501377020c3383458885ccd3e29f33998bd8246ae508cb342065fb12d8f2  (closed forms, corner rows)
+  LR8/a2/data/e8a2-quad-a4-set1.m, -set2.m         af9af1c8..., 9adbb0ba...  (a2's quadrature values)
+  LR8/a2/data/e8a2-gapn.m                          df65a4ff...  (a2's tracked relabelling)
+  LR8/a1/e8-corners.m                              05571af18a3122254aac1aa3c4e5092375e11903f8783c12bef496998495e896  (the corner table)
+  P/scripts/data/e8/e8-group-data.m                4a1066735fd39e54663cf6c7b928792e94aa841c0a77190d4e506bbfbc7a6550  (Cart, marks, posRoots)
+  P/work/eki/data/e8lg-fix.m                       e7a607f613e6d80d3f9bde170ac273e8daec4d2b699a2e4eb4629f6826bd6306  (lamP)
+  P/cluster/e8-run1/e8-track/results/state-B.m     9a6a63d45fedee4a8649edbc9b934ab58800fa0b752f8c74888448cf7c21cc36  (track cps, t = 10, 20)
+  Engine template: P/work/route2e7/lr7/v/v-a3.wls (the E7 verifier's code, read and generalised; nothing of a2's or a1's code is used).
+  The arm polynomials of section 4 (T1) are a2's REPORT 4.1 form with the base symbols set to 1 (an input: they are the grade-0 orbit sums,
+  verified exactly by a2 e8a2-sym S1d and by a1's Levi identities L2; a1's S_3 identity by full expansion is still the Stanage task, a1 O1).
+
+3. METHODS (why the re-derivation is independent)
+-------------------------------------------------
+ * Integrals (v-a4.wls): a2 integrates the definitions in the lambda-plane after NSolve root selection.  I integrate the model
+   v^{n+1} - v^n + (-1)^n lambda = 0 (n = 1..4) on lines ell = u + i theta of the log-plane with 40-point Gauss-Legendre panels, continue the
+   root by Newton from node to node, and add both infinite ends EXACTLY as finite parts of the Lagrange-inversion series (exact rational
+   coefficients; bottom continued from Re h > 0, top from Re h < 0).  Labels are defined from the series (a2's REPORT section 2); the top
+   label reached is found by matching the continued root with the n+1 top series (no relabelling rule is used).  The one-form of every
+   positive root is derived from <gamma, dX'> = sum_k (gamma, alpha_k) dlog w_k with w7 = f1, w6 = f1 f2/Q7, ..., w3 = f1..f5/(..): its arm part
+   is sum_i C_i dlog f_i, C_i = sum of (gamma, alpha_k) over the arm nodes at or beyond position i (node 3 included), and the part
+   anti-invariant under S5 is C_i - mean(C).  60 digits, 120 series terms, tolerance 1e-30 fixed in advance.
+ * Plateau (v-plat.wls): K_C+- from the definition on Sigma_+- = lambdaStar_+- [1, oo), log lambda = 2 Log(1 +- r) + log s: Gauss panels in y
+   (u = log s = y^2, w analytic in y), graded geometrically at y = 0 and at Re y_s, y_s^2 = log(lambdaStar_-+/lambdaStar_+-) (the other
+   branch point), Newton continuation on w^2 - (1 + Q3 - lambda) w + Q3, and the top end as the exact finite part of the Taylor series of
+   log(w/(-lambda)) in 1/lambda; the C-level passage with the bottom series of log w in lambda.  a2 used Euler/DLMF forms and a lambda-plane
+   quadrature.
+ * Corner table (v-tab.wls): the corners are the lower edges of the Newton polygon of Disc_mu(arm polynomial) in (degree in w3, degree in s)
+   under Q_k -> s^{d'_k}; the slope of an edge is <beta_p, d'>, its edge polynomial in lambda = -w3 s^{<beta_p, d'>} has exactly one nonzero
+   root lambdaStar_p; nine gradings (d and d + e_k on the arm) give beta_p exactly.  Then varpi_p = omega_3 + beta_p, level = <varpi_p, d>,
+   phaseOverPi = -<varpi_p, marks>/60, kappa_p/kappa_C = Q^{-beta_p}.  The c_p test uses the run-1 track (an independent computation on the
+   full curve) and MY kappa_p = e^{level t + i pi phaseOverPi} (exact).
+
+4. RESULTS (statements, kind, checks)
+-------------------------------------
+4.1 A4 corner p7 (v-a4.wls, logs/v-a4.log: 36 PASS incl. 9 controls, 158.7 s)
+  V1 [NUM] K_A4 = (q^4 - q^-4) G4 (5.1e-45), K_A4^in = (q^4+q^2+1+q^-2+q^-4) G4 (5.5e-45), and the Beta forms (q^-1 - q) B(-5h,1+h), B(4h,1+h),
+     q B(-5h,1+h) of a2's file, at h = -1/50 - i, -3/10 + i/5, -3/20, -2/5 + 7i/10, -1/8 - 3i/2, -9/20, -13/100 + 37i/100.
+  V2 [NUM] P_0[v1..v5] = (-(q^4+q^2+1+q^-2), q^4, q^2, 1, q^-2) G4 and P_n[v_i] = a2's PnExpr for n = 0..19, i = 1..5 (max 3.7e-42).
+  V3 [NUM, discrete] the tracked top labels for n = 0..19 equal a2's relabelTopExpr; every root reaches exactly one top label, five distinct
+     per gap; the tracked table has period exactly 20 (no period 1, 2, 4, 5, 10); it equals a2's own tracked table (e8a2-gapn mapA4).
+  V4 [NUM] the canonical half-thimble at lift 0: outward (va, vb) end on (v^(0), v^(4)); inward on (v1, v2) (matched to 2.6e-77).
+  V5 [NUM] sum_i P_n[v_i] = 0 (2.9e-55 relative), P0[v1] - P0[v2] = -(K + K^in), P0[v1] - P0[v5] = q^2 (K - K^in), (q^2 - 1) P0[v1] = -q^2 K,
+     P_{n+4} = q^8 P_n; hairpins around o_k (k = 1..19): -q^{2k} K on v1, +q^{2k} K on v_{Mod[-k,4]+2}, 0 on the other three (5.1e-45).
+  V6 [EXACT] my one-form coefficients C_i - mean(C) equal a2's cA4 for all 120 positive roots (41 distinct (a,b,c,d)).
+  V7 [NUM] the passage of every positive root at p7, sum_i c_i P_n[v_i], equals a2's passRoot for n = 0..19 at four h (3.5e-54 relative to
+     |q^{2n} G4| max(1, |q|^{+-4})).
+  V8 [NUM + EXACT] A3 at E6&E7: P_n (n = 0..11) = a2's PnExpr (4.5e-60), tracked relabelling = a2's, K, K^in (1.0e-44), inward vb = v4;
+     one-forms on (f2..f5) = a2's A3 coeffs (EXACT); passages of all 120 E8 roots = a2's passRootMod3 (2.0e-60).  A2 (m = 0..5) and A1
+     (m = 0..3) P, relabelling, K, K^in = a2's file (<= 2.3e-44).
+  Controls detected: K vs (q^4 - q^-4) G3 (one Gamma factor altered); PnExpr with Gamma(-4h) for Gamma(-5h); a2's relabelling shifted
+     n -> n+1; v1 -> v^(Mod[-n,5]) (the E7 pattern); a period-4 top map; a2's file with P0[v3] <-> P0[v4]; the lift + 2 pi i; the gap-(n+1)
+     passage formula in the gap n (alpha_4); E7's p6 one-form one position too low.
+4.2 Number-to-number comparison with a2's quadrature (v-cmp.wls, logs/v-cmp.log: 6 PASS incl. 2 controls, 2.5 s)
+  V9 [NUM] at the six common h my K_A4, K_A4^in, P_0[v1..v5] equal a2's values to <= 4.0e-37 (the worst is P_0[v5] at h = -1/8 - 3i/2,
+     |q^-2| = e^{-3 pi}, a2's reported worst; against the closed form my value there is within 3.7e-42).  Control: a2's P_0[v3] vs my P_0[v4].
+4.3 Node plateau (v-plat.wls, logs/v-plat.log: 17 PASS incl. 5 controls, 11.3 s)
+  V10 [EXACT] x3 = <alpha_3, X(t)> = t - i pi/10 from marks_3 = 6, d_3 = 1; the node model has critical values (1 -+ r)^2 at w = +-r.
+  V11 [NUM, 30 digits + EXACT identity] a2's hand bounds for arg r = pi/20, rho <= e^{-5/2}: 2 arg(1+r) <= 2 rho sin(pi/20) <= 0.0257 < pi/20,
+     -2 arg(1-r) <= 2 rho sin(pi/20)/(1-rho) <= 0.0280 (at 400 radii), Im((0 - lambdaStar_-) e^{-i theta}) = (1 - rho^2) sin theta (exact).
+  V12 [NUM] on Sigma_+- the continued root stays the upper root and ends on -lambda; K_C+ = sum_k KCpTerm (a2) = a2's Euler form
+     (Gamma(-h)^2/Gamma(-2h)) 2F1(-h,-h;-2h;1-Q3), and K_C- = K_C+ + 2 pi i 2F1(-h,-h;1;Q3), at t = 5, 8, 20 and h = -3/10 + i/5, -3/20,
+     -2/5 + 7i/10, -1/8 - 3i/2: every difference is zero at the 60-digit working precision.
+  V13 [NUM] |K_C+- - (x3 - 2 H_{-1-h} [+ 2 pi i])| <= 2.3 |Q3| (1 + |x3|) at t = 5, 8, 20 (bound 10 fixed in advance).
+  V14 [NUM] the passage through the C level in the gap k (form 2 dlog w, sheet w ~ 1 - lambda) = 2 q^{2k+1} Gamma(-h) Gamma(1+h) F (k = 0, 1;
+     t = 5, 8), zero at working precision; one counterclockwise turn around lambdaStar_+ exchanges w_up and Q3/w_up (2.3e-75).
+  Controls detected: E7's node data x3 = t - i pi/6; K_C- vs K_C+ (loop dropped); H_h for H_{-1-h}; the lift + 2 pi i; the passage without q.
+4.4 Corner table (v-tab.wls, logs/v-tab.log: 26 PASS incl. 8 controls, 6.0 s)
+  V15 [EXACT] Newton-polygon edges under d: quintic slopes 2, 4, 7, 11 with edge polynomials 1 + 4 lam, -lam(27 lam - 4), -lam^2(256 lam + 27),
+     lam^3(3125 lam - 256); cubic 1, 5 with 1 + 4 lam, -lam(27 lam - 4); {8} 3 with 1 + 4 lam.  Hence lambdaStar = -1/4, 4/27, -27/256,
+     256/3125 (models A1, A2, A3, A4) and levels 199 + slope.  The nine gradings give beta_p = alpha2 (E2&E1), 2 alpha1 + alpha2 (p1), alpha4
+     (E4&E5), alpha4 + 2 alpha5 (E5&E6), alpha4 + 2 alpha5 + 3 alpha6 (E6&E7), alpha4 + 2 alpha5 + 3 alpha6 + 4 alpha7 (p7), alpha8 (p8).
+  V16 [EXACT] varpi_p, beta_p, level (200, 204, 201, 203, 206, 210, 202), phaseOverPi (-569/60, -191/20, -19/2, -289/30, -587/60, -119/12, -142/15),
+     lambdaStar, kappa_p/kappa_C, the canonical log of lambdaStar, model and Gamma factor: mine = a1's = a2's = lamP/2 of e8lg-fix.m at all seven
+     isolated corners (and omega_3: level 199, phase -113/12 for the node pair).
+  V17 [EXACT] -1/prod lambdaStar = -337500 = a1's a9; large-t arguments/pi (7/12, 7/12, -29/60, 9/20, -1/2, 11/30, -47/60, 1/12, -7/15) = a1's;
+     only (C-, C+) coincide; every other pair differs by >= pi/60 (attained by (E2&E1, E4&E5) and (E2&E1, p8)).
+  V18 [NUM] against the track at t = 10 and 20, with a1's labels (C- 6, C+ 1, E2&E1 4', p1 2', E4&E5 5, E5&E6 4, E6&E7 3, p7 2, p8 3'):
+     rho_b = u_b/(kappa_p lambdaStar_p) - 1 satisfies E_b = |rho_b - c_p - R_p|/|R_p| <= 1.4e-2 (t = 10) and <= 9.1e-5 (t = 20), bound
+     100 delta^{1/2} fixed in advance; the decrease from t = 10 to 20 is e^5 (node pair) or e^10 (others), i.e. the next order is delta^{g+1/2}
+     or delta^{g+1}; |rho_b - c_p|/delta^{g_p} lies in [0.24, 2.0] at both t, so g_p is the order of the remainder; N_b = (0 for C+, 7, 7,
+     7, 7, 8, 7, 8, 7 for C-, E2&E1, p1, E4&E5, E5&E6, E6&E7, p7, p8) are integers to the 1e-19 resolution and equal a1's.
+  Controls detected: the p7 edge at slope + 1 (a monomial: no corner); p7 at level 209; c = -(4/3) Q7 at p7; c = -2 Q1 at p1; the E6&E7 phase
+     + 1/60; lambdaStar = +27/256 at E6&E7; labels 2 <-> 3; p7's kappa at level 209.
+
+5. FINDINGS
+-----------
+ NOTE N1 (numerical hazard at the node, for later quadratures and margins).  The ray Sigma_- = lambdaStar_- [1, oo) passes at distance about
+   4 |r| sin(pi/20) = 0.63 |r| from lambdaStar_+ (at leading order in |r|; E7: 4 |r| sin(pi/12) = 1.04 |r|), where w_up has a square-root branch
+   point; in u = log s the near-singularity is at u_s ~ 4 r, Im u_s ~ 0.051 at t = 5.  An ungraded quadrature of K_C- loses accuracy there
+   (my run 2: 1.9e-11 at t = 5 instead of 1e-60).  The plateau lemma itself is exact and unaffected; the geometry matters for any numerical
+   integration of K_C- (V-b, V-d) and for the C-pair separation margins of C3 (a1 O7).
+ NOTE N2 (scope).  Not re-derived here: a1's ownRate, chartRegion, armRateOfLevel, Puiseux and seriesOrderS fields; the general-Q form of c_p
+   (tested along the path only, at t = 10, 20); the C-turn value -<gamma, alpha3> q^{2k} K_C+ (only the root exchange of one turn); a2's
+   per-ray and per-label c+- (b1 and b2 reproduce them); a2's leading-order models of 4.1 (my T1 takes the arm polynomials as input with the
+   base symbols set to 1; it shows that their corners, levels and lambdaStar are a2's and a1's).
+ NOTE N3 (kind).  V-a is NUM except V6, V8's one-forms and V10, V15-V17 (EXACT): the quadratures confirm a2's HAND proofs and exact identities;
+   T3 confirms a1's formal series against the track at two times and does not replace C1/C2 (certified c_p, labels, N_b).
+ NOTE N4 (my own incidents; kept logs; no check weakened).
+   - v-a4 run 1 (logs/v-a4-run1.log): the S0 series check FAILED: I had sampled the top series at |lambda| = e^3 lambdaStar, where the n = 4
+     series ratio e^{-3/5} leaves 1e-34 after 120 terms (> 1e-45).  The engine itself uses the junction e^6 lambdaStar (ratio e^{-6/5});
+     the check now samples the series at the junctions the engine uses, with the same 1e-45 threshold.  All other checks of run 1 passed
+     with the same values.
+   - v-a4 run 2 (logs/v-a4-run2.log, script scripts/v-a4-run2.wls.txt): all passed, but the A3 passage maximum printed as 0: a numerical
+     zero was measured by Abs, so a low-accuracy zero could have passed a 1e-30 test vacuously.  Run 3 measures every numerical zero by its
+     accuracy (absD); the maxima are 2.0e-60 (A3) and unchanged elsewhere.  The same fix was applied to the N_b test of v-tab (run 2).
+   - v-plat runs 1, 2 (logs/v-plat-run1.log, -run2.log; scripts/v-plat-run1.wls.txt, -run2.wls.txt): K_C+- missed at t = 8, 20 (run 1:
+     one Gauss panel on y in [0, 1/2] cannot resolve the double-root scale sqrt|r|) and K_C- at t = 5 (run 2: N1).  Fixed by grading the
+     panels (section 3); the tolerance is unchanged.  Run 1 also printed SetPrecision::preclg (a 80-digit request inside a 60-digit block,
+     harmless); removed.
+
+6. FILES (LR8/v-int; sha256)
+----------------------------
+  scripts/v-a4.wls    8b0c8b9c54b93b881e15ad2390f128672c875886552fc280adef34bf35ad6d13  (final; logs/v-a4.log 1636b173...)
+  scripts/v-plat.wls  bc2ef9939ec69a1e03539dea1d394c0698b69a5ad6897378172f9ea478bedf8d  (final; logs/v-plat.log 47eb3723...)
+  scripts/v-tab.wls   3fae56bb9279948507decd750f66a857283f42ea1eb1c4bcb550c9b86868f845  (final; logs/v-tab.log 3a983208...)
+  scripts/v-cmp.wls   d8f31e5339127e9861caf8c7a2ce18fb1b1ad6e670e4dca0addd1cdf91537740  (final; logs/v-cmp.log 99aeff2d...)
+  data/v-a4.m         9a5e5e1a2467933667fee037d264276f9c016bce6d54f7ed385fa569aa13594c  (note; my A4/A3 values per h, maximal deviations)
+  data/v-plat.m       e7860e1559d71d7e8fba3243ee62a9ea659a79189b92cbb90422ca0a2f381fb9  (note; K_C+- values, deviations)
+  data/v-tab.m        1f362897d45465126d321fe6bab33aafd584e5c9ca5d98be40bddc0621d81848  (note; derived corners, track comparison)
+  Superseded (kept): scripts/v-a4-run2.wls.txt 17338f07..., v-plat-run1.wls.txt 19c57641..., v-plat-run2.wls.txt 2e0a799c..., v-tab-run1.wls.txt
+  ade12b12...; logs/v-a4-run1.log cd1afb49..., v-a4-run2.log c0d5acb3..., v-plat-run1.log 21ccb30b..., v-plat-run2.log 28659a9b...,
+  v-tab-run1.log 64ac61ad....
+
+7. MEASURED COSTS (desktop, one kernel; from the logs)
+------------------------------------------------------
+  Final: v-a4 158.7 s (A4 gap lines 82 s, A3 33 s, passages 11 s), v-plat 11.3 s, v-tab 6.0 s (state-B.m read ~3 s), v-cmp 2.5 s: 178.5 s.
+  Development: v-a4 166.4 + 205.7 s, v-plat 9.1 + 9.6 s, v-tab 5.9 s.  All runs about 575 kernel s (wall about 2-4 min per v-a4 run, with
+  launcher start-up).  The plan's "2 min" for V-a (e8-lr.txt:242) was the order of magnitude.  Nothing needs Stanage.
+
+8. OPEN (not established here)
+------------------------------
+  All items of a1's and a2's reports that are OPEN stay OPEN (H-b, H-theta, the p7 chart, the 203 -> 206 band, C1-C3 certification, S_3 by
+  full expansion).  V-a adds no input to any proof; its results are confirmations (NUM) and exact re-derivations of table entries (EXACT).
