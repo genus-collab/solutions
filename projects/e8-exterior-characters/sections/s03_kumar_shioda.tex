@@ -1,0 +1,101 @@
+\section{Evaluation through the Kumar--Shioda family}
+\label{sec:ks}
+
+\subsection{From the root values to the exterior characters}
+
+Let $g\in E_8(\bbC)$ and let $g_s$ be its semisimple part, in a maximal torus $T$. The eigenvalues of $\Ad(g)$ are those of $\Ad(g_s)$: $1$ with multiplicity $8$, and the root values $v_\alpha=\alpha(g_s)$, $\alpha\in\Delta$, which come in pairs $v_{-\alpha}=v_\alpha^{-1}$. Put $w_\alpha:=v_\alpha+v_\alpha^{-1}$ and
+\begin{equation}
+  F_g(w):=\prod_{\alpha\in\Delta^+}\bigl(w-w_\alpha\bigr),
+  \qquad
+  E_g(z):=\det\bigl(1+z\Ad(g)\bigr)=\sum_{k=0}^{248}\wedgechar{k}(g)z^k .
+  \label{eq:FE}
+\end{equation}
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}
+\label{lem:EF}
+$E_g(z)=(1+z)^8z^{120}F_g(-z-z^{-1})$. If $G_g(w):=F_g(w)-(w-2)^{120}$, then $\deg G_g\le119$ and
+\begin{equation}
+  E_g(z)=(1+z)^{248}+(1+z)^8z^{120}\,G_g\bigl(-z-z^{-1}\bigr).
+  \label{eq:EG}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For $\alpha\in\Delta^+$, $(1+zv_\alpha)(1+zv_\alpha^{-1})=z\bigl(w_\alpha-(-z-z^{-1})\bigr)$, and $|\Delta^+|=120$ is even. Since $F_g$ is monic of degree $120$, $\deg G_g\le119$, and $z^{120}(-z-z^{-1}-2)^{120}=(1+z)^{240}$.
+\end{proof}
+
+So $E_g$, and with it $\wedgechar{k}(g)$ for all $k$, is determined by the values of $F_g$ at $120$ distinct points. The code uses the nodes $w=11,12,\dots,130$; Lagrange interpolation of $G_g$ on these nodes, multiplication by $(1+z)^8z^{120}$, the substitution $w=-z-z^{-1}$ and the addition of the binomial coefficients of $(1+z)^{248}$ are combined into one fixed $120\times120$ matrix over $\bbF_p$, computed once per prime.
+
+\subsection{The multiplicative excellent family}
+
+Kumar and Shioda \cite{MR3117502} consider the rational elliptic surfaces over the $t$-line
+\begin{equation}
+  y^2=x^3+t^2x^2+x\,(p_0+p_1t+p_2t^2)+\bigl(q_0+q_1t+q_2t^2+q_3t^3+q_4t^4\bigr)+t^5,
+  \label{eq:KS}
+\end{equation}
+with parameters $\lambda=(p_0,p_1,p_2,q_0,\dots,q_4)$. For generic $\lambda$ the Mordell--Weil lattice is the $E_8$ lattice, and its $240$ sections of minimal height have the form
+\begin{equation}
+  x=g\,t^2+a\,t+b,\qquad y=h\,\bigl(t^3+c\,t^2+d\,t+e\bigr).
+  \label{eq:section}
+\end{equation}
+The multiplicative structure of the family attaches to $\lambda$ a torus element $g_\lambda$ such that the section $P_\alpha$ attached to a root $\alpha$ has leading coefficient
+\begin{equation}
+  g=\frac{4v_\alpha}{(v_\alpha-1)^2}=\frac{4}{w_\alpha-2},\qquad h^2=g^2(g+1),
+  \label{eq:gh}
+\end{equation}
+where $v_\alpha=\alpha(g_\lambda)$; the relation $h^2=g^2(g+1)$ is the coefficient of $t^6$ in \eqref{eq:KS}. Note that $w_\alpha$, hence $g$ and $h^2$, are the same for $\alpha$ and $-\alpha$; replacing $h$ by $-h$ exchanges $P_\alpha$ and $P_{-\alpha}=-P_\alpha$. Kumar and Shioda give the fundamental characters of $g_\lambda$ as explicit polynomials in $\lambda$ \cite[Thm.~15]{MR3117502}. In our numbering they begin
+\[
+  \chi_7=248-64q_4,\qquad
+  \chi_1=3875-1600q_4+1536p_2,\qquad
+  \chi_6=30380-15680q_4+4608p_2+4096q_3,
+\]
+and the system is triangular in the order $(\chi_7,\chi_1,\chi_6,\chi_8,\chi_5,\chi_2,\chi_4,\chi_3)\leftrightarrow(q_4,p_2,q_3,p_1,q_2,p_0,q_1,q_0)$, each new parameter entering linearly with a coefficient that is $\pm$ a power of $2$ times $1$ or $3$. Hence $\lambda\mapsto\chi(g_\lambda)$ is an isomorphism of affine spaces over $\bbZ[1/6]$, and for a prime $p\ge5$ the parameters $\lambda$ of a point $\chi\in\bbF_p^8$ are obtained by eight modular divisions (\texttt{Surface} in \file{evaluators.hpp}).
+
+\begin{rmk}
+The form \eqref{eq:KS}, the shape \eqref{eq:section} and the relations \eqref{eq:gh} are those used in the implementation; the coefficient matching below reproduces them term by term. We have not re-derived the statement that the sections with $g=4/(w_\alpha-2)$ are exactly $P_{\pm\alpha}$ from \cite{MR3117502}; it is part of what \cref{prop:normalisation} below assumes, and what its checks test.
+\end{rmk}
+
+\subsection{Elimination at a fixed node}
+
+Fix $w$ and set $g=4/(w-2)$, $h^2=g^2(g+1)$. Substituting \eqref{eq:section} in \eqref{eq:KS} and comparing coefficients of $t^5,t^4,t^3$ determines $c,d,e$, divided by $h$ so that no square root of $h^2$ is needed:
+\[
+  c=\frac{(3g^2+2g)\,a+1}{2h^2},\qquad d=d_0(a)+d_1b,\qquad e=e_0(a)+e_1(a)\,b,
+\]
+with $d_1=(3g^2+2g)/(2h^2)$ and $d_0,e_0,e_1$ polynomials in $a$ with coefficients in $\bbQ(w)[\lambda]$. The coefficients of $t^2,t^1,t^0$ then give three equations in $(a,b)$. The first is quadratic in $b$; made monic it reads $b^2+rb+z=0$. Reducing the other two modulo it leaves two equations linear in $b$,
+\[
+  l\,b+m=0,\qquad h_1\,b+j=0,
+\]
+with $\deg_a l=3$ and $\deg_a m=5$. Eliminating $b$ gives
+\begin{equation}
+  T_1:=l\,j-m\,h_1,\qquad T_2:=m^2-r\,m\,l+z\,l^2,\qquad \deg_aT_1=8,\ \deg_aT_2=9,
+  \label{eq:T}
+\end{equation}
+and we set
+\begin{equation}
+  R(w;\lambda):=\frac{\Res_a(T_1,T_2)}{\Res_a(l,m)^2}.
+  \label{eq:R}
+\end{equation}
+The common zeros of $l$ and $m$ are common zeros of $T_1$ and $T_2$ that do not come from a solution $(a,b)$; the denominator removes them. The code checks the degrees in \eqref{eq:T} at every evaluation and stops if they drop.
+
+\begin{prop}\genusstatus{numerically supported}
+\label{prop:normalisation}
+Let $\lambda_{\mathrm{id}}$ be the parameters of the identity, $\chi(g_{\lambda_{\mathrm{id}}})=(\dim V_{\omega_i})_i$, so that $F_{\mathrm{id}}(w)=(w-2)^{120}$. For every node $w$ with $R(w;\lambda_{\mathrm{id}})\ne0$ and every $\lambda$,
+\begin{equation}
+  F_{g_\lambda}(w)=(w-2)^{120}\,\frac{R(w;\lambda)}{R(w;\lambda_{\mathrm{id}})}.
+  \label{eq:norm}
+\end{equation}
+\end{prop}
+
+In words: $R(w;\lambda)$ vanishes exactly at the $w_\alpha$, with the right multiplicities, and its remaining factor depends on $w$ only. We have not proved this. It is supported by:
+\begin{enumerate}
+  \item at every prime, the values $\wedgechar{k}$ obtained through \eqref{eq:norm} agree, at a point off the sampling grid, with the characteristic polynomial of the Steinberg adjoint matrix (\cref{sec:steinberg}), and at the dimension vector with $\binom{248}{k}$ (this second check tests the interpolation, since \eqref{eq:norm} holds at the identity by construction);
+  \item the benchmark package compares all $120$ outputs of the Kumar--Shioda evaluator with the Steinberg evaluator at $1000$ points for each of three primes, with no difference;
+  \item a posteriori, the interpolated table agrees with \cite{Brini:2019e8}, which forces \eqref{eq:norm} to have held at every one of the $950\,077$ sample points at each of the ten primes (\cref{rmk:aposteriori}).
+\end{enumerate}
+A proof would show that $\Res_a(T_1,T_2)/\Res_a(l,m)^2$ is, as a polynomial in $\lambda$, a constant multiple of $\prod_{\alpha\in\Delta^+}(w-w_\alpha(\lambda))$; the natural route is through the degrees in $\lambda$ and the leading coefficients in $a$, which depend on $w$ only.
+
+\subsection{The evaluator}
+
+At a point $\chi\in\bbF_p^8$ the evaluator (\texttt{Oracle} in \file{evaluators.hpp}) computes $\lambda$, then $R(w;\lambda)$ at the $120$ nodes, then $G(w)=F(w)-(w-2)^{120}$ by \eqref{eq:norm}, and finally the $120$ exterior characters by \cref{lem:EF}. Three implementations of the resultants are provided: the Sylvester determinant, the Euclidean algorithm, and a batched Euclidean algorithm. The last one runs the Euclidean remainder sequence for all $120$ nodes in step and inverts the $120$ leading coefficients of each step with one modular inversion and prefix products; it is the production path. If a leading coefficient vanishes the point is recomputed node by node, and if the elimination is singular there the Steinberg evaluator is used instead. In the production run this happened at $12$ and $5$ of the $9\,500\,770$ evaluations respectively (\cref{tab:timings}).
+
+On one core of Stanage (benchmark job $12607021$, GCC 14.3.0, $1000$ points for each of three primes) the batched evaluator takes $0.21$--$0.24$\,ms per point and prime, against $0.41$--$0.45$\,ms for the Steinberg evaluator, $0.45$--$0.50$\,ms for the plain Euclidean and $0.81$--$0.90$\,ms for the Sylvester version.

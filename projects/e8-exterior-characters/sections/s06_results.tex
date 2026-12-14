@@ -1,0 +1,61 @@
+\section{Implementation, checks and results}
+\label{sec:results}
+
+\subsection{The run}
+
+The production package (\file{code/e8-production/}) consists of \file{production.cpp} and \file{evaluators.hpp} (C++17 with OpenMP), the data files \file{roots.tsv}, \file{stencil.tsv} and \file{norm-witness.txt}, the exact checks \file{verify.wls} and the reader \file{ExteriorCharacters.wl} (both in Mathematica), the comparison script \file{compare\_e8.py}, and the job script \file{production.slurm}. The job script checks the source against \file{SOURCE.sha256}, compiles with GCC 14.3.0, runs the exact checks of \cref{sec:certificate}, and then runs, for each prime, the sampling, interpolation and checks of one pass, with a checksummed checkpoint after each pass. It runs this first for a pilot in degrees $k\le6$, on the $38$-element support of \cref{rmk:lowerset}, and then for $k\le120$; it merges the ten passes by \cref{cor:lift}, runs the checks again on the merged table, and writes the results with their checksums.
+
+The run used one node of the Stanage cluster of the University of Sheffield with $20$ OpenMP threads (job $12607152$). The results carry the hash \texttt{d97ae13097b59188} of \file{SOURCE.sha256}, which identifies the source that produced them. \Cref{tab:timings} gives the time of each pass, as recorded in \file{results/timings.csv}; the ten passes took $193$\,s in all, of which $164$\,s were sampling ($950\,077$ evaluations per prime), $16$\,s interpolation and $14$\,s checks and output. The job log (\file{code/logs/e8prod-12607152.log}) records the source check, the exact checks, one line per pass, and the final \texttt{COMPLETE}; the Frobenius bound computed by \file{verify.wls} is $8987995227/2^{24}\approx535.73$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+prime & sampling (s) & interpolation (s) & checks, output (s) & batch retries & fallbacks\\
+\midrule
+536870909 & 16.49 & 1.55 & 1.41 & 0 & 0\\
+536870879 & 16.39 & 1.55 & 1.40 & 5 & 5\\
+536870869 & 16.37 & 1.55 & 1.40 & 2 & 0\\
+536870849 & 16.35 & 1.55 & 1.40 & 0 & 0\\
+536870839 & 16.43 & 1.55 & 1.40 & 0 & 0\\
+536870837 & 16.35 & 1.55 & 1.39 & 1 & 0\\
+536870819 & 16.33 & 1.55 & 1.39 & 2 & 0\\
+536870813 & 16.43 & 1.59 & 1.42 & 1 & 0\\
+536870791 & 16.33 & 1.55 & 1.40 & 1 & 0\\
+536870779 & 16.33 & 1.55 & 1.39 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The ten prime passes of the production run. A batch retry recomputes one point node by node (\cref{sec:ks}); a fallback evaluates it with the Steinberg evaluator.}
+\label{tab:timings}
+\end{table}
+
+For comparison, the dominant step of the computation of \cite{Brini:2019e8} was estimated at about $7.5$ CPU-years, and the whole computation took about six weeks on roughly a hundred cores.
+
+\subsection{Checks}
+
+\begin{enumerate}
+  \item \emph{Exact certificate.} \file{verify.wls} checks the primes, the Frobenius bound \eqref{eq:frob} and the majorant of \cref{thm:bound} in exact arithmetic, before the run and again on the merged table, together with four stored coefficients: $\mathfrak p_1=x_7$, $\mathfrak p_2=x_6+x_7$, $\mathfrak p_3=x_5-x_7+x_7^2$, and $N^{(6)}_{(3,0,0,0,0,0,0,0)}=-1$.
+  \item \emph{Each prime.} After interpolation the table is evaluated at a fixed point off the sampling grid and compared with the dense characteristic polynomial of the Steinberg matrix there (\cref{sec:steinberg}), and at the dimension vector \eqref{eq:dims}, where $\mathfrak p_k$ must equal $\binom{248}{k}$.
+  \item \emph{The lift.} Every coefficient passes the test of \cref{cor:lift}; the merged table is reduced modulo an eleventh prime, $536870767$, and the two checks of (ii) are repeated there. Both the pilot and the full run must find $24$ nonzero coefficients in degree $6$.
+  \item \emph{Benchmark.} The separate benchmark package (\file{code/e8-benchmark/}) compares the four point evaluators (Steinberg; Kumar--Shioda batched, Euclidean and Sylvester) at $1000$ points for each of three primes, all $120$ outputs, and eight points per prime with the dense characteristic polynomial. On Stanage (job $12607021$, log \file{code/logs/e8compare-12607021.out}) all $1000\times120$ values matched at each prime, with no batch retries.
+  \item \emph{Degree $6$ by a different method.} The script \file{e8-wedge6-20261213-174950.wls} computes $\mathfrak p_6$ modulo $127$ from the weight systems of $V_{\omega_7}$, $V_{\omega_1}$ and $V_{\omega_8}$ by Hensel lifting and divided differences, without the Kumar--Shioda family or the Steinberg matrix, and compares it with a stored table. It was run before the production job; its output was not kept, so we do not count it among the checks of this run.
+\end{enumerate}
+
+The checks of (ii) are spot checks: a wrong residue table would pass them only by accident, but they do not prove the residues correct.
+
+\subsection{Comparison with the 2019 table}
+
+The script \file{compare\_e8.py} reads both tables, matches their exponent dictionaries (they have $950\,077$ and $949\,468$ entries, in different orders and layouts) and compares the $120$ coefficients of every exponent as signed integers, an absent exponent counting as zero. The report \file{comparison.csv} lists, for every $k$, the number of nonzero coefficients in each table and the number of differences. There are no differences, for any $k$. In particular:
+\begin{itemize}
+  \item $949\,468$ exponents of $\cI$ carry a nonzero coefficient for some $k$, and the remaining $609$ have $N^{(k)}_\iota=0$ for every $k$;
+  \item the largest support, $949\,256$ monomials, occurs at $k=118$, as found in \cite[\S2.2]{Brini:2019e8}.
+\end{itemize}
+
+\begin{rmk}
+\label{rmk:aposteriori}
+The agreement also certifies the computation itself. The table of \cite{Brini:2019e8} was obtained by a different method, with rigorous rounding. Suppose it is correct, so that it equals $(\mathfrak p_k)$. For each prime, the residue table of the run is the reduction of the merged table, which equals $(\mathfrak p_k)$, and by \cref{lem:newton}(ii) it determines the sample values on the grid. So every one of the $950\,077$ sample values was correct, at each of the ten primes. In particular \eqref{eq:norm} held at all of these points, and the consequence $\det(1+zA)=E_g(z)$ of \cref{hyp:stencil} holds as an identity of polynomials in $\chi$. Conversely, the new computation confirms the 2019 table by an independent route.
+\end{rmk}
+
+\subsection{Output}
+
+\file{DictFile.bin} stores the $950\,077$ exponents $\iota\in\cI$ as rows of $8$ unsigned bytes, in the order of the enumeration of \cref{rmk:lowerset}. \file{SolFileE8.bin} stores $120$ consecutive rows, one for each $k$, of $950\,077$ signed little-endian $64$-bit integers $N^{(k)}_\iota$, in the same order. The two files have $7\,600\,616$ and $912\,073\,920$ bytes. The package \file{ExteriorCharacters.wl} reads them in Mathematica: after \texttt{E8Open[folder]}, \texttt{ExteriorCharacter[k]} returns $\mathfrak p_k$ and \texttt{ExteriorCoefficient[k,$\iota$]} returns $N^{(k)}_\iota$.

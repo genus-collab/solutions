@@ -1,0 +1,30 @@
+\section{Summary}
+\label{sec:summary}
+
+\subsection*{The problem}
+In the representation ring $\bbZ[\chi_1,\dots,\chi_8]$ of $E_8$, numbered as in \cite{Brini:2019e8} ($1-2-3-4-5-6-7$, with $8$ attached to $3$, and $V_{\omega_7}=\eee$), write
+\[
+  \wedgechar{k}=\mathfrak p_k(\chi_1,\dots,\chi_8)=\sum_\iota N^{(k)}_\iota\chi^\iota,\qquad 1\le k\le120 .
+\]
+Equivalently, $\det(1+z\Ad g)=\sum_k\mathfrak p_k(\chi(g))z^k$. By \cite[Lemma~2.1]{Brini:2019e8} the support lies in the lower set $\cI=\{\iota:\sum_j\iota_j\omega_j\preceq2\rho\}$, which has $950\,077$ elements. The polynomials were computed in \cite{Brini:2019e8} with multiprecision sampling on the torus and rigorous rounding, in a computation whose dominant step was estimated at about $7.5$ CPU-years.
+
+\begin{thm}\genusstatus{AI-verified, awaiting human check}
+\label{thm:summain}
+The coefficients $N^{(k)}_\iota$ are supported on $\cI$, satisfy $|N^{(k)}_\iota|<2^{266}$, and are the integers stored in \file{SolFileE8.bin}; they agree, coefficient by coefficient, with the table of \cite{Brini:2019e8}.
+\end{thm}
+
+\subsection*{Method}
+\begin{enumerate}
+  \item \emph{Evaluation over $\bbF_p$.} The eigenvalues of $\Ad g$ are eight $1$s and the pairs $v_\alpha^{\pm1}$; with $F_g(w)=\prod_{\alpha>0}(w-v_\alpha-v_\alpha^{-1})$ one has $\det(1+z\Ad g)=(1+z)^8z^{120}F_g(-z-z^{-1})$, so $F_g$ at $120$ nodes determines all $\wedgechar{k}(g)$. At a node $w$, $F_g(w)$ is obtained from the multiplicative excellent family of Kumar and Shioda \cite{MR3117502}, $y^2=x^3+t^2x^2+x(p_0+p_1t+p_2t^2)+\sum_{i\le4}q_it^i+t^5$: the sections $x=gt^2+at+b$ with $g=4/(w-2)$ reduce to two polynomials in $a$ of degrees $8$ and $9$, and $F_g(w)$ is, up to a factor depending on $w$ alone, their resultant divided by the square of a spurious one. The factor is removed by normalising at the identity; this normalisation is checked, not proved. The parameters of the family are obtained from $\chi$ by the triangular inverse of \cite[Thm.~15]{MR3117502}.
+  \item \emph{Independent evaluator.} A stored adjoint matrix of Steinberg's cross-section \cite{Steinberg:1965} ($870$ entries, each $\pm\tau_a\tau_b$ or $\pm2\tau_a\tau_b$ in the section parameters) gives $\det(1+zA)$ directly. It is the fallback of the first evaluator and, in every prime pass, the check at a point off the sampling grid.
+  \item \emph{Interpolation.} Since $\cI$ is a lower set, the values on a shifted copy $s+\cI$ determine a polynomial supported on $\cI$; Newton divided differences along each axis, then conversion to monomials, recover it without solving a linear system.
+  \item \emph{Lift.} Ten primes just below $2^{29}$, with product above $2^{267}$. Three give a signed $64$-bit candidate and the other seven must agree with it.
+\end{enumerate}
+
+\subsection*{The bound}
+On the unit torus $|\chi_i|=1$ the section parameters satisfy $|\tau_i|\le L_i$, with $L=(3,12,40,21,10,5,2,7)$. With a stored diagonal witness, the Frobenius norm of the conjugated adjoint matrix satisfies $\|D^{-1}AD\|_F^2<536$. Schur's inequality gives $8+\sum_m(|r_m|^2+|r_m|^{-2})<536$ for the $120$ eigenvalue pairs, so the mean of $|r_m|+|r_m|^{-1}$ is below $\sqrt{6.4}<2.53$. Maclaurin's inequalities give $|\mathfrak p_k(\chi)|\le[t^k](1+t)^8(1+2.53t+t^2)^{120}<2^{266}$, and Cauchy's estimate transfers the bound to the coefficients. The bound assumes that the stored matrix is the adjoint matrix of the section; that is checked numerically, not proved.
+
+\subsection*{Results}
+The production run on the Stanage cluster (one node, $20$ threads) took $193$\,s for the ten prime passes, of which $164$\,s were sampling. Every coefficient passed the lift test. For each prime, and again for the merged table at an eleventh prime, the table matched the dense Steinberg characteristic polynomial at a point off the grid and gave $\binom{248}{k}$ at the dimension vector. The comparison with the table of \cite{Brini:2019e8} found no difference in any of the $120\times950\,077$ coefficients. In particular $949\,468$ exponents occur for some $k$, and the largest support, $949\,256$ terms, is at $k=118$. Since the 2019 table was obtained by an independent method, the agreement also shows that every sample value of the new run was correct.
+
+Full statements, proofs and the table of supports and ranges for every $k$ are in the full note.
