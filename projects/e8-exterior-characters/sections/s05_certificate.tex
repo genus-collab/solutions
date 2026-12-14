@@ -1,0 +1,67 @@
+\section{The coefficient bound and the Chinese remainder lift}
+\label{sec:certificate}
+
+\subsection{The bound}
+
+\begin{thm}\genusstatus{AI-verified, awaiting human check}
+\label{thm:bound}
+Assume \cref{hyp:stencil}. Then for $1\le k\le 120$ and every $\iota$,
+\[
+  |N^{(k)}_\iota|\ \le\ \max_{0\le j\le 248}\,[t^j]\,(1+t)^8\bigl(1+\tfrac{253}{100}t+t^2\bigr)^{120}\ <\ 2^{266}.
+\]
+\end{thm}
+
+The proof has four steps.
+
+\emph{Step 1: the parameters on the unit torus.} Let $|\chi_i|=1$ for all $i$. Each $\tau_i(\chi)$ is a polynomial with integer coefficients, so $|\tau_i(\chi)|\le L_i$, where $L_i$ is the sum of the absolute values of its coefficients. These sums are
+\[
+  (L_1,\dots,L_8)=(3,10,30,21,10,5,2,7),
+\]
+and the code uses the larger values $(3,12,40,21,10,5,2,7)$; we write $L_0:=1$ for $\tau_0=1$ and use the code's values below.
+
+\emph{Step 2: a Frobenius bound.} Let $A=A(\tau(\chi))$. Its entry in position $(i,j)$ is $c_{ij}\tau_{a_{ij}}\tau_{b_{ij}}$, with a single term since no position occurs twice in the stencil, so $|A_{ij}|\le M_{ij}:=|c_{ij}|L_{a_{ij}}L_{b_{ij}}$. For a positive vector $u\in\bbZ_{>0}^{248}$ let $D=\mathrm{diag}(\sqrt{u_1},\dots,\sqrt{u_{248}})$. Then
+\begin{equation}
+  \Frob{D^{-1}AD}^2=\sum_{i,j}|A_{ij}|^2\frac{u_j}{u_i}\le\sum_{i,j}M_{ij}^2\frac{u_j}{u_i}<536
+  \label{eq:frob}
+\end{equation}
+for the witness $u$ stored in \file{data/norm-witness.txt}. The last inequality is checked in exact rational arithmetic by \file{verify.wls}, which rounds each row sum up to a multiple of $2^{-24}$.
+
+\emph{Step 3: the eigenvalues.} By \cref{hyp:stencil}, the eigenvalues of $A$ are $1$ with multiplicity $8$ and $120$ pairs $r_m,r_m^{-1}$ (\cref{sec:ks}). By Schur's inequality \cite{Schur:1909}, the sum of the squared moduli of the eigenvalues of a matrix is at most the square of its Frobenius norm; applied to $D^{-1}AD$, which has the same eigenvalues,
+\[
+  8+\sum_{m=1}^{120}\bigl(|r_m|^2+|r_m|^{-2}\bigr)<536.
+\]
+Put $\sigma_m:=|r_m|+|r_m|^{-1}$. Then $\sigma_m^2=|r_m|^2+|r_m|^{-2}+2$, so $\sum_m\sigma_m^2<528+240=768$, and by the Cauchy--Schwarz inequality the mean $\bar\sigma$ of the $\sigma_m$ satisfies $\bar\sigma\le\sqrt{768/120}=\sqrt{6.4}<2.53$.
+
+\emph{Step 4: Maclaurin and Cauchy.} The value $\mathfrak p_k(\chi)$ is the $k$-th elementary symmetric function of the $248$ eigenvalues. Bounding each eigenvalue by its modulus,
+\[
+  |\mathfrak p_k(\chi)|\le[t^k]\,(1+t)^8\prod_{m=1}^{120}\bigl(1+|r_m|t\bigr)\bigl(1+|r_m|^{-1}t\bigr)
+  =[t^k]\,(1+t)^8\prod_{m=1}^{120}\bigl(1+\sigma_mt+t^2\bigr).
+\]
+The coefficient of $t^k$ in $\prod_m(1+\sigma_mt+t^2)$ is a linear combination with nonnegative coefficients of the elementary symmetric functions $e_j(\sigma_1,\dots,\sigma_{120})$, and Maclaurin's inequalities \cite[\S2.22]{HLP} give $e_j(\sigma)\le\binom{120}{j}\bar\sigma^j$. Hence
+\[
+  |\mathfrak p_k(\chi)|\le[t^k]\,(1+t)^8\bigl(1+2.53\,t+t^2\bigr)^{120}\qquad(|\chi_1|=\dots=|\chi_8|=1).
+\]
+Finally, by Cauchy's estimate on the unit torus, $N^{(k)}_\iota=\int_{|\chi_i|=1}\mathfrak p_k(\chi)\chi^{-\iota}\,\frac{d\chi}{(2\pi i)^8\chi}$ is bounded in modulus by the maximum of $|\mathfrak p_k|$ there. The largest coefficient of $(1+t)^8(1+\frac{253}{100}t+t^2)^{120}$ is less than $2^{266}$, which \file{verify.wls} also checks exactly. \qed
+
+\begin{rmk}
+The bound is far from sharp: the largest coefficient actually found is $|N^{(120)}_\iota|=17\,024\,998\,350<2^{34}$ (\cref{sec:table}). A sharper bound would let fewer primes suffice, but the cost of a prime pass is small.
+\end{rmk}
+
+\subsection{The lift}
+
+Let $p_1,\dots,p_{10}$ be the primes
+\begin{gather*}
+  536870909,\ 536870879,\ 536870869,\ 536870849,\ 536870839,\\ 536870837,\ 536870819,\ 536870813,\ 536870791,\ 536870779,
+\end{gather*}
+all just below $2^{29}$; their product exceeds $2^{267}$ (checked by \file{verify.wls}).
+
+\begin{cor}\genusstatus{AI-verified, awaiting human check}
+\label{cor:lift}
+Assume \cref{hyp:stencil}, and let $\rho^{(i)}\in\bbF_{p_i}$ be the residues of a coefficient $N=N^{(k)}_\iota$. Let $\tilde N$ be the representative of $(\rho^{(1)},\rho^{(2)},\rho^{(3)})$ modulo $p_1p_2p_3$ of least absolute value. If $\tilde N$ fits in a signed $64$-bit integer, so that $|\tilde N|\le2^{63}$, and $\tilde N\equiv\rho^{(i)}\bmod p_i$ for $i=4,\dots,10$, then $N=\tilde N$.
+\end{cor}
+
+\begin{proof}
+$N-\tilde N$ is divisible by $\prod_ip_i>2^{267}$, and $|N-\tilde N|<2^{266}+2^{63}<2^{267}$ by \cref{thm:bound}.
+\end{proof}
+
+The code (\texttt{CRT} in \file{production.cpp}) applies this test to every one of the $120\times950\,077$ coefficients and stops if any fails. It requires the residues to be the true residues of $N^{(k)}_\iota$: the lift certifies the integers given correct residues, and the residues are as reliable as the evaluator and the interpolation that produce them (\cref{sec:results}).

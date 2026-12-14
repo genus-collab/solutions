@@ -1,0 +1,59 @@
+\section{The support and interpolation on a lower set}
+\label{sec:support}
+
+\subsection{The a priori support}
+
+Let $C$ be the Cartan matrix of $E_8$ in the numbering of \cref{sec:intro}, and let $e_{jl}=(C^{-1})_{jl}$ be the coordinates of the fundamental weight $\omega_j$ in the basis of simple roots; they are positive integers. Set
+\begin{equation}
+  \cI:=\Bigl\{\iota\in\bbZ_{\ge0}^8\ \Big|\ \sum_{j}\iota_j e_{jl}\le 2\sum_{j}e_{jl}\ \text{for } l=1,\dots,8\Bigr\},
+  \label{eq:I}
+\end{equation}
+that is, $\iota\in\cI$ if and only if $\sum_j\iota_j\omega_j\preceq2\rho$ in the dominance order. In the root basis $2\rho=(92,182,270,220,168,114,58,136)$.
+
+\begin{lem}[{\cite[Lemma~2.1]{Brini:2019e8}}]
+\label{lem:support}
+If $\iota\notin\cI$ then $N^{(k)}_\iota=0$ for every $k$.
+\end{lem}
+
+The reason is that every weight of $\wedge^k\eee$ is a sum of $k$ distinct roots, hence $\preceq2\rho$, and that the monomials $\prod_l\chi_l^{\iota_l}$ can be peeled off one at a time from the top of the dominance order. The set $\cI$ has $950\,077$ elements; the largest exponents of its elements in the eight directions are $(23,13,9,11,14,19,29,17)$, and the largest total degree is $29$. A posteriori, $949\,468$ of the elements of $\cI$ carry a nonzero coefficient for some $k$ \cite[\S2.2]{Brini:2019e8}; \cref{sec:results} recovers this count.
+
+\begin{rmk}
+\label{rmk:lowerset}
+$\cI$ is a \emph{lower set}: if $\iota\in\cI$ and $\iota'\le\iota$ componentwise then $\iota'\in\cI$, since the $e_{jl}$ are positive. This is the property used below. The code enumerates $\cI$ by a recursion on the first coordinate, subtracting $\omega_j$ from the bound in the root basis, and checks $|\cI|=950\,077$. For a pilot run in degree $k\le6$ it uses the smaller lower set obtained by replacing $2\rho$ with the sum of the $k$ largest roots in each coordinate; this set has $38$ elements for $k=6$.
+\end{rmk}
+
+\subsection{Newton interpolation along the axes}
+
+Let $\bbF$ be a field and $S\subset\bbZ_{\ge0}^8$ a finite lower set. For a shift $s\in\bbF^8$ and $m\ge0$ put
+\[
+  n_{i,m}(y):=\prod_{j=0}^{m-1}\bigl(y-s_i-j\bigr),\qquad
+  N_a(x):=\prod_{i=1}^8 n_{i,a_i}(x_i)\quad(a\in\bbZ_{\ge0}^8).
+\]
+
+\begin{lem}\genusstatus{AI-verified, awaiting human check}
+\label{lem:newton}
+Suppose that $a_i!$ is invertible in $\bbF$ for every $a\in S$ and every $i$. Then:
+\begin{enumerate}
+  \item $\{N_a\}_{a\in S}$ is a basis of the space $\bbF[x]_S$ of polynomials supported on $S$;
+  \item a polynomial $f\in\bbF[x]_S$ is determined by its values on the grid $s+S$;
+  \item its coefficients in the basis $(N_a)$ are obtained from these values by applying, for $i=1,\dots,8$ in turn, one-variable divided differences along every line $\{b+je_i\}\cap S$, $j=0,1,\dots$;
+  \item its monomial coefficients are then obtained by applying, for $i=1,\dots,8$ in turn, the one-variable conversion from the Newton basis $(n_{i,m})_m$ to the monomial basis along every such line.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(i) Since $N_a=x^a+(\text{terms }x^{a'}\text{ with }a'\le a,\ a'\ne a)$ and $S$ is a lower set, the matrix expressing $(N_a)_{a\in S}$ in $(x^a)_{a\in S}$ is unitriangular for any linear extension of the componentwise order.
+
+(ii) $n_{i,m}(s_i+j)=0$ for $0\le j<m$ and $n_{i,m}(s_i+m)=m!$. Hence $N_a(s+b)=0$ unless $a\le b$, and $N_a(s+a)=\prod_ia_i!\ne0$. The matrix $\bigl(N_a(s+b)\bigr)_{a,b\in S}$ is triangular with invertible diagonal, so the evaluation map $\bbF[x]_S\to\bbF^{S}$ is bijective.
+
+(iii) Write $f=\sum_{a\in S}c_aN_a$. For a polynomial $g(y)=\sum_m\gamma_m n_{i,m}(y)$ of one variable, the divided difference of $g$ on the nodes $s_i,s_i+1,\dots,s_i+m$ is $\gamma_m$, since $n_{i,m'}$ vanishes on these nodes for $m'>m$. For $b\in S$ and $1\le r\le8$ let
+\[
+  F_r(b):=\sum_{\substack{a\in S,\ a_i=b_i\ (i\le r)\\ a_i\le b_i\ (i>r)}}c_a\prod_{i>r}n_{i,a_i}(s_i+b_i),
+  \qquad F_0(b):=f(s+b).
+\]
+We claim that the divided differences in direction $r$, applied to the values $F_{r-1}$, give $F_r$. Fix $b\in S$ and restrict to the line through $b$ in direction $r$. Because $S$ is a lower set, the points $b-b_re_r+je_r$, $0\le j\le b_r$, lie in $S$, so the nodes $s_r,\dots,s_r+b_r$ are available. As a function of $y=s_r+j$, $F_{r-1}$ on this line equals $\sum_{a}c_a\,n_{r,a_r}(y)\prod_{i>r}n_{i,a_i}(s_i+b_i)$, the sum over $a\in S$ with $a_i=b_i$ for $i<r$ and $a_i\le b_i$ for $i>r$ (the other terms vanish at the grid points). Its Newton coefficient of order $b_r$ is $F_r(b)$, which proves the claim. Finally $F_8(b)=c_b$.
+
+(iv) Expanding $n_{i,m}(x_i)$ in powers of $x_i$ is a triangular operation within each line, and since all directions are already in the Newton basis it can be applied direction by direction.
+\end{proof}
+
+In the code (\file{production.cpp}, function \texttt{interpolate}) the field is $\bbF_p$ with $p\approx2^{29}$, the lines have at most $30$ points, the shift is a fixed vector $s$ of residues of size about $10^6$, and the two passes of (iii) and (iv) are done in place on the array of $950\,077\times120$ residues. The conversion of (iv) is done only after every direction has been brought to the Newton basis, as the lemma requires.

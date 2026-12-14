@@ -1,0 +1,32 @@
+\section{Evaluation through the Steinberg cross-section}
+\label{sec:steinberg}
+
+\subsection{The cross-section and the stored adjoint matrix}
+
+Let $x_{\alpha}(\cdot)$ be the root subgroups of $E_8$ in a Chevalley basis and $\dot n_i$ representatives of the simple reflections. Steinberg showed that
+\[
+  \mathcal C=\Bigl\{\textstyle\prod_{i=1}^8x_{\alpha_i}(\tau_i)\,\dot n_i\Bigr\}
+\]
+is a cross-section of the regular conjugacy classes, and that $(\tau_1,\dots,\tau_8)\mapsto(\chi_1,\dots,\chi_8)$ restricted to $\mathcal C$ is an isomorphism of affine spaces \cite{Steinberg:1965}. The inverse map $\tau=\tau(\chi)$ has integer coefficients; it is implemented in \texttt{parameters} (\file{evaluators.hpp}), and begins
+\[
+  \tau_7=\chi_7+1,\qquad \tau_1=\chi_1+\tau_7,\qquad \tau_6=\chi_6-1+\tau_7+\tau_1,
+\]
+in the numbering of \cref{sec:intro}; each $\tau_i$ is a polynomial of degree at most $3$ in $\chi$.
+
+The package stores a matrix $A(\tau)$, meant to represent the adjoint action of the element of $\mathcal C$ with parameters $\tau$ in a Chevalley-type basis, as a \emph{stencil} (\file{data/stencil.tsv}): $870$ nonzero entries, each of the form $c\,\tau_a\tau_b$ with $c\in\{\pm1,\pm2\}$ and $a,b\in\{0,1,\dots,8\}$, where $\tau_0:=1$ (in the file the indices are zero-based, $0,\dots,7$ for $\tau_1,\dots,\tau_8$, and $8$ stands for the constant $1$). The basis consists of the $240$ root vectors, ordered lexicographically by their coordinates in the simple roots (\file{data/roots.tsv}), followed by $8$ Cartan elements. No position $(i,j)$ occurs twice, and no row has more than $32$ entries.
+
+\begin{hyp}\genusstatus{numerically supported}
+\label{hyp:stencil}
+For every field $\bbF$ of characteristic $0$ or $p\ge5$ and every $\chi\in\bbF^8$, $A(\tau(\chi))$ is conjugate to $\Ad(g)$ for an element $g\in E_8(\overline{\bbF})$ with $\chi_i(g)=\chi_i$, $i=1,\dots,8$.
+\end{hyp}
+
+Consequently $\det(1+zA(\tau(\chi)))=\sum_k\mathfrak p_k(\chi)z^k$. We have not derived the stencil from a Chevalley basis of $\eee$ ourselves. The hypothesis is tested by every check that compares the two evaluators (\cref{prop:normalisation}), and the agreement of the final table with \cite{Brini:2019e8} confirms its consequence $\det(1+zA)=E_g(z)$ as an identity of polynomials (\cref{rmk:aposteriori}). It is also the one input of the coefficient bound of \cref{sec:certificate} that is not proved here.
+
+\subsection{Evaluation}
+
+The Steinberg evaluator (\texttt{Evaluator} in \file{evaluators.hpp}) has two paths.
+\begin{enumerate}
+  \item \emph{Dense path.} $A=A(\tau(\chi))$ is reduced to upper Hessenberg form by elimination over $\bbF_p$, and its characteristic polynomial is computed by the usual recurrence on the leading principal submatrices; this costs $O(248^3)$ operations and is unconditional. The coefficient of $\mu^{248-k}$ in $\det(\mu-A)$ is $(-1)^k\mathfrak p_k(\chi)$.
+  \item \emph{Sparse path.} For a simple root $\alpha_i$, the scalar sequence $\bigl((A^j)_{-\alpha_i,\alpha_i}\bigr)_{0\le j\le240}$ is computed by $240$ sparse matrix--vector products. It is converted into a sequence of moments in the variable $w=v+v^{-1}$, and the Berlekamp--Massey algorithm \cite{Massey:1969} returns its minimal recurrence. At a generic point this has order $120$, and $F_g(w)$ is read off from it; the exterior characters follow by \cref{lem:EF}. If the order is not $120$ for $\alpha_1,\alpha_2,\alpha_3$, the dense path is used.
+\end{enumerate}
+The production code uses the Steinberg evaluator in two places: as the fallback of the Kumar--Shioda evaluator (\cref{sec:ks}), and, through the dense path, as the independent check at a point off the sampling grid in every prime pass (\cref{sec:results}).

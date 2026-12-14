@@ -1,0 +1,58 @@
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The problem}
+
+The representation ring of the compact, simply connected group $E_8$ is the polynomial ring $\bbZ[\chi_1,\dots,\chi_8]$ in the fundamental characters. We number the nodes of the Dynkin diagram as in \cite{Brini:2019e8}, $1-2-3-4-5-6-7$ with $8$ attached to $3$, so that
+\begin{equation}
+  (\dim V_{\omega_i})_{i=1}^8=(3875,\ 6696000,\ 6899079264,\ 146325270,\ 2450240,\ 30380,\ 248,\ 147250),
+  \label{eq:dims}
+\end{equation}
+and $V_{\omega_7}=\eee$ is the adjoint representation. For $1\le k\le 248$ there is a unique $\mathfrak p_k\in\bbZ[x_1,\dots,x_8]$ with
+\begin{equation}
+  \wedgechar{k}=\mathfrak p_k(\chi_1,\dots,\chi_8),
+  \qquad
+  \mathfrak p_k=\sum_{\iota\in\bbZ_{\ge0}^8}N^{(k)}_\iota\,x^\iota,
+  \label{eq:pk}
+\end{equation}
+and since $\wedge^k\eee\simeq\wedge^{248-k}\eee$ it suffices to know $\mathfrak p_1,\dots,\mathfrak p_{120}$. Equivalently, the characteristic polynomial of the adjoint action,
+\begin{equation}
+  \det\bigl(1+z\Ad(g)\bigr)=\sum_{k=0}^{248}\wedgechar{k}(g)\,z^k,
+  \label{eq:charpoly}
+\end{equation}
+is written as a polynomial in $z$ with coefficients in $\bbZ[\chi_1(g),\dots,\chi_8(g)]$. These polynomials enter the spectral curves of the $E_8$ relativistic Toda chain, $E_8$ Seiberg--Witten and Chern--Simons theory, algebraic enumerative geometry, Frobenius manifolds on orbits of the affine Weyl group, and number fields with Galois group the Weyl group of $E_8$; see \cite[\S1.2]{Brini:2019e8} and \cite{Brini:2017gfi}.
+
+For every other pair (simple group, quasi-minuscule representation) the analogous polynomials are easy to compute. The case $(E_8,\eee)$ is hard because of its size: the a priori support of $\mathfrak p_k$ has $950\,077$ monomials (\cref{lem:support}), almost all of which occur, and the largest coefficients have eleven digits.
+
+\subsection{The 2019 solution}
+
+The polynomials $\mathfrak p_k$ were first determined in \cite{Brini:2019e8}. That computation sampled $\wedgechar{k}$ and its derivatives in exponentiated coordinates on the maximal torus at about $2\times10^5$ points, which were obtained by Newton--Raphson inversion of the fundamental characters to $495$ bits. It used analytic error bounds to round the samples to their exact rational values, and solved about $4\times10^3$ linear subsystems, of sizes up to about $3\times10^3$, by $p$-adic methods. The dominant step was estimated at about $7.5$ CPU-years, and the whole computation took about six weeks on roughly a hundred cores \cite[\S3.5]{Brini:2019e8}.
+
+\subsection{The method of this note}
+
+The new derivation makes three changes.
+\begin{enumerate}
+  \item \emph{Exact evaluation over finite fields.} Kumar and Shioda constructed a family of rational elliptic surfaces, the multiplicative excellent family of type $E_8$, whose $240$ sections of minimal height carry the root values of a torus element, and they related its eight parameters to the fundamental characters by an explicit invertible polynomial map \cite{MR3117502}. At a point $\chi\in\bbF_p^8$, the characteristic polynomial \eqref{eq:charpoly} follows from $120$ resultants of univariate polynomials of degree at most $9$ (\cref{sec:ks}). An independent evaluator, the adjoint matrix of Steinberg's cross-section \cite{Steinberg:1965}, is used as a check and as a fallback (\cref{sec:steinberg}).
+  \item \emph{Interpolation on a lower set.} The a priori support of \cite[Lemma~2.1]{Brini:2019e8} is a lower set in $\bbZ_{\ge0}^8$. On a lower set, sampling on a shifted copy of the set itself and running Newton's divided differences along each axis in turn determines a polynomial supported there (\cref{lem:newton}). No linear system is solved.
+  \item \emph{Chinese remaindering with an a priori bound.} We prove that every coefficient satisfies $|N^{(k)}_\iota|<2^{266}$ (\cref{thm:bound}). Ten primes of $29$ bits, whose product exceeds $2^{267}$, then determine the coefficients uniquely.
+\end{enumerate}
+
+\begin{thm}\genusstatus{AI-verified, awaiting human check}
+\label{thm:main}
+For $1\le k\le120$, the coefficients $N^{(k)}_\iota$ of \eqref{eq:pk} are supported on the set $\cI$ of \eqref{eq:I}, satisfy $|N^{(k)}_\iota|<2^{266}$, and are the integers stored in \file{SolFileE8.bin} (\cref{sec:results}), with exponents in \file{DictFile.bin}. They agree, coefficient by coefficient, with the table of \cite{Brini:2019e8}.
+\end{thm}
+
+The status of each ingredient is as follows. The support (\cref{lem:support}) is quoted from \cite{Brini:2019e8}. The interpolation lemma (\cref{lem:newton}) and the coefficient bound (\cref{thm:bound}) are proved here; the bound uses one property of the stored adjoint matrix of the Steinberg cross-section (\cref{hyp:stencil}). The exactness of the Kumar--Shioda evaluator rests on a normalisation (\cref{prop:normalisation}) which we have checked but not proved. The output passes, for each prime, a comparison with the Steinberg evaluator at a point off the sampling grid and the dimension check $\mathfrak p_k(\dim V_{\omega_1},\dots,\dim V_{\omega_8})=\binom{248}{k}$. Finally it coincides with the independently obtained table of \cite{Brini:2019e8}; this agreement shows a posteriori that every sample value used was correct (\cref{rmk:aposteriori}).
+
+\subsection{Organisation}
+
+\Cref{sec:support} recalls the support and proves the interpolation lemma. \Cref{sec:ks,sec:steinberg} describe the two evaluators, and \cref{sec:certificate} proves the coefficient bound and the uniqueness of the lift. \Cref{sec:results} describes the implementation, the checks and the comparison with \cite{Brini:2019e8}. \Cref{sec:table} lists, for each $k$, the number of nonzero coefficients and their range.
+
+\subsection*{Code and data}
+
+The C++ and Mathematica code, the job scripts for the Stanage cluster of the University of Sheffield, the job logs and the comparison report are in \file{code/} of the project folder. The two binary tables are in release \file{solutions/e8-exterior-characters/v1} of \file{genus-collab/data}.
+
+\subsection*{Acknowledgements}
+
+This work was supported by EPSRC through grants ref.~EP/S003657/2 and UKRI2394. We acknowledge HPC facilities
+at the University of Sheffield through its Stanage compute cluster.
