@@ -10,6 +10,12 @@ not refereed, and credited to the GENUS collaboration. Curated, human-written
 surveys go to arXiv through the distillation process described in the
 [Community Charter](https://github.com/genus-collab/meta/blob/main/CHARTER.md).
 
+## Projects
+
+The projects of this strand are contained in [`projects/`](projects/), whose
+[`README.md`](projects/README.md) lists them with a short summary of each; their status is in
+[`INDEX.md`](INDEX.md).
+
 ## How to take part
 
 1. **Propose** a project: open an issue with the *Project proposal* template.
