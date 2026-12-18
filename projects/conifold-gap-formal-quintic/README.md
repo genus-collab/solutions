@@ -1,4 +1,4 @@
-# Conifold regularity of the formal quintic, graph by graph
+# Conifold gap and graph-regularity for the formal quintic
 
 **Strand:** solutions
 **Status:** Active

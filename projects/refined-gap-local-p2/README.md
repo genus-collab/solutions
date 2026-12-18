@@ -1,4 +1,4 @@
-# Refined conifold gap and regularity of stable graphs for local P² × C²
+# Refined conifold gap and graph-regularity for local P²
 
 **Strand:** solutions
 **Status:** Active

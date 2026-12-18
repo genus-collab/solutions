@@ -1,4 +1,4 @@
-# Refined Gromov–Witten theory of the resolved conifold on the Calabi–Yau torus: conifold regularity and rigidity
+# Refined conifold gap and the Gromov–Witten rigidity conjecture for the resolved conifold
 
 **Strand:** solutions
 **Status:** Active
